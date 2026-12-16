@@ -14,7 +14,7 @@ PositiveRemainder:
         int:
             dividend := -7
             divisor := 3
-            quotient := image\stb\stb_div_eucl(dividend divisor)
+            quotient := image.stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -72,7 +72,7 @@ STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_t
 **Call shape [`hexwave_change`](../image.lm2#L74544):**
 
 ```lm2
-image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+image.stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 <details>
@@ -118,7 +118,7 @@ STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_t
 **Call shape [`hexwave_create`](../image.lm2#L74554):**
 
 ```lm2
-image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+image.stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 **Implementation in header:** [stb_hexwave.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-297) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74532)
@@ -153,7 +153,7 @@ STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples
 **Call shape [`hexwave_generate_samples`](../image.lm2#L74925):**
 
 ```lm2
-image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
+image.stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
 ```
 
 <a id="worked-capi_16f4cf6b52e69e2f"></a>
@@ -163,7 +163,7 @@ Count calls to `hexwave_generate_samples` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\stb\hexwave_generate_samples(output num_samples hex freq)
+    image.stb\hexwave_generate_samples(output num_samples hex freq)
     calls += 1
 ```
 
@@ -200,7 +200,7 @@ STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_bu
 **Call shape [`hexwave_init`](../image.lm2#L74467):**
 
 ```lm2
-image\stb\hexwave_init(input_width input_oversample input_user_buffer)
+image.stb\hexwave_init(input_width input_oversample input_user_buffer)
 ```
 
 **Implementation in header:** [stb_hexwave.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-557) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74458)
@@ -232,7 +232,7 @@ STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 **Call shape [`hexwave_shutdown`](../image.lm2#L76143):**
 
 ```lm2
-image\stb\hexwave_shutdown(input_user_buffer)
+image.stb\hexwave_shutdown(input_user_buffer)
 ```
 
 <details>
@@ -271,7 +271,7 @@ extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * wh
 **Call shape [`stb_c_lexer_get_location`](../image.lm2#L74908):**
 
 ```lm2
-image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
+image.stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 ```
 
 **Implementation in header:** [stb_c_lexer.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-308) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74896)
@@ -303,7 +303,7 @@ extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 **Call shape [`stb_c_lexer_get_token`](../image.lm2#L76156):**
 
 ```lm2
-image\stb\stb_c_lexer_get_token(input_lexer)
+image.stb\stb_c_lexer_get_token(input_lexer)
 ```
 
 <details>
@@ -347,7 +347,7 @@ extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , c
 **Call shape [`stb_c_lexer_init`](../image.lm2#L74942):**
 
 ```lm2
-image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
+image.stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
 ```
 
 **Implementation in header:** [stb_c_lexer.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-298) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74930)
@@ -378,7 +378,7 @@ STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char
 **Call shape [`stb_compress_bc4_block`](../image.lm2#L75941):**
 
 ```lm2
-image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
+image.stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 ```
 
 **Implementation in header:** [stb_dxt.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=en#line-619) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75933)
@@ -409,7 +409,7 @@ STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char
 **Call shape [`stb_compress_bc5_block`](../image.lm2#L75953):**
 
 ```lm2
-image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
+image.stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 ```
 
 **Implementation in header:** [stb_dxt.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=en#line-624) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75945)
@@ -442,7 +442,7 @@ STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char
 **Call shape [`stb_compress_dxt_block`](../image.lm2#L75969):**
 
 ```lm2
-image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
+image.stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
 ```
 
 **Implementation in header:** [stb_dxt.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=en#line-601) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75958)
@@ -473,7 +473,7 @@ extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_div_eucl`](../image.lm2#L74014):**
 
 ```lm2
-image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 **Implementation in header:** [stb_divide.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-115) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -504,7 +504,7 @@ extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_div_floor`](../image.lm2#L74020):**
 
 ```lm2
-image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 **Implementation in header:** [stb_divide.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-106) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -535,7 +535,7 @@ extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_div_trunc`](../image.lm2#L74026):**
 
 ```lm2
-image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 **Implementation in header:** [stb_divide.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-101) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -570,7 +570,7 @@ char * stb_include_file ( const char * filename , const char * inject , const ch
 **Call shape [`stb_include_file`](../image.lm2#L74075):**
 
 ```lm2
-image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
+image.stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
 ```
 
 **Implementation in header:** [stb_include.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-361) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74064)
@@ -600,7 +600,7 @@ void stb_include_free ( char * p )
 **Call shape [`stb_include_free`](../image.lm2#L76129):**
 
 ```lm2
-image\stb\stb_include_free(input_p)
+image.stb\stb_include_free(input_p)
 ```
 
 **Implementation in header:** [stb_include.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-108) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76124)
@@ -636,7 +636,7 @@ char * stb_include_string ( const char * str , const char * inject , const char 
 **Call shape [`stb_include_string`](../image.lm2#L74091):**
 
 ```lm2
-image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
+image.stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 <a id="worked-capi_c5643ba4d958ca38"></a>
@@ -645,7 +645,7 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 Save the address returned by `stb_include_string` and check it before accessing the data.
 
 ```lm2
-address :@char image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+address :@char image.stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
 hasAddress :int (address != 0)
 ```
 
@@ -685,7 +685,7 @@ char * stb_include_strings ( const char * * strs , int count , const char * inje
 **Call shape [`stb_include_strings`](../image.lm2#L74300):**
 
 ```lm2
-image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
+image.stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 **Implementation in header:** [stb_include.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-342) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74285)
@@ -718,7 +718,7 @@ extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * fil
 **Call shape [`stb_leakcheck_calloc`](../image.lm2#L75998):**
 
 ```lm2
-image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
+image.stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 ```
 
 **Implementation in header:** [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-53) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75988)
@@ -744,7 +744,7 @@ extern void stb_leakcheck_dumpmem ( void )
 **Call shape [`stb_leakcheck_dumpmem`](../image.lm2#L76052):**
 
 ```lm2
-image\stb\stb_leakcheck_dumpmem()
+image.stb\stb_leakcheck_dumpmem()
 ```
 
 **Implementation in header:** [stb_leakcheck.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-128) · [LMX adapter: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76048)
@@ -772,7 +772,7 @@ extern void stb_leakcheck_free ( void * ptr )
 **Call shape [`stb_leakcheck_free`](../image.lm2#L76061):**
 
 ```lm2
-image\stb\stb_leakcheck_free(input_ptr)
+image.stb\stb_leakcheck_free(input_ptr)
 ```
 
 **Implementation in header:** [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-62) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76057)
@@ -804,7 +804,7 @@ extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 **Call shape [`stb_leakcheck_malloc`](../image.lm2#L75983):**
 
 ```lm2
-image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
+image.stb\stb_leakcheck_malloc(input_sz input_file input_line)
 ```
 
 **Implementation in header:** [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-38) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75974)
@@ -837,7 +837,7 @@ extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file
 **Call shape [`stb_leakcheck_realloc`](../image.lm2#L74846):**
 
 ```lm2
-image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
+image.stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 ```
 
 **Implementation in header:** [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-80) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74835)
@@ -868,7 +868,7 @@ extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_mod_eucl`](../image.lm2#L74032):**
 
 ```lm2
-image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 <a id="worked-capi_fb06337e95c622d7"></a>
@@ -878,7 +878,7 @@ Compare the result of `stb_mod_eucl` with a reference value `expected` of the sa
 
 ```lm2
 int:
-    observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+    observed := image.stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
     matches := observed = expected
 ```
 
@@ -912,7 +912,7 @@ extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_mod_floor`](../image.lm2#L74038):**
 
 ```lm2
-image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 **Implementation in header:** [stb_divide.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-129) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -943,7 +943,7 @@ extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 **Call shape [`stb_mod_trunc`](../image.lm2#L74044):**
 
 ```lm2
-image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 **Implementation in header:** [stb_divide.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-124) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -978,7 +978,7 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 **Call shape [`stb_perlin_fbm_noise3`](../math.lm2#L38895):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 **Implementation in header:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-445) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38884)
@@ -1013,7 +1013,7 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 **Call shape [`stb_perlin_noise3`](../math.lm2#L38921):**
 
 ```lm2
-math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
 **Implementation in header:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-410) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38910)
@@ -1052,7 +1052,7 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 **Call shape [`stb_perlin_noise3_derivatives`](../math.lm2#L38959):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
 **Implementation in header:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-367) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38943)
@@ -1088,7 +1088,7 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 **Call shape [`stb_perlin_noise3_seed`](../math.lm2#L38938):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Implementation in header:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-415) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38926)
@@ -1124,7 +1124,7 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L38977):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Implementation in header:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-420) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38964)
@@ -1160,7 +1160,7 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 **Call shape [`stb_perlin_ridge_noise3`](../math.lm2#L38879):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
 **Implementation in header:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-425) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38867)
@@ -1195,7 +1195,7 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 **Call shape [`stb_perlin_turbulence_noise3`](../math.lm2#L38905):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 <a id="worked-capi_8740dbae905613df"></a>
@@ -1205,7 +1205,7 @@ Measure how far the result of `stb_perlin_turbulence_noise3` lies from `referenc
 
 ```lm2
 float:
-    observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+    observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
     difference := observed - reference
 ```
 
@@ -1242,7 +1242,7 @@ extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 **Call shape [`stbcc_get_unique_id`](../image.lm2#L74970):**
 
 ```lm2
-image\stb\stbcc_get_unique_id(input_g input_x input_y)
+image.stb\stbcc_get_unique_id(input_g input_x input_y)
 ```
 
 **Implementation in header:** [stb_connected_components.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-297) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74960)
@@ -1272,7 +1272,7 @@ extern size_t stbcc_grid_sizeof ( void )
 **Call shape [`stbcc_grid_sizeof`](../image.lm2#L76045):**
 
 ```lm2
-image\stb\stbcc_grid_sizeof()
+image.stb\stbcc_grid_sizeof()
 ```
 
 <a id="worked-capi_f4f68748e9e2c5b4"></a>
@@ -1281,7 +1281,7 @@ image\stb\stbcc_grid_sizeof()
 Compare the result of `stbcc_grid_sizeof` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t image\stb\stbcc_grid_sizeof()
+measured :size_t image.stb\stbcc_grid_sizeof()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1326,7 +1326,7 @@ extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int
 **Call shape [`stbcc_init_grid`](../image.lm2#L75015):**
 
 ```lm2
-image\stb\stbcc_init_grid(input_g input_map input_w input_h)
+image.stb\stbcc_init_grid(input_g input_map input_w input_h)
 ```
 
 **Implementation in header:** [stb_connected_components.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-588) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75005)
@@ -1362,7 +1362,7 @@ extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 ,
 **Call shape [`stbcc_query_grid_node_connection`](../image.lm2#L75000):**
 
 ```lm2
-image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
+image.stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
 ```
 
 **Implementation in header:** [stb_connected_components.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-273) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74989)
@@ -1396,7 +1396,7 @@ extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 **Call shape [`stbcc_query_grid_open`](../image.lm2#L74956):**
 
 ```lm2
-image\stb\stbcc_query_grid_open(input_g input_x input_y)
+image.stb\stbcc_query_grid_open(input_g input_x input_y)
 ```
 
 **Implementation in header:** [stb_connected_components.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-292) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74947)
@@ -1426,7 +1426,7 @@ extern void stbcc_update_batch_begin ( stbcc_grid * g )
 **Call shape [`stbcc_update_batch_begin`](../image.lm2#L76166):**
 
 ```lm2
-image\stb\stbcc_update_batch_begin(input_g)
+image.stb\stbcc_update_batch_begin(input_g)
 ```
 
 <details>
@@ -1464,7 +1464,7 @@ extern void stbcc_update_batch_end ( stbcc_grid * g )
 **Call shape [`stbcc_update_batch_end`](../image.lm2#L76171):**
 
 ```lm2
-image\stb\stbcc_update_batch_end(input_g)
+image.stb\stbcc_update_batch_end(input_g)
 ```
 
 **Implementation in header:** [stb_connected_components.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-576) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76161)
@@ -1497,7 +1497,7 @@ extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 **Call shape [`stbcc_update_grid`](../image.lm2#L74984):**
 
 ```lm2
-image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
+image.stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
 
 <details>
@@ -1535,7 +1535,7 @@ extern void stbds_arrfreef ( void * a )
 **Call shape [`stbds_arrfreef`](../seq.lm2#L5604):**
 
 ```lm2
-seq\stb\stbds_arrfreef(input_a)
+seq.stb\stbds_arrfreef(input_a)
 ```
 
 **Implementation in header:** [stb_ds.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-855) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5600)
@@ -1570,7 +1570,7 @@ extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size
 **Call shape [`stbds_arrgrowf`](../seq.lm2#L5550):**
 
 ```lm2
-seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
+seq.stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
 
 <details>
@@ -1612,7 +1612,7 @@ extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 **Call shape [`stbds_hash_bytes`](../seq.lm2#L5535):**
 
 ```lm2
-seq\stb\stbds_hash_bytes(input_p input_len input_seed)
+seq.stb\stbds_hash_bytes(input_p input_len input_seed)
 ```
 
 **Implementation in header:** [stb_ds.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1173) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5526)
@@ -1643,7 +1643,7 @@ extern size_t stbds_hash_string ( char * str , size_t seed )
 **Call shape [`stbds_hash_string`](../seq.lm2#L5562):**
 
 ```lm2
-seq\stb\stbds_hash_string(input_str input_seed)
+seq.stb\stbds_hash_string(input_str input_seed)
 ```
 
 **Implementation in header:** [stb_ds.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1072) · [LMX adapter: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5555)
@@ -1678,7 +1678,7 @@ extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , 
 **Call shape [`stbds_hmdel_key`](../seq.lm2#L5521):**
 
 ```lm2
-seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
+seq.stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
 ```
 
 **Implementation in header:** [stb_ds.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1512) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5507)
@@ -1707,7 +1707,7 @@ extern void stbds_hmfree_func ( void * p , size_t elemsize )
 **Call shape [`stbds_hmfree_func`](../seq.lm2#L5455):**
 
 ```lm2
-seq\stb\stbds_hmfree_func(input_p input_elemsize)
+seq.stb\stbds_hmfree_func(input_p input_elemsize)
 ```
 
 **Implementation in header:** [stb_ds.h:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1273) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5449)
@@ -1741,7 +1741,7 @@ extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , 
 **Call shape [`stbds_hmget_key`](../seq.lm2#L5473):**
 
 ```lm2
-seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
+seq.stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 **Implementation in header:** [stb_ds.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1362) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5460)
@@ -1776,7 +1776,7 @@ extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key
 **Call shape [`stbds_hmget_key_ts`](../seq.lm2#L5502):**
 
 ```lm2
-seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
+seq.stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
 ```
 
 **Implementation in header:** [stb_ds.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1327) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5487)
@@ -1807,7 +1807,7 @@ extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 **Call shape [`stbds_hminit_impl`](../seq.lm2#L5439):**
 
 ```lm2
-seq\stb\stbds_hminit_impl(input_a input_elemsize)
+seq.stb\stbds_hminit_impl(input_a input_elemsize)
 ```
 
 **Implementation in header:** [stb_ds.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1349) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5432)
@@ -1838,7 +1838,7 @@ extern void * stbds_hmput_default ( void * a , size_t elemsize )
 **Call shape [`stbds_hmput_default`](../seq.lm2#L5445):**
 
 ```lm2
-seq\stb\stbds_hmput_default(input_a input_elemsize)
+seq.stb\stbds_hmput_default(input_a input_elemsize)
 ```
 
 **Implementation in header:** [stb_ds.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1376) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5432)
@@ -1872,7 +1872,7 @@ extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , 
 **Call shape [`stbds_hmput_key`](../seq.lm2#L5482):**
 
 ```lm2
-seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
+seq.stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 **Implementation in header:** [stb_ds.h:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1393) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5460)
@@ -1902,7 +1902,7 @@ extern void stbds_rand_seed ( size_t seed )
 **Call shape [`stbds_rand_seed`](../seq.lm2#L5623):**
 
 ```lm2
-seq\stb\stbds_rand_seed(input_seed)
+seq.stb\stbds_rand_seed(input_seed)
 ```
 
 **Implementation in header:** [stb_ds.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-907) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5618)
@@ -1933,7 +1933,7 @@ extern void * stbds_shmode_func ( size_t elemsize , int mode )
 **Call shape [`stbds_shmode_func`](../seq.lm2#L5586):**
 
 ```lm2
-seq\stb\stbds_shmode_func(input_elemsize input_mode)
+seq.stb\stbds_shmode_func(input_elemsize input_mode)
 ```
 
 **Implementation in header:** [stb_ds.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1501) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5579)
@@ -1964,7 +1964,7 @@ extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 **Call shape [`stbds_stralloc`](../seq.lm2#L5574):**
 
 ```lm2
-seq\stb\stbds_stralloc(input_a input_str)
+seq.stb\stbds_stralloc(input_a input_str)
 ```
 
 **Implementation in header:** [stb_ds.h:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1591) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5567)
@@ -1992,7 +1992,7 @@ extern void stbds_strreset ( stbds_string_arena * a )
 **Call shape [`stbds_strreset`](../seq.lm2#L5613):**
 
 ```lm2
-seq\stb\stbds_strreset(input_a)
+seq.stb\stbds_strreset(input_a)
 ```
 
 **Implementation in header:** [stb_ds.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1639) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5609)
@@ -2020,7 +2020,7 @@ extern void stbds_unit_tests ( void )
 **Call shape [`stbds_unit_tests`](../seq.lm2#L5595):**
 
 ```lm2
-seq\stb\stbds_unit_tests()
+seq.stb\stbds_unit_tests()
 ```
 
 **Implementation in header:** [stb_ds.h:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1682) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5590)
@@ -2056,7 +2056,7 @@ STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned 
 **Call shape [`stbhw_build_tileset_from_image`](../image.lm2#L75085):**
 
 ```lm2
-image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
+image.stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 **Implementation in header:** [stb_herringbone_wang_tile.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-882) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75071)
@@ -2086,7 +2086,7 @@ STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 **Call shape [`stbhw_free_tileset`](../image.lm2#L76181):**
 
 ```lm2
-image\stb\stbhw_free_tileset(input_ts)
+image.stb\stbhw_free_tileset(input_ts)
 ```
 
 **Implementation in header:** [stb_herringbone_wang_tile.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-950) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76176)
@@ -2123,7 +2123,7 @@ STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting ,
 **Call shape [`stbhw_generate_image`](../image.lm2#L75066):**
 
 ```lm2
-image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
+image.stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 **Implementation in header:** [stb_herringbone_wang_tile.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-702) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75050)
@@ -2153,7 +2153,7 @@ STBHW_EXTERN const char * stbhw_get_last_error ( void )
 **Call shape [`stbhw_get_last_error`](../image.lm2#L76008):**
 
 ```lm2
-image\stb\stbhw_get_last_error()
+image.stb\stbhw_get_last_error()
 ```
 
 **Implementation in header:** [stb_herringbone_wang_tile.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-357) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76002)
@@ -2185,7 +2185,7 @@ STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h
 **Call shape [`stbhw_get_template_size`](../image.lm2#L75028):**
 
 ```lm2
-image\stb\stbhw_get_template_size(input_c input_w input_h)
+image.stb\stbhw_get_template_size(input_c input_w input_h)
 ```
 
 <a id="worked-capi_0853a51ca9ccf512"></a>
@@ -2195,7 +2195,7 @@ Count calls to `stbhw_get_template_size` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\stb\stbhw_get_template_size(c w h)
+    image.stb\stbhw_get_template_size(c w h)
     calls += 1
 ```
 
@@ -2234,7 +2234,7 @@ STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data ,
 **Call shape [`stbhw_make_template`](../image.lm2#L75045):**
 
 ```lm2
-image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
+image.stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_herringbone_wang_tile.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-1184) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75033)
@@ -2264,7 +2264,7 @@ STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 **Call shape [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L73923):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
+image.stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 ```
 
 **Implementation in header:** [stb_image.h:5082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5082) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73918)
@@ -2292,7 +2292,7 @@ STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_con
 **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L73928):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
+image.stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
 ```
 
 **Implementation in header:** [stb_image.h:5100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5100) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73918)
@@ -2324,7 +2324,7 @@ STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , cons
 **Call shape [`stbi_convert_wchar_to_utf8`](../image.lm2#L74884):**
 
 ```lm2
-image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+image.stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 **Implementation in header:** [stb_image.h:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1389) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74875)
@@ -2352,7 +2352,7 @@ STBIDEF const char * stbi_failure_reason ( void )
 **Call shape [`stbi_failure_reason`](../image.lm2#L76013):**
 
 ```lm2
-image\stb\stbi_failure_reason()
+image.stb\stbi_failure_reason()
 ```
 
 **Implementation in header:** [stb_image.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1033) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76002)
@@ -2380,7 +2380,7 @@ STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 **Call shape [`stbi_flip_vertically_on_write`](../image.lm2#L73970):**
 
 ```lm2
-image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
+image.stb\stbi_flip_vertically_on_write(input_flip_boolean)
 ```
 
 **Implementation in header:** [stb_image_write.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-296) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73966)
@@ -2408,7 +2408,7 @@ STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 **Call shape [`stbi_hdr_to_ldr_gamma`](../image.lm2#L73895):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
+image.stb\stbi_hdr_to_ldr_gamma(input_gamma)
 ```
 
 **Implementation in header:** [stb_image.h:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1644) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73891)
@@ -2436,7 +2436,7 @@ STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 **Call shape [`stbi_hdr_to_ldr_scale`](../image.lm2#L73908):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_scale(input_scale)
+image.stb\stbi_hdr_to_ldr_scale(input_scale)
 ```
 
 **Implementation in header:** [stb_image.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1645) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
@@ -2466,7 +2466,7 @@ STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 **Call shape [`stbi_image_free`](../image.lm2#L76070):**
 
 ```lm2
-image\stb\stbi_image_free(input_retval_from_stbi_load)
+image.stb\stbi_image_free(input_retval_from_stbi_load)
 ```
 
 **Implementation in header:** [stb_image.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1164) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76065)
@@ -2499,7 +2499,7 @@ STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 **Call shape [`stbi_info`](../image.lm2#L74314):**
 
 ```lm2
-image\stb\stbi_info(input_filename input_x input_y input_comp)
+image.stb\stbi_info(input_filename input_x input_y input_comp)
 ```
 
 **Implementation in header:** [stb_image.h:7449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7449) · [LMX adapter: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74305)
@@ -2529,7 +2529,7 @@ STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 **Call shape [`stbi_info2`](../image.lm2#L73886):**
 
 ```lm2
-image\stb\stbi_info2(input_filename)
+image.stb\stbi_info2(input_filename)
 ```
 
 **Implementation in header:** [stb_image.h:7470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7470) · [LMX adapter: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73881)
@@ -2560,7 +2560,7 @@ STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk
 **Call shape [`stbi_info2_from_callbacks`](../image.lm2#L75114):**
 
 ```lm2
-image\stb\stbi_info2_from_callbacks(input_clbk input_user)
+image.stb\stbi_info2_from_callbacks(input_clbk input_user)
 ```
 
 **Implementation in header:** [stb_image.h:7542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7542) · [LMX adapter: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75107)
@@ -2590,7 +2590,7 @@ STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 **Call shape [`stbi_info2_from_file`](../image.lm2#L76094):**
 
 ```lm2
-image\stb\stbi_info2_from_file(input_f)
+image.stb\stbi_info2_from_file(input_f)
 ```
 
 **Implementation in header:** [stb_image.h:7484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7484) · [LMX adapter: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76089)
@@ -2621,7 +2621,7 @@ STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len 
 **Call shape [`stbi_info2_from_memory`](../image.lm2#L75211):**
 
 ```lm2
-image\stb\stbi_info2_from_memory(input_buffer input_len)
+image.stb\stbi_info2_from_memory(input_buffer input_len)
 ```
 
 **Implementation in header:** [stb_image.h:7535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7535) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75204)
@@ -2655,7 +2655,7 @@ STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * u
 **Call shape [`stbi_info_from_callbacks`](../image.lm2#L75130):**
 
 ```lm2
-image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
+image.stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
 ```
 
 **Implementation in header:** [stb_image.h:7525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7525) · [LMX adapter: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75119)
@@ -2688,7 +2688,7 @@ STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 **Call shape [`stbi_info_from_file`](../image.lm2#L74481):**
 
 ```lm2
-image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
+image.stb\stbi_info_from_file(input_f input_x input_y input_comp)
 ```
 
 **Implementation in header:** [stb_image.h:7459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7459) · [LMX adapter: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74472)
@@ -2724,7 +2724,7 @@ STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x ,
 **Call shape [`stbi_info_from_memory`](../image.lm2#L75228):**
 
 ```lm2
-image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
+image.stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
 ```
 
 **Implementation in header:** [stb_image.h:7518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7518) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75216)
@@ -2754,7 +2754,7 @@ STBIDEF int stbi_is_16_bit ( char const * filename )
 **Call shape [`stbi_is_16_bit`](../image.lm2#L73872):**
 
 ```lm2
-image\stb\stbi_is_16_bit(input_filename)
+image.stb\stbi_is_16_bit(input_filename)
 ```
 
 **Implementation in header:** [stb_image.h:7495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7495) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73867)
@@ -2785,7 +2785,7 @@ STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , voi
 **Call shape [`stbi_is_16_bit_from_callbacks`](../image.lm2#L75097):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
+image.stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 ```
 
 **Implementation in header:** [stb_image.h:7558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7558) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75090)
@@ -2815,7 +2815,7 @@ STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 **Call shape [`stbi_is_16_bit_from_file`](../image.lm2#L76080):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_file(input_f)
+image.stb\stbi_is_16_bit_from_file(input_f)
 ```
 
 **Implementation in header:** [stb_image.h:7505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7505) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76075)
@@ -2846,7 +2846,7 @@ STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 **Call shape [`stbi_is_16_bit_from_memory`](../image.lm2#L75194):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
+image.stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 ```
 
 **Implementation in header:** [stb_image.h:7549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7549) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75187)
@@ -2876,7 +2876,7 @@ STBIDEF int stbi_is_hdr ( char const * filename )
 **Call shape [`stbi_is_hdr`](../image.lm2#L73877):**
 
 ```lm2
-image\stb\stbi_is_hdr(input_filename)
+image.stb\stbi_is_hdr(input_filename)
 ```
 
 <a id="worked-capi_5957a98128561320"></a>
@@ -2885,7 +2885,7 @@ image\stb\stbi_is_hdr(input_filename)
 Record the answer from `stbi_is_hdr` and count true results.
 
 ```lm2
-int: matches := 0, flag := image\stb\stbi_is_hdr(filename)
+int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
@@ -2920,7 +2920,7 @@ STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void *
 **Call shape [`stbi_is_hdr_from_callbacks`](../image.lm2#L75103):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
+image.stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 ```
 
 **Implementation in header:** [stb_image.h:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1619) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75090)
@@ -2950,7 +2950,7 @@ STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 **Call shape [`stbi_is_hdr_from_file`](../image.lm2#L76085):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_file(input_f)
+image.stb\stbi_is_hdr_from_file(input_f)
 ```
 
 **Implementation in header:** [stb_image.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1603) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76075)
@@ -2981,7 +2981,7 @@ STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 **Call shape [`stbi_is_hdr_from_memory`](../image.lm2#L75200):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
+image.stb\stbi_is_hdr_from_memory(input_buffer input_len)
 ```
 
 **Implementation in header:** [stb_image.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1578) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75187)
@@ -3009,7 +3009,7 @@ STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 **Call shape [`stbi_ldr_to_hdr_gamma`](../image.lm2#L73900):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
+image.stb\stbi_ldr_to_hdr_gamma(input_gamma)
 ```
 
 **Implementation in header:** [stb_image.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1638) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73891)
@@ -3037,7 +3037,7 @@ STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 **Call shape [`stbi_ldr_to_hdr_scale`](../image.lm2#L73913):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_scale(input_scale)
+image.stb\stbi_ldr_to_hdr_scale(input_scale)
 ```
 
 **Implementation in header:** [stb_image.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1639) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73904)
@@ -3071,7 +3071,7 @@ STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * 
 **Call shape [`stbi_load`](../image.lm2#L74345):**
 
 ```lm2
-image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1424) · [LMX adapter: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74334)
@@ -3105,7 +3105,7 @@ STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int
 **Call shape [`stbi_load_16`](../image.lm2#L74360):**
 
 ```lm2
-image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1454) · [LMX adapter: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74349)
@@ -3140,7 +3140,7 @@ STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk ,
 **Call shape [`stbi_load_16_from_callbacks`](../image.lm2#L75182):**
 
 ```lm2
-image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1474) · [LMX adapter: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75169)
@@ -3177,7 +3177,7 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 **Call shape [`stbi_load_16_from_memory`](../image.lm2#L75283):**
 
 ```lm2
-image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3219,7 +3219,7 @@ STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , vo
 **Call shape [`stbi_load_from_callbacks`](../image.lm2#L75165):**
 
 ```lm2
-image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1491) · [LMX adapter: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75152)
@@ -3253,7 +3253,7 @@ STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * cha
 **Call shape [`stbi_load_from_file`](../image.lm2#L74512):**
 
 ```lm2
-image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1434) · [LMX adapter: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74501)
@@ -3287,7 +3287,7 @@ STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * 
 **Call shape [`stbi_load_from_file_16`](../image.lm2#L74527):**
 
 ```lm2
-image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1444) · [LMX adapter: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74516)
@@ -3324,7 +3324,7 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 **Call shape [`stbi_load_from_memory`](../image.lm2#L75265):**
 
 ```lm2
-image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3370,7 +3370,7 @@ STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len ,
 **Call shape [`stbi_load_gif_from_memory`](../image.lm2#L75305):**
 
 ```lm2
-image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
+image.stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
 ```
 
 **Implementation in header:** [stb_image.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1502) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75288)
@@ -3404,7 +3404,7 @@ STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * c
 **Call shape [`stbi_loadf`](../image.lm2#L74330):**
 
 ```lm2
-image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1551) · [LMX adapter: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74319)
@@ -3439,7 +3439,7 @@ STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , voi
 **Call shape [`stbi_loadf_from_callbacks`](../image.lm2#L75148):**
 
 ```lm2
-image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1540) · [LMX adapter: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75135)
@@ -3473,7 +3473,7 @@ STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * chan
 **Call shape [`stbi_loadf_from_file`](../image.lm2#L74497):**
 
 ```lm2
-image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 **Implementation in header:** [stb_image.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1561) · [LMX adapter: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74486)
@@ -3510,7 +3510,7 @@ STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int 
 **Call shape [`stbi_loadf_from_memory`](../image.lm2#L75247):**
 
 ```lm2
-image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3547,7 +3547,7 @@ STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 **Call shape [`stbi_set_flip_vertically_on_load`](../image.lm2#L73937):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
+image.stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 ```
 
 **Implementation in header:** [stb_image.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1179) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
@@ -3575,7 +3575,7 @@ STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_f
 **Call shape [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L73942):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
+image.stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
 ```
 
 **Implementation in header:** [stb_image.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1189) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73932)
@@ -3605,7 +3605,7 @@ STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremulti
 **Call shape [`stbi_set_unpremultiply_on_load`](../image.lm2#L73953):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
+image.stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
 ```
 
 **Implementation in header:** [stb_image.h:5077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5077) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
@@ -3635,7 +3635,7 @@ STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unp
 **Call shape [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L73962):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
+image.stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
 ```
 
 **Implementation in header:** [stb_image.h:5094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5094) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73946)
@@ -3669,7 +3669,7 @@ STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp ,
 **Call shape [`stbi_write_bmp`](../image.lm2#L74141):**
 
 ```lm2
-image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-624) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74130)
@@ -3704,7 +3704,7 @@ STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , in
 **Call shape [`stbi_write_bmp_strided`](../image.lm2#L74186):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-613) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74173)
@@ -3740,7 +3740,7 @@ STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * co
 **Call shape [`stbi_write_bmp_strided_to_func`](../image.lm2#L75411):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-599) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75396)
@@ -3775,7 +3775,7 @@ STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , 
 **Call shape [`stbi_write_bmp_to_func`](../image.lm2#L75361):**
 
 ```lm2
-image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-607) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75348)
@@ -3809,7 +3809,7 @@ STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp ,
 **Call shape [`stbi_write_hdr`](../image.lm2#L74107):**
 
 ```lm2
-image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-972) · [LMX adapter: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74096)
@@ -3844,7 +3844,7 @@ STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , in
 **Call shape [`stbi_write_hdr_strided`](../image.lm2#L74125):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-961) · [LMX adapter: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74112)
@@ -3880,7 +3880,7 @@ STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * co
 **Call shape [`stbi_write_hdr_strided_to_func`](../image.lm2#L75343):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-946) · [LMX adapter: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75328)
@@ -3915,7 +3915,7 @@ STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , 
 **Call shape [`stbi_write_hdr_to_func`](../image.lm2#L75323):**
 
 ```lm2
-image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-954) · [LMX adapter: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75310)
@@ -3950,7 +3950,7 @@ STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp ,
 **Call shape [`stbi_write_jpg`](../image.lm2#L74168):**
 
 ```lm2
-image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
+image.stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
 ```
 
 **Implementation in header:** [stb_image_write.h:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1825) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74155)
@@ -3986,7 +3986,7 @@ STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , in
 **Call shape [`stbi_write_jpg_strided`](../image.lm2#L74226):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
+image.stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 **Implementation in header:** [stb_image_write.h:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1814) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74211)
@@ -4023,7 +4023,7 @@ STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * co
 **Call shape [`stbi_write_jpg_strided_to_func`](../image.lm2#L75455):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
+image.stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 **Implementation in header:** [stb_image_write.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1800) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75438)
@@ -4059,7 +4059,7 @@ STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , 
 **Call shape [`stbi_write_jpg_to_func`](../image.lm2#L75391):**
 
 ```lm2
-image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
+image.stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
 ```
 
 **Implementation in header:** [stb_image_write.h:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1808) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75376)
@@ -4094,7 +4094,7 @@ STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp ,
 **Call shape [`stbi_write_png`](../image.lm2#L74196):**
 
 ```lm2
-image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1403) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74173)
@@ -4130,7 +4130,7 @@ STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , 
 **Call shape [`stbi_write_png_to_func`](../image.lm2#L75422):**
 
 ```lm2
-image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-1419) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75396)
@@ -4164,7 +4164,7 @@ STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp ,
 **Call shape [`stbi_write_tga`](../image.lm2#L74150):**
 
 ```lm2
-image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-737) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74130)
@@ -4199,7 +4199,7 @@ STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , in
 **Call shape [`stbi_write_tga_strided`](../image.lm2#L74206):**
 
 ```lm2
-image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-726) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74173)
@@ -4235,7 +4235,7 @@ STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * co
 **Call shape [`stbi_write_tga_strided_to_func`](../image.lm2#L75433):**
 
 ```lm2
-image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_write.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-712) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75396)
@@ -4270,7 +4270,7 @@ STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , 
 **Call shape [`stbi_write_tga_to_func`](../image.lm2#L75371):**
 
 ```lm2
-image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 **Implementation in header:** [stb_image_write.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=en#line-720) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75348)
@@ -4303,7 +4303,7 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 **Call shape [`stbi_zlib_decode_buffer`](../image.lm2#L74862):**
 
 ```lm2
-image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+image.stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Source: [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851) · [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851)
@@ -4333,7 +4333,7 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 **Call shape [`stbi_zlib_decode_malloc`](../image.lm2#L74273):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
+image.stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```
 
 Source: [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264) · [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264)
@@ -4366,7 +4366,7 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len
 **Call shape [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L74242):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
+image.stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
 ```
 
 <a id="worked-capi_ea955e0063a4c42e"></a>
@@ -4375,7 +4375,7 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 Save the address returned by `stbi_zlib_decode_malloc_guesssize` and check it before accessing the data.
 
 ```lm2
-address :@char image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+address :@char image.stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
 hasAddress :int (address != 0)
 ```
 
@@ -4412,7 +4412,7 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffe
 **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L74259):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
+image.stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
 ```
 
 **Implementation in header:** [stb_image.h:4621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4621) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74247)
@@ -4445,7 +4445,7 @@ STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const
 **Call shape [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L74870):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+image.stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 **Implementation in header:** [stb_image.h:4664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4664) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74851)
@@ -4477,7 +4477,7 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 **Call shape [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L74280):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
+image.stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```
 
 Source: [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264) · [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74264)
@@ -4507,7 +4507,7 @@ STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 **Call shape [`stbir_build_samplers`](../image.lm2#L76105):**
 
 ```lm2
-image\stb\stbir_build_samplers(input_resize)
+image.stb\stbir_build_samplers(input_resize)
 ```
 
 <a id="worked-capi_3af6b0963c29cc16"></a>
@@ -4516,7 +4516,7 @@ image\stb\stbir_build_samplers(input_resize)
 Compare the result of `stbir_build_samplers` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\stb\stbir_build_samplers(resize), matches := observed = expected
+int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4565,7 +4565,7 @@ STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_
 **Call shape [`stbir_build_samplers_with_splits`](../image.lm2#L74659):**
 
 ```lm2
-image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
+image.stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
 
 <details>
@@ -4606,7 +4606,7 @@ STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 **Call shape [`stbir_free_samplers`](../image.lm2#L76119):**
 
 ```lm2
-image\stb\stbir_free_samplers(input_resize)
+image.stb\stbir_free_samplers(input_resize)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9993) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76114)
@@ -4649,7 +4649,7 @@ STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int inp
 **Call shape [`stbir_resize`](../image.lm2#L74453):**
 
 ```lm2
-image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
+image.stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10186) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74427)
@@ -4680,7 +4680,7 @@ STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , 
 **Call shape [`stbir_resize_build_profile_info`](../image.lm2#L74566):**
 
 ```lm2
-image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
+image.stb\stbir_resize_build_profile_info(input_out_info input_resize)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10198) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
@@ -4710,7 +4710,7 @@ STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 **Call shape [`stbir_resize_extended`](../image.lm2#L76110):**
 
 ```lm2
-image\stb\stbir_resize_extended(input_resize)
+image.stb\stbir_resize_extended(input_resize)
 ```
 
 <a id="worked-capi_e256e4651278c9a2"></a>
@@ -4719,7 +4719,7 @@ image\stb\stbir_resize_extended(input_resize)
 Compare the result of `stbir_resize_extended` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\stb\stbir_resize_extended(resize), matches := observed = expected
+int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4752,7 +4752,7 @@ STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info
 **Call shape [`stbir_resize_extended_profile_info`](../image.lm2#L74573):**
 
 ```lm2
-image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
+image.stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10250) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74559)
@@ -4786,7 +4786,7 @@ STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_sta
 **Call shape [`stbir_resize_extended_split`](../image.lm2#L74674):**
 
 ```lm2
-image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
+image.stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
 ```
 
 <details>
@@ -4837,7 +4837,7 @@ STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int in
 **Call shape [`stbir_resize_float_linear`](../image.lm2#L74384):**
 
 ```lm2
-image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10176) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74365)
@@ -4877,7 +4877,7 @@ STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pix
 **Call shape [`stbir_resize_init`](../image.lm2#L74616):**
 
 ```lm2
-image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
+image.stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
 
 <details>
@@ -4917,7 +4917,7 @@ STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , 
 **Call shape [`stbir_resize_split_profile_info`](../image.lm2#L74588):**
 
 ```lm2
-image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
+image.stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10212) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74578)
@@ -4955,7 +4955,7 @@ STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input
 **Call shape [`stbir_resize_uint8_linear`](../image.lm2#L74408):**
 
 ```lm2
-image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:10157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10157) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74389)
@@ -4995,7 +4995,7 @@ STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_p
 **Call shape [`stbir_resize_uint8_srgb`](../image.lm2#L74422):**
 
 ```lm2
-image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 <details>
@@ -5035,7 +5035,7 @@ STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input
 **Call shape [`stbir_set_buffer_ptrs`](../image.lm2#L74633):**
 
 ```lm2
-image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
+image.stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9777) · [LMX adapter: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74621)
@@ -5065,7 +5065,7 @@ STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input
 **Call shape [`stbir_set_datatypes`](../image.lm2#L74776):**
 
 ```lm2
-image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
+image.stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9750) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74769)
@@ -5097,7 +5097,7 @@ STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal
 **Call shape [`stbir_set_edgemodes`](../image.lm2#L74789):**
 
 ```lm2
-image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
+image.stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9788) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74781)
@@ -5133,7 +5133,7 @@ STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_
 **Call shape [`stbir_set_filter_callbacks`](../image.lm2#L74751):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
+image.stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9824) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74736)
@@ -5169,7 +5169,7 @@ STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__ker
 **Call shape [`stbir_set_filter_callbacks_new`](../image.lm2#L74731):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
+image.stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9804) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74714)
@@ -5201,7 +5201,7 @@ STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal
 **Call shape [`stbir_set_filters`](../image.lm2#L74802):**
 
 ```lm2
-image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
+image.stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9796) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74794)
@@ -5235,7 +5235,7 @@ STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , s
 **Call shape [`stbir_set_input_subrect`](../image.lm2#L74830):**
 
 ```lm2
-image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
+image.stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9856) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74820)
@@ -5266,7 +5266,7 @@ STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize ,
 **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L74645):**
 
 ```lm2
-image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
+image.stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9849) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74638)
@@ -5300,7 +5300,7 @@ STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx ,
 **Call shape [`stbir_set_output_pixel_subrect`](../image.lm2#L74689):**
 
 ```lm2
-image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+image.stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9876) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
@@ -5330,7 +5330,7 @@ STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_ca
 **Call shape [`stbir_set_pixel_callbacks`](../image.lm2#L74764):**
 
 ```lm2
-image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
+image.stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9758) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74756)
@@ -5362,7 +5362,7 @@ STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layou
 **Call shape [`stbir_set_pixel_layouts`](../image.lm2#L74815):**
 
 ```lm2
-image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
+image.stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9840) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74807)
@@ -5396,7 +5396,7 @@ STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int su
 **Call shape [`stbir_set_pixel_subrect`](../image.lm2#L74698):**
 
 ```lm2
-image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+image.stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9891) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74679)
@@ -5425,7 +5425,7 @@ STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 **Call shape [`stbir_set_user_data`](../image.lm2#L74709):**
 
 ```lm2
-image\stb\stbir_set_user_data(input_resize input_user_data)
+image.stb\stbir_set_user_data(input_resize input_user_data)
 ```
 
 **Implementation in header:** [stb_image_resize2.h:9770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9770) · [LMX adapter: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74703)
@@ -5457,7 +5457,7 @@ STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , co
 **Call shape [`stbiw_convert_wchar_to_utf8`](../image.lm2#L74891):**
 
 ```lm2
-image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+image.stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 <a id="worked-capi_75c40c0af4d9dd45"></a>
@@ -5467,7 +5467,7 @@ Compare the result of `stbiw_convert_wchar_to_utf8` with a reference value `expe
 
 ```lm2
 int:
-    observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+    observed := image.stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
     matches := observed = expected
 ```
 
@@ -5502,7 +5502,7 @@ STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int hei
 **Call shape [`stbrp_init_target`](../image.lm2#L75496):**
 
 ```lm2
-image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
+image.stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
 ```
 
 **Implementation in header — source variants:** [stb_rect_pack.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-262) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485) · [stb_truetype.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4032) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75485)
@@ -5536,7 +5536,7 @@ STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , 
 **Call shape [`stbrp_pack_rects`](../image.lm2#L75511):**
 
 ```lm2
-image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
+image.stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 ```
 
 **Implementation in header — source variants:** [stb_rect_pack.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-547) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501) · [stb_truetype.h:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4043) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75501)
@@ -5557,9 +5557,9 @@ include: "../bindings/image.lm2"
 StbPackAtlas:
     return: int
     run:
-        context :image\stb\stbrp_context
-        nodes :[8]image\stb\stbrp_node
-        items :[4]image\stb\stbrp_rect
+        context :image.stb\stbrp_context
+        nodes :[8]image.stb\stbrp_node
+        items :[4]image.stb\stbrp_rect
         i :int 0
         while: i < 4
             items[i]\id := i
@@ -5569,8 +5569,8 @@ StbPackAtlas:
                 items[i]\w := 8
                 items[i]\h := 2
             i += 1
-        image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-        if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+        image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+        if: image.stbrp_pack_rects(@context @items[0] 4) != 1
             return: 1
         i := 0
         while: i < 4
@@ -5613,7 +5613,7 @@ STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allo
 **Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L75468):**
 
 ```lm2
-image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
+image.stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 ```
 
 <details>
@@ -5665,7 +5665,7 @@ STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 **Call shape [`stbrp_setup_heuristic`](../image.lm2#L75480):**
 
 ```lm2
-image\stb\stbrp_setup_heuristic(input_context input_heuristic)
+image.stb\stbrp_setup_heuristic(input_context input_heuristic)
 ```
 
 <a id="worked-capi_00aefcbf38860088"></a>
@@ -5675,7 +5675,7 @@ Call `stbrp_setup_heuristic` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    image\stb\stbrp_setup_heuristic(context heuristic)
+    image.stb\stbrp_setup_heuristic(context heuristic)
     settingsChanged := 0
 ```
 
@@ -5707,7 +5707,7 @@ extern void stbsp_set_separators ( char comma , char period )
 **Call shape [`stbsp_set_separators`](../text.lm2#L9270):**
 
 ```lm2
-text\stb\stbsp_set_separators(input_comma input_period)
+text.stb\stbsp_set_separators(input_comma input_period)
 ```
 
 **Implementation in header:** [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-274) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9265)
@@ -5801,7 +5801,7 @@ extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list
 **Call shape [`stbsp_vsnprintf`](../text.lm2#L9318):**
 
 ```lm2
-text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
+text.stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 ```
 
 **Implementation in header:** [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-1430) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307)
@@ -5833,7 +5833,7 @@ extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 **Call shape [`stbsp_vsprintf`](../text.lm2#L9302):**
 
 ```lm2
-text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
+text.stb\stbsp_vsprintf(input_buf input_fmt input_va)
 ```
 
 **Implementation in header:** [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-1472) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9293)
@@ -5867,7 +5867,7 @@ extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * 
 **Call shape [`stbsp_vsprintfcb`](../text.lm2#L9288):**
 
 ```lm2
-text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
+text.stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
 ```
 
 **Implementation in header:** [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-349) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9275)
@@ -5896,7 +5896,7 @@ extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 **Call shape [`stbte_action`](../image.lm2#L75540):**
 
 ```lm2
-image\stb\stbte_action(input_tm input_act)
+image.stb\stbte_action(input_tm input_act)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:4083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4083) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75534)
@@ -5926,7 +5926,7 @@ extern void stbte_clear_map ( stbte_tilemap * tm )
 **Call shape [`stbte_clear_map`](../image.lm2#L76191):**
 
 ```lm2
-image\stb\stbte_clear_map(input_tm)
+image.stb\stbte_clear_map(input_tm)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1213) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76186)
@@ -5963,7 +5963,7 @@ extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers
 **Call shape [`stbte_create_map`](../image.lm2#L73995):**
 
 ```lm2
-image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
+image.stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
 
 <details>
@@ -6003,7 +6003,7 @@ extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigne
 **Call shape [`stbte_define_tile`](../image.lm2#L75773):**
 
 ```lm2
-image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
+image.stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
 
 <details>
@@ -6040,7 +6040,7 @@ extern void stbte_draw ( stbte_tilemap * tm )
 **Call shape [`stbte_draw`](../image.lm2#L76197):**
 
 ```lm2
-image\stb\stbte_draw(input_tm)
+image.stb\stbte_draw(input_tm)
 ```
 
 <details>
@@ -6081,7 +6081,7 @@ extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_
 **Call shape [`stbte_get_dimensions`](../image.lm2#L75742):**
 
 ```lm2
-image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
+image.stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```
 
 <details>
@@ -6127,7 +6127,7 @@ extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , 
 **Call shape [`stbte_get_link`](../image.lm2#L75729):**
 
 ```lm2
-image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
+image.stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1157) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75717)
@@ -6161,7 +6161,7 @@ extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 **Call shape [`stbte_get_properties`](../image.lm2#L75594):**
 
 ```lm2
-image\stb\stbte_get_properties(input_tm input_x input_y)
+image.stb\stbte_get_properties(input_tm input_x input_y)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1149) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75584)
@@ -6195,7 +6195,7 @@ extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 **Call shape [`stbte_get_tile`](../image.lm2#L75607):**
 
 ```lm2
-image\stb\stbte_get_tile(input_tm input_x input_y)
+image.stb\stbte_get_tile(input_tm input_x input_y)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1141) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75598)
@@ -6229,7 +6229,7 @@ extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right 
 **Call shape [`stbte_mouse_button`](../image.lm2#L75695):**
 
 ```lm2
-image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
+image.stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4067) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75684)
@@ -6263,7 +6263,7 @@ extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted 
 **Call shape [`stbte_mouse_move`](../image.lm2#L75679):**
 
 ```lm2
-image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
+image.stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4059) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75669)
@@ -6298,7 +6298,7 @@ extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , floa
 **Call shape [`stbte_mouse_sdl`](../image.lm2#L75529):**
 
 ```lm2
-image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
+image.stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
 
 <details>
@@ -6339,7 +6339,7 @@ extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll
 **Call shape [`stbte_mouse_wheel`](../image.lm2#L75620):**
 
 ```lm2
-image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
+image.stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4078) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75612)
@@ -6370,7 +6370,7 @@ extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 **Call shape [`stbte_set_background_tile`](../image.lm2#L75754):**
 
 ```lm2
-image\stb\stbte_set_background_tile(input_tm input_id)
+image.stb\stbte_set_background_tile(input_tm input_id)
 ```
 
 <details>
@@ -6411,7 +6411,7 @@ extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 **Call shape [`stbte_set_dimensions`](../image.lm2#L75580):**
 
 ```lm2
-image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
+image.stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1203) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75571)
@@ -6444,7 +6444,7 @@ extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 **Call shape [`stbte_set_display`](../image.lm2#L74059):**
 
 ```lm2
-image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
+image.stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1094) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74048)
@@ -6476,7 +6476,7 @@ extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * 
 **Call shape [`stbte_set_layername`](../image.lm2#L75566):**
 
 ```lm2
-image\stb\stbte_set_layername(input_tm input_layer input_layername)
+image.stb\stbte_set_layername(input_tm input_layer input_layername)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1123) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75556)
@@ -6510,7 +6510,7 @@ extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , in
 **Call shape [`stbte_set_link`](../image.lm2#L75665):**
 
 ```lm2
-image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
+image.stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1190) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75655)
@@ -6544,7 +6544,7 @@ extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , fl
 **Call shape [`stbte_set_property`](../image.lm2#L75636):**
 
 ```lm2
-image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
+image.stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1174) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75625)
@@ -6575,7 +6575,7 @@ extern void stbte_set_sidewidths ( int left , int right )
 **Call shape [`stbte_set_sidewidths`](../image.lm2#L73980):**
 
 ```lm2
-image\stb\stbte_set_sidewidths(input_left input_right)
+image.stb\stbte_set_sidewidths(input_left input_right)
 ```
 
 <a id="worked-capi_eeac7db476c9d225"></a>
@@ -6585,7 +6585,7 @@ Call `stbte_set_sidewidths` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    image\stb\stbte_set_sidewidths(left right)
+    image.stb\stbte_set_sidewidths(left right)
     settingsChanged := 0
 ```
 
@@ -6622,7 +6622,7 @@ extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing
 **Call shape [`stbte_set_spacing`](../image.lm2#L75651):**
 
 ```lm2
-image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
+image.stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1080) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75641)
@@ -6656,7 +6656,7 @@ extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , si
 **Call shape [`stbte_set_tile`](../image.lm2#L75712):**
 
 ```lm2
-image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
+image.stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1230) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75700)
@@ -6685,7 +6685,7 @@ extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_f
 **Call shape [`stbte_tick`](../image.lm2#L75551):**
 
 ```lm2
-image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
+image.stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 ```
 
 **Implementation in header:** [stb_tilemap_editor.h:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4106) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75545)
@@ -6723,7 +6723,7 @@ STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , f
 **Call shape [`stbtt_BakeFontBitmap`](../text.lm2#L1779):**
 
 ```lm2
-text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
+text.font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
 ```
 
 **Implementation in header:** [stb_truetype.h:5179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5179) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1761)
@@ -6756,7 +6756,7 @@ STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , 
 **Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1705):**
 
 ```lm2
-text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
+text.font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
 ```
 
 **Implementation in header:** [stb_truetype.h:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5206) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1694)
@@ -6789,7 +6789,7 @@ STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_c
 **Call shape [`stbtt_FindGlyphIndex`](../text.lm2#L2007):**
 
 ```lm2
-text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
+text.font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
 
 <details>
@@ -6832,7 +6832,7 @@ STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const ch
 **Call shape [`stbtt_FindMatchingFont`](../text.lm2#L1723):**
 
 ```lm2
-text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
+text.font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 ```
 
 <details>
@@ -6927,7 +6927,7 @@ STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int g
 **Call shape [`stbtt_FindSVGDoc`](../text.lm2#L1981):**
 
 ```lm2
-text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
+text.font\stb\stbtt_FindSVGDoc(input_info input_gl)
 ```
 
 **Implementation in header:** [stb_truetype.h:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2790) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1973)
@@ -6958,7 +6958,7 @@ STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
 **Call shape [`stbtt_FreeBitmap`](../text.lm2#L2730):**
 
 ```lm2
-text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
+text.font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
 
 <details>
@@ -6996,7 +6996,7 @@ STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 **Call shape [`stbtt_FreeSDF`](../text.lm2#L2736):**
 
 ```lm2
-text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
+text.font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 ```
 
 **Implementation in header:** [stb_truetype.h:4889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4889) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2723)
@@ -7027,7 +7027,7 @@ STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * ve
 **Call shape [`stbtt_FreeShape`](../text.lm2#L2383):**
 
 ```lm2
-text\font\stb\stbtt_FreeShape(input_info input_vertices)
+text.font\stb\stbtt_FreeShape(input_info input_vertices)
 ```
 
 <details>
@@ -7074,7 +7074,7 @@ STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , 
 **Call shape [`stbtt_GetBakedQuad`](../text.lm2#L1800):**
 
 ```lm2
-text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
+text.font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
 ```
 
 **Implementation in header:** [stb_truetype.h:3974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3974) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1784)
@@ -7113,7 +7113,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info
 **Call shape [`stbtt_GetCodepointBitmap`](../text.lm2#L1900):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 **Implementation in header:** [stb_truetype.h:3912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3912) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1884)
@@ -7150,7 +7150,7 @@ STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int c
 **Call shape [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2098):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 **Implementation in header:** [stb_truetype.h:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2862) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2083)
@@ -7189,7 +7189,7 @@ STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font
 **Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2058):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 **Implementation in header:** [stb_truetype.h:2857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2857) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2039)
@@ -7230,7 +7230,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinf
 **Call shape [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1858):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 <details>
@@ -7274,7 +7274,7 @@ STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoin
 **Call shape [`stbtt_GetCodepointBox`](../text.lm2#L2204):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
 ```
 
 **Implementation in header:** [stb_truetype.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1687) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2191)
@@ -7307,7 +7307,7 @@ STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int co
 **Call shape [`stbtt_GetCodepointHMetrics`](../text.lm2#L2159):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
+text.font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
 
 <details>
@@ -7348,7 +7348,7 @@ STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int 
 **Call shape [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2132):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
+text.font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 ```
 
 **Implementation in header:** [stb_truetype.h:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2707) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2121)
@@ -7387,7 +7387,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , 
 **Call shape [`stbtt_GetCodepointSDF`](../text.lm2#L1944):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 **Implementation in header:** [stb_truetype.h:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4884) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1925)
@@ -7419,7 +7419,7 @@ STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_
 **Call shape [`stbtt_GetCodepointSVG`](../text.lm2#L2034):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
+text.font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
 ```
 
 **Implementation in header:** [stb_truetype.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2824) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2025)
@@ -7453,7 +7453,7 @@ STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicod
 **Call shape [`stbtt_GetCodepointShape`](../text.lm2#L2248):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
+text.font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
 ```
 
 **Implementation in header:** [stb_truetype.h:1635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1635) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2238)
@@ -7487,7 +7487,7 @@ STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0
 **Call shape [`stbtt_GetFontBoundingBox`](../text.lm2#L2357):**
 
 ```lm2
-text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
 
 <details>
@@ -7527,7 +7527,7 @@ STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertT
 **Call shape [`stbtt_GetFontHMetrics`](../text.lm2#L2341):**
 
 ```lm2
-text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
+text.font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
 ```
 
 **Implementation in header:** [stb_truetype.h:2731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2731) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2329)
@@ -7561,7 +7561,7 @@ STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * ou
 **Call shape [`stbtt_GetFontNameDefault`](../text.lm2#L2264):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
+text.font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
 
 <details>
@@ -7607,7 +7607,7 @@ STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , i
 **Call shape [`stbtt_GetFontNameString`](../text.lm2#L2283):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
+text.font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
 ```
 
 **Implementation in header:** [stb_truetype.h:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4946) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2269)
@@ -7640,7 +7640,7 @@ STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int ind
 **Call shape [`stbtt_GetFontOffsetForIndex`](../text.lm2#L1739):**
 
 ```lm2
-text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
+text.font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 ```
 
 **Implementation in header:** [stb_truetype.h:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5186) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1728)
@@ -7674,7 +7674,7 @@ STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int 
 **Call shape [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2297):**
 
 ```lm2
-text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
+text.font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
 ```
 
 **Implementation in header:** [stb_truetype.h:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2757) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2288)
@@ -7707,7 +7707,7 @@ STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascen
 **Call shape [`stbtt_GetFontVMetrics`](../text.lm2#L2312):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
+text.font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
 ```
 
 **Implementation in header:** [stb_truetype.h:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2724) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2302)
@@ -7740,7 +7740,7 @@ STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typ
 **Call shape [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2325):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
+text.font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
 ```
 
 **Implementation in header:** [stb_truetype.h:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2738) · [LMX adapter: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2316)
@@ -7779,7 +7779,7 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , f
 **Call shape [`stbtt_GetGlyphBitmap`](../text.lm2#L1920):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 <details>
@@ -7822,7 +7822,7 @@ STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph
 **Call shape [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2116):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 **Implementation in header:** [stb_truetype.h:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2852) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2102)
@@ -7859,7 +7859,7 @@ STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , i
 **Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2078):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 **Implementation in header:** [stb_truetype.h:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2834) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2062)
@@ -7898,7 +7898,7 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * 
 **Call shape [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1879):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 **Implementation in header:** [stb_truetype.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3828) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1862)
@@ -7933,7 +7933,7 @@ STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index 
 **Call shape [`stbtt_GetGlyphBox`](../text.lm2#L2220):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
 ```
 
 **Implementation in header:** [stb_truetype.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1671) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2208)
@@ -7966,7 +7966,7 @@ STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_
 **Call shape [`stbtt_GetGlyphHMetrics`](../text.lm2#L2186):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
+text.font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
 ```
 
 **Implementation in header:** [stb_truetype.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2363) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2176)
@@ -7998,7 +7998,7 @@ STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyp
 **Call shape [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2144):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
+text.font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 ```
 
 **Implementation in header:** [stb_truetype.h:2694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2694) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2136)
@@ -8039,7 +8039,7 @@ STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , floa
 **Call shape [`stbtt_GetGlyphSDF`](../text.lm2#L1968):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 **Implementation in header:** [stb_truetype.h:4692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4692) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1948)
@@ -8071,7 +8071,7 @@ STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const c
 **Call shape [`stbtt_GetGlyphSVG`](../text.lm2#L2021):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
+text.font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 ```
 
 **Implementation in header:** [stb_truetype.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2807) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2012)
@@ -8103,7 +8103,7 @@ STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_inde
 **Call shape [`stbtt_GetGlyphShape`](../text.lm2#L2234):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
+text.font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 ```
 
 **Implementation in header:** [stb_truetype.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2355) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2225)
@@ -8134,7 +8134,7 @@ STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_
 **Call shape [`stbtt_GetGlyphVMetrics`](../text.lm2#L2172):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
+text.font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
 ```
 
 **Implementation in header:** [stb_truetype.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2375) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2163)
@@ -8166,7 +8166,7 @@ STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kernin
 **Call shape [`stbtt_GetKerningTable`](../text.lm2#L2371):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
+text.font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 ```
 
 **Implementation in header:** [stb_truetype.h:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2396) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2362)
@@ -8196,7 +8196,7 @@ STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 **Call shape [`stbtt_GetKerningTableLength`](../text.lm2#L2746):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTableLength(input_info)
+text.font\stb\stbtt_GetKerningTableLength(input_info)
 ```
 
 <a id="worked-capi_188da48024c3241a"></a>
@@ -8206,7 +8206,7 @@ Compare the result of `stbtt_GetKerningTableLength` with a threshold of 16, incl
 
 ```lm2
 int:
-    measured := text\font\stb\stbtt_GetKerningTableLength(info)
+    measured := text.font\stb\stbtt_GetKerningTableLength(info)
     atLeast16 := measured >= 16
 ```
 
@@ -8241,7 +8241,7 @@ STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
 **Call shape [`stbtt_GetNumberOfFonts`](../text.lm2#L1689):**
 
 ```lm2
-text\font\stb\stbtt_GetNumberOfFonts(input_data)
+text.font\stb\stbtt_GetNumberOfFonts(input_data)
 ```
 
 <a id="worked-capi_2b0769f198608214"></a>
@@ -8250,7 +8250,7 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 Compare the result of `stbtt_GetNumberOfFonts` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := text\font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
+int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -8296,7 +8296,7 @@ STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw 
 **Call shape [`stbtt_GetPackedQuad`](../text.lm2#L2549):**
 
 ```lm2
-text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
+text.font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
 ```
 
 **Implementation in header:** [stb_truetype.h:4480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4480) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2530)
@@ -8329,7 +8329,7 @@ STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , in
 **Call shape [`stbtt_GetScaledFontVMetrics`](../text.lm2#L1756):**
 
 ```lm2
-text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
+text.font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
 ```
 
 **Implementation in header:** [stb_truetype.h:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4467) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1744)
@@ -8361,7 +8361,7 @@ STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * dat
 **Call shape [`stbtt_InitFont`](../text.lm2#L2590):**
 
 ```lm2
-text\font\stb\stbtt_InitFont(input_info input_data input_offset)
+text.font\stb\stbtt_InitFont(input_info input_data input_offset)
 ```
 
 **Implementation in header:** [stb_truetype.h:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5196) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2581)
@@ -8392,7 +8392,7 @@ STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index
 **Call shape [`stbtt_IsGlyphEmpty`](../text.lm2#L1992):**
 
 ```lm2
-text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
+text.font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 ```
 
 **Implementation in header:** [stb_truetype.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1692) · [LMX adapter: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1985)
@@ -8429,7 +8429,7 @@ STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigne
 **Call shape [`stbtt_MakeCodepointBitmap`](../text.lm2#L2506):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
 ```
 
 **Implementation in header:** [stb_truetype.h:3917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3917) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2490)
@@ -8468,7 +8468,7 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info ,
 **Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2464):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
 ```
 
 **Implementation in header:** [stb_truetype.h:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3907) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2444)
@@ -8511,7 +8511,7 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo
 **Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L2439):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
 ```
 
 **Implementation in header:** [stb_truetype.h:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3902) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2415)
@@ -8546,7 +8546,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned ch
 **Call shape [`stbtt_MakeGlyphBitmap`](../text.lm2#L2525):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
 ```
 
 **Implementation in header:** [stb_truetype.h:3892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3892) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2510)
@@ -8583,7 +8583,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , uns
 **Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L2485):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
 ```
 
 **Implementation in header:** [stb_truetype.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3873) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2468)
@@ -8624,7 +8624,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * i
 **Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L2411):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
 ```
 
 **Implementation in header:** [stb_truetype.h:4299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4299) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2388)
@@ -8660,7 +8660,7 @@ STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixel
 **Call shape [`stbtt_PackBegin`](../text.lm2#L2703):**
 
 ```lm2
-text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
+text.font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
 ```
 
 **Implementation in header:** [stb_truetype.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4072) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2689)
@@ -8690,7 +8690,7 @@ STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 **Call shape [`stbtt_PackEnd`](../text.lm2#L2759):**
 
 ```lm2
-text\font\stb\stbtt_PackEnd(input_spc)
+text.font\stb\stbtt_PackEnd(input_spc)
 ```
 
 <a id="worked-capi_f5a045ed7289a027"></a>
@@ -8700,7 +8700,7 @@ Count calls to `stbtt_PackEnd` while processing the next item.
 
 ```lm2
 if: hasItem
-    text\font\stb\stbtt_PackEnd(spc)
+    text.font\stb\stbtt_PackEnd(spc)
     calls += 1
 ```
 
@@ -8748,7 +8748,7 @@ STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned ch
 **Call shape [`stbtt_PackFontRange`](../text.lm2#L2613):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
+text.font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
 ```
 
 **Implementation in header:** [stb_truetype.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4455) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2595)
@@ -8782,7 +8782,7 @@ STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned c
 **Call shape [`stbtt_PackFontRanges`](../text.lm2#L2631):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
+text.font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
 ```
 
 **Implementation in header:** [stb_truetype.h:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4419) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2618)
@@ -8816,7 +8816,7 @@ STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const
 **Call shape [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2662):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
+text.font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 **Implementation in header:** [stb_truetype.h:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4264) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2649)
@@ -8846,7 +8846,7 @@ STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_
 **Call shape [`stbtt_PackFontRangesPackRects`](../text.lm2#L2684):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
+text.font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
 ```
 
 **Implementation in header:** [stb_truetype.h:4414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4414) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2676)
@@ -8880,7 +8880,7 @@ STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , c
 **Call shape [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2671):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
+text.font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 **Implementation in header:** [stb_truetype.h:4323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4323) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2649)
@@ -8912,7 +8912,7 @@ STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned i
 **Call shape [`stbtt_PackSetOversampling`](../text.lm2#L2718):**
 
 ```lm2
-text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
+text.font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
 ```
 
 **Implementation in header:** [stb_truetype.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4110) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2708)
@@ -8943,7 +8943,7 @@ STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , i
 **Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2644):**
 
 ```lm2
-text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
+text.font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 ```
 
 <details>
@@ -9001,7 +9001,7 @@ STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixe
 **Call shape [`stbtt_Rasterize`](../text.lm2#L2576):**
 
 ```lm2
-text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
+text.font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
 ```
 
 **Implementation in header:** [stb_truetype.h:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3810) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2554)
@@ -9034,7 +9034,7 @@ STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , 
 **Call shape [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1814):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
+text.font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 ```
 
 **Implementation in header:** [stb_truetype.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2779) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1805)
@@ -9067,7 +9067,7 @@ STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float 
 **Call shape [`stbtt_ScaleForPixelHeight`](../text.lm2#L1823):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
+text.font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
 
 <details>
@@ -9109,7 +9109,7 @@ STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float p
 **Call shape [`stbtt_ScaleForPixelWidth`](../text.lm2#L1833):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
+text.font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 ```
 
 **Implementation in header:** [stb_truetype.h:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2773) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1805)
@@ -9142,7 +9142,7 @@ STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 
 **Call shape [`stbvox_get_bounds`](../image.lm2#L75787):**
 
 ```lm2
-image\stb\stbvox_get_bounds(input_mm input_bounds)
+image.stb\stbvox_get_bounds(input_mm input_bounds)
 ```
 
 <a id="worked-capi_cb83e165e06122e7"></a>
@@ -9152,7 +9152,7 @@ Count calls to `stbvox_get_bounds` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\stb\stbvox_get_bounds(mm bounds)
+    image.stb\stbvox_get_bounds(mm bounds)
     calls += 1
 ```
 
@@ -9187,7 +9187,7 @@ STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 **Call shape [`stbvox_get_buffer_count`](../image.lm2#L76210):**
 
 ```lm2
-image\stb\stbvox_get_buffer_count(input_mm)
+image.stb\stbvox_get_buffer_count(input_mm)
 ```
 
 <details>
@@ -9244,7 +9244,7 @@ STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot
 **Call shape [`stbvox_get_buffer_size_per_quad`](../image.lm2#L75845):**
 
 ```lm2
-image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
+image.stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 ```
 
 <a id="worked-capi_cad5b81aac518059"></a>
@@ -9254,11 +9254,11 @@ Collect the inputs of `stbvox_get_buffer_size_per_quad` in one method descriptio
 
 ```lm2
 ReadStbvoxGetBufferSizePerQuad:
-    mm :@image\stb\stbvox_mesh_maker
+    mm :@image.stb\stbvox_mesh_maker
     slot :int
-    return: image\stb\STBVXDEC_int
+    return: image.stb\STBVXDEC_int
     run:
-        return: image\stb\stbvox_get_buffer_size_per_quad(mm slot)
+        return: image.stb\stbvox_get_buffer_size_per_quad(mm slot)
 ```
 
 Calling `run` yields a `STBVXDEC_int` value that another method of the same input type can receive.
@@ -9290,7 +9290,7 @@ STBVXDEC char * stbvox_get_fragment_shader ( void )
 **Call shape [`stbvox_get_fragment_shader`](../image.lm2#L76022):**
 
 ```lm2
-image\stb\stbvox_get_fragment_shader()
+image.stb\stbvox_get_fragment_shader()
 ```
 
 **Implementation in header:** [stb_voxel_render.h:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1976) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76016)
@@ -9320,7 +9320,7 @@ STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 **Call shape [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L76029):**
 
 ```lm2
-image\stb\stbvox_get_fragment_shader_alpha_only()
+image.stb\stbvox_get_fragment_shader_alpha_only()
 ```
 
 **Implementation in header:** [stb_voxel_render.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1981) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76016)
@@ -9352,7 +9352,7 @@ STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_m
 **Call shape [`stbvox_get_input_description`](../image.lm2#L76248):**
 
 ```lm2
-image\stb\stbvox_get_input_description(input_mm)
+image.stb\stbvox_get_input_description(input_mm)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3577) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76241)
@@ -9385,7 +9385,7 @@ STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 **Call shape [`stbvox_get_quad_count`](../image.lm2#L75819):**
 
 ```lm2
-image\stb\stbvox_get_quad_count(input_mm input_mesh)
+image.stb\stbvox_get_quad_count(input_mm input_mesh)
 ```
 
 <details>
@@ -9432,7 +9432,7 @@ STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 
 **Call shape [`stbvox_get_transform`](../image.lm2#L75803):**
 
 ```lm2
-image\stb\stbvox_get_transform(input_mm input_transform)
+image.stb\stbvox_get_transform(input_mm input_transform)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3599) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75792)
@@ -9463,7 +9463,7 @@ STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform 
 **Call shape [`stbvox_get_uniform_info`](../image.lm2#L75928):**
 
 ```lm2
-image\stb\stbvox_get_uniform_info(input_info input_uniform)
+image.stb\stbvox_get_uniform_info(input_info input_uniform)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-2007) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75921)
@@ -9493,7 +9493,7 @@ STBVXDEC char * stbvox_get_vertex_shader ( void )
 **Call shape [`stbvox_get_vertex_shader`](../image.lm2#L76036):**
 
 ```lm2
-image\stb\stbvox_get_vertex_shader()
+image.stb\stbvox_get_vertex_shader()
 ```
 
 <details>
@@ -9534,7 +9534,7 @@ STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
 **Call shape [`stbvox_init_mesh_maker`](../image.lm2#L76228):**
 
 ```lm2
-image\stb\stbvox_init_mesh_maker(input_mm)
+image.stb\stbvox_init_mesh_maker(input_mm)
 ```
 
 <details>
@@ -9678,7 +9678,7 @@ STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 **Call shape [`stbvox_make_mesh`](../image.lm2#L76218):**
 
 ```lm2
-image\stb\stbvox_make_mesh(input_mm)
+image.stb\stbvox_make_mesh(input_mm)
 ```
 
 <details>
@@ -9740,7 +9740,7 @@ STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 **Call shape [`stbvox_reset_buffers`](../image.lm2#L76237):**
 
 ```lm2
-image\stb\stbvox_reset_buffers(input_mm)
+image.stb\stbvox_reset_buffers(input_mm)
 ```
 
 <details>
@@ -9783,7 +9783,7 @@ STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot ,
 **Call shape [`stbvox_set_buffer`](../image.lm2#L75916):**
 
 ```lm2
-image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
+image.stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3552) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75902)
@@ -9816,7 +9816,7 @@ STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 **Call shape [`stbvox_set_default_mesh`](../image.lm2#L75833):**
 
 ```lm2
-image\stb\stbvox_set_default_mesh(input_mm input_mesh)
+image.stb\stbvox_set_default_mesh(input_mm input_mesh)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:3567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3567) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75823)
@@ -9854,7 +9854,7 @@ STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 
 **Call shape [`stbvox_set_input_range`](../image.lm2#L75897):**
 
 ```lm2
-image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
+image.stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
 ```
 
 **Implementation in header:** [stb_voxel_render.h:3582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3582) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75883)
@@ -9888,7 +9888,7 @@ STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in
 **Call shape [`stbvox_set_input_stride`](../image.lm2#L75861):**
 
 ```lm2
-image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
+image.stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
 
 <details>
@@ -9930,7 +9930,7 @@ STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int
 **Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L75878):**
 
 ```lm2
-image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
+image.stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 ```
 
 <details>
@@ -9975,7 +9975,7 @@ char * strkey ( int n )
 **Call shape [`strkey`](../image.lm2#L74004):**
 
 ```lm2
-image\stb\strkey(input_n)
+image.stb\strkey(input_n)
 ```
 
 <a id="worked-capi_106a58ff7d7712fd"></a>
@@ -9984,7 +9984,7 @@ image\stb\strkey(input_n)
 Save the address returned by `strkey` and check it before accessing the data.
 
 ```lm2
-address :@char image\stb\strkey(n)
+address :@char image.stb\strkey(n)
 hasAddress :int (address != 0)
 ```
 

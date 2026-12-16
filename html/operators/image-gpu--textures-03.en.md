@@ -6,7 +6,7 @@ Textures, images and samplers — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -32,12 +32,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `desc`, `flags` | Texture/sampler description, storage usage and allowed access. |
 | `memory`, `offset` | External memory object with byte offset, or an existing native image/surface. |
 
-- [`image\gpu\glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L38749)
+- [`image.gpu\glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L38749)
 
   **Call shape [`glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L38749):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage1D(input_texture input_levels input_internalformat input_width)
+  image.gpu\sdl\glTextureStorage1D(input_texture input_levels input_internalformat input_width)
   ```
 
   Source: [SDL_opengl_glext.h:3064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3064) · [LMX adapter: image.lm2:38737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38737) · [glTexStorage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage1D.xml)
@@ -48,12 +48,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32320)
+- [`image.gpu\glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32320)
 
   **Call shape [`glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32320):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage1DEXT(input_texture input_target input_levels input_internalformat input_width)
+  image.gpu\sdl\glTextureStorage1DEXT(input_texture input_target input_levels input_internalformat input_width)
   ```
 
   Source: [SDL_opengl_glext.h:7596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7596) · [LMX adapter: image.lm2:32307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32307) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -64,12 +64,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L38793)
+- [`image.gpu\glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L38793)
 
   **Call shape [`glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L38793):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage2D(input_texture input_levels input_internalformat input_width input_height)
+  image.gpu\sdl\glTextureStorage2D(input_texture input_levels input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3065) · [LMX adapter: image.lm2:38780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38780) · [glTexStorage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage2D.xml)
@@ -80,12 +80,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32339)
+- [`image.gpu\glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32339)
 
   **Call shape [`glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32339):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage2DEXT(input_texture input_target input_levels input_internalformat input_width input_height)
+  image.gpu\sdl\glTextureStorage2DEXT(input_texture input_target input_levels input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7597) · [LMX adapter: image.lm2:32325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32325) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -96,12 +96,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38815)
+- [`image.gpu\glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38815)
 
   **Call shape [`glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38815):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage2DMultisample(input_texture input_samples input_internalformat input_width input_height input_fixedsamplelocations)
+  image.gpu\sdl\glTextureStorage2DMultisample(input_texture input_samples input_internalformat input_width input_height input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3067) · [LMX adapter: image.lm2:38798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38798) · [glTexStorage2DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage2DMultisample.xml)
@@ -112,12 +112,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32361)
+- [`image.gpu\glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32361)
 
   **Call shape [`glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32361):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage2DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
+  image.gpu\sdl\glTextureStorage2DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:7599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7599) · [LMX adapter: image.lm2:32344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32344) · [gl.xml:25456](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25456)
@@ -128,12 +128,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L38858)
+- [`image.gpu\glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L38858)
 
   **Call shape [`glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L38858):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage3D(input_texture input_levels input_internalformat input_width input_height input_depth)
+  image.gpu\sdl\glTextureStorage3D(input_texture input_levels input_internalformat input_width input_height input_depth)
   ```
 
   Source: [SDL_opengl_glext.h:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3066) · [LMX adapter: image.lm2:38844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38844) · [glTexStorage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3D.xml)
@@ -144,12 +144,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32381)
+- [`image.gpu\glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32381)
 
   **Call shape [`glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32381):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage3DEXT(input_texture input_target input_levels input_internalformat input_width input_height input_depth)
+  image.gpu\sdl\glTextureStorage3DEXT(input_texture input_target input_levels input_internalformat input_width input_height input_depth)
   ```
 
   Source: [SDL_opengl_glext.h:7598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7598) · [LMX adapter: image.lm2:32366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32366) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -160,12 +160,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38881)
+- [`image.gpu\glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38881)
 
   **Call shape [`glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L38881):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage3DMultisample(input_texture input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
+  image.gpu\sdl\glTextureStorage3DMultisample(input_texture input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:3068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3068) · [LMX adapter: image.lm2:38863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38863) · [glTexStorage3DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3DMultisample.xml)
@@ -176,12 +176,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32404)
+- [`image.gpu\glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32404)
 
   **Call shape [`glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L32404):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorage3DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
+  image.gpu\sdl\glTextureStorage3DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:7600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7600) · [LMX adapter: image.lm2:32386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32386) · [gl.xml:25495](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25495)
@@ -192,12 +192,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L38969)
+- [`image.gpu\glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L38969)
 
   **Call shape [`glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L38969):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageMem1DEXT(input_texture input_levels input_internalFormat input_width input_memory input_offset)
+  image.gpu\sdl\glTextureStorageMem1DEXT(input_texture input_levels input_internalFormat input_width input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8092) · [LMX adapter: image.lm2:38954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38954) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -208,12 +208,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L38949)
+- [`image.gpu\glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L38949)
 
   **Call shape [`glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L38949):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageMem2DEXT(input_texture input_levels input_internalFormat input_width input_height input_memory input_offset)
+  image.gpu\sdl\glTextureStorageMem2DEXT(input_texture input_levels input_internalFormat input_width input_height input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8086) · [LMX adapter: image.lm2:38933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38933) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -224,12 +224,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38839)
+- [`image.gpu\glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38839)
 
   **Call shape [`glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38839):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageMem2DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
+  image.gpu\sdl\glTextureStorageMem2DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8087) · [LMX adapter: image.lm2:38820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38820) · [gl.xml:25525](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25525)
@@ -240,12 +240,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L38928)
+- [`image.gpu\glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L38928)
 
   **Call shape [`glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L38928):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageMem3DEXT(input_texture input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
+  image.gpu\sdl\glTextureStorageMem3DEXT(input_texture input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8088) · [LMX adapter: image.lm2:38911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38911) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -256,12 +256,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38906)
+- [`image.gpu\glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38906)
 
   **Call shape [`glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38906):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageMem3DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
+  image.gpu\sdl\glTextureStorageMem3DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8089) · [LMX adapter: image.lm2:38886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38886) · [gl.xml:25547](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25547)
@@ -272,12 +272,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L31093)
+- [`image.gpu\glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L31093)
 
   **Call shape [`glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L31093):**
 
   ```lm2
-  image\gpu\sdl\glTextureStorageSparseAMD(input_texture input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
+  image.gpu\sdl\glTextureStorageSparseAMD(input_texture input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
   ```
 
   Source: [SDL_opengl_glext.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6055) · [LMX adapter: image.lm2:31078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31078) · [gl.xml:25559](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25559)
@@ -288,12 +288,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L56076)
+- [`image.gpu\sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L56076)
 
   **Call shape [`sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L56076):**
 
   ```lm2
-  image\gpu\sokol\sg_alloc_image()
+  image.gpu\sokol\sg_alloc_image()
   ```
 
   **Implementation in header:** [sokol_gfx.h:28922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28922) · [LMX adapter: image.lm2:56071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56071)
@@ -306,12 +306,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L56108)
+- [`image.gpu\sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L56108)
 
   **Call shape [`sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L56108):**
 
   ```lm2
-  image\gpu\sokol\sg_alloc_sampler()
+  image.gpu\sokol\sg_alloc_sampler()
   ```
 
   **Implementation in header:** [sokol_gfx.h:28929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28929) · [LMX adapter: image.lm2:56103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56103)
@@ -324,12 +324,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L57315)
+- [`image.gpu\sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L57315)
 
   **Call shape [`sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L57315):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_image(input_img)
+  image.gpu\sokol\sg_dealloc_image(input_img)
   ```
 
   **Implementation in header:** [sokol_gfx.h:28970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28970) · [LMX adapter: image.lm2:57311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -342,12 +342,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L57507)
+- [`image.gpu\sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L57507)
 
   **Call shape [`sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L57507):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_sampler(input_smp)
+  image.gpu\sokol\sg_dealloc_sampler(input_smp)
   ```
 
   **Implementation in header:** [sokol_gfx.h:28983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28983) · [LMX adapter: image.lm2:57503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -360,12 +360,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L57320)
+- [`image.gpu\sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L57320)
 
   **Call shape [`sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L57320):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_image(input_img)
+  image.gpu\sokol\sg_destroy_image(input_img)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29441) · [LMX adapter: image.lm2:57311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -378,12 +378,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L57512)
+- [`image.gpu\sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L57512)
 
   **Call shape [`sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L57512):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_sampler(input_smp)
+  image.gpu\sokol\sg_destroy_sampler(input_smp)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29457) · [LMX adapter: image.lm2:57503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -396,12 +396,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L57325)
+- [`image.gpu\sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L57325)
 
   **Call shape [`sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L57325):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_image(input_img)
+  image.gpu\sokol\sg_fail_image(input_img)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29228) · [LMX adapter: image.lm2:57311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -414,12 +414,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L57517)
+- [`image.gpu\sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L57517)
 
   **Call shape [`sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L57517):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_sampler(input_smp)
+  image.gpu\sokol\sg_fail_sampler(input_smp)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29241) · [LMX adapter: image.lm2:57503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -432,12 +432,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L55382)
+- [`image.gpu\sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L55382)
 
   **Call shape [`sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L55382):**
 
   ```lm2
-  image\gpu\sokol\sg_init_image(input_img input_desc)
+  image.gpu\sokol\sg_init_image(input_img input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29051) · [LMX adapter: image.lm2:55376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55376)
@@ -450,12 +450,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L55431)
+- [`image.gpu\sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L55431)
 
   **Call shape [`sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L55431):**
 
   ```lm2
-  image\gpu\sokol\sg_init_sampler(input_smg input_desc)
+  image.gpu\sokol\sg_init_sampler(input_smg input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29067) · [LMX adapter: image.lm2:55425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55425)
@@ -468,12 +468,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L56636)
+- [`image.gpu\sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L56636)
 
   **Call shape [`sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L56636):**
 
   ```lm2
-  image\gpu\sokol\sg_make_image(input_desc)
+  image.gpu\sokol\sg_make_image(input_desc)
   ```
 
   <a id="worked-capi_cce7d56c35ad349b"></a>
@@ -483,10 +483,10 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   ReadSgMakeImage:
-      const: desc :@image\gpu\sokol\sg_image_desc
-      return: image\gpu\sokol\sg_image
+      const: desc :@image.gpu\sokol\sg_image_desc
+      return: image.gpu\sokol\sg_image
       run:
-          return: image\gpu\sokol\sg_make_image(desc)
+          return: image.gpu\sokol\sg_make_image(desc)
   ```
 
   Calling `run` yields a `sg_image` value that another method of the same input type can receive.
@@ -501,12 +501,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L56694)
+- [`image.gpu\sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L56694)
 
   **Call shape [`sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L56694):**
 
   ```lm2
-  image\gpu\sokol\sg_make_sampler(input_desc)
+  image.gpu\sokol\sg_make_sampler(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29365) · [LMX adapter: image.lm2:56689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56689)
@@ -519,12 +519,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L57335)
+- [`image.gpu\sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L57335)
 
   **Call shape [`sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L57335):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_image(input_img)
+  image.gpu\sokol\sg_uninit_image(input_img)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29145) · [LMX adapter: image.lm2:57311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -537,12 +537,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L57522)
+- [`image.gpu\sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L57522)
 
   **Call shape [`sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L57522):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_sampler(input_smp)
+  image.gpu\sokol\sg_uninit_sampler(input_smp)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29159) · [LMX adapter: image.lm2:57503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -569,12 +569,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `pixels` | Pixel storage: input to Upload/Image/SubImage and output of Get/Read. With a pixel-buffer object bound, the pointer can specify a buffer offset. |
 | `level` | Mip level, layer or cubemap face; sourceBaseLevel/sourceLevelCount selects a mip-level range. |
 
-- [`image\gpu\glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L36772)
+- [`image.gpu\glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L36772)
 
   **Call shape [`glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L36772):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage1D(input_texture input_level input_xoffset input_width input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage1D(input_texture input_level input_xoffset input_width input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:3069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3069) · [LMX adapter: image.lm2:36749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36749) · [glTexSubImage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage1D.xml)
@@ -585,12 +585,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32099)
+- [`image.gpu\glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32099)
 
   **Call shape [`glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32099):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage1DEXT(input_texture input_target input_level input_xoffset input_width input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage1DEXT(input_texture input_target input_level input_xoffset input_width input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7378) · [LMX adapter: image.lm2:32082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32082) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -601,12 +601,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L36719)
+- [`image.gpu\glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L36719)
 
   **Call shape [`glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L36719):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage2D(input_texture input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage2D(input_texture input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3070) · [LMX adapter: image.lm2:36694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36694) · [glTexSubImage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage2D.xml)
@@ -617,12 +617,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32052)
+- [`image.gpu\glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32052)
 
   **Call shape [`glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32052):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage2DEXT(input_texture input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage2DEXT(input_texture input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7379) · [LMX adapter: image.lm2:32033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32033) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -633,12 +633,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L36599)
+- [`image.gpu\glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L36599)
 
   **Call shape [`glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L36599):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage3D(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage3D(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3071) · [LMX adapter: image.lm2:36572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36572) · [glTexSubImage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage3D.xml)
@@ -649,12 +649,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31921)
+- [`image.gpu\glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31921)
 
   **Call shape [`glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31921):**
 
   ```lm2
-  image\gpu\sdl\glTextureSubImage3DEXT(input_texture input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glTextureSubImage3DEXT(input_texture input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7390) · [LMX adapter: image.lm2:31900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31900) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -665,12 +665,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L56605)
+- [`image.gpu\sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L56605)
 
   **Call shape [`sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L56605):**
 
   ```lm2
-  image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
+  image.gpu\sokol\sg_copy_buffer_to_image(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:30031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30031) · [LMX adapter: image.lm2:56600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56600)
@@ -683,12 +683,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L56615)
+- [`image.gpu\sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L56615)
 
   **Call shape [`sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L56615):**
 
   ```lm2
-  image\gpu\sokol\sg_copy_image_to_image(input_desc)
+  image.gpu\sokol\sg_copy_image_to_image(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:30067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30067) · [LMX adapter: image.lm2:56610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56610)
@@ -701,12 +701,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L57330)
+- [`image.gpu\sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L57330)
 
   **Call shape [`sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L57330):**
 
   ```lm2
-  image\gpu\sokol\sg_seal_image(input_img)
+  image.gpu\sokol\sg_seal_image(input_img)
   ```
 
   <a id="worked-capi_1f2fd7aa907fe1c5"></a>
@@ -716,7 +716,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sg_seal_image(img)
+      image.gpu\sokol\sg_seal_image(img)
       calls += 1
   ```
 
@@ -732,12 +732,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L56777)
+- [`image.gpu\sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L56777)
 
   **Call shape [`sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L56777):**
 
   ```lm2
-  image\gpu\sokol\sg_write_image_transient(input_desc)
+  image.gpu\sokol\sg_write_image_transient(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29903) · [LMX adapter: image.lm2:56773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56773)
@@ -750,12 +750,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56782)
+- [`image.gpu\sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56782)
 
   **Call shape [`sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56782):**
 
   ```lm2
-  image\gpu\sokol\sg_write_image_unsealed(input_desc)
+  image.gpu\sokol\sg_write_image_unsealed(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29952) · [LMX adapter: image.lm2:56773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56773)
@@ -778,12 +778,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `texture`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31378)
+- [`image.gpu\glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31378)
 
   **Call shape [`glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31378):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterIivEXT(input_texture input_target input_pname input_params)
+  image.gpu\sdl\glTextureParameterIivEXT(input_texture input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7491) · [LMX adapter: image.lm2:31368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31368) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -794,12 +794,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34884)
+- [`image.gpu\glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34884)
 
   **Call shape [`glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34884):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterIuiv(input_texture input_pname input_params)
+  image.gpu\sdl\glTextureParameterIuiv(input_texture input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3082) · [LMX adapter: image.lm2:34870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34870) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -810,12 +810,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31401)
+- [`image.gpu\glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31401)
 
   **Call shape [`glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31401):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterIuivEXT(input_texture input_target input_pname input_params)
+  image.gpu\sdl\glTextureParameterIuivEXT(input_texture input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7492) · [LMX adapter: image.lm2:31391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31391) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -826,12 +826,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L31461)
+- [`image.gpu\glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L31461)
 
   **Call shape [`glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L31461):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterf(input_texture input_pname input_param)
+  image.gpu\sdl\glTextureParameterf(input_texture input_pname input_param)
   ```
 
   <a id="worked-capi_98060faf93e8e81c"></a>
@@ -841,7 +841,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTextureParameterf(texture pname param)
+      image.gpu\sdl\glTextureParameterf(texture pname param)
       calls += 1
   ```
 
@@ -855,12 +855,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L31058)
+- [`image.gpu\glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L31058)
 
   **Call shape [`glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L31058):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterfEXT(input_texture input_target input_pname input_param)
+  image.gpu\sdl\glTextureParameterfEXT(input_texture input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7372) · [LMX adapter: image.lm2:31048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31048) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -871,12 +871,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34675)
+- [`image.gpu\glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34675)
 
   **Call shape [`glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34675):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterfv(input_texture input_pname input_param)
+  image.gpu\sdl\glTextureParameterfv(input_texture input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3079) · [LMX adapter: image.lm2:34661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34661) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -887,12 +887,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L31363)
+- [`image.gpu\glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L31363)
 
   **Call shape [`glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L31363):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterfvEXT(input_texture input_target input_pname input_params)
+  image.gpu\sdl\glTextureParameterfvEXT(input_texture input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7373) · [LMX adapter: image.lm2:31353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31353) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -903,12 +903,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L31594)
+- [`image.gpu\glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L31594)
 
   **Call shape [`glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L31594):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameteri(input_texture input_pname input_param)
+  image.gpu\sdl\glTextureParameteri(input_texture input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3080) · [LMX adapter: image.lm2:31581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31581) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -919,12 +919,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31073)
+- [`image.gpu\glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31073)
 
   **Call shape [`glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31073):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameteriEXT(input_texture input_target input_pname input_param)
+  image.gpu\sdl\glTextureParameteriEXT(input_texture input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7374) · [LMX adapter: image.lm2:31063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31063) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -935,12 +935,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34802)
+- [`image.gpu\glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34802)
 
   **Call shape [`glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34802):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameteriv(input_texture input_pname input_param)
+  image.gpu\sdl\glTextureParameteriv(input_texture input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3083) · [LMX adapter: image.lm2:34788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34788) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -951,12 +951,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31386)
+- [`image.gpu\glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31386)
 
   **Call shape [`glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31386):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterivEXT(input_texture input_target input_pname input_params)
+  image.gpu\sdl\glTextureParameterivEXT(input_texture input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7375) · [LMX adapter: image.lm2:31368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31368) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -977,12 +977,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `smp` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
 | `tex_view` | Texture view bound to the current Sokol slot. |
 
-- [`image\gpu\sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L56345)
+- [`image.gpu\sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L56345)
 
   **Call shape [`sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L56345):**
 
   ```lm2
-  image\gpu\sokol\sgl_disable_texture()
+  image.gpu\sokol\sgl_disable_texture()
   ```
 
   **Implementation in header:** [sokol_gl.h:3957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3957) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -995,12 +995,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L56356)
+- [`image.gpu\sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L56356)
 
   **Call shape [`sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L56356):**
 
   ```lm2
-  image\gpu\sokol\sgl_enable_texture()
+  image.gpu\sokol\sgl_enable_texture()
   ```
 
   **Implementation in header:** [sokol_gl.h:3947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3947) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -1013,12 +1013,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L55464)
+- [`image.gpu\sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L55464)
 
   **Call shape [`sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L55464):**
 
   ```lm2
-  image\gpu\sokol\sgl_texture(input_tex_view input_smp)
+  image.gpu\sokol\sgl_texture(input_tex_view input_smp)
   ```
 
   <a id="worked-capi_63736a25f4896659"></a>
@@ -1028,7 +1028,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sgl_texture(tex_view smp)
+      image.gpu\sokol\sgl_texture(tex_view smp)
       calls += 1
   ```
 
@@ -1054,12 +1054,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `texunit` | Texture unit or object whose coordinates are set/read. |
 | `buffer`, `offset`, `stride`, `size`, `type`, `vaobj` | Coordinate array or buffer with offset; size is component count, type is component type, and stride is record spacing in bytes. vaobj selects a vertex array. |
 
-- [`image\gpu\glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L40463)
+- [`image.gpu\glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L40463)
 
   **Call shape [`glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L40463):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayMultiTexCoordOffsetEXT(input_vaobj input_buffer input_texunit input_size input_type input_stride input_offset)
+  image.gpu\sdl\glVertexArrayMultiTexCoordOffsetEXT(input_vaobj input_buffer input_texunit input_size input_type input_stride input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:7558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7558) · [LMX adapter: image.lm2:40447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40447) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1070,12 +1070,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L41035)
+- [`image.gpu\glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L41035)
 
   **Call shape [`glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L41035):**
 
   ```lm2
-  image\gpu\sdl\glVertexArrayTexCoordOffsetEXT(input_vaobj input_buffer input_size input_type input_stride input_offset)
+  image.gpu\sdl\glVertexArrayTexCoordOffsetEXT(input_vaobj input_buffer input_size input_type input_stride input_offset)
   ```
 
   <a id="worked-capi_7a55b8dc5755e54f"></a>
@@ -1085,7 +1085,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glVertexArrayTexCoordOffsetEXT(vaobj buffer size givenType stride offset)
+      image.gpu\sdl\glVertexArrayTexCoordOffsetEXT(vaobj buffer size givenType stride offset)
       settingsChanged := 0
   ```
 
@@ -1108,12 +1108,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | --- | --- |
 | `texture`, `level` | Texture, mip level and modified region; surface receives a surface for pixel writes. |
 
-- [`image\gpu\glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L35417)
+- [`image.gpu\glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L35417)
 
   **Call shape [`glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L35417):**
 
   ```lm2
-  image\gpu\sdl\glUnmapTexture2DINTEL(input_texture input_level)
+  image.gpu\sdl\glUnmapTexture2DINTEL(input_texture input_level)
   ```
 
   <a id="worked-capi_87136b564bbba322"></a>
@@ -1123,7 +1123,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glUnmapTexture2DINTEL(texture level)
+      image.gpu\sdl\glUnmapTexture2DINTEL(texture level)
       calls += 1
   ```
 
@@ -1149,12 +1149,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `length`, `pointer` | Buffer/memory object, byte offset/range length; pointer is an external-memory address. |
 | `origtexture`, `minlevel`, `numlevels`, `minlayer`, `numlayers` | Original texture and mip/layer ranges exposed by a new view. |
 
-- [`image\gpu\glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21686)
+- [`image.gpu\glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21686)
 
   **Call shape [`glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21686):**
 
   ```lm2
-  image\gpu\sdl\glTextureRangeAPPLE(input_target input_length input_pointer)
+  image.gpu\sdl\glTextureRangeAPPLE(input_target input_length input_pointer)
   ```
 
   <a id="worked-capi_b58885d84629ca16"></a>
@@ -1164,7 +1164,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTextureRangeAPPLE(target length pointer)
+      image.gpu\sdl\glTextureRangeAPPLE(target length pointer)
       calls += 1
   ```
 
@@ -1178,12 +1178,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureView`](../../docs/core_catalog/bindings/image.lm2#L32712)
+- [`image.gpu\glTextureView`](../../docs/core_catalog/bindings/image.lm2#L32712)
 
   **Call shape [`glTextureView`](../../docs/core_catalog/bindings/image.lm2#L32712):**
 
   ```lm2
-  image\gpu\sdl\glTextureView(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
+  image.gpu\sdl\glTextureView(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
   ```
 
   Source: [SDL_opengl_glext.h:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2795) · [LMX adapter: image.lm2:32696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32696) · [glTextureView.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTextureView.xml)
@@ -1194,12 +1194,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L32732)
+- [`image.gpu\glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L32732)
 
   **Call shape [`glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L32732):**
 
   ```lm2
-  image\gpu\sdl\glTextureViewEXT(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
+  image.gpu\sdl\glTextureViewEXT(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2338) · [LMX adapter: image.lm2:32716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32716) · [glTextureView.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTextureView.xml)
@@ -1210,12 +1210,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L32744)
+- [`image.gpu\glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L32744)
 
   **Call shape [`glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L32744):**
 
   ```lm2
-  image\gpu\sdl\glTextureViewOES(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
+  image.gpu\sdl\glTextureViewOES(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-731) · [LMX adapter: image.lm2:32716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32716) · [glTextureView.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTextureView.xml)
@@ -1233,12 +1233,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
 No arguments: the method selects the texture-matrix stack for subsequent matrix operations.
 
-- [`image\gpu\sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L56388)
+- [`image.gpu\sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L56388)
 
   **Call shape [`sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L56388):**
 
   ```lm2
-  image\gpu\sokol\sgl_matrix_mode_texture()
+  image.gpu\sokol\sgl_matrix_mode_texture()
   ```
 
   <a id="worked-capi_fe1209c2f68adfdf"></a>
@@ -1248,7 +1248,7 @@ No arguments: the method selects the texture-matrix stack for subsequent matrix 
 
   ```lm2
   if: settingsChanged
-      image\gpu\sokol\sgl_matrix_mode_texture()
+      image.gpu\sokol\sgl_matrix_mode_texture()
       settingsChanged := 0
   ```
 

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `number\fixed`.
+Группа: `number.fixed`.
 
 В формате Q16.16 одна единица кодируется целым `65536`: значение получается делением кода на `65536`. Для ввода и вывода используйте операции преобразования, а для вычислений — арифметику `fix16`, которая сохраняет этот масштаб.
 
@@ -34,12 +34,12 @@
 | `degrees`, `radians` | Угол в указанных единицах, представленный как Q16.16. |
 | `buf`, `decimals` | Текстовый буфер и число знаков после точки при форматировании. |
 
-- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417)
+- [`number.fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417)
 
   **Форма вызова [`fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
+  number.fixed\libfixmath\fix16_deg_to_rad(input_degrees)
   ```
 
   **Реализация в заголовке:** [fix16.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-205) · [LMX adapter: number.lm2:12412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12412)
@@ -52,12 +52,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349)
+- [`number.fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349)
 
   **Форма вызова [`fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_dbl(input_a)
+  number.fixed\libfixmath\fix16_from_dbl(input_a)
   ```
 
   **Реализация в заголовке:** [fix16.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-85) · [LMX adapter: number.lm2:12344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12344)
@@ -70,12 +70,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630)
+- [`number.fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630)
 
   **Форма вызова [`fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_float(input_a)
+  number.fixed\libfixmath\fix16_from_float(input_a)
   ```
 
   **Реализация в заголовке:** [fix16.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-76) · [LMX adapter: number.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12625)
@@ -88,14 +88,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654)
+- [`number.fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654)
 
   function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
 
   **Форма вызова [`fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_int(input_a)
+  number.fixed\libfixmath\fix16_from_int(input_a)
   ```
 
   <a id="worked-capi_cd4c00569622717f"></a>
@@ -106,9 +106,9 @@
   ```lm2
   ReadFix16FromInt:
       a :int
-      return: number\fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_from_int(a)
+          return: number.fixed\libfixmath\fix16_from_int(a)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -123,14 +123,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339)
+- [`number.fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339)
 
   Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
 
   **Форма вызова [`fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_str(input_buf)
+  number.fixed\libfixmath\fix16_from_str(input_buf)
   ```
 
   **Реализация C:** [fix16_str.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=ru#line-76)
@@ -143,12 +143,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546)
+- [`number.fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546)
 
   **Форма вызова [`fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
+  number.fixed\libfixmath\fix16_rad_to_deg(input_radians)
   ```
 
   **Реализация в заголовке:** [fix16.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-201) · [LMX adapter: number.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12541)
@@ -161,12 +161,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359)
+- [`number.fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359)
 
   **Форма вызова [`fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_dbl(input_a)
+  number.fixed\libfixmath\fix16_to_dbl(input_a)
   ```
 
   **Реализация в заголовке:** [fix16.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-59) · [LMX adapter: number.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12354)
@@ -179,12 +179,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368)
+- [`number.fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368)
 
   **Форма вызова [`fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_float(input_a)
+  number.fixed\libfixmath\fix16_to_float(input_a)
   ```
 
   **Реализация в заголовке:** [fix16.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58) · [LMX adapter: number.lm2:12363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12363)
@@ -197,12 +197,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377)
+- [`number.fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377)
 
   **Форма вызова [`fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_int(input_a)
+  number.fixed\libfixmath\fix16_to_int(input_a)
   ```
 
   **Реализация в заголовке:** [fix16.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-61) · [LMX adapter: number.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12372)
@@ -215,14 +215,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711)
+- [`number.fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711)
 
   Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
 
   **Форма вызова [`fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
+  number.fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
   ```
 
   **Реализация C:** [fix16_str.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=ru#line-44)
@@ -244,8 +244,8 @@
 DecodeFixed:
     return: float
     run:
-        encoded :number\fixed\libfixmath\fix16_t 98304
-        return: number\fixed\libfixmath\fix16_to_float(encoded)
+        encoded :number.fixed\libfixmath\fix16_t 98304
+        return: number.fixed\libfixmath\fix16_to_float(encoded)
 ```
 
 Деление на 65536 даёт 1,5. Именно это значение вернёт преобразование.
@@ -261,12 +261,12 @@ DecodeFixed:
 
 **Аргументы:** `x`, `y`, `lo`, `hi` — Значения Q16.16 для сравнения; `lo`/`hi` задают границы clamp.
 
-- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597)
+- [`number.fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597)
 
   **Форма вызова [`fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
+  number.fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
   ```
 
   **Реализация в заголовке:** [fix16.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-116) · [LMX adapter: number.lm2:12590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12590)
@@ -279,12 +279,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607)
+- [`number.fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607)
 
   **Форма вызова [`fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_max(input_x input_y)
+  number.fixed\libfixmath\fix16_max(input_x input_y)
   ```
 
   <a id="worked-capi_f1fe33966d5d494f"></a>
@@ -294,11 +294,11 @@ DecodeFixed:
 
   ```lm2
   ReadFix16Max:
-      x :number\fixed\libfixmath\fix16_t
-      y :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      y :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_max(x y)
+          return: number.fixed\libfixmath\fix16_max(x y)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -313,12 +313,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613)
+- [`number.fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613)
 
   **Форма вызова [`fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_min(input_x input_y)
+  number.fixed\libfixmath\fix16_min(input_x input_y)
   ```
 
   **Реализация в заголовке:** [fix16.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-112) · [LMX adapter: number.lm2:12601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
@@ -343,14 +343,14 @@ DecodeFixed:
 | `inVal` | В `fract32_smul/usmul` — обычное целое, умножаемое на долю; результат также целый. |
 | `in` | В `fix_abs` — исходное знаковое представление; возвращается его беззнаковый модуль. |
 
-- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558)
+- [`number.fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558)
 
   Макрос для определения константных значений fix16_t. Вышеуказанные function нельзя использовать, например. инициализаторы глобальных переменных, и их имена также довольно длинные. Этот макрос полезен для констант, связанных с кодом, например. F16(1.234).
 
   **Форма вызова [`fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_abs(input_x)
+  number.fixed\libfixmath\fix16_abs(input_x)
   ```
 
   <details>
@@ -370,14 +370,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389)
+- [`number.fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389)
 
   Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
 
   **Форма вызова [`fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_add(input_a input_b)
+  number.fixed\libfixmath\fix16_add(input_a input_b)
   ```
 
   **Реализация C:** [fix16.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-9)
@@ -392,14 +392,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456)
+- [`number.fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456)
 
   Делит первое заданное значение fix16_t на второе и возвращает результат.
 
   **Форма вызова [`fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -420,12 +420,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668)
+- [`number.fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668)
 
   **Форма вызова [`fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **Реализация C:** [fix16.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-510)
@@ -438,12 +438,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682)
+- [`number.fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682)
 
   **Форма вызова [`fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **Реализация C:** [fix16.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-518)
@@ -456,14 +456,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697)
+- [`number.fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697)
 
   Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
   **Форма вызова [`fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **Реализация C:** [fix16.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-502)
@@ -476,14 +476,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620)
+- [`number.fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620)
 
   Делит первое заданное значение fix16_t на второе и возвращает результат.
 
   **Форма вызова [`fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mod(input_x input_y)
+  number.fixed\libfixmath\fix16_mod(input_x input_y)
   ```
 
   **Реализация C:** [fix16.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-475)
@@ -496,14 +496,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463)
+- [`number.fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463)
 
   Умножает два заданных значения fix16_t и возвращает результат.
 
   **Форма вызова [`fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
   ```
 
   **Реализация C — варианты исходников:** [fix16.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-71) · [fix16.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-116) · [fix16.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-177)
@@ -516,14 +516,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396)
+- [`number.fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396)
 
   Насыщающая арифметика
 
   **Форма вызова [`fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sadd(input_a input_b)
+  number.fixed\libfixmath\fix16_sadd(input_a input_b)
   ```
 
   **Реализация C:** [fix16.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-40)
@@ -536,14 +536,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470)
+- [`number.fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470)
 
   Выполняет насыщенное деление (с защитой от переполнения) первого fix16_t на второе и возвращает результат.
 
   **Форма вызова [`fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -563,14 +563,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477)
+- [`number.fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477)
 
   Выполняет насыщенное умножение (с защитой от переполнения) двух данных fix16_t и возвращает результат.
 
   **Форма вызова [`fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -590,14 +590,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586)
+- [`number.fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586)
 
   Возвращает квадрат заданного fix16_t.
 
   **Форма вызова [`fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sq(input_x)
+  number.fixed\libfixmath\fix16_sq(input_x)
   ```
 
   <a id="worked-capi_0516cccff336be1e"></a>
@@ -607,10 +607,10 @@ DecodeFixed:
 
   ```lm2
   ReadFix16Sq:
-      x :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_sq(x)
+          return: number.fixed\libfixmath\fix16_sq(x)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -625,12 +625,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402)
+- [`number.fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402)
 
   **Форма вызова [`fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ssub(input_a input_b)
+  number.fixed\libfixmath\fix16_ssub(input_a input_b)
   ```
 
   **Реализация C:** [fix16.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-51)
@@ -643,12 +643,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408)
+- [`number.fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408)
 
   **Форма вызова [`fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sub(input_a input_b)
+  number.fixed\libfixmath\fix16_sub(input_a input_b)
   ```
 
   **Реализация C:** [fix16.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-25)
@@ -663,12 +663,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537)
+- [`number.fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537)
 
   **Форма вызова [`fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537):**
 
   ```lm2
-  number\fixed\libfixmath\fix_abs(input_in)
+  number.fixed\libfixmath\fix_abs(input_in)
   ```
 
   **Реализация в заголовке:** [fix16.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-246) · [LMX adapter: number.lm2:12532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12532)
@@ -681,14 +681,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642)
+- [`number.fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642)
 
   Инвертирует заданную дробь, меняя местами числитель и знаменатель.
 
   **Форма вызова [`fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_invert(input_inFract)
+  number.fixed\libfixmath\fract32_invert(input_inFract)
   ```
 
   **Реализация C:** [fract32.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-27)
@@ -701,14 +701,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726)
+- [`number.fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726)
 
   Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
 
   **Форма вызова [`fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
+  number.fixed\libfixmath\fract32_smul(input_inVal input_inFract)
   ```
 
   **Реализация C:** [fract32.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-36)
@@ -721,14 +721,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741)
+- [`number.fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741)
 
   Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
 
   **Форма вызова [`fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
+  number.fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
   ```
 
   **Реализация C:** [fract32.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-32)
@@ -746,14 +746,14 @@ DecodeFixed:
 
 **Аргументы:** `inVal` — Беззнаковое целое для `uint32_log2`; результат — целая часть двоичного логарифма.
 
-- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764)
+- [`number.fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764)
 
   Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
 
   **Форма вызова [`uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764):**
 
   ```lm2
-  number\fixed\libfixmath\uint32_log2(input_inVal)
+  number.fixed\libfixmath\uint32_log2(input_inVal)
   ```
 
   <a id="worked-capi_f94f26a077d4e61b"></a>
@@ -762,7 +762,7 @@ DecodeFixed:
   Сверим ответ `uint32_log2` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint32_t number\fixed\libfixmath\uint32_log2(inVal)
+  observed :uint32_t number.fixed\libfixmath\uint32_log2(inVal)
   matches :int (observed = expected)
   ```
 
@@ -783,12 +783,12 @@ DecodeFixed:
 
 **Аргументы:** `x` — Значение Q16.16; floor/ceil возвращают целое значение, по-прежнему закодированное как Q16.16.
 
-- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563)
+- [`number.fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563)
 
   **Форма вызова [`fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ceil(input_x)
+  number.fixed\libfixmath\fix16_ceil(input_x)
   ```
 
   <a id="worked-capi_5c0074ee8322ff16"></a>
@@ -798,10 +798,10 @@ DecodeFixed:
 
   ```lm2
   ReadFix16Ceil:
-      x :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_ceil(x)
+          return: number.fixed\libfixmath\fix16_ceil(x)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -816,12 +816,12 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568)
+- [`number.fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568)
 
   **Форма вызова [`fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_floor(input_x)
+  number.fixed\libfixmath\fix16_floor(input_x)
   ```
 
   **Реализация в заголовке:** [fix16.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-108) · [LMX adapter: number.lm2:12550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
@@ -842,14 +842,14 @@ DecodeFixed:
 | `inAngle` | Угол в радианах, представленный как Q16.16. |
 | `inValue`, `inX`, `inY` | Аргумент обратной тригонометрической функции либо координаты atan2; результат — радианы в Q16.16. |
 
-- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487)
+- [`number.fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487)
 
   Возвращает арккосинус заданного fix16_t.
 
   **Форма вызова [`fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_acos(input_inValue)
+  number.fixed\libfixmath\fix16_acos(input_inValue)
   ```
 
   **Реализация C:** [fix16_trig.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-156)
@@ -862,14 +862,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493)
+- [`number.fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493)
 
   Возвращает арксинус заданного fix16_t.
 
   **Форма вызова [`fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_asin(input_inValue)
+  number.fixed\libfixmath\fix16_asin(input_inValue)
   ```
 
   **Реализация C:** [fix16_trig.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-134)
@@ -882,14 +882,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499)
+- [`number.fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499)
 
   Возвращает арктангенс заданного fix16_t.
 
   **Форма вызова [`fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan(input_inValue)
+  number.fixed\libfixmath\fix16_atan(input_inValue)
   ```
 
   **Реализация C:** [fix16_trig.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-230)
@@ -902,14 +902,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528)
+- [`number.fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528)
 
   Возвращает арктангенс inY/inX..
 
   **Форма вызова [`fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
+  number.fixed\libfixmath\fix16_atan2(input_inY input_inX)
   ```
 
   **Реализация C:** [fix16_trig.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-161)
@@ -922,14 +922,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427)
+- [`number.fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427)
 
   Возвращает косинус заданного fix16_t.
 
   **Форма вызова [`fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_cos(input_inAngle)
+  number.fixed\libfixmath\fix16_cos(input_inAngle)
   ```
 
   <a id="worked-capi_f2280b5d9af141f7"></a>
@@ -939,10 +939,10 @@ DecodeFixed:
 
   ```lm2
   ReadFix16Cos:
-      inAngle :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      inAngle :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_cos(inAngle)
+          return: number.fixed\libfixmath\fix16_cos(inAngle)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -957,14 +957,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433)
+- [`number.fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433)
 
   Возвращает синус заданного fix16_t.
 
   **Форма вызова [`fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin(input_inAngle)
+  number.fixed\libfixmath\fix16_sin(input_inAngle)
   ```
 
   **Реализация C:** [fix16_trig.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-56)
@@ -977,14 +977,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439)
+- [`number.fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439)
 
   Возвращает синус заданного fix16_t.
 
   **Форма вызова [`fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
+  number.fixed\libfixmath\fix16_sin_parabola(input_inAngle)
   ```
 
   **Реализация C:** [fix16_trig.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-23)
@@ -997,14 +997,14 @@ DecodeFixed:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445)
+- [`number.fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445)
 
   Возвращает тангенс заданного fix16_t.
 
   **Форма вызова [`fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_tan(input_inAngle)
+  number.fixed\libfixmath\fix16_tan(input_inAngle)
   ```
 
   **Реализация C:** [fix16_trig.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-125)
@@ -1022,14 +1022,14 @@ DecodeFixed:
 
 **Аргументы:** `inValue`, `x` — Аргумент exp/log/sqrt в Q16.16; результат имеет тот же формат.
 
-- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505)
+- [`number.fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505)
 
   Возвращает показатель степени (e^) заданного fix16_t.
 
   **Форма вызова [`fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_exp(input_inValue)
+  number.fixed\libfixmath\fix16_exp(input_inValue)
   ```
 
   <a id="worked-capi_e5be00fd202178d4"></a>
@@ -1039,10 +1039,10 @@ DecodeFixed:
 
   ```lm2
   ReadFix16Exp:
-      inValue :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      inValue :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_exp(inValue)
+          return: number.fixed\libfixmath\fix16_exp(inValue)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1057,14 +1057,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511)
+- [`number.fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511)
 
   Возвращает натуральный логарифм заданного значения fix16_t.
 
   **Форма вызова [`fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log(input_inValue)
+  number.fixed\libfixmath\fix16_log(input_inValue)
   ```
 
   **Реализация C:** [fix16_exp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-73)
@@ -1077,14 +1077,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574)
+- [`number.fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574)
 
   Возвращает базовый логарифм 2 заданного fix16_t.
 
   **Форма вызова [`fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log2(input_x)
+  number.fixed\libfixmath\fix16_log2(input_x)
   ```
 
   <details>
@@ -1111,14 +1111,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580)
+- [`number.fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580)
 
   Возвращает насыщенный логарифм 2 по основанию заданного fix16_t.
 
   **Форма вызова [`fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_slog2(input_x)
+  number.fixed\libfixmath\fix16_slog2(input_x)
   ```
 
   <details>
@@ -1138,14 +1138,14 @@ DecodeFixed:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517)
+- [`number.fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517)
 
   Возвращает квадратный корень из заданного значения fix16_t.
 
   **Форма вызова [`fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sqrt(input_inValue)
+  number.fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
 
   <details>
@@ -1180,12 +1180,12 @@ DecodeFixed:
   FixedPointDistance:
       return: int
       run:
-          number\fixed\libfixmath\fix16_t:
-              x := number\fixed\fix16_from_int(3)
-              y := number\fixed\fix16_from_int(4)
-              squared := number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
-              length := number\fixed\fix16_sqrt(squared)
-          Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+          number.fixed\libfixmath\fix16_t:
+              x := number.fixed\fix16_from_int(3)
+              y := number.fixed\fix16_from_int(4)
+              squared := number.fixed\fix16_add(number.fixed\fix16_mul(x x) number.fixed\fix16_mul(y y))
+              length := number.fixed\fix16_sqrt(squared)
+          Standard\assert(number.fixed\fix16_to_float(length) = 5.0)
           Standard\puts("Q16.16 vector length = 5")
           return: 0
   ```
@@ -1199,7 +1199,7 @@ DecodeFixed:
 
 **Аргументы:** `inNumerator`, `inDenominator` — Беззнаковые числитель и знаменатель; `fract32_create` кодирует их отношение как 32-битную дробную долю.
 
-- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754)
+- [`number.fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754)
 
   Создает дробь, используя integer без знака.
 
@@ -1208,7 +1208,7 @@ DecodeFixed:
   **Форма вызова [`fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
+  number.fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
   ```
 
   <a id="worked-capi_618bdcb3cef9e74d"></a>
@@ -1219,9 +1219,9 @@ DecodeFixed:
   ```lm2
   ReadFract32Create:
       uint32_t: inNumerator inDenominator
-      return: number\fixed\libfixmath\fract32_t
+      return: number.fixed\libfixmath\fract32_t
       run:
-          return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)
+          return: number.fixed\libfixmath\fract32_create(inNumerator inDenominator)
   ```
 
   При вызове `run` получим значение типа `fract32_t`. Его можно передать следующему методу с таким же типом входа.

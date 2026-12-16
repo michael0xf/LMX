@@ -1270,7 +1270,7 @@
             "ru": "Переданы три pixels и QOI descriptor 3 × 1, четыре channels.",
             "en": "Input: three pixels and a 3 × 1 QOI descriptor with four channels."
           },
-          "code": "encoded :@ image\\qoi\\qoi_encode(@pixels[0] @format @size)\nStandard\\assert(encoded != 0 && size > 0)\ndecoded :@ image\\qoi\\qoi_decode(encoded size @restored 4)\nStandard\\assert(decoded != 0 && restored\\width = 3 && restored\\height = 1 && restored\\channels = 4)\nStandard\\assert(Standard\\memcmp(decoded @pixels[0] 12) = 0)",
+          "code": "encoded :@ image.qoi\\qoi_encode(@pixels[0] @format @size)\nStandard\\assert(encoded != 0 && size > 0)\ndecoded :@ image.qoi\\qoi_decode(encoded size @restored 4)\nStandard\\assert(decoded != 0 && restored\\width = 3 && restored\\height = 1 && restored\\channels = 4)\nStandard\\assert(Standard\\memcmp(decoded @pixels[0] 12) = 0)",
           "explanation": {
             "ru": "Сравниваются двенадцать bytes, включая RGB прозрачного pixel.",
             "en": "Twelve bytes are compared, including a transparent pixel’s RGB."
@@ -1305,7 +1305,7 @@
             "ru": "png и size содержат PNG для gray [0, 85, 170, 255]; output pointers объявлены.",
             "en": "png and size hold PNG data for gray [0, 85, 170, 255]; output pointers exist."
           },
-          "code": "error := image\\lodepng_decode32(@rgba @width @height png size)\nStandard\\free(png)\nif: error != 0\n    Standard\\free(rgba)\n    return: 1",
+          "code": "error := image.lodepng_decode32(@rgba @width @height png size)\nStandard\\free(png)\nif: error != 0\n    Standard\\free(rgba)\n    return: 1",
           "explanation": {
             "ru": "После успешного decoding каждый gray становится R = G = B, alpha = 255.",
             "en": "Successful decoding repeats gray across RGB and sets alpha to 255."
@@ -1335,7 +1335,7 @@
             "ru": "Canvas хранит двенадцать 32-bit pixels; stride задан в pixels.",
             "en": "The canvas stores twelve 32-bit pixels; its stride is measured in pixels."
           },
-          "code": "pixels :[12]uint\ncanvas :image\\olive\\Olivec_Canvas image\\olive\\olivec_canvas(@pixels[0] 4 3 4)\nimage\\olive\\olivec_fill(canvas 0xff000000)\nimage\\olive\\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)",
+          "code": "pixels :[12]uint\ncanvas :image.olive\\Olivec_Canvas image.olive\\olivec_canvas(@pixels[0] 4 3 4)\nimage.olive\\olivec_fill(canvas 0xff000000)\nimage.olive\\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)",
           "explanation": {
             "ru": "За левым краем rectangle обрезается до двух колонок.",
             "en": "Clipping at the left edge leaves two coloured columns."
@@ -2171,7 +2171,7 @@
             "ru": "svgSource содержит rectangle (1, 2), размер 10 × 20 внутри SVG 100 × 50.",
             "en": "svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG."
           },
-          "code": "diagram :@image\\svg\\libsvgtiny\\struct_svgtiny_diagram image\\svg\\svgtiny_create()\nStandard\\assert(diagram != 0)\nStandard\\assert(image\\svg\\svgtiny_parse(diagram, @svgSource[0], Standard\\strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = SvgtinyNative\\svgtiny_OK())\nStandard\\assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nStandard\\assert(diagram\\shape[0]\\fill = SvgtinyNative\\rgb(255, 0, 0))\nStandard\\assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = SvgtinyNative\\svgtiny_PATH_MOVE())",
+          "code": "diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram image.svg\\svgtiny_create()\nStandard\\assert(diagram != 0)\nStandard\\assert(image.svg\\svgtiny_parse(diagram, @svgSource[0], Standard\\strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = SvgtinyNative\\svgtiny_OK())\nStandard\\assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nStandard\\assert(diagram\\shape[0]\\fill = SvgtinyNative\\rgb(255, 0, 0))\nStandard\\assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = SvgtinyNative\\svgtiny_PATH_MOVE())",
           "explanation": {
             "ru": "Parser возвращает geometry и fill; screen pixels здесь ещё не рисуются.",
             "en": "The parser returns geometry and fill; no screen pixels are drawn yet."
@@ -2206,7 +2206,7 @@
             "ru": "Перед рисованием canvas заполняется одним цветом.",
             "en": "The canvas is filled with one colour before drawing."
           },
-          "code": "pixels :[12]uint\ncanvas :image\\olive\\Olivec_Canvas image\\olive\\olivec_canvas(@pixels[0] 4 3 4)\nimage\\olive\\olivec_fill(canvas 0xff000000)\nimage\\olive\\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)",
+          "code": "pixels :[12]uint\ncanvas :image.olive\\Olivec_Canvas image.olive\\olivec_canvas(@pixels[0] 4 3 4)\nimage.olive\\olivec_fill(canvas 0xff000000)\nimage.olive\\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)",
           "explanation": {
             "ru": "Из rectangle 3 × 2 на canvas остаются четыре pixels.",
             "en": "Four pixels of the 3 × 2 rectangle remain on the canvas."
@@ -2246,7 +2246,7 @@
             "ru": "Contour перечисляет четыре угла square 2 × 2.",
             "en": "The contour lists four corners of a 2 × 2 square."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo\\tessellation\\libtess2\\TESStesselator geo\\tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo\\tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo\\tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo\\tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
           "explanation": {
             "ru": "Tessellator возвращает две triangles; полная программа также проверяет суммарную площадь 4.",
             "en": "The tessellator returns two triangles; the full example also checks total area 4."
@@ -3304,7 +3304,7 @@
             "ru": "triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0).",
             "en": "triangle.obj already contains vertices (0,0,0), (2,0,0), (0,3,0)."
           },
-          "code": "mesh :@image\\scene\\fast_obj\\fastObjMesh image\\scene\\fast_obj_read(\"triangle.obj\")\nStandard\\assert(mesh != 0 && mesh\\face_count = 1 && mesh\\face_vertices[0] = 3)\nStandard\\assert(mesh\\indices[0]\\p = 1 && mesh\\indices[1]\\p = 2 && mesh\\indices[2]\\p = 3)\nStandard\\assert(mesh\\positions[6] = 2 && mesh\\positions[10] = 3)\nimage\\scene\\fast_obj_destroy(mesh)",
+          "code": "mesh :@image.scene\\fast_obj\\fastObjMesh image.scene\\fast_obj_read(\"triangle.obj\")\nStandard\\assert(mesh != 0 && mesh\\face_count = 1 && mesh\\face_vertices[0] = 3)\nStandard\\assert(mesh\\indices[0]\\p = 1 && mesh\\indices[1]\\p = 2 && mesh\\indices[2]\\p = 3)\nStandard\\assert(mesh\\positions[6] = 2 && mesh\\positions[10] = 3)\nimage.scene\\fast_obj_destroy(mesh)",
           "explanation": {
             "ru": "Три indices выбирают существующие vertices; texture и shader не создаются.",
             "en": "Three indices select stored vertices; this does not create a texture or shader."
@@ -3339,7 +3339,7 @@
             "ru": "JSON задаёт один node с translation [2, 3, 4]; options обнулены, matrix выделена.",
             "en": "JSON supplies one node translated by [2, 3, 4]; options are zeroed and matrix allocated."
           },
-          "code": "Standard\\assert(image\\scene\\cgltf_parse(@options, @json[0], Standard\\strlen(@json[0]), @data) = CgltfNative\\cgltf_result_success())\nStandard\\assert(image\\scene\\cgltf_validate(data) = CgltfNative\\cgltf_result_success() && data\\nodes_count = 1)\nimage\\scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nStandard\\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nStandard\\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage\\scene\\cgltf_free(data)",
+          "code": "Standard\\assert(image.scene\\cgltf_parse(@options, @json[0], Standard\\strlen(@json[0]), @data) = CgltfNative\\cgltf_result_success())\nStandard\\assert(image.scene\\cgltf_validate(data) = CgltfNative\\cgltf_result_success() && data\\nodes_count = 1)\nimage.scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nStandard\\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nStandard\\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage.scene\\cgltf_free(data)",
           "explanation": {
             "ru": "World matrix содержит translation в элементах 12, 13 и 14.",
             "en": "The world matrix stores translation in elements 12, 13 and 14."
@@ -3384,7 +3384,7 @@
             "ru": "local = (1, 2, 3, 1); matrices и output vectors объявлены.",
             "en": "local is (1, 2, 3, 1); matrices and output vectors are declared."
           },
-          "code": "math\\linear\\mat4x4_translate(transform, 10.0, -2.0, 5.0)\nmath\\linear\\mat4x4_mul_vec4(world transform local)\nmath\\linear\\mat4x4_invert(inverse transform)\nmath\\linear\\mat4x4_mul_vec4(restored inverse world)\nStandard\\assert(world[0] = 11.0)\nStandard\\assert(world[1] = 0.0)\nStandard\\assert(world[2] = 8.0)",
+          "code": "math.linear\\mat4x4_translate(transform, 10.0, -2.0, 5.0)\nmath.linear\\mat4x4_mul_vec4(world transform local)\nmath.linear\\mat4x4_invert(inverse transform)\nmath.linear\\mat4x4_mul_vec4(restored inverse world)\nStandard\\assert(world[0] = 11.0)\nStandard\\assert(world[1] = 0.0)\nStandard\\assert(world[2] = 8.0)",
           "explanation": {
             "ru": "Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанавливает local.",
             "en": "Translation (10, −2, 5) gives world (11, 0, 8); its inverse restores local."
@@ -4391,7 +4391,7 @@
             "ru": "start = (1,2,3), target = (4,6,3); output vectors объявлены.",
             "en": "start is (1,2,3), target is (4,6,3); output vectors are declared."
           },
-          "code": "math\\linear\\linmath\\vec3_sub(difference target start)\ndistance :float math\\linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath\\linear\\linmath\\vec3_norm(direction difference)\nmath\\linear\\linmath\\vec3_scale(step direction 2.0)",
+          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
           "explanation": {
             "ru": "Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).",
             "en": "Distance is 5, unit direction (0.6,0.8,0), and step (1.2,1.6,0)."
@@ -4436,7 +4436,7 @@
             "ru": "Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0); output vectors объявлены.",
             "en": "Vertices are a=(0,0,0), b=(3,0,0), c=(0,4,0); output vectors exist."
           },
-          "code": "math\\linear\\linmath\\vec3_sub(ab b a)\nmath\\linear\\linmath\\vec3_sub(ac c a)\nmath\\linear\\vec3_mul_cross(cross ab ac)\narea :float (0.5 * math\\linear\\vec3_len(cross))\nStandard\\assert(area > 0.0)\nmath\\linear\\linmath\\vec3_norm(normal cross)\nStandard\\assert(area = 6.0)",
+          "code": "math.linear\\linmath\\vec3_sub(ab b a)\nmath.linear\\linmath\\vec3_sub(ac c a)\nmath.linear\\vec3_mul_cross(cross ab ac)\narea :float (0.5 * math.linear\\vec3_len(cross))\nStandard\\assert(area > 0.0)\nmath.linear\\linmath\\vec3_norm(normal cross)\nStandard\\assert(area = 6.0)",
           "explanation": {
             "ru": "Cross product имеет длину 12; половина этой длины даёт площадь 6.",
             "en": "The cross product has length 12; half that length gives area 6."
@@ -4481,7 +4481,7 @@
             "ru": "axis = (0,0,1), direction = (1,0,0), turned объявлен.",
             "en": "axis is (0,0,1), direction is (1,0,0), and turned is declared."
           },
-          "code": "rotation :math\\linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath\\linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath\\linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math\\fabs(turned[0]) < 1e-6)\nStandard\\assert(math\\fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math\\fabs(turned[2]) < 1e-6)",
+          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math.fabs(turned[0]) < 1e-6)\nStandard\\assert(math.fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math.fabs(turned[2]) < 1e-6)",
           "explanation": {
             "ru": "Angle задан в radians; результат (0,1,0) сохраняет длину направления.",
             "en": "The angle is in radians; result (0,1,0) preserves direction length."
@@ -5270,7 +5270,7 @@
             "ru": "Circles имеют radius 1 и centres (0,0), (1.5,0); contact объявлен.",
             "en": "Circles have radius 1 and centres (0,0), (1.5,0); contact is declared."
           },
-          "code": "Standard\\assert(geo\\collision\\cute_c2\\c2CircletoCircle(a b))\ngeo\\collision\\cute_c2\\c2CircletoCircleManifold(a b @contact)\nStandard\\assert(contact\\count = 1 && contact\\depths[0] > 0.49999 && contact\\depths[0] < 0.50001)\nStandard\\assert(contact\\n\\x > 0.99999 && contact\\n\\x < 1.00001 && contact\\n\\y = 0)\nb\\p\\x := 3\nStandard\\assert(geo\\collision\\cute_c2\\c2CircletoCircle(a b) = 0)",
+          "code": "Standard\\assert(geo.collision\\cute_c2\\c2CircletoCircle(a b))\ngeo.collision\\cute_c2\\c2CircletoCircleManifold(a b @contact)\nStandard\\assert(contact\\count = 1 && contact\\depths[0] > 0.49999 && contact\\depths[0] < 0.50001)\nStandard\\assert(contact\\n\\x > 0.99999 && contact\\n\\x < 1.00001 && contact\\n\\y = 0)\nb\\p\\x := 3\nStandard\\assert(geo.collision\\cute_c2\\c2CircletoCircle(a b) = 0)",
           "explanation": {
             "ru": "Сначала penetration равен 0.5; после x = 3 пересечения нет.",
             "en": "Penetration is initially 0.5; after moving x to 3 there is no overlap."
@@ -5305,7 +5305,7 @@
             "ru": "a, b, point и nearest — объявленные ccd_vec3_t.",
             "en": "a, b, point and nearest are declared ccd_vec3_t values."
           },
-          "code": "geo\\collision\\ccdVec3Set(@a 0 0 0)\ngeo\\collision\\ccdVec3Set(@b 4 0 0)\ngeo\\collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo\\collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math\\fabs(squared - 9) < 1e-12)\nStandard\\assert(math\\fabs(geo\\collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo\\collision\\ccdVec3Y(@nearest) = 0 && geo\\collision\\ccdVec3Z(@nearest) = 0)",
+          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math.fabs(squared - 9) < 1e-12)\nStandard\\assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
           "explanation": {
             "ru": "Nearest = (2,0,0); API возвращает squared distance 9.",
             "en": "The nearest point is (2,0,0); the API returns squared distance 9."
@@ -5360,7 +5360,7 @@
             "ru": "Четыре угла задают square площадью 4.",
             "en": "Four corners describe a square of area 4."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo\\tessellation\\libtess2\\TESStesselator geo\\tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo\\tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo\\tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo\\tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
           "explanation": {
             "ru": "Две triangles описывают ту же область, без расчёта движения.",
             "en": "Two triangles describe the same region, without simulating motion."
@@ -6118,7 +6118,7 @@
             "ru": "Batch и callbacks настроены; sprite имеет image_id 7 и размер 2 × 2.",
             "en": "The batch and callbacks are configured; sprite has image_id 7 and size 2 × 2."
           },
-          "code": "i :int 0\nwhile: i < 3\n    image\\sprite\\cute_spritebatch\\spritebatch_push(@batch sprite)\n    i += 1\nimage\\sprite\\cute_spritebatch\\spritebatch_flush(@batch)\nStandard\\assert(state\\submitted = 3 && state\\created = 1)\nimage\\sprite\\cute_spritebatch\\spritebatch_term(@batch)\nStandard\\assert(state\\freed = 1)",
+          "code": "i :int 0\nwhile: i < 3\n    image.sprite\\cute_spritebatch\\spritebatch_push(@batch sprite)\n    i += 1\nimage.sprite\\cute_spritebatch\\spritebatch_flush(@batch)\nStandard\\assert(state\\submitted = 3 && state\\created = 1)\nimage.sprite\\cute_spritebatch\\spritebatch_term(@batch)\nStandard\\assert(state\\freed = 1)",
           "explanation": {
             "ru": "Counters подтверждают три submissions и одну созданную texture.",
             "en": "The counters check three submissions and one created texture."
@@ -6158,7 +6158,7 @@
             "ru": "items содержат два rectangles 4 × 4 и два 8 × 2; nodes выделены.",
             "en": "items contains two 4 × 4 rectangles and two 8 × 2 rectangles; nodes are allocated."
           },
-          "code": "image\\stbrp_init_target(@context 8 8 @nodes[0] 8)\nif: image\\stbrp_pack_rects(@context @items[0] 4) != 1\n    return: 1",
+          "code": "image.stbrp_init_target(@context 8 8 @nodes[0] 8)\nif: image.stbrp_pack_rects(@context @items[0] 4) != 1\n    return: 1",
           "explanation": {
             "ru": "Рисунок показывает допустимую упаковку, а не обещанный порядок API.",
             "en": "The drawing shows a valid packing, not a guaranteed API placement order."
@@ -6193,7 +6193,7 @@
             "ru": "SystemsFixtures содержит маленький Aseprite fixture.",
             "en": "SystemsFixtures supplies a small Aseprite fixture."
           },
-          "code": "sprite :@image\\sprite\\cute_aseprite\\ase_t image\\sprite\\cute_aseprite\\cute_aseprite_load_from_memory(@(SystemsFixtures\\aseprite[0]) length(SystemsFixtures\\aseprite) 0)\nStandard\\assert(sprite != 0 && sprite\\w = 1 && sprite\\h = 1)\nStandard\\assert(sprite\\frame_count = 1 && sprite\\layer_count = 1)\nStandard\\assert(sprite\\frames[0]\\duration_milliseconds = 100)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\r = 23 && sprite\\frames[0]\\pixels[0]\\g = 67)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\b = 101 && sprite\\frames[0]\\pixels[0]\\a = 255)\nimage\\sprite\\cute_aseprite\\cute_aseprite_free(sprite)",
+          "code": "sprite :@image.sprite\\cute_aseprite\\ase_t image.sprite\\cute_aseprite\\cute_aseprite_load_from_memory(@(SystemsFixtures\\aseprite[0]) length(SystemsFixtures\\aseprite) 0)\nStandard\\assert(sprite != 0 && sprite\\w = 1 && sprite\\h = 1)\nStandard\\assert(sprite\\frame_count = 1 && sprite\\layer_count = 1)\nStandard\\assert(sprite\\frames[0]\\duration_milliseconds = 100)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\r = 23 && sprite\\frames[0]\\pixels[0]\\g = 67)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\b = 101 && sprite\\frames[0]\\pixels[0]\\a = 255)\nimage.sprite\\cute_aseprite\\cute_aseprite_free(sprite)",
           "explanation": {
             "ru": "Один frame длится 100 ms и содержит pixel RGBA (23,67,101,255).",
             "en": "One frame lasts 100 ms and contains RGBA pixel (23,67,101,255)."
@@ -7281,7 +7281,7 @@
             "ru": "json задаёт map 2 × 1 с layer [1,2], tiles 16 × 16 и пустым tilesets.",
             "en": "json defines a 2 × 1 map with layer [1,2], 16 × 16 tiles and no tilesets."
           },
-          "code": "map :@document\\map\\cute_tiled\\cute_tiled_map_t document\\map\\cute_tiled\\cute_tiled_load_map_from_memory(@json[0] Standard\\strlen(@json[0]) 0)\nStandard\\assert(map != 0 && map\\width = 2 && map\\height = 1)\nStandard\\assert(map\\tilewidth = 16 && map\\tileheight = 16)\nStandard\\assert(map\\layers != 0 && map\\layers\\data_count = 2)\nStandard\\assert(map\\layers\\data[0] = 1 && map\\layers\\data[1] = 2)\ndocument\\map\\cute_tiled\\cute_tiled_free_map(map)",
+          "code": "map :@document.map\\cute_tiled\\cute_tiled_map_t document.map\\cute_tiled\\cute_tiled_load_map_from_memory(@json[0] Standard\\strlen(@json[0]) 0)\nStandard\\assert(map != 0 && map\\width = 2 && map\\height = 1)\nStandard\\assert(map\\tilewidth = 16 && map\\tileheight = 16)\nStandard\\assert(map\\layers != 0 && map\\layers\\data_count = 2)\nStandard\\assert(map\\layers\\data[0] = 1 && map\\layers\\data[1] = 2)\ndocument.map\\cute_tiled\\cute_tiled_free_map(map)",
           "explanation": {
             "ru": "Проверяется структура map; без tileset эти IDs ещё не дают изображения.",
             "en": "This checks map structure; without a tileset, IDs do not yet provide images."
@@ -7316,7 +7316,7 @@
             "ru": "Для наглядности взяты rectangles 4 × 4, 4 × 4, 8 × 2, 8 × 2.",
             "en": "The illustrative rectangles measure 4 × 4, 4 × 4, 8 × 2 and 8 × 2."
           },
-          "code": "image\\stbrp_init_target(@context 8 8 @nodes[0] 8)\nif: image\\stbrp_pack_rects(@context @items[0] 4) != 1\n    return: 1",
+          "code": "image.stbrp_init_target(@context 8 8 @nodes[0] 8)\nif: image.stbrp_pack_rects(@context @items[0] 4) != 1\n    return: 1",
           "explanation": {
             "ru": "Packing относится к размещению изображений, а GID — к выбору tile.",
             "en": "Packing places images; a GID selects a tile. These are different decisions."
@@ -7351,7 +7351,7 @@
             "ru": "first = (0,0,10,8), second = (6,3,10,10), overlap объявлен.",
             "en": "first is (0,0,10,8), second is (6,3,10,10), and overlap is declared."
           },
-          "code": "Standard\\assert(image\\sdl\\GetRectIntersection(@first @second @overlap))\nStandard\\assert(overlap\\x = 6 && overlap\\y = 3 && overlap\\w = 4 && overlap\\h = 5)\nsecond\\x := 20\nStandard\\assert(image\\sdl\\HasRectIntersection(@first @second) = 0)\nStandard\\assert(image\\sdl\\GetRectIntersection(@first @second @overlap) = 0)",
+          "code": "Standard\\assert(image.sdl\\GetRectIntersection(@first @second @overlap))\nStandard\\assert(overlap\\x = 6 && overlap\\y = 3 && overlap\\w = 4 && overlap\\h = 5)\nsecond\\x := 20\nStandard\\assert(image.sdl\\HasRectIntersection(@first @second) = 0)\nStandard\\assert(image.sdl\\GetRectIntersection(@first @second @overlap) = 0)",
           "explanation": {
             "ru": "Rectangle intersection полезен для viewport clipping карты.",
             "en": "Rectangle intersection helps clip a map to its viewport."
@@ -8282,7 +8282,7 @@
             "ru": "Создаётся MicroUI context для событий из примера.",
             "en": "A MicroUI context is created for the example events."
           },
-          "code": "context :ui\\microui\\mu_Context\nui\\microui\\mu_init(@context)\nui\\microui\\mu_input_text(@context \"hel\")\nui\\microui\\mu_input_text(@context \"lo\")\nui\\microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_SHIFT())\nui\\microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_CTRL())\nui\\microui\\mu_input_keyup(@context MicrouiNative\\MU_KEY_SHIFT())",
+          "code": "context :ui.microui\\mu_Context\nui.microui\\mu_init(@context)\nui.microui\\mu_input_text(@context \"hel\")\nui.microui\\mu_input_text(@context \"lo\")\nui.microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_SHIFT())\nui.microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_CTRL())\nui.microui\\mu_input_keyup(@context MicrouiNative\\MU_KEY_SHIFT())",
           "explanation": {
             "ru": "Text становится hello; Ctrl остаётся held, а Shift отпущен.",
             "en": "The text becomes hello; Ctrl remains held and Shift is released."
@@ -8327,7 +8327,7 @@
             "ru": "Nuklear string использует заранее выделенные 32 bytes.",
             "en": "The Nuklear string uses a preallocated 32-byte buffer."
           },
-          "code": "memory :[32]char\ntext :ui\\nuklear\\struct_nk_str\nui\\nuklear\\nk_str_init_fixed(@text @memory[0] 32)\nStandard\\assert(ui\\nuklear\\nk_str_append_text_utf8(@text \"AéB\" 3) = 3)\nStandard\\assert(ui\\nuklear\\nk_str_len(@text) = 3 && ui\\nuklear\\nk_str_len_char(@text) = 4)\nui\\nuklear\\nk_str_delete_runes(@text 1 1)\nStandard\\assert(ui\\nuklear\\nk_str_len(@text) = 2 && ui\\nuklear\\nk_str_len_char(@text) = 2)\nStandard\\assert(Standard\\memcmp(ui\\nuklear\\nk_str_get_const(@text) \"AB\" 2) = 0)",
+          "code": "memory :[32]char\ntext :ui.nuklear\\struct_nk_str\nui.nuklear\\nk_str_init_fixed(@text @memory[0] 32)\nStandard\\assert(ui.nuklear\\nk_str_append_text_utf8(@text \"AéB\" 3) = 3)\nStandard\\assert(ui.nuklear\\nk_str_len(@text) = 3 && ui.nuklear\\nk_str_len_char(@text) = 4)\nui.nuklear\\nk_str_delete_runes(@text 1 1)\nStandard\\assert(ui.nuklear\\nk_str_len(@text) = 2 && ui.nuklear\\nk_str_len_char(@text) = 2)\nStandard\\assert(Standard\\memcmp(ui.nuklear\\nk_str_get_const(@text) \"AB\" 2) = 0)",
           "explanation": {
             "ru": "AéB занимает 4 bytes и 3 code points; после удаления получается AB.",
             "en": "AéB occupies four bytes and three code points; deleting é leaves AB."
@@ -8382,7 +8382,7 @@
             "ru": "Это изменение настройки tinyfiledialogs; dialog не открывается.",
             "en": "This changes a tinyfiledialogs setting; it does not open a dialog."
           },
-          "code": "original :int ui\\tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\")\nStandard\\assert(original >= 0)\nStandard\\assert(ui\\tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" 1) = 1)\nStandard\\assert(ui\\tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\") = 1)\nStandard\\assert(ui\\tinyfiledialogs\\tinyfd_setGlobalInt(\"unknown_setting\" 1) = -1)\nStandard\\assert(ui\\tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" original) = original)",
+          "code": "original :int ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\")\nStandard\\assert(original >= 0)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" 1) = 1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\") = 1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"unknown_setting\" 1) = -1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" original) = original)",
           "explanation": {
             "ru": "Исходное значение сохраняется и возвращается после проверки.",
             "en": "The original setting is saved and restored after checking it."
@@ -8461,8 +8461,8 @@
             "en": "Equal pixel height does not mean equal metrics"
           },
           "body": {
-            "ru": "Font units — собственные единицы шрифта — сначала переводят в pixels коэффициентом scale. Ascent и descent задают область над baseline и под ней; line gap добавляет расстояние между строками. TrueType хранит outlines и метрики, но конкретное raster image получается при выбранном размере. Ниже показаны вызовы существующего stb font adapter для уже загруженного fontinfo; загрузка bytes шрифта остаётся обязанностью вызывающего кода.",
-            "en": "Font units are the font’s own coordinate units; a scale converts them to pixels. Ascent and descent describe the region above and below the baseline, while line gap adds space between lines. TrueType stores outlines and metrics; raster images depend on the requested size. The snippets use the existing stb font adapter with an already initialized fontinfo; loading the font bytes belongs to the caller."
+            "ru": "Font units — собственные единицы шрифта — сначала переводят в pixels коэффициентом scale. Ascent и descent задают область над baseline и под ней; line gap добавляет расстояние между строками. TrueType хранит outlines и метрики, но конкретное raster image получается при выбранном размере. Ниже показаны операции stb_truetype для уже загруженного fontinfo; загрузка bytes шрифта остаётся обязанностью вызывающего кода.",
+            "en": "Font units are the font’s own coordinate units; a scale converts them to pixels. Ascent and descent describe the region above and below the baseline, while line gap adds space between lines. TrueType stores outlines and metrics; raster images depend on the requested size. The snippets use stb_truetype operations with an already initialized fontinfo; loading the font bytes belongs to the caller."
           }
         }
       ],
@@ -9147,10 +9147,10 @@
             "en": "Metrics relative to the baseline"
           },
           "lead": {
-            "ru": "font — уже инициализированный text\\font\\stb\\stbtt_fontinfo; font bytes остаются живы.",
-            "en": "font is an initialized text\\font\\stb\\stbtt_fontinfo; its font bytes remain alive."
+            "ru": "font — уже инициализированный text.font\\stb\\stbtt_fontinfo; font bytes остаются живы.",
+            "en": "font is an initialized text.font\\stb\\stbtt_fontinfo; its font bytes remain alive."
           },
-          "code": "int: ascent descent lineGap\ntext\\font\\stbtt_GetFontVMetrics(@font @ascent @descent @lineGap)",
+          "code": "int: ascent descent lineGap\ntext.font\\stbtt_GetFontVMetrics(@font @ascent @descent @lineGap)",
           "explanation": {
             "ru": "Здесь возвращаются font units; для pixels понадобится scale.",
             "en": "These are font units; pixels require a scale."
@@ -9177,13 +9177,13 @@
             "en": "Choose a pixel height"
           },
           "lead": {
-            "ru": "Используется тот же инициализированный font.",
-            "en": "This uses the same initialized font."
+            "ru": "Используются тот же инициализированный font и ascent, descent, lineGap из предыдущего фрагмента.",
+            "en": "This uses the same initialized font and ascent, descent and lineGap from the previous fragment."
           },
-          "code": "scale :float text\\font\\stbtt_ScaleForPixelHeight(@font 28.0)",
+          "code": "scale :float text.font\\stbtt_ScaleForPixelHeight(@font 28.0)\nlineHeight :float (scale * (ascent - descent + lineGap))",
           "explanation": {
-            "ru": "Scale связывает ascent − descent с выбранными 28 pixels.",
-            "en": "The scale maps ascent minus descent to the requested 28 pixels."
+            "ru": "scale переводит ascent − descent в запрошенные 28 pixels. Добавление lineGap до масштабирования даёт lineHeight для расстояния между baseline соседних строк.",
+            "en": "scale maps ascent minus descent to the requested 28 pixels. Adding lineGap before scaling gives lineHeight, the spacing between adjacent baselines."
           },
           "after_section": 3,
           "sources": [
@@ -9207,13 +9207,13 @@
             "en": "Advance for the letter A"
           },
           "lead": {
-            "ru": "Code point 65 — A; font уже инициализирован.",
-            "en": "Code point 65 is A; font is already initialized."
+            "ru": "Code point 65 — A; font уже инициализирован, scale выбран выше.",
+            "en": "Code point 65 is A; font is initialized and scale was chosen above."
           },
-          "code": "int: advance bearing\ntext\\font\\stbtt_GetCodepointHMetrics(@font 65 @advance @bearing)",
+          "code": "int: advance bearing\ntext.font\\stbtt_GetCodepointHMetrics(@font 65 @advance @bearing)\nadvancePixels :float (scale * advance)",
           "explanation": {
-            "ru": "Advance и left side bearing — разные метрики glyph.",
-            "en": "Advance and left side bearing are different glyph metrics."
+            "ru": "Advance задаёт сдвиг к следующему glyph; advancePixels выражает его в pixels. Left side bearing измеряет отступ от текущей позиции до контура: это другая метрика.",
+            "en": "Advance moves to the next glyph, and advancePixels expresses it in pixels. Left side bearing measures the offset from the current position to the outline; it is a different metric."
           },
           "after_section": 4,
           "sources": [
@@ -9274,8 +9274,8 @@
             "en": "Carriage return changes where text is written"
           },
           "body": {
-            "ru": "В terminal 2 × 8 последовательность `abc\rX` оставляет `Xbc`. Carriage return, управляющий знак `\r`, возвращает cursor в начало строки; он не удаляет строку и не переводит вниз. Terminal emulator хранит и cells, и cursor. Поэтому поток bytes полезно проверять через состояние экрана: одинаковое число входных bytes ещё не означает одинаковое число видимых символов.",
-            "en": "In a 2 × 8 terminal, `abc\rX` leaves `Xbc`. Carriage return, the control character `\r`, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters."
+            "ru": "В terminal 2 × 8 последовательность `abc\\rX` оставляет `Xbc`. Carriage return, управляющий знак `\\r`, возвращает cursor в начало строки; он не удаляет строку и не переводит вниз. Terminal emulator хранит и cells, и cursor. Поэтому поток bytes полезно проверять через состояние экрана: одинаковое число входных bytes ещё не означает одинаковое число видимых символов.",
+            "en": "In a 2 × 8 terminal, `abc\\rX` leaves `Xbc`. Carriage return, the control character `\\r`, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters."
           }
         },
         {
@@ -9988,7 +9988,7 @@
             "ru": "Создаётся terminal с двумя строками и восемью columns.",
             "en": "The terminal has two rows and eight columns."
           },
-          "code": "terminal :@ui\\terminal\\libvterm\\VTerm ui\\terminal\\libvterm\\vterm_new(2 8)\nStandard\\assert(terminal != 0)\nscreen :@ui\\terminal\\libvterm\\VTermScreen ui\\terminal\\libvterm\\vterm_obtain_screen(terminal)\nui\\terminal\\libvterm\\vterm_screen_reset(screen 1)\nStandard\\assert(ui\\terminal\\libvterm\\vterm_input_write(terminal \"abc\\rX\" 5) = 5)",
+          "code": "terminal :@ui.terminal\\libvterm\\VTerm ui.terminal\\libvterm\\vterm_new(2 8)\nStandard\\assert(terminal != 0)\nscreen :@ui.terminal\\libvterm\\VTermScreen ui.terminal\\libvterm\\vterm_obtain_screen(terminal)\nui.terminal\\libvterm\\vterm_screen_reset(screen 1)\nStandard\\assert(ui.terminal\\libvterm\\vterm_input_write(terminal \"abc\\rX\" 5) = 5)",
           "explanation": {
             "ru": "abc, carriage return и X оставляют на первой строке Xbc.",
             "en": "abc, carriage return and X leave Xbc on the first row."
@@ -10033,7 +10033,7 @@
             "ru": "Состояние terminal получено предыдущей записью abc\\rX.",
             "en": "The terminal state follows the previous abc\\rX write."
           },
-          "code": "cursor :ui\\terminal\\libvterm\\VTermPos\nui\\terminal\\libvterm\\vterm_state_get_cursorpos(ui\\terminal\\libvterm\\vterm_obtain_state(terminal) @cursor)\nStandard\\assert(cursor\\row = 0 && cursor\\col = 1)\nui\\terminal\\libvterm\\vterm_free(terminal)",
+          "code": "cursor :ui.terminal\\libvterm\\VTermPos\nui.terminal\\libvterm\\vterm_state_get_cursorpos(ui.terminal\\libvterm\\vterm_obtain_state(terminal) @cursor)\nStandard\\assert(cursor\\row = 0 && cursor\\col = 1)\nui.terminal\\libvterm\\vterm_free(terminal)",
           "explanation": {
             "ru": "Cursor находится в row 0, column 1; это позиция следующей записи.",
             "en": "The cursor is at row zero, column one, where the next write begins."
@@ -10073,7 +10073,7 @@
             "ru": "Строка содержит Latin A, é и 猫.",
             "en": "The string contains Latin A, é and 猫."
           },
-          "code": "text :[]char \"Aé猫\"\nStandard\\assert(ui\\terminal\\isocline\\ic_next_char(@text[0] 0) = 1)\nStandard\\assert(ui\\terminal\\isocline\\ic_next_char(@text[0] 1) = 3)\nStandard\\assert(ui\\terminal\\isocline\\ic_next_char(@text[0] 3) = 6)\nStandard\\assert(ui\\terminal\\isocline\\ic_next_char(@text[0] 6) = -1)",
+          "code": "text :[]char \"Aé猫\"\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 0) = 1)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 1) = 3)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 3) = 6)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 6) = -1)",
           "explanation": {
             "ru": "Offsets 0 → 1 → 3 → 6 учитывают разную длину code points.",
             "en": "Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths."
@@ -11508,7 +11508,7 @@
             "ru": "payload содержит текст; work и code выделены по qrcodegen_BUFFER_LEN_MAX.",
             "en": "payload contains text; work and code use qrcodegen_BUFFER_LEN_MAX storage."
           },
-          "code": "if: image\\code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\\qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image\\code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image\\code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image\\code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image\\code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\\qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image.code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image.code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
           "explanation": {
             "ru": "Проверяются размер и несколько modules finder pattern.",
             "en": "The checks inspect size and several finder-pattern modules."
@@ -11548,7 +11548,7 @@
             "ru": "data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX; первые 40 bytes data содержат payload.",
             "en": "data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers; the first forty data bytes hold the payload."
           },
-          "code": "if: image\\code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\\qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image\\code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\\qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
           "explanation": {
             "ru": "Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.",
             "en": "The encoder selects 29 × 29 modules; data is writable scratch and changes during the call."
@@ -11583,7 +11583,7 @@
             "ru": "input содержит шесть bytes box-42.",
             "en": "input contains the six bytes box-42."
           },
-          "code": "encoder :@image\\barcode\\libdmtx\\DmtxEncode image\\barcode\\dmtxEncodeCreate()\nStandard\\assert(encoder != 0)\nStandard\\assert(image\\barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\\DmtxFalse()) = DmtxNative\\DmtxPass())\ndecoder :@image\\barcode\\libdmtx\\DmtxDecode image\\barcode\\dmtxDecodeCreate(encoder\\image, 1)\nStandard\\assert(decoder != 0)",
+          "code": "encoder :@image.barcode\\libdmtx\\DmtxEncode image.barcode\\dmtxEncodeCreate()\nStandard\\assert(encoder != 0)\nStandard\\assert(image.barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\\DmtxFalse()) = DmtxNative\\DmtxPass())\ndecoder :@image.barcode\\libdmtx\\DmtxDecode image.barcode\\dmtxDecodeCreate(encoder\\image, 1)\nStandard\\assert(decoder != 0)",
           "explanation": {
             "ru": "Data Matrix создаёт собственный symbol; полный пример читает его обратно.",
             "en": "Data Matrix creates its own symbol; the full example decodes it back."
@@ -12560,7 +12560,7 @@
             "ru": "WAV writer настроен на PCM mono, 8000 Hz, 16-bit; samples = [−1000,0,1000,2000].",
             "en": "The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000]."
           },
-          "code": "Standard\\assert(audio\\dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio\\dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio\\dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio\\dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio\\dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Четыре frames занимают восемь PCM bytes; WAV header сюда не входит.",
             "en": "Four frames occupy eight PCM bytes, excluding the WAV header."
@@ -12610,7 +12610,7 @@
             "ru": "Output имеет место для шести mono frames.",
             "en": "The output has room for six mono frames."
           },
-          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio\\miniaudio\\ma_audio_buffer_ref\nStandard\\assert(audio\\miniaudio\\ma_audio_buffer_ref_init(MiniaudioNative\\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio\\miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\\MA_TRUE()) = 6)",
+          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio.miniaudio\\ma_audio_buffer_ref\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_init(MiniaudioNative\\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\\MA_TRUE()) = 6)",
           "explanation": {
             "ru": "Loop даёт 10, 20, 30, 40, 10, 20.",
             "en": "Looping produces 10, 20, 30, 40, 10, 20."
@@ -12645,7 +12645,7 @@
             "ru": "Пять amplitudes покрывают диапазон от −1 до +1.",
             "en": "Five amplitudes span −1 through +1."
           },
-          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio\\dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
+          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
           "explanation": {
             "ru": "Крайние outputs равны −32768 и 32767, а не симметричным integers.",
             "en": "The endpoints are −32768 and 32767, not symmetric integers."
@@ -13764,7 +13764,7 @@
             "ru": "Подготовлены PCM16 mono samples [−1000,0,1000,2000], 8 kHz.",
             "en": "The prepared data is mono PCM16 [−1000,0,1000,2000] at 8 kHz."
           },
-          "code": "Standard\\assert(audio\\dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio\\dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio\\dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio\\dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio\\dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Writer и reader сохраняют все восемь bytes исходного PCM.",
             "en": "The writer and reader preserve all eight original PCM bytes."
@@ -13814,7 +13814,7 @@
             "ru": "SystemsFixtures содержит согласованный маленький FLAC файл.",
             "en": "SystemsFixtures supplies the matching small FLAC file."
           },
-          "code": "decoder :@audio\\dr_flac\\drflac audio\\dr_flac\\drflac_open_memory(@(SystemsFixtures\\flac[0]) length(SystemsFixtures\\flac) 0)\nStandard\\assert(decoder != 0 && decoder\\channels = 1 && decoder\\sampleRate = 8000)\npcm :[4]short\nStandard\\assert(audio\\dr_flac\\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)\nStandard\\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)\nStandard\\assert(audio\\dr_flac\\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)\naudio\\dr_flac\\drflac_close(decoder)",
+          "code": "decoder :@audio.dr_flac\\drflac audio.dr_flac\\drflac_open_memory(@(SystemsFixtures\\flac[0]) length(SystemsFixtures\\flac) 0)\nStandard\\assert(decoder != 0 && decoder\\channels = 1 && decoder\\sampleRate = 8000)\npcm :[4]short\nStandard\\assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)\nStandard\\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)\nStandard\\assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)\naudio.dr_flac\\drflac_close(decoder)",
           "explanation": {
             "ru": "После четырёх frames следующий read возвращает 0: данные закончились.",
             "en": "After four frames the next read returns zero: no frames remain."
@@ -13854,7 +13854,7 @@
             "ru": "Это conversion float → PCM16, не запуск полного MP3 decoder.",
             "en": "This is float-to-PCM16 conversion, not a complete MP3 decode."
           },
-          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio\\dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
+          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
           "explanation": {
             "ru": "Преобразование representation — отдельная операция после decoding.",
             "en": "Changing sample representation is a separate operation after decoding."
@@ -14549,7 +14549,7 @@
             "ru": "SystemsFixtures содержит MIDI с одной нотой.",
             "en": "SystemsFixtures contains MIDI with one note."
           },
-          "code": "first :@audio\\TinySoundFont\\tml_message audio\\TinySoundFont\\tml_load_memory(@(SystemsFixtures\\midi[0]) length(SystemsFixtures\\midi))\nStandard\\assert(first != 0 && first\\type = TinySoundFontNative\\TML_NOTE_ON() && first\\time = 0)\nStandard\\assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nStandard\\assert(first\\next != 0 && first\\next\\type = TinySoundFontNative\\TML_NOTE_OFF() && first\\next\\time = 500)\nStandard\\assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
+          "code": "first :@audio.TinySoundFont\\tml_message audio.TinySoundFont\\tml_load_memory(@(SystemsFixtures\\midi[0]) length(SystemsFixtures\\midi))\nStandard\\assert(first != 0 && first\\type = TinySoundFontNative\\TML_NOTE_ON() && first\\time = 0)\nStandard\\assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nStandard\\assert(first\\next != 0 && first\\next\\type = TinySoundFontNative\\TML_NOTE_OFF() && first\\next\\time = 500)\nStandard\\assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
           "explanation": {
             "ru": "Key 60 звучит по событиям от 0 до 500 ms; waveform здесь отсутствует.",
             "en": "Key 60 has events at zero and 500 ms; no waveform is stored here."
@@ -14579,7 +14579,7 @@
             "ru": "first — загруженный MIDI list; counters и output times объявлены.",
             "en": "first is a loaded MIDI list; counters and output times are declared."
           },
-          "code": "Standard\\assert(audio\\TinySoundFont\\tml_get_info(first @channels @programs @notes @start @duration) = 1)\nStandard\\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)\naudio\\TinySoundFont\\tml_free(first)",
+          "code": "Standard\\assert(audio.TinySoundFont\\tml_get_info(first @channels @programs @notes @start @duration) = 1)\nStandard\\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)\naudio.TinySoundFont\\tml_free(first)",
           "explanation": {
             "ru": "Один channel, одна нота и 500 ms описывают score, а не audio samples.",
             "en": "One channel, one note and 500 ms describe the score, not audio samples."
@@ -14614,7 +14614,7 @@
             "ru": "font — уже загруженный tsf; выбран mono output 44 100 Hz; preset 0 существует.",
             "en": "font is a loaded tsf configured for mono 44,100 Hz output; preset zero exists."
           },
-          "code": "audio\\tsf_note_on(font 0 60 1.0)\nsamples :[22050]short\naudio\\tsf_render_short(font @samples[0] 22050 0)",
+          "code": "audio.tsf_note_on(font 0 60 1.0)\nsamples :[22050]short\naudio.tsf_render_short(font @samples[0] 22050 0)",
           "explanation": {
             "ru": "Buffer в 22 050 frames хранит полсекунды mono; full font lifecycle остаётся у caller.",
             "en": "22,050 mono frames store half a second; the caller owns the font lifecycle."
@@ -15959,7 +15959,7 @@
             "ru": "input содержит [1,0,−1,0,1,0,−1,0], spectrum имеет пять complex bins.",
             "en": "input contains [1,0,−1,0,1,0,−1,0]; spectrum has five complex bins."
           },
-          "code": "math\\transform\\kissfft\\kiss_fftr_cfg:\n    forward := math\\transform\\kiss_fftr_alloc(8 0 0 0)\n    inverse := math\\transform\\kiss_fftr_alloc(8 1 0 0)\nStandard\\assert(forward != 0)\nStandard\\assert(inverse != 0)\nmath\\transform\\kiss_fftr(forward @input[0] @spectrum[0])",
+          "code": "math.transform\\kissfft\\kiss_fftr_cfg:\n    forward := math.transform\\kiss_fftr_alloc(8 0 0 0)\n    inverse := math.transform\\kiss_fftr_alloc(8 1 0 0)\nStandard\\assert(forward != 0)\nStandard\\assert(inverse != 0)\nmath.transform\\kiss_fftr(forward @input[0] @spectrum[0])",
           "explanation": {
             "ru": "Для этой real FFT bin 2 получает real coefficient 4.",
             "en": "For this real FFT, bin two has real coefficient four."
@@ -15994,7 +15994,7 @@
             "ru": "inverse — подготовленный plan; spectrum получен из восьми samples.",
             "en": "inverse is a prepared plan; spectrum came from eight samples."
           },
-          "code": "math\\transform\\kiss_fftri(inverse @spectrum[0] @restored[0])\ni :int 0\nwhile: i < 8\n    Standard\\assert(math\\fabs(restored[i] / 8.0 - input[i]) < 1e-5)\n    i := i + 1",
+          "code": "math.transform\\kiss_fftri(inverse @spectrum[0] @restored[0])\ni :int 0\nwhile: i < 8\n    Standard\\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)\n    i := i + 1",
           "explanation": {
             "ru": "Деление на 8 компенсирует scaling этого KissFFT round trip.",
             "en": "Dividing by eight compensates for this KissFFT round-trip scaling."
@@ -16029,7 +16029,7 @@
             "ru": "input = [1,2,3,4,5,6,7,8]; output выделен для восьми double.",
             "en": "input is [1,2,3,4,5,6,7,8]; output holds eight doubles."
           },
-          "code": "wave :math\\transform\\wavelib\\wave_object math\\transform\\wave_init(\"haar\")\nStandard\\assert(wave != 0)\ntransform :math\\transform\\wavelib\\wt_object math\\transform\\wt_init(wave \"dwt\" 8 1)\nStandard\\assert(transform != 0)\nmath\\transform\\dwt(transform @input[0])\nmath\\transform\\idwt(transform @output[0])",
+          "code": "wave :math.transform\\wavelib\\wave_object math.transform\\wave_init(\"haar\")\nStandard\\assert(wave != 0)\ntransform :math.transform\\wavelib\\wt_object math.transform\\wt_init(wave \"dwt\" 8 1)\nStandard\\assert(transform != 0)\nmath.transform\\dwt(transform @input[0])\nmath.transform\\idwt(transform @output[0])",
           "explanation": {
             "ru": "Один level Haar decomposition допускает обратное восстановление.",
             "en": "One level of Haar decomposition permits reconstruction."
@@ -16952,7 +16952,7 @@
             "ru": "Это один dot product для одного положения sliding window.",
             "en": "This is one dot product at one sliding-window position."
           },
-          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio\\dsp\\liquid_dsp\\dotprod_rrrf audio\\dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio\\dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\\okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio\\dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative\\okay())",
+          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\\okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio.dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative\\okay())",
           "explanation": {
             "ru": "Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.",
             "en": "Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4."
@@ -16989,13 +16989,13 @@
             "en": "Convolution in the frequency domain"
           },
           "lead": {
-            "ru": "input = [1,2,3,0], filter = [1,−1,0,0]; complex imaginary parts равны 0.",
-            "en": "input is [1,2,3,0], filter is [1,−1,0,0]; imaginary parts are zero."
+            "ru": "input содержит [1,2,3,0], filter — [1,−1,0,0]; мнимые части нулевые. forward и inverse — готовые FFT plans, а a, b, product и output — complex arrays по четыре элемента.",
+            "en": "input contains [1,2,3,0] and filter contains [1,−1,0,0], with zero imaginary parts. forward and inverse are prepared FFT plans; a, b, product and output are four-element complex arrays."
           },
-          "code": "math\\transform\\kiss_fft(forward @input[0] @a[0])\nmath\\transform\\kiss_fft(forward @filter[0] @b[0])\ni := 0\nwhile: i < 4\n    product[i]\\r := a[i]\\r * b[i]\\r - a[i]\\i * b[i]\\i\n    product[i]\\i := a[i]\\r * b[i]\\i + a[i]\\i * b[i]\\r\n    i := i + 1",
+          "code": "expected :[4]float [1.0, 1.0, 1.0, -3.0]\nmath.transform\\kiss_fft(forward @input[0] @a[0])\nmath.transform\\kiss_fft(forward @filter[0] @b[0])\ni :int 0\nwhile: i < 4\n    product[i]\\r := a[i]\\r * b[i]\\r - a[i]\\i * b[i]\\i\n    product[i]\\i := a[i]\\r * b[i]\\i + a[i]\\i * b[i]\\r\n    i := i + 1\nmath.transform\\kiss_fft(inverse @product[0] @output[0])\ni := 0\nwhile: i < 4\n    Standard\\assert(math.fabs(output[i]\\r / 4.0 - expected[i]) < 1e-5)\n    Standard\\assert(math.fabs(output[i]\\i) < 1e-5)\n    i := i + 1",
           "explanation": {
-            "ru": "После inverse и деления на 4 получается [1,1,1,−3].",
-            "en": "After the inverse and division by four, the result is [1,1,1,−3]."
+            "ru": "После умножения спектров обратное преобразование и деление на четыре дают [1,1,1,−3]. Проверяется каждый элемент и близость мнимой части к нулю.",
+            "en": "After multiplying spectra, the inverse transform and division by four give [1,1,1,−3]. Every element and the near-zero imaginary parts are checked."
           },
           "after_section": 3,
           "sources": [
@@ -17022,7 +17022,7 @@
             "ru": "Buffer содержит четыре mono samples [10,20,30,40].",
             "en": "The buffer contains four mono samples [10,20,30,40]."
           },
-          "code": "Standard\\assert(audio\\miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio\\miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\\MA_FALSE()) = 1 && output[0] = 40)\naudio\\miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
+          "code": "Standard\\assert(audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\\MA_FALSE()) = 1 && output[0] = 40)\naudio.miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
           "explanation": {
             "ru": "Read без loop после позиции 3 получает один frame, хотя запрошено два.",
             "en": "A nonlooping read at position three gets one frame, although two were requested."
@@ -17849,7 +17849,7 @@
             "ru": "eo и decoder_options получены из одного audible profile.",
             "en": "eo and decoder_options come from the same audible profile."
           },
-          "code": "encoder :@audio\\modem\\quiet\\quiet_encoder audio\\modem\\quiet_encoder_create(eo 44100)\ndecoder :@audio\\modem\\quiet\\quiet_decoder audio\\modem\\quiet_decoder_create(decoder_options 44100)\nStandard\\assert(encoder != 0 && decoder != 0)\naudio\\modem\\quiet_decoder_set_nonblocking(decoder)\nStandard\\assert(audio\\modem\\quiet_encoder_send(encoder \"LMX\" 3) = 3)\naudio\\modem\\quiet_encoder_close(encoder)",
+          "code": "encoder :@audio.modem\\quiet\\quiet_encoder audio.modem\\quiet_encoder_create(eo 44100)\ndecoder :@audio.modem\\quiet\\quiet_decoder audio.modem\\quiet_decoder_create(decoder_options 44100)\nStandard\\assert(encoder != 0 && decoder != 0)\naudio.modem\\quiet_decoder_set_nonblocking(decoder)\nStandard\\assert(audio.modem\\quiet_encoder_send(encoder \"LMX\" 3) = 3)\naudio.modem\\quiet_encoder_close(encoder)",
           "explanation": {
             "ru": "Encoder и decoder согласованы по sample rate 44 100 Hz.",
             "en": "Encoder and decoder agree on a 44,100 Hz sample rate."
@@ -17899,7 +17899,7 @@
             "ru": "PCM blocks и завершающая тишина уже переданы decoder.",
             "en": "PCM blocks and trailing silence have already reached the decoder."
           },
-          "code": "audio\\modem\\quiet_decoder_flush(decoder)\nmessage :[16]uint8_t\nStandard\\assert(audio\\modem\\quiet_decoder_recv(decoder @message[0] 16) = 3)\nStandard\\assert(Standard\\memcmp(@message[0] \"LMX\" 3) = 0)\naudio\\modem\\quiet_decoder_destroy(decoder)\naudio\\modem\\quiet_encoder_destroy(encoder)",
+          "code": "audio.modem\\quiet_decoder_flush(decoder)\nmessage :[16]uint8_t\nStandard\\assert(audio.modem\\quiet_decoder_recv(decoder @message[0] 16) = 3)\nStandard\\assert(Standard\\memcmp(@message[0] \"LMX\" 3) = 0)\naudio.modem\\quiet_decoder_destroy(decoder)\naudio.modem\\quiet_encoder_destroy(encoder)",
           "explanation": {
             "ru": "Полученные три bytes сравниваются с LMX; устройств ввода-вывода нет.",
             "en": "The three received bytes are compared with LMX; no audio devices are used."
@@ -17944,7 +17944,7 @@
             "ru": "Codec настроен на 247 data bytes и 8 parity bytes; buffers выделены.",
             "en": "The codec uses 247 data bytes and eight parity bytes; buffers are allocated."
           },
-          "code": "Standard\\assert(code\\channel\\libcorrect\\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)\nencoded[1] := encoded[1] ^ 0x55\nencoded[249] := encoded[249] ^ 0xa3\nStandard\\assert(code\\channel\\libcorrect\\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)\nStandard\\assert(Standard\\memcmp(@message[0] @restored[0] 247) = 0)\ncode\\channel\\libcorrect\\correct_reed_solomon_destroy(codec)",
+          "code": "Standard\\assert(code.channel\\libcorrect\\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)\nencoded[1] := encoded[1] ^ 0x55\nencoded[249] := encoded[249] ^ 0xa3\nStandard\\assert(code.channel\\libcorrect\\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)\nStandard\\assert(Standard\\memcmp(@message[0] @restored[0] 247) = 0)\ncode.channel\\libcorrect\\correct_reed_solomon_destroy(codec)",
           "explanation": {
             "ru": "Изменены два bytes codeword; восстановленные 247 bytes должны совпасть.",
             "en": "Two codeword bytes are altered; all 247 recovered bytes must match."
@@ -18629,7 +18629,7 @@
             "ru": "SoftFloat: mode и flags сохранены, flags очищены, выбран ties-to-even; a и b — binary64 values.",
             "en": "SoftFloat: the mode and flags are saved, flags cleared, and ties-to-even selected; a and b are binary64 values."
           },
-          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number\\float\\f64_add(a b)\nStandard\\assert(sum\\v = a\\v && SoftFloatNative\\exceptionFlags() = SoftFloatNative\\inexactFlag())\nSoftFloatNative\\setRoundingMode(old_mode)\nSoftFloatNative\\setExceptionFlags(old_flags)",
+          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number.float\\f64_add(a b)\nStandard\\assert(sum\\v = a\\v && SoftFloatNative\\exceptionFlags() = SoftFloatNative\\inexactFlag())\nSoftFloatNative\\setRoundingMode(old_mode)\nSoftFloatNative\\setExceptionFlags(old_flags)",
           "explanation": {
             "ru": "ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.",
             "en": "An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact."
@@ -18656,10 +18656,10 @@
             "en": "1.5 fits binary16 exactly"
           },
           "lead": {
-            "ru": "fp16 adapter преобразует значение, не переинтерпретирует случайные bytes.",
-            "en": "The fp16 adapter converts a value rather than reinterpreting unrelated bytes."
+            "ru": "fp16 преобразует числовое значение между binary32 и binary16.",
+            "en": "fp16 converts a numeric value between binary32 and binary16."
           },
-          "code": "stored :uint16_t number\\float\\fp16_ieee_from_fp32_value(1.5)\nrestored :float number\\float\\fp16_ieee_to_fp32_value(stored)\nStandard\\assert(stored = 0x3E00)\nStandard\\assert(restored = 1.5)",
+          "code": "stored :uint16_t number.float\\fp16_ieee_from_fp32_value(1.5)\nrestored :float number.float\\fp16_ieee_to_fp32_value(stored)\nStandard\\assert(stored = 0x3E00)\nStandard\\assert(restored = 1.5)",
           "explanation": {
             "ru": "Hex 0x3E00 представляет 1.5; не все float values переживут conversion точно.",
             "en": "Hex 0x3E00 represents 1.5; not every float value survives conversion exactly."
@@ -18694,7 +18694,7 @@
             "ru": "ctx и decDouble a, b, total объявлены; text имеет 25 bytes.",
             "en": "ctx and decDouble a, b, total are declared; text has 25 bytes."
           },
-          "code": "number\\decimal\\decContextDefault(@ctx DecNumberNative\\decimal64Context())\nnumber\\decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber\\decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber\\decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber\\decimal\\decDoubleToString(@total @text[0])\nStandard\\assert(Standard\\strcmp(@text[0] \"0.30\") = 0)\nStandard\\assert(ctx\\status = 0)",
+          "code": "number.decimal\\decContextDefault(@ctx DecNumberNative\\decimal64Context())\nnumber.decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber.decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber.decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber.decimal\\decDoubleToString(@total @text[0])\nStandard\\assert(Standard\\strcmp(@text[0] \"0.30\") = 0)\nStandard\\assert(ctx\\status = 0)",
           "explanation": {
             "ru": "Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.",
             "en": "The decimal context preserves 0.10 + 0.20 as 0.30."
@@ -19448,7 +19448,7 @@
             "ru": "mp_int и text buffer инициализируются в этом фрагменте.",
             "en": "This excerpt initializes mp_int and a text buffer."
           },
-          "code": "value :number\\bigint\\libtommath\\mp_int\ntext :[32]char\nStandard\\assert(number\\bigint\\init(@value) = LibTomMathNative\\okay())\nStandard\\assert(number\\bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number\\bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
+          "code": "value :number.bigint\\libtommath\\mp_int\ntext :[32]char\nStandard\\assert(number.bigint\\init(@value) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
           "explanation": {
             "ru": "Десятичная запись содержит 31 цифру и завершающий ноль buffer.",
             "en": "Its decimal representation needs 31 digits plus a terminating buffer byte."
@@ -19488,7 +19488,7 @@
             "ru": "a, b, sum выделены через mp_rat_alloc; text содержит 32 bytes.",
             "en": "a, b and sum are allocated with mp_rat_alloc; text holds 32 bytes."
           },
-          "code": "Standard\\assert(number\\bigint\\mp_rat_set_value(a 1 6) = ImathNative\\okay())\nStandard\\assert(number\\bigint\\mp_rat_set_value(b 1 3) = ImathNative\\okay())\nStandard\\assert(number\\bigint\\mp_rat_add(a b sum) = ImathNative\\okay())\nStandard\\assert(number\\bigint\\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1/2\") = 0)",
+          "code": "Standard\\assert(number.bigint\\mp_rat_set_value(a 1 6) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_set_value(b 1 3) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_add(a b sum) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1/2\") = 0)",
           "explanation": {
             "ru": "Результат нормализован до 1/2, а не приблизительного decimal.",
             "en": "The result reduces to 1/2 rather than an approximate decimal."
@@ -19528,7 +19528,7 @@
             "ru": "value уже инициализирован; text имеет 32 bytes.",
             "en": "value is initialized and text has 32 bytes."
           },
-          "code": "Standard\\assert(number\\bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number\\bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber\\bigint\\clear(@value)",
+          "code": "Standard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber.bigint\\clear(@value)",
           "explanation": {
             "ru": "to_radix выбирает систему счисления 10; clear завершает lifetime большого integer.",
             "en": "to_radix selects base ten; clear ends the big integer’s lifetime."
@@ -20463,7 +20463,7 @@
             "ru": "Все три переменные — double.",
             "en": "All three variables are doubles."
           },
-          "code": "double:\n    relativeChange := 1e-12\n    logarithmicChange := math\\log1p(relativeChange)\n    recovered := math\\expm1(logarithmicChange)\nStandard\\assert(logarithmicChange > 0.0)\nStandard\\assert(math\\fabs(recovered - relativeChange) < 1e-27)",
+          "code": "double:\n    relativeChange := 1e-12\n    logarithmicChange := math.log1p(relativeChange)\n    recovered := math.expm1(logarithmicChange)\nStandard\\assert(logarithmicChange > 0.0)\nStandard\\assert(math.fabs(recovered - relativeChange) < 1e-27)",
           "explanation": {
             "ru": "Функции log1p и expm1 работают с изменением порядка 10⁻¹².",
             "en": "log1p and expm1 work with a change on the order of 10⁻¹²."
@@ -20503,7 +20503,7 @@
             "ru": "Coefficients перечислены от старшей степени: 2x² − 3x + 5.",
             "en": "Coefficients run from highest degree: 2x² − 3x + 5."
           },
-          "code": "coefficients :[3]double [2.0, -3.0, 5.0]\nmeasurement :double math\\polevl(3.0 @coefficients[0] 2)\nStandard\\assert(measurement = 14.0)",
+          "code": "coefficients :[3]double [2.0, -3.0, 5.0]\nmeasurement :double math.polevl(3.0 @coefficients[0] 2)\nStandard\\assert(measurement = 14.0)",
           "explanation": {
             "ru": "При x = 3 результат 18 − 9 + 5 = 14.",
             "en": "At x = 3, the result is 18 − 9 + 5 = 14."
@@ -20533,7 +20533,7 @@
             "ru": "axis = (0,0,1), direction = (1,0,0); turned объявлен.",
             "en": "axis is (0,0,1), direction is (1,0,0), and turned is declared."
           },
-          "code": "rotation :math\\linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath\\linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath\\linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math\\fabs(turned[0]) < 1e-6)\nStandard\\assert(math\\fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math\\fabs(turned[2]) < 1e-6)",
+          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math.fabs(turned[0]) < 1e-6)\nStandard\\assert(math.fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math.fabs(turned[2]) < 1e-6)",
           "explanation": {
             "ru": "1.570796… radians соответствует quarter turn, то есть 90°.",
             "en": "1.570796… radians is a quarter turn, or 90°."
@@ -22109,10 +22109,10 @@
             "en": "Gamma between integers"
           },
           "lead": {
-            "ru": "Используются double и существующий Cephes adapter.",
-            "en": "This uses doubles and the existing Cephes adapter."
+            "ru": "Аргументы и результаты функции gamma — значения double.",
+            "en": "The gamma function’s arguments and results are double values."
           },
-          "code": "double:\n    orders := math\\gamma(6.0)\n    half := math\\gamma(0.5)\nStandard\\assert(orders = 120.0)\nStandard\\assert(math\\fabs(half - math\\sqrt(3.14159265358979323846)) < 1e-12)",
+          "code": "double:\n    orders := math.gamma(6.0)\n    half := math.gamma(0.5)\nStandard\\assert(orders = 120.0)\nStandard\\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)",
           "explanation": {
             "ru": "Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.",
             "en": "Γ(6) = 120 and Γ(1/2) = √π show two parts of one function."
@@ -22152,7 +22152,7 @@
             "ru": "Model имеет mean 100 и standard deviation 15.",
             "en": "The model has mean 100 and standard deviation 15."
           },
-          "code": "double:\n    z := math\\ndtri(0.95)\n    cutoff := 100.0 + 15.0 * z\nStandard\\assert(math\\fabs(cutoff - 124.67280440427209) < 1e-10)\nStandard\\assert(math\\fabs(math\\ndtr(z) - 0.95) < 1e-12)",
+          "code": "double:\n    z := math.ndtri(0.95)\n    cutoff := 100.0 + 15.0 * z\nStandard\\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)\nStandard\\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)",
           "explanation": {
             "ru": "Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.",
             "en": "Threshold ≈ 124.673 is checked by calling the normal CDF back."
@@ -22192,7 +22192,7 @@
             "ru": "J₀ описывает одну из часто встречающихся radial dependencies.",
             "en": "J₀ describes a recurring radial dependence."
           },
-          "code": "node :double 2.4048255576957728\nStandard\\assert(math\\j0(0.0) = 1.0)\nStandard\\assert(math\\fabs(math\\j0(node)) < 1e-12)\nStandard\\assert(math\\j0(2.0) > 0.0)\nStandard\\assert(math\\j0(3.0) < 0.0)",
+          "code": "node :double 2.4048255576957728\nStandard\\assert(math.j0(0.0) = 1.0)\nStandard\\assert(math.fabs(math.j0(node)) < 1e-12)\nStandard\\assert(math.j0(2.0) > 0.0)\nStandard\\assert(math.j0(3.0) < 0.0)",
           "explanation": {
             "ru": "Около 2.4048255577 значение меняет знак; tolerance проверяет выбранный node.",
             "en": "Near 2.4048255577 the value changes sign; tolerance checks the selected node."
@@ -23743,7 +23743,7 @@
             "ru": "Control array хранит две 2D points, не четыре 1D points.",
             "en": "The control array stores two 2D points, not four 1D points."
           },
-          "code": "spline :math\\spline\\tinyspline\\tsBSpline math\\spline\\ts_bspline_init()\nnet :math\\spline\\tinyspline\\tsDeBoorNet math\\spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nStandard\\assert(math\\spline\\ts_bspline_new(2 2 1 TinySplineNative\\clampedSpline() @spline 0) = TinySplineNative\\success())\nStandard\\assert(math\\spline\\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\\success())",
+          "code": "spline :math.spline\\tinyspline\\tsBSpline math.spline\\ts_bspline_init()\nnet :math.spline\\tinyspline\\tsDeBoorNet math.spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nStandard\\assert(math.spline\\ts_bspline_new(2 2 1 TinySplineNative\\clampedSpline() @spline 0) = TinySplineNative\\success())\nStandard\\assert(math.spline\\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\\success())",
           "explanation": {
             "ru": "Degree 1 соединяет (0,0) с (4,8) прямым segment.",
             "en": "Degree one connects (0,0) and (4,8) with a straight segment."
@@ -23788,7 +23788,7 @@
             "ru": "spline подготовлен предыдущим setup; net инициализирован.",
             "en": "The spline has the preceding setup and net is initialized."
           },
-          "code": "Standard\\assert(math\\spline\\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\\success())\nconst: point :@double math\\spline\\ts_deboornet_result_ptr(@net)\nStandard\\assert(math\\fabs(point[0] - 1) < 1e-12 && math\\fabs(point[1] - 2) < 1e-12)\nmath\\spline\\ts_deboornet_free(@net)\nmath\\spline\\ts_bspline_free(@spline)",
+          "code": "Standard\\assert(math.spline\\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\\success())\nconst: point :@double math.spline\\ts_deboornet_result_ptr(@net)\nStandard\\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)\nmath.spline\\ts_deboornet_free(@net)\nmath.spline\\ts_bspline_free(@spline)",
           "explanation": {
             "ru": "Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.",
             "en": "Parameter 0.25 gives (1,2); the result pointer is used before freeing net."
@@ -23838,7 +23838,7 @@
             "ru": "Это smoothstep easing, смена закона движения, а не B-spline evaluator.",
             "en": "This is smoothstep easing, a timing rule, not a B-spline evaluator."
           },
-          "code": "float:\n    elapsed := 1.0\n    duration := 4.0\n    fraction := math\\linear\\smoothstep(0.0 1.0 elapsed / duration)\n    position := math\\linear\\lerp(10.0 30.0 fraction)\nStandard\\assert(fraction = 0.15625)\nStandard\\assert(position = 13.125)",
+          "code": "float:\n    elapsed := 1.0\n    duration := 4.0\n    fraction := math.linear\\smoothstep(0.0 1.0 elapsed / duration)\n    position := math.linear\\lerp(10.0 30.0 fraction)\nStandard\\assert(fraction = 0.15625)\nStandard\\assert(position = 13.125)",
           "explanation": {
             "ru": "Четверть времени даёт 0.15625 пути и position 13.125 между 10 и 30.",
             "en": "A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30."
@@ -25250,7 +25250,7 @@
             "ru": "x и w имеют длину 3; value и mass изначально равны 0.",
             "en": "x and w each hold three values; value and mass start at zero."
           },
-          "code": "math\\integrate\\lmx_sparse_gqu(3 @x[0] @w[0])\ni :int 0\nwhile: i < 3\n    value := value + w[i] * x[i] * x[i] * x[i] * x[i]\n    mass := mass + w[i]\n    i := i + 1\nStandard\\assert(math\\fabs(mass - 1.0) < 1e-14)\nStandard\\assert(math\\fabs(value - 0.2) < 1e-14)",
+          "code": "math.integrate\\lmx_sparse_gqu(3 @x[0] @w[0])\ni :int 0\nwhile: i < 3\n    value := value + w[i] * x[i] * x[i] * x[i] * x[i]\n    mass := mass + w[i]\n    i := i + 1\nStandard\\assert(math.fabs(mass - 1.0) < 1e-14)\nStandard\\assert(math.fabs(value - 0.2) < 1e-14)",
           "explanation": {
             "ru": "Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.",
             "en": "The weighted sum gives 1/5 on [0,1]; the weights sum to one."
@@ -25285,10 +25285,10 @@
             "ru": "nodes и weights выделены для четырёх 2D points; integral и mass равны 0.",
             "en": "nodes and weights hold four 2D points; integral and mass start at zero."
           },
-          "code": "Standard\\assert(math\\integrate\\lmx_stroud_cn_leg_03_1_size(2) = 4)\nmath\\integrate\\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])\ni :int 0\nwhile: i < 4\n    double:\n        x := nodes[2 * i]\n        y := nodes[2 * i + 1]\n    integral := integral + weights[i] * (x * x + y * y)\n    mass := mass + weights[i]\n    i := i + 1",
+          "code": "Standard\\assert(math.integrate\\lmx_stroud_cn_leg_03_1_size(2) = 4)\nmath.integrate\\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])\ni :int 0\nwhile: i < 4\n    double:\n        x := nodes[2 * i]\n        y := nodes[2 * i + 1]\n    integral := integral + weights[i] * (x * x + y * y)\n    mass := mass + weights[i]\n    i := i + 1\nStandard\\assert(math.fabs(mass - 4) < 1e-12)\nStandard\\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)",
           "explanation": {
-            "ru": "Полная проверка получает area 4 и integral x²+y² = 8/3.",
-            "en": "The full check gives area 4 and integral x²+y² = 8/3."
+            "ru": "Сумма весов даёт площадь 4, а взвешенная сумма x²+y² — интеграл 8/3; обе величины проверяются отдельно.",
+            "en": "The weights sum to area 4, while the weighted sum of x²+y² gives integral 8/3; both quantities are checked separately."
           },
           "after_section": 3,
           "sources": [
@@ -25320,7 +25320,7 @@
             "ru": "Callback exponentialIntegrand вычисляет exp(−x).",
             "en": "The exponentialIntegrand callback computes exp(−x)."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math\\integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math\\fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.",
             "en": "The integral on [0,+∞) is one; status and error estimate are checked separately."
@@ -26356,7 +26356,7 @@
             "ru": "x выделен через lbfgs_malloc(2) и начинается с (0,0); callback задаёт (x₀−3)²+(x₁+2)² и gradient.",
             "en": "x is allocated with lbfgs_malloc(2), starts at (0,0), and the callback supplies (x₀−3)²+(x₁+2)² and its gradient."
           },
-          "code": "parameters :math\\optimize\\liblbfgs\\lbfgs_parameter_t\nmath\\optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math\\optimize\\lbfgs(2 x @value LbfgsNative\\quadraticObjective() 0 0 @parameters)\nStandard\\assert(status = LbfgsNative\\success())\nStandard\\assert(math\\fabs(x[0] - 3) < 1e-6 && math\\fabs(x[1] + 2) < 1e-6)\nStandard\\assert(value < 1e-12)\nmath\\optimize\\lbfgs_free(x)",
+          "code": "parameters :math.optimize\\liblbfgs\\lbfgs_parameter_t\nmath.optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math.optimize\\lbfgs(2 x @value LbfgsNative\\quadraticObjective() 0 0 @parameters)\nStandard\\assert(status = LbfgsNative\\success())\nStandard\\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)\nStandard\\assert(value < 1e-12)\nmath.optimize\\lbfgs_free(x)",
           "explanation": {
             "ru": "Получается (3,−2); маленький objective проверяется отдельно от success status.",
             "en": "The result is (3,−2); the objective is checked independently of success status."
@@ -26401,7 +26401,7 @@
             "ru": "calibrationResidual содержит четыре точки из полной программы.",
             "en": "calibrationResidual supplies the full program’s four observations."
           },
-          "code": "parameters :[2]double [0, 0]\nresult :math\\fit\\cmpfit\\mp_result\nStandard\\memset(@result 0 sizeof(result))\nstatus :int math\\fit\\mpfit(CmpfitNative\\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nStandard\\assert(status >= CmpfitNative\\chiConverged() && status <= CmpfitNative\\directionConverged())\nStandard\\assert(math\\fabs(parameters[0] - 1) < 1e-9 && math\\fabs(parameters[1] - 2) < 1e-9)\nStandard\\assert(result\\bestnorm < 1e-18)",
+          "code": "parameters :[2]double [0, 0]\nresult :math.fit\\cmpfit\\mp_result\nStandard\\memset(@result 0 sizeof(result))\nstatus :int math.fit\\mpfit(CmpfitNative\\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nStandard\\assert(status >= CmpfitNative\\chiConverged() && status <= CmpfitNative\\directionConverged())\nStandard\\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)\nStandard\\assert(result\\bestnorm < 1e-18)",
           "explanation": {
             "ru": "Parameters становятся [1,2], то есть y = 1 + 2x.",
             "en": "Parameters become [1,2], meaning y = 1 + 2x."
@@ -26424,6 +26424,9 @@
               "symbol": "math\\fabs",
               "line": 326
             }
+          ],
+          "local_roots": [
+            "result"
           ]
         },
         {
@@ -26436,7 +26439,7 @@
             "ru": "Callback squareRootResidual вычисляет x² − 2.",
             "en": "The squareRootResidual callback computes x² − 2."
           },
-          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math\\fit\\hybrd1(CminpackNative\\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nStandard\\assert(status = 1)\nStandard\\assert(math\\fabs(x[0] - math\\sqrt(2.0)) < 1e-10)\nStandard\\assert(math\\fabs(residual[0]) < 1e-12)",
+          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math.fit\\hybrd1(CminpackNative\\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nStandard\\assert(status = 1)\nStandard\\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)\nStandard\\assert(math.fabs(residual[0]) < 1e-12)",
           "explanation": {
             "ru": "Starting point 1 приводит к положительному root √2; это другая задача, чем общий minimum.",
             "en": "Starting at one finds the positive root √2, a different task from general minimization."
@@ -27610,7 +27613,7 @@
             "ru": "context и options обнулены; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.",
             "en": "context and options are zeroed; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0."
           },
-          "code": "context\\function := LsodaNative\\decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math\\ode\\lsoda_prepare(@context @options))",
+          "code": "context\\function := LsodaNative\\decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math.ode\\lsoda_prepare(@context @options))",
           "explanation": {
             "ru": "Callback задаёт y′=−y; подготовка solver ещё не продвигает time.",
             "en": "The callback supplies y′=−y; preparing the solver does not yet advance time."
@@ -27640,7 +27643,7 @@
             "ru": "Solver подготовлен для initial value y(0)=1.",
             "en": "The solver is prepared with initial value y(0)=1."
           },
-          "code": "Standard\\assert(math\\ode\\lsoda(@context @state[0] @time 2) = 2)\nStandard\\assert(context\\state = 2 && time = 2)\nStandard\\assert(math\\fabs(state[0] - math\\exp(-2.0)) < 2e-9)\nmath\\ode\\lsoda_free(@context)",
+          "code": "Standard\\assert(math.ode\\lsoda(@context @state[0] @time 2) = 2)\nStandard\\assert(context\\state = 2 && time = 2)\nStandard\\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)\nmath.ode\\lsoda_free(@context)",
           "explanation": {
             "ru": "Numeric result сравнивается с exp(−2), затем resources освобождаются.",
             "en": "The numerical result is compared with exp(−2), then resources are released."
@@ -27685,7 +27688,7 @@
             "ru": "Это другой вопрос: integral exp(−t) на [0,+∞), а не value в t=2.",
             "en": "This asks a different question: the integral of exp(−t) on [0,+∞), not its value at t=2."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math\\integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math\\fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Finite total area 1 сосуществует с бесконечным временем затухания.",
             "en": "A finite total area of one coexists with decay over infinite time."
@@ -28506,7 +28509,7 @@
             "ru": "generator объявлен; expected=[4,4,3,2,2,5].",
             "en": "generator is declared; expected=[4,4,3,2,2,5]."
           },
-          "code": "random\\pcg_setseq_64_srandom_r(@generator 42 54)\ni :int 0\nwhile: i < 6\n    face :uint32_t (1 + random\\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))\n    Standard\\assert(face >= 1)\n    Standard\\assert(face <= 6)\n    Standard\\assert(face = expected[i])\n    i := i + 1",
+          "code": "random.pcg_setseq_64_srandom_r(@generator 42 54)\ni :int 0\nwhile: i < 6\n    face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))\n    Standard\\assert(face >= 1)\n    Standard\\assert(face <= 6)\n    Standard\\assert(face = expected[i])\n    i := i + 1",
           "explanation": {
             "ru": "Bounded output 0…5 смещается на 1 для faces 1…6.",
             "en": "Bounded output zero through five is shifted to faces one through six."
@@ -28541,7 +28544,7 @@
             "ru": "first и second — разные state objects; sequence выделен для шести integers.",
             "en": "first and second are separate state objects; sequence holds six integers."
           },
-          "code": "random\\pcg_setseq_64_srandom_r(@first 42 54)\nrandom\\pcg_setseq_64_srandom_r(@second 42 54)\ni :int 0\nwhile: i < 6\n    sequence[i] := random\\pcg_setseq_64_xsh_rr_32_random_r(@first)\n    Standard\\assert(sequence[i] = random\\pcg_setseq_64_xsh_rr_32_random_r(@second))\n    i := i + 1",
+          "code": "random.pcg_setseq_64_srandom_r(@first 42 54)\nrandom.pcg_setseq_64_srandom_r(@second 42 54)\ni :int 0\nwhile: i < 6\n    sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)\n    Standard\\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))\n    i := i + 1",
           "explanation": {
             "ru": "Совпадающие seed и stream дают одинаковые последовательности.",
             "en": "Matching seeds and stream parameters produce matching sequences."
@@ -28576,7 +28579,7 @@
             "ru": "seed=0, point имеет два float; expected содержит проверяемые coordinates.",
             "en": "seed is zero, point holds two floats, and expected stores checked coordinates."
           },
-          "code": "i :int 0\nwhile: i < 4\n    random\\lmx_sobol_i4_sobol(2 @seed @point[0])\n    Standard\\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])\n    i := i + 1\nStandard\\assert(seed = 4)",
+          "code": "i :int 0\nwhile: i < 4\n    random.lmx_sobol_i4_sobol(2 @seed @point[0])\n    Standard\\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])\n    i := i + 1\nStandard\\assert(seed = 4)",
           "explanation": {
             "ru": "Получаются (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).",
             "en": "The points are (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)."
@@ -29356,7 +29359,7 @@
             "ru": "earth и output doubles объявлены; coordinates задаются в degrees.",
             "en": "earth and output doubles are declared; coordinates use degrees."
           },
-          "code": "geo\\geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo\\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math\\fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math\\fabs(bearing - 90.0) < 1e-12)",
+          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math.fabs(bearing - 90.0) < 1e-12)",
           "explanation": {
             "ru": "На экваторе получается около 111 319.491 m и azimuth 90°.",
             "en": "At the equator the result is about 111,319.491 m with azimuth 90°."
@@ -29396,7 +29399,7 @@
             "ru": "Используются distance и bearing предыдущего inverse call.",
             "en": "This uses distance and bearing from the preceding inverse call."
           },
-          "code": "geo\\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)\nStandard\\assert(math\\fabs(latitude) < 1e-12)\nStandard\\assert(math\\fabs(longitude - 1.0) < 1e-12)",
+          "code": "geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)\nStandard\\assert(math.fabs(latitude) < 1e-12)\nStandard\\assert(math.fabs(longitude - 1.0) < 1e-12)",
           "explanation": {
             "ru": "Direct calculation восстанавливает latitude 0°, longitude 1°.",
             "en": "The direct calculation recovers latitude 0°, longitude 1°."
@@ -29431,7 +29434,7 @@
             "ru": "sentence — RMC fixture со временем 12:35:19 и valid fix.",
             "en": "sentence is the RMC fixture with time 12:35:19 and a valid fix."
           },
-          "code": "fix :geo\\minmea\\struct_minmea_sentence_rmc\nStandard\\assert(geo\\minmea_check(sentence 1))\nStandard\\assert(geo\\minmea_parse_rmc(@fix sentence) && fix\\valid)\nStandard\\assert(math\\fabs(geo\\minmea_tocoord(@(fix\\latitude)) - 48.1173) < 1e-5)\nStandard\\assert(math\\fabs(geo\\minmea_tocoord(@(fix\\longitude)) - 11.5166666667) < 1e-5)\nStandard\\assert(fix\\time\\hours = 12 && fix\\time\\minutes = 35 && fix\\time\\seconds = 19)",
+          "code": "fix :geo.minmea\\struct_minmea_sentence_rmc\nStandard\\assert(geo.minmea_check(sentence 1))\nStandard\\assert(geo.minmea_parse_rmc(@fix sentence) && fix\\valid)\nStandard\\assert(math.fabs(geo.minmea_tocoord(@(fix\\latitude)) - 48.1173) < 1e-5)\nStandard\\assert(math.fabs(geo.minmea_tocoord(@(fix\\longitude)) - 11.5166666667) < 1e-5)\nStandard\\assert(fix\\time\\hours = 12 && fix\\time\\minutes = 35 && fix\\time\\seconds = 19)",
           "explanation": {
             "ru": "tocoord переводит degrees/minutes в decimal degrees.",
             "en": "tocoord converts degrees/minutes into decimal degrees."
@@ -30272,7 +30275,7 @@
             "ru": "A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.",
             "en": "A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree and callback are prepared."
           },
-          "code": "Standard\\assert(geo\\rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo\\rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo\\rtree_count(tree) = 2)\ngeo\\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\\collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo\\rtree_free(tree)",
+          "code": "Standard\\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\\collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
           "explanation": {
             "ru": "Результат содержит один match с ID 7.",
             "en": "The result contains one match with ID seven."
@@ -30317,7 +30320,7 @@
             "ru": "cell, parent и text buffer уже объявлены.",
             "en": "cell, parent and the text buffer are declared."
           },
-          "code": "Standard\\assert(geo\\stringToH3(\"8928308280fffff\" @cell) = H3Native\\success())\nStandard\\assert(geo\\isValidCell(cell) && geo\\getResolution(cell) = 9)\nStandard\\assert(geo\\cellToParent(cell 7 @parent) = H3Native\\success())\nStandard\\assert(geo\\isValidCell(parent) && geo\\getResolution(parent) = 7)\nStandard\\assert(geo\\h3ToString(parent @text[0] 17) = H3Native\\success())\nStandard\\assert(Standard\\strcmp(@text[0] \"872830828ffffff\") = 0)",
+          "code": "Standard\\assert(geo.stringToH3(\"8928308280fffff\" @cell) = H3Native\\success())\nStandard\\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)\nStandard\\assert(geo.cellToParent(cell 7 @parent) = H3Native\\success())\nStandard\\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)\nStandard\\assert(geo.h3ToString(parent @text[0] 17) = H3Native\\success())\nStandard\\assert(Standard\\strcmp(@text[0] \"872830828ffffff\") = 0)",
           "explanation": {
             "ru": "Resolution 9 получает parent resolution 7; это связь hierarchy.",
             "en": "Resolution nine maps to a resolution-seven parent, a hierarchy relationship."
@@ -30367,7 +30370,7 @@
             "ru": "Points a, b, point и nearest уже объявлены.",
             "en": "Points a, b, point and nearest are declared."
           },
-          "code": "geo\\collision\\ccdVec3Set(@a 0 0 0)\ngeo\\collision\\ccdVec3Set(@b 4 0 0)\ngeo\\collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo\\collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math\\fabs(squared - 9) < 1e-12)\nStandard\\assert(math\\fabs(geo\\collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo\\collision\\ccdVec3Y(@nearest) = 0 && geo\\collision\\ccdVec3Z(@nearest) = 0)",
+          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math.fabs(squared - 9) < 1e-12)\nStandard\\assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
           "explanation": {
             "ru": "Такой geometry test может уточнять кандидатов после отбора по bounds; здесь вычисляется только distance.",
             "en": "This geometry test can refine candidates selected by bounds; this excerpt only computes distance."
@@ -31165,7 +31168,7 @@
             "ru": "Пример создаёт свой временный attributes.dbf.",
             "en": "The example creates its own temporary attributes.dbf."
           },
-          "code": "table :geo\\shapelib\\DBFHandle geo\\DBFCreate(\"attributes.dbf\")\nStandard\\assert(table != 0)\nStandard\\assert(geo\\DBFAddField(table \"HEIGHT\" ShapelibNative\\doubleField() 10 2) = 0)\nStandard\\assert(geo\\DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo\\DBFClose(table)",
+          "code": "table :geo.shapelib\\DBFHandle geo.DBFCreate(\"attributes.dbf\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFAddField(table \"HEIGHT\" ShapelibNative\\doubleField() 10 2) = 0)\nStandard\\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo.DBFClose(table)",
           "explanation": {
             "ru": "Field width 10 и precision 2 позволяют сохранить 31.25.",
             "en": "Field width ten and precision two store 31.25."
@@ -31210,7 +31213,7 @@
             "ru": "Файл создан и закрыт предыдущим фрагментом.",
             "en": "The file was created and closed by the preceding excerpt."
           },
-          "code": "table := geo\\DBFOpen(\"attributes.dbf\" \"rb\")\nStandard\\assert(table != 0)\nStandard\\assert(geo\\DBFGetRecordCount(table) = 1 && geo\\DBFGetFieldCount(table) = 1)\nStandard\\assert(geo\\DBFReadDoubleAttribute(table 0 0) = 31.25)\ngeo\\DBFClose(table)\nStandard\\assert(Standard\\remove(\"attributes.dbf\") = 0)",
+          "code": "table := geo.DBFOpen(\"attributes.dbf\" \"rb\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)\nStandard\\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)\ngeo.DBFClose(table)\nStandard\\assert(Standard\\remove(\"attributes.dbf\") = 0)",
           "explanation": {
             "ru": "Проверяются и dimensions table, и значение; затем fixture удаляется.",
             "en": "Both table dimensions and value are checked before removing the fixture."
@@ -31260,7 +31263,7 @@
             "ru": "Ellipsoid и output variables объявлены; input — degrees.",
             "en": "The ellipsoid and outputs are declared; inputs use degrees."
           },
-          "code": "geo\\geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo\\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math\\fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math\\fabs(bearing - 90.0) < 1e-12)",
+          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math.fabs(bearing - 90.0) < 1e-12)",
           "explanation": {
             "ru": "Geodesic calculation учитывает модель Земли, а не умножает degrees на одну константу повсюду.",
             "en": "The geodesic calculation uses an Earth model instead of one universal degree-to-metre factor."
@@ -32112,7 +32115,7 @@
             "ru": "Это calendar conversion без выбора физического time scale.",
             "en": "This is calendar conversion without selecting a physical time scale."
           },
-          "code": "double: base day fraction\nint: year month date\nStandard\\assert(astro\\eraCal2jd(2000 1 1 @base @day) = 0)\nStandard\\assert(base + day = 2451544.5)",
+          "code": "double: base day fraction\nint: year month date\nStandard\\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)\nStandard\\assert(base + day = 2451544.5)",
           "explanation": {
             "ru": "Midnight 2000-01-01 соответствует сумме 2451544.5.",
             "en": "Midnight on 2000-01-01 corresponds to a sum of 2451544.5."
@@ -32142,7 +32145,7 @@
             "ru": "base и day содержат two-part Julian date предыдущего call; outputs объявлены.",
             "en": "base and day hold the previous call’s two-part Julian date; outputs are declared."
           },
-          "code": "Standard\\assert(astro\\eraJd2cal(base day @year @month @date @fraction) = 0)\nStandard\\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)",
+          "code": "Standard\\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)\nStandard\\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)",
           "explanation": {
             "ru": "Возвращаются year 2000, month 1, day 1, fraction 0.",
             "en": "The outputs are year 2000, month one, day one, fraction zero."
@@ -32172,7 +32175,7 @@
             "ru": "line1 и line2 — TLE fixture 2000 года; tle, position и velocity выделены.",
             "en": "line1 and line2 are the year-2000 TLE fixture; tle, position and velocity are allocated."
           },
-          "code": "orbit\\parseLines(@tle @line1[0] @line2[0])\norbit\\getRV(@tle 0 @position[0] @velocity[0])\nStandard\\assert(tle\\sgp4Error = 0)",
+          "code": "orbit.parseLines(@tle @line1[0] @line2[0])\norbit.getRV(@tle 0 @position[0] @velocity[0])\nStandard\\assert(tle\\sgp4Error = 0)",
           "explanation": {
             "ru": "Argument 0 — время относительно epoch; это не текущая позиция спутника.",
             "en": "Argument zero is time relative to the epoch, not the satellite’s current position."
@@ -33051,7 +33054,7 @@
             "ru": "Filter и observation инициализированы: x=10, P=4, z=14, H=1, R=4 в Q16.16.",
             "en": "Filter and observation are initialized with x=10, P=4, z=14, H=1, R=4 in Q16.16."
           },
-          "code": "math\\filter\\kalman_correct(@filter @observation)\nStandard\\assert(filter\\x\\errors = 0 && filter\\P\\errors = 0)\nStandard\\assert(math\\fabs(number\\fixed\\fix16_to_dbl(filter\\x\\data[0][0]) - 12) < 0.001)\nStandard\\assert(math\\fabs(number\\fixed\\fix16_to_dbl(filter\\P\\data[0][0]) - 2) < 0.001)",
+          "code": "math.filter\\kalman_correct(@filter @observation)\nStandard\\assert(filter\\x\\errors = 0 && filter\\P\\errors = 0)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\x\\data[0][0]) - 12) < 0.001)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\P\\data[0][0]) - 2) < 0.001)",
           "explanation": {
             "ru": "Estimate становится 12, variance — 2 при этих assumptions.",
             "en": "Under these assumptions the estimate becomes twelve and variance two."
@@ -33091,7 +33094,7 @@
             "ru": "q=(w,x,y,z)=(√0.5,0,0,√0.5).",
             "en": "q=(w,x,y,z)=(√0.5,0,0,√0.5)."
           },
-          "code": "angles :sensor\\fusion\\FusionEuler sensor\\FusionQuaternionToEuler(q)\nStandard\\assert(math\\fabsf(angles\\angle\\roll) < 0.001)\nStandard\\assert(math\\fabsf(angles\\angle\\pitch) < 0.001)\nStandard\\assert(math\\fabsf(angles\\angle\\yaw - 90.0) < 0.001)",
+          "code": "angles :sensor.fusion\\FusionEuler sensor.FusionQuaternionToEuler(q)\nStandard\\assert(math.fabsf(angles\\angle\\roll) < 0.001)\nStandard\\assert(math.fabsf(angles\\angle\\pitch) < 0.001)\nStandard\\assert(math.fabsf(angles\\angle\\yaw - 90.0) < 0.001)",
           "explanation": {
             "ru": "Yaw равен 90° при нулевых roll и pitch.",
             "en": "Yaw is 90° with zero roll and pitch."
@@ -33126,7 +33129,7 @@
             "ru": "Q16.16 matrix a=diag(2,3), b=(4,5); output обнулён.",
             "en": "The Q16.16 matrix a=diag(2,3), b=(4,5); output is zeroed."
           },
-          "code": "math\\linear\\mf16_mul(@out @a @b)\nStandard\\assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nStandard\\assert(out\\data[0][0] = 8 * LibFixMathNative\\one() && out\\data[1][0] = 15 * LibFixMathNative\\one())",
+          "code": "math.linear\\mf16_mul(@out @a @b)\nStandard\\assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nStandard\\assert(out\\data[0][0] = 8 * LibFixMathNative\\one() && out\\data[1][0] = 15 * LibFixMathNative\\one())",
           "explanation": {
             "ru": "Matrix multiplication даёт (8,15); это linear transform, а не Kalman measurement update.",
             "en": "Matrix multiplication gives (8,15); this applies a linear transform, not a Kalman measurement update."
@@ -34001,7 +34004,7 @@
             "ru": "pid объявлен и обнулён, поэтому Ki=Kd=0.",
             "en": "pid is declared and zeroed, so Ki=Kd=0."
           },
-          "code": "pid\\Kp := 2\npid\\T := 1\npid\\tau := 1\npid\\limMin := 0\npid\\limMax := 8\npid\\limMinInt := 0\npid\\limMaxInt := 0\ncontrol\\PIDController_Init(@pid)",
+          "code": "pid\\Kp := 2\npid\\T := 1\npid\\tau := 1\npid\\limMin := 0\npid\\limMax := 8\npid\\limMinInt := 0\npid\\limMaxInt := 0\ncontrol.PIDController_Init(@pid)",
           "explanation": {
             "ru": "Kp=2, период T=1, output ограничен диапазоном 0…8.",
             "en": "Kp is two, T is one, and output is limited to zero through eight."
@@ -34031,7 +34034,7 @@
             "ru": "Используется подготовленный PID; setpoint=25, measurement=20.",
             "en": "The prepared PID receives setpoint 25 and measurement 20."
           },
-          "code": "Standard\\assert(control\\PIDController_Update(@pid 25 20) = 8)",
+          "code": "Standard\\assert(control.PIDController_Update(@pid 25 20) = 8)",
           "explanation": {
             "ru": "Request 2×5=10 ограничивается до 8.",
             "en": "The request 2×5=10 is clipped to eight."
@@ -34061,7 +34064,7 @@
             "ru": "Тот же controller получает новое measurement 24.",
             "en": "The same controller receives the new measurement 24."
           },
-          "code": "Standard\\assert(control\\PIDController_Update(@pid 25 24) = 2)",
+          "code": "Standard\\assert(control.PIDController_Update(@pid 25 24) = 2)",
           "explanation": {
             "ru": "Error 1 даёт output 2, уже без clipping.",
             "en": "Error one gives output two, without clipping."
@@ -35059,7 +35062,7 @@
             "ru": "net создан с linear activation; input=[3].",
             "en": "net was created with linear activation; input=[3]."
           },
-          "code": "net\\layers[1]\\neurons[0]\\weights[0] := 2\nnet\\layers[1]\\neurons[0]\\bias := 1\nml\\forward_propagation(net @input[0])\nStandard\\assert(net\\layers[1]\\neurons[0]\\output = 7)\nml\\free_network(net)",
+          "code": "net\\layers[1]\\neurons[0]\\weights[0] := 2\nnet\\layers[1]\\neurons[0]\\bias := 1\nml.forward_propagation(net @input[0])\nStandard\\assert(net\\layers[1]\\neurons[0]\\output = 7)\nml.free_network(net)",
           "explanation": {
             "ru": "Forward pass даёт 7; weights здесь заданы вручную.",
             "en": "The forward pass gives seven; the weights are assigned manually."
@@ -35082,6 +35085,9 @@
               "symbol": "ml\\free_network",
               "line": 185
             }
+          ],
+          "local_roots": [
+            "net"
           ]
         },
         {
@@ -35094,7 +35100,7 @@
             "ru": "Network: один input, без hidden layers, один linear output, нулевые weights; input=[2], desired=[4].",
             "en": "Network: one input, no hidden layers, one linear output, zero weights; input=[2], desired=[4]."
           },
-          "code": "prediction :@double ml\\genann_run(network @input[0])\nbefore :double prediction[0]\nml\\genann_train(network @input[0] @desired[0] 0.1)\nprediction := ml\\genann_run(network @input[0])\nafter :double prediction[0]\nStandard\\assert(before = 0.0)\nStandard\\assert(math\\fabs(after - 2.0) < 1e-12)\nStandard\\assert(math\\fabs(desired[0] - after) < math\\fabs(desired[0] - before))",
+          "code": "prediction :@double ml.genann_run(network @input[0])\nbefore :double prediction[0]\nml.genann_train(network @input[0] @desired[0] 0.1)\nprediction := ml.genann_run(network @input[0])\nafter :double prediction[0]\nStandard\\assert(before = 0.0)\nStandard\\assert(math.fabs(after - 2.0) < 1e-12)\nStandard\\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))",
           "explanation": {
             "ru": "Prediction меняется 0 → 2; это локальное улучшение одного примера.",
             "en": "Prediction changes from zero to two, a local improvement on one example."
@@ -35134,7 +35140,7 @@
             "ru": "operation уже связывает float tensors [-2,0,3,-0.5] и output shape [4].",
             "en": "operation already connects float tensor [-2,0,3,-0.5] to output shape [4]."
           },
-          "code": "Standard\\assert(ml\\nnabla\\allocate_relu_local_context(@operation) = NnablaNative\\success())\nStandard\\assert(ml\\nnabla\\exec_relu(@operation) = NnablaNative\\success())\ni :int 0\nwhile: i < 4\n    Standard\\assert(result[i] = expected[i])\n    i := i + 1\nStandard\\assert(ml\\nnabla\\free_relu_local_context(@operation) = NnablaNative\\success())",
+          "code": "Standard\\assert(ml.nnabla\\allocate_relu_local_context(@operation) = NnablaNative\\success())\nStandard\\assert(ml.nnabla\\exec_relu(@operation) = NnablaNative\\success())\ni :int 0\nwhile: i < 4\n    Standard\\assert(result[i] = expected[i])\n    i := i + 1\nStandard\\assert(ml.nnabla\\free_relu_local_context(@operation) = NnablaNative\\success())",
           "explanation": {
             "ru": "Expected [0,0,3,0] проверяется по всем четырём элементам.",
             "en": "Expected [0,0,3,0] is checked across all four elements."
@@ -35997,7 +36003,7 @@
             "ru": "table содержит vectors (3,0),(0,3); ids=[0,1], dimension=2.",
             "en": "table contains vectors (3,0),(0,3); ids=[0,1], dimension=2."
           },
-          "code": "out :[2]float\nStandard\\assert(ml\\embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\\okay())\nStandard\\assert(math\\fabsf(out[0] - 0.7071067811865475) < 1e-6)\nStandard\\assert(math\\fabsf(out[1] - out[0]) < 1e-6)\nStandard\\assert(math\\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
+          "code": "out :[2]float\nStandard\\assert(ml.embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\\okay())\nStandard\\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)\nStandard\\assert(math.fabsf(out[1] - out[0]) < 1e-6)\nStandard\\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
           "explanation": {
             "ru": "Output (1/√2,1/√2) имеет длину 1.",
             "en": "The output (1/√2,1/√2) has length one."
@@ -36032,7 +36038,7 @@
             "ru": "database и query объявлены; sqlite-vec extension подключается к этой database.",
             "en": "database and query are declared; sqlite-vec is initialized for this database."
           },
-          "code": "Standard\\assert(db\\sql\\open(\":memory:\", @database) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db\\sql\\vector\\sqlite3_vec_init(database, 0, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db\\sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db\\sql\\step(query) = SqliteNative\\SQLITE_ROW() && db\\sql\\column_double(query, 0) = 5.0)\nStandard\\assert(db\\sql\\step(query) = SqliteNative\\SQLITE_DONE())\nStandard\\assert(db\\sql\\finalize(query) = SqliteNative\\SQLITE_OK() && db\\sql\\close(database) = SqliteNative\\SQLITE_OK())",
+          "code": "Standard\\assert(db.sql\\open(\":memory:\", @database) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\vector\\sqlite3_vec_init(database, 0, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\step(query) = SqliteNative\\SQLITE_ROW() && db.sql\\column_double(query, 0) = 5.0)\nStandard\\assert(db.sql\\step(query) = SqliteNative\\SQLITE_DONE())\nStandard\\assert(db.sql\\finalize(query) = SqliteNative\\SQLITE_OK() && db.sql\\close(database) = SqliteNative\\SQLITE_OK())",
           "explanation": {
             "ru": "L2 distance между (1,2) и (4,6) равен 5.",
             "en": "The L2 distance between (1,2) and (4,6) is five."
@@ -36092,7 +36098,7 @@
             "ru": "start=(1,2,3), target=(4,6,3); output vectors объявлены.",
             "en": "start=(1,2,3), target=(4,6,3); output vectors are declared."
           },
-          "code": "math\\linear\\linmath\\vec3_sub(difference target start)\ndistance :float math\\linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath\\linear\\linmath\\vec3_norm(direction difference)\nmath\\linear\\linmath\\vec3_scale(step direction 2.0)",
+          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
           "explanation": {
             "ru": "Это geometric illustration normalization, без языковой embedding model.",
             "en": "This geometrically illustrates normalization without a language-embedding model."

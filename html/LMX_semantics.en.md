@@ -3718,7 +3718,7 @@ Types and access restrictions belong to the selected places and elements. Changi
 <a id="system-receivers"></a>
 ### 17.4. Inspecting and preparing a graph
 
-System operations live under the ordinary group `sys.*`; their member names are not globally reserved words. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object.
+The system package is written `sys.*`, and its fields are `sys.check`, `sys.c\layout`, and so on. Every kernel package separates its first field with one dot and retains `\` for later steps: `math.cephes\sqrt`. Import a package with `import: math.*`. The name `sys` and its member names remain available for ordinary declarations. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
 | Operation | Purpose |
 | --- | --- |

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\schema`.
+Группа: `document.schema`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -30,14 +30,14 @@
 | `URL`, `buffer`, `size` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `err`, `warn`, `serror` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101850)
+- [`document.schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101850)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
   **Форма вызова [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101850):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
+  document.schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
   ```
 
   **Реализация C:** [relaxng.c:6640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-6640)
@@ -50,7 +50,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100990)
+- [`document.schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100990)
 
   Получите информацию callback, используемую для обработки ошибок в context проверки.
 
@@ -59,7 +59,7 @@
   **Форма вызова [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L100990):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   **Реализация C:** [relaxng.c:7463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7463)
@@ -72,7 +72,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101783)
+- [`document.schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101783)
 
   Создайте context анализатора XML RelaxNGs для этого документа. Примечание. Поскольку процесс компиляции схемы RelaxNG изменяет документ, parameter `doc` дублируется внутри.
 
@@ -81,7 +81,7 @@
   **Форма вызова [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101783):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
+  document.schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
   ```
 
   **Реализация C:** [relaxng.c:6609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-6609)
@@ -94,7 +94,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100915)
+- [`document.schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100915)
 
   Создайте context анализа XML RelaxNGs для того buffer memory, который, как ожидается, будет содержать файл XML RelaxNGs.
 
@@ -103,7 +103,7 @@
   **Форма вызова [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100915):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
+  document.schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
   ```
 
   **Реализация C:** [relaxng.c:6581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-6581)
@@ -116,7 +116,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100879)
+- [`document.schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100879)
 
   Интерфейсы для парсинга.
 
@@ -125,7 +125,7 @@
   **Форма вызова [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100879):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
+  document.schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
   ```
 
   <details>
@@ -145,7 +145,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101841)
+- [`document.schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101841)
 
   проанализировать ресурс определения схемы и построить внутреннюю structure схемы XML, которую можно использовать для проверки instance.
 
@@ -154,7 +154,7 @@
   **Форма вызова [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L101841):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGParse(input_ctxt)
+  document.schema\libxml2\xmlRelaxNGParse(input_ctxt)
   ```
 
   **Реализация C:** [relaxng.c:7282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7282)
@@ -167,14 +167,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101006)
+- [`document.schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101006)
 
   Установите callback, используемые для обработки ошибок для context проверки.
 
   **Форма вызова [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101006):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   <details>
@@ -194,14 +194,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101034)
+- [`document.schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101034)
 
   Установите callback, используемые для обработки ошибок для context синтаксического анализа.
 
   **Форма вызова [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101034):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
+  document.schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
   ```
 
   **Реализация C:** [relaxng.c:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7486)
@@ -214,14 +214,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101930)
+- [`document.schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101930)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
   **Форма вызова [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101930):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
+  document.schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:12242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-12242)
@@ -234,7 +234,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101243)
+- [`document.schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101243)
 
   Получите информацию callback, используемую для обработки ошибок в context синтаксического анализатора.
 
@@ -243,7 +243,7 @@
   **Форма вызова [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101243):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   **Реализация C:** [xmlschemas.c:21033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-21033)
@@ -256,7 +256,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101795)
+- [`document.schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101795)
 
   Создайте context анализа схем XML для этого документа. NB. Документ может быть изменен в процессе анализа.
 
@@ -265,7 +265,7 @@
   **Форма вызова [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101795):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
+  document.schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
   ```
 
   **Реализация C:** [xmlschemas.c:12219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-12219)
@@ -278,7 +278,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100928)
+- [`document.schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100928)
 
   Создайте context анализа схем XML для того buffer memory, который, как ожидается, будет содержать файл схем XML.
 
@@ -287,7 +287,7 @@
   **Форма вызова [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100928):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
+  document.schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
   ```
 
   **Реализация C:** [xmlschemas.c:12196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-12196)
@@ -300,7 +300,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100890)
+- [`document.schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100890)
 
   Интерфейсы для парсинга.
 
@@ -309,7 +309,7 @@
   **Форма вызова [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100890):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
+  document.schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
   ```
 
   <details>
@@ -329,7 +329,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101921)
+- [`document.schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101921)
 
   проанализировать ресурс определения схемы и построить внутреннюю structure схемы XML, которую можно использовать для проверки instance.
 
@@ -338,7 +338,7 @@
   **Форма вызова [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L101921):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaParse(input_ctxt)
+  document.schema\libxml2\xmlSchemaParse(input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:20865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-20865)
@@ -351,14 +351,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101273)
+- [`document.schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101273)
 
   Установите callback, используемые для обработки ошибок для context проверки.
 
   **Форма вызова [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L101273):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   <details>
@@ -378,14 +378,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101287)
+- [`document.schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101287)
 
   Установите callback структурированной ошибки
 
   **Форма вызова [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101287):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
+  document.schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
   ```
 
   **Реализация C:** [xmlschemas.c:21011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-21011)
@@ -398,7 +398,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102084)
+- [`document.schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102084)
 
   разрешить доступ к context синтаксического анализатора context проверки схемы
 
@@ -407,7 +407,7 @@
   **Форма вызова [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102084):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
+  document.schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
   ```
 
   <a id="worked-capi_f5e012e8fa0c6a46"></a>
@@ -416,7 +416,7 @@
   Сохраним адрес, возвращённый `xmlSchemaValidCtxtGetParserCtxt`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\schema\libxml2\xmlParserCtxt document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+  address :@document.schema\libxml2\xmlParserCtxt document.schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
   hasAddress :int (address != 0)
   ```
 
@@ -432,14 +432,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102137)
+- [`document.schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102137)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
   **Форма вызова [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L102137):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
+  document.schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
   ```
 
   **Реализация C:** [schematron.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-742)
@@ -452,7 +452,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101807)
+- [`document.schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101807)
 
   Создайте context анализа XML Schematrons для этого документа. NB. Документ может быть изменен в процессе анализа.
 
@@ -461,7 +461,7 @@
   **Форма вызова [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L101807):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
+  document.schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
   ```
 
   **Реализация C:** [schematron.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-707)
@@ -474,7 +474,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100941)
+- [`document.schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100941)
 
   Создайте context анализа XML Schematrons для того buffer memory, который, как ожидается, будет содержать файл XML Schematrons.
 
@@ -483,7 +483,7 @@
   **Форма вызова [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100941):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
+  document.schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
   ```
 
   **Реализация C:** [schematron.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-672)
@@ -496,7 +496,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100901)
+- [`document.schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100901)
 
   Интерфейсы для парсинга.
 
@@ -505,7 +505,7 @@
   **Форма вызова [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L100901):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
+  document.schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
   ```
 
   <details>
@@ -525,7 +525,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102128)
+- [`document.schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102128)
 
   ** XMLPUBFUN void xmlSchematronSetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc ошибка, xmlSchematronValidityWarningFunc предупреждение, void *ctx); XMLPUBFUN int xmlSchematronGetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc * ошибка, xmlSchematronValidityWarningFunc * предупреждение, void **ctx); XMLPUBFUN int xmlSchematronIsValid (xmlSchematronValidCtxt *ctxt); ***
 
@@ -534,7 +534,7 @@
   **Форма вызова [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L102128):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronParse(input_ctxt)
+  document.schema\libxml2\xmlSchematronParse(input_ctxt)
   ```
 
   <details>
@@ -566,14 +566,14 @@
 | `facet`, `value`, `val`, `type`, `options`, `valType`, `ws`, `typeDecl` | Проверяемое значение и schema-тип/ограничение. WS задаёт обработку пробелов, а actualLen/expectedLen относятся к проверке длины. |
 | `elem`, `instance`, `filename`, `length`, `input`, `data`, `len`, `enc` | Экземпляр XML или его потоковое представление, проверяемое по схеме. Длина ограничивает предоставленный текст, SAX/user_data обслуживают потоковую проверку. |
 
-- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101860)
+- [`document.schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101860)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
   **Форма вызова [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101860):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
+  document.schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
   ```
 
   **Реализация C:** [relaxng.c:10617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10617)
@@ -586,7 +586,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101114)
+- [`document.schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101114)
 
   Получите информацию об ошибках и предупреждениях callback
 
@@ -595,7 +595,7 @@
   **Форма вызова [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101114):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   **Реализация C:** [relaxng.c:10704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10704)
@@ -608,7 +608,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101819)
+- [`document.schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101819)
 
   Создайте context проверки XML RelaxNGs на основе заданной схемы.
 
@@ -617,7 +617,7 @@
   **Форма вызова [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101819):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
+  document.schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
   ```
 
   **Реализация C:** [relaxng.c:10587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10587)
@@ -630,14 +630,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101130)
+- [`document.schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101130)
 
   Интерфейсы для проверки
 
   **Форма вызова [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101130):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   <details>
@@ -659,14 +659,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101144)
+- [`document.schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101144)
 
   Установите callback структурированной ошибки
 
   **Форма вызова [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101144):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+  document.schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
   ```
 
   **Реализация C:** [relaxng.c:10683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10683)
@@ -679,14 +679,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101866)
+- [`document.schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101866)
 
   Очистить ошибки в context, что позволит восстановиться после ошибок во время проверки потоковой передачи и продолжить ее.
 
   **Форма вызова [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L101866):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
+  document.schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
   ```
 
   <details>
@@ -706,7 +706,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101064)
+- [`document.schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101064)
 
   Проверьте дерево документов в memory.
 
@@ -715,7 +715,7 @@
   **Форма вызова [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101064):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
+  document.schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
   ```
 
   **Реализация C:** [relaxng.c:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10728)
@@ -728,12 +728,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101079)
+- [`document.schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101079)
 
   **Форма вызова [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L101079):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
+  document.schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
   ```
 
   **Реализация C:** [relaxng.c:8255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-8255)
@@ -746,12 +746,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101087)
+- [`document.schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101087)
 
   **Форма вызова [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L101087):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
+  document.schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
   ```
 
   **Реализация C:** [relaxng.c:8216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-8216)
@@ -764,12 +764,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101049)
+- [`document.schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101049)
 
   **Форма вызова [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L101049):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
+  document.schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
   ```
 
   **Реализация C:** [relaxng.c:8182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-8182)
@@ -782,14 +782,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101096)
+- [`document.schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101096)
 
   Интерфейсы для прогрессивной проверки, когда это возможно
 
   **Форма вызова [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L101096):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
+  document.schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
   ```
 
   **Реализация C:** [relaxng.c:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-8100)
@@ -802,12 +802,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101178)
+- [`document.schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101178)
 
   **Форма вызова [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L101178):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
+  document.schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
   ```
 
   **Реализация C:** [xmlschemas.c:18233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-18233)
@@ -820,14 +820,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101908)
+- [`document.schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101908)
 
   Освободите structure фасета схемы.
 
   **Форма вызова [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L101908):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeFacet(input_facet)
+  document.schema\libxml2\xmlSchemaFreeFacet(input_facet)
   ```
 
   **Реализация C:** [xmlschemas.c:3883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-3883)
@@ -840,14 +840,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102093)
+- [`document.schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102093)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
   **Форма вызова [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102093):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
+  document.schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:27214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27214)
@@ -860,7 +860,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101899)
+- [`document.schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101899)
 
   Извлечь значение фасета
 
@@ -869,7 +869,7 @@
   **Форма вызова [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L101899):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
+  document.schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5226)
@@ -882,7 +882,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101565)
+- [`document.schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101565)
 
   Получите информацию об ошибках и предупреждениях callback
 
@@ -891,7 +891,7 @@
   **Форма вызова [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101565):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   **Реализация C:** [xmlschemas.c:27365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27365)
@@ -904,7 +904,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101302)
+- [`document.schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101302)
 
   Оценивает, можно ли использовать конкретный аспект в сочетании с type.
 
@@ -913,7 +913,7 @@
   **Форма вызова [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101302):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
+  document.schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
   ```
 
   **Реализация C:** [xmlschemastypes.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-914)
@@ -926,7 +926,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102066)
+- [`document.schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102066)
 
   Проверьте, не была ли обнаружена какая-либо ошибка во время проверки.
 
@@ -935,7 +935,7 @@
   **Форма вызова [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L102066):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaIsValid(input_ctxt)
+  document.schema\libxml2\xmlSchemaIsValid(input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:27303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27303)
@@ -948,7 +948,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101715)
+- [`document.schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101715)
 
   Выделите новую structure Facet.
 
@@ -957,7 +957,7 @@
   **Форма вызова [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L101715):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewFacet()
+  document.schema\libxml2\xmlSchemaNewFacet()
   ```
 
   **Реализация C:** [xmlschemas.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-3292)
@@ -970,7 +970,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101878)
+- [`document.schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101878)
 
   Создайте context проверки схем XML на основе заданной схемы.
 
@@ -979,7 +979,7 @@
   **Форма вызова [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101878):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
+  document.schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
   ```
 
   **Реализация C:** [xmlschemas.c:27040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27040)
@@ -992,14 +992,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101581)
+- [`document.schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101581)
 
   Интерфейсы для проверки
 
   **Форма вызова [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L101581):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
+  document.schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
   <details>
@@ -1021,7 +1021,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101478)
+- [`document.schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101478)
 
   Устанавливает параметры, которые будут использоваться во время проверки.
 
@@ -1030,7 +1030,7 @@
   **Форма вызова [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L101478):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
+  document.schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
   ```
 
   **Реализация C:** [xmlschemas.c:27390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27390)
@@ -1043,14 +1043,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101611)
+- [`document.schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101611)
 
   Установите callback структурированной ошибки
 
   **Форма вызова [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101611):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+  document.schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
   ```
 
   **Реализация C:** [xmlschemas.c:27342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27342)
@@ -1063,7 +1063,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102073)
+- [`document.schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102073)
 
   Получите параметры context проверки.
 
@@ -1072,7 +1072,7 @@
   **Форма вызова [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L102073):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
+  document.schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:27419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27419)
@@ -1085,7 +1085,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101510)
+- [`document.schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101510)
 
   Проверьте дерево документов в memory.
 
@@ -1094,7 +1094,7 @@
   **Форма вызова [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101510):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
+  document.schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
   ```
 
   **Реализация C:** [xmlschemas.c:27743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27743)
@@ -1107,7 +1107,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101368)
+- [`document.schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101368)
 
   Проверка значения по условию фасета
 
@@ -1116,7 +1116,7 @@
   **Форма вызова [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L101368):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
+  document.schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5698)
@@ -1129,7 +1129,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101225)
+- [`document.schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101225)
 
   Проверьте значение по условию фасета. При этом учитывается нормализация значений в соответствии с указанными type пробелов. Обратите внимание, что `value` должно быть *нормализованным* значением, если фасет имеет type "pattern".
 
@@ -1138,7 +1138,7 @@
   **Форма вызова [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101225):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
+  document.schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5735)
@@ -1151,12 +1151,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101464)
+- [`document.schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101464)
 
   **Форма вызова [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L101464):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
+  document.schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
   ```
 
   **Реализация C:** [xmlschemas.c:28456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-28456)
@@ -1169,7 +1169,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101389)
+- [`document.schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101389)
 
   Проверьте значение по фасету "length", "minLength"  и "maxLength"; устанавливает `length` в вычисленную длину `value`.
 
@@ -1178,7 +1178,7 @@
   **Форма вызова [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L101389):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
+  document.schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5415)
@@ -1191,7 +1191,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101201)
+- [`document.schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101201)
 
   Проверьте значение по фасету "length", "minLength"  и "maxLength"; устанавливает `length` в вычисленную длину `value`.
 
@@ -1200,7 +1200,7 @@
   **Форма вызова [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101201):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
+  document.schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5442)
@@ -1213,7 +1213,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101162)
+- [`document.schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101162)
 
   Проверяет значение простого type списка по фасету.
 
@@ -1222,7 +1222,7 @@
   **Форма вызова [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L101162):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
+  document.schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5248)
@@ -1235,7 +1235,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101525)
+- [`document.schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101525)
 
   Подтвердите ветку дерева, начиная с заданного `elem`.
 
@@ -1244,7 +1244,7 @@
   **Форма вызова [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L101525):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
+  document.schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
   ```
 
   **Реализация C:** [xmlschemas.c:27720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27720)
@@ -1257,7 +1257,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101319)
+- [`document.schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101319)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`.
 
@@ -1266,7 +1266,7 @@
   **Форма вызова [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101319):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
+  document.schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-3667)
@@ -1279,14 +1279,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101449)
+- [`document.schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101449)
 
   Обходной путь для предоставления информации об ошибках файлов, если это не предусмотрено текущими API.
 
   **Форма вызова [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L101449):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
+  document.schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
   ```
 
   <a id="worked-capi_dc53c147eaa46319"></a>
@@ -1296,7 +1296,7 @@
 
   ```lm2
   if: settingsChanged
-      document\schema\libxml2\xmlSchemaValidateSetFilename(vctxt filename)
+      document.schema\libxml2\xmlSchemaValidateSetFilename(vctxt filename)
       settingsChanged := 0
   ```
 
@@ -1312,14 +1312,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101597)
+- [`document.schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101597)
 
   Позволяет установить function локатора для context проверки, которая будет использоваться для предоставления информации о файле и строке, поскольку они не предоставляются как часть потока проверки SAX. Установка `f` в NULL отключает локатор.
 
   **Форма вызова [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L101597):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
+  document.schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
   ```
 
   **Реализация C:** [xmlschemas.c:28289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-28289)
@@ -1332,7 +1332,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101547)
+- [`document.schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101547)
 
   Проверьте входные данные на основе потока событий SAX от анализатора и перенаправьте события в обработчик `sax` с предоставленным `user_data`. Обработчик, предоставленный пользователем `sax`, должен быть SAX2.
 
@@ -1341,7 +1341,7 @@
   **Форма вызова [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L101547):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
+  document.schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
   ```
 
   **Реализация C:** [xmlschemas.c:28391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-28391)
@@ -1354,14 +1354,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102147)
+- [`document.schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102147)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
   **Форма вызова [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L102147):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
+  document.schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
   ```
 
   **Реализация C:** [schematron.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-1743)
@@ -1374,7 +1374,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101656)
+- [`document.schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101656)
 
   *** XMLPUBFUN void xmlSchematronSetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc ошибка, xmlSchematronValidityWarningFunc предупреждение, void *ctx); XMLPUBFUN int xmlSchematronGetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc *err, xmlSchematronValidityWarningFunc *предупреждать, void **ctx); варианты XMLPUBFUN int xmlSchematronSetValidOptions(xmlSchematronValidCtxt *ctxt, int); XMLPUBFUN int xmlSchematronValidCtxtGetOptions(xmlSchematronValidCtxt *ctxt); XMLPUBFUN int xmlSchematronValidateOneElement (xmlSchematronValidCtxt *ctxt, xmlNode *elem); *****
 
@@ -1383,7 +1383,7 @@
   **Форма вызова [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L101656):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
+  document.schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
   ```
 
   <details>
@@ -1405,14 +1405,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101639)
+- [`document.schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101639)
 
   Интерфейсы для проверки
 
   **Форма вызова [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L101639):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+  document.schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
   ```
 
   <details>
@@ -1432,7 +1432,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101625)
+- [`document.schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101625)
 
   Проверка instance дерева на соответствие схематрону
 
@@ -1441,7 +1441,7 @@
   **Форма вызова [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L101625):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
+  document.schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
   ```
 
   **Реализация C:** [schematron.c:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-1921)
@@ -1464,14 +1464,14 @@
 | `node`, `cur` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `type`, `value`, `x`, `y`, `name`, `ns`, `retValue` | Schema-значения и их правила пробелов либо имя типа с namespace. RetValue получает результат сравнения/преобразования. |
 
-- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101682)
+- [`document.schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101682)
 
   Очистите библиотеку type схем по умолчанию, связанную с RelaxNG.
 
   **Форма вызова [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101682):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGCleanupTypes()
+  document.schema\libxml2\xmlRelaxNGCleanupTypes()
   ```
 
   <details>
@@ -1491,7 +1491,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101698)
+- [`document.schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101698)
 
   Инициализируйте библиотеки type по умолчанию.
 
@@ -1500,7 +1500,7 @@
   **Форма вызова [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101698):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGInitTypes()
+  document.schema\libxml2\xmlRelaxNGInitTypes()
   ```
 
   **Реализация C:** [relaxng.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-2726)
@@ -1513,14 +1513,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101688)
+- [`document.schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101688)
 
   Очистите библиотеку type схем XML по умолчанию.
 
   **Форма вызова [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L101688):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCleanupTypes()
+  document.schema\libxml2\xmlSchemaCleanupTypes()
   ```
 
   <details>
@@ -1540,7 +1540,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101763)
+- [`document.schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101763)
 
   Удаляет и нормализует пробелы в string
 
@@ -1549,7 +1549,7 @@
   **Форма вызова [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L101763):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCollapseString(input_value)
+  document.schema\libxml2\xmlSchemaCollapseString(input_value)
   ```
 
   **Реализация C:** [xmlschemastypes.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-2242)
@@ -1562,7 +1562,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102054)
+- [`document.schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102054)
 
   Сравните значения 2
 
@@ -1571,7 +1571,7 @@
   **Форма вызова [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L102054):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCompareValues(input_x input_y)
+  document.schema\libxml2\xmlSchemaCompareValues(input_x input_y)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5102)
@@ -1584,7 +1584,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101437)
+- [`document.schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101437)
 
   Сравните значения 2
 
@@ -1593,7 +1593,7 @@
   **Форма вызова [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101437):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
+  document.schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
   ```
 
   **Реализация C:** [xmlschemastypes.c:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5136)
@@ -1606,7 +1606,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L102000)
+- [`document.schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L102000)
 
   Копирует предварительно вычисленное значение. Это дублирует любую string внутри.
 
@@ -1615,7 +1615,7 @@
   **Форма вызова [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L102000):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaCopyValue(input_val)
+  document.schema\libxml2\xmlSchemaCopyValue(input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:3820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-3820)
@@ -1628,14 +1628,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101965)
+- [`document.schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101965)
 
   Освободите structure type схемы.
 
   **Форма вызова [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L101965):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeType(input_type)
+  document.schema\libxml2\xmlSchemaFreeType(input_type)
   ```
 
   **Реализация C:** [xmlschemas.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-3902)
@@ -1648,14 +1648,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102031)
+- [`document.schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102031)
 
   Очистите библиотеку type схем XML по умолчанию.
 
   **Форма вызова [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L102031):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeValue(input_val)
+  document.schema\libxml2\xmlSchemaFreeValue(input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1252)
@@ -1668,7 +1668,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101956)
+- [`document.schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101956)
 
   function поиска
 
@@ -1677,7 +1677,7 @@
   **Форма вызова [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L101956):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
+  document.schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1340)
@@ -1690,7 +1690,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102159)
+- [`document.schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102159)
 
   Предоставляет структуру type для встроенного type по его идентификатору type.
 
@@ -1699,7 +1699,7 @@
   **Форма вызова [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L102159):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
+  document.schema\libxml2\xmlSchemaGetBuiltInType(input_type)
   ```
 
   <a id="worked-capi_89e01b4a04e47617"></a>
@@ -1708,7 +1708,7 @@
   Сохраним адрес, возвращённый `xmlSchemaGetBuiltInType`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\schema\libxml2\xmlSchemaType document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+  address :@document.schema\libxml2\xmlSchemaType document.schema\libxml2\xmlSchemaGetBuiltInType(givenType)
   hasAddress :int (address != 0)
   ```
 
@@ -1724,7 +1724,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101403)
+- [`document.schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101403)
 
   Получите каноническое лексическое представление значения. Вызывающий должен передать FREE возвращенный retValue.
 
@@ -1733,7 +1733,7 @@
   **Форма вызова [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L101403):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
+  document.schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
   ```
 
   <details>
@@ -1757,7 +1757,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101419)
+- [`document.schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101419)
 
   Получите каноническое представление значения. Вызывающая сторона должна освободить возвращенный `retValue`.
 
@@ -1766,7 +1766,7 @@
   **Форма вызова [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L101419):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
+  document.schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
   ```
 
   **Реализация C:** [xmlschemastypes.c:6094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-6094)
@@ -1779,7 +1779,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101728)
+- [`document.schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101728)
 
   Найдите type в библиотеке type схем XML по умолчанию.
 
@@ -1788,7 +1788,7 @@
   **Форма вызова [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L101728):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
+  document.schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1324)
@@ -1801,7 +1801,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102042)
+- [`document.schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102042)
 
   Аксессор для type значения
 
@@ -1810,7 +1810,7 @@
   **Форма вызова [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L102042):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaGetValType(input_val)
+  document.schema\libxml2\xmlSchemaGetValType(input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:6141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-6141)
@@ -1823,7 +1823,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101705)
+- [`document.schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101705)
 
   Инициализируйте библиотеку type схем XML по умолчанию.
 
@@ -1832,7 +1832,7 @@
   **Форма вызова [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L101705):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaInitTypes()
+  document.schema\libxml2\xmlSchemaInitTypes()
   ```
 
   **Реализация C:** [xmlschemastypes.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-538)
@@ -1845,7 +1845,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101740)
+- [`document.schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101740)
 
   Выделите новое значение NOTATION. Указанные значения потребляются и освобождаются вместе со структурой.
 
@@ -1854,7 +1854,7 @@
   **Форма вызова [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L101740):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
+  document.schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1208)
@@ -1867,7 +1867,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101752)
+- [`document.schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101752)
 
   Выделите новое значение QName. Указанные значения потребляются и освобождаются вместе со структурой.
 
@@ -1876,7 +1876,7 @@
   **Форма вызова [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L101752):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
+  document.schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1232)
@@ -1889,7 +1889,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101672)
+- [`document.schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101672)
 
   Выделите новое значение простого type. type может быть XML_SCHEMAS_STRING. предупреждение: это предназначено для расширения для других строковых type. Нам это нужно и для anySimpleType. Данное значение потребляется и освобождается вместе со структурой.
 
@@ -1898,7 +1898,7 @@
   **Форма вызова [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L101672):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
+  document.schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1182)
@@ -1911,7 +1911,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101338)
+- [`document.schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101338)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`.
 
@@ -1920,7 +1920,7 @@
   **Форма вызова [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L101338):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
+  document.schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
   ```
 
   **Реализация C:** [xmlschemastypes.c:3631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-3631)
@@ -1933,7 +1933,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101349)
+- [`document.schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101349)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`. Этот метод применяет любую нормализацию к значению.
 
@@ -1942,7 +1942,7 @@
   **Форма вызова [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L101349):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
+  document.schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
   ```
 
   **Реализация C:** [xmlschemastypes.c:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-3650)
@@ -1955,7 +1955,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101989)
+- [`document.schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101989)
 
   Добавляет следующий одноуровневый элемент к списку вычисленных значений.
 
@@ -1964,7 +1964,7 @@
   **Форма вызова [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L101989):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
+  document.schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1101)
@@ -1977,7 +1977,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102011)
+- [`document.schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102011)
 
   Аксессор для boolean значения вычисленного значения.
 
@@ -1986,7 +1986,7 @@
   **Форма вызова [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L102011):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
+  document.schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1163)
@@ -1999,7 +1999,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102022)
+- [`document.schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102022)
 
   Аксессор для строкового значения вычисленного значения.
 
@@ -2008,7 +2008,7 @@
   **Форма вызова [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L102022):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValueGetAsString(input_val)
+  document.schema\libxml2\xmlSchemaValueGetAsString(input_val)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1132)
@@ -2021,7 +2021,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101977)
+- [`document.schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101977)
 
   Аксессор для следующего одноуровневого элемента списка вычисляемых значений.
 
@@ -2030,7 +2030,7 @@
   **Форма вызова [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L101977):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaValueGetNext(input_cur)
+  document.schema\libxml2\xmlSchemaValueGetNext(input_cur)
   ```
 
   **Реализация C:** [xmlschemastypes.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-1117)
@@ -2043,7 +2043,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101770)
+- [`document.schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101770)
 
   Заменяет 0xd, 0x9 и 0xa пробелом.
 
@@ -2052,7 +2052,7 @@
   **Форма вызова [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L101770):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
+  document.schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
   ```
 
   **Реализация C:** [xmlschemastypes.c:2209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-2209)
@@ -2076,14 +2076,14 @@
 | `sax`, `user_data` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 | `output`, `loader`, `sax`, `user_data`, `plug`, `data`, `wildcard` | Поток диагностического вывода, загрузчик внешних ресурсов или SAX plug с пользовательским состоянием; wildcard — объект ограничения имён схемы. |
 
-- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100953)
+- [`document.schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100953)
 
   Выгрузить structure RelaxNG обратно.
 
   **Форма вызова [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L100953):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGDump(input_output input_schema)
+  document.schema\libxml2\xmlRelaxNGDump(input_output input_schema)
   ```
 
   **Реализация C:** [relaxng.c:7703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7703)
@@ -2096,14 +2096,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100960)
+- [`document.schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100960)
 
   Дамп преобразованного дерева RelaxNG.
 
   **Форма вызова [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L100960):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
+  document.schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
   ```
 
   **Реализация C:** [relaxng.c:7735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7735)
@@ -2116,14 +2116,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101828)
+- [`document.schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101828)
 
   Освободите structure RelaxNG.
 
   **Форма вызова [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L101828):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGFree(input_schema)
+  document.schema\libxml2\xmlRelaxNGFree(input_schema)
   ```
 
   **Реализация C:** [relaxng.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-751)
@@ -2136,14 +2136,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101020)
+- [`document.schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101020)
 
   Установите callback, используемую для загрузки внешних ресурсов.
 
   **Форма вызова [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101020):**
 
   ```lm2
-  document\schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
+  document.schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
   ```
 
   **Реализация C:** [relaxng.c:7506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7506)
@@ -2156,14 +2156,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100972)
+- [`document.schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100972)
 
   Дамп structure схемы.
 
   **Форма вызова [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L100972):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaDump(input_output input_schema)
+  document.schema\libxml2\xmlSchemaDump(input_output input_schema)
   ```
 
   **Реализация C:** [xmlschemas.c:4437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-4437)
@@ -2176,14 +2176,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101887)
+- [`document.schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101887)
 
   Освободите structure схемы.
 
   **Форма вызова [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L101887):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFree(input_schema)
+  document.schema\libxml2\xmlSchemaFree(input_schema)
   ```
 
   **Реализация C:** [xmlschemas.c:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-4043)
@@ -2196,14 +2196,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102103)
+- [`document.schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102103)
 
   Освобождает structure подстановочных знаков.
 
   **Форма вызова [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L102103):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
+  document.schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
   ```
 
   **Реализация C:** [xmlschemas.c:3751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-3751)
@@ -2216,7 +2216,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101495)
+- [`document.schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101495)
 
   Подключите уровень проверки на основе SAX к потоку событий синтаксического анализа SAX. Исходные данные `saxptr` и `dataptr` заменяются новыми pointer, но вызовы исходных данных сохранятся.
 
@@ -2225,7 +2225,7 @@
   **Форма вызова [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L101495):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
+  document.schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
   ```
 
   **Реализация C:** [xmlschemas.c:28114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-28114)
@@ -2238,7 +2238,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101943)
+- [`document.schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101943)
 
   Отключите уровень проверки на основе SAX в потоке событий синтаксического анализа SAX. Исходные pointer, использованные при вызове, восстанавливаются.
 
@@ -2247,7 +2247,7 @@
   **Форма вызова [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L101943):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
+  document.schema\libxml2\xmlSchemaSAXUnplug(input_plug)
   ```
 
   <a id="worked-capi_2f8220b82ed3aae4"></a>
@@ -2257,7 +2257,7 @@
 
   ```lm2
   int:
-      observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+      observed := document.schema\libxml2\xmlSchemaSAXUnplug(plug)
       matches := observed = expected
   ```
 
@@ -2273,14 +2273,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101257)
+- [`document.schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101257)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки документов или внешних объектов.
 
   **Форма вызова [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L101257):**
 
   ```lm2
-  document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
+  document.schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
   ```
 
   <details>
@@ -2300,14 +2300,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102113)
+- [`document.schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102113)
 
   Освободите structure Schematron.
 
   **Форма вызова [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L102113):**
 
   ```lm2
-  document\schema\libxml2\xmlSchematronFree(input_schema)
+  document.schema\libxml2\xmlSchematronFree(input_schema)
   ```
 
   **Реализация C:** [schematron.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-609)

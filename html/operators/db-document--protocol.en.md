@@ -6,7 +6,7 @@ Protocol and network streams — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -25,14 +25,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `data`, `length`, `data_end` | Message bytes or a BSON sequence with explicit length/boundary. A compressed payload is separate from the original message size. |
 | `op_code`, `message_length`, `request_id`, `response_to` | RPC header/section fields: operation type, length, request/response identifiers, flags and the selected section index. |
 
-- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L8623)
+- [`db.document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L8623)
 
   Get the msgHeader.messageLength field.
 
   **Call shape [`mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L8623):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
   ```
 
   <a id="worked-capi_9d335bcc48452874"></a>
@@ -41,7 +41,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Compare the result of `mcd_rpc_header_get_message_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :int32_t db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
+  measured :int32_t db.document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -57,14 +57,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L8629)
+- [`db.document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L8629)
 
   Get the msgHeader.opCode field.
 
   **Call shape [`mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L8629):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
   ```
 
   <details>
@@ -84,14 +84,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8635)
+- [`db.document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8635)
 
   Get the msgHeader.requestId field.
 
   **Call shape [`mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8635):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
   ```
 
   **C implementation:** [mcd-rpc.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1661)
@@ -104,14 +104,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L8641)
+- [`db.document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L8641)
 
   Get the msgHeader.responseTo field.
 
   **Call shape [`mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L8641):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
   ```
 
   **C implementation:** [mcd-rpc.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1668)
@@ -124,14 +124,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L2559)
+- [`db.document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L2559)
 
   Set the msgHeader.messageLength field.
 
   **Call shape [`mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L2559):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
+  db.document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
   ```
 
   <details>
@@ -151,14 +151,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L2614)
+- [`db.document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L2614)
 
   Set the msgHeader.opCode field.
 
   **Call shape [`mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L2614):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
+  db.document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
   ```
 
   <details>
@@ -180,14 +180,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L2639)
+- [`db.document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L2639)
 
   Set the msgHeader.requestId field.
 
   **Call shape [`mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L2639):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
+  db.document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
   ```
 
   <details>
@@ -207,14 +207,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L2663)
+- [`db.document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L2663)
 
   Set the msgHeader.responseTo field.
 
   **Call shape [`mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L2663):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
+  db.document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
   ```
 
   <details>
@@ -234,14 +234,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L10642)
+- [`db.document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L10642)
 
   Destroy the given RPC message object.
 
   **Call shape [`mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L10642):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
   ```
 
   **C implementation:** [mcd-rpc.c:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1625)
@@ -254,14 +254,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L1430)
+- [`db.document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L1430)
 
   Convert the given array of bytes into an RPC message object. The RPC message object must be freed by `mcd_rpc_message_destroy`.
 
   **Call shape [`mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L1430):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
+  db.document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
   ```
 
   <details>
@@ -286,14 +286,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L2513)
+- [`db.document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L2513)
 
   The in-place version of `mcd_rpc_message_from_data`.
 
   **Call shape [`mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L2513):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
+  db.document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
   ```
 
   <details>
@@ -313,14 +313,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L8148)
+- [`db.document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L8148)
 
   Return an RPC message object in an initialized state whose fields will be set manually. The return value must be freed by `mcd_rpc_message_destroy`.
 
   **Call shape [`mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L8148):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_new()
+  db.document\mongo_c_driver\mcd_rpc_message_new()
   ```
 
   **C implementation:** [mcd-rpc.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1544)
@@ -333,14 +333,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L10648)
+- [`db.document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L10648)
 
   Restore the given RPC message object to an initialized state.
 
   **Call shape [`mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L10648):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
   ```
 
   **C implementation:** [mcd-rpc.c:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1637)
@@ -353,14 +353,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L2699)
+- [`db.document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L2699)
 
   Set the message length for the given RPC message object. Expected to be used in conjunction with the return values of setters.
 
   **Call shape [`mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L2699):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
+  db.document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
   ```
 
   **C implementation:** [mcd-rpc.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1647)
@@ -373,14 +373,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L2733)
+- [`db.document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L2733)
 
   Convert the given RPC message object into an array of iovec structures, putting the RPC message object in an iovecs state. The return value must be freed by `bson_free`.
 
   **Call shape [`mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L2733):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
+  db.document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
   ```
 
   <details>
@@ -419,14 +419,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `documents`, `documents_len`, `length`, `body`, `document_sequence`, `document_sequence_length`, `compressed_message`, `compressed_message_length` | Message bytes or a BSON sequence with explicit length/boundary. A compressed payload is separate from the original message size. |
 | `index`, `flags`, `flag_bits`, `kind`, `section_count`, `number_returned`, `starting_from`, `checksum` | RPC header/section fields: operation type, length, request/response identifiers, flags and the selected section index. |
 
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L8571)
+- [`db.document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L8571)
 
   Get the OP_COMPRESSED compressedMessage field.
 
   **Call shape [`mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L8571):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
   ```
 
   <details>
@@ -446,14 +446,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L8745)
+- [`db.document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L8745)
 
   Get the length of the OP_COMPRESSED compressedMessage field.
 
   **Call shape [`mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L8745):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
   ```
 
   <details>
@@ -473,14 +473,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L8783)
+- [`db.document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L8783)
 
   Get the OP_COMPRESSED compressorId field.
 
   **Call shape [`mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L8783):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
   ```
 
   <details>
@@ -500,14 +500,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L8647)
+- [`db.document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L8647)
 
   Get the OP_COMPRESSED originalOpcode field.
 
   **Call shape [`mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L8647):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
   ```
 
   <details>
@@ -529,14 +529,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L8653)
+- [`db.document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L8653)
 
   Get the OP_COMPRESSED uncompressedSize field.
 
   **Call shape [`mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L8653):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
   ```
 
   <details>
@@ -556,14 +556,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L2474)
+- [`db.document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L2474)
 
   Set the OP_COMPRESSED compressedMessage field.
 
   **Call shape [`mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L2474):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
   ```
 
   <details>
@@ -583,14 +583,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2860)
+- [`db.document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2860)
 
   Set the OP_COMPRESSED compressorId field.
 
   **Call shape [`mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2860):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
   ```
 
   <details>
@@ -610,14 +610,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L2627)
+- [`db.document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L2627)
 
   Set the OP_COMPRESSED originalOpcode field.
 
   **Call shape [`mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L2627):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
   ```
 
   <details>
@@ -637,14 +637,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L2687)
+- [`db.document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L2687)
 
   Set the OP_COMPRESSED uncompressedSize field.
 
   **Call shape [`mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L2687):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
+  db.document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
   ```
 
   <details>
@@ -664,14 +664,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8659)
+- [`db.document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8659)
 
   Get the OP_DELETE flags field.
 
   **Call shape [`mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8659):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
   ```
 
   <details>
@@ -691,14 +691,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8577)
+- [`db.document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8577)
 
   Get the OP_DELETE selector field.
 
   **Call shape [`mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8577):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
   ```
 
   <details>
@@ -718,14 +718,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2526)
+- [`db.document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2526)
 
   Set the OP_DELETE flags field.
 
   **Call shape [`mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2526):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
   ```
 
   <details>
@@ -745,14 +745,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2440)
+- [`db.document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2440)
 
   Set the OP_DELETE selector field.
 
   **Call shape [`mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2440):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
   ```
 
   <details>
@@ -772,14 +772,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8665)
+- [`db.document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8665)
 
   Get the OP_GET_MORE numberToReturn field.
 
   **Call shape [`mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8665):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
   ```
 
   <details>
@@ -799,14 +799,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2583)
+- [`db.document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2583)
 
   Set the OP_GET_MORE numberToReturn field.
 
   **Call shape [`mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2583):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
   ```
 
   <details>
@@ -826,14 +826,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8583)
+- [`db.document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8583)
 
   Get a pointer to the beginning of the OP_INSERT documents array.
 
   **Call shape [`mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8583):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
   ```
 
   <details>
@@ -853,14 +853,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8751)
+- [`db.document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8751)
 
   Get the length of the OP_INSERT documents array.
 
   **Call shape [`mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8751):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
   ```
 
   <details>
@@ -882,14 +882,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8671)
+- [`db.document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8671)
 
   Get the OP_INSERT flags field.
 
   **Call shape [`mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8671):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
   ```
 
   <details>
@@ -909,14 +909,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2488)
+- [`db.document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2488)
 
   Set the OP_INSERT documents array.
 
   **Call shape [`mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2488):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
   ```
 
   <details>
@@ -938,14 +938,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2533)
+- [`db.document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2533)
 
   Set the OP_INSERT flags field.
 
   **Call shape [`mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2533):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
   ```
 
   <details>
@@ -965,14 +965,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L8561)
+- [`db.document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L8561)
 
   Get the OP_MSG checksum field.
 
   **Call shape [`mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L8561):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
   ```
 
   <details>
@@ -994,14 +994,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L8773)
+- [`db.document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L8773)
 
   Get the OP_MSG flagBits field.
 
   **Call shape [`mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L8773):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
   ```
 
   <details>
@@ -1021,14 +1021,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L8757)
+- [`db.document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L8757)
 
   Get the number of sections in the OP_MSG sections array.
 
   **Call shape [`mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L8757):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
   ```
 
   <a id="worked-capi_45ffb66debdd6411"></a>
@@ -1037,7 +1037,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Compare the result of `mcd_rpc_op_msg_get_sections_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
+  measured :size_t db.document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1060,14 +1060,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L1591)
+- [`db.document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L1591)
 
   Get a pointer to the beginning of the single BSON object of the OP_MSG body section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L1591):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
   ```
 
   <details>
@@ -1089,14 +1089,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1599)
+- [`db.document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1599)
 
   Get a pointer to the beginning of the document sequence of the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1599):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
   ```
 
   <details>
@@ -1118,14 +1118,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L1623)
+- [`db.document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L1623)
 
   Get the length of the document sequence of the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L1623):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
   ```
 
   <details>
@@ -1149,14 +1149,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L1579)
+- [`db.document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L1579)
 
   Get the document sequence identifier of the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L1579):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
   ```
 
   <details>
@@ -1178,14 +1178,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L1635)
+- [`db.document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L1635)
 
   Get the kind byte for the OP_MSG section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L1635):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
   ```
 
   <details>
@@ -1206,14 +1206,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L1611)
+- [`db.document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L1611)
 
   Get the length of the OP_MSG section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L1611):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L2775)
+- [`db.document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L2775)
 
   Set the BSON object for the OP_MSG body section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L2775):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
   ```
 
   <details>
@@ -1269,14 +1269,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2792)
+- [`db.document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2792)
 
   Set the document sequence for the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2792):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
   ```
 
   <details>
@@ -1301,14 +1301,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L2760)
+- [`db.document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L2760)
 
   Set the document sequence identifier of the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L2760):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
   ```
 
   <details>
@@ -1330,14 +1330,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L2822)
+- [`db.document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L2822)
 
   Set the kind byte for the OP_MSG section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L2822):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
   ```
 
   <details>
@@ -1358,14 +1358,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L2807)
+- [`db.document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L2807)
 
   Set the length of the OP_MSG document sequence section at the given index.
 
   **Call shape [`mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L2807):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
   ```
 
   <details>
@@ -1390,14 +1390,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L2835)
+- [`db.document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L2835)
 
   Set the OP_MSG checksum field.
 
   **Call shape [`mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L2835):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
   ```
 
   <details>
@@ -1417,14 +1417,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L2847)
+- [`db.document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L2847)
 
   Set the OP_MSG flagBits field.
 
   **Call shape [`mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L2847):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
   ```
 
   <details>
@@ -1444,14 +1444,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L2745)
+- [`db.document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L2745)
 
   Set the number of sections in the OP_MSG section array.
 
   **Call shape [`mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L2745):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
+  db.document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
   ```
 
   <details>
@@ -1471,14 +1471,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8601)
+- [`db.document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8601)
 
   Get a pointer to the beginning of the OP_REPLY documents array.
 
   **Call shape [`mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8601):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
   ```
 
   <details>
@@ -1500,14 +1500,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8763)
+- [`db.document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8763)
 
   Get the length of the OP_REPLY documents array.
 
   **Call shape [`mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8763):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
   ```
 
   <details>
@@ -1529,14 +1529,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L8701)
+- [`db.document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L8701)
 
   Get the OP_REPLY numberReturned field.
 
   **Call shape [`mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L8701):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
   ```
 
   <details>
@@ -1556,14 +1556,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L8707)
+- [`db.document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L8707)
 
   Get the OP_REPLY responseFlags field.
 
   **Call shape [`mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L8707):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
   ```
 
   <details>
@@ -1583,14 +1583,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L8713)
+- [`db.document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L8713)
 
   Get the OP_REPLY startingFrom field.
 
   **Call shape [`mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L8713):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
   ```
 
   <details>
@@ -1610,14 +1610,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2496)
+- [`db.document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2496)
 
   Set the OP_REPLY documents field.
 
   **Call shape [`mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2496):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
   ```
 
   <details>
@@ -1639,14 +1639,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L2571)
+- [`db.document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L2571)
 
   Set the OP_REPLY numberReturned field.
 
   **Call shape [`mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L2571):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
   ```
 
   <details>
@@ -1666,14 +1666,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L2651)
+- [`db.document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L2651)
 
   Set the OP_REPLY responseFlags field.
 
   **Call shape [`mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L2651):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
   ```
 
   <details>
@@ -1693,14 +1693,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L2675)
+- [`db.document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L2675)
 
   Set the OP_REPLY startingFrom field.
 
   **Call shape [`mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L2675):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
   ```
 
   <details>
@@ -1720,14 +1720,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8719)
+- [`db.document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8719)
 
   Get the OP_UPDATE flags field.
 
   **Call shape [`mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8719):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
   ```
 
   <details>
@@ -1747,14 +1747,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8607)
+- [`db.document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8607)
 
   Get the OP_UPDATE selector field.
 
   **Call shape [`mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8607):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
   ```
 
   <details>
@@ -1774,14 +1774,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L8613)
+- [`db.document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L8613)
 
   Get the OP_UPDATE update field.
 
   **Call shape [`mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L8613):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
   ```
 
   <details>
@@ -1801,14 +1801,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2547)
+- [`db.document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2547)
 
   Set the OP_UPDATE flags field.
 
   **Call shape [`mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2547):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
   ```
 
   <details>
@@ -1828,14 +1828,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2447)
+- [`db.document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2447)
 
   Set the OP_UPDATE selector field.
 
   **Call shape [`mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2447):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
+  db.document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
   ```
 
   <details>
@@ -1855,14 +1855,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L2459)
+- [`db.document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L2459)
 
   Set the OP_UPDATE update field.
 
   **Call shape [`mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L2459):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
+  db.document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
   ```
 
   <details>
@@ -1892,12 +1892,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `expire_at`, `buf`, `buflen`, `iov`, `iovcnt`, `timeoutms` | A buffer/buffer array, transfer size and wait limit. Names ending in msec/ms use milliseconds; expire_at is the absolute deadline defined by the socket API. |
 | `level`, `optname`, `optval`, `optlen` | Socket-option level/name, value and its size; initiator creates a stream using user_data, while events selects awaited events. |
 
-- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L5052)
+- [`db.document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L5052)
 
   **Call shape [`mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L5052):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_timeoutms)
+  db.document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_timeoutms)
   ```
 
   **C implementation:** [mongoc-client.c:1231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1231)
@@ -1910,12 +1910,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7161)
+- [`db.document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7161)
 
   **Call shape [`mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7161):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
+  db.document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
   ```
 
   **C implementation:** [mongoc-socket.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-628)
@@ -1928,12 +1928,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7211)
+- [`db.document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7211)
 
   **Call shape [`mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7211):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_bind(input_sock input_addr input_addrlen)
+  db.document\mongo_c_driver\mongoc_socket_bind(input_sock input_addr input_addrlen)
   ```
 
   **C implementation:** [mongoc-socket.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-738)
@@ -1946,12 +1946,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11340)
+- [`db.document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11340)
 
   **Call shape [`mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11340):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
+  db.document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
   ```
 
   <a id="worked-capi_f1318cc6d8a1348d"></a>
@@ -1961,7 +1961,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+  flag :native_bool db.document\mongo_c_driver\mongoc_socket_check_closed(sock)
   if: flag
       matches += 1
   ```
@@ -1978,12 +1978,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L11366)
+- [`db.document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L11366)
 
   **Call shape [`mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L11366):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_close(input_socket)
+  db.document\mongo_c_driver\mongoc_socket_close(input_socket)
   ```
 
   **C implementation:** [mongoc-socket.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-759)
@@ -1996,12 +1996,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7228)
+- [`db.document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7228)
 
   **Call shape [`mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7228):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_connect(input_sock input_addr input_addrlen input_expire_at)
+  db.document\mongo_c_driver\mongoc_socket_connect(input_sock input_addr input_addrlen input_expire_at)
   ```
 
   **C implementation:** [mongoc-socket.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-821)
@@ -2014,12 +2014,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11357)
+- [`db.document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11357)
 
   **Call shape [`mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11357):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_destroy(input_sock)
+  db.document\mongo_c_driver\mongoc_socket_destroy(input_sock)
   ```
 
   **C implementation:** [mongoc-socket.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-889)
@@ -2032,12 +2032,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L11331)
+- [`db.document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L11331)
 
   **Call shape [`mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L11331):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_errno(input_sock)
+  db.document\mongo_c_driver\mongoc_socket_errno(input_sock)
   ```
 
   **C implementation:** [mongoc-socket.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-576)
@@ -2050,12 +2050,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L11349)
+- [`db.document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L11349)
 
   **Call shape [`mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L11349):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
+  db.document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
   ```
 
   **C implementation:** [mongoc-socket.c:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1452)
@@ -2068,12 +2068,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7259)
+- [`db.document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7259)
 
   **Call shape [`mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7259):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input_addrlen)
+  db.document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input_addrlen)
   ```
 
   **C implementation:** [mongoc-socket.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1433)
@@ -2086,12 +2086,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L7881)
+- [`db.document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L7881)
 
   **Call shape [`mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L7881):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_buflen)
+  db.document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_buflen)
   ```
 
   **C implementation:** [mongoc-socket.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1520)
@@ -2104,12 +2104,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7271)
+- [`db.document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7271)
 
   **Call shape [`mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
+  db.document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
   ```
 
   **C implementation:** [mongoc-socket.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-917)
@@ -2122,12 +2122,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1272)
+- [`db.document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1272)
 
   **Call shape [`mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1272):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_protocol)
+  db.document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_protocol)
   ```
 
   **C implementation:** [mongoc-socket.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-958)
@@ -2140,12 +2140,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7131)
+- [`db.document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7131)
 
   **Call shape [`mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7131):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout)
+  db.document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout)
   ```
 
   **C implementation:** [mongoc-socket.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-285)
@@ -2158,12 +2158,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7197)
+- [`db.document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7197)
 
   **Call shape [`mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7197):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen input_flags input_expire_at)
+  db.document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen input_flags input_expire_at)
   ```
 
   **C implementation:** [mongoc-socket.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1047)
@@ -2176,12 +2176,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7148)
+- [`db.document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7148)
 
   **Call shape [`mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7148):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen input_expire_at)
+  db.document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen input_expire_at)
   ```
 
   **C implementation:** [mongoc-socket.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1146)
@@ -2194,12 +2194,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7245)
+- [`db.document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7245)
 
   **Call shape [`mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7245):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt input_expire_at)
+  db.document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt input_expire_at)
   ```
 
   **C implementation:** [mongoc-socket.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1339)
@@ -2212,12 +2212,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7178)
+- [`db.document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7178)
 
   **Call shape [`mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7178):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_socket_setsockopt(input_sock input_level input_optname input_optval input_optlen)
+  db.document\mongo_c_driver\mongoc_socket_setsockopt(input_sock input_level input_optname input_optval input_optlen)
   ```
 
   **C implementation:** [mongoc-socket.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=en#line-1105)
@@ -2230,12 +2230,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L11395)
+- [`db.document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L11395)
 
   **Call shape [`mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L11395):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
   ```
 
   **C implementation:** [mongoc-stream-socket.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-socket.c&lang=en#line-246)
@@ -2248,12 +2248,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L11375)
+- [`db.document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L11375)
 
   **Call shape [`mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L11375):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_socket_new(input_socket)
+  db.document\mongo_c_driver\mongoc_stream_socket_new(input_socket)
   ```
 
   **C implementation:** [mongoc-stream-socket.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-socket.c&lang=en#line-317)
@@ -2277,12 +2277,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `timeout_msec`, `buf`, `count`, `iov`, `iovcnt`, `min_bytes`, `timeout_ms` | A buffer/buffer array, transfer size and wait limit. Names ending in msec/ms use milliseconds; expire_at is the absolute deadline defined by the socket API. |
 | `level`, `optname`, `optval`, `optlen`, `initiator`, `user_data`, `events` | Socket-option level/name, value and its size; initiator creates a stream using user_data, while events selects awaited events. |
 
-- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L5343)
+- [`db.document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L5343)
 
   **Call shape [`mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L5343):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_handshake_description(input_client input_server_id input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_get_handshake_description(input_client input_server_id input_opts input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2764)
@@ -2295,12 +2295,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5079)
+- [`db.document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5079)
 
   **Call shape [`mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5079):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_stream_initiator(input_client input_initiator input_user_data)
+  db.document\mongo_c_driver\mongoc_client_set_stream_initiator(input_client input_initiator input_user_data)
   ```
 
   **C implementation:** [mongoc-client.c:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2343)
@@ -2313,7 +2313,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_handshake_data_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7)
+- [`db.document\mongoc_handshake_data_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7)
 
   Set some values in our global handshake struct. These values will be sent to the server as part of the initial connection handshake (hello). If this function is called more than once, or after we've connected to a mongod, then it will do nothing and return false. It will return true if it successfully sets the values.
 
@@ -2336,7 +2336,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_buffered_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152)
+- [`db.document\mongoc_stream_buffered_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152)
 
   **Call form `mongoc_stream_buffered_new`:** the extracted source declaration is unresolved
 
@@ -2350,12 +2350,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11442)
+- [`db.document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11442)
 
   **Call shape [`mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11442):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
   ```
 
   <a id="worked-capi_45b83623a749cb91"></a>
@@ -2365,7 +2365,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+  flag :native_bool db.document\mongo_c_driver\mongoc_stream_check_closed(stream)
   if: flag
       matches += 1
   ```
@@ -2382,7 +2382,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L11421)
+- [`db.document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L11421)
 
   mongoc_stream_close:
 
@@ -2391,7 +2391,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L11421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_close(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_close(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-57)
@@ -2404,14 +2404,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L11462)
+- [`db.document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L11462)
 
   mongoc_stream_destroy:
 
   **Call shape [`mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L11462):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_destroy(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_destroy(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-108)
@@ -2424,14 +2424,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L11470)
+- [`db.document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L11470)
 
   mongoc_stream_failed:
 
   **Call shape [`mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L11470):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_failed(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_failed(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-84)
@@ -2444,12 +2444,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L11385)
+- [`db.document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L11385)
 
   **Call shape [`mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L11385):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
   ```
 
   **C implementation:** [mongoc-stream-file.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=en#line-269)
@@ -2462,12 +2462,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1281)
+- [`db.document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1281)
 
   **Call shape [`mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1281):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_file_new(input_fd)
+  db.document\mongo_c_driver\mongoc_stream_file_new(input_fd)
   ```
 
   **C implementation:** [mongoc-stream-file.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=en#line-221)
@@ -2480,12 +2480,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L1340)
+- [`db.document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L1340)
 
   **Call shape [`mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L1340):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flags input_mode)
+  db.document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flags input_mode)
   ```
 
   **C implementation:** [mongoc-stream-file.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=en#line-244)
@@ -2498,7 +2498,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L11428)
+- [`db.document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L11428)
 
   mongoc_stream_flush:
 
@@ -2507,7 +2507,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L11428):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_flush(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_flush(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-133)
@@ -2520,12 +2520,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L11405)
+- [`db.document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L11405)
 
   **Call shape [`mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L11405):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_get_base_stream(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_get_base_stream(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-294)
@@ -2538,12 +2538,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L11410)
+- [`db.document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L11410)
 
   **Call shape [`mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L11410):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_get_tls_stream(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_get_tls_stream(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-319)
@@ -2556,12 +2556,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7285)
+- [`db.document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7285)
 
   **Call shape [`mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7285):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input_timeout_ms)
+  db.document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input_timeout_ms)
   ```
 
   **C implementation:** [mongoc-stream.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-330)
@@ -2574,7 +2574,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L7398)
+- [`db.document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L7398)
 
   mongoc_stream_read:
 
@@ -2583,7 +2583,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L7398):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count input_min_bytes input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count input_min_bytes input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-stream.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-259)
@@ -2596,7 +2596,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L7450)
+- [`db.document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L7450)
 
   mongoc_stream_readv:
 
@@ -2605,7 +2605,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L7450):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovcnt input_min_bytes input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovcnt input_min_bytes input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-stream.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-222)
@@ -2618,12 +2618,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7358)
+- [`db.document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7358)
 
   **Call shape [`mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7358):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_setsockopt(input_stream input_level input_optname input_optval input_optlen)
+  db.document\mongo_c_driver\mongoc_stream_setsockopt(input_stream input_level input_optname input_optval input_optlen)
   ```
 
   **C implementation:** [mongoc-stream.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-281)
@@ -2636,12 +2636,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L11447)
+- [`db.document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L11447)
 
   **Call shape [`mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L11447):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-410)
@@ -2654,12 +2654,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L11452)
+- [`db.document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L11452)
 
   **Call shape [`mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L11452):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
+  db.document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
   ```
 
   **C implementation:** [mongoc-stream.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-399)
@@ -2672,14 +2672,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L7322)
+- [`db.document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L7322)
 
   mongoc_stream_tls_handshake:
 
   **Call shape [`mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L7322):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
+  db.document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
   ```
 
   <details>
@@ -2699,12 +2699,12 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7302)
+- [`db.document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7302)
 
   **Call shape [`mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7302):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_host input_timeout_msec input_error)
+  db.document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_host input_timeout_msec input_error)
   ```
 
   **C implementation:** [mongoc-stream-tls.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=en#line-75)
@@ -2717,14 +2717,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L7341)
+- [`db.document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L7341)
 
   mongoc_stream_tls_new_with_hostname creates a TLS stream.
 
   **Call shape [`mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L7341):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
+  db.document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
   ```
 
   <details>
@@ -2746,7 +2746,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6)
+- [`db.document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6)
 
   --------------------------------------------------------------------------
 
@@ -2782,7 +2782,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711)
+- [`db.document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711)
 
   **Call form `mongoc_stream_tls_secure_channel_new`:** the extracted source declaration is unresolved
 
@@ -2796,7 +2796,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5)
+- [`db.document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5)
 
   **Call form `mongoc_stream_tls_secure_transport_new`:** the extracted source declaration is unresolved
 
@@ -2810,7 +2810,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L7377)
+- [`db.document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L7377)
 
   mongoc_stream_write:
 
@@ -2819,7 +2819,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L7377):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_count input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_count input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-stream.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-186)
@@ -2832,7 +2832,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L7429)
+- [`db.document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L7429)
 
   mongoc_stream_writev:
 
@@ -2841,7 +2841,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   **Call shape [`mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L7429):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iovcnt input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iovcnt input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-stream.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=en#line-151)

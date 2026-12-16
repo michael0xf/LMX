@@ -1,25 +1,6 @@
 <details>
-<summary>Связанные материалы (68)</summary>
+<summary>Связанные материалы (49)</summary>
 
-- [LMX adapter: crypto.lm2:25609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25609)
-- [LMX adapter: crypto.lm2:25620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25620)
-- [LMX adapter: crypto.lm2:25631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25631)
-- [LMX adapter: crypto.lm2:25691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25691)
-- [LMX adapter: crypto.lm2:25702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25702)
-- [LMX adapter: crypto.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25714)
-- [LMX adapter: crypto.lm2:25726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25726)
-- [LMX adapter: crypto.lm2:25738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25738)
-- [LMX adapter: crypto.lm2:25761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25761)
-- [LMX adapter: crypto.lm2:25941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25941)
-- [LMX adapter: crypto.lm2:25964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25964)
-- [LMX adapter: crypto.lm2:25990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25990)
-- [LMX adapter: crypto.lm2:26016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26016)
-- [LMX adapter: crypto.lm2:26119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26119)
-- [LMX adapter: crypto.lm2:26138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26138)
-- [LMX adapter: crypto.lm2:26178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26178)
-- [LMX adapter: crypto.lm2:26299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26299)
-- [LMX adapter: crypto.lm2:26314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26314)
-- [LMX adapter: crypto.lm2:26437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26437)
 - [Исходник C: monocypher.h:103 (monocypher: crypto\_aead\_init\_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-103)
 - [Исходник C: monocypher.h:105 (monocypher: crypto\_aead\_init\_djb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-105)
 - [Исходник C: monocypher.h:107 (monocypher: crypto\_aead\_init\_ietf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-107)
@@ -157,15 +138,13 @@ AEAD, Authenticated Encryption with Associated Data, объединяет confid
 
 ### Зашифровать message и связать header
 
-key и nonce — подготовленные native buffers на 32 и 24 bytes; tag вмещает 16 bytes. Ciphertext вмещает message_size bytes; header передаётся открыто как associated data.
+key и nonce — готовые native buffers на 32 и 24 bytes; nonce новый для этого key. tag вмещает 16 bytes, ciphertext — message_size bytes. header — открытые associated data, данные, подлинность которых тоже проверяется.
 
 ```lmx
-crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
+crypto.monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
 ```
 
 Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.
-
-Пример и операции: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26156).
 
 <a id="reading-figure-4"></a>
 
@@ -177,15 +156,15 @@ crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size p
 
 ### Принять plaintext только после проверки
 
-key, nonce, header, tag и ciphertext соответствуют одному message; plaintext — writable buffer нужного размера.
+key, nonce, header, tag и ciphertext относятся к одному сообщению; plaintext — writable buffer нужного размера. Фрагмент находится в операции с результатом int и возвращает ненулевой status при отказе.
 
 ```lmx
-crypto\monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+status :int crypto.monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+if: status != 0
+    return: status
 ```
 
-Return value 0 означает успешную проверку. При неуспехе application отвергает результат и не использует plaintext как данные message.
-
-Пример и операции: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25959).
+Дальше операция идёт только при status = 0: проверка подлинности прошла. При любом другом результате она завершается, не используя plaintext как данные сообщения.
 
 <a id="reading-figure-5"></a>
 
@@ -204,12 +183,10 @@ AES и ChaCha20 обозначают разные encryption primitives; без�
 key — принадлежащий caller writable buffer на 32 bytes; все cryptographic operations с этой copy завершены.
 
 ```lmx
-crypto\monocypher\crypto_wipe(key 32)
+crypto.monocypher\crypto_wipe(key 32)
 ```
 
 Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.
-
-Пример и операции: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25697).
 
 <a id="reading-figure-6"></a>
 
@@ -1525,27 +1502,8 @@ Wipe одного buffer не обещает уничтожить все copies,
 3. Monocypher — Authenticated encryption — перевод [Нельзя дважды использовать один nonce с одним key…](https://monocypher.org/manual/aead#DESCRIPTION).
 
 <details>
-<summary>Связанные материалы (68)</summary>
+<summary>Связанные материалы (49)</summary>
 
-- [LMX adapter: crypto.lm2:25609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25609)
-- [LMX adapter: crypto.lm2:25620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25620)
-- [LMX adapter: crypto.lm2:25631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25631)
-- [LMX adapter: crypto.lm2:25691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25691)
-- [LMX adapter: crypto.lm2:25702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25702)
-- [LMX adapter: crypto.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25714)
-- [LMX adapter: crypto.lm2:25726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25726)
-- [LMX adapter: crypto.lm2:25738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25738)
-- [LMX adapter: crypto.lm2:25761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25761)
-- [LMX adapter: crypto.lm2:25941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25941)
-- [LMX adapter: crypto.lm2:25964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25964)
-- [LMX adapter: crypto.lm2:25990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25990)
-- [LMX adapter: crypto.lm2:26016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26016)
-- [LMX adapter: crypto.lm2:26119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26119)
-- [LMX adapter: crypto.lm2:26138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26138)
-- [LMX adapter: crypto.lm2:26178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26178)
-- [LMX adapter: crypto.lm2:26299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26299)
-- [LMX adapter: crypto.lm2:26314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26314)
-- [LMX adapter: crypto.lm2:26437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26437)
 - [Исходник C: monocypher.h:103 (monocypher: crypto\_aead\_init\_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-103)
 - [Исходник C: monocypher.h:105 (monocypher: crypto\_aead\_init\_djb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-105)
 - [Исходник C: monocypher.h:107 (monocypher: crypto\_aead\_init\_ietf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-107)

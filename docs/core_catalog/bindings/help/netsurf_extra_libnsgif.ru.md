@@ -9,13 +9,13 @@
 
 ```lm2
 HasLocalPalette:
-    const: gif :@image\libnsgif\nsgif_t
+    const: gif :@image.libnsgif\nsgif_t
     palette :@[]uint32_t
     entries :@size_t
     return: native_bool
     run:
         frame :uint32_t 0
-        return: image\libnsgif\nsgif_local_palette(gif frame palette entries)
+        return: image.libnsgif\nsgif_local_palette(gif frame palette entries)
 ```
 
 Метод вернёт ложь. Отдельной палитры у кадра нет, поэтому нужно взять общую палитру файла.
@@ -56,7 +56,7 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 **Форма вызова [`nsgif_create`](../image.lm2#L64405):**
 
 ```lm2
-image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
+image.libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 ```
 
 <details>
@@ -93,7 +93,7 @@ void nsgif_data_complete ( nsgif_t * gif )
 **Форма вызова [`nsgif_data_complete`](../image.lm2#L64559):**
 
 ```lm2
-image\libnsgif\nsgif_data_complete(input_gif)
+image.libnsgif\nsgif_data_complete(input_gif)
 ```
 
 <details>
@@ -138,7 +138,7 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 **Форма вызова [`nsgif_data_scan`](../image.lm2#L64484):**
 
 ```lm2
-image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
+image.libnsgif\nsgif_data_scan(input_gif input_size input_data)
 ```
 
 <details>
@@ -189,7 +189,7 @@ void nsgif_destroy ( nsgif_t * gif )
 **Форма вызова [`nsgif_destroy`](../image.lm2#L64565):**
 
 ```lm2
-image\libnsgif\nsgif_destroy(input_gif)
+image.libnsgif\nsgif_destroy(input_gif)
 ```
 
 <details>
@@ -230,7 +230,7 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 **Форма вызова [`nsgif_frame_decode`](../image.lm2#L64514):**
 
 ```lm2
-image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
+image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 ```
 
 <details>
@@ -261,17 +261,17 @@ NsgifFrame:
     return: int
     run:
         NsGifNative\BitmapCallbacks: callbacks := NsGifNative\bitmapCallbacks()
-        decoder :@image\libnsgif\nsgif_t
-        bitmap :@image\libnsgif\nsgif_bitmap_t
-        Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
-        Standard\assert(image\nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative\NSGIF_OK())
-        image\nsgif_data_complete(decoder)
-        const: info :@image\libnsgif\nsgif_info_t image\nsgif_get_info(decoder)
+        decoder :@image.libnsgif\nsgif_t
+        bitmap :@image.libnsgif\nsgif_bitmap_t
+        Standard\assert(image.nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+        Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative\NSGIF_OK())
+        image.nsgif_data_complete(decoder)
+        const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
         Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-        Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+        Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
         pixel :@uint8_t NsGifNative\pixelBuffer(bitmap)
         Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
-        image\nsgif_destroy(decoder)
+        image.nsgif_destroy(decoder)
         Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
         return: 0
 ```
@@ -306,7 +306,7 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 **Форма вызова [`nsgif_frame_prepare`](../image.lm2#L64468):**
 
 ```lm2
-image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
+image.libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
 ```
 
 <details>
@@ -350,7 +350,7 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 **Форма вызова [`nsgif_get_frame_info`](../image.lm2#L64419):**
 
 ```lm2
-image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
+image.libnsgif\nsgif_get_frame_info(input_gif input_frame)
 ```
 
 <details>
@@ -389,7 +389,7 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 **Форма вызова [`nsgif_get_info`](../image.lm2#L64538):**
 
 ```lm2
-image\libnsgif\nsgif_get_info(input_gif)
+image.libnsgif\nsgif_get_info(input_gif)
 ```
 
 <details>
@@ -428,7 +428,7 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 **Форма вызова [`nsgif_global_palette`](../image.lm2#L64433):**
 
 ```lm2
-image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
+image.libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 ```
 
 <details>
@@ -474,7 +474,7 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 **Форма вызова [`nsgif_local_palette`](../image.lm2#L64451):**
 
 ```lm2
-image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
+image.libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
 ```
 
 <details>
@@ -518,7 +518,7 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 **Форма вызова [`nsgif_reset`](../image.lm2#L64550):**
 
 ```lm2
-image\libnsgif\nsgif_reset(input_gif)
+image.libnsgif\nsgif_reset(input_gif)
 ```
 
 <details>
@@ -557,7 +557,7 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 **Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L64497):**
 
 ```lm2
-image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
+image.libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
 ```
 
 <details>
@@ -604,7 +604,7 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 **Форма вызова [`nsgif_str_disposal`](../image.lm2#L64389):**
 
 ```lm2
-image\libnsgif\nsgif_str_disposal(input_disposal)
+image.libnsgif\nsgif_str_disposal(input_disposal)
 ```
 
 <details>
@@ -643,7 +643,7 @@ const char * nsgif_strerror ( nsgif_error err )
 **Форма вызова [`nsgif_strerror`](../image.lm2#L64526):**
 
 ```lm2
-image\libnsgif\nsgif_strerror(input_err)
+image.libnsgif\nsgif_strerror(input_err)
 ```
 
 <details>

@@ -13,7 +13,7 @@ SameBlock:
     const: second :@[]uint8_t
     return: int
     run:
-        status :int crypto\monocypher\crypto_verify16(first second)
+        status :int crypto.monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -56,7 +56,7 @@ void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , c
 **Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L25721):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
+crypto.monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 ```
 
 **Реализация C:** [monocypher.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2915)
@@ -86,7 +86,7 @@ void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , 
 **Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L25733):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
+crypto.monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 ```
 
 **Реализация C:** [monocypher.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2923)
@@ -116,7 +116,7 @@ void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , con
 **Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L25709):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
+crypto.monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 ```
 
 **Реализация C:** [monocypher.c:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2907)
@@ -151,7 +151,7 @@ void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8
 **Форма вызова [`crypto_aead_lock`](../crypto.lm2#L26156):**
 
 ```lm2
-crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
+crypto.monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
 ```
 
 **Реализация C:** [monocypher.c:2963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2963)
@@ -187,7 +187,7 @@ int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint
 **Форма вызова [`crypto_aead_read`](../crypto.lm2#L25756):**
 
 ```lm2
-crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
+crypto.monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
 ```
 
 **Реализация C:** [monocypher.c:2944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2944)
@@ -224,7 +224,7 @@ int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const
 **Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L25959):**
 
 ```lm2
-crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
+crypto.monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
 ```
 
 **Реализация C:** [monocypher.c:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2974)
@@ -260,19 +260,19 @@ MonocypherAuthenticatedMessage:
         while: i < 24
             nonce[i] := 80 + i
             i += 1
-        crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-        ok :int (crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
+        crypto.crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+        ok :int (crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
         if: ok != 0
             ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
-        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
         ciphertext[0] ^= 1
         header[0] ^= 1
-        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
-        crypto\crypto_wipe(@key[0] 32)
-        crypto\crypto_wipe(@restored[0] 14)
+        crypto.crypto_wipe(@key[0] 32)
+        crypto.crypto_wipe(@restored[0] 14)
         if: ok = 0
             return: 1
         Standard\puts("monocypher-authenticated-message: ok")
@@ -308,7 +308,7 @@ void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t
 **Форма вызова [`crypto_aead_write`](../crypto.lm2#L25778):**
 
 ```lm2
-crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
+crypto.monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
 ```
 
 **Реализация C:** [monocypher.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2931)
@@ -341,7 +341,7 @@ void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , cr
 **Форма вызова [`crypto_argon2`](../crypto.lm2#L26133):**
 
 ```lm2
-crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
+crypto.monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
 ```
 
 **Реализация C:** [monocypher.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-749)
@@ -372,7 +372,7 @@ void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * messag
 **Форма вызова [`crypto_blake2b`](../crypto.lm2#L26053):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
+crypto.monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-650)
@@ -397,15 +397,15 @@ MonocypherBlake2bStream:
             message := [97 98 99]
             expected := [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
         [32]uint8_t: direct streamed
-        state :crypto\monocypher\crypto_blake2b_ctx
-        crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
-        crypto\crypto_blake2b_init(@state 32)
-        crypto\crypto_blake2b_update(@state @message[0] 1)
-        crypto\crypto_blake2b_update(@state @message[1] 2)
-        crypto\crypto_blake2b_final(@state @streamed[0])
-        if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+        state :crypto.monocypher\crypto_blake2b_ctx
+        crypto.crypto_blake2b(@direct[0] 32 @message[0] 3)
+        crypto.crypto_blake2b_init(@state 32)
+        crypto.crypto_blake2b_update(@state @message[0] 1)
+        crypto.crypto_blake2b_update(@state @message[1] 2)
+        crypto.crypto_blake2b_final(@state @streamed[0])
+        if: crypto.crypto_verify32(@direct[0] @expected[0]) != 0
             return: 1
-        if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+        if: crypto.crypto_verify32(@streamed[0] @expected[0]) != 0
             return: 1
         Standard\puts("monocypher-blake2b-stream: ok")
         return: 0
@@ -435,7 +435,7 @@ void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
 **Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L25805):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
+crypto.monocypher\crypto_blake2b_final(input_ctx input_hash)
 ```
 
 **Реализация C:** [monocypher.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-628)
@@ -464,7 +464,7 @@ void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
 **Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L25817):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
+crypto.monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 ```
 
 **Реализация C:** [monocypher.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-555)
@@ -497,7 +497,7 @@ void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * 
 **Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L26096):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
+crypto.monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-640)
@@ -528,7 +528,7 @@ void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , c
 **Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L25833):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
+crypto.monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
 ```
 
 **Реализация C:** [monocypher.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-531)
@@ -558,7 +558,7 @@ void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message 
 **Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L25793):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
+crypto.monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-560)
@@ -595,7 +595,7 @@ uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_tex
 **Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L26011):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+crypto.monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 <details>
@@ -634,7 +634,7 @@ void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const u
 **Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L26309):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
+crypto.monocypher\crypto_chacha20_h(input_out input_key input_in)
 ```
 
 <details>
@@ -678,7 +678,7 @@ uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_te
 **Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L25985):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+crypto.monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 <details>
@@ -722,7 +722,7 @@ uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text 
 **Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L26037):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+crypto.monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 <details>
@@ -762,7 +762,7 @@ int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public
 **Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L25678):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
+crypto.monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-475)
@@ -792,7 +792,7 @@ void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 
 **Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L26414):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
+crypto.monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-417)
@@ -824,7 +824,7 @@ int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t pub
 **Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L25650):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
+crypto.monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-492)
@@ -856,7 +856,7 @@ void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_ke
 **Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L26371):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
+crypto.monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-485)
@@ -887,7 +887,7 @@ void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [
 **Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L26349):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
+crypto.monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-469)
@@ -920,7 +920,7 @@ int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_k
 **Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L25686):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
+crypto.monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2363)
@@ -950,18 +950,18 @@ MonocypherSignedMessage:
         while: i < 32
             seed[i] := i + 7
             i += 1
-        crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
-        crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-        ok :int (crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
+        crypto.crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+        crypto.crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+        ok :int (crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
         message[0] ^= 1
-        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+        if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
             ok := 0
         message[0] ^= 1
         signature[12] ^= 1
-        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+        if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
             ok := 0
-        crypto\crypto_wipe(@secret[0] 64)
-        crypto\crypto_wipe(@seed[0] 32)
+        crypto.crypto_wipe(@secret[0] 64)
+        crypto.crypto_wipe(@seed[0] 32)
         if: ok = 0
             return: 1
         Standard\puts("monocypher-signed-message: ok")
@@ -995,7 +995,7 @@ int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t
 **Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L25663):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
+crypto.monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
 ```
 
 **Реализация C:** [monocypher.c:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2000)
@@ -1025,7 +1025,7 @@ void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32
 **Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L26421):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
+crypto.monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
 ```
 
 **Реализация C:** [monocypher.c:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2248)
@@ -1056,7 +1056,7 @@ void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const ui
 **Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L26294):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
+crypto.monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 ```
 
 **Реализация C:** [monocypher.c:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1699)
@@ -1085,7 +1085,7 @@ void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 
 **Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L26334):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
+crypto.monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 ```
 
 **Реализация C:** [monocypher.c:1690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1690)
@@ -1114,7 +1114,7 @@ void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 
 **Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L26234):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
+crypto.monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 ```
 
 **Реализация C:** [monocypher.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2240)
@@ -1145,7 +1145,7 @@ void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 6
 **Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L26357):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
+crypto.monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2335)
@@ -1176,7 +1176,7 @@ void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ]
 **Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L26256):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
+crypto.monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 ```
 
 **Реализация C:** [monocypher.c:2374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2374)
@@ -1207,7 +1207,7 @@ void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 **Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L26206):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
+crypto.monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 ```
 
 **Реализация C:** [monocypher.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1501)
@@ -1239,7 +1239,7 @@ void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32
 **Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L26445):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
+crypto.monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
 ```
 
 **Реализация C:** [monocypher.c:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2746)
@@ -1268,7 +1268,7 @@ void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
 **Форма вызова [`crypto_elligator_map`](../crypto.lm2#L26184):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
+crypto.monocypher\crypto_elligator_map(input_curve input_hidden)
 ```
 
 **Реализация C:** [monocypher.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2655)
@@ -1300,7 +1300,7 @@ int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , 
 **Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L26323):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
+crypto.monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 ```
 
 **Реализация C:** [monocypher.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2715)
@@ -1333,7 +1333,7 @@ void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t mes
 **Форма вызова [`crypto_poly1305`](../crypto.lm2#L26173):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
+crypto.monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
 ```
 
 <details>
@@ -1373,7 +1373,7 @@ void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
 **Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L25872):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
+crypto.monocypher\crypto_poly1305_final(input_ctx input_mac)
 ```
 
 **Реализация C:** [monocypher.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-414)
@@ -1402,7 +1402,7 @@ void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ]
 **Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L25845):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
+crypto.monocypher\crypto_poly1305_init(input_ctx input_key)
 ```
 
 **Реализация C:** [monocypher.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-367)
@@ -1432,7 +1432,7 @@ void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * messag
 **Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L25860):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
+crypto.monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-378)
@@ -1462,7 +1462,7 @@ void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t mess
 **Форма вызова [`crypto_sha512`](../crypto.lm2#L26385):**
 
 ```lm2
-crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
+crypto.monocypher\crypto_sha512(input_hash input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-304)
@@ -1491,7 +1491,7 @@ void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
 **Форма вызова [`crypto_sha512_final`](../crypto.lm2#L25899):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
+crypto.monocypher\crypto_sha512_final(input_ctx input_hash)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-275)
@@ -1526,7 +1526,7 @@ void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm 
 **Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L26076):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
+crypto.monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-399)
@@ -1559,7 +1559,7 @@ void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t
 **Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L26114):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
+crypto.monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-366)
@@ -1591,7 +1591,7 @@ void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key
 **Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L26403):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
+crypto.monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-354)
@@ -1620,7 +1620,7 @@ void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64
 **Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L25936):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
+crypto.monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-338)
@@ -1650,7 +1650,7 @@ void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * ke
 **Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L25912):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
+crypto.monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-315)
@@ -1680,7 +1680,7 @@ void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * 
 **Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L25925):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
+crypto.monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-332)
@@ -1710,7 +1710,7 @@ void crypto_sha512_init ( crypto_sha512_ctx * ctx )
 **Форма вызова [`crypto_sha512_init`](../crypto.lm2#L26432):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_init(input_ctx)
+crypto.monocypher\crypto_sha512_init(input_ctx)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-196)
@@ -1740,7 +1740,7 @@ void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , 
 **Форма вызова [`crypto_sha512_update`](../crypto.lm2#L25887):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
+crypto.monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
 ```
 
 **Реализация C:** [monocypher-ed25519.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-212)
@@ -1771,7 +1771,7 @@ int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )
 **Форма вызова [`crypto_verify16`](../crypto.lm2#L25615):**
 
 ```lm2
-crypto\monocypher\crypto_verify16(input_a input_b)
+crypto.monocypher\crypto_verify16(input_a input_b)
 ```
 
 **Реализация C:** [monocypher.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-160)
@@ -1802,7 +1802,7 @@ int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )
 **Форма вызова [`crypto_verify32`](../crypto.lm2#L25626):**
 
 ```lm2
-crypto\monocypher\crypto_verify32(input_a input_b)
+crypto.monocypher\crypto_verify32(input_a input_b)
 ```
 
 **Реализация C:** [monocypher.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-161)
@@ -1833,7 +1833,7 @@ int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )
 **Форма вызова [`crypto_verify64`](../crypto.lm2#L25637):**
 
 ```lm2
-crypto\monocypher\crypto_verify64(input_a input_b)
+crypto.monocypher\crypto_verify64(input_a input_b)
 ```
 
 **Реализация C:** [monocypher.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-162)
@@ -1862,7 +1862,7 @@ void crypto_wipe ( void * secret , size_t size )
 **Форма вызова [`crypto_wipe`](../crypto.lm2#L25697):**
 
 ```lm2
-crypto\monocypher\crypto_wipe(input_secret input_size)
+crypto.monocypher\crypto_wipe(input_secret input_size)
 ```
 
 **Реализация C:** [monocypher.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-164)
@@ -1892,7 +1892,7 @@ void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secre
 **Форма вызова [`crypto_x25519`](../crypto.lm2#L26281):**
 
 ```lm2
-crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
+crypto.monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
 ```
 
 **Реализация C:** [monocypher.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1578)
@@ -1920,22 +1920,22 @@ MonocypherSharedSecret:
             bob[i] := 64 - i
             zero[i] := 0
             i += 1
-        crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
-        crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
-        crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
-        crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
-        ok :int (crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0)
-        crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
-        crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
-        if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+        crypto.crypto_x25519_public_key(@alicePublic[0] @alice[0])
+        crypto.crypto_x25519_public_key(@bobPublic[0] @bob[0])
+        crypto.crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+        crypto.crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+        ok :int (crypto.crypto_verify32(@left[0] @right[0]) = 0 && crypto.crypto_verify32(@left[0] @zero[0]) != 0)
+        crypto.crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+        crypto.crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+        if: crypto.crypto_verify32(@leftKey[0] @rightKey[0]) != 0
             ok := 0
-        crypto\crypto_wipe(@alice[0] 32)
-        crypto\crypto_wipe(@bob[0] 32)
-        crypto\crypto_wipe(@left[0] 32)
-        crypto\crypto_wipe(@right[0] 32)
-        crypto\crypto_wipe(@leftKey[0] 32)
-        crypto\crypto_wipe(@rightKey[0] 32)
-        if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+        crypto.crypto_wipe(@alice[0] 32)
+        crypto.crypto_wipe(@bob[0] 32)
+        crypto.crypto_wipe(@left[0] 32)
+        crypto.crypto_wipe(@right[0] 32)
+        crypto.crypto_wipe(@leftKey[0] 32)
+        crypto.crypto_wipe(@rightKey[0] 32)
+        if: ok = 0 || crypto.crypto_verify32(@alice[0] @zero[0]) != 0
             return: 1
         Standard\puts("monocypher-shared-secret: ok")
         return: 0
@@ -1965,7 +1965,7 @@ void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 **Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L26216):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
+crypto.monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 ```
 
 **Реализация C:** [monocypher.c:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2558)
@@ -1996,7 +1996,7 @@ void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 **Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L26223):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
+crypto.monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 ```
 
 **Реализация C:** [monocypher.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2477)
@@ -2028,7 +2028,7 @@ void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_k
 **Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L26270):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
+crypto.monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
 ```
 
 **Реализация C:** [monocypher.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2822)
@@ -2059,7 +2059,7 @@ void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret
 **Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L26245):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
+crypto.monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 ```
 
 <details>
@@ -2098,7 +2098,7 @@ void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ]
 **Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L26195):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
+crypto.monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
 ```
 
 **Реализация C:** [monocypher.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2389)

@@ -1,22 +1,6 @@
 <details>
-<summary>Related materials (122)</summary>
+<summary>Related materials (106)</summary>
 
-- [LMX adapter: math.lm2:32624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32624)
-- [LMX adapter: number.lm2:1106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
-- [LMX adapter: number.lm2:12421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
-- [LMX adapter: number.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
-- [LMX adapter: number.lm2:12521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12521)
-- [LMX adapter: number.lm2:12550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
-- [LMX adapter: number.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12758)
-- [LMX adapter: number.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151)
-- [LMX adapter: number.lm2:17939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
-- [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
-- [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
-- [LMX adapter: number.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231)
-- [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
-- [LMX adapter: text.lm2:7962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7962)
-- [LMX adapter: text.lm2:7980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7980)
-- [LMX adapter: text.lm2:8002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8002)
 - [C source: imath.h:184 (imath: mp\_int\_mul\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-184)
 - [C source: imath.h:206 (imath: mp\_int\_div\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-206)
 - [C source: imath.h:253 (imath: mp\_int\_is\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-253)
@@ -201,15 +185,15 @@ All three variables are doubles.
 ```lmx
 double:
     relativeChange := 1e-12
-    logarithmicChange := math\log1p(relativeChange)
-    recovered := math\expm1(logarithmicChange)
+    logarithmicChange := math.log1p(relativeChange)
+    recovered := math.expm1(logarithmicChange)
 Standard\assert(logarithmicChange > 0.0)
-Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```
 
 log1p and expm1 work with a change on the order of 10⁻¹².
 
-Example and operations: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7) · [math\\log1p](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-406) · [math\\expm1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-321) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -236,13 +220,13 @@ Coefficients run from highest degree: 2x² − 3x + 5.
 
 ```lmx
 coefficients :[3]double [2.0, -3.0, 5.0]
-measurement :double math\polevl(3.0 @coefficients[0] 2)
+measurement :double math.polevl(3.0 @coefficients[0] 2)
 Standard\assert(measurement = 14.0)
 ```
 
 At x = 3, the result is 18 − 9 + 5 = 14.
 
-Example and operations: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=en#line-7) · [math\\polevl](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-656).
+Full example: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=en#line-7).
 
 <a id="reading-figure-5"></a>
 
@@ -261,17 +245,17 @@ Trigonometric functions connect an angle to coordinates, so establish whether th
 axis is (0,0,1), direction is (1,0,0), and turned is declared.
 
 ```lmx
-rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
-math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-math\linear\quat_mul_vec3(turned rotation direction)
-Standard\assert(math\fabs(turned[0]) < 1e-6)
-Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-Standard\assert(math\fabs(turned[2]) < 1e-6)
+rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+math.linear\quat_mul_vec3(turned rotation direction)
+Standard\assert(math.fabs(turned[0]) < 1e-6)
+Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+Standard\assert(math.fabs(turned[2]) < 1e-6)
 ```
 
 1.570796… radians is a quarter turn, or 90°.
 
-Example and operations: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33369) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11).
 
 <a id="reading-figure-6"></a>
 
@@ -637,24 +621,8 @@ Sources, translations and rights
 3. Cephes: unity functions — [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
 
 <details>
-<summary>Related materials (122)</summary>
+<summary>Related materials (106)</summary>
 
-- [LMX adapter: math.lm2:32624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32624)
-- [LMX adapter: number.lm2:1106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
-- [LMX adapter: number.lm2:12421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12421)
-- [LMX adapter: number.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12481)
-- [LMX adapter: number.lm2:12521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12521)
-- [LMX adapter: number.lm2:12550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
-- [LMX adapter: number.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12758)
-- [LMX adapter: number.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151)
-- [LMX adapter: number.lm2:17939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
-- [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
-- [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
-- [LMX adapter: number.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231)
-- [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
-- [LMX adapter: text.lm2:7962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7962)
-- [LMX adapter: text.lm2:7980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7980)
-- [LMX adapter: text.lm2:8002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8002)
 - [C source: imath.h:184 (imath: mp\_int\_mul\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-184)
 - [C source: imath.h:206 (imath: mp\_int\_div\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-206)
 - [C source: imath.h:253 (imath: mp\_int\_is\_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-253)

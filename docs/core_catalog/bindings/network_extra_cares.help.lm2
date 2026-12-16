@@ -35,8 +35,8 @@ C99Help_network_extra_cares:
     ---
     Fixture:
         entry :[]char "capi_fff5ee4c01044ed1"
-        adapter :[]char "net\\dns\\ares_inet_pton"
-        call :[]char "net\\dns\\ares_inet_pton"
+        adapter :[]char "net.dns\\ares_inet_pton"
+        call :[]char "net.dns\\ares_inet_pton"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "af"
@@ -61,7 +61,7 @@ C99Help_network_extra_cares:
             dst :@
             return: int
             run:
-                return: net\dns\ares_inet_pton(af src dst)
+                return: net.dns\ares_inet_pton(af src dst)
     ---
     Tests:
         file :[]char "network_extra_cares.help.lm2"

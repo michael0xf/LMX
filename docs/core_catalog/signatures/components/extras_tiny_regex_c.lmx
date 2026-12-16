@@ -3,13 +3,13 @@
 
 C99Signatures_extras_tiny_regex_c:
     Facades:
-        re_compile :: text\tiny_regex_c\case\const_char_ptr\pattern_to_re_t
-        re_match :: text\tiny_regex_c\case\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
-        re_matchp :: text\tiny_regex_c\case\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_compile :: text.tiny_regex_c\case\const_char_ptr\pattern_to_re_t
+        re_match :: text.tiny_regex_c\case\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_matchp :: text.tiny_regex_c\case\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
     Native:
-        re_compile :: text\tiny_regex_c\case\const_char_ptr\pattern_to_re_t
-        re_match :: text\tiny_regex_c\case\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
-        re_matchp :: text\tiny_regex_c\case\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_compile :: text.tiny_regex_c\case\const_char_ptr\pattern_to_re_t
+        re_match :: text.tiny_regex_c\case\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_matchp :: text.tiny_regex_c\case\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
 
 C99SignatureIndex_extras_tiny_regex_c:
     format :[]char "lmx.named-c-contracts.v1"

@@ -32,8 +32,8 @@ C99Help_documents_ezxml:
     ---
     Fixture:
         entry :[]char "capi_d40db43917262b03"
-        adapter :[]char "document\\markup\\ezxml_attr"
-        call :[]char "document\\markup\\ezxml_attr"
+        adapter :[]char "document.markup\\ezxml_attr"
+        call :[]char "document.markup\\ezxml_attr"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "xml"
@@ -45,11 +45,11 @@ C99Help_documents_ezxml:
     ---
     Examples:
         usage:
-            xml :document\markup\ezxml\ezxml_t
+            xml :document.markup\ezxml\ezxml_t
             const: attr :@char
             return: const: @char
             run:
-                return: document\markup\ezxml_attr(xml attr)
+                return: document.markup\ezxml_attr(xml attr)
     ---
     Tests:
         file :[]char "documents_ezxml.help.lm2"
@@ -59,11 +59,11 @@ C99Help_documents_ezxml:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Look up a missing id attribute on a root element with no attributes or DTD defaults."
         behavior:
-            xml :document\markup\ezxml\ezxml_t
+            xml :document.markup\ezxml\ezxml_t
             const: attr :@char
             return: int
             check:
-                input00_00 :document\markup\ezxml\ezxml_t xml
+                input00_00 :document.markup\ezxml\ezxml_t xml
                 const: @char:
                     input00_01 := attr
                     actual00 := C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)

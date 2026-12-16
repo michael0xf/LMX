@@ -35,8 +35,8 @@ C99Help_netsurf_extra_libsvgtiny:
     ---
     Fixture:
         entry :[]char "capi_58bd4a7e8160fa7a"
-        adapter :[]char "image\\svg\\svgtiny_parse"
-        call :[]char "image\\svg\\svgtiny_parse"
+        adapter :[]char "image.svg\\svgtiny_parse"
+        call :[]char "image.svg\\svgtiny_parse"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "diagram"
@@ -61,20 +61,20 @@ C99Help_netsurf_extra_libsvgtiny:
             valueNotation :[]char "8"
     ---
     Contracts:
-        ObserveShapeCount :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: uint)
-        ObserveDiagramWidth :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: int)
-        ObserveDiagramHeight :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: int)
+        ObserveShapeCount :: (input0 :@image.svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image.svg\libsvgtiny\svgtiny_code; return: uint)
+        ObserveDiagramWidth :: (input0 :@image.svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image.svg\libsvgtiny\svgtiny_code; return: int)
+        ObserveDiagramHeight :: (input0 :@image.svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image.svg\libsvgtiny\svgtiny_code; return: int)
     ---
     Examples:
         usage:
-            diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+            diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram
             const: buffer :@char
             size :size_t
             const: url :@char
             int: width height
-            return: image\svg\libsvgtiny\svgtiny_code
+            return: image.svg\libsvgtiny\svgtiny_code
             run:
-                return: image\svg\svgtiny_parse(diagram buffer size url width height)
+                return: image.svg\svgtiny_parse(diagram buffer size url width height)
     ---
     Tests:
         file :[]char "netsurf_extra_libsvgtiny.help.lm2"
@@ -99,7 +99,7 @@ C99Help_netsurf_extra_libsvgtiny:
             resultType :[]char "int"
             expected :[]char "8"
         behavior:
-            diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+            diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram
             const: buffer :@char
             size :size_t
             const: url :@char
@@ -113,14 +113,14 @@ C99Help_netsurf_extra_libsvgtiny:
                 savedShapeCount :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount observeShapeCount
                 savedDiagramWidth :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth observeDiagramWidth
                 savedDiagramHeight :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight observeDiagramHeight
-                input00_00 :@image\svg\libsvgtiny\struct_svgtiny_diagram diagram
+                input00_00 :@image.svg\libsvgtiny\struct_svgtiny_diagram diagram
                 const: input00_01 :@char buffer
                 input00_02 :size_t size
                 const: input00_03 :@char url
                 int:
                     input00_04 := width
                     input00_05 := height
-                actual00 :image\svg\libsvgtiny\svgtiny_code C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                actual00 :image.svg\libsvgtiny\svgtiny_code C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
                 observed0ShapeCount :uint savedShapeCount(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)

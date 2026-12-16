@@ -37,7 +37,7 @@ A container is first split into streams and packets; a decoder then receives com
 | `dest`, `stride`, `width`, `height` | Pixel buffer, row stride in bytes and image dimensions in pixels for pl_mpeg conversion functions. |
 | `picId`, `isIdrPic`, `numErrMbs` | Picture ID, IDR flag and number of macroblocks with errors. |
 
-- [`video\h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
+- [`video.h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
 
   **Call form `h264bsdAlloc`:** C99 f() does not establish the argument contract
 
@@ -51,7 +51,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
+- [`video.h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
 
   ------------------------------------------------------------------------------
 
@@ -62,7 +62,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452):**
 
   ```lm2
-  video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
+  video.h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
   <details>
@@ -87,7 +87,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
+- [`video.h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
 
   ------------------------------------------------------------------------------
 
@@ -99,7 +99,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
+  video.h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
 
   <details>
@@ -132,7 +132,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
+- [`video.h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
 
   ------------------------------------------------------------------------------
 
@@ -146,7 +146,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
+  video.h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
   <details>
@@ -183,7 +183,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
+- [`video.h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
 
   ------------------------------------------------------------------------------
 
@@ -195,7 +195,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
+  video.h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
 
   <details>
@@ -221,7 +221,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
+- [`video.h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
   ------------------------------------------------------------------------------
 
@@ -232,7 +232,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -268,7 +268,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
+- [`video.h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
 
   ------------------------------------------------------------------------------
 
@@ -279,7 +279,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -315,7 +315,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
+- [`video.h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
 
   ------------------------------------------------------------------------------
 
@@ -326,7 +326,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -361,7 +361,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
+- [`video.h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
 
   ------------------------------------------------------------------------------
 
@@ -372,7 +372,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602):**
 
   ```lm2
-  video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
+  video.h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
 
   <details>
@@ -406,7 +406,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
+- [`video.h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
 
   ------------------------------------------------------------------------------
 
@@ -423,7 +423,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624):**
 
   ```lm2
-  video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
+  video.h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
   <details>
@@ -465,7 +465,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
+- [`video.h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
 
   ------------------------------------------------------------------------------
 
@@ -477,7 +477,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
+  video.h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
 
   <details>
@@ -511,7 +511,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
+- [`video.h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
 
   ------------------------------------------------------------------------------
 
@@ -523,7 +523,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
+  video.h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
   <details>
@@ -562,7 +562,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
+- [`video.h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
 
   ------------------------------------------------------------------------------
 
@@ -574,7 +574,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
+  video.h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
 
   <details>
@@ -616,7 +616,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
+- [`video.h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
 
   ------------------------------------------------------------------------------
 
@@ -629,7 +629,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
+  video.h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
   <details>
@@ -686,7 +686,7 @@ A container is first split into streams and packets; a decoder then receives com
       return: int
       run:
           bytes :[]uchar [0xa6]
-          stream :video\h264bsd\strmData_t
+          stream :video.h264bsd\strmData_t
           stream\pStrmBuffStart := @bytes[0]
           stream\pStrmCurrPos := @bytes[0]
           stream\bitPosInWord := 0
@@ -696,11 +696,11 @@ A container is first split into streams and packets; a decoder then receives com
               value := 99
               expected := 0
           while: expected < 3
-              Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+              Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
               Standard\assert(value = expected)
               expected += 1
           Standard\assert(stream\strmBuffReadBits = 7)
-          Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+          Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
           Standard\assert(stream\strmBuffReadBits = 8)
           Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
           return: 0
@@ -710,7 +710,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=en&ref=main#line-1)
 
-- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350)
+- [`video.h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350)
 
   ------------------------------------------------------------------------------
 
@@ -722,7 +722,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
+  video.h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
 
   <details>
@@ -759,7 +759,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
+- [`video.h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
 
   ------------------------------------------------------------------------------
 
@@ -771,7 +771,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
+  video.h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
   <details>
@@ -803,7 +803,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
+- [`video.h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
 
   ------------------------------------------------------------------------------
 
@@ -815,7 +815,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
+  video.h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
 
   <details>
@@ -844,7 +844,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
+- [`video.h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
 
   ------------------------------------------------------------------------------
 
@@ -855,7 +855,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
+  video.h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
 
   <details>
@@ -896,7 +896,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
+- [`video.h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
 
   ------------------------------------------------------------------------------
 
@@ -909,7 +909,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
+  video.h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
 
   <details>
@@ -948,7 +948,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
+- [`video.h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
 
   ------------------------------------------------------------------------------
 
@@ -963,7 +963,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
+  video.h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
   <details>
@@ -995,14 +995,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
+- [`video.h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
+  video.h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
 
   <details>
@@ -1031,7 +1031,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
+- [`video.h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
 
   ------------------------------------------------------------------------------
 
@@ -1044,7 +1044,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
+  video.h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
   <details>
@@ -1077,7 +1077,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
+- [`video.h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
 
   ------------------------------------------------------------------------------
 
@@ -1089,7 +1089,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
+  video.h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
 
   <details>
@@ -1129,7 +1129,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
+- [`video.h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
 
   ------------------------------------------------------------------------------
 
@@ -1140,7 +1140,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
+  video.h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
 
   <details>
@@ -1175,7 +1175,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
+- [`video.h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
 
   ------------------------------------------------------------------------------
 
@@ -1187,7 +1187,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
+  video.h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
 
   <details>
@@ -1219,7 +1219,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
+- [`video.h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
 
   ------------------------------------------------------------------------------
 
@@ -1231,7 +1231,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
+  video.h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
   <details>
@@ -1260,7 +1260,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
+- [`video.h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
 
   ------------------------------------------------------------------------------
 
@@ -1272,7 +1272,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440):**
 
   ```lm2
-  video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
+  video.h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
 
   <details>
@@ -1295,12 +1295,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
+- [`video.h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
 
   **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213):**
 
   ```lm2
-  video\h264bsd\h264bsdFilterPicture(input_image input_mb)
+  video.h264bsd\h264bsdFilterPicture(input_image input_mb)
   ```
 
   **C implementation — source variants:** [h264bsd_deblocking.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-575) · [h264bsd_deblocking.c:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-1775)
@@ -1313,14 +1313,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
+- [`video.h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBuffer(input_pStorage)
+  video.h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
   <details>
@@ -1348,7 +1348,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
+- [`video.h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
 
   ------------------------------------------------------------------------------
 
@@ -1359,7 +1359,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587):**
 
   ```lm2
-  video\h264bsd\h264bsdFree(input_pStorage)
+  video.h264bsd\h264bsdFree(input_pStorage)
   ```
 
   <details>
@@ -1388,7 +1388,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
+- [`video.h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
 
   ------------------------------------------------------------------------------
 
@@ -1399,7 +1399,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650):**
 
   ```lm2
-  video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
+  video.h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
 
   <details>
@@ -1429,7 +1429,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
+- [`video.h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
 
   ------------------------------------------------------------------------------
 
@@ -1441,7 +1441,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521):**
 
   ```lm2
-  video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
+  video.h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
 
   <details>
@@ -1478,7 +1478,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
+- [`video.h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
 
   ------------------------------------------------------------------------------
 
@@ -1490,7 +1490,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529):**
 
   ```lm2
-  video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
+  video.h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
   <details>
@@ -1523,14 +1523,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
+- [`video.h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535):**
 
   ```lm2
-  video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
+  video.h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
 
   <details>
@@ -1562,7 +1562,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
+- [`video.h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
 
   ------------------------------------------------------------------------------
 
@@ -1574,7 +1574,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1606,7 +1606,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
+- [`video.h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
 
   ------------------------------------------------------------------------------
 
@@ -1618,7 +1618,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1651,7 +1651,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
+- [`video.h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
 
   ------------------------------------------------------------------------------
 
@@ -1663,7 +1663,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1696,7 +1696,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
+- [`video.h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
 
   ------------------------------------------------------------------------------
 
@@ -1708,7 +1708,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1741,7 +1741,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
+- [`video.h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
   ------------------------------------------------------------------------------
 
@@ -1753,7 +1753,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543):**
 
   ```lm2
-  video\h264bsd\h264bsdPicHeight(input_pStorage)
+  video.h264bsd\h264bsdPicHeight(input_pStorage)
   ```
 
   <details>
@@ -1782,7 +1782,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
+- [`video.h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
 
   ------------------------------------------------------------------------------
 
@@ -1794,7 +1794,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551):**
 
   ```lm2
-  video\h264bsd\h264bsdPicWidth(input_pStorage)
+  video.h264bsd\h264bsdPicWidth(input_pStorage)
   ```
 
   <a id="worked-capi_6d5be7998ad2af01"></a>
@@ -1804,10 +1804,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ```lm2
   ReadH264bsdPicWidth:
-      pStorage :@video\h264bsd\storage_t
-      return: video\h264bsd\u32
+      pStorage :@video.h264bsd\storage_t
+      return: video.h264bsd\u32
       run:
-          return: video\h264bsd\h264bsdPicWidth(pStorage)
+          return: video.h264bsd\h264bsdPicWidth(pStorage)
   ```
 
   Calling `run` yields a `u32` value that another method of the same input type can receive.
@@ -1838,14 +1838,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
+- [`video.h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557):**
 
   ```lm2
-  video\h264bsd\h264bsdProfile(input_pStorage)
+  video.h264bsd\h264bsdProfile(input_pStorage)
   ```
 
   <details>
@@ -1876,14 +1876,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
+- [`video.h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530):**
 
   ```lm2
-  video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
+  video.h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
 
   <details>
@@ -1915,7 +1915,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
+- [`video.h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
 
   ------------------------------------------------------------------------------
 
@@ -1925,7 +1925,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254):**
 
   ```lm2
-  video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
+  video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
   <details>
@@ -1955,7 +1955,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
+- [`video.h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
 
   ------------------------------------------------------------------------------
 
@@ -1966,7 +1966,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608):**
 
   ```lm2
-  video\h264bsd\h264bsdShutdown(input_pStorage)
+  video.h264bsd\h264bsdShutdown(input_pStorage)
   ```
 
   <details>
@@ -1993,7 +1993,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
+- [`video.h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
 
   ------------------------------------------------------------------------------
 
@@ -2005,7 +2005,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571):**
 
   ```lm2
-  video\h264bsd\h264bsdVideoRange(input_pStorage)
+  video.h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
   <details>
@@ -2031,7 +2031,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
+- [`video.h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
 
   ------------------------------------------------------------------------------
 
@@ -2042,7 +2042,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
+  video.h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
   <details>
@@ -2073,7 +2073,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
+- [`video.h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
 
   ------------------------------------------------------------------------------
 
@@ -2084,7 +2084,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
+  video.h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
 
   <details>
@@ -2120,7 +2120,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
+- [`video.nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
 
   Seek to `offset.` Stream will seek directly to offset. Must be used to seek to the start of a cluster; the parser will not be able to understand other offsets.
 
@@ -2130,7 +2130,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665):**
 
   ```lm2
-  video\nestegg\nestegg_offset_seek(input_context input_offset)
+  video.nestegg\nestegg_offset_seek(input_context input_offset)
   ```
 
   **C implementation:** [nestegg.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2869)
@@ -2143,7 +2143,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
+- [`video.nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
 
   Query the keyframe status for a given packet.
 
@@ -2155,7 +2155,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894):**
 
   ```lm2
-  video\nestegg\nestegg_packet_has_keyframe(input_packet)
+  video.nestegg\nestegg_packet_has_keyframe(input_packet)
   ```
 
   **C implementation:** [nestegg.c:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3775)
@@ -2168,7 +2168,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
+- [`video.nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
 
   Read total frame count for a track without affecting current parser state.\ This MUST be called before any call to nestegg_read_packet!
 
@@ -2178,7 +2178,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603):**
 
   ```lm2
-  video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
+  video.nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
   ```
 
   **C implementation:** [nestegg.c:4235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-4235)
@@ -2191,7 +2191,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
+- [`video.nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
 
   Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point in the stream at or before `tstamp.` Other tracks in the stream will output packets with unspecified but nearby timestamps.
 
@@ -2201,7 +2201,7 @@ A container is first split into streams and packets; a decoder then receives com
   **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804):**
 
   ```lm2
-  video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
+  video.nestegg\nestegg_track_seek(input_context input_track input_tstamp)
   ```
 
   **C implementation:** [nestegg.c:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2888)
@@ -2214,14 +2214,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
+- [`video.plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
 
   Decode and return one "frame" of audio and advance the internal time by (PLM_AUDIO_SAMPLES_PER_FRAME/samplerate) seconds. The returned samples_t is valid until the next call of plm_audio_decode() or until the audio decoder is destroyed.
 
   **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_decode(input_self)
+  video.pl_mpeg\plm_audio_decode(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3954) · [LMX adapter: video.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3552)
@@ -2234,14 +2234,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
+- [`video.plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
 
   Advance the internal timer by seconds and decode video/audio up to this time. This will call the video_decode_callback and audio_decode_callback any number of times. A frame-skip is not implemented, i.e. everything up to current time will be decoded.
 
   **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341):**
 
   ```lm2
-  video\pl_mpeg\plm_decode(input_self input_seconds)
+  video.pl_mpeg\plm_decode(input_self input_seconds)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1132) · [LMX adapter: video.lm2:3332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3332)
@@ -2254,14 +2254,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
+- [`video.plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
 
   Decode and return one audio frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode audio, you should disable video via plm_set_video_enabled(). The returned plm_samples_t is valid until the next call to plm_decode_audio() or until plm_destroy() is called.
 
   **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_audio(input_self)
+  video.pl_mpeg\plm_decode_audio(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1210) · [LMX adapter: video.lm2:3809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3809)
@@ -2274,14 +2274,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
+- [`video.plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
 
   Decode and return one video frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode video, you should disable audio via plm_set_audio_enabled(). The returned plm_frame_t is valid until the next call to plm_decode_video() or until plm_destroy() is called.
 
   **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_video(input_self)
+  video.pl_mpeg\plm_decode_video(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1191) · [LMX adapter: video.lm2:3797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3797)
@@ -2294,14 +2294,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
+- [`video.plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
 
   Decode and return the next packet. The returned packet_t is valid until the next call to plm_demux_decode() or until the demuxer is destroyed.
 
   **Call shape [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_decode(input_self)
+  video.pl_mpeg\plm_demux_decode(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2175) · [LMX adapter: video.lm2:3667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3667)
@@ -2314,14 +2314,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
+- [`video.plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
 
   Seek to a packet of the specified type with a PTS just before specified time. If force_intra is TRUE, only packets containing an intra frame will be considered - this only makes sense when the type is PLM_DEMUX_PACKET_VIDEO_1. Note that the specified time is considered 0-based, regardless of the first PTS in the data source.
 
   **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
+  video.pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2032) · [LMX adapter: video.lm2:3211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3211)
@@ -2334,12 +2334,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
+- [`video.plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
 
   **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3646 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3646) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2352,12 +2352,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
+- [`video.plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
 
   **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3645 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3645) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2370,12 +2370,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
+- [`video.plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
 
   **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3642 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3642) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2388,12 +2388,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
+- [`video.plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
 
   **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3644 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3644) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2406,14 +2406,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
+- [`video.plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
 
   Convert the YCrCb data of a frame into interleaved R G B data. The stride specifies the width in bytes of the destination buffer. I.e. the number of bytes from one line to the next. The stride must be at least (frame->width * bytes_per_pixel). The buffer pointed to by *dest must have a size of at least (stride * frame->height). Note that the alpha component of the dest buffer is always left untouched.
 
   **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3641 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3641) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2443,7 +2443,7 @@ A container is first split into streams and packets; a decoder then receives com
               cb := [128]
               cr := [128]
           rgb :[12]uchar
-          frame :video\pl_mpeg\plm_frame_t
+          frame :video.pl_mpeg\plm_frame_t
           Standard\memset(@frame 0 sizeof(frame))
           frame\width := 2
           frame\height := 2
@@ -2456,7 +2456,7 @@ A container is first split into streams and packets; a decoder then receives com
           frame\cr\width := 1
           frame\cr\height := 1
           frame\cr\data := @cr[0]
-          video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+          video.pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
           i :int 0
           while: i < 4
               expected :int 0
@@ -2475,12 +2475,12 @@ A container is first split into streams and packets; a decoder then receives com
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=en&ref=main#line-1)
 
-- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317)
+- [`video.plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317)
 
   **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3643 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3643) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -2493,14 +2493,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
+- [`video.plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
 
   Get the framerate of the video stream in frames per second.
 
   **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717):**
 
   ```lm2
-  video\pl_mpeg\plm_get_framerate(input_self)
+  video.pl_mpeg\plm_get_framerate(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1058) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -2513,14 +2513,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
+- [`video.plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
 
   Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time.
 
   **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359):**
 
   ```lm2
-  video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
+  video.pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
 
   <details>
@@ -2544,14 +2544,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
+- [`video.plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
 
   Similar to plm_seek(), but will not call the video_decode_callback, audio_decode_callback or make any attempts to sync audio. Returns the found frame or NULL if no frame could be found.
 
   **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374):**
 
   ```lm2
-  video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
+  video.pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1275) · [LMX adapter: video.lm2:3363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3363)
@@ -2564,14 +2564,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
+- [`video.plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
 
   Set the callback for decoded audio samples used with plm_decode(). If no callback is set, audio data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
   **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1127) · [LMX adapter: video.lm2:3417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3417)
@@ -2584,14 +2584,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
+- [`video.plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
 
   Set the callback for decoded video frames used with plm_decode(). If no callback is set, video data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
   **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1122) · [LMX adapter: video.lm2:3432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3432)
@@ -2604,14 +2604,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
+- [`video.plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
   Decode and return one frame of video and advance the internal time by 1/framerate seconds. The returned frame_t is valid until the next call of plm_video_decode() or until the video decoder is destroyed.
 
   **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892):**
 
   ```lm2
-  video\pl_mpeg\plm_video_decode(input_self)
+  video.pl_mpeg\plm_video_decode(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2855) · [LMX adapter: video.lm2:3885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3885)
@@ -2624,14 +2624,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
+- [`video.plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
 
   Get the framerate in frames per second.
 
   **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_framerate(input_self)
+  video.pl_mpeg\plm_video_get_framerate(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2806) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -2655,7 +2655,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `frame` | Input frame with YUV-plane pointers and row strides. |
 | `coded_data`, `sizeof_coded_data` | Destinations for encoded-data address and byte size. |
 
-- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312)
+- [`video.H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312)
 
   Encode single video frame
 
@@ -2665,7 +2665,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312):**
 
   ```lm2
-  video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
+  video.minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
   ```
 
   <a id="worked-capi_dc0749b163baf200"></a>
@@ -2675,7 +2675,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ```lm2
   int:
-      observed := video\minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
+      observed := video.minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
       matches := observed = expected
   ```
 
@@ -2710,7 +2710,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `fp`, `fh`, `close_when_done`, `destroy_when_done` | Open file/buffer and flags assigning cleanup responsibility to the stream object. |
 | `numBits`, `pStrmData` | H.264 bitstream and number of bits to read/skip. |
 
-- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391)
+- [`video.h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391)
 
   ------------------------------------------------------------------------------
 
@@ -2722,7 +2722,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391):**
 
   ```lm2
-  video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
+  video.h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
   <details>
@@ -2761,7 +2761,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
+- [`video.h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
 
   ------------------------------------------------------------------------------
 
@@ -2773,7 +2773,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
+  video.h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
 
   <details>
@@ -2803,7 +2803,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
+- [`video.h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
 
   ------------------------------------------------------------------------------
 
@@ -2815,7 +2815,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043):**
 
   ```lm2
-  video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
+  video.h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
   <details>
@@ -2845,7 +2845,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
+- [`video.h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
 
   ------------------------------------------------------------------------------
 
@@ -2857,7 +2857,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621):**
 
   ```lm2
-  video\h264bsd\h264bsdIsByteAligned(input_arg1)
+  video.h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
   <details>
@@ -2886,14 +2886,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
+- [`video.h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153):**
 
   ```lm2
-  video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
+  video.h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
 
   <details>
@@ -2936,7 +2936,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
+- [`video.h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
 
   ------------------------------------------------------------------------------
 
@@ -2947,7 +2947,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632):**
 
   ```lm2
-  video\h264bsd\h264bsdShowBits32(input_pStrmData)
+  video.h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
   <details>
@@ -2980,14 +2980,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
+- [`video.jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
 
   To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
 
   **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221):**
 
   ```lm2
-  video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
+  video.jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
 
   <details>
@@ -3030,28 +3030,28 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
           Standard\assert(file != 0)
           n :int 0
           while: n < 4
-              video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
+              video.jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
               n += 1
           Standard\assert(Standard\fflush(file) = 0)
           Standard\rewind(file)
-          buffer :@video\pl_mpeg\plm_buffer_t video\pl_mpeg\plm_buffer_create_with_file(file 0)
+          buffer :@video.pl_mpeg\plm_buffer_t video.pl_mpeg\plm_buffer_create_with_file(file 0)
           Standard\assert(buffer != 0)
-          decoder :@video\pl_mpeg\plm_video_t video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+          decoder :@video.pl_mpeg\plm_video_t video.pl_mpeg\plm_video_create_with_buffer(buffer 1)
           Standard\assert(decoder != 0)
-          video\pl_mpeg\plm_video_set_no_delay(decoder 1)
+          video.pl_mpeg\plm_video_set_no_delay(decoder 1)
           n := 0
           while: n < 4
-              frame :@video\pl_mpeg\plm_frame_t video\pl_mpeg\plm_video_decode(decoder)
+              frame :@video.pl_mpeg\plm_frame_t video.pl_mpeg\plm_video_decode(decoder)
               Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
-              Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
-              video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
+              Standard\assert(video.pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
+              video.pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
               i := 0
               while: i < 768
                   Standard\assert(rgb[i] >= 126 && rgb[i] <= 130)
                   i += 1
               n += 1
-          Standard\assert(video\pl_mpeg\plm_video_decode(decoder) = 0)
-          video\pl_mpeg\plm_video_destroy(decoder)
+          Standard\assert(video.pl_mpeg\plm_video_decode(decoder) = 0)
+          video.pl_mpeg\plm_video_destroy(decoder)
           Standard\assert(Standard\fclose(file) = 0)
           Standard\puts("MPEG-1: 4 grey 16x16 frames at 25 fps")
           return: 0
@@ -3061,14 +3061,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.lm3&lang=en&ref=main#line-1)
 
-- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903)
+- [`video.nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903)
 
   Destroy a nestegg_packet and free associated memory.
 
   **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903):**
 
   ```lm2
-  video\nestegg\nestegg_free_packet(input_packet)
+  video.nestegg\nestegg_free_packet(input_packet)
   ```
 
   **C implementation:** [nestegg.c:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3761)
@@ -3081,7 +3081,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
+- [`video.nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
 
   Get a pointer to additional data with identifier `id` of additional packet data. If `id` isn't present in the packet, returns -1.
 
@@ -3091,7 +3091,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527):**
 
   ```lm2
-  video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
+  video.nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
   ```
 
   **C implementation:** [nestegg.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3854)
@@ -3104,7 +3104,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
+- [`video.nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
 
   Query the number of data chunks contained in `packet.`
 
@@ -3114,7 +3114,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466):**
 
   ```lm2
-  video\nestegg\nestegg_packet_count(input_packet input_count)
+  video.nestegg\nestegg_packet_count(input_packet input_count)
   ```
 
   **C implementation:** [nestegg.c:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3829)
@@ -3127,7 +3127,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
+- [`video.nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
 
   Get a pointer to chunk number `item` of packet data.
 
@@ -3137,7 +3137,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545):**
 
   ```lm2
-  video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
+  video.nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
   ```
 
   **C implementation:** [nestegg.c:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3836)
@@ -3150,7 +3150,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
+- [`video.nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
 
   Returns discard_padding for given packet
 
@@ -3160,7 +3160,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424):**
 
   ```lm2
-  video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
+  video.nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
   ```
 
   **C implementation:** [nestegg.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3804)
@@ -3173,7 +3173,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
+- [`video.nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
 
   Query the duration in nanoseconds of `packet.`
 
@@ -3183,7 +3183,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493):**
 
   ```lm2
-  video\nestegg\nestegg_packet_duration(input_packet input_duration)
+  video.nestegg\nestegg_packet_duration(input_packet input_duration)
   ```
 
   **C implementation:** [nestegg.c:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3795)
@@ -3196,7 +3196,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
+- [`video.nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
   Query if a packet is encrypted.
 
@@ -3213,7 +3213,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886):**
 
   ```lm2
-  video\nestegg\nestegg_packet_encryption(input_packet)
+  video.nestegg\nestegg_packet_encryption(input_packet)
   ```
 
   **C implementation:** [nestegg.c:3875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3875)
@@ -3226,7 +3226,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
+- [`video.nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
 
   Query the logical stream position after a packet has been fully read. For SimpleBlock packets this is the end of the block; for BlockGroup packets this is the end of the entire group including any BlockDuration, ReferenceBlock, and BlockAdditions elements.
 
@@ -3236,7 +3236,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439):**
 
   ```lm2
-  video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
+  video.nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
   ```
 
   **C implementation:** [nestegg.c:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3822)
@@ -3249,7 +3249,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
+- [`video.nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
 
   Query the IV for an encrypted packet. Expects a packet from an encrypted track, and will return error if given a packet that has no signal btye.
 
@@ -3259,7 +3259,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393):**
 
   ```lm2
-  video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
+  video.nestegg\nestegg_packet_iv(input_packet input_iv input_length)
   ```
 
   **C implementation:** [nestegg.c:3900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3900)
@@ -3272,7 +3272,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
+- [`video.nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
 
   Query the packet for offsets.
 
@@ -3282,7 +3282,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410):**
 
   ```lm2
-  video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
+  video.nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
   ```
 
   **C implementation:** [nestegg.c:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3924)
@@ -3295,7 +3295,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
+- [`video.nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
 
   Returns reference_block given packet
 
@@ -3305,7 +3305,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452):**
 
   ```lm2
-  video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
+  video.nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
   ```
 
   **C implementation:** [nestegg.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3813)
@@ -3318,7 +3318,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
+- [`video.nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
 
   Query the track number of `packet.`
 
@@ -3328,7 +3328,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479):**
 
   ```lm2
-  video\nestegg\nestegg_packet_track(input_packet input_track)
+  video.nestegg\nestegg_packet_track(input_packet input_track)
   ```
 
   **C implementation:** [nestegg.c:3781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3781)
@@ -3341,7 +3341,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
+- [`video.nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
 
   Query the timestamp in nanoseconds of `packet.`
 
@@ -3351,7 +3351,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506):**
 
   ```lm2
-  video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
+  video.nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
   ```
 
   **C implementation:** [nestegg.c:3788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3788)
@@ -3364,7 +3364,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
+- [`video.nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
 
   Read the last packet for a track without affecting current parser state.
 
@@ -3374,7 +3374,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753):**
 
   ```lm2
-  video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
+  video.nestegg\nestegg_read_last_packet(input_context input_track input_packet)
   ```
 
   **C implementation:** [nestegg.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3684)
@@ -3387,7 +3387,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
+- [`video.nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
 
   Read a packet of media data. A packet consists of one or more chunks of data associated with a single track. nestegg_read_packet should be called in a loop while the return value is 1 to drive the stream parser forward. @see nestegg_free_packet
 
@@ -3398,7 +3398,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561):**
 
   ```lm2
-  video\nestegg\nestegg_read_packet(input_context input_packet)
+  video.nestegg\nestegg_read_packet(input_context input_packet)
   ```
 
   **C implementation:** [nestegg.c:3444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3444)
@@ -3411,7 +3411,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
+- [`video.nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
 
   Query the audio parameters specified by `track.`
 
@@ -3421,7 +3421,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721):**
 
   ```lm2
-  video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
+  video.nestegg\nestegg_track_audio_params(input_context input_track input_params)
   ```
 
   **C implementation:** [nestegg.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3280)
@@ -3434,7 +3434,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
+- [`video.nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
 
   Get a pointer to chunk number `item` of codec initialization data for track.
 
@@ -3444,7 +3444,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
+  video.nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
   ```
 
   **C implementation:** [nestegg.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3065)
@@ -3457,7 +3457,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
+- [`video.nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
 
   Query the number of codec initialization chunks for `track.` Each chunk of data should be passed to the codec initialization functions in the order returned.
 
@@ -3467,7 +3467,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
+  video.nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
   ```
 
   **C implementation:** [nestegg.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3013)
@@ -3480,7 +3480,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
+- [`video.nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
 
   Query the codec ID specified by `track.`
 
@@ -3495,7 +3495,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_id(input_context input_track)
+  video.nestegg\nestegg_track_codec_id(input_context input_track)
   ```
 
   **C implementation:** [nestegg.c:2956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2956)
@@ -3508,7 +3508,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
+- [`video.nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
 
   Query the ContentEncKeyId for `track.` Will return an error if the track in not encrypted, or is not recognized.
 
@@ -3518,7 +3518,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684):**
 
   ```lm2
-  video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
+  video.nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
   ```
 
   **C implementation:** [nestegg.c:3347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3347)
@@ -3531,7 +3531,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
+- [`video.nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
 
   Query the number of tracks in the media stream.
 
@@ -3541,7 +3541,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575):**
 
   ```lm2
-  video\nestegg\nestegg_track_count(input_context input_tracks)
+  video.nestegg\nestegg_track_count(input_context input_tracks)
   ```
 
   **C implementation:** [nestegg.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2796)
@@ -3554,7 +3554,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
+- [`video.nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
 
   Query the default frame duration for `track.` For a video track, this is typically the inverse of the video frame rate.
 
@@ -3564,7 +3564,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787):**
 
   ```lm2
-  video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
+  video.nestegg\nestegg_track_default_duration(input_context input_track input_duration)
   ```
 
   **C implementation:** [nestegg.c:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3419)
@@ -3577,7 +3577,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
+- [`video.nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
 
   Query the encoding status for `track.` If a track has multiple encodings the first will be returned.
 
@@ -3588,7 +3588,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641):**
 
   ```lm2
-  video\nestegg\nestegg_track_encoding(input_context input_track)
+  video.nestegg\nestegg_track_encoding(input_context input_track)
   ```
 
   **C implementation:** [nestegg.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3317)
@@ -3601,7 +3601,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
+- [`video.nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
 
   Query the type specified by `track.`
 
@@ -3613,7 +3613,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650):**
 
   ```lm2
-  video\nestegg\nestegg_track_type(input_context input_track)
+  video.nestegg\nestegg_track_type(input_context input_track)
   ```
 
   **C implementation:** [nestegg.c:2934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2934)
@@ -3626,7 +3626,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
+- [`video.nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
 
   Query the video parameters specified by `track.`
 
@@ -3636,7 +3636,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737):**
 
   ```lm2
-  video\nestegg\nestegg_track_video_params(input_context input_track input_params)
+  video.nestegg\nestegg_track_video_params(input_context input_track input_params)
   ```
 
   **C implementation:** [nestegg.c:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3146)
@@ -3649,14 +3649,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
+- [`video.plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
 
   ----------------------------------------------------------------------------- plm_audio public API Decode MPEG-1 Audio Layer II ("mp2") data into raw samples
 
   **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   <details>
@@ -3676,14 +3676,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
+- [`video.plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
 
   Destroy an audio decoder and free all data.
 
   **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_destroy(input_self)
+  video.pl_mpeg\plm_audio_destroy(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3911) · [LMX adapter: video.lm2:3564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3564)
@@ -3696,14 +3696,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
+- [`video.plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
 
   Get the samplerate in samples per second.
 
   **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_samplerate(input_self)
+  video.pl_mpeg\plm_audio_get_samplerate(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3927) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -3716,14 +3716,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
+- [`video.plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
 
   Get the current internal time in seconds.
 
   **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_time(input_self)
+  video.pl_mpeg\plm_audio_get_time(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3933) · [LMX adapter: video.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3520)
@@ -3736,14 +3736,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
+- [`video.plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
 
   Get whether the file has ended. This will be cleared on rewind.
 
   **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_ended(input_self)
+  video.pl_mpeg\plm_audio_has_ended(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3950) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -3756,14 +3756,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
+- [`video.plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
 
   Get whether a frame header was found and we can accurately report on samplerate.
 
   **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_header(input_self)
+  video.pl_mpeg\plm_audio_has_header(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3918) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -3776,14 +3776,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
+- [`video.plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
   **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_rewind(input_self)
+  video.pl_mpeg\plm_audio_rewind(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3943) · [LMX adapter: video.lm2:3564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3564)
@@ -3796,14 +3796,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
+- [`video.plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
   **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_set_time(input_self input_time)
+  video.pl_mpeg\plm_audio_set_time(input_self input_time)
   ```
 
   **Implementation in header:** [pl_mpeg.h:3937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3937) · [LMX adapter: video.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3110)
@@ -3816,14 +3816,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
+- [`video.plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Decoded data will *not* be discarded. This can be used when loading a file over the network, without needing to throttle the download. It also allows for seeking in the already loaded data.
 
   **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
+  video.pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1506) · [LMX adapter: video.lm2:3923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3923)
@@ -3836,12 +3836,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
+- [`video.plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
 
   **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
+  video.pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1465) · [LMX adapter: video.lm2:3062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3062)
@@ -3854,14 +3854,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
+- [`video.plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Data that has already been read, will be discarded.
 
   **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
+  video.pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1495) · [LMX adapter: video.lm2:3912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3912)
@@ -3874,14 +3874,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
+- [`video.plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
 
   Create a buffer instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
   **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
+  video.pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1446) · [LMX adapter: video.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3083)
@@ -3894,14 +3894,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
+- [`video.plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
   Create a buffer instance with a filename. Returns NULL if the file could not be opened.
 
   **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
+  video.pl_mpeg\plm_buffer_create_with_filename(input_filename)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1438) · [LMX adapter: video.lm2:3041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3041)
@@ -3914,14 +3914,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
+- [`video.plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
 
   Create a buffer instance with a pointer to memory as source. This assumes the whole file is in memory. The bytes are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
 
   **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
+  video.pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1482) · [LMX adapter: video.lm2:3489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3489)
@@ -3934,14 +3934,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
+- [`video.plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
 
   Destroy a buffer instance and free all data
 
   **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_destroy(input_self)
+  video.pl_mpeg\plm_buffer_destroy(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1513) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -3954,14 +3954,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
+- [`video.plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
 
   Get the number of remaining (yet unread) bytes in the buffer. This can be useful to throttle writing.
 
   **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_remaining(input_self)
+  video.pl_mpeg\plm_buffer_get_remaining(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531) · [LMX adapter: video.lm2:3590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3590)
@@ -3974,14 +3974,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
+- [`video.plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
 
   Get the total size. For files, this returns the file size. For all other types it returns the number of bytes currently in the buffer.
 
   **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_size(input_self)
+  video.pl_mpeg\plm_buffer_get_size(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1525) · [LMX adapter: video.lm2:3590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3590)
@@ -3994,14 +3994,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
+- [`video.plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
 
   Get whether the read position of the buffer is at the end and no more data is expected.
 
   **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_has_ended(input_self)
+  video.pl_mpeg\plm_buffer_has_ended(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1652) · [LMX adapter: video.lm2:3580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3580)
@@ -4014,14 +4014,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
+- [`video.plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
 
   Rewind the buffer back to the beginning. When loading from a file handle, this also seeks to the beginning of the file.
 
   **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_rewind(input_self)
+  video.pl_mpeg\plm_buffer_rewind(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1577) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -4034,14 +4034,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
+- [`video.plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
 
   Set a callback that is called whenever the buffer needs more data
 
   **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1572) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180)
@@ -4054,14 +4054,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
+- [`video.plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
 
   Mark the current byte length as the end of this buffer and signal that no more data is expected to be written to it. This function should be called just after the last plm_buffer_write(). For _with_capacity buffers, this is cleared on a plm_buffer_rewind().
 
   **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_signal_end(input_self)
+  video.pl_mpeg\plm_buffer_signal_end(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1568) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -4074,14 +4074,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
+- [`video.plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
 
   Copy data into the buffer. If the data to be written is larger than the available space, the buffer will realloc() with a larger capacity. Returns the number of bytes written. This will always be the same as the passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
 
   **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
+  video.pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1535) · [LMX adapter: video.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3194)
@@ -4094,14 +4094,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
+- [`video.plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
 
   Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_done to let plmpeg call plm_buffer_destroy() on the buffer when plm_destroy() is called.
 
   **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-907) · [LMX adapter: video.lm2:3151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3151)
@@ -4114,14 +4114,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
+- [`video.plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
 
   Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
   **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
+  video.pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-895) · [LMX adapter: video.lm2:3096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3096)
@@ -4134,14 +4134,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
+- [`video.plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
 
   Create a plmpeg instance with a filename. Returns NULL if the file could not be opened.
 
   **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_filename(input_filename)
+  video.pl_mpeg\plm_create_with_filename(input_filename)
   ```
 
   **Implementation in header:** [pl_mpeg.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-887) · [LMX adapter: video.lm2:3051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3051)
@@ -4154,12 +4154,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
+- [`video.plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
 
   **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
+  video.pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-902) · [LMX adapter: video.lm2:3505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3505)
@@ -4172,14 +4172,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
+- [`video.plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
 
   Create a demuxer with a plm_buffer as source. This will also attempt to read the pack and system headers from the buffer.
 
   **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1817) · [LMX adapter: video.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3137)
@@ -4192,14 +4192,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
+- [`video.plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
 
   Destroy a demuxer and free all data.
 
   **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_destroy(input_self)
+  video.pl_mpeg\plm_demux_destroy(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1832) · [LMX adapter: video.lm2:3679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3679)
@@ -4212,14 +4212,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
+- [`video.plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
 
   Get the duration for the specified packet type - i.e. the span between the the first PTS and the last PTS in the data source. This only makes sense when the underlying data source is a file or fixed memory.
 
   **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_duration(input_self input_type)
+  video.pl_mpeg\plm_demux_get_duration(input_self input_type)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1987) · [LMX adapter: video.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3232)
@@ -4232,14 +4232,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
+- [`video.plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
 
   Returns the number of audio streams found in the system header. This will attempt to read the system header if non is present yet.
 
   **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
+  video.pl_mpeg\plm_demux_get_num_audio_streams(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1938) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -4252,14 +4252,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
+- [`video.plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
 
   Returns the number of video streams found in the system header. This will attempt to read the system header if non is present yet.
 
   **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
+  video.pl_mpeg\plm_demux_get_num_video_streams(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1932) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -4272,14 +4272,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
+- [`video.plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
 
   Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if not packet of this packet type can be found.
 
   **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
+  video.pl_mpeg\plm_demux_get_start_time(input_self input_type)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1962) · [LMX adapter: video.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3232)
@@ -4292,14 +4292,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
+- [`video.plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
 
   Get whether the file has ended. This will be cleared on seeking or rewind.
 
   **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_ended(input_self)
+  video.pl_mpeg\plm_demux_has_ended(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1951) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -4312,14 +4312,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
+- [`video.plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
 
   Returns TRUE/FALSE whether pack and system headers have been found. This will attempt to read the headers if non are present yet.
 
   **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_headers(input_self)
+  video.pl_mpeg\plm_demux_has_headers(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1839) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -4332,14 +4332,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
+- [`video.plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
 
   Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
 
   **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_probe(input_self input_probesize)
+  video.pl_mpeg\plm_demux_probe(input_self input_probesize)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1899) · [LMX adapter: video.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3256)
@@ -4352,14 +4352,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
+- [`video.plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
   **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_rewind(input_self)
+  video.pl_mpeg\plm_demux_rewind(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1944) · [LMX adapter: video.lm2:3679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3679)
@@ -4372,14 +4372,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
+- [`video.plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
 
   Destroy a plmpeg instance and free all data.
 
   **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826):**
 
   ```lm2
-  video\pl_mpeg\plm_destroy(input_self)
+  video.pl_mpeg\plm_destroy(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-954) · [LMX adapter: video.lm2:3821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3821)
@@ -4392,14 +4392,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
+- [`video.plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
 
   Get or set whether audio decoding is enabled. Default TRUE.
 
   **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_enabled(input_self)
+  video.pl_mpeg\plm_get_audio_enabled(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-966) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4412,14 +4412,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
+- [`video.plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
 
   Get or set the audio lead time in seconds - the time in which audio samples are decoded in advance (or behind) the video decode time. Typically this should be set to the duration of the buffer of the audio API that you use for output. E.g. for SDL2: (SDL_AudioSpec.samples / samplerate)
 
   **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_lead_time(input_self)
+  video.pl_mpeg\plm_get_audio_lead_time(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1080) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -4432,14 +4432,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
+- [`video.plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
 
   Get the video duration of the underlying source in seconds.
 
   **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711):**
 
   ```lm2
-  video\pl_mpeg\plm_get_duration(input_self)
+  video.pl_mpeg\plm_get_duration(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1092) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -4452,12 +4452,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
+- [`video.plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
 
   **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743):**
 
   ```lm2
-  video\pl_mpeg\plm_get_height(input_self)
+  video.pl_mpeg\plm_get_height(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1052) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4470,14 +4470,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
+- [`video.plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
 
   Get or set looping. Default FALSE.
 
   **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749):**
 
   ```lm2
-  video\pl_mpeg\plm_get_loop(input_self)
+  video.pl_mpeg\plm_get_loop(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1110) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4490,14 +4490,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
+- [`video.plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
 
   Get the number of audio streams (0--4) reported in the system header.
 
   **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_audio_streams(input_self)
+  video.pl_mpeg\plm_get_num_audio_streams(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1070) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4510,14 +4510,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
+- [`video.plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
 
   Get the number of video streams (0--1) reported in the system header.
 
   **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_video_streams(input_self)
+  video.pl_mpeg\plm_get_num_video_streams(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1042) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4530,12 +4530,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
+- [`video.plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
 
   **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722):**
 
   ```lm2
-  video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
+  video.pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1064) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -4548,14 +4548,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
+- [`video.plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
 
   Get the samplerate of the audio stream in samples per second.
 
   **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767):**
 
   ```lm2
-  video\pl_mpeg\plm_get_samplerate(input_self)
+  video.pl_mpeg\plm_get_samplerate(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1074) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4568,14 +4568,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
+- [`video.plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
 
   Get the current internal time in seconds.
 
   **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728):**
 
   ```lm2
-  video\pl_mpeg\plm_get_time(input_self)
+  video.pl_mpeg\plm_get_time(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1088) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -4588,14 +4588,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
+- [`video.plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
 
   Get or set whether video decoding is enabled. Default TRUE.
 
   **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773):**
 
   ```lm2
-  video\pl_mpeg\plm_get_video_enabled(input_self)
+  video.pl_mpeg\plm_get_video_enabled(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1025) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4608,14 +4608,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
+- [`video.plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
 
   Get the display width/height of the video stream.
 
   **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779):**
 
   ```lm2
-  video\pl_mpeg\plm_get_width(input_self)
+  video.pl_mpeg\plm_get_width(input_self)
   ```
 
   <a id="worked-capi_8f743c3fad5bb492"></a>
@@ -4624,7 +4624,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   Compare the result of `plm_get_width` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := video\pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+  int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4639,14 +4639,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
+- [`video.plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
 
   Get whether the file has ended. If looping is enabled, this will always return FALSE.
 
   **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785):**
 
   ```lm2
-  video\pl_mpeg\plm_has_ended(input_self)
+  video.pl_mpeg\plm_has_ended(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1118) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4659,14 +4659,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
+- [`video.plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
   Get whether we have headers on all available streams and we can report the number of video/audio streams, video dimensions, framerate and audio samplerate. This returns FALSE if the file is not an MPEG-PS file or - when not using a file as source - when not enough data is available yet.
 
   **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793):**
 
   ```lm2
-  video\pl_mpeg\plm_has_headers(input_self)
+  video.pl_mpeg\plm_has_headers(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-970) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -4679,14 +4679,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
+- [`video.plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
 
   Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers.
 
   **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458):**
 
   ```lm2
-  video\pl_mpeg\plm_probe(input_self input_probesize)
+  video.pl_mpeg\plm_probe(input_self input_probesize)
   ```
 
   <details>
@@ -4710,14 +4710,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
+- [`video.plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
 
   Rewind all buffers back to the beginning.
 
   **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832):**
 
   ```lm2
-  video\pl_mpeg\plm_rewind(input_self)
+  video.pl_mpeg\plm_rewind(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1096) · [LMX adapter: video.lm2:3821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3821)
@@ -4730,12 +4730,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
+- [`video.plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
 
   **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
+  video.pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1002) · [LMX adapter: video.lm2:3379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3379)
@@ -4748,12 +4748,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
+- [`video.plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
 
   **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
+  video.pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1084) · [LMX adapter: video.lm2:3322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3322)
@@ -4766,14 +4766,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
+- [`video.plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
 
   Set the desired audio stream (0--3). Default 0.
 
   **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
+  video.pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1015) · [LMX adapter: video.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3405)
@@ -4786,12 +4786,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
+- [`video.plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
 
   **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401):**
 
   ```lm2
-  video\pl_mpeg\plm_set_loop(input_self input_loop)
+  video.pl_mpeg\plm_set_loop(input_self input_loop)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1114) · [LMX adapter: video.lm2:3395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3395)
@@ -4804,12 +4804,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
+- [`video.plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
 
   **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
+  video.pl_mpeg\plm_set_video_enabled(input_self input_enabled)
   ```
 
   **Implementation in header:** [pl_mpeg.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1029) · [LMX adapter: video.lm2:3379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3379)
@@ -4822,14 +4822,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
+- [`video.plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
 
   ----------------------------------------------------------------------------- plm_video public API Decode MPEG1 Video ("mpeg1") data into raw YCrCb frames
 
   **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175):**
 
   ```lm2
-  video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   <details>
@@ -4849,14 +4849,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
+- [`video.plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
 
   Destroy a video decoder and free all data.
 
   **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901):**
 
   ```lm2
-  video\pl_mpeg\plm_video_destroy(input_self)
+  video.pl_mpeg\plm_video_destroy(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2794) · [LMX adapter: video.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3896)
@@ -4869,12 +4869,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
+- [`video.plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
 
   **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_height(input_self)
+  video.pl_mpeg\plm_video_get_height(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2824) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -4887,12 +4887,12 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
+- [`video.plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
 
   **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
+  video.pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2812) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -4905,14 +4905,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
+- [`video.plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
 
   Get the current internal time in seconds.
 
   **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_time(input_self)
+  video.pl_mpeg\plm_video_get_time(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2834) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -4925,14 +4925,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
+- [`video.plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
 
   Get the display width/height.
 
   **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_width(input_self)
+  video.pl_mpeg\plm_video_get_width(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2818) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -4945,14 +4945,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
+- [`video.plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
 
   Get whether the file has ended. This will be cleared on rewind.
 
   **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_ended(input_self)
+  video.pl_mpeg\plm_video_has_ended(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2851) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -4965,14 +4965,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
+- [`video.plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
 
   Get whether a sequence header was found and we can accurately report on dimensions and framerate.
 
   **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_header(input_self)
+  video.pl_mpeg\plm_video_has_header(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2921) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -4985,14 +4985,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
+- [`video.plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
   **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907):**
 
   ```lm2
-  video\pl_mpeg\plm_video_rewind(input_self)
+  video.pl_mpeg\plm_video_rewind(input_self)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2843) · [LMX adapter: video.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3896)
@@ -5005,14 +5005,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
+- [`video.plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
 
   Set "no delay" mode. When enabled, the decoder assumes that the video does *not* contain any B-Frames. This is useful for reducing lag when streaming. The default is FALSE.
 
   **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
+  video.pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2830) · [LMX adapter: video.lm2:3476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3476)
@@ -5025,14 +5025,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
+- [`video.plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
   **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_time(input_self input_time)
+  video.pl_mpeg\plm_video_set_time(input_self input_time)
   ```
 
   **Implementation in header:** [pl_mpeg.h:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2838) · [LMX adapter: video.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3463)
@@ -5059,7 +5059,7 @@ BlackVideoFrame:
             width := 16
             height := 16
             fps := 30
-        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
+        video.jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
 The file receives one MPEG frame. The function has no return value, so inspect the output stream for write errors.
@@ -5077,10 +5077,10 @@ Wrap hexadecimal bytes `00 00 01 B3` in an MPEG buffer. Check that a four-byte s
 
 ```lm2
 CanReadStartCode:
-    buffer :@video\pl_mpeg\plm_buffer_t
+    buffer :@video.pl_mpeg\plm_buffer_t
     return: int
     run:
-        remaining :size_t video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        remaining :size_t video.pl_mpeg\plm_buffer_get_remaining(buffer)
         return: remaining >= 4
 ```
 
@@ -5099,7 +5099,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 **Arguments:** `context` — nestegg context: `read_reset` restores the last valid parser state before `read_packet` failed.
 
-- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861)
+- [`video.nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861)
 
   Reset parser state to the last valid state before nestegg_read_packet failed.
 
@@ -5109,7 +5109,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861):**
 
   ```lm2
-  video\nestegg\nestegg_read_reset(input_context)
+  video.nestegg\nestegg_read_reset(input_context)
   ```
 
   <a id="worked-capi_e6da36f56a9a2c5a"></a>
@@ -5118,7 +5118,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   Compare the result of `nestegg_read_reset` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := video\nestegg\nestegg_read_reset(context), matches := observed = expected
+  int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5147,7 +5147,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 | `context`, `io`, `callback`, `max_offset`, `duration`, `scale` | nestegg container, I/O/log callbacks, byte read limit and destinations for duration/timecode scale in nanoseconds. |
 | `buffer`, `length`, `start_pos`, `end_pos`, `tstamp` | Bytes for container detection and output cue byte positions/timestamp in nanoseconds. |
 
-- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326)
+- [`video.H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326)
 
   Initialize encoding session
 
@@ -5157,7 +5157,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326):**
 
   ```lm2
-  video\minih264\H264E_init(input_enc input_param)
+  video.minih264\H264E_init(input_enc input_param)
   ```
 
   **Implementation in header:** [minih264e.h:11182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182) · [LMX adapter: video.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317)
@@ -5170,14 +5170,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
+- [`video.H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
 
   This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
 
   **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290):**
 
   ```lm2
-  video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
+  video.minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
   <details>
@@ -5197,7 +5197,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
+- [`video.H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
 
   Return persistent and scratch memory requirements for given encoding options.
 
@@ -5221,7 +5221,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344):**
 
   ```lm2
-  video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
+  video.minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
   ```
 
   **Implementation in header:** [minih264e.h:11678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678) · [LMX adapter: video.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331)
@@ -5257,14 +5257,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
           int:
               persistentSize := 0
               scratchSize := 0
-          Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-          encoder :@video\minih264\H264E_persist_t Standard\malloc(persistentSize)
-          scratch :@video\minih264\H264E_scratch_t Standard\malloc(scratchSize)
+          Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+          encoder :@video.minih264\H264E_persist_t Standard\malloc(persistentSize)
+          scratch :@video.minih264\H264E_scratch_t Standard\malloc(scratchSize)
           pixels :@uchar Standard\malloc(384)
           Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
           Standard\memset(pixels 128 384)
-          Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
-          frame :video\minih264\H264E_io_yuv_t
+          Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+          frame :video.minih264\H264E_io_yuv_t
           frame\yuv[0] := pixels
           frame\yuv[1] := @pixels[256]
           frame\yuv[2] := @pixels[320]
@@ -5284,7 +5284,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
               sps := 0
               pps := 0
               idr := 0
-          Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
           Standard\assert(encoded != 0 && size > 8)
           i :int 0
           while: i + 3 < size
@@ -5310,12 +5310,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=en&ref=main#line-1)
 
-- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L17)
+- [`video.abs`](../../docs/core_catalog/bindings/video.lm2#L17)
 
   **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L17):**
 
   ```lm2
-  video\h264bsd\abs(input_a)
+  video.h264bsd\abs(input_a)
   ```
 
   Source: [h264bsd_util.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-178) · [LMX adapter: video.lm2:12](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-12)
@@ -5326,12 +5326,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L28)
+- [`video.clip`](../../docs/core_catalog/bindings/video.lm2#L28)
 
   **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L28):**
 
   ```lm2
-  video\h264bsd\clip(input_x input_y input_z)
+  video.h264bsd\clip(input_x input_y input_z)
   ```
 
   Source: [h264bsd_util.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-179) · [LMX adapter: video.lm2:21](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-21)
@@ -5342,7 +5342,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
+- [`video.h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
 
   ------------------------------------------------------------------------------
 
@@ -5356,7 +5356,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680):**
 
   ```lm2
-  video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
+  video.h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
   <details>
@@ -5396,7 +5396,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
+- [`video.h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
 
   ------------------------------------------------------------------------------
 
@@ -5409,7 +5409,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
+  video.h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
 
   <details>
@@ -5453,7 +5453,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
+- [`video.h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
 
   ------------------------------------------------------------------------------
 
@@ -5465,7 +5465,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
+  video.h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
 
   <details>
@@ -5501,7 +5501,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
+- [`video.h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
 
   ------------------------------------------------------------------------------
 
@@ -5513,7 +5513,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
+  video.h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
 
   <details>
@@ -5547,7 +5547,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
+- [`video.h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
 
   ------------------------------------------------------------------------------
 
@@ -5559,7 +5559,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
+  video.h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
 
   <details>
@@ -5593,7 +5593,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
+- [`video.h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
 
   ------------------------------------------------------------------------------
 
@@ -5605,7 +5605,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
+  video.h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
   <details>
@@ -5639,7 +5639,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
+- [`video.h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
 
   ------------------------------------------------------------------------------
 
@@ -5651,7 +5651,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
+  video.h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
 
   <details>
@@ -5683,14 +5683,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
+- [`video.h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
 
   lint -e715 disable lint info nalUnitType not referenced
 
   **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
+  video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
   ```
 
   **C implementation:** [h264bsd_slice_header.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1400)
@@ -5703,7 +5703,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
+- [`video.h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
 
   ------------------------------------------------------------------------------
 
@@ -5715,7 +5715,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
+  video.h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
   <details>
@@ -5750,12 +5750,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
+- [`video.h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
 
   **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283):**
 
   ```lm2
-  video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
+  video.h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
   ```
 
   Source: [h264bsd_macroblock_layer.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-208) · [LMX adapter: video.lm2:276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-276)
@@ -5766,14 +5766,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
+- [`video.h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500):**
 
   ```lm2
-  video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
+  video.h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
   <details>
@@ -5806,7 +5806,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
+- [`video.h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
 
   ------------------------------------------------------------------------------
 
@@ -5817,7 +5817,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662):**
 
   ```lm2
-  video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
+  video.h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
 
   <details>
@@ -5848,7 +5848,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
+- [`video.h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
 
   ------------------------------------------------------------------------------
 
@@ -5859,7 +5859,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487):**
 
   ```lm2
-  video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
+  video.h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
   <details>
@@ -5933,7 +5933,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
+- [`video.h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
 
   ------------------------------------------------------------------------------
 
@@ -5944,7 +5944,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723):**
 
   ```lm2
-  video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
+  video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
   <details>
@@ -5975,14 +5975,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
+- [`video.h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271):**
 
   ```lm2
-  video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
+  video.h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
 
   <details>
@@ -6020,14 +6020,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
+- [`video.h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168):**
 
   ```lm2
-  video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
+  video.h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
   <details>
@@ -6061,14 +6061,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
+- [`video.h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushDpb(input_dpb)
+  video.h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
   <details>
@@ -6096,14 +6096,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
+- [`video.h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467):**
 
   ```lm2
-  video\h264bsd\h264bsdFreeDpb(input_dpb)
+  video.h264bsd\h264bsdFreeDpb(input_dpb)
   ```
 
   <details>
@@ -6128,7 +6128,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
+- [`video.h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
 
   ------------------------------------------------------------------------------
 
@@ -6140,7 +6140,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
+  video.h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
   <details>
@@ -6171,14 +6171,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
+- [`video.h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
+  video.h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
 
   <details>
@@ -6204,7 +6204,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
+- [`video.h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
 
   ------------------------------------------------------------------------------
 
@@ -6216,7 +6216,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116):**
 
   ```lm2
-  video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
+  video.h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
   <details>
@@ -6240,7 +6240,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
+- [`video.h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
 
   ------------------------------------------------------------------------------
 
@@ -6252,7 +6252,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153):**
 
   ```lm2
-  video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+  video.h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   <details>
@@ -6292,7 +6292,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
+- [`video.h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
 
   ------------------------------------------------------------------------------
 
@@ -6303,7 +6303,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453):**
 
   ```lm2
-  video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
+  video.h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
 
   <details>
@@ -6338,7 +6338,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
+- [`video.h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
 
   ------------------------------------------------------------------------------
 
@@ -6349,7 +6349,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474):**
 
   ```lm2
-  video\h264bsd\h264bsdInitRefPicList(input_dpb)
+  video.h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
 
   <details>
@@ -6381,7 +6381,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
+- [`video.h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
 
   ------------------------------------------------------------------------------
 
@@ -6392,7 +6392,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594):**
 
   ```lm2
-  video\h264bsd\h264bsdInitStorage(input_pStorage)
+  video.h264bsd\h264bsdInitStorage(input_pStorage)
   ```
 
   <details>
@@ -6422,7 +6422,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
+- [`video.h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
 
   ------------------------------------------------------------------------------
 
@@ -6434,7 +6434,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322):**
 
   ```lm2
-  video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
+  video.h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
   <details>
@@ -6472,14 +6472,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
+- [`video.h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6519,14 +6519,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
+- [`video.h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6554,14 +6554,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
+- [`video.h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6589,14 +6589,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
+- [`video.h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6624,12 +6624,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
+- [`video.h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
 
   **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+  video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   **C implementation:** [h264bsd_reconstruct.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-865)
@@ -6642,12 +6642,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
+- [`video.h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
 
   **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
+  video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
   ```
 
   **C implementation:** [h264bsd_reconstruct.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1003)
@@ -6660,14 +6660,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
+- [`video.h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6695,12 +6695,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
+- [`video.h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
 
   **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+  video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   **C implementation:** [h264bsd_reconstruct.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1599)
@@ -6713,12 +6713,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
+- [`video.h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
 
   **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+  video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   **C implementation:** [h264bsd_reconstruct.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1395)
@@ -6731,14 +6731,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
+- [`video.h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6766,12 +6766,12 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
+- [`video.h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
 
   **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+  video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   **C implementation:** [h264bsd_reconstruct.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-608)
@@ -6784,14 +6784,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
+- [`video.h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
   <details>
@@ -6818,14 +6818,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
+- [`video.h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
   <details>
@@ -6853,14 +6853,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
+- [`video.h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
 
   <details>
@@ -6886,7 +6886,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
+- [`video.h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
 
   ------------------------------------------------------------------------------
 
@@ -6898,7 +6898,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
+  video.h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
   <details>
@@ -6937,7 +6937,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
+- [`video.h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
 
   ------------------------------------------------------------------------------
 
@@ -6949,7 +6949,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488):**
 
   ```lm2
-  video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
+  video.h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
 
   <details>
@@ -6981,7 +6981,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
+- [`video.h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
 
   ------------------------------------------------------------------------------
 
@@ -6993,7 +6993,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
+  video.h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
   <details>
@@ -7036,7 +7036,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
+- [`video.h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
 
   ------------------------------------------------------------------------------
 
@@ -7047,7 +7047,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
+  video.h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
   <details>
@@ -7081,14 +7081,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
+- [`video.h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39):**
 
   ```lm2
-  video\h264bsd\h264bsdMbPartPredMode(input_mbType)
+  video.h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
 
   <details>
@@ -7113,7 +7113,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
+- [`video.h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
 
   ------------------------------------------------------------------------------
 
@@ -7125,7 +7125,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644):**
 
   ```lm2
-  video\h264bsd\h264bsdMoreRbspData(input_strmData)
+  video.h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
   <details>
@@ -7157,7 +7157,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
+- [`video.h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
 
   ------------------------------------------------------------------------------
 
@@ -7168,7 +7168,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
 
   <details>
@@ -7197,7 +7197,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
+- [`video.h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
 
   ------------------------------------------------------------------------------
 
@@ -7208,7 +7208,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
   <details>
@@ -7237,7 +7237,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
+- [`video.h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
 
   ------------------------------------------------------------------------------
 
@@ -7248,7 +7248,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
 
   <details>
@@ -7277,7 +7277,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
+- [`video.h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
 
   ------------------------------------------------------------------------------
 
@@ -7288,7 +7288,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
 
   <details>
@@ -7317,7 +7317,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
+- [`video.h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
 
   ------------------------------------------------------------------------------
 
@@ -7330,7 +7330,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132):**
 
   ```lm2
-  video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
+  video.h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
 
   <details>
@@ -7361,14 +7361,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
+- [`video.h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49):**
 
   ```lm2
-  video\h264bsd\h264bsdNumMbPart(input_mbType)
+  video.h264bsd\h264bsdNumMbPart(input_mbType)
   ```
 
   <a id="worked-capi_8c122af9a1d95035"></a>
@@ -7378,10 +7378,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ```lm2
   ReadH264bsdNumMbPart:
-      mbType :video\h264bsd\mbType_e
-      return: video\h264bsd\u32
+      mbType :video.h264bsd\mbType_e
+      return: video.h264bsd\u32
       run:
-          return: video\h264bsd\h264bsdNumMbPart(mbType)
+          return: video.h264bsd\h264bsdNumMbPart(mbType)
   ```
 
   Calling `run` yields a `u32` value that another method of the same input type can receive.
@@ -7408,14 +7408,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
+- [`video.h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673):**
 
   ```lm2
-  video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
+  video.h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
   <details>
@@ -7440,14 +7440,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
+- [`video.h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55):**
 
   ```lm2
-  video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
+  video.h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
 
   <details>
@@ -7472,7 +7472,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
+- [`video.h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
 
   ------------------------------------------------------------------------------
 
@@ -7484,7 +7484,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
+  video.h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
   <details>
@@ -7519,7 +7519,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
+- [`video.h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
 
   ------------------------------------------------------------------------------
 
@@ -7530,7 +7530,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
+  video.h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
 
   <details>
@@ -7561,7 +7561,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
+- [`video.h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
 
   ------------------------------------------------------------------------------
 
@@ -7572,7 +7572,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
+  video.h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
   <details>
@@ -7603,7 +7603,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
+- [`video.h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
 
   ------------------------------------------------------------------------------
 
@@ -7615,7 +7615,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652):**
 
   ```lm2
-  video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
+  video.h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
 
   <details>
@@ -7647,7 +7647,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
+- [`video.h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
 
   ------------------------------------------------------------------------------
 
@@ -7660,7 +7660,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101):**
 
   ```lm2
-  video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
+  video.h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
   <details>
@@ -7695,14 +7695,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
+- [`video.h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164):**
 
   ```lm2
-  video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+  video.h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   <details>
@@ -7731,7 +7731,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
+- [`video.h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
 
   ------------------------------------------------------------------------------
 
@@ -7742,7 +7742,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601):**
 
   ```lm2
-  video\h264bsd\h264bsdResetStorage(input_pStorage)
+  video.h264bsd\h264bsdResetStorage(input_pStorage)
   ```
 
   <details>
@@ -7772,7 +7772,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
+- [`video.h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
 
   ------------------------------------------------------------------------------
 
@@ -7784,7 +7784,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502):**
 
   ```lm2
-  video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
+  video.h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
 
   <details>
@@ -7816,7 +7816,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
+- [`video.h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
 
   ------------------------------------------------------------------------------
 
@@ -7828,7 +7828,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517):**
 
   ```lm2
-  video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
+  video.h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
   <details>
@@ -7860,14 +7860,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
+- [`video.h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663):**
 
   ```lm2
-  video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
+  video.h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
   <details>
@@ -7892,14 +7892,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
+- [`video.h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
 
   ------------------------------------------------------------------------------
 
   **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563):**
 
   ```lm2
-  video\h264bsd\h264bsdValidParamSets(input_pStorage)
+  video.h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
 
   <details>
@@ -7934,14 +7934,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
+- [`video.nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
 
   Destroy a nestegg context and free associated memory.
 
   **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870):**
 
   ```lm2
-  video\nestegg\nestegg_destroy(input_context)
+  video.nestegg\nestegg_destroy(input_context)
   ```
 
   **C implementation:** [nestegg.c:2755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2755)
@@ -7954,7 +7954,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
+- [`video.nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
 
   Query the duration of the media stream in nanoseconds.
 
@@ -7964,7 +7964,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589):**
 
   ```lm2
-  video\nestegg\nestegg_duration(input_context input_duration)
+  video.nestegg\nestegg_duration(input_context input_duration)
   ```
 
   **C implementation:** [nestegg.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2765)
@@ -7977,7 +7977,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
+- [`video.nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
 
   Query the start and end offset for a particular cluster.
 
@@ -7987,7 +7987,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705):**
 
   ```lm2
-  video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
+  video.nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
   ```
 
   **C implementation:** [nestegg.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2803)
@@ -8000,7 +8000,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
+- [`video.nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
 
   Query the presence of cues.
 
@@ -8010,7 +8010,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854):**
 
   ```lm2
-  video\nestegg\nestegg_has_cues(input_context)
+  video.nestegg\nestegg_has_cues(input_context)
   ```
 
   **C implementation:** [nestegg.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3953)
@@ -8023,7 +8023,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
+- [`video.nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
 
   Initialize a nestegg context. During initialization the parser will read forward in the stream processing all elements until the first block of media is reached. All track metadata has been processed at this point.
 
@@ -8033,7 +8033,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842):**
 
   ```lm2
-  video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
+  video.nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
   ```
 
   **C implementation:** [nestegg.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2675)
@@ -8046,7 +8046,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
+- [`video.nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
 
   Try to determine if the buffer looks like the beginning of a Mkv file.
 
@@ -8056,7 +8056,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
+  video.nestegg\nestegg_sniff_mkv(input_buffer input_length)
   ```
 
   **C implementation:** [nestegg.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3981)
@@ -8069,7 +8069,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
-- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
+- [`video.nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
 
   Try to determine if the buffer looks like the beginning of a WebM file.
 
@@ -8079,7 +8079,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_webm(input_buffer input_length)
+  video.nestegg\nestegg_sniff_webm(input_buffer input_length)
   ```
 
   **C implementation:** [nestegg.c:3976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3976)
@@ -8105,9 +8105,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
       return: int
       run:
           header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
-          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
-          Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
-          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+          Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+          Standard\assert(video.nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+          Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
           Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
           return: 0
   ```
@@ -8116,7 +8116,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=en&ref=main#line-1)
 
-- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616)
+- [`video.nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616)
 
   Query the tstamp scale of the media stream in nanoseconds.
 
@@ -8126,7 +8126,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616):**
 
   ```lm2
-  video\nestegg\nestegg_tstamp_scale(input_context input_scale)
+  video.nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
 
   <details>
@@ -8154,11 +8154,11 @@ Set the H.264 encoder to width 15 and height 16, enable `const_input_flag` and u
 
 ```lm2
 OddFrameWidth:
-    const: options :@video\minih264\H264E_create_param_t
+    const: options :@video.minih264\H264E_create_param_t
     @int: stateSize scratchSize
     return: int
     run:
-        return: video\minih264\H264E_sizeof(options stateSize scratchSize)
+        return: video.minih264\H264E_sizeof(options stateSize scratchSize)
 ```
 
 Code 5 identifies the odd width. Neither size is available yet. Retry with an even width before allocating storage.
@@ -8176,11 +8176,11 @@ The eight-bit code word `00000001` has value 1. Supply length 8 as well to prese
 
 ```lm2
 LeadingZeros:
-    return: video\h264bsd\u32
+    return: video.h264bsd\u32
     run:
-        word :video\h264bsd\u32 1
-        bitCount :video\h264bsd\u32 8
-        return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)
+        word :video.h264bsd\u32 1
+        bitCount :video.h264bsd\u32 8
+        return: video.h264bsd\h264bsdCountLeadingZeros(word bitCount)
 ```
 
 Seven zeros precede the first set bit. The same value in a four-bit word would have three leading zeros.
@@ -8202,7 +8202,7 @@ DetectWebm:
     return: int
     run:
         length :size_t 4
-        return: video\nestegg\nestegg_sniff_webm(header length)
+        return: video.nestegg\nestegg_sniff_webm(header length)
 ```
 
 The result is 0 because the required EBML header at the start of a WebM file is missing.

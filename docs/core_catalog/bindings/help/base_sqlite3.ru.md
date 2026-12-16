@@ -11,7 +11,7 @@
 HasSqlite354:
     return: int
     run:
-        version :int db\sql\sqlite3\libversion_number()
+        version :int db.sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 
@@ -65,7 +65,7 @@ SQLITE_API void sqlite3_activate_cerod ( const char * zPassPhrase )
 **Форма вызова [`sqlite3_activate_cerod`](../db.lm2#L24295):**
 
 ```lm2
-db\sql\sqlite3\activate_cerod(input_zPassPhrase)
+db.sql\sqlite3\activate_cerod(input_zPassPhrase)
 ```
 
 Источник: [sqlite3.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6831) · [LMX adapter: db.lm2:24290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24290) · [sqlite3.h:6835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6835) · [LMX adapter: db.lm2:24290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24290) · [sqlite3.c:7157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7157)
@@ -96,7 +96,7 @@ SQLITE_API void * sqlite3_aggregate_context ( sqlite3_context * , int nBytes )
 **Форма вызова [`sqlite3_aggregate_context`](../db.lm2#L26207):**
 
 ```lm2
-db\sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
+db.sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
 ```
 
 <details>
@@ -155,7 +155,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_aggregate_count ( sqlite3_context * )
 **Форма вызова [`sqlite3_aggregate_count`](../db.lm2#L28655):**
 
 ```lm2
-db\sql\sqlite3\aggregate_count(input_arg1)
+db.sql\sqlite3\aggregate_count(input_arg1)
 ```
 
 <details>
@@ -204,7 +204,7 @@ SQLITE_API int sqlite3_auto_extension ( void ( * xEntryPoint ) ( void ) )
 **Форма вызова [`sqlite3_auto_extension`](../db.lm2#L29283):**
 
 ```lm2
-db\sql\sqlite3\auto_extension(input_xEntryPoint)
+db.sql\sqlite3\auto_extension(input_xEntryPoint)
 ```
 
 <details>
@@ -261,7 +261,7 @@ SQLITE_API int sqlite3_autovacuum_pages ( sqlite3 * db , unsigned int ( * ) ( vo
 **Форма вызова [`sqlite3_autovacuum_pages`](../db.lm2#L26989):**
 
 ```lm2
-db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -314,7 +314,7 @@ SQLITE_API int sqlite3_backup_finish ( sqlite3_backup * p )
 **Форма вызова [`sqlite3_backup_finish`](../db.lm2#L28573):**
 
 ```lm2
-db\sql\sqlite3\backup_finish(input_p)
+db.sql\sqlite3\backup_finish(input_p)
 ```
 
 **Реализация C:** [sqlite3.c:84986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84986)
@@ -349,7 +349,7 @@ SQLITE_API sqlite3_backup * sqlite3_backup_init ( sqlite3 * pDest , const char *
 **Форма вызова [`sqlite3_backup_init`](../db.lm2#L25761):**
 
 ```lm2
-db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
+db.sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
 ```
 
 <details>
@@ -461,7 +461,7 @@ SQLITE_API int sqlite3_backup_pagecount ( sqlite3_backup * p )
 **Форма вызова [`sqlite3_backup_pagecount`](../db.lm2#L28579):**
 
 ```lm2
-db\sql\sqlite3\backup_pagecount(input_p)
+db.sql\sqlite3\backup_pagecount(input_p)
 ```
 
 <a id="worked-capi_634eb57b6bb82d58"></a>
@@ -470,7 +470,7 @@ db\sql\sqlite3\backup_pagecount(input_p)
 Сравним результат `backup_pagecount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db\sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
+int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -504,7 +504,7 @@ SQLITE_API int sqlite3_backup_remaining ( sqlite3_backup * p )
 **Форма вызова [`sqlite3_backup_remaining`](../db.lm2#L28585):**
 
 ```lm2
-db\sql\sqlite3\backup_remaining(input_p)
+db.sql\sqlite3\backup_remaining(input_p)
 ```
 
 **Реализация C:** [sqlite3.c:85042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85042)
@@ -537,7 +537,7 @@ SQLITE_API int sqlite3_backup_step ( sqlite3_backup * p , int nPage )
 **Форма вызова [`sqlite3_backup_step`](../db.lm2#L24787):**
 
 ```lm2
-db\sql\sqlite3\backup_step(input_p input_nPage)
+db.sql\sqlite3\backup_step(input_p input_nPage)
 ```
 
 **Реализация C:** [sqlite3.c:84713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84713)
@@ -565,25 +565,25 @@ SqliteSnapshot:
             mainSchema := "main\0"
             changeCounterSql := "UPDATE counter SET value=99\0"
             readCounterSql := "SELECT value FROM counter\0"
-        @db\sql\sqlite3\sqlite3:
+        @db.sql\sqlite3\sqlite3:
             original := 0
             snapshot := 0
-        query :@db\sql\sqlite3\sqlite3_stmt 0
-        Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        backup :@db\sql\sqlite3\sqlite3_backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+        query :@db.sql\sqlite3\sqlite3_stmt 0
+        Standard\assert(db.sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        backup :@db.sql\sqlite3\sqlite3_backup db.sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
         Standard\assert(backup != 0)
-        Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-        saved :int db\sql\column_int(query, 0)
+        Standard\assert(db.sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db.sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+        saved :int db.sql\column_int(query, 0)
         Standard\assert(saved = 7)
-        Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\close(original) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\close(snapshot) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\close(original) = SqliteNative\SQLITE_OK())
         Standard\assert(saved = 7)
         Standard\puts("snapshot value: 7")
         return: 0
@@ -620,7 +620,7 @@ SQLITE_API int sqlite3_bind_blob ( sqlite3_stmt * , int , const void * , int n ,
 **Форма вызова [`sqlite3_bind_blob`](../db.lm2#L27598):**
 
 ```lm2
-db\sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
+db.sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
 ```
 
 <details>
@@ -709,7 +709,7 @@ SQLITE_API int sqlite3_bind_blob64 ( sqlite3_stmt * , int , const void * , sqlit
 **Форма вызова [`sqlite3_bind_blob64`](../db.lm2#L27638):**
 
 ```lm2
-db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+db.sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [sqlite3.c:95083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95083)
@@ -741,7 +741,7 @@ SQLITE_API int sqlite3_bind_double ( sqlite3_stmt * , int , double )
 **Форма вызова [`sqlite3_bind_double`](../db.lm2#L27653):**
 
 ```lm2
-db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95093)
@@ -773,7 +773,7 @@ SQLITE_API int sqlite3_bind_int ( sqlite3_stmt * , int , int )
 **Форма вызова [`sqlite3_bind_int`](../db.lm2#L27667):**
 
 ```lm2
-db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95104)
@@ -800,27 +800,27 @@ SqliteBoundTotal:
             createItemsSql := "CREATE TABLE item(quantity INT, price INT)\0"
             insertItemSql := "INSERT INTO item VALUES(?1, ?2)\0"
             selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
-        connection :@db\sql\sqlite3\sqlite3 0
-        statement :@db\sql\sqlite3\sqlite3_stmt 0
-        Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\bind_int(statement, 1, 3) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\bind_int(statement, 2, 8) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db\sql\reset(statement) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\bind_int(statement, 1, 2) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\bind_int(statement, 2, 9) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
+        connection :@db.sql\sqlite3\sqlite3 0
+        statement :@db.sql\sqlite3\sqlite3_stmt 0
+        Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\bind_int(statement, 1, 3) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\bind_int(statement, 2, 8) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(statement) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db.sql\reset(statement) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\bind_int(statement, 1, 2) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\bind_int(statement, 2, 9) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(statement) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db.sql\finalize(statement) = SqliteNative\SQLITE_OK())
         statement := 0
-        Standard\assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_ROW())
-        total :int db\sql\column_int(statement, 0)
+        Standard\assert(db.sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(statement) = SqliteNative\SQLITE_ROW())
+        total :int db.sql\column_int(statement, 0)
         Standard\assert(total = 42)
-        Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(statement) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db.sql\finalize(statement) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\close(connection) = SqliteNative\SQLITE_OK())
         Standard\assert(total = 42)
         Standard\puts("invoice total: 42")
         return: 0
@@ -853,7 +853,7 @@ SQLITE_API int sqlite3_bind_int64 ( sqlite3_stmt * , int , sqlite3_int64 )
 **Форма вызова [`sqlite3_bind_int64`](../db.lm2#L27830):**
 
 ```lm2
-db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95107)
@@ -884,7 +884,7 @@ SQLITE_API int sqlite3_bind_null ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_bind_null`](../db.lm2#L27414):**
 
 ```lm2
-db\sql\sqlite3\bind_null(input_arg1 input_arg2)
+db.sql\sqlite3\bind_null(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:95149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95149)
@@ -916,7 +916,7 @@ SQLITE_API int sqlite3_bind_parameter_count ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_bind_parameter_count`](../db.lm2#L28892):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_count(input_arg1)
+db.sql\sqlite3\bind_parameter_count(input_arg1)
 ```
 
 <a id="worked-capi_579dfd6c2576c7ba"></a>
@@ -926,7 +926,7 @@ db\sql\sqlite3\bind_parameter_count(input_arg1)
 
 ```lm2
 int:
-    measured := db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
+    measured := db.sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
     atLeast16 := measured >= 16
 ```
 
@@ -978,7 +978,7 @@ SQLITE_API int sqlite3_bind_parameter_index ( sqlite3_stmt * , const char * zNam
 **Форма вызова [`sqlite3_bind_parameter_index`](../db.lm2#L27285):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
+db.sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
 ```
 
 <details>
@@ -1022,7 +1022,7 @@ SQLITE_API const char * sqlite3_bind_parameter_name ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_bind_parameter_name`](../db.lm2#L27329):**
 
 ```lm2
-db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
+db.sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
 ```
 
 <details>
@@ -1076,7 +1076,7 @@ SQLITE_API int sqlite3_bind_pointer ( sqlite3_stmt * , int , void * , const char
 **Форма вызова [`sqlite3_bind_pointer`](../db.lm2#L27753):**
 
 ```lm2
-db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+db.sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [sqlite3.c:95159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95159)
@@ -1110,7 +1110,7 @@ SQLITE_API int sqlite3_bind_text ( sqlite3_stmt * , int , const char * , int , v
 **Форма вызова [`sqlite3_bind_text`](../db.lm2#L27553):**
 
 ```lm2
-db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+db.sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [sqlite3.c:95178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95178)
@@ -1144,7 +1144,7 @@ SQLITE_API int sqlite3_bind_text16 ( sqlite3_stmt * , int , const void * , int ,
 **Форма вызова [`sqlite3_bind_text16`](../db.lm2#L27618):**
 
 ```lm2
-db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+db.sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [sqlite3.c:95203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95203)
@@ -1179,7 +1179,7 @@ SQLITE_API int sqlite3_bind_text64 ( sqlite3_stmt * , int , const char * , sqlit
 **Форма вызова [`sqlite3_bind_text64`](../db.lm2#L27575):**
 
 ```lm2
-db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
+db.sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
 ```
 
 **Реализация C:** [sqlite3.c:95187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95187)
@@ -1211,7 +1211,7 @@ SQLITE_API int sqlite3_bind_value ( sqlite3_stmt * , int , const sqlite3_value *
 **Форма вызова [`sqlite3_bind_value`](../db.lm2#L27815):**
 
 ```lm2
-db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95213)
@@ -1243,7 +1243,7 @@ SQLITE_API int sqlite3_bind_zeroblob ( sqlite3_stmt * , int , int n )
 **Форма вызова [`sqlite3_bind_zeroblob`](../db.lm2#L27681):**
 
 ```lm2
-db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
+db.sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 ```
 
 **Реализация C:** [sqlite3.c:95247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95247)
@@ -1275,7 +1275,7 @@ SQLITE_API int sqlite3_bind_zeroblob64 ( sqlite3_stmt * , int , sqlite3_uint64 )
 **Форма вызова [`sqlite3_bind_zeroblob64`](../db.lm2#L27846):**
 
 ```lm2
-db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95262)
@@ -1307,7 +1307,7 @@ SQLITE_API int sqlite3_blob_bytes ( sqlite3_blob * )
 **Форма вызова [`sqlite3_blob_bytes`](../db.lm2#L28599):**
 
 ```lm2
-db\sql\sqlite3\blob_bytes(input_arg1)
+db.sql\sqlite3\blob_bytes(input_arg1)
 ```
 
 <details>
@@ -1355,7 +1355,7 @@ SQLITE_API int sqlite3_blob_close ( sqlite3_blob * )
 **Форма вызова [`sqlite3_blob_close`](../db.lm2#L28607):**
 
 ```lm2
-db\sql\sqlite3\blob_close(input_arg1)
+db.sql\sqlite3\blob_close(input_arg1)
 ```
 
 <details>
@@ -1409,7 +1409,7 @@ SQLITE_API int sqlite3_blob_open ( sqlite3 * , const char * zDb , const char * z
 **Форма вызова [`sqlite3_blob_open`](../db.lm2#L25340):**
 
 ```lm2
-db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
+db.sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
 ```
 
 <details>
@@ -1486,7 +1486,7 @@ SQLITE_API int sqlite3_blob_read ( sqlite3_blob * , void * Z , int N , int iOffs
 **Форма вызова [`sqlite3_blob_read`](../db.lm2#L24824):**
 
 ```lm2
-db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
+db.sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
 ```
 
 <details>
@@ -1540,7 +1540,7 @@ SQLITE_API int sqlite3_blob_reopen ( sqlite3_blob * , sqlite3_int64 )
 **Форма вызова [`sqlite3_blob_reopen`](../db.lm2#L24840):**
 
 ```lm2
-db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
+db.sql\sqlite3\blob_reopen(input_arg1 input_arg2)
 ```
 
 <details>
@@ -1597,7 +1597,7 @@ SQLITE_API int sqlite3_blob_write ( sqlite3_blob * , const void * z , int n , in
 **Форма вызова [`sqlite3_blob_write`](../db.lm2#L24805):**
 
 ```lm2
-db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
+db.sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
 ```
 
 <details>
@@ -1654,7 +1654,7 @@ SQLITE_API int sqlite3_busy_handler ( sqlite3 * , int ( * ) ( void * , int ) , v
 **Форма вызова [`sqlite3_busy_handler`](../db.lm2#L27007):**
 
 ```lm2
-db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -1715,7 +1715,7 @@ SQLITE_API int sqlite3_busy_timeout ( sqlite3 * , int ms )
 **Форма вызова [`sqlite3_busy_timeout`](../db.lm2#L26396):**
 
 ```lm2
-db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
+db.sql\sqlite3\busy_timeout(input_arg1 input_ms)
 ```
 
 <details>
@@ -1765,7 +1765,7 @@ SQLITE_API int sqlite3_cancel_auto_extension ( void ( * xEntryPoint ) ( void ) )
 **Форма вызова [`sqlite3_cancel_auto_extension`](../db.lm2#L29298):**
 
 ```lm2
-db\sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
+db.sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
 ```
 
 <details>
@@ -1819,7 +1819,7 @@ SQLITE_API int sqlite3_carray_bind ( sqlite3_stmt * pStmt , int i , void * aData
 **Форма вызова [`sqlite3_carray_bind`](../db.lm2#L27799):**
 
 ```lm2
-db\sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
+db.sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
 ```
 
 **Реализация C:** [sqlite3.c:235033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235033)
@@ -1857,7 +1857,7 @@ SQLITE_API int sqlite3_carray_bind_v2 ( sqlite3_stmt * pStmt , int i , void * aD
 **Форма вызова [`sqlite3_carray_bind_v2`](../db.lm2#L27778):**
 
 ```lm2
-db\sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
+db.sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
 ```
 
 <details>
@@ -1916,7 +1916,7 @@ SQLITE_API int sqlite3_changes ( sqlite3 * )
 **Форма вызова [`sqlite3_changes`](../db.lm2#L28362):**
 
 ```lm2
-db\sql\sqlite3\changes(input_arg1)
+db.sql\sqlite3\changes(input_arg1)
 ```
 
 <details>
@@ -1980,7 +1980,7 @@ SQLITE_API sqlite3_int64 sqlite3_changes64 ( sqlite3 * )
 **Форма вызова [`sqlite3_changes64`](../db.lm2#L28506):**
 
 ```lm2
-db\sql\sqlite3\changes64(input_arg1)
+db.sql\sqlite3\changes64(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:189517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189517)
@@ -2012,7 +2012,7 @@ SQLITE_API int sqlite3_clear_bindings ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_clear_bindings`](../db.lm2#L28901):**
 
 ```lm2
-db\sql\sqlite3\clear_bindings(input_arg1)
+db.sql\sqlite3\clear_bindings(input_arg1)
 ```
 
 <details>
@@ -2055,7 +2055,7 @@ SQLITE_API int sqlite3_close ( sqlite3 * )
 **Форма вызова [`sqlite3_close`](../db.lm2#L28372):**
 
 ```lm2
-db\sql\sqlite3\close(input_arg1)
+db.sql\sqlite3\close(input_arg1)
 ```
 
 <details>
@@ -2112,7 +2112,7 @@ SQLITE_API int sqlite3_close_v2 ( sqlite3 * )
 **Форма вызова [`sqlite3_close_v2`](../db.lm2#L28378):**
 
 ```lm2
-db\sql\sqlite3\close_v2(input_arg1)
+db.sql\sqlite3\close_v2(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:189736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189736)
@@ -2146,7 +2146,7 @@ SQLITE_API int sqlite3_collation_needed ( sqlite3 * , void * , void ( * ) ( void
 **Форма вызова [`sqlite3_collation_needed`](../db.lm2#L26782):**
 
 ```lm2
-db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -2198,7 +2198,7 @@ SQLITE_API int sqlite3_collation_needed16 ( sqlite3 * , void * , void ( * ) ( vo
 **Форма вызова [`sqlite3_collation_needed16`](../db.lm2#L26762):**
 
 ```lm2
-db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:192252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192252)
@@ -2231,7 +2231,7 @@ SQLITE_API const void * sqlite3_column_blob ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_blob`](../db.lm2#L27441):**
 
 ```lm2
-db\sql\sqlite3\column_blob(input_arg1 input_iCol)
+db.sql\sqlite3\column_blob(input_arg1 input_iCol)
 ```
 
 <details>
@@ -2339,7 +2339,7 @@ SQLITE_API int sqlite3_column_bytes ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_bytes`](../db.lm2#L27472):**
 
 ```lm2
-db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
+db.sql\sqlite3\column_bytes(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94702)
@@ -2370,7 +2370,7 @@ SQLITE_API int sqlite3_column_bytes16 ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_bytes16`](../db.lm2#L27479):**
 
 ```lm2
-db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
+db.sql\sqlite3\column_bytes16(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94707)
@@ -2402,7 +2402,7 @@ SQLITE_API int sqlite3_column_count ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_column_count`](../db.lm2#L28992):**
 
 ```lm2
-db\sql\sqlite3\column_count(input_pStmt)
+db.sql\sqlite3\column_count(input_pStmt)
 ```
 
 <a id="worked-capi_ffb29a2550f6ac79"></a>
@@ -2411,7 +2411,7 @@ db\sql\sqlite3\column_count(input_pStmt)
 Сравним результат `column_count` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db\sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
+int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2459,7 +2459,7 @@ SQLITE_API const char * sqlite3_column_database_name ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_database_name`](../db.lm2#L27340):**
 
 ```lm2
-db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
+db.sql\sqlite3\column_database_name(input_arg1 input_arg2)
 ```
 
 <details>
@@ -2515,7 +2515,7 @@ SQLITE_API const void * sqlite3_column_database_name16 ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_database_name16`](../db.lm2#L27381):**
 
 ```lm2
-db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
+db.sql\sqlite3\column_database_name16(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94904)
@@ -2548,7 +2548,7 @@ SQLITE_API const char * sqlite3_column_decltype ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_decltype`](../db.lm2#L27350):**
 
 ```lm2
-db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
+db.sql\sqlite3\column_decltype(input_arg1 input_arg2)
 ```
 
 <details>
@@ -2603,7 +2603,7 @@ SQLITE_API const void * sqlite3_column_decltype16 ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_decltype16`](../db.lm2#L27388):**
 
 ```lm2
-db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
+db.sql\sqlite3\column_decltype16(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94888)
@@ -2634,7 +2634,7 @@ SQLITE_API double sqlite3_column_double ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_double`](../db.lm2#L27460):**
 
 ```lm2
-db\sql\sqlite3\column_double(input_arg1 input_iCol)
+db.sql\sqlite3\column_double(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94712)
@@ -2665,7 +2665,7 @@ SQLITE_API int sqlite3_column_int ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_int`](../db.lm2#L27486):**
 
 ```lm2
-db\sql\sqlite3\column_int(input_arg1 input_iCol)
+db.sql\sqlite3\column_int(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94717)
@@ -2696,7 +2696,7 @@ SQLITE_API sqlite3_int64 sqlite3_column_int64 ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_int64`](../db.lm2#L27517):**
 
 ```lm2
-db\sql\sqlite3\column_int64(input_arg1 input_iCol)
+db.sql\sqlite3\column_int64(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94722)
@@ -2729,7 +2729,7 @@ SQLITE_API const char * sqlite3_column_name ( sqlite3_stmt * , int N )
 **Форма вызова [`sqlite3_column_name`](../db.lm2#L27302):**
 
 ```lm2
-db\sql\sqlite3\column_name(input_arg1 input_N)
+db.sql\sqlite3\column_name(input_arg1 input_N)
 ```
 
 <details>
@@ -2778,7 +2778,7 @@ SQLITE_API const void * sqlite3_column_name16 ( sqlite3_stmt * , int N )
 **Форма вызова [`sqlite3_column_name16`](../db.lm2#L27314):**
 
 ```lm2
-db\sql\sqlite3\column_name16(input_arg1 input_N)
+db.sql\sqlite3\column_name16(input_arg1 input_N)
 ```
 
 **Реализация C:** [sqlite3.c:94865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94865)
@@ -2811,7 +2811,7 @@ SQLITE_API const char * sqlite3_column_origin_name ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_origin_name`](../db.lm2#L27360):**
 
 ```lm2
-db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
+db.sql\sqlite3\column_origin_name(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94928)
@@ -2842,7 +2842,7 @@ SQLITE_API const void * sqlite3_column_origin_name16 ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_origin_name16`](../db.lm2#L27395):**
 
 ```lm2
-db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
+db.sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94932)
@@ -2875,7 +2875,7 @@ SQLITE_API const char * sqlite3_column_table_name ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_table_name`](../db.lm2#L27369):**
 
 ```lm2
-db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
+db.sql\sqlite3\column_table_name(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94914)
@@ -2906,7 +2906,7 @@ SQLITE_API const void * sqlite3_column_table_name16 ( sqlite3_stmt * , int )
 **Форма вызова [`sqlite3_column_table_name16`](../db.lm2#L27402):**
 
 ```lm2
-db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
+db.sql\sqlite3\column_table_name16(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:94918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94918)
@@ -2937,7 +2937,7 @@ SQLITE_API const unsigned char * sqlite3_column_text ( sqlite3_stmt * , int iCol
 **Форма вызова [`sqlite3_column_text`](../db.lm2#L27426):**
 
 ```lm2
-db\sql\sqlite3\column_text(input_arg1 input_iCol)
+db.sql\sqlite3\column_text(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94727)
@@ -2968,7 +2968,7 @@ SQLITE_API const void * sqlite3_column_text16 ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_text16`](../db.lm2#L27448):**
 
 ```lm2
-db\sql\sqlite3\column_text16(input_arg1 input_iCol)
+db.sql\sqlite3\column_text16(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94742)
@@ -2999,7 +2999,7 @@ SQLITE_API int sqlite3_column_type ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_type`](../db.lm2#L27493):**
 
 ```lm2
-db\sql\sqlite3\column_type(input_arg1 input_iCol)
+db.sql\sqlite3\column_type(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94748)
@@ -3030,7 +3030,7 @@ SQLITE_API sqlite3_value * sqlite3_column_value ( sqlite3_stmt * , int iCol )
 **Форма вызова [`sqlite3_column_value`](../db.lm2#L27505):**
 
 ```lm2
-db\sql\sqlite3\column_value(input_arg1 input_iCol)
+db.sql\sqlite3\column_value(input_arg1 input_iCol)
 ```
 
 **Реализация C:** [sqlite3.c:94732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94732)
@@ -3064,7 +3064,7 @@ SQLITE_API void * sqlite3_commit_hook ( sqlite3 * , int ( * ) ( void * ) , void 
 **Форма вызова [`sqlite3_commit_hook`](../db.lm2#L27025):**
 
 ```lm2
-db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -3117,7 +3117,7 @@ SQLITE_API const char * sqlite3_compileoption_get ( int N )
 **Форма вызова [`sqlite3_compileoption_get`](../db.lm2#L24331):**
 
 ```lm2
-db\sql\sqlite3\compileoption_get(input_N)
+db.sql\sqlite3\compileoption_get(input_N)
 ```
 
 <a id="worked-capi_5ef40bfcfae99a6b"></a>
@@ -3126,7 +3126,7 @@ db\sql\sqlite3\compileoption_get(input_N)
 Сохраним адрес, возвращённый `compileoption_get`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char db\sql\sqlite3\compileoption_get(N)
+const: address :@char db.sql\sqlite3\compileoption_get(N)
 hasAddress :int (address != 0)
 ```
 
@@ -3161,7 +3161,7 @@ SQLITE_API int sqlite3_compileoption_used ( const char * zOptName )
 **Форма вызова [`sqlite3_compileoption_used`](../db.lm2#L24286):**
 
 ```lm2
-db\sql\sqlite3\compileoption_used(input_zOptName)
+db.sql\sqlite3\compileoption_used(input_zOptName)
 ```
 
 <details>
@@ -3214,7 +3214,7 @@ SQLITE_API int sqlite3_complete ( const char * sql )
 **Форма вызова [`sqlite3_complete`](../db.lm2#L24249):**
 
 ```lm2
-db\sql\sqlite3\complete(input_sql)
+db.sql\sqlite3\complete(input_sql)
 ```
 
 <details>
@@ -3269,7 +3269,7 @@ SQLITE_API int sqlite3_complete16 ( const void * sql )
 **Форма вызова [`sqlite3_complete16`](../db.lm2#L24320):**
 
 ```lm2
-db\sql\sqlite3\complete16(input_sql)
+db.sql\sqlite3\complete16(input_sql)
 ```
 
 **Реализация C:** [sqlite3.c:188233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188233)
@@ -3349,7 +3349,7 @@ SQLITE_API sqlite3 * sqlite3_context_db_handle ( sqlite3_context * )
 **Форма вызова [`sqlite3_context_db_handle`](../db.lm2#L28692):**
 
 ```lm2
-db\sql\sqlite3\context_db_handle(input_arg1)
+db.sql\sqlite3\context_db_handle(input_arg1)
 ```
 
 <details>
@@ -3403,7 +3403,7 @@ SQLITE_API int sqlite3_create_collation ( sqlite3 * , const char * zName , int e
 **Форма вызова [`sqlite3_create_collation`](../db.lm2#L25541):**
 
 ```lm2
-db\sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
+db.sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
 ```
 
 <details>
@@ -3483,7 +3483,7 @@ SQLITE_API int sqlite3_create_collation16 ( sqlite3 * , const void * zName , int
 **Форма вызова [`sqlite3_create_collation16`](../db.lm2#L25933):**
 
 ```lm2
-db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
+db.sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
 ```
 
 **Реализация C:** [sqlite3.c:192201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192201)
@@ -3520,7 +3520,7 @@ SQLITE_API int sqlite3_create_collation_v2 ( sqlite3 * , const char * zName , in
 **Форма вызова [`sqlite3_create_collation_v2`](../db.lm2#L25517):**
 
 ```lm2
-db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
+db.sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
 ```
 
 **Реализация C:** [sqlite3.c:192176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192176)
@@ -3556,7 +3556,7 @@ SQLITE_API sqlite3_filename sqlite3_create_filename ( const char * zDatabase , c
 **Форма вызова [`sqlite3_create_filename`](../db.lm2#L24441):**
 
 ```lm2
-db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
+db.sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
 ```
 
 <details>
@@ -3630,7 +3630,7 @@ SQLITE_API int sqlite3_create_function ( sqlite3 * db , const char * zFunctionNa
 **Форма вызова [`sqlite3_create_function`](../db.lm2#L25440):**
 
 ```lm2
-db\sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
+db.sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
 ```
 
 <details>
@@ -3710,7 +3710,7 @@ SQLITE_API int sqlite3_create_function16 ( sqlite3 * db , const void * zFunction
 **Форма вызова [`sqlite3_create_function16`](../db.lm2#L25912):**
 
 ```lm2
-db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
+db.sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
 ```
 
 **Реализация C:** [sqlite3.c:190547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190547)
@@ -3748,7 +3748,7 @@ SQLITE_API int sqlite3_create_function_v2 ( sqlite3 * db , const char * zFunctio
 **Форма вызова [`sqlite3_create_function_v2`](../db.lm2#L25408):**
 
 ```lm2
-db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
+db.sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
 ```
 
 **Реализация C:** [sqlite3.c:190516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190516)
@@ -3783,7 +3783,7 @@ SQLITE_API int sqlite3_create_module ( sqlite3 * db , const char * zName , const
 **Форма вызова [`sqlite3_create_module`](../db.lm2#L25664):**
 
 ```lm2
-db\sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
+db.sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
 ```
 
 <details>
@@ -3834,7 +3834,7 @@ SQLITE_API int sqlite3_create_module_v2 ( sqlite3 * db , const char * zName , co
 **Форма вызова [`sqlite3_create_module_v2`](../db.lm2#L25682):**
 
 ```lm2
-db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
+db.sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
 ```
 
 **Реализация C:** [sqlite3.c:162727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162727)
@@ -3873,7 +3873,7 @@ SQLITE_API int sqlite3_create_window_function ( sqlite3 * db , const char * zFun
 **Форма вызова [`sqlite3_create_window_function`](../db.lm2#L25473):**
 
 ```lm2
-db\sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
+db.sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
 ```
 
 **Реализация C:** [sqlite3.c:190530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190530)
@@ -3905,7 +3905,7 @@ SQLITE_API int sqlite3_data_count ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_data_count`](../db.lm2#L29001):**
 
 ```lm2
-db\sql\sqlite3\data_count(input_pStmt)
+db.sql\sqlite3\data_count(input_pStmt)
 ```
 
 <details>
@@ -3953,7 +3953,7 @@ SQLITE_API sqlite3_file * sqlite3_database_file_object ( const char * )
 **Форма вызова [`sqlite3_database_file_object`](../db.lm2#L24236):**
 
 ```lm2
-db\sql\sqlite3\database_file_object(input_arg1)
+db.sql\sqlite3\database_file_object(input_arg1)
 ```
 
 <a id="worked-capi_3b728c6261415403"></a>
@@ -3962,7 +3962,7 @@ db\sql\sqlite3\database_file_object(input_arg1)
 Сохраним адрес, возвращённый `database_file_object`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@db\sql\sqlite3\sqlite3_file db\sql\sqlite3\database_file_object(inputCharPtr1)
+address :@db.sql\sqlite3\sqlite3_file db.sql\sqlite3\database_file_object(inputCharPtr1)
 hasAddress :int (address != 0)
 ```
 
@@ -4012,7 +4012,7 @@ SQLITE_API int sqlite3_db_cacheflush ( sqlite3 * )
 **Форма вызова [`sqlite3_db_cacheflush`](../db.lm2#L28388):**
 
 ```lm2
-db\sql\sqlite3\db_cacheflush(input_arg1)
+db.sql\sqlite3\db_cacheflush(input_arg1)
 ```
 
 <details>
@@ -4110,7 +4110,7 @@ SQLITE_API sqlite3_filename sqlite3_db_filename ( sqlite3 * db , const char * zD
 **Форма вызова [`sqlite3_db_filename`](../db.lm2#L25263):**
 
 ```lm2
-db\sql\sqlite3\db_filename(input_db input_zDbName)
+db.sql\sqlite3\db_filename(input_db input_zDbName)
 ```
 
 <details>
@@ -4167,7 +4167,7 @@ SQLITE_API sqlite3 * sqlite3_db_handle ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_db_handle`](../db.lm2#L28945):**
 
 ```lm2
-db\sql\sqlite3\db_handle(input_arg1)
+db.sql\sqlite3\db_handle(input_arg1)
 ```
 
 <details>
@@ -4213,7 +4213,7 @@ SQLITE_API sqlite3_mutex * sqlite3_db_mutex ( sqlite3 * )
 **Форма вызова [`sqlite3_db_mutex`](../db.lm2#L28481):**
 
 ```lm2
-db\sql\sqlite3\db_mutex(input_arg1)
+db.sql\sqlite3\db_mutex(input_arg1)
 ```
 
 <details>
@@ -4257,7 +4257,7 @@ SQLITE_API const char * sqlite3_db_name ( sqlite3 * db , int N )
 **Форма вызова [`sqlite3_db_name`](../db.lm2#L26428):**
 
 ```lm2
-db\sql\sqlite3\db_name(input_db input_N)
+db.sql\sqlite3\db_name(input_db input_N)
 ```
 
 <details>
@@ -4304,7 +4304,7 @@ SQLITE_API int sqlite3_db_readonly ( sqlite3 * db , const char * zDbName )
 **Форма вызова [`sqlite3_db_readonly`](../db.lm2#L25247):**
 
 ```lm2
-db\sql\sqlite3\db_readonly(input_db input_zDbName)
+db.sql\sqlite3\db_readonly(input_db input_zDbName)
 ```
 
 <details>
@@ -4348,7 +4348,7 @@ SQLITE_API int sqlite3_db_release_memory ( sqlite3 * )
 **Форма вызова [`sqlite3_db_release_memory`](../db.lm2#L28398):**
 
 ```lm2
-db\sql\sqlite3\db_release_memory(input_arg1)
+db.sql\sqlite3\db_release_memory(input_arg1)
 ```
 
 <details>
@@ -4398,7 +4398,7 @@ SQLITE_API int sqlite3_db_status ( sqlite3 * , int op , int * pCur , int * pHiwt
 **Форма вызова [`sqlite3_db_status`](../db.lm2#L26615):**
 
 ```lm2
-db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
+db.sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
 ```
 
 <details>
@@ -4449,7 +4449,7 @@ SQLITE_API int sqlite3_db_status64 ( sqlite3 * , int , sqlite3_int64 * , sqlite3
 **Форма вызова [`sqlite3_db_status64`](../db.lm2#L26661):**
 
 ```lm2
-db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+db.sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [sqlite3.c:25511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25511)
@@ -4482,7 +4482,7 @@ SQLITE_API int sqlite3_declare_vtab ( sqlite3 * , const char * zSQL )
 **Форма вызова [`sqlite3_declare_vtab`](../db.lm2#L25216):**
 
 ```lm2
-db\sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
+db.sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
 ```
 
 <details>
@@ -4532,7 +4532,7 @@ SQLITE_API int sqlite3_deserialize ( sqlite3 * db , const char * zSchema , unsig
 **Форма вызова [`sqlite3_deserialize`](../db.lm2#L25822):**
 
 ```lm2
-db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
+db.sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
 ```
 
 <details>
@@ -4592,7 +4592,7 @@ SQLITE_API int sqlite3_drop_modules ( sqlite3 * db , const char * * azKeep )
 **Форма вызова [`sqlite3_drop_modules`](../db.lm2#L25629):**
 
 ```lm2
-db\sql\sqlite3\drop_modules(input_db input_azKeep)
+db.sql\sqlite3\drop_modules(input_db input_azKeep)
 ```
 
 <details>
@@ -4639,7 +4639,7 @@ SQLITE_API int sqlite3_enable_load_extension ( sqlite3 * db , int onoff )
 **Форма вызова [`sqlite3_enable_load_extension`](../db.lm2#L26460):**
 
 ```lm2
-db\sql\sqlite3\enable_load_extension(input_db input_onoff)
+db.sql\sqlite3\enable_load_extension(input_db input_onoff)
 ```
 
 <details>
@@ -4689,7 +4689,7 @@ SQLITE_API int sqlite3_enable_shared_cache ( int )
 **Форма вызова [`sqlite3_enable_shared_cache`](../db.lm2#L24355):**
 
 ```lm2
-db\sql\sqlite3\enable_shared_cache(input_arg1)
+db.sql\sqlite3\enable_shared_cache(input_arg1)
 ```
 
 <details>
@@ -4752,7 +4752,7 @@ SQLITE_API int sqlite3_errcode ( sqlite3 * db )
 **Форма вызова [`sqlite3_errcode`](../db.lm2#L28549):**
 
 ```lm2
-db\sql\sqlite3\errcode(input_db)
+db.sql\sqlite3\errcode(input_db)
 ```
 
 <details>
@@ -4815,7 +4815,7 @@ SQLITE_API const char * sqlite3_errmsg ( sqlite3 * )
 **Форма вызова [`sqlite3_errmsg`](../db.lm2#L28337):**
 
 ```lm2
-db\sql\sqlite3\errmsg(input_arg1)
+db.sql\sqlite3\errmsg(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:191097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191097)
@@ -4847,7 +4847,7 @@ SQLITE_API const void * sqlite3_errmsg16 ( sqlite3 * )
 **Форма вызова [`sqlite3_errmsg16`](../db.lm2#L28348):**
 
 ```lm2
-db\sql\sqlite3\errmsg16(input_arg1)
+db.sql\sqlite3\errmsg16(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:191163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191163)
@@ -4879,7 +4879,7 @@ SQLITE_API int sqlite3_error_offset ( sqlite3 * db )
 **Форма вызова [`sqlite3_error_offset`](../db.lm2#L28556):**
 
 ```lm2
-db\sql\sqlite3\error_offset(input_db)
+db.sql\sqlite3\error_offset(input_db)
 ```
 
 **Реализация C:** [sqlite3.c:191146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191146)
@@ -4911,7 +4911,7 @@ SQLITE_API const char * sqlite3_errstr ( int )
 **Форма вызова [`sqlite3_errstr`](../db.lm2#L24384):**
 
 ```lm2
-db\sql\sqlite3\errstr(input_arg1)
+db.sql\sqlite3\errstr(input_arg1)
 ```
 
 <a id="worked-capi_bc0dd4055d49cc95"></a>
@@ -4920,7 +4920,7 @@ db\sql\sqlite3\errstr(input_arg1)
 Сохраним адрес, возвращённый `errstr`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char db\sql\sqlite3\errstr(inputInt1)
+const: address :@char db.sql\sqlite3\errstr(inputInt1)
 hasAddress :int (address != 0)
 ```
 
@@ -4959,7 +4959,7 @@ SQLITE_API int sqlite3_exec ( sqlite3 * , const char * sql , int ( * callback ) 
 **Форма вызова [`sqlite3_exec`](../db.lm2#L25844):**
 
 ```lm2
-db\sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
+db.sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
 ```
 
 <details>
@@ -5017,7 +5017,7 @@ SQLITE_API char * sqlite3_expanded_sql ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_expanded_sql`](../db.lm2#L29055):**
 
 ```lm2
-db\sql\sqlite3\expanded_sql(input_pStmt)
+db.sql\sqlite3\expanded_sql(input_pStmt)
 ```
 
 **Реализация C:** [sqlite3.c:95505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95505)
@@ -5049,7 +5049,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_expired ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_expired`](../db.lm2#L28911):**
 
 ```lm2
-db\sql\sqlite3\expired(input_arg1)
+db.sql\sqlite3\expired(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93273)
@@ -5079,7 +5079,7 @@ SQLITE_API int sqlite3_extended_errcode ( sqlite3 * db )
 **Форма вызова [`sqlite3_extended_errcode`](../db.lm2#L28562):**
 
 ```lm2
-db\sql\sqlite3\extended_errcode(input_db)
+db.sql\sqlite3\extended_errcode(input_db)
 ```
 
 **Реализация C:** [sqlite3.c:191220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191220)
@@ -5112,7 +5112,7 @@ SQLITE_API int sqlite3_extended_result_codes ( sqlite3 * , int onoff )
 **Форма вызова [`sqlite3_extended_result_codes`](../db.lm2#L26412):**
 
 ```lm2
-db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
+db.sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
 ```
 
 <details>
@@ -5158,7 +5158,7 @@ SQLITE_API int sqlite3_file_control ( sqlite3 * , const char * zDbName , int op 
 **Форма вызова [`sqlite3_file_control`](../db.lm2#L25494):**
 
 ```lm2
-db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
+db.sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
 ```
 
 <details>
@@ -5207,7 +5207,7 @@ SQLITE_API const char * sqlite3_filename_database ( sqlite3_filename )
 **Форма вызова [`sqlite3_filename_database`](../db.lm2#L29312):**
 
 ```lm2
-db\sql\sqlite3\filename_database(input_arg1)
+db.sql\sqlite3\filename_database(input_arg1)
 ```
 
 <details>
@@ -5254,7 +5254,7 @@ SQLITE_API const char * sqlite3_filename_journal ( sqlite3_filename )
 **Форма вызова [`sqlite3_filename_journal`](../db.lm2#L29318):**
 
 ```lm2
-db\sql\sqlite3\filename_journal(input_arg1)
+db.sql\sqlite3\filename_journal(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:193356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193356)
@@ -5284,7 +5284,7 @@ SQLITE_API const char * sqlite3_filename_wal ( sqlite3_filename )
 **Форма вызова [`sqlite3_filename_wal`](../db.lm2#L29324):**
 
 ```lm2
-db\sql\sqlite3\filename_wal(input_arg1)
+db.sql\sqlite3\filename_wal(input_arg1)
 ```
 
 <a id="worked-capi_81d7b9ac367ec0c9"></a>
@@ -5293,7 +5293,7 @@ db\sql\sqlite3\filename_wal(input_arg1)
 Сохраним адрес, возвращённый `filename_wal`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+const: address :@char db.sql\sqlite3\filename_wal(inputSqlite3Filename1)
 hasAddress :int (address != 0)
 ```
 
@@ -5328,7 +5328,7 @@ SQLITE_API int sqlite3_finalize ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_finalize`](../db.lm2#L29011):**
 
 ```lm2
-db\sql\sqlite3\finalize(input_pStmt)
+db.sql\sqlite3\finalize(input_pStmt)
 ```
 
 <details>
@@ -5381,7 +5381,7 @@ SQLITE_API void sqlite3_free ( void * )
 **Форма вызова [`sqlite3_free`](../db.lm2#L28274):**
 
 ```lm2
-db\sql\sqlite3\free(input_arg1)
+db.sql\sqlite3\free(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:32217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32217)
@@ -5409,7 +5409,7 @@ SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
 **Форма вызова [`sqlite3_free_filename`](../db.lm2#L29333):**
 
 ```lm2
-db\sql\sqlite3\free_filename(input_arg1)
+db.sql\sqlite3\free_filename(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:193279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193279)
@@ -5437,7 +5437,7 @@ SQLITE_API void sqlite3_free_table ( char * * result )
 **Форма вызова [`sqlite3_free_table`](../db.lm2#L28298):**
 
 ```lm2
-db\sql\sqlite3\free_table(input_result)
+db.sql\sqlite3\free_table(input_result)
 ```
 
 **Реализация C:** [sqlite3.c:158862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158862)
@@ -5469,7 +5469,7 @@ SQLITE_API int sqlite3_get_autocommit ( sqlite3 * )
 **Форма вызова [`sqlite3_get_autocommit`](../db.lm2#L28408):**
 
 ```lm2
-db\sql\sqlite3\get_autocommit(input_arg1)
+db.sql\sqlite3\get_autocommit(input_arg1)
 ```
 
 <details>
@@ -5515,21 +5515,21 @@ SqliteRollback:
             withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
             rollbackSql := "ROLLBACK\0"
             readBalanceSql := "SELECT balance FROM account\0"
-        connection :@db\sql\sqlite3\sqlite3 0
-        query :@db\sql\sqlite3\sqlite3_stmt 0
-        Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\get_autocommit(connection) = 0)
-        Standard\assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\get_autocommit(connection) != 0)
-        Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-        balance :int db\sql\column_int(query, 0)
+        connection :@db.sql\sqlite3\sqlite3 0
+        query :@db.sql\sqlite3\sqlite3_stmt 0
+        Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\get_autocommit(connection) = 0)
+        Standard\assert(db.sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\get_autocommit(connection) != 0)
+        Standard\assert(db.sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+        balance :int db.sql\column_int(query, 0)
         Standard\assert(balance = 50)
-        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-        Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\close(connection) = SqliteNative\SQLITE_OK())
         Standard\assert(balance = 50)
         Standard\puts("balance after rollback: 50")
         return: 0
@@ -5563,7 +5563,7 @@ SQLITE_API void * sqlite3_get_auxdata ( sqlite3_context * , int N )
 **Форма вызова [`sqlite3_get_auxdata`](../db.lm2#L26173):**
 
 ```lm2
-db\sql\sqlite3\get_auxdata(input_arg1 input_N)
+db.sql\sqlite3\get_auxdata(input_arg1 input_N)
 ```
 
 <details>
@@ -5634,7 +5634,7 @@ SQLITE_API void * sqlite3_get_clientdata ( sqlite3 * , const char * )
 **Форма вызова [`sqlite3_get_clientdata`](../db.lm2#L25201):**
 
 ```lm2
-db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
+db.sql\sqlite3\get_clientdata(input_arg1 input_arg2)
 ```
 
 <details>
@@ -5702,7 +5702,7 @@ SQLITE_API int sqlite3_get_table ( sqlite3 * db , const char * zSql , char * * *
 **Форма вызова [`sqlite3_get_table`](../db.lm2#L25705):**
 
 ```lm2
-db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
+db.sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
 ```
 
 <details>
@@ -5763,7 +5763,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_global_recover ( void )
 **Форма вызова [`sqlite3_global_recover`](../db.lm2#L28172):**
 
 ```lm2
-db\sql\sqlite3\global_recover()
+db.sql\sqlite3\global_recover()
 ```
 
 **Реализация C:** [sqlite3.c:192343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192343)
@@ -5795,7 +5795,7 @@ SQLITE_API sqlite3_int64 sqlite3_hard_heap_limit64 ( sqlite3_int64 N )
 **Форма вызова [`sqlite3_hard_heap_limit64`](../db.lm2#L29347):**
 
 ```lm2
-db\sql\sqlite3\hard_heap_limit64(input_N)
+db.sql\sqlite3\hard_heap_limit64(input_N)
 ```
 
 **Реализация C:** [sqlite3.c:31963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31963)
@@ -5827,7 +5827,7 @@ SQLITE_API sqlite3_int64 sqlite3_incomplete ( const char * sql )
 **Форма вызова [`sqlite3_incomplete`](../db.lm2#L24262):**
 
 ```lm2
-db\sql\sqlite3\incomplete(input_sql)
+db.sql\sqlite3\incomplete(input_sql)
 ```
 
 <details>
@@ -5864,7 +5864,7 @@ SQLITE_API int sqlite3_initialize ( void )
 **Форма вызова [`sqlite3_initialize`](../db.lm2#L28181):**
 
 ```lm2
-db\sql\sqlite3\initialize()
+db.sql\sqlite3\initialize()
 ```
 
 <details>
@@ -5925,7 +5925,7 @@ SQLITE_API void sqlite3_interrupt ( sqlite3 * )
 **Форма вызова [`sqlite3_interrupt`](../db.lm2#L28535):**
 
 ```lm2
-db\sql\sqlite3\interrupt(input_arg1)
+db.sql\sqlite3\interrupt(input_arg1)
 ```
 
 <details>
@@ -5978,7 +5978,7 @@ SQLITE_API int sqlite3_is_interrupted ( sqlite3 * )
 **Форма вызова [`sqlite3_is_interrupted`](../db.lm2#L28415):**
 
 ```lm2
-db\sql\sqlite3\is_interrupted(input_arg1)
+db.sql\sqlite3\is_interrupted(input_arg1)
 ```
 
 <a id="worked-capi_f89fc10dad26500b"></a>
@@ -5988,7 +5988,7 @@ db\sql\sqlite3\is_interrupted(input_arg1)
 
 ```lm2
 int:
-    observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+    observed := db.sql\sqlite3\is_interrupted(inputSqlite31)
     matches := observed = expected
 ```
 
@@ -6022,7 +6022,7 @@ SQLITE_API int sqlite3_keyword_check ( const char * , int )
 **Форма вызова [`sqlite3_keyword_check`](../db.lm2#L24480):**
 
 ```lm2
-db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
+db.sql\sqlite3\keyword_check(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:187122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187122)
@@ -6052,7 +6052,7 @@ SQLITE_API int sqlite3_keyword_count ( void )
 **Форма вызова [`sqlite3_keyword_count`](../db.lm2#L28189):**
 
 ```lm2
-db\sql\sqlite3\keyword_count()
+db.sql\sqlite3\keyword_count()
 ```
 
 <details>
@@ -6108,7 +6108,7 @@ SQLITE_API int sqlite3_keyword_name ( int , const char * * , int * )
 **Форма вызова [`sqlite3_keyword_name`](../db.lm2#L24553):**
 
 ```lm2
-db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:187114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187114)
@@ -6140,7 +6140,7 @@ SQLITE_API sqlite3_int64 sqlite3_last_insert_rowid ( sqlite3 * )
 **Форма вызова [`sqlite3_last_insert_rowid`](../db.lm2#L28516):**
 
 ```lm2
-db\sql\sqlite3\last_insert_rowid(input_arg1)
+db.sql\sqlite3\last_insert_rowid(input_arg1)
 ```
 
 <details>
@@ -6197,7 +6197,7 @@ SQLITE_API const char * sqlite3_libversion ( void )
 **Форма вызова [`sqlite3_libversion`](../db.lm2#L28156):**
 
 ```lm2
-db\sql\sqlite3\libversion()
+db.sql\sqlite3\libversion()
 ```
 
 **Реализация C:** [sqlite3.c:188449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188449)
@@ -6227,7 +6227,7 @@ SQLITE_API int sqlite3_libversion_number ( void )
 **Пример LMX:**
 
 ```lm2
-db\sql\sqlite3\libversion_number()
+db.sql\sqlite3\libversion_number()
 ```
 
 Ожидаемый результат — `3054001`.
@@ -6235,7 +6235,7 @@ db\sql\sqlite3\libversion_number()
 **Форма вызова [`sqlite3_libversion_number`](../db.lm2#L28196):**
 
 ```lm2
-db\sql\sqlite3\libversion_number()
+db.sql\sqlite3\libversion_number()
 ```
 
 **Реализация C:** [sqlite3.c:188462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188462)
@@ -6269,7 +6269,7 @@ SQLITE_API int sqlite3_limit ( sqlite3 * , int id , int newVal )
 **Форма вызова [`sqlite3_limit`](../db.lm2#L26496):**
 
 ```lm2
-db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
+db.sql\sqlite3\limit(input_arg1 input_id input_newVal)
 ```
 
 <details>
@@ -6332,7 +6332,7 @@ SQLITE_API int sqlite3_load_extension ( sqlite3 * db , const char * zFile , cons
 **Форма вызова [`sqlite3_load_extension`](../db.lm2#L25359):**
 
 ```lm2
-db\sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
+db.sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
 ```
 
 <details>
@@ -6430,7 +6430,7 @@ SQLITE_API void * sqlite3_malloc ( int )
 **Форма вызова [`sqlite3_malloc`](../db.lm2#L24397):**
 
 ```lm2
-db\sql\sqlite3\malloc(input_arg1)
+db.sql\sqlite3\malloc(input_arg1)
 ```
 
 <details>
@@ -6493,7 +6493,7 @@ SQLITE_API void * sqlite3_malloc64 ( sqlite3_uint64 )
 **Форма вызова [`sqlite3_malloc64`](../db.lm2#L29366):**
 
 ```lm2
-db\sql\sqlite3\malloc64(input_arg1)
+db.sql\sqlite3\malloc64(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:32148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32148)
@@ -6525,7 +6525,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_memory_alarm ( void ( * ) ( void * , sq
 **Форма вызова [`sqlite3_memory_alarm`](../db.lm2#L28062):**
 
 ```lm2
-db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:31898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31898)
@@ -6557,7 +6557,7 @@ SQLITE_API sqlite3_int64 sqlite3_memory_highwater ( int resetFlag )
 **Форма вызова [`sqlite3_memory_highwater`](../db.lm2#L24421):**
 
 ```lm2
-db\sql\sqlite3\memory_highwater(input_resetFlag)
+db.sql\sqlite3\memory_highwater(input_resetFlag)
 ```
 
 <a id="worked-capi_0b8d7127c8a2e91e"></a>
@@ -6568,9 +6568,9 @@ db\sql\sqlite3\memory_highwater(input_resetFlag)
 ```lm2
 ReadMemoryHighwater:
     resetFlag :int
-    return: db\sql\sqlite3\sqlite3_int64
+    return: db.sql\sqlite3\sqlite3_int64
     run:
-        return: db\sql\sqlite3\memory_highwater(resetFlag)
+        return: db.sql\sqlite3\memory_highwater(resetFlag)
 ```
 
 При вызове `run` получим значение типа `sqlite3_int64`. Его можно передать следующему методу с таким же типом входа.
@@ -6602,7 +6602,7 @@ SQLITE_API sqlite3_int64 sqlite3_memory_used ( void )
 **Форма вызова [`sqlite3_memory_used`](../db.lm2#L28238):**
 
 ```lm2
-db\sql\sqlite3\memory_used()
+db.sql\sqlite3\memory_used()
 ```
 
 <details>
@@ -6697,7 +6697,7 @@ SQLITE_API sqlite3_uint64 sqlite3_msize ( void * )
 **Форма вызова [`sqlite3_msize`](../db.lm2#L28265):**
 
 ```lm2
-db\sql\sqlite3\msize(input_arg1)
+db.sql\sqlite3\msize(input_arg1)
 ```
 
 <a id="worked-capi_e6a958b8348191a0"></a>
@@ -6708,9 +6708,9 @@ db\sql\sqlite3\msize(input_arg1)
 ```lm2
 ReadMsize:
     arg1 :@
-    return: db\sql\sqlite3\sqlite3_uint64
+    return: db.sql\sqlite3\sqlite3_uint64
     run:
-        return: db\sql\sqlite3\msize(arg1)
+        return: db.sql\sqlite3\msize(arg1)
 ```
 
 При вызове `run` получим значение типа `sqlite3_uint64`. Его можно передать следующему методу с таким же типом входа.
@@ -6744,7 +6744,7 @@ SQLITE_API sqlite3_mutex * sqlite3_mutex_alloc ( int )
 **Форма вызова [`sqlite3_mutex_alloc`](../db.lm2#L24410):**
 
 ```lm2
-db\sql\sqlite3\mutex_alloc(input_arg1)
+db.sql\sqlite3\mutex_alloc(input_arg1)
 ```
 
 <details>
@@ -6828,7 +6828,7 @@ SQLITE_API void sqlite3_mutex_enter ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_enter`](../db.lm2#L28763):**
 
 ```lm2
-db\sql\sqlite3\mutex_enter(input_arg1)
+db.sql\sqlite3\mutex_enter(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:30692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30692)
@@ -6858,7 +6858,7 @@ SQLITE_API void sqlite3_mutex_free ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_free`](../db.lm2#L28769):**
 
 ```lm2
-db\sql\sqlite3\mutex_free(input_arg1)
+db.sql\sqlite3\mutex_free(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:30681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30681)
@@ -6890,7 +6890,7 @@ SQLITE_API int sqlite3_mutex_held ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_held`](../db.lm2#L28742):**
 
 ```lm2
-db\sql\sqlite3\mutex_held(input_arg1)
+db.sql\sqlite3\mutex_held(input_arg1)
 ```
 
 <details>
@@ -6941,7 +6941,7 @@ SQLITE_API void sqlite3_mutex_leave ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_leave`](../db.lm2#L28777):**
 
 ```lm2
-db\sql\sqlite3\mutex_leave(input_arg1)
+db.sql\sqlite3\mutex_leave(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:30718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30718)
@@ -6971,7 +6971,7 @@ SQLITE_API int sqlite3_mutex_notheld ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_notheld`](../db.lm2#L28747):**
 
 ```lm2
-db\sql\sqlite3\mutex_notheld(input_arg1)
+db.sql\sqlite3\mutex_notheld(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:30742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30742)
@@ -7003,7 +7003,7 @@ SQLITE_API int sqlite3_mutex_try ( sqlite3_mutex * )
 **Форма вызова [`sqlite3_mutex_try`](../db.lm2#L28754):**
 
 ```lm2
-db\sql\sqlite3\mutex_try(input_arg1)
+db.sql\sqlite3\mutex_try(input_arg1)
 ```
 
 <a id="worked-capi_9ef1e98e3456d537"></a>
@@ -7013,7 +7013,7 @@ db\sql\sqlite3\mutex_try(input_arg1)
 
 ```lm2
 int:
-    observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+    observed := db.sql\sqlite3\mutex_try(inputSqlite3Mutex1)
     matches := observed = expected
 ```
 
@@ -7049,7 +7049,7 @@ SQLITE_API sqlite3_stmt * sqlite3_next_stmt ( sqlite3 * pDb , sqlite3_stmt * pSt
 **Форма вызова [`sqlite3_next_stmt`](../db.lm2#L26800):**
 
 ```lm2
-db\sql\sqlite3\next_stmt(input_pDb input_pStmt)
+db.sql\sqlite3\next_stmt(input_pDb input_pStmt)
 ```
 
 <details>
@@ -7097,7 +7097,7 @@ SQLITE_API const char * sqlite3_normalized_sql ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_normalized_sql`](../db.lm2#L28968):**
 
 ```lm2
-db\sql\sqlite3\normalized_sql(input_pStmt)
+db.sql\sqlite3\normalized_sql(input_pStmt)
 ```
 
 **Реализация C:** [sqlite3.c:95525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95525)
@@ -7130,7 +7130,7 @@ SQLITE_API int sqlite3_open ( const char * filename , sqlite3 * * ppDb )
 **Форма вызова [`sqlite3_open`](../db.lm2#L24497):**
 
 ```lm2
-db\sql\sqlite3\open(input_filename input_ppDb)
+db.sql\sqlite3\open(input_filename input_ppDb)
 ```
 
 <details>
@@ -7278,7 +7278,7 @@ SQLITE_API int sqlite3_open16 ( const void * filename , sqlite3 * * ppDb )
 **Форма вызова [`sqlite3_open16`](../db.lm2#L24539):**
 
 ```lm2
-db\sql\sqlite3\open16(input_filename input_ppDb)
+db.sql\sqlite3\open16(input_filename input_ppDb)
 ```
 
 **Реализация C:** [sqlite3.c:192124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192124)
@@ -7311,7 +7311,7 @@ SQLITE_API int sqlite3_open_v2 ( const char * filename , sqlite3 * * ppDb , int 
 **Форма вызова [`sqlite3_open_v2`](../db.lm2#L24513):**
 
 ```lm2
-db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
+db.sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
 ```
 
 **Реализация C:** [sqlite3.c:192111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192111)
@@ -7341,7 +7341,7 @@ SQLITE_API int sqlite3_os_end ( void )
 **Форма вызова [`sqlite3_os_end`](../db.lm2#L28203):**
 
 ```lm2
-db\sql\sqlite3\os_end()
+db.sql\sqlite3\os_end()
 ```
 
 **Реализация C — варианты исходников:** [sqlite3.c:40642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40642) · [sqlite3.c:49235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49235) · [sqlite3.c:54609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54609)
@@ -7369,7 +7369,7 @@ SQLITE_API int sqlite3_os_init ( void )
 **Форма вызова [`sqlite3_os_init`](../db.lm2#L28208):**
 
 ```lm2
-db\sql\sqlite3\os_init()
+db.sql\sqlite3\os_init()
 ```
 
 **Реализация C — варианты исходников:** [sqlite3.c:40639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40639) · [sqlite3.c:49105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49105) · [sqlite3.c:54482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54482)
@@ -7403,7 +7403,7 @@ SQLITE_API int sqlite3_overload_function ( sqlite3 * , const char * zFuncName , 
 **Форма вызова [`sqlite3_overload_function`](../db.lm2#L25378):**
 
 ```lm2
-db\sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
+db.sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
 ```
 
 <details>
@@ -7461,7 +7461,7 @@ SQLITE_API int sqlite3_prepare ( sqlite3 * db , const char * zSql , int nByte , 
 **Форма вызова [`sqlite3_prepare`](../db.lm2#L25584):**
 
 ```lm2
-db\sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 <details>
@@ -7534,7 +7534,7 @@ SQLITE_API int sqlite3_prepare16 ( sqlite3 * db , const void * zSql , int nByte 
 **Форма вызова [`sqlite3_prepare16`](../db.lm2#L25951):**
 
 ```lm2
-db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 **Реализация C:** [sqlite3.c:149504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149504)
@@ -7568,7 +7568,7 @@ SQLITE_API int sqlite3_prepare16_v2 ( sqlite3 * db , const void * zSql , int nBy
 **Форма вызова [`sqlite3_prepare16_v2`](../db.lm2#L25960):**
 
 ```lm2
-db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 **Реализация C:** [sqlite3.c:149516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149516)
@@ -7603,7 +7603,7 @@ SQLITE_API int sqlite3_prepare16_v3 ( sqlite3 * db , const void * zSql , int nBy
 **Форма вызова [`sqlite3_prepare16_v3`](../db.lm2#L25980):**
 
 ```lm2
-db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
 ```
 
 **Реализация C:** [sqlite3.c:149528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149528)
@@ -7637,7 +7637,7 @@ SQLITE_API int sqlite3_prepare_v2 ( sqlite3 * db , const char * zSql , int nByte
 **Форма вызова [`sqlite3_prepare_v2`](../db.lm2#L25593):**
 
 ```lm2
-db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
 ```
 
 **Реализация C:** [sqlite3.c:149388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149388)
@@ -7672,7 +7672,7 @@ SQLITE_API int sqlite3_prepare_v3 ( sqlite3 * db , const char * zSql , int nByte
 **Форма вызова [`sqlite3_prepare_v3`](../db.lm2#L25613):**
 
 ```lm2
-db\sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
+db.sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
 ```
 
 **Реализация C:** [sqlite3.c:149406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149406)
@@ -7704,7 +7704,7 @@ SQLITE_API int sqlite3_preupdate_blobwrite ( sqlite3 * )
 **Форма вызова [`sqlite3_preupdate_blobwrite`](../db.lm2#L28422):**
 
 ```lm2
-db\sql\sqlite3\preupdate_blobwrite(input_arg1)
+db.sql\sqlite3\preupdate_blobwrite(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:95706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95706)
@@ -7736,7 +7736,7 @@ SQLITE_API int sqlite3_preupdate_count ( sqlite3 * )
 **Форма вызова [`sqlite3_preupdate_count`](../db.lm2#L28430):**
 
 ```lm2
-db\sql\sqlite3\preupdate_count(input_arg1)
+db.sql\sqlite3\preupdate_count(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:95667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95667)
@@ -7768,7 +7768,7 @@ SQLITE_API int sqlite3_preupdate_depth ( sqlite3 * )
 **Форма вызова [`sqlite3_preupdate_depth`](../db.lm2#L28440):**
 
 ```lm2
-db\sql\sqlite3\preupdate_depth(input_arg1)
+db.sql\sqlite3\preupdate_depth(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:95690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95690)
@@ -7802,7 +7802,7 @@ SQLITE_API void * sqlite3_preupdate_hook ( sqlite3 * db , void ( * xPreUpdate ) 
 **Форма вызова [`sqlite3_preupdate_hook`](../db.lm2#L27061):**
 
 ```lm2
-db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
+db.sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
 ```
 
 <details>
@@ -7869,7 +7869,7 @@ SQLITE_API int sqlite3_preupdate_new ( sqlite3 * , int , sqlite3_value * * )
 **Форма вызова [`sqlite3_preupdate_new`](../db.lm2#L26633):**
 
 ```lm2
-db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95722)
@@ -7903,7 +7903,7 @@ SQLITE_API int sqlite3_preupdate_old ( sqlite3 * , int , sqlite3_value * * )
 **Форма вызова [`sqlite3_preupdate_old`](../db.lm2#L26644):**
 
 ```lm2
-db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:95562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95562)
@@ -7935,7 +7935,7 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_profile ( sqlite3 * , void ( * xProf
 **Форма вызова [`sqlite3_profile`](../db.lm2#L27077):**
 
 ```lm2
-db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
+db.sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:190693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190693)
@@ -7968,7 +7968,7 @@ SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * 
 **Форма вызова [`sqlite3_progress_handler`](../db.lm2#L26681):**
 
 ```lm2
-db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -8022,7 +8022,7 @@ SQLITE_API void sqlite3_randomness ( int N , void * P )
 **Форма вызова [`sqlite3_randomness`](../db.lm2#L24588):**
 
 ```lm2
-db\sql\sqlite3\randomness(input_N input_P)
+db.sql\sqlite3\randomness(input_N input_P)
 ```
 
 <details>
@@ -8070,7 +8070,7 @@ SQLITE_API void * sqlite3_realloc ( void * , int )
 **Форма вызова [`sqlite3_realloc`](../db.lm2#L24695):**
 
 ```lm2
-db\sql\sqlite3\realloc(input_arg1 input_arg2)
+db.sql\sqlite3\realloc(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:32388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32388)
@@ -8101,7 +8101,7 @@ SQLITE_API void * sqlite3_realloc64 ( void * , sqlite3_uint64 )
 **Форма вызова [`sqlite3_realloc64`](../db.lm2#L24707):**
 
 ```lm2
-db\sql\sqlite3\realloc64(input_arg1 input_arg2)
+db.sql\sqlite3\realloc64(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:32395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32395)
@@ -8133,7 +8133,7 @@ SQLITE_API int sqlite3_release_memory ( int )
 **Форма вызова [`sqlite3_release_memory`](../db.lm2#L24364):**
 
 ```lm2
-db\sql\sqlite3\release_memory(input_arg1)
+db.sql\sqlite3\release_memory(input_arg1)
 ```
 
 <details>
@@ -8180,7 +8180,7 @@ SQLITE_API int sqlite3_reset ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_reset`](../db.lm2#L29021):**
 
 ```lm2
-db\sql\sqlite3\reset(input_pStmt)
+db.sql\sqlite3\reset(input_pStmt)
 ```
 
 <details>
@@ -8234,7 +8234,7 @@ SQLITE_API void sqlite3_reset_auto_extension ( void )
 **Форма вызова [`sqlite3_reset_auto_extension`](../db.lm2#L28247):**
 
 ```lm2
-db\sql\sqlite3\reset_auto_extension()
+db.sql\sqlite3\reset_auto_extension()
 ```
 
 <details>
@@ -8278,7 +8278,7 @@ SQLITE_API void sqlite3_result_blob ( sqlite3_context * , const void * , int , v
 **Форма вызова [`sqlite3_result_blob`](../db.lm2#L26072):**
 
 ```lm2
-db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -8364,7 +8364,7 @@ SQLITE_API void sqlite3_result_blob64 ( sqlite3_context * , const void * , sqlit
 **Форма вызова [`sqlite3_result_blob64`](../db.lm2#L26144):**
 
 ```lm2
-db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93720)
@@ -8393,7 +8393,7 @@ SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
 **Форма вызова [`sqlite3_result_double`](../db.lm2#L26156):**
 
 ```lm2
-db\sql\sqlite3\result_double(input_arg1 input_arg2)
+db.sql\sqlite3\result_double(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93740)
@@ -8423,7 +8423,7 @@ SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
 **Форма вызова [`sqlite3_result_error`](../db.lm2#L25996):**
 
 ```lm2
-db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:93747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93747)
@@ -8453,7 +8453,7 @@ SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int 
 **Форма вызова [`sqlite3_result_error16`](../db.lm2#L26050):**
 
 ```lm2
-db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:93756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93756)
@@ -8482,7 +8482,7 @@ SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
 **Форма вызова [`sqlite3_result_error_code`](../db.lm2#L26184):**
 
 ```lm2
-db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
+db.sql\sqlite3\result_error_code(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93937)
@@ -8512,7 +8512,7 @@ SQLITE_API void sqlite3_result_error_nomem ( sqlite3_context * )
 **Форма вызова [`sqlite3_result_error_nomem`](../db.lm2#L28702):**
 
 ```lm2
-db\sql\sqlite3\result_error_nomem(input_arg1)
+db.sql\sqlite3\result_error_nomem(input_arg1)
 ```
 
 <a id="worked-capi_e95fc2f7a48d9282"></a>
@@ -8522,7 +8522,7 @@ db\sql\sqlite3\result_error_nomem(input_arg1)
 
 ```lm2
 if: hasItem
-    db\sql\sqlite3\result_error_nomem(inputSqlite3Context1)
+    db.sql\sqlite3\result_error_nomem(inputSqlite3Context1)
     calls += 1
 ```
 
@@ -8555,7 +8555,7 @@ SQLITE_API void sqlite3_result_error_toobig ( sqlite3_context * )
 **Форма вызова [`sqlite3_result_error_toobig`](../db.lm2#L28709):**
 
 ```lm2
-db\sql\sqlite3\result_error_toobig(input_arg1)
+db.sql\sqlite3\result_error_toobig(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93952)
@@ -8584,7 +8584,7 @@ SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
 **Форма вызова [`sqlite3_result_int`](../db.lm2#L26191):**
 
 ```lm2
-db\sql\sqlite3\result_int(input_arg1 input_arg2)
+db.sql\sqlite3\result_int(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93765)
@@ -8613,7 +8613,7 @@ SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
 **Форма вызова [`sqlite3_result_int64`](../db.lm2#L26298):**
 
 ```lm2
-db\sql\sqlite3\result_int64(input_arg1 input_arg2)
+db.sql\sqlite3\result_int64(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93772)
@@ -8641,7 +8641,7 @@ SQLITE_API void sqlite3_result_null ( sqlite3_context * )
 **Форма вызова [`sqlite3_result_null`](../db.lm2#L28715):**
 
 ```lm2
-db\sql\sqlite3\result_null(input_arg1)
+db.sql\sqlite3\result_null(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93779)
@@ -8672,7 +8672,7 @@ SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char
 **Форма вызова [`sqlite3_result_pointer`](../db.lm2#L26256):**
 
 ```lm2
-db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93786)
@@ -8704,7 +8704,7 @@ SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
 **Форма вызова [`sqlite3_result_str`](../db.lm2#L26273):**
 
 ```lm2
-db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -8768,7 +8768,7 @@ SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
 **Форма вызова [`sqlite3_result_subtype`](../db.lm2#L26327):**
 
 ```lm2
-db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
+db.sql\sqlite3\result_subtype(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8812,7 +8812,7 @@ SQLITE_API void sqlite3_result_text ( sqlite3_context * , const char * , int , v
 **Форма вызова [`sqlite3_result_text`](../db.lm2#L26014):**
 
 ```lm2
-db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93827)
@@ -8843,7 +8843,7 @@ SQLITE_API void sqlite3_result_text16 ( sqlite3_context * , const void * , int ,
 **Форма вызова [`sqlite3_result_text16`](../db.lm2#L26090):**
 
 ```lm2
-db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93869)
@@ -8874,7 +8874,7 @@ SQLITE_API void sqlite3_result_text16be ( sqlite3_context * , const void * , int
 **Форма вызова [`sqlite3_result_text16be`](../db.lm2#L26108):**
 
 ```lm2
-db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93878)
@@ -8905,7 +8905,7 @@ SQLITE_API void sqlite3_result_text16le ( sqlite3_context * , const void * , int
 **Форма вызова [`sqlite3_result_text16le`](../db.lm2#L26126):**
 
 ```lm2
-db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:93887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93887)
@@ -8937,7 +8937,7 @@ SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sql
 **Форма вызова [`sqlite3_result_text64`](../db.lm2#L26034):**
 
 ```lm2
-db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
+db.sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
 ```
 
 **Реализация C:** [sqlite3.c:93842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93842)
@@ -8966,7 +8966,7 @@ SQLITE_API void sqlite3_result_value ( sqlite3_context * , sqlite3_value * )
 **Форма вызова [`sqlite3_result_value`](../db.lm2#L26286):**
 
 ```lm2
-db\sql\sqlite3\result_value(input_arg1 input_arg2)
+db.sql\sqlite3\result_value(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93897)
@@ -8995,7 +8995,7 @@ SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
 **Форма вызова [`sqlite3_result_zeroblob`](../db.lm2#L26219):**
 
 ```lm2
-db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
+db.sql\sqlite3\result_zeroblob(input_arg1 input_n)
 ```
 
 **Реализация C:** [sqlite3.c:93915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93915)
@@ -9026,7 +9026,7 @@ SQLITE_API int sqlite3_result_zeroblob64 ( sqlite3_context * , sqlite3_uint64 n 
 **Форма вызова [`sqlite3_result_zeroblob64`](../db.lm2#L26312):**
 
 ```lm2
-db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
+db.sql\sqlite3\result_zeroblob64(input_arg1 input_n)
 ```
 
 **Реализация C:** [sqlite3.c:93918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93918)
@@ -9058,7 +9058,7 @@ SQLITE_API void * sqlite3_rollback_hook ( sqlite3 * , void ( * ) ( void * ) , vo
 **Форма вызова [`sqlite3_rollback_hook`](../db.lm2#L27091):**
 
 ```lm2
-db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:190773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190773)
@@ -9093,7 +9093,7 @@ SQLITE_API int sqlite3_rtree_geometry_callback ( sqlite3 * db , const char * zGe
 **Форма вызова [`sqlite3_rtree_geometry_callback`](../db.lm2#L25864):**
 
 ```lm2
-db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
+db.sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
 ```
 
 **Реализация C:** [sqlite3.c:226027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226027)
@@ -9129,7 +9129,7 @@ SQLITE_API int sqlite3_rtree_query_callback ( sqlite3 * db , const char * zQuery
 **Форма вызова [`sqlite3_rtree_query_callback`](../db.lm2#L25884):**
 
 ```lm2
-db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
+db.sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
 ```
 
 **Реализация C:** [sqlite3.c:226051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226051)
@@ -9164,7 +9164,7 @@ SQLITE_API unsigned char * sqlite3_serialize ( sqlite3 * db , const char * zSche
 **Форма вызова [`sqlite3_serialize`](../db.lm2#L25780):**
 
 ```lm2
-db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
+db.sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
 ```
 
 <details>
@@ -9219,7 +9219,7 @@ SQLITE_API int sqlite3_set_authorizer ( sqlite3 * , int ( * xAuth ) ( void * , i
 **Форма вызова [`sqlite3_set_authorizer`](../db.lm2#L27111):**
 
 ```lm2
-db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
+db.sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
 ```
 
 <details>
@@ -9331,7 +9331,7 @@ SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void 
 **Форма вызова [`sqlite3_set_auxdata`](../db.lm2#L26239):**
 
 ```lm2
-db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
+db.sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:94511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94511)
@@ -9364,7 +9364,7 @@ SQLITE_API int sqlite3_set_clientdata ( sqlite3 * , const char * , void * , void
 **Форма вызова [`sqlite3_set_clientdata`](../db.lm2#L25645):**
 
 ```lm2
-db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [sqlite3.c:192295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192295)
@@ -9398,7 +9398,7 @@ SQLITE_API int sqlite3_set_errmsg ( sqlite3 * db , int errcode , const char * zE
 **Форма вызова [`sqlite3_set_errmsg`](../db.lm2#L26479):**
 
 ```lm2
-db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
+db.sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
 ```
 
 <details>
@@ -9450,7 +9450,7 @@ SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
 **Форма вызова [`sqlite3_set_last_insert_rowid`](../db.lm2#L27040):**
 
 ```lm2
-db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
+db.sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
 ```
 
 <details>
@@ -9495,7 +9495,7 @@ SQLITE_API int sqlite3_setlk_timeout ( sqlite3 * , int ms , int flags )
 **Форма вызова [`sqlite3_setlk_timeout`](../db.lm2#L26513):**
 
 ```lm2
-db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
+db.sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
 ```
 
 <details>
@@ -9542,7 +9542,7 @@ SQLITE_API int sqlite3_shutdown ( void )
 **Форма вызова [`sqlite3_shutdown`](../db.lm2#L28217):**
 
 ```lm2
-db\sql\sqlite3\shutdown()
+db.sql\sqlite3\shutdown()
 ```
 
 **Реализация C:** [sqlite3.c:188740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188740)
@@ -9574,7 +9574,7 @@ SQLITE_API int sqlite3_sleep ( int )
 **Форма вызова [`sqlite3_sleep`](../db.lm2#L24373):**
 
 ```lm2
-db\sql\sqlite3\sleep(input_arg1)
+db.sql\sqlite3\sleep(input_arg1)
 ```
 
 <details>
@@ -9624,7 +9624,7 @@ SQLITE_API int sqlite3_snapshot_cmp ( sqlite3_snapshot * p1 , sqlite3_snapshot *
 **Форма вызова [`sqlite3_snapshot_cmp`](../db.lm2#L28861):**
 
 ```lm2
-db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
+db.sql\sqlite3\snapshot_cmp(input_p1 input_p2)
 ```
 
 <details>
@@ -9674,7 +9674,7 @@ SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
 **Форма вызова [`sqlite3_snapshot_free`](../db.lm2#L28847):**
 
 ```lm2
-db\sql\sqlite3\snapshot_free(input_arg1)
+db.sql\sqlite3\snapshot_free(input_arg1)
 ```
 
 <a id="worked-capi_36de700cd1d32470"></a>
@@ -9684,7 +9684,7 @@ db\sql\sqlite3\snapshot_free(input_arg1)
 
 ```lm2
 if: releasePending
-    db\sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
+    db.sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
     releasePending := 0
 ```
 
@@ -9734,7 +9734,7 @@ SQLITE_API int sqlite3_snapshot_get ( sqlite3 * db , const char * zSchema , sqli
 **Форма вызова [`sqlite3_snapshot_get`](../db.lm2#L25741):**
 
 ```lm2
-db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
+db.sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
 ```
 
 <details>
@@ -9798,7 +9798,7 @@ SQLITE_API int sqlite3_snapshot_open ( sqlite3 * db , const char * zSchema , sql
 **Форма вызова [`sqlite3_snapshot_open`](../db.lm2#L25799):**
 
 ```lm2
-db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
+db.sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
 ```
 
 <details>
@@ -9852,7 +9852,7 @@ SQLITE_API int sqlite3_snapshot_recover ( sqlite3 * db , const char * zDb )
 **Форма вызова [`sqlite3_snapshot_recover`](../db.lm2#L25279):**
 
 ```lm2
-db\sql\sqlite3\snapshot_recover(input_db input_zDb)
+db.sql\sqlite3\snapshot_recover(input_db input_zDb)
 ```
 
 <details>
@@ -9931,7 +9931,7 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
 **Форма вызова [`sqlite3_soft_heap_limit`](../db.lm2#L24342):**
 
 ```lm2
-db\sql\sqlite3\soft_heap_limit(input_N)
+db.sql\sqlite3\soft_heap_limit(input_N)
 ```
 
 <details>
@@ -9972,7 +9972,7 @@ SQLITE_API sqlite3_int64 sqlite3_soft_heap_limit64 ( sqlite3_int64 N )
 **Форма вызова [`sqlite3_soft_heap_limit64`](../db.lm2#L29356):**
 
 ```lm2
-db\sql\sqlite3\soft_heap_limit64(input_N)
+db.sql\sqlite3\soft_heap_limit64(input_N)
 ```
 
 <details>
@@ -10042,7 +10042,7 @@ SQLITE_API const char * sqlite3_sourceid ( void )
 **Форма вызова [`sqlite3_sourceid`](../db.lm2#L28162):**
 
 ```lm2
-db\sql\sqlite3\sourceid()
+db.sql\sqlite3\sourceid()
 ```
 
 **Реализация C:** [sqlite3.c:271129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-271129)
@@ -10074,7 +10074,7 @@ SQLITE_API const char * sqlite3_sql ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_sql`](../db.lm2#L28978):**
 
 ```lm2
-db\sql\sqlite3\sql(input_pStmt)
+db.sql\sqlite3\sql(input_pStmt)
 ```
 
 <details>
@@ -10130,7 +10130,7 @@ SQLITE_API int sqlite3_status ( int op , int * pCurrent , int * pHighwater , int
 **Форма вызова [`sqlite3_status`](../db.lm2#L24665):**
 
 ```lm2
-db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
+db.sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
 ```
 
 <details>
@@ -10182,7 +10182,7 @@ SQLITE_API int sqlite3_status64 ( int op , sqlite3_int64 * pCurrent , sqlite3_in
 **Форма вызова [`sqlite3_status64`](../db.lm2#L24681):**
 
 ```lm2
-db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
+db.sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
 ```
 
 **Реализация C:** [sqlite3.c:25442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25442)
@@ -10214,7 +10214,7 @@ SQLITE_API int sqlite3_step ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_step`](../db.lm2#L28921):**
 
 ```lm2
-db\sql\sqlite3\step(input_arg1)
+db.sql\sqlite3\step(input_arg1)
 ```
 
 <details>
@@ -10281,7 +10281,7 @@ SQLITE_API int sqlite3_stmt_busy ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_stmt_busy`](../db.lm2#L28931):**
 
 ```lm2
-db\sql\sqlite3\stmt_busy(input_arg1)
+db.sql\sqlite3\stmt_busy(input_arg1)
 ```
 
 <details>
@@ -10327,7 +10327,7 @@ SQLITE_API int sqlite3_stmt_explain ( sqlite3_stmt * pStmt , int eMode )
 **Форма вызова [`sqlite3_stmt_explain`](../db.lm2#L27533):**
 
 ```lm2
-db\sql\sqlite3\stmt_explain(input_pStmt input_eMode)
+db.sql\sqlite3\stmt_explain(input_pStmt input_eMode)
 ```
 
 <details>
@@ -10378,7 +10378,7 @@ SQLITE_API int sqlite3_stmt_isexplain ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_stmt_isexplain`](../db.lm2#L29031):**
 
 ```lm2
-db\sql\sqlite3\stmt_isexplain(input_pStmt)
+db.sql\sqlite3\stmt_isexplain(input_pStmt)
 ```
 
 <details>
@@ -10422,7 +10422,7 @@ SQLITE_API int sqlite3_stmt_readonly ( sqlite3_stmt * pStmt )
 **Форма вызова [`sqlite3_stmt_readonly`](../db.lm2#L29041):**
 
 ```lm2
-db\sql\sqlite3\stmt_readonly(input_pStmt)
+db.sql\sqlite3\stmt_readonly(input_pStmt)
 ```
 
 <details>
@@ -10483,7 +10483,7 @@ SQLITE_API int sqlite3_stmt_scanstatus ( sqlite3_stmt * pStmt , int idx , int iS
 **Форма вызова [`sqlite3_stmt_scanstatus`](../db.lm2#L27733):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
+db.sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
 ```
 
 <details>
@@ -10532,7 +10532,7 @@ SQLITE_API void sqlite3_stmt_scanstatus_reset ( sqlite3_stmt * )
 **Форма вызова [`sqlite3_stmt_scanstatus_reset`](../db.lm2#L28957):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus_reset(input_arg1)
+db.sql\sqlite3\stmt_scanstatus_reset(input_arg1)
 ```
 
 <details>
@@ -10579,7 +10579,7 @@ SQLITE_API int sqlite3_stmt_scanstatus_v2 ( sqlite3_stmt * pStmt , int idx , int
 **Форма вызова [`sqlite3_stmt_scanstatus_v2`](../db.lm2#L27714):**
 
 ```lm2
-db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
+db.sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:95815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95815)
@@ -10613,7 +10613,7 @@ SQLITE_API int sqlite3_stmt_status ( sqlite3_stmt * , int op , int resetFlg )
 **Форма вызова [`sqlite3_stmt_status`](../db.lm2#L27698):**
 
 ```lm2
-db\sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
+db.sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
 ```
 
 <details>
@@ -10660,7 +10660,7 @@ SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
 **Форма вызова [`sqlite3_str_append`](../db.lm2#L27873):**
 
 ```lm2
-db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
+db.sql\sqlite3\str_append(input_arg1 input_zIn input_N)
 ```
 
 **Реализация C:** [sqlite3.c:34029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34029)
@@ -10691,7 +10691,7 @@ SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
 **Форма вызова [`sqlite3_str_appendall`](../db.lm2#L27858):**
 
 ```lm2
-db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
+db.sql\sqlite3\str_appendall(input_arg1 input_zIn)
 ```
 
 **Реализация C:** [sqlite3.c:34060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34060)
@@ -10723,7 +10723,7 @@ SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
 **Форма вызова [`sqlite3_str_appendchar`](../db.lm2#L27912):**
 
 ```lm2
-db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
+db.sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
 ```
 
 **Реализация C:** [sqlite3.c:33993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-33993)
@@ -10808,7 +10808,7 @@ SQLITE_API int sqlite3_str_errcode ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_errcode`](../db.lm2#L29068):**
 
 ```lm2
-db\sql\sqlite3\str_errcode(input_arg1)
+db.sql\sqlite3\str_errcode(input_arg1)
 ```
 
 <details>
@@ -10857,7 +10857,7 @@ SQLITE_API char * sqlite3_str_finish ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_finish`](../db.lm2#L29087):**
 
 ```lm2
-db\sql\sqlite3\str_finish(input_arg1)
+db.sql\sqlite3\str_finish(input_arg1)
 ```
 
 <details>
@@ -10900,7 +10900,7 @@ SQLITE_API void sqlite3_str_free ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_free`](../db.lm2#L29102):**
 
 ```lm2
-db\sql\sqlite3\str_free(input_arg1)
+db.sql\sqlite3\str_free(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:34150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34150)
@@ -10932,7 +10932,7 @@ SQLITE_API int sqlite3_str_length ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_length`](../db.lm2#L29074):**
 
 ```lm2
-db\sql\sqlite3\str_length(input_arg1)
+db.sql\sqlite3\str_length(input_arg1)
 ```
 
 <a id="worked-capi_3608b178d2c569a1"></a>
@@ -10941,7 +10941,7 @@ db\sql\sqlite3\str_length(input_arg1)
 Сравним результат `str_length` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -10975,7 +10975,7 @@ SQLITE_API sqlite3_str * sqlite3_str_new ( sqlite3 * )
 **Форма вызова [`sqlite3_str_new`](../db.lm2#L28495):**
 
 ```lm2
-db\sql\sqlite3\str_new(input_arg1)
+db.sql\sqlite3\str_new(input_arg1)
 ```
 
 <details>
@@ -11018,7 +11018,7 @@ SQLITE_API void sqlite3_str_reset ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_reset`](../db.lm2#L29107):**
 
 ```lm2
-db\sql\sqlite3\str_reset(input_arg1)
+db.sql\sqlite3\str_reset(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:34134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34134)
@@ -11049,7 +11049,7 @@ SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
 **Форма вызова [`sqlite3_str_truncate`](../db.lm2#L27898):**
 
 ```lm2
-db\sql\sqlite3\str_truncate(input_arg1 input_N)
+db.sql\sqlite3\str_truncate(input_arg1 input_N)
 ```
 
 **Реализация C:** [sqlite3.c:34117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34117)
@@ -11081,7 +11081,7 @@ SQLITE_API char * sqlite3_str_value ( sqlite3_str * )
 **Форма вызова [`sqlite3_str_value`](../db.lm2#L29093):**
 
 ```lm2
-db\sql\sqlite3\str_value(input_arg1)
+db.sql\sqlite3\str_value(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:34125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34125)
@@ -11111,7 +11111,7 @@ SQLITE_API void sqlite3_str_vappendf ( sqlite3_str * , const char * zFormat , va
 **Форма вызова [`sqlite3_str_vappendf`](../db.lm2#L27886):**
 
 ```lm2
-db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
+db.sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:32937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32937)
@@ -11144,7 +11144,7 @@ SQLITE_API int sqlite3_strglob ( const char * zGlob , const char * zStr )
 **Форма вызова [`sqlite3_strglob`](../db.lm2#L24273):**
 
 ```lm2
-db\sql\sqlite3\strglob(input_zGlob input_zStr)
+db.sql\sqlite3\strglob(input_zGlob input_zStr)
 ```
 
 <details>
@@ -11201,7 +11201,7 @@ SQLITE_API int sqlite3_stricmp ( const char * , const char * )
 **Форма вызова [`sqlite3_stricmp`](../db.lm2#L24222):**
 
 ```lm2
-db\sql\sqlite3\stricmp(input_arg1 input_arg2)
+db.sql\sqlite3\stricmp(input_arg1 input_arg2)
 ```
 
 <details>
@@ -11253,7 +11253,7 @@ SQLITE_API int sqlite3_strlike ( const char * zGlob , const char * zStr , unsign
 **Форма вызова [`sqlite3_strlike`](../db.lm2#L24468):**
 
 ```lm2
-db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
+db.sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
 ```
 
 <details>
@@ -11315,7 +11315,7 @@ SQLITE_API int sqlite3_strnicmp ( const char * , const char * , int )
 **Форма вызова [`sqlite3_strnicmp`](../db.lm2#L24454):**
 
 ```lm2
-db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:37277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37277)
@@ -11347,7 +11347,7 @@ SQLITE_API int sqlite3_system_errno ( sqlite3 * )
 **Форма вызова [`sqlite3_system_errno`](../db.lm2#L28449):**
 
 ```lm2
-db\sql\sqlite3\system_errno(input_arg1)
+db.sql\sqlite3\system_errno(input_arg1)
 ```
 
 <details>
@@ -11396,7 +11396,7 @@ SQLITE_API int sqlite3_table_column_metadata ( sqlite3 * db , const char * zDbNa
 **Форма вызова [`sqlite3_table_column_metadata`](../db.lm2#L25315):**
 
 ```lm2
-db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
+db.sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
 ```
 
 <details>
@@ -11499,7 +11499,7 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_thread_cleanup ( void )
 **Форма вызова [`sqlite3_thread_cleanup`](../db.lm2#L28255):**
 
 ```lm2
-db\sql\sqlite3\thread_cleanup()
+db.sql\sqlite3\thread_cleanup()
 ```
 
 **Реализация C:** [sqlite3.c:192423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192423)
@@ -11529,7 +11529,7 @@ SQLITE_API int sqlite3_threadsafe ( void )
 **Форма вызова [`sqlite3_threadsafe`](../db.lm2#L28226):**
 
 ```lm2
-db\sql\sqlite3\threadsafe()
+db.sql\sqlite3\threadsafe()
 ```
 
 <details>
@@ -11584,7 +11584,7 @@ SQLITE_API int sqlite3_total_changes ( sqlite3 * )
 **Форма вызова [`sqlite3_total_changes`](../db.lm2#L28459):**
 
 ```lm2
-db\sql\sqlite3\total_changes(input_arg1)
+db.sql\sqlite3\total_changes(input_arg1)
 ```
 
 <details>
@@ -11639,7 +11639,7 @@ SQLITE_API sqlite3_int64 sqlite3_total_changes64 ( sqlite3 * )
 **Форма вызова [`sqlite3_total_changes64`](../db.lm2#L28523):**
 
 ```lm2
-db\sql\sqlite3\total_changes64(input_arg1)
+db.sql\sqlite3\total_changes64(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:189537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189537)
@@ -11673,7 +11673,7 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_trace ( sqlite3 * , void ( * xTrace 
 **Форма вызова [`sqlite3_trace`](../db.lm2#L27130):**
 
 ```lm2
-db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
+db.sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
 ```
 
 <details>
@@ -11732,7 +11732,7 @@ SQLITE_API int sqlite3_trace_v2 ( sqlite3 * , unsigned uMask , int ( * xCallback
 **Форма вызова [`sqlite3_trace_v2`](../db.lm2#L27932):**
 
 ```lm2
-db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
+db.sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
 ```
 
 <details>
@@ -11782,7 +11782,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_transfer_bindings ( sqlite3_stmt * , sq
 **Форма вызова [`sqlite3_transfer_bindings`](../db.lm2#L28878):**
 
 ```lm2
-db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
+db.sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:95344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95344)
@@ -11815,7 +11815,7 @@ SQLITE_API int sqlite3_txn_state ( sqlite3 * , const char * zSchema )
 **Форма вызова [`sqlite3_txn_state`](../db.lm2#L25232):**
 
 ```lm2
-db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
+db.sql\sqlite3\txn_state(input_arg1 input_zSchema)
 ```
 
 <details>
@@ -11867,7 +11867,7 @@ SQLITE_API int sqlite3_unlock_notify ( sqlite3 * pBlocked , void ( * xNotify ) (
 **Форма вызова [`sqlite3_unlock_notify`](../db.lm2#L27148):**
 
 ```lm2
-db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
+db.sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
 ```
 
 <details>
@@ -11946,7 +11946,7 @@ SQLITE_API void * sqlite3_update_hook ( sqlite3 * , void ( * ) ( void * , int , 
 **Форма вызова [`sqlite3_update_hook`](../db.lm2#L27168):**
 
 ```lm2
-db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -12005,7 +12005,7 @@ SQLITE_API int sqlite3_uri_boolean ( sqlite3_filename z , const char * zParam , 
 **Форма вызова [`sqlite3_uri_boolean`](../db.lm2#L28018):**
 
 ```lm2
-db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
+db.sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 ```
 
 **Реализация C:** [sqlite3.c:193320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193320)
@@ -12037,7 +12037,7 @@ SQLITE_API sqlite3_int64 sqlite3_uri_int64 ( sqlite3_filename , const char * , s
 **Форма вызова [`sqlite3_uri_int64`](../db.lm2#L28034):**
 
 ```lm2
-db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sqlite3.c:193329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193329)
@@ -12068,7 +12068,7 @@ SQLITE_API const char * sqlite3_uri_key ( sqlite3_filename z , int N )
 **Форма вызова [`sqlite3_uri_key`](../db.lm2#L28047):**
 
 ```lm2
-db\sql\sqlite3\uri_key(input_z input_N)
+db.sql\sqlite3\uri_key(input_z input_N)
 ```
 
 **Реализация C:** [sqlite3.c:193306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193306)
@@ -12101,7 +12101,7 @@ SQLITE_API const char * sqlite3_uri_parameter ( sqlite3_filename z , const char 
 **Форма вызова [`sqlite3_uri_parameter`](../db.lm2#L28003):**
 
 ```lm2
-db\sql\sqlite3\uri_parameter(input_z input_zParam)
+db.sql\sqlite3\uri_parameter(input_z input_zParam)
 ```
 
 <details>
@@ -12164,7 +12164,7 @@ SQLITE_API void * sqlite3_user_data ( sqlite3_context * )
 **Форма вызова [`sqlite3_user_data`](../db.lm2#L28678):**
 
 ```lm2
-db\sql\sqlite3\user_data(input_arg1)
+db.sql\sqlite3\user_data(input_arg1)
 ```
 
 <details>
@@ -12210,7 +12210,7 @@ SQLITE_API const void * sqlite3_value_blob ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_blob`](../db.lm2#L29132):**
 
 ```lm2
-db\sql\sqlite3\value_blob(input_arg1)
+db.sql\sqlite3\value_blob(input_arg1)
 ```
 
 <details>
@@ -12285,7 +12285,7 @@ SQLITE_API int sqlite3_value_bytes ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_bytes`](../db.lm2#L29170):**
 
 ```lm2
-db\sql\sqlite3\value_bytes(input_arg1)
+db.sql\sqlite3\value_bytes(input_arg1)
 ```
 
 <a id="worked-capi_0c830145bc50ce2a"></a>
@@ -12295,7 +12295,7 @@ db\sql\sqlite3\value_bytes(input_arg1)
 
 ```lm2
 int:
-    measured := db\sql\sqlite3\value_bytes(inputSqlite3Value1)
+    measured := db.sql\sqlite3\value_bytes(inputSqlite3Value1)
     atLeast16 := measured >= 16
 ```
 
@@ -12328,7 +12328,7 @@ SQLITE_API int sqlite3_value_bytes16 ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_bytes16`](../db.lm2#L29176):**
 
 ```lm2
-db\sql\sqlite3\value_bytes16(input_arg1)
+db.sql\sqlite3\value_bytes16(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93448)
@@ -12358,7 +12358,7 @@ SQLITE_API double sqlite3_value_double ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_double`](../db.lm2#L29160):**
 
 ```lm2
-db\sql\sqlite3\value_double(input_arg1)
+db.sql\sqlite3\value_double(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93451)
@@ -12390,7 +12390,7 @@ SQLITE_API sqlite3_value * sqlite3_value_dup ( const sqlite3_value * )
 **Форма вызова [`sqlite3_value_dup`](../db.lm2#L28289):**
 
 ```lm2
-db\sql\sqlite3\value_dup(input_arg1)
+db.sql\sqlite3\value_dup(input_arg1)
 ```
 
 <details>
@@ -12435,7 +12435,7 @@ SQLITE_API int sqlite3_value_encoding ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_encoding`](../db.lm2#L29186):**
 
 ```lm2
-db\sql\sqlite3\value_encoding(input_arg1)
+db.sql\sqlite3\value_encoding(input_arg1)
 ```
 
 <details>
@@ -12476,7 +12476,7 @@ SQLITE_API void sqlite3_value_free ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_free`](../db.lm2#L29257):**
 
 ```lm2
-db\sql\sqlite3\value_free(input_arg1)
+db.sql\sqlite3\value_free(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93621)
@@ -12508,7 +12508,7 @@ SQLITE_API int sqlite3_value_frombind ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_frombind`](../db.lm2#L29193):**
 
 ```lm2
-db\sql\sqlite3\value_frombind(input_arg1)
+db.sql\sqlite3\value_frombind(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93589)
@@ -12538,7 +12538,7 @@ SQLITE_API int sqlite3_value_int ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_int`](../db.lm2#L29199):**
 
 ```lm2
-db\sql\sqlite3\value_int(input_arg1)
+db.sql\sqlite3\value_int(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93454)
@@ -12568,7 +12568,7 @@ SQLITE_API sqlite3_int64 sqlite3_value_int64 ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_int64`](../db.lm2#L29233):**
 
 ```lm2
-db\sql\sqlite3\value_int64(input_arg1)
+db.sql\sqlite3\value_int64(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93457)
@@ -12600,7 +12600,7 @@ SQLITE_API int sqlite3_value_nochange ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_nochange`](../db.lm2#L29206):**
 
 ```lm2
-db\sql\sqlite3\value_nochange(input_arg1)
+db.sql\sqlite3\value_nochange(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93584)
@@ -12632,7 +12632,7 @@ SQLITE_API int sqlite3_value_numeric_type ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_numeric_type`](../db.lm2#L29215):**
 
 ```lm2
-db\sql\sqlite3\value_numeric_type(input_arg1)
+db.sql\sqlite3\value_numeric_type(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:96712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-96712)
@@ -12663,7 +12663,7 @@ SQLITE_API void * sqlite3_value_pointer ( sqlite3_value * , const char * )
 **Форма вызова [`sqlite3_value_pointer`](../db.lm2#L27945):**
 
 ```lm2
-db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
+db.sql\sqlite3\value_pointer(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:93464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93464)
@@ -12695,7 +12695,7 @@ SQLITE_API unsigned int sqlite3_value_subtype ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_subtype`](../db.lm2#L29247):**
 
 ```lm2
-db\sql\sqlite3\value_subtype(input_arg1)
+db.sql\sqlite3\value_subtype(input_arg1)
 ```
 
 <details>
@@ -12736,7 +12736,7 @@ SQLITE_API const unsigned char * sqlite3_value_text ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_text`](../db.lm2#L29118):**
 
 ```lm2
-db\sql\sqlite3\value_text(input_arg1)
+db.sql\sqlite3\value_text(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93477)
@@ -12766,7 +12766,7 @@ SQLITE_API const void * sqlite3_value_text16 ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_text16`](../db.lm2#L29138):**
 
 ```lm2
-db\sql\sqlite3\value_text16(input_arg1)
+db.sql\sqlite3\value_text16(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93481)
@@ -12796,7 +12796,7 @@ SQLITE_API const void * sqlite3_value_text16be ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_text16be`](../db.lm2#L29144):**
 
 ```lm2
-db\sql\sqlite3\value_text16be(input_arg1)
+db.sql\sqlite3\value_text16be(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93484)
@@ -12826,7 +12826,7 @@ SQLITE_API const void * sqlite3_value_text16le ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_text16le`](../db.lm2#L29150):**
 
 ```lm2
-db\sql\sqlite3\value_text16le(input_arg1)
+db.sql\sqlite3\value_text16le(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93487)
@@ -12858,7 +12858,7 @@ SQLITE_API int sqlite3_value_type ( sqlite3_value * )
 **Форма вызова [`sqlite3_value_type`](../db.lm2#L29223):**
 
 ```lm2
-db\sql\sqlite3\value_type(input_arg1)
+db.sql\sqlite3\value_type(input_arg1)
 ```
 
 **Реализация C:** [sqlite3.c:93495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93495)
@@ -12890,7 +12890,7 @@ SQLITE_API sqlite3_vfs * sqlite3_vfs_find ( const char * zVfsName )
 **Форма вызова [`sqlite3_vfs_find`](../db.lm2#L24308):**
 
 ```lm2
-db\sql\sqlite3\vfs_find(input_zVfsName)
+db.sql\sqlite3\vfs_find(input_zVfsName)
 ```
 
 <details>
@@ -12941,7 +12941,7 @@ SQLITE_API int sqlite3_vfs_register ( sqlite3_vfs * , int makeDflt )
 **Форма вызова [`sqlite3_vfs_register`](../db.lm2#L27986):**
 
 ```lm2
-db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
+db.sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 ```
 
 **Реализация C:** [sqlite3.c:28073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28073)
@@ -12973,7 +12973,7 @@ SQLITE_API int sqlite3_vfs_unregister ( sqlite3_vfs * )
 **Форма вызова [`sqlite3_vfs_unregister`](../db.lm2#L29268):**
 
 ```lm2
-db\sql\sqlite3\vfs_unregister(input_arg1)
+db.sql\sqlite3\vfs_unregister(input_arg1)
 ```
 
 <a id="worked-capi_8d4407d8b68419b8"></a>
@@ -12983,7 +12983,7 @@ db\sql\sqlite3\vfs_unregister(input_arg1)
 
 ```lm2
 int:
-    observed := db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
+    observed := db.sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
     matches := observed = expected
 ```
 
@@ -13019,7 +13019,7 @@ SQLITE_API char * sqlite3_vmprintf ( const char * , va_list )
 **Форма вызова [`sqlite3_vmprintf`](../db.lm2#L24526):**
 
 ```lm2
-db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
+db.sql\sqlite3\vmprintf(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [sqlite3.c:34230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34230)
@@ -13054,7 +13054,7 @@ SQLITE_API char * sqlite3_vsnprintf ( int , char * , const char * , va_list )
 **Форма вызова [`sqlite3_vsnprintf`](../db.lm2#L24646):**
 
 ```lm2
-db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -13098,7 +13098,7 @@ SQLITE_API const char * sqlite3_vtab_collation ( sqlite3_index_info * , int )
 **Форма вызова [`sqlite3_vtab_collation`](../db.lm2#L26344):**
 
 ```lm2
-db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
+db.sql\sqlite3\vtab_collation(input_arg1 input_arg2)
 ```
 
 <details>
@@ -13208,7 +13208,7 @@ SQLITE_API int sqlite3_vtab_distinct ( sqlite3_index_info * )
 **Форма вызова [`sqlite3_vtab_distinct`](../db.lm2#L28729):**
 
 ```lm2
-db\sql\sqlite3\vtab_distinct(input_arg1)
+db.sql\sqlite3\vtab_distinct(input_arg1)
 ```
 
 <details>
@@ -13272,7 +13272,7 @@ SQLITE_API int sqlite3_vtab_in ( sqlite3_index_info * , int iCons , int bHandle 
 **Форма вызова [`sqlite3_vtab_in`](../db.lm2#L26362):**
 
 ```lm2
-db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
+db.sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
 ```
 
 <details>
@@ -13336,7 +13336,7 @@ SQLITE_API int sqlite3_vtab_in_first ( sqlite3_value * pVal , sqlite3_value * * 
 **Форма вызова [`sqlite3_vtab_in_first`](../db.lm2#L27962):**
 
 ```lm2
-db\sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
+db.sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
 ```
 
 <details>
@@ -13391,7 +13391,7 @@ SQLITE_API int sqlite3_vtab_in_next ( sqlite3_value * pVal , sqlite3_value * * p
 **Форма вызова [`sqlite3_vtab_in_next`](../db.lm2#L27972):**
 
 ```lm2
-db\sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
+db.sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
 ```
 
 **Реализация C:** [sqlite3.c:94406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94406)
@@ -13423,7 +13423,7 @@ SQLITE_API int sqlite3_vtab_nochange ( sqlite3_context * )
 **Форма вызова [`sqlite3_vtab_nochange`](../db.lm2#L28664):**
 
 ```lm2
-db\sql\sqlite3\vtab_nochange(input_arg1)
+db.sql\sqlite3\vtab_nochange(input_arg1)
 ```
 
 <details>
@@ -13481,7 +13481,7 @@ SQLITE_API int sqlite3_vtab_on_conflict ( sqlite3 * )
 **Форма вызова [`sqlite3_vtab_on_conflict`](../db.lm2#L28468):**
 
 ```lm2
-db\sql\sqlite3\vtab_on_conflict(input_arg1)
+db.sql\sqlite3\vtab_on_conflict(input_arg1)
 ```
 
 <details>
@@ -13530,7 +13530,7 @@ SQLITE_API int sqlite3_vtab_rhs_value ( sqlite3_index_info * , int , sqlite3_val
 **Форма вызова [`sqlite3_vtab_rhs_value`](../db.lm2#L26379):**
 
 ```lm2
-db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
+db.sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
 ```
 
 <details>
@@ -13584,7 +13584,7 @@ SQLITE_API int sqlite3_wal_autocheckpoint ( sqlite3 * db , int N )
 **Форма вызова [`sqlite3_wal_autocheckpoint`](../db.lm2#L26444):**
 
 ```lm2
-db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
+db.sql\sqlite3\wal_autocheckpoint(input_db input_N)
 ```
 
 <details>
@@ -13646,7 +13646,7 @@ SQLITE_API int sqlite3_wal_checkpoint ( sqlite3 * db , const char * zDb )
 **Форма вызова [`sqlite3_wal_checkpoint`](../db.lm2#L25290):**
 
 ```lm2
-db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
+db.sql\sqlite3\wal_checkpoint(input_db input_zDb)
 ```
 
 <details>
@@ -13699,7 +13699,7 @@ SQLITE_API int sqlite3_wal_checkpoint_v2 ( sqlite3 * db , const char * zDb , int
 **Форма вызова [`sqlite3_wal_checkpoint_v2`](../db.lm2#L25562):**
 
 ```lm2
-db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
+db.sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
 ```
 
 <details>
@@ -13780,7 +13780,7 @@ SQLITE_API void * sqlite3_wal_hook ( sqlite3 * , int ( * ) ( void * , sqlite3 * 
 **Форма вызова [`sqlite3_wal_hook`](../db.lm2#L27187):**
 
 ```lm2
-db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -13838,7 +13838,7 @@ SQLITE_API int sqlite3_win32_set_directory ( unsigned long type , void * zValue 
 **Форма вызова [`sqlite3_win32_set_directory`](../db.lm2#L28145):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory(input_type input_zValue)
+db.sql\sqlite3\win32_set_directory(input_type input_zValue)
 ```
 
 <details>
@@ -13882,7 +13882,7 @@ SQLITE_API int sqlite3_win32_set_directory16 ( unsigned long type , const void *
 **Форма вызова [`sqlite3_win32_set_directory16`](../db.lm2#L28129):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
+db.sql\sqlite3\win32_set_directory16(input_type input_zValue)
 ```
 
 **Реализация C:** [sqlite3.c:50647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50647)
@@ -13913,7 +13913,7 @@ SQLITE_API int sqlite3_win32_set_directory8 ( unsigned long type , const char * 
 **Форма вызова [`sqlite3_win32_set_directory8`](../db.lm2#L28117):**
 
 ```lm2
-db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
+db.sql\sqlite3\win32_set_directory8(input_type input_zValue)
 ```
 
 **Реализация C:** [sqlite3.c:50603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50603)
@@ -13947,7 +13947,7 @@ SQLITE_API int sqlite3changegroup_add ( sqlite3_changegroup * , int nData , void
 **Форма вызова [`sqlite3changegroup_add`](../db.lm2#L24988):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
+db.sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
 ```
 
 <details>
@@ -14006,7 +14006,7 @@ SQLITE_API int sqlite3changegroup_add_change ( sqlite3_changegroup * , sqlite3_c
 **Форма вызова [`sqlite3changegroup_add_change`](../db.lm2#L25040):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
+db.sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
 ```
 
 <details>
@@ -14055,7 +14055,7 @@ SQLITE_API int sqlite3changegroup_add_strm ( sqlite3_changegroup * , int ( * xIn
 **Форма вызова [`sqlite3changegroup_add_strm`](../db.lm2#L25075):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
+db.sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
 ```
 
 **Реализация C:** [sqlite3.c:241917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241917)
@@ -14091,7 +14091,7 @@ SQLITE_API int sqlite3changegroup_change_begin ( sqlite3_changegroup * , int eOp
 **Форма вызова [`sqlite3changegroup_change_begin`](../db.lm2#L24862):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
+db.sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
 ```
 
 <details>
@@ -14152,7 +14152,7 @@ SQLITE_API int sqlite3changegroup_change_blob ( sqlite3_changegroup * , int , in
 **Форма вызова [`sqlite3changegroup_change_blob`](../db.lm2#L24918):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
+db.sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
 ```
 
 <details>
@@ -14198,7 +14198,7 @@ SQLITE_API int sqlite3changegroup_change_double ( sqlite3_changegroup * , int , 
 **Форма вызова [`sqlite3changegroup_change_double`](../db.lm2#L24936):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
+db.sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -14243,7 +14243,7 @@ SQLITE_API int sqlite3changegroup_change_finish ( sqlite3_changegroup * , int bD
 **Форма вызова [`sqlite3changegroup_change_finish`](../db.lm2#L25006):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
+db.sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
 ```
 
 <details>
@@ -14309,7 +14309,7 @@ SQLITE_API int sqlite3changegroup_change_int64 ( sqlite3_changegroup * , int bNe
 **Форма вызова [`sqlite3changegroup_change_int64`](../db.lm2#L24955):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
+db.sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
 ```
 
 <details>
@@ -14362,7 +14362,7 @@ SQLITE_API int sqlite3changegroup_change_null ( sqlite3_changegroup * , int , in
 **Форма вызова [`sqlite3changegroup_change_null`](../db.lm2#L24878):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
+db.sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -14409,7 +14409,7 @@ SQLITE_API int sqlite3changegroup_change_text ( sqlite3_changegroup * , int , in
 **Форма вызова [`sqlite3changegroup_change_text`](../db.lm2#L24898):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
+db.sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
 ```
 
 <details>
@@ -14454,7 +14454,7 @@ SQLITE_API int sqlite3changegroup_config ( sqlite3_changegroup * , int , void * 
 **Форма вызова [`sqlite3changegroup_config`](../db.lm2#L24971):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
+db.sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
 ```
 
 <details>
@@ -14495,7 +14495,7 @@ SQLITE_API void sqlite3changegroup_delete ( sqlite3_changegroup * )
 **Форма вызова [`sqlite3changegroup_delete`](../db.lm2#L28617):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
+db.sql\sqlite3\sqlite3changegroup_delete(input_arg1)
 ```
 
 <a id="worked-capi_437514c827c5037a"></a>
@@ -14505,7 +14505,7 @@ db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
 
 ```lm2
 if: releasePending
-    db\sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
+    db.sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
     releasePending := 0
 ```
 
@@ -14549,7 +14549,7 @@ SQLITE_API int sqlite3changegroup_new ( sqlite3_changegroup * * pp )
 **Форма вызова [`sqlite3changegroup_new`](../db.lm2#L28312):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_new(input_pp)
+db.sql\sqlite3\sqlite3changegroup_new(input_pp)
 ```
 
 <details>
@@ -14610,7 +14610,7 @@ SQLITE_API int sqlite3changegroup_output ( sqlite3_changegroup * , int * pnData 
 **Форма вызова [`sqlite3changegroup_output`](../db.lm2#L25024):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
+db.sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
 ```
 
 <details>
@@ -14660,7 +14660,7 @@ SQLITE_API int sqlite3changegroup_output_strm ( sqlite3_changegroup * , int ( * 
 **Форма вызова [`sqlite3changegroup_output_strm`](../db.lm2#L25091):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:241936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241936)
@@ -14694,7 +14694,7 @@ SQLITE_API int sqlite3changegroup_schema ( sqlite3_changegroup * , sqlite3 * , c
 **Форма вызова [`sqlite3changegroup_schema`](../db.lm2#L25059):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
+db.sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
 ```
 
 <details>
@@ -14750,7 +14750,7 @@ SQLITE_API int sqlite3changeset_apply ( sqlite3 * db , int nChangeset , void * p
 **Форма вызова [`sqlite3changeset_apply`](../db.lm2#L26595):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
+db.sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
 ```
 
 <details>
@@ -14856,7 +14856,7 @@ SQLITE_API int sqlite3changeset_apply_strm ( sqlite3 * db , int ( * xInput ) ( v
 **Форма вызова [`sqlite3changeset_apply_strm`](../db.lm2#L27212):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
+db.sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
 ```
 
 <details>
@@ -14933,7 +14933,7 @@ SQLITE_API int sqlite3changeset_apply_v2 ( sqlite3 * db , int nChangeset , void 
 **Форма вызова [`sqlite3changeset_apply_v2`](../db.lm2#L26541):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
+db.sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:241034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241034)
@@ -14971,7 +14971,7 @@ SQLITE_API int sqlite3changeset_apply_v2_strm ( sqlite3 * db , int ( * xInput ) 
 **Форма вызова [`sqlite3changeset_apply_v2_strm`](../db.lm2#L27240):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
+db.sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:241141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241141)
@@ -15009,7 +15009,7 @@ SQLITE_API int sqlite3changeset_apply_v3 ( sqlite3 * db , int nChangeset , void 
 **Форма вызова [`sqlite3changeset_apply_v3`](../db.lm2#L26569):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
+db.sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:241062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241062)
@@ -15047,7 +15047,7 @@ SQLITE_API int sqlite3changeset_apply_v3_strm ( sqlite3 * db , int ( * xInput ) 
 **Форма вызова [`sqlite3changeset_apply_v3_strm`](../db.lm2#L27268):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
+db.sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:241118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241118)
@@ -15084,7 +15084,7 @@ SQLITE_API int sqlite3changeset_concat ( int nA , void * pA , int nB , void * pB
 **Форма вызова [`sqlite3changeset_concat`](../db.lm2#L24626):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
+db.sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
 ```
 
 <details>
@@ -15140,7 +15140,7 @@ SQLITE_API int sqlite3changeset_concat_strm ( int ( * xInputA ) ( void * pIn , v
 **Форма вызова [`sqlite3changeset_concat_strm`](../db.lm2#L28086):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:241994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241994)
@@ -15174,7 +15174,7 @@ SQLITE_API int sqlite3changeset_conflict ( sqlite3_changeset_iter * pIter , int 
 **Форма вызова [`sqlite3changeset_conflict`](../db.lm2#L25129):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
+db.sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
 ```
 
 <details>
@@ -15221,7 +15221,7 @@ SQLITE_API int sqlite3changeset_finalize ( sqlite3_changeset_iter * pIter )
 **Форма вызова [`sqlite3changeset_finalize`](../db.lm2#L28631):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
+db.sql\sqlite3\sqlite3changeset_finalize(input_pIter)
 ```
 
 <details>
@@ -15274,7 +15274,7 @@ SQLITE_API int sqlite3changeset_fk_conflicts ( sqlite3_changeset_iter * pIter , 
 **Форма вызова [`sqlite3changeset_fk_conflicts`](../db.lm2#L25167):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
+db.sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
 ```
 
 <details>
@@ -15320,7 +15320,7 @@ SQLITE_API int sqlite3changeset_invert ( int nIn , const void * pIn , int * pnOu
 **Форма вызова [`sqlite3changeset_invert`](../db.lm2#L24573):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
+db.sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
 ```
 
 <details>
@@ -15376,7 +15376,7 @@ SQLITE_API int sqlite3changeset_invert_strm ( int ( * xInput ) ( void * pIn , vo
 **Форма вызова [`sqlite3changeset_invert_strm`](../db.lm2#L28105):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:239408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239408)
@@ -15410,7 +15410,7 @@ SQLITE_API int sqlite3changeset_new ( sqlite3_changeset_iter * pIter , int iVal 
 **Форма вызова [`sqlite3changeset_new`](../db.lm2#L25140):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
+db.sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
 ```
 
 <details>
@@ -15457,7 +15457,7 @@ SQLITE_API int sqlite3changeset_next ( sqlite3_changeset_iter * pIter )
 **Форма вызова [`sqlite3changeset_next`](../db.lm2#L28640):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_next(input_pIter)
+db.sql\sqlite3\sqlite3changeset_next(input_pIter)
 ```
 
 <details>
@@ -15511,7 +15511,7 @@ SQLITE_API int sqlite3changeset_old ( sqlite3_changeset_iter * pIter , int iVal 
 **Форма вызова [`sqlite3changeset_old`](../db.lm2#L25151):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
+db.sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
 ```
 
 <details>
@@ -15562,7 +15562,7 @@ SQLITE_API int sqlite3changeset_op ( sqlite3_changeset_iter * pIter , const char
 **Форма вызова [`sqlite3changeset_op`](../db.lm2#L25111):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
+db.sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
 ```
 
 <details>
@@ -15617,7 +15617,7 @@ SQLITE_API int sqlite3changeset_pk ( sqlite3_changeset_iter * pIter , unsigned c
 **Форма вызова [`sqlite3changeset_pk`](../db.lm2#L25184):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
+db.sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
 ```
 
 <details>
@@ -15669,7 +15669,7 @@ SQLITE_API int sqlite3changeset_start ( sqlite3_changeset_iter * * pp , int nCha
 **Форма вызова [`sqlite3changeset_start`](../db.lm2#L24725):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
+db.sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
 ```
 
 <details>
@@ -15725,7 +15725,7 @@ SQLITE_API int sqlite3changeset_start_strm ( sqlite3_changeset_iter * * pp , int
 **Форма вызова [`sqlite3changeset_start_strm`](../db.lm2#L24756):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
+db.sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
 ```
 
 **Реализация C:** [sqlite3.c:238508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238508)
@@ -15758,7 +15758,7 @@ SQLITE_API int sqlite3changeset_start_v2 ( sqlite3_changeset_iter * * pp , int n
 **Форма вызова [`sqlite3changeset_start_v2`](../db.lm2#L24741):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
+db.sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:238495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238495)
@@ -15791,7 +15791,7 @@ SQLITE_API int sqlite3changeset_start_v2_strm ( sqlite3_changeset_iter * * pp , 
 **Форма вызова [`sqlite3changeset_start_v2_strm`](../db.lm2#L24773):**
 
 ```lm2
-db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
+db.sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
 ```
 
 **Реализация C:** [sqlite3.c:238515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238515)
@@ -15825,7 +15825,7 @@ SQLITE_API int sqlite3rebaser_configure ( sqlite3_rebaser * , int nRebase , cons
 **Форма вызова [`sqlite3rebaser_configure`](../db.lm2#L26699):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
+db.sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
 ```
 
 <details>
@@ -15868,7 +15868,7 @@ SQLITE_API int sqlite3rebaser_create ( sqlite3_rebaser * * ppNew )
 **Форма вызова [`sqlite3rebaser_create`](../db.lm2#L28325):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
+db.sql\sqlite3\sqlite3rebaser_create(input_ppNew)
 ```
 
 <details>
@@ -15909,7 +15909,7 @@ SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
 **Форма вызова [`sqlite3rebaser_delete`](../db.lm2#L28790):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_delete(input_p)
+db.sql\sqlite3\sqlite3rebaser_delete(input_p)
 ```
 
 <details>
@@ -15956,7 +15956,7 @@ SQLITE_API int sqlite3rebaser_rebase ( sqlite3_rebaser * , int nIn , const void 
 **Форма вызова [`sqlite3rebaser_rebase`](../db.lm2#L26722):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
+db.sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
 ```
 
 <details>
@@ -16003,7 +16003,7 @@ SQLITE_API int sqlite3rebaser_rebase_strm ( sqlite3_rebaser * pRebaser , int ( *
 **Форма вызова [`sqlite3rebaser_rebase_strm`](../db.lm2#L26744):**
 
 ```lm2
-db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:242339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242339)
@@ -16036,7 +16036,7 @@ SQLITE_API int sqlite3session_attach ( sqlite3_session * pSession , const char *
 **Форма вызова [`sqlite3session_attach`](../db.lm2#L26815):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
+db.sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
 ```
 
 <details>
@@ -16101,7 +16101,7 @@ SQLITE_API int sqlite3session_changeset ( sqlite3_session * pSession , int * pnC
 **Форма вызова [`sqlite3session_changeset`](../db.lm2#L26899):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
+db.sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
 ```
 
 <details>
@@ -16172,7 +16172,7 @@ SQLITE_API sqlite3_int64 sqlite3session_changeset_size ( sqlite3_session * pSess
 **Форма вызова [`sqlite3session_changeset_size`](../db.lm2#L28816):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
+db.sql\sqlite3\sqlite3session_changeset_size(input_pSession)
 ```
 
 <a id="worked-capi_a1d51bebcc7916a6"></a>
@@ -16182,10 +16182,10 @@ db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
 
 ```lm2
 ReadSqlite3sessionChangesetSize:
-    pSession :@db\sql\sqlite3\sqlite3_session
-    return: db\sql\sqlite3\sqlite3_int64
+    pSession :@db.sql\sqlite3\sqlite3_session
+    return: db.sql\sqlite3\sqlite3_int64
     run:
-        return: db\sql\sqlite3\sqlite3session_changeset_size(pSession)
+        return: db.sql\sqlite3\sqlite3session_changeset_size(pSession)
 ```
 
 При вызове `run` получим значение типа `sqlite3_int64`. Его можно передать следующему методу с таким же типом входа.
@@ -16234,7 +16234,7 @@ SQLITE_API int sqlite3session_changeset_strm ( sqlite3_session * pSession , int 
 **Форма вызова [`sqlite3session_changeset_strm`](../db.lm2#L26932):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:238312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238312)
@@ -16267,7 +16267,7 @@ SQLITE_API int sqlite3session_config ( int op , void * pArg )
 **Форма вызова [`sqlite3session_config`](../db.lm2#L24603):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
+db.sql\sqlite3\sqlite3session_config(input_op input_pArg)
 ```
 
 <details>
@@ -16322,7 +16322,7 @@ SQLITE_API int sqlite3session_create ( sqlite3 * db , const char * zDb , sqlite3
 **Форма вызова [`sqlite3session_create`](../db.lm2#L25722):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
+db.sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
 ```
 
 <details>
@@ -16369,7 +16369,7 @@ SQLITE_API void sqlite3session_delete ( sqlite3_session * pSession )
 **Форма вызова [`sqlite3session_delete`](../db.lm2#L28835):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_delete(input_pSession)
+db.sql\sqlite3\sqlite3session_delete(input_pSession)
 ```
 
 <details>
@@ -16417,7 +16417,7 @@ SQLITE_API int sqlite3session_diff ( sqlite3_session * pSession , const char * z
 **Форма вызова [`sqlite3session_diff`](../db.lm2#L26834):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
+db.sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
 ```
 
 <details>
@@ -16481,7 +16481,7 @@ SQLITE_API int sqlite3session_enable ( sqlite3_session * pSession , int bEnable 
 **Форма вызова [`sqlite3session_enable`](../db.lm2#L26849):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
+db.sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
 ```
 
 <details>
@@ -16529,7 +16529,7 @@ SQLITE_API int sqlite3session_indirect ( sqlite3_session * pSession , int bIndir
 **Форма вызова [`sqlite3session_indirect`](../db.lm2#L26864):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
+db.sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
 ```
 
 <details>
@@ -16581,7 +16581,7 @@ SQLITE_API int sqlite3session_isempty ( sqlite3_session * pSession )
 **Форма вызова [`sqlite3session_isempty`](../db.lm2#L28803):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_isempty(input_pSession)
+db.sql\sqlite3\sqlite3session_isempty(input_pSession)
 ```
 
 <details>
@@ -16627,7 +16627,7 @@ SQLITE_API sqlite3_int64 sqlite3session_memory_used ( sqlite3_session * pSession
 **Форма вызова [`sqlite3session_memory_used`](../db.lm2#L28823):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
+db.sql\sqlite3\sqlite3session_memory_used(input_pSession)
 ```
 
 <details>
@@ -16672,7 +16672,7 @@ SQLITE_API int sqlite3session_object_config ( sqlite3_session * , int op , void 
 **Форма вызова [`sqlite3session_object_config`](../db.lm2#L26881):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
+db.sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
 ```
 
 <details>
@@ -16717,7 +16717,7 @@ SQLITE_API int sqlite3session_patchset ( sqlite3_session * pSession , int * pnPa
 **Форма вызова [`sqlite3session_patchset`](../db.lm2#L26916):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
+db.sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
 ```
 
 <details>
@@ -16769,7 +16769,7 @@ SQLITE_API int sqlite3session_patchset_strm ( sqlite3_session * pSession , int (
 **Форма вызова [`sqlite3session_patchset_strm`](../db.lm2#L26948):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
+db.sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
 ```
 
 **Реализация C:** [sqlite3.c:238324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238324)
@@ -16801,7 +16801,7 @@ SQLITE_API void sqlite3session_table_filter ( sqlite3_session * pSession , int (
 **Форма вызова [`sqlite3session_table_filter`](../db.lm2#L26966):**
 
 ```lm2
-db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
+db.sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
 ```
 
 <details>

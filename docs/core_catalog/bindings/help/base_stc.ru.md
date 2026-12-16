@@ -9,10 +9,10 @@
 
 ```lm2
 MatchSlots:
-    const: expression :@seq\stc\cregex
+    const: expression :@seq.stc\cregex
     return: int
     run:
-        captures :int seq\stc\cregex_captures(expression)
+        captures :int seq.stc\cregex_captures(expression)
         return: captures + 1
 ```
 
@@ -58,7 +58,7 @@ _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
 **Форма вызова [`GetSystemTimeAsFileTime`](../seq.lm2#L6973):**
 
 ```lm2
-seq\stc\GetSystemTimeAsFileTime(input_arg1)
+seq.stc\GetSystemTimeAsFileTime(input_arg1)
 ```
 
 Источник: [coroutine.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-375) · [LMX adapter: seq.lm2:6968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6968)
@@ -86,7 +86,7 @@ _c_LINKC void Sleep ( unsigned long )
 **Форма вызова [`Sleep`](../seq.lm2#L7058):**
 
 ```lm2
-seq\stc\Sleep(input_arg1)
+seq.stc\Sleep(input_arg1)
 ```
 
 Источник: [coroutine.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-376) · [LMX adapter: seq.lm2:7053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7053)
@@ -117,10 +117,10 @@ STC_INLINE size_t c_basehash_n ( const void * key , isize len )
 **Форма вызова [`c_basehash_n`](../seq.lm2#L6002):**
 
 ```lm2
-seq\stc\c_basehash_n(input_key input_len)
+seq.stc\c_basehash_n(input_key input_len)
 ```
 
-**Реализация в заголовке:** [common.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-240) · [Адаптер LMX: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
+**Реализация в заголовке:** [common.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-240) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
 
 Источник: [common.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-238) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994) · [common.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-240) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
 
@@ -148,10 +148,10 @@ STC_INLINE size_t c_hash_n ( const void * key , isize len )
 **Форма вызова [`c_hash_n`](../seq.lm2#L6008):**
 
 ```lm2
-seq\stc\c_hash_n(input_key input_len)
+seq.stc\c_hash_n(input_key input_len)
 ```
 
-**Реализация в заголовке:** [common.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-254) · [Адаптер LMX: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
+**Реализация в заголовке:** [common.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-254) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
 
 Источник: [common.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-254) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
 
@@ -178,10 +178,10 @@ STC_INLINE size_t c_hash_str ( const char * str )
 **Форма вызова [`c_hash_str`](../seq.lm2#L5724):**
 
 ```lm2
-seq\stc\c_hash_str(input_str)
+seq.stc\c_hash_str(input_str)
 ```
 
-**Реализация в заголовке:** [common.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-263) · [Адаптер LMX: seq.lm2:5719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5719)
+**Реализация в заголовке:** [common.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-263) · [LMX adapter: seq.lm2:5719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5719)
 
 Источник: [common.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-263) · [LMX adapter: seq.lm2:5719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5719)
 
@@ -210,10 +210,10 @@ STC_INLINE isize c_next_pow2 ( isize n )
 **Форма вызова [`c_next_pow2`](../seq.lm2#L5860):**
 
 ```lm2
-seq\stc\c_next_pow2(input_n)
+seq.stc\c_next_pow2(input_n)
 ```
 
-**Реализация в заголовке:** [common.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-285) · [Адаптер LMX: seq.lm2:5854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5854)
+**Реализация в заголовке:** [common.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-285) · [LMX adapter: seq.lm2:5854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5854)
 
 Источник: [common.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-284) · [LMX adapter: seq.lm2:5854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5854) · [common.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-285) · [LMX adapter: seq.lm2:5854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5854)
 
@@ -242,7 +242,7 @@ STC_INLINE int c_popcount ( uintptr_t x )
 **Форма вызова [`c_popcount`](../seq.lm2#L7048):**
 
 ```lm2
-seq\stc\c_popcount(input_x)
+seq.stc\c_popcount(input_x)
 ```
 
 <a id="worked-capi_661e888bfe3d7e20"></a>
@@ -251,7 +251,7 @@ seq\stc\c_popcount(input_x)
 Сравним результат `c_popcount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := seq\stc\c_popcount(x), atLeast16 := measured >= 16
+int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -275,7 +275,7 @@ cbits_drop(&bset); }
 
 </details>
 
-**Реализация в заголовке — варианты исходников:** [cbits.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-73) · [Адаптер LMX: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042) · [cbits.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-75) · [Адаптер LMX: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042) · [cbits.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-77) · [Адаптер LMX: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042)
+**Реализация в заголовке — варианты исходников:** [cbits.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-73) · [LMX adapter: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042) · [cbits.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-75) · [LMX adapter: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042) · [cbits.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-77) · [LMX adapter: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042)
 
 Источник: [cbits.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-23) · [LMX adapter: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042) · [cbits.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-73) · [LMX adapter: seq.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7042)
 
@@ -305,10 +305,10 @@ STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * need
 **Форма вызова [`c_strnstrn`](../seq.lm2#L5951):**
 
 ```lm2
-seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
+seq.stc\c_strnstrn(input_str input_slen input_needle input_nlen)
 ```
 
-**Реализация в заголовке:** [common.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-296) · [Адаптер LMX: seq.lm2:5940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5940)
+**Реализация в заголовке:** [common.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-296) · [LMX adapter: seq.lm2:5940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5940)
 
 Источник: [common.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-296) · [LMX adapter: seq.lm2:5940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5940)
 
@@ -335,10 +335,10 @@ STC_INLINE cbits cbits_clone ( cbits other )
 **Форма вызова [`cbits_clone`](../seq.lm2#L5685):**
 
 ```lm2
-seq\stc\cbits_clone(input_other)
+seq.stc\cbits_clone(input_other)
 ```
 
-**Реализация в заголовке:** [cbits.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-169) · [Адаптер LMX: seq.lm2:5680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5680)
+**Реализация в заголовке:** [cbits.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-169) · [LMX adapter: seq.lm2:5680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5680)
 
 Источник: [cbits.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-169) · [LMX adapter: seq.lm2:5680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5680)
 
@@ -366,10 +366,10 @@ STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
 **Форма вызова [`cbits_copy`](../seq.lm2#L6237):**
 
 ```lm2
-seq\stc\cbits_copy(input_self input_other)
+seq.stc\cbits_copy(input_self input_other)
 ```
 
-**Реализация в заголовке:** [cbits.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-175) · [Адаптер LMX: seq.lm2:6230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6230)
+**Реализация в заголовке:** [cbits.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-175) · [LMX adapter: seq.lm2:6230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6230)
 
 Источник: [cbits.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-175) · [LMX adapter: seq.lm2:6230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6230)
 
@@ -394,10 +394,10 @@ STC_INLINE void cbits_drop ( cbits * self )
 **Форма вызова [`cbits_drop`](../seq.lm2#L6734):**
 
 ```lm2
-seq\stc\cbits_drop(input_self)
+seq.stc\cbits_drop(input_self)
 ```
 
-**Реализация в заголовке:** [cbits.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-158) · [Адаптер LMX: seq.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6730)
+**Реализация в заголовке:** [cbits.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-158) · [LMX adapter: seq.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6730)
 
 Источник: [cbits.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-158) · [LMX adapter: seq.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6730)
 
@@ -424,10 +424,10 @@ STC_INLINE cbits cbits_move ( cbits * self )
 **Форма вызова [`cbits_move`](../seq.lm2#L6726):**
 
 ```lm2
-seq\stc\cbits_move(input_self)
+seq.stc\cbits_move(input_self)
 ```
 
-**Реализация в заголовке:** [cbits.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-203) · [Адаптер LMX: seq.lm2:6721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6721)
+**Реализация в заголовке:** [cbits.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-203) · [LMX adapter: seq.lm2:6721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6721)
 
 Источник: [cbits.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-203) · [LMX adapter: seq.lm2:6721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6721)
 
@@ -456,10 +456,10 @@ STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool valu
 **Форма вызова [`cbits_resize`](../seq.lm2#L6203):**
 
 ```lm2
-seq\stc\cbits_resize(input_self input_size input_value)
+seq.stc\cbits_resize(input_self input_size input_value)
 ```
 
-**Реализация в заголовке:** [cbits.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-184) · [Адаптер LMX: seq.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6194)
+**Реализация в заголовке:** [cbits.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-184) · [LMX adapter: seq.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6194)
 
 Источник: [cbits.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-184) · [LMX adapter: seq.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6194)
 
@@ -485,10 +485,10 @@ STC_INLINE void cbits_set_all ( cbits * self , const bool value )
 **Форма вызова [`cbits_set_all`](../seq.lm2#L6214):**
 
 ```lm2
-seq\stc\cbits_set_all(input_self input_value)
+seq.stc\cbits_set_all(input_self input_value)
 ```
 
-**Реализация в заголовке:** [cbits.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-251) · [Адаптер LMX: seq.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6208)
+**Реализация в заголовке:** [cbits.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-251) · [LMX adapter: seq.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6208)
 
 Источник: [cbits.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-200) · [LMX adapter: seq.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6208)
 
@@ -514,10 +514,10 @@ STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
 **Форма вызова [`cbits_set_pattern`](../seq.lm2#L6225):**
 
 ```lm2
-seq\stc\cbits_set_pattern(input_self input_pattern)
+seq.stc\cbits_set_pattern(input_self input_pattern)
 ```
 
-**Реализация в заголовке:** [cbits.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-254) · [Адаптер LMX: seq.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6219)
+**Реализация в заголовке:** [cbits.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-254) · [LMX adapter: seq.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6219)
 
 Источник: [cbits.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-201) · [LMX adapter: seq.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6219)
 
@@ -544,7 +544,7 @@ STC_INLINE isize cbits_size ( const cbits * self )
 **Форма вызова [`cbits_size`](../seq.lm2#L6776):**
 
 ```lm2
-seq\stc\cbits_size(input_self)
+seq.stc\cbits_size(input_self)
 ```
 
 <a id="worked-capi_19dd638b323e7de6"></a>
@@ -554,15 +554,15 @@ seq\stc\cbits_size(input_self)
 
 ```lm2
 ReadCbitsSize:
-    const: self :@seq\stc\cbits
-    return: seq\stc\isize
+    const: self :@seq.stc\cbits
+    return: seq.stc\isize
     run:
-        return: seq\stc\cbits_size(self)
+        return: seq.stc\cbits_size(self)
 ```
 
 При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cbits.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-159) · [Адаптер LMX: seq.lm2:6771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6771)
+**Реализация в заголовке:** [cbits.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-159) · [LMX adapter: seq.lm2:6771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6771)
 
 Источник: [cbits.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-159) · [LMX adapter: seq.lm2:6771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6771)
 
@@ -590,10 +590,10 @@ STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
 **Форма вызова [`cbits_take`](../seq.lm2#L6189):**
 
 ```lm2
-seq\stc\cbits_take(input_self input_other)
+seq.stc\cbits_take(input_self input_other)
 ```
 
-**Реализация в заголовке:** [cbits.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-161) · [Адаптер LMX: seq.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6182)
+**Реализация в заголовке:** [cbits.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-161) · [LMX adapter: seq.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6182)
 
 Источник: [cbits.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-161) · [LMX adapter: seq.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6182)
 
@@ -621,10 +621,10 @@ STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern
 **Форма вызова [`cbits_with_pattern`](../seq.lm2#L5989):**
 
 ```lm2
-seq\stc\cbits_with_pattern(input_size input_pattern)
+seq.stc\cbits_with_pattern(input_size input_pattern)
 ```
 
-**Реализация в заголовке:** [cbits.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-215) · [Адаптер LMX: seq.lm2:5982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5982)
+**Реализация в заголовке:** [cbits.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-215) · [LMX adapter: seq.lm2:5982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5982)
 
 Источник: [cbits.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-215) · [LMX adapter: seq.lm2:5982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5982)
 
@@ -652,10 +652,10 @@ STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
 **Форма вызова [`cbits_with_size`](../seq.lm2#L5977):**
 
 ```lm2
-seq\stc\cbits_with_size(input_size input_value)
+seq.stc\cbits_with_size(input_size input_value)
 ```
 
-**Реализация в заголовке:** [cbits.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-209) · [Адаптер LMX: seq.lm2:5970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5970)
+**Реализация в заголовке:** [cbits.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-209) · [LMX adapter: seq.lm2:5970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5970)
 
 Источник: [cbits.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-209) · [LMX adapter: seq.lm2:5970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5970)
 
@@ -682,10 +682,10 @@ static inline cco_timer cco_make_timer_sec ( double sec )
 **Форма вызова [`cco_make_timer_sec`](../seq.lm2#L5819):**
 
 ```lm2
-seq\stc\cco_make_timer_sec(input_sec)
+seq.stc\cco_make_timer_sec(input_sec)
 ```
 
-**Реализация в заголовке:** [coroutine.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-405) · [Адаптер LMX: seq.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5814)
+**Реализация в заголовке:** [coroutine.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-405) · [LMX adapter: seq.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5814)
 
 Источник: [coroutine.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-405) · [LMX adapter: seq.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5814)
 
@@ -710,10 +710,10 @@ static inline void cco_restart_timer ( cco_timer * tm )
 **Форма вызова [`cco_restart_timer`](../seq.lm2#L6766):**
 
 ```lm2
-seq\stc\cco_restart_timer(input_tm)
+seq.stc\cco_restart_timer(input_tm)
 ```
 
-**Реализация в заголовке:** [coroutine.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-415) · [Адаптер LMX: seq.lm2:6762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6762)
+**Реализация в заголовке:** [coroutine.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-415) · [LMX adapter: seq.lm2:6762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6762)
 
 Источник: [coroutine.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-415) · [LMX adapter: seq.lm2:6762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6762)
 
@@ -738,10 +738,10 @@ static inline void cco_sleep_sec ( double sec )
 **Форма вызова [`cco_sleep_sec`](../seq.lm2#L5827):**
 
 ```lm2
-seq\stc\cco_sleep_sec(input_sec)
+seq.stc\cco_sleep_sec(input_sec)
 ```
 
-**Реализация в заголовке — варианты исходников:** [coroutine.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-384) · [Адаптер LMX: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5823) · [coroutine.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-395) · [Адаптер LMX: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5823)
+**Реализация в заголовке — варианты исходников:** [coroutine.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-384) · [LMX adapter: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5823) · [coroutine.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-395) · [LMX adapter: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5823)
 
 Источник: [coroutine.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-384) · [LMX adapter: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5823)
 
@@ -767,10 +767,10 @@ static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
 **Форма вызова [`cco_start_timer_sec`](../seq.lm2#L6248):**
 
 ```lm2
-seq\stc\cco_start_timer_sec(input_tm input_sec)
+seq.stc\cco_start_timer_sec(input_tm input_sec)
 ```
 
-**Реализация в заголовке:** [coroutine.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-410) · [Адаптер LMX: seq.lm2:6242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6242)
+**Реализация в заголовке:** [coroutine.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-410) · [LMX adapter: seq.lm2:6242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6242)
 
 Источник: [coroutine.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-410) · [LMX adapter: seq.lm2:6242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6242)
 
@@ -797,10 +797,10 @@ extern int cco_taskrunner ( struct cco_taskrunner * co )
 **Форма вызова [`cco_taskrunner`](../seq.lm2#L6983):**
 
 ```lm2
-seq\stc\cco_taskrunner(input_co)
+seq.stc\cco_taskrunner(input_co)
 ```
 
-**Реализация в заголовке:** [coroutine.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-258) · [Адаптер LMX: seq.lm2:6978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6978)
+**Реализация в заголовке:** [coroutine.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-258) · [LMX adapter: seq.lm2:6978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6978)
 
 Источник: [coroutine.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-241) · [LMX adapter: seq.lm2:6978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6978)
 
@@ -827,7 +827,7 @@ static inline double cco_time ( void )
 **Форма вызова [`cco_time`](../seq.lm2#L6690):**
 
 ```lm2
-seq\stc\cco_time()
+seq.stc\cco_time()
 ```
 
 <a id="worked-capi_5dce750745df44fd"></a>
@@ -836,12 +836,12 @@ seq\stc\cco_time()
 Измерим отклонение результата `cco_time` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq\stc\cco_time(), difference := observed - reference
+double: observed := seq.stc\cco_time(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке — варианты исходников:** [coroutine.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-378) · [Адаптер LMX: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684) · [coroutine.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-389) · [Адаптер LMX: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
+**Реализация в заголовке — варианты исходников:** [coroutine.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-378) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684) · [coroutine.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-389) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
 Источник: [coroutine.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-378) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
@@ -868,10 +868,10 @@ static inline double cco_timer_elapsed_sec ( cco_timer * tm )
 **Форма вызова [`cco_timer_elapsed_sec`](../seq.lm2#L6744):**
 
 ```lm2
-seq\stc\cco_timer_elapsed_sec(input_tm)
+seq.stc\cco_timer_elapsed_sec(input_tm)
 ```
 
-**Реализация в заголовке:** [coroutine.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-423) · [Адаптер LMX: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
+**Реализация в заголовке:** [coroutine.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-423) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
 
 Источник: [coroutine.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-423) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
 
@@ -898,10 +898,10 @@ static inline bool cco_timer_expired ( cco_timer * tm )
 **Форма вызова [`cco_timer_expired`](../seq.lm2#L6758):**
 
 ```lm2
-seq\stc\cco_timer_expired(input_tm)
+seq.stc\cco_timer_expired(input_tm)
 ```
 
-**Реализация в заголовке:** [coroutine.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-419) · [Адаптер LMX: seq.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6753)
+**Реализация в заголовке:** [coroutine.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-419) · [LMX adapter: seq.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6753)
 
 Источник: [coroutine.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-419) · [LMX adapter: seq.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6753)
 
@@ -928,10 +928,10 @@ static inline double cco_timer_remaining_sec ( cco_timer * tm )
 **Форма вызова [`cco_timer_remaining_sec`](../seq.lm2#L6749):**
 
 ```lm2
-seq\stc\cco_timer_remaining_sec(input_tm)
+seq.stc\cco_timer_remaining_sec(input_tm)
 ```
 
-**Реализация в заголовке:** [coroutine.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-427) · [Адаптер LMX: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
+**Реализация в заголовке:** [coroutine.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-427) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
 
 Источник: [coroutine.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-427) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6739)
 
@@ -962,10 +962,10 @@ static int coption_get ( coption * opt , int argc , char * argv [ ] , const char
 **Форма вызова [`coption_get`](../seq.lm2#L6379):**
 
 ```lm2
-seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
+seq.stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
 ```
 
-**Реализация в заголовке:** [coption.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:6362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6362)
+**Реализация в заголовке:** [coption.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6362)
 
 Источник: [coption.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-103) · [LMX adapter: seq.lm2:6362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6362) · [coption.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6362)
 
@@ -990,10 +990,10 @@ static inline coption coption_init ( void )
 **Форма вызова [`coption_init`](../seq.lm2#L6681):**
 
 ```lm2
-seq\stc\coption_init()
+seq.stc\coption_init()
 ```
 
-**Реализация в заголовке:** [coption.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:6676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6676)
+**Реализация в заголовке:** [coption.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6676)
 
 Источник: [coption.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6676)
 
@@ -1022,10 +1022,10 @@ static void coption_permute_ ( char * argv [ ] , int j , int n )
 **Форма вызова [`coption_permute_`](../seq.lm2#L5874):**
 
 ```lm2
-seq\stc\coption_permute_(input_argv input_j input_n)
+seq.stc\coption_permute_(input_argv input_j input_n)
 ```
 
-**Реализация в заголовке:** [coption.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-95) · [Адаптер LMX: seq.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5865)
+**Реализация в заголовке:** [coption.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-95) · [LMX adapter: seq.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5865)
 
 Источник: [coption.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-94) · [LMX adapter: seq.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5865) · [coption.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=ru#line-95) · [LMX adapter: seq.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5865)
 
@@ -1052,10 +1052,10 @@ STC_INLINE crand32 crand32_from ( uint32_t seed )
 **Форма вызова [`crand32_from`](../seq.lm2#L7011):**
 
 ```lm2
-seq\stc\crand32_from(input_seed)
+seq.stc\crand32_from(input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-185) · [Адаптер LMX: seq.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7006)
+**Реализация в заголовке:** [random.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-185) · [LMX adapter: seq.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7006)
 
 Источник: [random.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-185) · [LMX adapter: seq.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7006)
 
@@ -1083,10 +1083,10 @@ STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t hig
 **Форма вызова [`crand32_make_uniform`](../seq.lm2#L5838):**
 
 ```lm2
-seq\stc\crand32_make_uniform(input_low input_high)
+seq.stc\crand32_make_uniform(input_low input_high)
 ```
 
-**Реализация в заголовке:** [random.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-202) · [Адаптер LMX: seq.lm2:5832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5832)
+**Реализация в заголовке:** [random.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-202) · [LMX adapter: seq.lm2:5832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5832)
 
 Источник: [random.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-202) · [LMX adapter: seq.lm2:5832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5832)
 
@@ -1111,7 +1111,7 @@ STC_INLINE double crand32_real ( void )
 **Форма вызова [`crand32_real`](../seq.lm2#L6695):**
 
 ```lm2
-seq\stc\crand32_real()
+seq.stc\crand32_real()
 ```
 
 <a id="worked-capi_69c44d1a57682945"></a>
@@ -1120,12 +1120,12 @@ seq\stc\crand32_real()
 Измерим отклонение результата `crand32_real` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq\stc\crand32_real(), difference := observed - reference
+double: observed := seq.stc\crand32_real(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [random.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-191) · [Адаптер LMX: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
+**Реализация в заголовке:** [random.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-191) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
 Источник: [random.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-191) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
@@ -1153,10 +1153,10 @@ STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
 **Форма вызова [`crand32_real_r`](../seq.lm2#L6401):**
 
 ```lm2
-seq\stc\crand32_real_r(input_rng input_stream)
+seq.stc\crand32_real_r(input_rng input_stream)
 ```
 
-**Реализация в заголовке:** [random.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-174) · [Адаптер LMX: seq.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6394)
+**Реализация в заголовке:** [random.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-174) · [LMX adapter: seq.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6394)
 
 Источник: [random.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-174) · [LMX adapter: seq.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6394)
 
@@ -1181,10 +1181,10 @@ STC_INLINE void crand32_seed ( uint32_t seed )
 **Форма вызова [`crand32_seed`](../seq.lm2#L7019):**
 
 ```lm2
-seq\stc\crand32_seed(input_seed)
+seq.stc\crand32_seed(input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-182) · [Адаптер LMX: seq.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7015)
+**Реализация в заголовке:** [random.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-182) · [LMX adapter: seq.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7015)
 
 Источник: [random.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-182) · [LMX adapter: seq.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7015)
 
@@ -1210,10 +1210,10 @@ STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
 **Форма вызова [`crand32_seed_r`](../seq.lm2#L6390):**
 
 ```lm2
-seq\stc\crand32_seed_r(input_rng input_seed)
+seq.stc\crand32_seed_r(input_rng input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-156) · [Адаптер LMX: seq.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6384)
+**Реализация в заголовке:** [random.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-156) · [LMX adapter: seq.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6384)
 
 Источник: [random.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-156) · [LMX adapter: seq.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6384)
 
@@ -1238,10 +1238,10 @@ STC_INLINE uint32_t crand32_uint ( void )
 **Форма вызова [`crand32_uint`](../seq.lm2#L6708):**
 
 ```lm2
-seq\stc\crand32_uint()
+seq.stc\crand32_uint()
 ```
 
-**Реализация в заголовке:** [random.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-188) · [Адаптер LMX: seq.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6703)
+**Реализация в заголовке:** [random.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-188) · [LMX adapter: seq.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6703)
 
 Источник: [random.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-188) · [LMX adapter: seq.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6703)
 
@@ -1271,10 +1271,10 @@ STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
 **Форма вызова [`crand32_uint_r`](../seq.lm2#L6413):**
 
 ```lm2
-seq\stc\crand32_uint_r(input_rng input_stream)
+seq.stc\crand32_uint_r(input_rng input_stream)
 ```
 
-**Реализация в заголовке:** [random.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-165) · [Адаптер LMX: seq.lm2:6405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6405)
+**Реализация в заголовке:** [random.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-165) · [LMX adapter: seq.lm2:6405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6405)
 
 Источник: [random.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-164) · [LMX adapter: seq.lm2:6405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6405) · [random.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-165) · [LMX adapter: seq.lm2:6405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6405)
 
@@ -1301,10 +1301,10 @@ STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
 **Форма вызова [`crand32_uniform`](../seq.lm2#L6914):**
 
 ```lm2
-seq\stc\crand32_uniform(input_d)
+seq.stc\crand32_uniform(input_d)
 ```
 
-**Реализация в заголовке:** [random.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-217) · [Адаптер LMX: seq.lm2:6908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6908)
+**Реализация в заголовке:** [random.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-217) · [LMX adapter: seq.lm2:6908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6908)
 
 Источник: [random.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-217) · [LMX adapter: seq.lm2:6908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6908)
 
@@ -1333,10 +1333,10 @@ STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32
 **Форма вызова [`crand32_uniform_r`](../seq.lm2#L6428):**
 
 ```lm2
-seq\stc\crand32_uniform_r(input_rng input_stream input_d)
+seq.stc\crand32_uniform_r(input_rng input_stream input_d)
 ```
 
-**Реализация в заголовке:** [random.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-209) · [Адаптер LMX: seq.lm2:6418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6418)
+**Реализация в заголовке:** [random.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-209) · [LMX adapter: seq.lm2:6418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6418)
 
 Источник: [random.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-209) · [LMX adapter: seq.lm2:6418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6418)
 
@@ -1363,10 +1363,10 @@ STC_INLINE crand64 crand64_from ( uint64_t seed )
 **Форма вызова [`crand64_from`](../seq.lm2#L7029):**
 
 ```lm2
-seq\stc\crand64_from(input_seed)
+seq.stc\crand64_from(input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-102) · [Адаптер LMX: seq.lm2:7024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7024)
+**Реализация в заголовке:** [random.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-102) · [LMX adapter: seq.lm2:7024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7024)
 
 Источник: [random.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-102) · [LMX adapter: seq.lm2:7024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7024)
 
@@ -1394,10 +1394,10 @@ STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t hig
 **Форма вызова [`crand64_make_uniform`](../seq.lm2#L5849):**
 
 ```lm2
-seq\stc\crand64_make_uniform(input_low input_high)
+seq.stc\crand64_make_uniform(input_low input_high)
 ```
 
-**Реализация в заголовке:** [random.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-119) · [Адаптер LMX: seq.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5843)
+**Реализация в заголовке:** [random.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-119) · [LMX adapter: seq.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5843)
 
 Источник: [random.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-119) · [LMX adapter: seq.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5843)
 
@@ -1424,10 +1424,10 @@ STC_API double crand64_normal ( crand64_normal_dist * d )
 **Форма вызова [`crand64_normal`](../seq.lm2#L6924):**
 
 ```lm2
-seq\stc\crand64_normal(input_d)
+seq.stc\crand64_normal(input_d)
 ```
 
-**Реализация в заголовке:** [random.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-246) · [Адаптер LMX: seq.lm2:6919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6919)
+**Реализация в заголовке:** [random.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-246) · [LMX adapter: seq.lm2:6919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6919)
 
 Источник: [random.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-43) · [LMX adapter: seq.lm2:6919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6919)
 
@@ -1456,10 +1456,10 @@ STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_norm
 **Форма вызова [`crand64_normal_r`](../seq.lm2#L6476):**
 
 ```lm2
-seq\stc\crand64_normal_r(input_rng input_stream input_d)
+seq.stc\crand64_normal_r(input_rng input_stream input_d)
 ```
 
-**Реализация в заголовке:** [random.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-230) · [Адаптер LMX: seq.lm2:6467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6467)
+**Реализация в заголовке:** [random.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-230) · [LMX adapter: seq.lm2:6467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6467)
 
 Источник: [random.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-44) · [LMX adapter: seq.lm2:6467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6467)
 
@@ -1484,10 +1484,10 @@ STC_INLINE double crand64_real ( void )
 **Форма вызова [`crand64_real`](../seq.lm2#L6700):**
 
 ```lm2
-seq\stc\crand64_real()
+seq.stc\crand64_real()
 ```
 
-**Реализация в заголовке:** [random.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
+**Реализация в заголовке:** [random.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
 Источник: [random.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
 
@@ -1515,10 +1515,10 @@ STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
 **Форма вызова [`crand64_real_r`](../seq.lm2#L6450):**
 
 ```lm2
-seq\stc\crand64_real_r(input_rng input_stream)
+seq.stc\crand64_real_r(input_rng input_stream)
 ```
 
-**Реализация в заголовке:** [random.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-91) · [Адаптер LMX: seq.lm2:6443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6443)
+**Реализация в заголовке:** [random.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-91) · [LMX adapter: seq.lm2:6443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6443)
 
 Источник: [random.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-91) · [LMX adapter: seq.lm2:6443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6443)
 
@@ -1543,10 +1543,10 @@ STC_INLINE void crand64_seed ( uint64_t seed )
 **Форма вызова [`crand64_seed`](../seq.lm2#L7037):**
 
 ```lm2
-seq\stc\crand64_seed(input_seed)
+seq.stc\crand64_seed(input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-99) · [Адаптер LMX: seq.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7033)
+**Реализация в заголовке:** [random.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-99) · [LMX adapter: seq.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7033)
 
 Источник: [random.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-99) · [LMX adapter: seq.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7033)
 
@@ -1572,10 +1572,10 @@ STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
 **Форма вызова [`crand64_seed_r`](../seq.lm2#L6439):**
 
 ```lm2
-seq\stc\crand64_seed_r(input_rng input_seed)
+seq.stc\crand64_seed_r(input_rng input_seed)
 ```
 
-**Реализация в заголовке:** [random.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-73) · [Адаптер LMX: seq.lm2:6433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6433)
+**Реализация в заголовке:** [random.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-73) · [LMX adapter: seq.lm2:6433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6433)
 
 Источник: [random.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-73) · [LMX adapter: seq.lm2:6433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6433)
 
@@ -1600,10 +1600,10 @@ STC_INLINE uint64_t crand64_uint ( void )
 **Форма вызова [`crand64_uint`](../seq.lm2#L6716):**
 
 ```lm2
-seq\stc\crand64_uint()
+seq.stc\crand64_uint()
 ```
 
-**Реализация в заголовке:** [random.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:6711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6711)
+**Реализация в заголовке:** [random.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-105) · [LMX adapter: seq.lm2:6711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6711)
 
 Источник: [random.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-105) · [LMX adapter: seq.lm2:6711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6711)
 
@@ -1633,10 +1633,10 @@ STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
 **Форма вызова [`crand64_uint_r`](../seq.lm2#L6462):**
 
 ```lm2
-seq\stc\crand64_uint_r(input_rng input_stream)
+seq.stc\crand64_uint_r(input_rng input_stream)
 ```
 
-**Реализация в заголовке:** [random.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-82) · [Адаптер LMX: seq.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6454)
+**Реализация в заголовке:** [random.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-82) · [LMX adapter: seq.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6454)
 
 Источник: [random.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-81) · [LMX adapter: seq.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6454) · [random.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-82) · [LMX adapter: seq.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6454)
 
@@ -1663,10 +1663,10 @@ STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
 **Форма вызова [`crand64_uniform`](../seq.lm2#L6935):**
 
 ```lm2
-seq\stc\crand64_uniform(input_d)
+seq.stc\crand64_uniform(input_d)
 ```
 
-**Реализация в заголовке:** [random.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-149) · [Адаптер LMX: seq.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6929)
+**Реализация в заголовке:** [random.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-149) · [LMX adapter: seq.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6929)
 
 Источник: [random.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-149) · [LMX adapter: seq.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6929)
 
@@ -1695,10 +1695,10 @@ STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64
 **Форма вызова [`crand64_uniform_r`](../seq.lm2#L6491):**
 
 ```lm2
-seq\stc\crand64_uniform_r(input_rng input_stream input_d)
+seq.stc\crand64_uniform_r(input_rng input_stream input_d)
 ```
 
-**Реализация в заголовке:** [random.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-139) · [Адаптер LMX: seq.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6481)
+**Реализация в заголовке:** [random.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-139) · [LMX adapter: seq.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6481)
 
 Источник: [random.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-139) · [LMX adapter: seq.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6481)
 
@@ -1727,7 +1727,7 @@ int cregex_captures ( const cregex * re )
 **Форма вызова [`cregex_captures`](../seq.lm2#L6787):**
 
 ```lm2
-seq\stc\cregex_captures(input_re)
+seq.stc\cregex_captures(input_re)
 ```
 
 **Реализация C:** [cregex_prv.c:1283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1283)
@@ -1758,10 +1758,10 @@ STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
 **Форма вызова [`cregex_compile`](../seq.lm2#L6503):**
 
 ```lm2
-seq\stc\cregex_compile(input_re input_pattern)
+seq.stc\cregex_compile(input_re input_pattern)
 ```
 
-**Реализация в заголовке:** [cregex.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-95) · [Адаптер LMX: seq.lm2:6496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6496)
+**Реализация в заголовке:** [cregex.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-95) · [LMX adapter: seq.lm2:6496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6496)
 
 Источник: [cregex.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-95) · [LMX adapter: seq.lm2:6496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6496)
 
@@ -1792,7 +1792,7 @@ int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 **Форма вызова [`cregex_compile_pro`](../seq.lm2#L6518):**
 
 ```lm2
-seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
+seq.stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```
 
 <details>
@@ -1829,7 +1829,7 @@ void cregex_drop ( cregex * re )
 **Форма вызова [`cregex_drop`](../seq.lm2#L6945):**
 
 ```lm2
-seq\stc\cregex_drop(input_re)
+seq.stc\cregex_drop(input_re)
 ```
 
 **Реализация C:** [cregex_prv.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1340)
@@ -1859,10 +1859,10 @@ STC_INLINE cregex cregex_from ( const char * pattern )
 **Форма вызова [`cregex_from`](../seq.lm2#L5706):**
 
 ```lm2
-seq\stc\cregex_from(input_pattern)
+seq.stc\cregex_from(input_pattern)
 ```
 
-**Реализация в заголовке:** [cregex.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-104) · [Адаптер LMX: seq.lm2:5701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5701)
+**Реализация в заголовке:** [cregex.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-104) · [LMX adapter: seq.lm2:5701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5701)
 
 Источник: [cregex.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-104) · [LMX adapter: seq.lm2:5701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5701)
 
@@ -1890,7 +1890,7 @@ STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
 **Форма вызова [`cregex_is_match`](../seq.lm2#L6260):**
 
 ```lm2
-seq\stc\cregex_is_match(input_re input_input)
+seq.stc\cregex_is_match(input_re input_input)
 ```
 
 <a id="worked-capi_a445887439b85bbc"></a>
@@ -1900,14 +1900,14 @@ seq\stc\cregex_is_match(input_re input_input)
 
 ```lm2
 matches :int 0
-flag :native_bool seq\stc\cregex_is_match(re input)
+flag :native_bool seq.stc\cregex_is_match(re input)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [cregex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-123) · [Адаптер LMX: seq.lm2:6253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6253)
+**Реализация в заголовке:** [cregex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-123) · [LMX adapter: seq.lm2:6253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6253)
 
 Источник: [cregex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-123) · [LMX adapter: seq.lm2:6253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6253)
 
@@ -1937,10 +1937,10 @@ STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
 **Форма вызова [`cregex_make`](../seq.lm2#L5923):**
 
 ```lm2
-seq\stc\cregex_make(input_pattern input_cflags)
+seq.stc\cregex_make(input_pattern input_cflags)
 ```
 
-**Реализация в заголовке:** [cregex.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-99) · [Адаптер LMX: seq.lm2:5915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5915)
+**Реализация в заголовке:** [cregex.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-99) · [LMX adapter: seq.lm2:5915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5915)
 
 Источник: [cregex.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-98) · [LMX adapter: seq.lm2:5915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5915) · [cregex.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-99) · [LMX adapter: seq.lm2:5915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5915)
 
@@ -1969,10 +1969,10 @@ STC_INLINE int cregex_match ( const cregex * re , const char * input , csview ma
 **Форма вызова [`cregex_match`](../seq.lm2#L6288):**
 
 ```lm2
-seq\stc\cregex_match(input_re input_input input_match)
+seq.stc\cregex_match(input_re input_input input_match)
 ```
 
-**Реализация в заголовке:** [cregex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-120) · [Адаптер LMX: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
+**Реализация в заголовке:** [cregex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-120) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
 
 Источник: [cregex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-120) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
 
@@ -2003,7 +2003,7 @@ int cregex_match_aio ( const char * pattern , const char * input , csview match 
 **Форма вызова [`cregex_match_aio`](../seq.lm2#L5888):**
 
 ```lm2
-seq\stc\cregex_match_aio(input_pattern input_input input_match)
+seq.stc\cregex_match_aio(input_pattern input_input input_match)
 ```
 
 **Реализация C:** [cregex_prv.c:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1298)
@@ -2035,10 +2035,10 @@ STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csvi
 **Форма вызова [`cregex_match_next`](../seq.lm2#L6296):**
 
 ```lm2
-seq\stc\cregex_match_next(input_re input_input input_match)
+seq.stc\cregex_match_next(input_re input_input input_match)
 ```
 
-**Реализация в заголовке:** [cregex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-134) · [Адаптер LMX: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
+**Реализация в заголовке:** [cregex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-134) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
 
 Источник: [cregex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-134) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6279)
 
@@ -2067,10 +2067,10 @@ STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview 
 **Форма вызова [`cregex_match_next_sv`](../seq.lm2#L6350):**
 
 ```lm2
-seq\stc\cregex_match_next_sv(input_re input_input input_match)
+seq.stc\cregex_match_next_sv(input_re input_input input_match)
 ```
 
-**Реализация в заголовке:** [cregex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-126) · [Адаптер LMX: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
+**Реализация в заголовке:** [cregex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-126) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
 
 Источник: [cregex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-126) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
 
@@ -2102,7 +2102,7 @@ int cregex_match_pro ( const cregex * re , const char * input , csview match [ ]
 **Форма вызова [`cregex_match_pro`](../seq.lm2#L6313):**
 
 ```lm2
-seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
+seq.stc\cregex_match_pro(input_re input_input input_match input_mflags)
 ```
 
 **Реализация C:** [cregex_prv.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1288)
@@ -2134,10 +2134,10 @@ STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match
 **Форма вызова [`cregex_match_sv`](../seq.lm2#L6357):**
 
 ```lm2
-seq\stc\cregex_match_sv(input_re input_input input_match)
+seq.stc\cregex_match_sv(input_re input_input input_match)
 ```
 
-**Реализация в заголовке:** [cregex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-115) · [Адаптер LMX: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
+**Реализация в заголовке:** [cregex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-115) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
 
 Источник: [cregex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-115) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6340)
 
@@ -2168,10 +2168,10 @@ STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const 
 **Форма вызова [`cregex_replace`](../seq.lm2#L6274):**
 
 ```lm2
-seq\stc\cregex_replace(input_re input_input input_replace)
+seq.stc\cregex_replace(input_re input_input input_replace)
 ```
 
-**Реализация в заголовке:** [cregex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-147) · [Адаптер LMX: seq.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6265)
+**Реализация в заголовке:** [cregex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-147) · [LMX adapter: seq.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6265)
 
 Источник: [cregex.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-146) · [LMX adapter: seq.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6265) · [cregex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-147) · [LMX adapter: seq.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6265)
 
@@ -2200,10 +2200,10 @@ STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input ,
 **Форма вызова [`cregex_replace_aio`](../seq.lm2#L5697):**
 
 ```lm2
-seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
+seq.stc\cregex_replace_aio(input_pattern input_input input_replace)
 ```
 
-**Реализация в заголовке:** [cregex.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-157) · [Адаптер LMX: seq.lm2:5690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5690)
+**Реализация в заголовке:** [cregex.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-157) · [LMX adapter: seq.lm2:5690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5690)
 
 Источник: [cregex.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=ru#line-157) · [LMX adapter: seq.lm2:5690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5690)
 
@@ -2237,7 +2237,7 @@ cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char *
 **Форма вызова [`cregex_replace_aio_pro`](../seq.lm2#L5910):**
 
 ```lm2
-seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
+seq.stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
 ```
 
 **Реализация C:** [cregex_prv.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1329)
@@ -2274,7 +2274,7 @@ cstr cregex_replace_pro ( const cregex * re , csview input , const char * replac
 **Форма вызова [`cregex_replace_pro`](../seq.lm2#L6335):**
 
 ```lm2
-seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
+seq.stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
 ```
 
 **Реализация C:** [cregex_prv.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1307)
@@ -2307,10 +2307,10 @@ csview_iter csview_advance ( csview_iter it , isize u8pos )
 **Форма вызова [`csview_advance`](../seq.lm2#L6177):**
 
 ```lm2
-seq\stc\csview_advance(input_it input_u8pos)
+seq.stc\csview_advance(input_it input_u8pos)
 ```
 
-**Реализация в заголовке:** [csview.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-183) · [Адаптер LMX: seq.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6169)
+**Реализация в заголовке:** [csview.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-183) · [LMX adapter: seq.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6169)
 
 Источник: [csview.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-23) · [LMX adapter: seq.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6169) · [csview.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-36) · [LMX adapter: seq.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6169)
 
@@ -2339,10 +2339,10 @@ STC_INLINE csview_iter csview_begin ( const csview * self )
 **Форма вызова [`csview_begin`](../seq.lm2#L6798):**
 
 ```lm2
-seq\stc\csview_begin(input_self)
+seq.stc\csview_begin(input_self)
 ```
 
-**Реализация в заголовке:** [csview.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-109) · [Адаптер LMX: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
+**Реализация в заголовке:** [csview.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-109) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
 
 Источник: [csview.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792) · [csview.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-109) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
 
@@ -2367,10 +2367,10 @@ STC_INLINE void csview_clear ( csview * self )
 **Форма вызова [`csview_clear`](../seq.lm2#L6954):**
 
 ```lm2
-seq\stc\csview_clear(input_self)
+seq.stc\csview_clear(input_self)
 ```
 
-**Реализация в заголовке:** [csview.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-48) · [Адаптер LMX: seq.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6950)
+**Реализация в заголовке:** [csview.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-48) · [LMX adapter: seq.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6950)
 
 Источник: [csview.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-48) · [LMX adapter: seq.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6950)
 
@@ -2400,10 +2400,10 @@ STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 **Форма вызова [`csview_cmp`](../seq.lm2#L6823):**
 
 ```lm2
-seq\stc\csview_cmp(input_x input_y)
+seq.stc\csview_cmp(input_x input_y)
 ```
 
-**Реализация в заголовке:** [csview.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-143) · [Адаптер LMX: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
+**Реализация в заголовке:** [csview.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-143) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
 
 Источник: [csview.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-141) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816) · [csview.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-143) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
 
@@ -2431,10 +2431,10 @@ STC_INLINE bool csview_contains ( csview sv , const char * str )
 **Форма вызова [`csview_contains`](../seq.lm2#L6031):**
 
 ```lm2
-seq\stc\csview_contains(input_sv input_str)
+seq.stc\csview_contains(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-69) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-69) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-69) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2461,10 +2461,10 @@ STC_INLINE csview_iter csview_end ( const csview * self )
 **Форма вызова [`csview_end`](../seq.lm2#L6803):**
 
 ```lm2
-seq\stc\csview_end(input_self)
+seq.stc\csview_end(input_self)
 ```
 
-**Реализация в заголовке:** [csview.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-114) · [Адаптер LMX: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
+**Реализация в заголовке:** [csview.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-114) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
 
 Источник: [csview.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-114) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6792)
 
@@ -2492,10 +2492,10 @@ STC_INLINE bool csview_ends_with ( csview sv , const char * str )
 **Форма вызова [`csview_ends_with`](../seq.lm2#L6037):**
 
 ```lm2
-seq\stc\csview_ends_with(input_sv input_str)
+seq.stc\csview_ends_with(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-77) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-77) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-77) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2523,10 +2523,10 @@ STC_INLINE bool csview_eq ( const csview * x , const csview * y )
 **Форма вызова [`csview_eq`](../seq.lm2#L6839):**
 
 ```lm2
-seq\stc\csview_eq(input_x input_y)
+seq.stc\csview_eq(input_x input_y)
 ```
 
-**Реализация в заголовке:** [csview.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-149) · [Адаптер LMX: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
+**Реализация в заголовке:** [csview.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-149) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
 
 Источник: [csview.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-149) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
 
@@ -2554,10 +2554,10 @@ STC_INLINE bool csview_equals ( csview sv , const char * str )
 **Форма вызова [`csview_equals`](../seq.lm2#L6043):**
 
 ```lm2
-seq\stc\csview_equals(input_sv input_str)
+seq.stc\csview_equals(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-55) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-55) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-55) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2585,10 +2585,10 @@ STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
 **Форма вызова [`csview_equals_sv`](../seq.lm2#L5764):**
 
 ```lm2
-seq\stc\csview_equals_sv(input_sv1 input_sv2)
+seq.stc\csview_equals_sv(input_sv1 input_sv2)
 ```
 
-**Реализация в заголовке:** [csview.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-52) · [Адаптер LMX: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
+**Реализация в заголовке:** [csview.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-52) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
 
 Источник: [csview.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-52) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
 
@@ -2616,10 +2616,10 @@ STC_INLINE isize csview_find ( csview sv , const char * str )
 **Форма вызова [`csview_find`](../seq.lm2#L6020):**
 
 ```lm2
-seq\stc\csview_find(input_sv input_str)
+seq.stc\csview_find(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-66) · [Адаптер LMX: seq.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6013)
+**Реализация в заголовке:** [csview.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-66) · [LMX adapter: seq.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6013)
 
 Источник: [csview.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-66) · [LMX adapter: seq.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6013)
 
@@ -2647,10 +2647,10 @@ STC_INLINE isize csview_find_sv ( csview sv , csview search )
 **Форма вызова [`csview_find_sv`](../seq.lm2#L5781):**
 
 ```lm2
-seq\stc\csview_find_sv(input_sv input_search)
+seq.stc\csview_find_sv(input_sv input_search)
 ```
 
-**Реализация в заголовке:** [csview.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-61) · [Адаптер LMX: seq.lm2:5775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5775)
+**Реализация в заголовке:** [csview.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-61) · [LMX adapter: seq.lm2:5775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5775)
 
 Источник: [csview.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-61) · [LMX adapter: seq.lm2:5775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5775)
 
@@ -2677,10 +2677,10 @@ STC_INLINE csview csview_from ( const char * str )
 **Форма вызова [`csview_from`](../seq.lm2#L5715):**
 
 ```lm2
-seq\stc\csview_from(input_str)
+seq.stc\csview_from(input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-43) · [Адаптер LMX: seq.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5710)
+**Реализация в заголовке:** [csview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-43) · [LMX adapter: seq.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5710)
 
 Источник: [csview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-43) · [LMX adapter: seq.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5710)
 
@@ -2707,10 +2707,10 @@ STC_INLINE size_t csview_hash ( const csview * self )
 **Форма вызова [`csview_hash`](../seq.lm2#L6812):**
 
 ```lm2
-seq\stc\csview_hash(input_self)
+seq.stc\csview_hash(input_self)
 ```
 
-**Реализация в заголовке:** [csview.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-58) · [Адаптер LMX: seq.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6807)
+**Реализация в заголовке:** [csview.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-58) · [LMX adapter: seq.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6807)
 
 Источник: [csview.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-58) · [LMX adapter: seq.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6807)
 
@@ -2738,10 +2738,10 @@ STC_INLINE int csview_icmp ( const csview * x , const csview * y )
 **Форма вызова [`csview_icmp`](../seq.lm2#L6829):**
 
 ```lm2
-seq\stc\csview_icmp(input_x input_y)
+seq.stc\csview_icmp(input_x input_y)
 ```
 
-**Реализация в заголовке:** [csview.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-163) · [Адаптер LMX: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
+**Реализация в заголовке:** [csview.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-163) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
 
 Источник: [csview.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-163) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6816)
 
@@ -2769,10 +2769,10 @@ STC_INLINE bool csview_iends_with ( csview sv , const char * str )
 **Форма вызова [`csview_iends_with`](../seq.lm2#L6049):**
 
 ```lm2
-seq\stc\csview_iends_with(input_sv input_str)
+seq.stc\csview_iends_with(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-171) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-171) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-171) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2800,10 +2800,10 @@ STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
 **Форма вызова [`csview_ieq`](../seq.lm2#L6845):**
 
 ```lm2
-seq\stc\csview_ieq(input_x input_y)
+seq.stc\csview_ieq(input_x input_y)
 ```
 
-**Реализация в заголовке:** [csview.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-160) · [Адаптер LMX: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
+**Реализация в заголовке:** [csview.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-160) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
 
 Источник: [csview.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-160) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6833)
 
@@ -2831,10 +2831,10 @@ STC_INLINE bool csview_iequals ( csview sv , const char * str )
 **Форма вызова [`csview_iequals`](../seq.lm2#L6055):**
 
 ```lm2
-seq\stc\csview_iequals(input_sv input_str)
+seq.stc\csview_iequals(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-157) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-157) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-157) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2864,10 +2864,10 @@ STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 **Форма вызова [`csview_iequals_sv`](../seq.lm2#L5771):**
 
 ```lm2
-seq\stc\csview_iequals_sv(input_sv1 input_sv2)
+seq.stc\csview_iequals_sv(input_sv1 input_sv2)
 ```
 
-**Реализация в заголовке:** [csview.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-154) · [Адаптер LMX: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
+**Реализация в заголовке:** [csview.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-154) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
 
 Источник: [csview.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-152) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758) · [csview.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-154) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5758)
 
@@ -2894,10 +2894,10 @@ STC_INLINE bool csview_is_empty ( csview sv )
 **Форма вызова [`csview_is_empty`](../seq.lm2#L5804):**
 
 ```lm2
-seq\stc\csview_is_empty(input_sv)
+seq.stc\csview_is_empty(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-50) · [Адаптер LMX: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
+**Реализация в заголовке:** [csview.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-50) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
 
 Источник: [csview.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-50) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
 
@@ -2925,10 +2925,10 @@ STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
 **Форма вызова [`csview_istarts_with`](../seq.lm2#L6061):**
 
 ```lm2
-seq\stc\csview_istarts_with(input_sv input_str)
+seq.stc\csview_istarts_with(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-166) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-166) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-166) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -2953,10 +2953,10 @@ STC_INLINE void csview_next ( csview_iter * it )
 **Форма вызова [`csview_next`](../seq.lm2#L6963):**
 
 ```lm2
-seq\stc\csview_next(input_it)
+seq.stc\csview_next(input_it)
 ```
 
-**Реализация в заголовке:** [csview.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-117) · [Адаптер LMX: seq.lm2:6959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6959)
+**Реализация в заголовке:** [csview.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-117) · [LMX adapter: seq.lm2:6959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6959)
 
 Источник: [csview.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-117) · [LMX adapter: seq.lm2:6959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6959)
 
@@ -2983,7 +2983,7 @@ STC_INLINE isize csview_size ( csview sv )
 **Форма вызова [`csview_size`](../seq.lm2#L5790):**
 
 ```lm2
-seq\stc\csview_size(input_sv)
+seq.stc\csview_size(input_sv)
 ```
 
 <a id="worked-capi_b94c8d68fe07fb64"></a>
@@ -2993,15 +2993,15 @@ seq\stc\csview_size(input_sv)
 
 ```lm2
 ReadCsviewSize:
-    sv :seq\stc\csview
-    return: seq\stc\isize
+    sv :seq.stc\csview
+    return: seq.stc\isize
     run:
-        return: seq\stc\csview_size(sv)
+        return: seq.stc\csview_size(sv)
 ```
 
 При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [csview.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-49) · [Адаптер LMX: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
+**Реализация в заголовке:** [csview.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-49) · [LMX adapter: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
 
 Источник: [csview.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-49) · [LMX adapter: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
 
@@ -3030,10 +3030,10 @@ STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
 **Форма вызова [`csview_slice`](../seq.lm2#L6128):**
 
 ```lm2
-seq\stc\csview_slice(input_sv input_p1 input_p2)
+seq.stc\csview_slice(input_sv input_p1 input_p2)
 ```
 
-**Реализация в заголовке:** [csview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:6120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6120)
+**Реализация в заголовке:** [csview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6120)
 
 Источник: [csview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6120)
 
@@ -3061,10 +3061,10 @@ STC_INLINE bool csview_starts_with ( csview sv , const char * str )
 **Форма вызова [`csview_starts_with`](../seq.lm2#L6067):**
 
 ```lm2
-seq\stc\csview_starts_with(input_sv input_str)
+seq.stc\csview_starts_with(input_sv input_str)
 ```
 
-**Реализация в заголовке:** [csview.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-72) · [Адаптер LMX: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
+**Реализация в заголовке:** [csview.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-72) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
 Источник: [csview.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-72) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6024)
 
@@ -3093,10 +3093,10 @@ STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
 **Форма вызова [`csview_subview`](../seq.lm2#L6140):**
 
 ```lm2
-seq\stc\csview_subview(input_sv input_pos input_len)
+seq.stc\csview_subview(input_sv input_pos input_len)
 ```
 
-**Реализация в заголовке:** [csview.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-82) · [Адаптер LMX: seq.lm2:6132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6132)
+**Реализация в заголовке:** [csview.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-82) · [LMX adapter: seq.lm2:6132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6132)
 
 Источник: [csview.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-82) · [LMX adapter: seq.lm2:6132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6132)
 
@@ -3125,10 +3125,10 @@ csview csview_subview_pro ( csview sv , isize pos , isize n )
 **Форма вызова [`csview_subview_pro`](../seq.lm2#L6152):**
 
 ```lm2
-seq\stc\csview_subview_pro(input_sv input_pos input_n)
+seq.stc\csview_subview_pro(input_sv input_pos input_n)
 ```
 
-**Реализация в заголовке:** [csview.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-193) · [Адаптер LMX: seq.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6144)
+**Реализация в заголовке:** [csview.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-193) · [LMX adapter: seq.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6144)
 
 Источник: [csview.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-37) · [LMX adapter: seq.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6144)
 
@@ -3156,10 +3156,10 @@ STC_INLINE csview csview_tail ( csview sv , isize len )
 **Форма вызова [`csview_tail`](../seq.lm2#L6093):**
 
 ```lm2
-seq\stc\csview_tail(input_sv input_len)
+seq.stc\csview_tail(input_sv input_len)
 ```
 
-**Реализация в заголовке:** [csview.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6086)
+**Реализация в заголовке:** [csview.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-105) · [LMX adapter: seq.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6086)
 
 Источник: [csview.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-105) · [LMX adapter: seq.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6086)
 
@@ -3188,10 +3188,10 @@ csview csview_token ( csview sv , const char * sep , isize * pos )
 **Форма вызова [`csview_token`](../seq.lm2#L6081):**
 
 ```lm2
-seq\stc\csview_token(input_sv input_sep input_pos)
+seq.stc\csview_token(input_sv input_sep input_pos)
 ```
 
-**Реализация в заголовке:** [csview.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-204) · [Адаптер LMX: seq.lm2:6072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6072)
+**Реализация в заголовке:** [csview.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-204) · [LMX adapter: seq.lm2:6072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6072)
 
 Источник: [csview.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-38) · [LMX adapter: seq.lm2:6072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6072)
 
@@ -3218,10 +3218,10 @@ STC_INLINE csview csview_trim ( csview sv )
 **Форма вызова [`csview_trim`](../seq.lm2#L5744):**
 
 ```lm2
-seq\stc\csview_trim(input_sv)
+seq.stc\csview_trim(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-102) · [Адаптер LMX: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
+**Реализация в заголовке:** [csview.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-102) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
 Источник: [csview.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-102) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
@@ -3240,11 +3240,11 @@ StcStringView:
     return: int
     run:
         input :[]char "  color=blue  \0"
-        text :seq\stc\csview seq\csview_trim(seq\csview_from(@input[0]))
-        split :seq\stc\isize seq\csview_find(text, "=")
+        text :seq.stc\csview seq.csview_trim(seq.csview_from(@input[0]))
+        split :seq.stc\isize seq.csview_find(text, "=")
         Standard\assert(split = 5)
-        value :seq\stc\csview seq\csview_subview(text, split + 1, text\size - split - 1)
-        Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+        value :seq.stc\csview seq.csview_subview(text, split + 1, text\size - split - 1)
+        Standard\assert(value\size = 4 && seq.csview_equals(value, "blue"))
         Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
         Standard\puts("color: blue")
         return: 0
@@ -3275,10 +3275,10 @@ STC_INLINE csview csview_trim_end ( csview sv )
 **Форма вызова [`csview_trim_end`](../seq.lm2#L5749):**
 
 ```lm2
-seq\stc\csview_trim_end(input_sv)
+seq.stc\csview_trim_end(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-99) · [Адаптер LMX: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
+**Реализация в заголовке:** [csview.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-99) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
 Источник: [csview.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-99) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
@@ -3305,10 +3305,10 @@ STC_INLINE csview csview_trim_start ( csview sv )
 **Форма вызова [`csview_trim_start`](../seq.lm2#L5754):**
 
 ```lm2
-seq\stc\csview_trim_start(input_sv)
+seq.stc\csview_trim_start(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-96) · [Адаптер LMX: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
+**Реализация в заголовке:** [csview.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-96) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
 Источник: [csview.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-96) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5739)
 
@@ -3336,10 +3336,10 @@ csview_iter csview_u8_at ( csview sv , isize u8pos )
 **Форма вызова [`csview_u8_at`](../seq.lm2#L6115):**
 
 ```lm2
-seq\stc\csview_u8_at(input_sv input_u8pos)
+seq.stc\csview_u8_at(input_sv input_u8pos)
 ```
 
-**Реализация в заголовке:** [csview.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-231) · [Адаптер LMX: seq.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6108)
+**Реализация в заголовке:** [csview.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-231) · [LMX adapter: seq.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6108)
 
 Источник: [csview.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-41) · [LMX adapter: seq.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6108)
 
@@ -3370,10 +3370,10 @@ STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len 
 **Форма вызова [`csview_u8_from`](../seq.lm2#L5965):**
 
 ```lm2
-seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
+seq.stc\csview_u8_from(input_str input_u8pos input_u8len)
 ```
 
-**Реализация в заголовке:** [csview.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-124) · [Адаптер LMX: seq.lm2:5956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5956)
+**Реализация в заголовке:** [csview.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-124) · [LMX adapter: seq.lm2:5956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5956)
 
 Источник: [csview.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-123) · [LMX adapter: seq.lm2:5956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5956) · [csview.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-124) · [LMX adapter: seq.lm2:5956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5956)
 
@@ -3400,10 +3400,10 @@ STC_INLINE isize csview_u8_size ( csview sv )
 **Форма вызова [`csview_u8_size`](../seq.lm2#L5795):**
 
 ```lm2
-seq\stc\csview_u8_size(input_sv)
+seq.stc\csview_u8_size(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-127) · [Адаптер LMX: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
+**Реализация в заголовке:** [csview.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-127) · [LMX adapter: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
 
 Источник: [csview.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-127) · [LMX adapter: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5785)
 
@@ -3432,10 +3432,10 @@ csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
 **Форма вызова [`csview_u8_subview`](../seq.lm2#L6164):**
 
 ```lm2
-seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
+seq.stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 ```
 
-**Реализация в заголовке:** [csview.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-213) · [Адаптер LMX: seq.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6156)
+**Реализация в заголовке:** [csview.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-213) · [LMX adapter: seq.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6156)
 
 Источник: [csview.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-39) · [LMX adapter: seq.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6156)
 
@@ -3463,10 +3463,10 @@ csview csview_u8_tail ( csview sv , isize u8len )
 **Форма вызова [`csview_u8_tail`](../seq.lm2#L6104):**
 
 ```lm2
-seq\stc\csview_u8_tail(input_sv input_u8len)
+seq.stc\csview_u8_tail(input_sv input_u8len)
 ```
 
-**Реализация в заголовке:** [csview.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-223) · [Адаптер LMX: seq.lm2:6097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6097)
+**Реализация в заголовке:** [csview.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-223) · [LMX adapter: seq.lm2:6097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6097)
 
 Источник: [csview.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-40) · [LMX adapter: seq.lm2:6097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6097)
 
@@ -3493,10 +3493,10 @@ STC_INLINE bool csview_u8_valid ( csview sv )
 **Форма вызова [`csview_u8_valid`](../seq.lm2#L5809):**
 
 ```lm2
-seq\stc\csview_u8_valid(input_sv)
+seq.stc\csview_u8_valid(input_sv)
 ```
 
-**Реализация в заголовке:** [csview.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-130) · [Адаптер LMX: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
+**Реализация в заголовке:** [csview.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-130) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
 
 Источник: [csview.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-130) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5799)
 
@@ -3524,10 +3524,10 @@ STC_INLINE csview csview_with_n ( const char * str , isize n )
 **Форма вызова [`csview_with_n`](../seq.lm2#L5935):**
 
 ```lm2
-seq\stc\csview_with_n(input_str input_n)
+seq.stc\csview_with_n(input_str input_n)
 ```
 
-**Реализация в заголовке:** [csview.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-45) · [Адаптер LMX: seq.lm2:5928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5928)
+**Реализация в заголовке:** [csview.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-45) · [LMX adapter: seq.lm2:5928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5928)
 
 Источник: [csview.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-45) · [LMX adapter: seq.lm2:5928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5928)
 
@@ -3555,10 +3555,10 @@ STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
 **Форма вызова [`zsview_advance`](../seq.lm2#L6672):**
 
 ```lm2
-seq\stc\zsview_advance(input_it input_u8pos)
+seq.stc\zsview_advance(input_it input_u8pos)
 ```
 
-**Реализация в заголовке:** [zsview.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-132) · [Адаптер LMX: seq.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6665)
+**Реализация в заголовке:** [zsview.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-132) · [LMX adapter: seq.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6665)
 
 Источник: [zsview.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-132) · [LMX adapter: seq.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6665)
 
@@ -3587,10 +3587,10 @@ STC_INLINE zsview_iter zsview_begin ( const zsview * self )
 **Форма вызова [`zsview_begin`](../seq.lm2#L6866):**
 
 ```lm2
-seq\stc\zsview_begin(input_self)
+seq.stc\zsview_begin(input_self)
 ```
 
-**Реализация в заголовке:** [zsview.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-118) · [Адаптер LMX: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
+**Реализация в заголовке:** [zsview.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-118) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
 
 Источник: [zsview.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-116) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860) · [zsview.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-118) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
 
@@ -3615,10 +3615,10 @@ STC_INLINE void zsview_clear ( zsview * self )
 **Форма вызова [`zsview_clear`](../seq.lm2#L6992):**
 
 ```lm2
-seq\stc\zsview_clear(input_self)
+seq.stc\zsview_clear(input_self)
 ```
 
-**Реализация в заголовке:** [zsview.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-40) · [Адаптер LMX: seq.lm2:6988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6988)
+**Реализация в заголовке:** [zsview.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-40) · [LMX adapter: seq.lm2:6988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6988)
 
 Источник: [zsview.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-40) · [LMX adapter: seq.lm2:6988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6988)
 
@@ -3646,10 +3646,10 @@ STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
 **Форма вызова [`zsview_cmp`](../seq.lm2#L6881):**
 
 ```lm2
-seq\stc\zsview_cmp(input_x input_y)
+seq.stc\zsview_cmp(input_x input_y)
 ```
 
-**Реализация в заголовке:** [zsview.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-144) · [Адаптер LMX: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
+**Реализация в заголовке:** [zsview.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-144) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
 
 Источник: [zsview.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-144) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
 
@@ -3677,10 +3677,10 @@ STC_INLINE bool zsview_contains ( zsview zs , const char * str )
 **Форма вызова [`zsview_contains`](../seq.lm2#L6541):**
 
 ```lm2
-seq\stc\zsview_contains(input_zs input_str)
+seq.stc\zsview_contains(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-56) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-56) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-56) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -3707,10 +3707,10 @@ STC_INLINE zsview_iter zsview_end ( const zsview * self )
 **Форма вызова [`zsview_end`](../seq.lm2#L6871):**
 
 ```lm2
-seq\stc\zsview_end(input_self)
+seq.stc\zsview_end(input_self)
 ```
 
-**Реализация в заголовке:** [zsview.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-122) · [Адаптер LMX: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
+**Реализация в заголовке:** [zsview.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-122) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
 
 Источник: [zsview.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-122) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6860)
 
@@ -3738,10 +3738,10 @@ STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
 **Форма вызова [`zsview_ends_with`](../seq.lm2#L6547):**
 
 ```lm2
-seq\stc\zsview_ends_with(input_zs input_str)
+seq.stc\zsview_ends_with(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-64) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-64) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-64) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -3769,10 +3769,10 @@ STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
 **Форма вызова [`zsview_eq`](../seq.lm2#L6897):**
 
 ```lm2
-seq\stc\zsview_eq(input_x input_y)
+seq.stc\zsview_eq(input_x input_y)
 ```
 
-**Реализация в заголовке:** [zsview.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-147) · [Адаптер LMX: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
+**Реализация в заголовке:** [zsview.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-147) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
 
 Источник: [zsview.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-147) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
 
@@ -3800,10 +3800,10 @@ STC_INLINE bool zsview_equals ( zsview zs , const char * str )
 **Форма вызова [`zsview_equals`](../seq.lm2#L6553):**
 
 ```lm2
-seq\stc\zsview_equals(input_zs input_str)
+seq.stc\zsview_equals(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-46) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-46) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-46) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -3831,10 +3831,10 @@ STC_INLINE isize zsview_find ( zsview zs , const char * search )
 **Форма вызова [`zsview_find`](../seq.lm2#L6530):**
 
 ```lm2
-seq\stc\zsview_find(input_zs input_search)
+seq.stc\zsview_find(input_zs input_search)
 ```
 
-**Реализация в заголовке:** [zsview.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-51) · [Адаптер LMX: seq.lm2:6523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6523)
+**Реализация в заголовке:** [zsview.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-51) · [LMX adapter: seq.lm2:6523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6523)
 
 Источник: [zsview.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-51) · [LMX adapter: seq.lm2:6523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6523)
 
@@ -3863,10 +3863,10 @@ STC_INLINE zsview zsview_from ( const char * str )
 **Форма вызова [`zsview_from`](../seq.lm2#L5734):**
 
 ```lm2
-seq\stc\zsview_from(input_str)
+seq.stc\zsview_from(input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-38) · [Адаптер LMX: seq.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5728)
+**Реализация в заголовке:** [zsview.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-38) · [LMX adapter: seq.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5728)
 
 Источник: [zsview.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-24) · [LMX adapter: seq.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5728) · [zsview.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-38) · [LMX adapter: seq.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5728)
 
@@ -3894,10 +3894,10 @@ STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
 **Форма вызова [`zsview_from_pos`](../seq.lm2#L6601):**
 
 ```lm2
-seq\stc\zsview_from_pos(input_zs input_pos)
+seq.stc\zsview_from_pos(input_zs input_pos)
 ```
 
-**Реализация в заголовке:** [zsview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-69) · [Адаптер LMX: seq.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6594)
+**Реализация в заголовке:** [zsview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-69) · [LMX adapter: seq.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6594)
 
 Источник: [zsview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-69) · [LMX adapter: seq.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6594)
 
@@ -3926,10 +3926,10 @@ STC_INLINE size_t zsview_hash ( const zsview * self )
 **Форма вызова [`zsview_hash`](../seq.lm2#L6856):**
 
 ```lm2
-seq\stc\zsview_hash(input_self)
+seq.stc\zsview_hash(input_self)
 ```
 
-**Реализация в заголовке:** [zsview.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-141) · [Адаптер LMX: seq.lm2:6850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6850)
+**Реализация в заголовке:** [zsview.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-141) · [LMX adapter: seq.lm2:6850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6850)
 
 Источник: [zsview.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-139) · [LMX adapter: seq.lm2:6850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6850) · [zsview.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-141) · [LMX adapter: seq.lm2:6850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6850)
 
@@ -3957,10 +3957,10 @@ STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
 **Форма вызова [`zsview_icmp`](../seq.lm2#L6887):**
 
 ```lm2
-seq\stc\zsview_icmp(input_x input_y)
+seq.stc\zsview_icmp(input_x input_y)
 ```
 
-**Реализация в заголовке:** [zsview.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-150) · [Адаптер LMX: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
+**Реализация в заголовке:** [zsview.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-150) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
 
 Источник: [zsview.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-150) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6875)
 
@@ -3988,10 +3988,10 @@ STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
 **Форма вызова [`zsview_iends_with`](../seq.lm2#L6559):**
 
 ```lm2
-seq\stc\zsview_iends_with(input_zs input_str)
+seq.stc\zsview_iends_with(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-164) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-164) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-164) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -4019,10 +4019,10 @@ STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
 **Форма вызова [`zsview_ieq`](../seq.lm2#L6903):**
 
 ```lm2
-seq\stc\zsview_ieq(input_x input_y)
+seq.stc\zsview_ieq(input_x input_y)
 ```
 
-**Реализация в заголовке:** [zsview.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-153) · [Адаптер LMX: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
+**Реализация в заголовке:** [zsview.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-153) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
 
 Источник: [zsview.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-153) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6891)
 
@@ -4052,10 +4052,10 @@ STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 **Форма вызова [`zsview_iequals`](../seq.lm2#L6566):**
 
 ```lm2
-seq\stc\zsview_iequals(input_zs input_str)
+seq.stc\zsview_iequals(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-158) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-158) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-156) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534) · [zsview.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-158) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -4082,10 +4082,10 @@ STC_INLINE bool zsview_is_empty ( zsview zs )
 **Форма вызова [`zsview_is_empty`](../seq.lm2#L7091):**
 
 ```lm2
-seq\stc\zsview_is_empty(input_zs)
+seq.stc\zsview_is_empty(input_zs)
 ```
 
-**Реализация в заголовке:** [zsview.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-44) · [Адаптер LMX: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
+**Реализация в заголовке:** [zsview.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-44) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
 
 Источник: [zsview.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-44) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
 
@@ -4113,10 +4113,10 @@ STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
 **Форма вызова [`zsview_istarts_with`](../seq.lm2#L6572):**
 
 ```lm2
-seq\stc\zsview_istarts_with(input_zs input_str)
+seq.stc\zsview_istarts_with(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-161) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-161) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-161) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -4141,10 +4141,10 @@ STC_INLINE void zsview_next ( zsview_iter * it )
 **Форма вызова [`zsview_next`](../seq.lm2#L7001):**
 
 ```lm2
-seq\stc\zsview_next(input_it)
+seq.stc\zsview_next(input_it)
 ```
 
-**Реализация в заголовке:** [zsview.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-126) · [Адаптер LMX: seq.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6997)
+**Реализация в заголовке:** [zsview.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-126) · [LMX adapter: seq.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6997)
 
 Источник: [zsview.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-126) · [LMX adapter: seq.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6997)
 
@@ -4171,10 +4171,10 @@ STC_INLINE isize zsview_size ( zsview zs )
 **Форма вызова [`zsview_size`](../seq.lm2#L7077):**
 
 ```lm2
-seq\stc\zsview_size(input_zs)
+seq.stc\zsview_size(input_zs)
 ```
 
-**Реализация в заголовке:** [zsview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-43) · [Адаптер LMX: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
+**Реализация в заголовке:** [zsview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-43) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
 
 Источник: [zsview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-43) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
 
@@ -4202,10 +4202,10 @@ STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
 **Форма вызова [`zsview_starts_with`](../seq.lm2#L6578):**
 
 ```lm2
-seq\stc\zsview_starts_with(input_zs input_str)
+seq.stc\zsview_starts_with(input_zs input_str)
 ```
 
-**Реализация в заголовке:** [zsview.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-59) · [Адаптер LMX: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
+**Реализация в заголовке:** [zsview.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-59) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
 Источник: [zsview.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-59) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6534)
 
@@ -4234,10 +4234,10 @@ STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
 **Форма вызова [`zsview_subview`](../seq.lm2#L6648):**
 
 ```lm2
-seq\stc\zsview_subview(input_zs input_pos input_len)
+seq.stc\zsview_subview(input_zs input_pos input_len)
 ```
 
-**Реализация в заголовке:** [zsview.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-74) · [Адаптер LMX: seq.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6640)
+**Реализация в заголовке:** [zsview.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-74) · [LMX adapter: seq.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6640)
 
 Источник: [zsview.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-74) · [LMX adapter: seq.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6640)
 
@@ -4264,10 +4264,10 @@ STC_INLINE csview zsview_sv ( zsview zs )
 **Форма вызова [`zsview_sv`](../seq.lm2#L7068):**
 
 ```lm2
-seq\stc\zsview_sv(input_zs)
+seq.stc\zsview_sv(input_zs)
 ```
 
-**Реализация в заголовке:** [zsview.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-41) · [Адаптер LMX: seq.lm2:7063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7063)
+**Реализация в заголовке:** [zsview.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-41) · [LMX adapter: seq.lm2:7063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7063)
 
 Источник: [zsview.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-41) · [LMX adapter: seq.lm2:7063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7063)
 
@@ -4295,10 +4295,10 @@ STC_INLINE zsview zsview_tail ( zsview zs , isize len )
 **Форма вызова [`zsview_tail`](../seq.lm2#L6590):**
 
 ```lm2
-seq\stc\zsview_tail(input_zs input_len)
+seq.stc\zsview_tail(input_zs input_len)
 ```
 
-**Реализация в заголовке:** [zsview.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-80) · [Адаптер LMX: seq.lm2:6583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6583)
+**Реализация в заголовке:** [zsview.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-80) · [LMX adapter: seq.lm2:6583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6583)
 
 Источник: [zsview.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-80) · [LMX adapter: seq.lm2:6583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6583)
 
@@ -4326,10 +4326,10 @@ STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
 **Форма вызова [`zsview_u8_at`](../seq.lm2#L6635):**
 
 ```lm2
-seq\stc\zsview_u8_at(input_zs input_u8pos)
+seq.stc\zsview_u8_at(input_zs input_u8pos)
 ```
 
-**Реализация в заголовке:** [zsview.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-103) · [Адаптер LMX: seq.lm2:6628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6628)
+**Реализация в заголовке:** [zsview.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-103) · [LMX adapter: seq.lm2:6628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6628)
 
 Источник: [zsview.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-103) · [LMX adapter: seq.lm2:6628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6628)
 
@@ -4359,10 +4359,10 @@ STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
 **Форма вызова [`zsview_u8_from_pos`](../seq.lm2#L6624):**
 
 ```lm2
-seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
+seq.stc\zsview_u8_from_pos(input_zs input_u8pos)
 ```
 
-**Реализация в заголовке:** [zsview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:6616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6616)
+**Реализация в заголовке:** [zsview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6616)
 
 Источник: [zsview.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-87) · [LMX adapter: seq.lm2:6616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6616) · [zsview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-89) · [LMX adapter: seq.lm2:6616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6616)
 
@@ -4389,10 +4389,10 @@ STC_INLINE isize zsview_u8_size ( zsview zs )
 **Форма вызова [`zsview_u8_size`](../seq.lm2#L7082):**
 
 ```lm2
-seq\stc\zsview_u8_size(input_zs)
+seq.stc\zsview_u8_size(input_zs)
 ```
 
-**Реализация в заголовке:** [zsview.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
+**Реализация в заголовке:** [zsview.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-110) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
 
 Источник: [zsview.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-110) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7072)
 
@@ -4421,10 +4421,10 @@ STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
 **Форма вызова [`zsview_u8_subview`](../seq.lm2#L6660):**
 
 ```lm2
-seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
+seq.stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 ```
 
-**Реализация в заголовке:** [zsview.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-100) · [Адаптер LMX: seq.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6652)
+**Реализация в заголовке:** [zsview.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-100) · [LMX adapter: seq.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6652)
 
 Источник: [zsview.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-100) · [LMX adapter: seq.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6652)
 
@@ -4452,10 +4452,10 @@ STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
 **Форма вызова [`zsview_u8_tail`](../seq.lm2#L6612):**
 
 ```lm2
-seq\stc\zsview_u8_tail(input_zs input_u8len)
+seq.stc\zsview_u8_tail(input_zs input_u8len)
 ```
 
-**Реализация в заголовке:** [zsview.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-92) · [Адаптер LMX: seq.lm2:6605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6605)
+**Реализация в заголовке:** [zsview.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-92) · [LMX adapter: seq.lm2:6605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6605)
 
 Источник: [zsview.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-92) · [LMX adapter: seq.lm2:6605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6605)
 
@@ -4482,10 +4482,10 @@ STC_INLINE bool zsview_u8_valid ( zsview zs )
 **Форма вызова [`zsview_u8_valid`](../seq.lm2#L7096):**
 
 ```lm2
-seq\stc\zsview_u8_valid(input_zs)
+seq.stc\zsview_u8_valid(input_zs)
 ```
 
-**Реализация в заголовке:** [zsview.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-113) · [Адаптер LMX: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
+**Реализация в заголовке:** [zsview.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-113) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
 
 Источник: [zsview.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-113) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7086)
 

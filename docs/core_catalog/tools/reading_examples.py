@@ -1,11 +1,49 @@
-"""Short, source-linked LMX illustrations embedded in the reading chapters."""
+"""Inline LMX illustrations with internal API provenance for reading chapters."""
 from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
 import re
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from implementation_help import source_viewer_url
+from package_notation import PACKAGE_ROOTS, package_code
+
+
+_ADAPTER_SOURCE = re.compile(
+    r'(?:^|/)docs/core_catalog/bindings/(?:[^/]+/)*[^/]+\.(?:lm[123]|lmx)$')
+
+
+def is_adapter_source_url(url):
+    """Recognize declaration sources without hiding method-help backlinks.
+
+    The retained context contains both source-viewer URLs and ordinary links.
+    Match their target paths, never labels: an external article may legitimately
+    contain ``Adapter`` in an API name.
+    """
+    target = urlsplit(url)
+    paths = [target.path, *parse_qs(target.query).get('doc', ())]
+    return any(_ADAPTER_SOURCE.search(unquote(path).replace('\\', '/'))
+               for path in paths)
+
+
+def full_example_sources(row):
+    """Only complete example programs are useful optional reading links.
+
+    ``sources`` and ``uses`` retain their source coordinates for editorial API
+    review. Declaration links belong to that evidence, not the reading text.
+    """
+    result = []
+    seen = set()
+    for source in row.get('sources', ()):
+        path = Path(source['path'])
+        if path.parts[:3] != ('docs', 'core_catalog', 'examples') or path.suffix not in {'.lm2', '.lm3'}:
+            continue
+        key = (source['path'], source['line'])
+        if key not in seen:
+            seen.add(key)
+            result.append(source)
+    return result
 
 
 @lru_cache(maxsize=256)
@@ -35,8 +73,13 @@ def validate_examples(topic, ident, root):
             raise ValueError('Missing or malformed LMX snippet: ' + ident)
         if len(code.splitlines()) > 28:
             raise ValueError('A reading example has grown beyond a short illustration: ' + ident)
+        local_roots = row.get('local_roots', [])
+        if not isinstance(local_roots, list) or any(name not in PACKAGE_ROOTS for name in local_roots):
+            raise ValueError('Invalid local package-name shadow: ' + ident + '/' + row['id'])
+        if package_code(code, local_roots=local_roots) != code:
+            raise ValueError('Kernel package access needs a first dot: ' + ident + '/' + row['id'])
         if not row.get('sources'):
-            raise ValueError('An example needs an inspectable source: ' + ident)
+            raise ValueError('An example needs internal source provenance: ' + ident)
         for source in [*row.get('sources', ()), *row.get('uses', ())]:
             relative = Path(source.get('path', ''))
             if relative.is_absolute() or '..' in relative.parts or not (root / relative).is_file():
@@ -62,15 +105,11 @@ def render_example(row, document, language):
              '### ' + row['title'][language].strip(), '', row['lead'][language].strip(), '',
              '```lmx', row['code'].strip('\n'), '```', '', row['explanation'][language].strip(), '']
     references = []
-    seen = set()
-    for source in [*row.get('sources', ()), *row.get('uses', ())]:
-        key = (source['path'], source['line'])
-        if key in seen:
-            continue
-        seen.add(key)
-        caption = source.get('symbol') or Path(source['path']).name
+    for source in full_example_sources(row):
+        caption = Path(source['path']).name
         url = source_viewer_url(source['path'], source['line'], document, language)
         references.append('[' + label(caption) + '](' + url + ')')
-    lines += [('Пример и операции: ' if language == 'ru' else 'Example and operations: ')
-              + ' · '.join(references) + '.', '']
+    if references:
+        lines += [('Полный пример: ' if language == 'ru' else 'Full example: ')
+                  + ' · '.join(references) + '.', '']
     return lines

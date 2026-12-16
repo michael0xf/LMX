@@ -87,15 +87,15 @@ table contains vectors (3,0),(0,3); ids=[0,1], dimension=2.
 
 ```lmx
 out :[2]float
-Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
-Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
-Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
-Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
+Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
+Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
 ```
 
 The output (1/√2,1/√2) has length one.
 
-Example and operations: [more\_science\_mean\_token\_vector.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.lm3&lang=en#line-16) · [ml\\embedding\\lmx\_static\_embeddings\_encode\_ids](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-244) · [math\\fabsf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36891).
+Full example: [more\_science\_mean\_token\_vector.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.lm3&lang=en#line-16).
 
 <a id="reading-figure-4"></a>
 
@@ -121,17 +121,17 @@ Token vectors (3, 0) and (0, 3) have mean (1.5, 1.5). Normalization, scaling to 
 database and query are declared; sqlite-vec is initialized for this database.
 
 ```lmx
-Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
-Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
-Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
-Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW() && db\sql\column_double(query, 0) = 5.0)
-Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
-Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK() && db\sql\close(database) = SqliteNative\SQLITE_OK())
+Standard\assert(db.sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
+Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
+Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
+Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
+Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK() && db.sql\close(database) = SqliteNative\SQLITE_OK())
 ```
 
 The L2 distance between (1,2) and (4,6) is five.
 
-Example and operations: [more\_data\_sqlite\_vec\_distance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en#line-10) · [db\\sql\\open](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24497) · [db\\sql\\vector\\sqlite3\_vec\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31117) · [db\\sql\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25593) · [db\\sql\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28921) · [db\\sql\\column\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27460) · [db\\sql\\finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29011) · [db\\sql\\close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28372).
+Full example: [more\_data\_sqlite\_vec\_distance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en#line-10).
 
 <a id="reading-figure-5"></a>
 
@@ -150,16 +150,16 @@ The L2 distance between (1, 2) and (4, 6) is 5. Cosine distance compares directi
 start=(1,2,3), target=(4,6,3); output vectors are declared.
 
 ```lmx
-math\linear\linmath\vec3_sub(difference target start)
-distance :float math\linear\vec3_len(difference)
+math.linear\linmath\vec3_sub(difference target start)
+distance :float math.linear\vec3_len(difference)
 Standard\assert(distance > 0.0)
-math\linear\linmath\vec3_norm(direction difference)
-math\linear\linmath\vec3_scale(step direction 2.0)
+math.linear\linmath\vec3_norm(direction difference)
+math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
 This geometrically illustrates normalization without a language-embedding model.
 
-Example and operations: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33557) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33504) · [math\\linear\\linmath\\vec3\_scale](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33517).
+Full example: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13).
 
 <a id="reading-figure-6"></a>
 

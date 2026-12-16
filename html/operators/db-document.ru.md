@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\document`.
+Группа: `db.document`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -46,14 +46,14 @@
 | `params`, `req`, `cred`, `opts`, `token`, `access_token`, `token_resource`, `metadata_path` | Параметры запроса удостоверений, токен и его срок действия. Audience/resource выбирает сервис, для которого запрашивается токен. |
 | `callback`, `fn`, `opt_port`, `opt_extra_headers`, `userdata`, `user_data`, `opt_host`, `opt_imds_host` | Обработчик получения удостоверений, его пользовательские данные и параметры обращения к сервису токенов. |
 
-- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579)
+- [`db.document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579)
 
   Уничтожить и обнулить token сервисной учетной записи GCP.
 
   **Форма вызова [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
+  db.document\mongo_c_driver\gcp_access_token_destroy(input_token)
   ```
 
   **Реализация C:** [service-gcp.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-107)
@@ -66,7 +66,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252)
+- [`db.document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252)
 
   Попытайтесь получить новый token сервисной учетной записи GCP с сервера метаданных GCP.
 
@@ -75,7 +75,7 @@
   **Форма вызова [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
+  db.document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
 
   <details>
@@ -95,7 +95,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270)
+- [`db.document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270)
 
   Попробуйте проанализировать token доступа GCP из ответа сервера метаданных JSON.
 
@@ -105,7 +105,7 @@
   **Форма вызова [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
+  db.document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
 
   <details>
@@ -126,14 +126,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569)
+- [`db.document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569)
 
   Уничтожить запрос GCP, созданный с помощью gcp_request_init().
 
   **Форма вызова [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_destroy(input_req)
+  db.document\mongo_c_driver\gcp_request_destroy(input_req)
   ```
 
   **Реализация C:** [service-gcp.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-92)
@@ -146,7 +146,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232)
+- [`db.document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232)
 
   Инициализируйте новый запрос GCP HTTP .
 
@@ -155,7 +155,7 @@
   **Форма вызова [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
+  db.document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
   <details>
@@ -175,14 +175,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611)
+- [`db.document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611)
 
   Уничтожить и обнулить object token доступа
 
   **Форма вызова [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
+  db.document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
   ```
 
   **Реализация C:** [mcd-azure.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-179)
@@ -195,7 +195,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466)
+- [`db.document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466)
 
   Попытайтесь получить новый token доступа OAuth2 с сервера Azure IMDS HTTP .
 
@@ -204,7 +204,7 @@
   **Форма вызова [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
+  db.document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
   <details>
@@ -224,7 +224,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306)
+- [`db.document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306)
 
   Попробуйте проанализировать token доступа Azure из ответа метаданных IMDS JSON.
 
@@ -234,7 +234,7 @@
   **Форма вызова [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
+  db.document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
 
   <details>
@@ -255,14 +255,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622)
+- [`db.document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622)
 
   Уничтожить запрос IMDS, созданный с помощью mcd_azure_imds_request_init().
 
   **Форма вызова [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
+  db.document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
   ```
 
   **Реализация C:** [mcd-azure.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-92)
@@ -275,7 +275,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327)
+- [`db.document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327)
 
   Инициализируйте новый запрос IMDS HTTP .
 
@@ -285,7 +285,7 @@
   **Форма вызова [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
+  db.document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
 
   <details>
@@ -305,12 +305,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018)
+- [`db.document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018)
 
   **Форма вызова [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   **Реализация C:** [mongoc-client-side-encryption.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-232)
@@ -323,12 +323,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285)
+- [`db.document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285)
 
   **Форма вызова [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   **Реализация C:** [mongoc-client-side-encryption.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-323)
@@ -341,12 +341,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634)
+- [`db.document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634)
 
   **Форма вызова [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
+  db.document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-695)
@@ -359,12 +359,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173)
+- [`db.document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173)
 
   **Форма вызова [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
+  db.document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
   ```
 
   **Реализация C:** [mongoc-client.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2800)
@@ -377,12 +377,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252)
+- [`db.document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252)
 
   **Форма вызова [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-68)
@@ -395,12 +395,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826)
+- [`db.document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826)
 
   **Форма вызова [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-76)
@@ -413,12 +413,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836)
+- [`db.document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836)
 
   **Форма вызова [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-83)
@@ -431,12 +431,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004)
+- [`db.document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004)
 
   **Форма вызова [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
+  db.document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-44)
@@ -449,12 +449,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503)
+- [`db.document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503)
 
   **Форма вызова [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
+  db.document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-56)
@@ -467,12 +467,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242)
+- [`db.document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242)
 
   **Форма вызова [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-181)
@@ -485,12 +485,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795)
+- [`db.document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795)
 
   **Форма вызова [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-144)
@@ -503,12 +503,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815)
+- [`db.document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815)
 
   **Форма вызова [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-130)
@@ -521,12 +521,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785)
+- [`db.document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785)
 
   **Форма вызова [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-166)
@@ -539,12 +539,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805)
+- [`db.document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805)
 
   **Форма вызова [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
   ```
 
   <a id="worked-capi_7f4e2ae11c2700bf"></a>
@@ -553,7 +553,7 @@
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  versionCode :int32_t db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+  versionCode :int32_t db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
   sameVersion :int (versionCode = expectedVersion)
   ```
 
@@ -569,12 +569,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962)
+- [`db.document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962)
 
   **Форма вызова [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
+  db.document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-90)
@@ -587,12 +587,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262)
+- [`db.document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262)
 
   **Форма вызова [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-238)
@@ -605,12 +605,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847)
+- [`db.document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847)
 
   **Форма вызова [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-247)
@@ -623,12 +623,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857)
+- [`db.document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857)
 
   **Форма вызова [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-254)
@@ -641,12 +641,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154)
+- [`db.document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154)
 
   **Форма вызова [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
+  db.document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-203)
@@ -659,12 +659,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327)
+- [`db.document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327)
 
   **Форма вызова [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
+  db.document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
   ```
 
   **Реализация C:** [mongoc-oidc-callback.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-218)
@@ -677,12 +677,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338)
+- [`db.document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338)
 
   **Форма вызова [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2148)
@@ -708,7 +708,7 @@
 | `command`, `pipeline` | BSON-описание команды, pipeline, условия выбора или новых данных. Для нескольких документов n_documents задаёт число элементов массива. |
 | `opts`, `read_prefs` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 
-- [`db\document\mongoc_client_find_databases`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff)
+- [`db.document\mongoc_client_find_databases`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff)
 
   **Форма вызова `mongoc_client_find_databases`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -722,12 +722,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126)
+- [`db.document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126)
 
   **Форма вызова [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
   ```
 
   **Реализация C:** [mongoc-client.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2329)
@@ -740,7 +740,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851)
+- [`db.document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851)
 
   --------------------------------------------------------------------------
 
@@ -774,7 +774,7 @@
   **Форма вызова [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
+  db.document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
   ```
 
   <details>
@@ -802,7 +802,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_database_names`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5)
+- [`db.document\mongoc_client_get_database_names`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5)
 
   **Форма вызова `mongoc_client_get_database_names`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -816,12 +816,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143)
+- [`db.document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143)
 
   **Форма вызова [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2280)
@@ -834,7 +834,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959)
+- [`db.document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959)
 
   --------------------------------------------------------------------------
 
@@ -848,7 +848,7 @@
   **Форма вызова [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
 
   <details>
@@ -874,7 +874,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147)
+- [`db.document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147)
 
   mongoc_database_add_user:
 
@@ -884,7 +884,7 @@
   **Форма вызова [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
+  db.document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-409)
@@ -897,12 +897,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412)
+- [`db.document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412)
 
   **Форма вызова [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-181)
@@ -915,7 +915,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338)
+- [`db.document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338)
 
   **Фрагмент исходного примера:**
 
@@ -940,7 +940,7 @@
   **Форма вызова [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-278)
@@ -953,7 +953,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054)
+- [`db.document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054)
 
   --------------------------------------------------------------------------
 
@@ -967,7 +967,7 @@
   **Форма вызова [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_copy(input_database)
+  db.document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
 
   <details>
@@ -990,7 +990,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076)
+- [`db.document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076)
 
   --------------------------------------------------------------------------
 
@@ -1022,7 +1022,7 @@
   **Форма вызова [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_destroy(input_database)
+  db.document\mongo_c_driver\mongoc_database_destroy(input_database)
   ```
 
   <details>
@@ -1044,7 +1044,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216)
+- [`db.document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216)
 
   --------------------------------------------------------------------------
 
@@ -1055,7 +1055,7 @@
   **Форма вызова [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
+  db.document\mongo_c_driver\mongoc_database_drop(input_database input_error)
   ```
 
   <a id="worked-capi_f0dd057c68bc239f"></a>
@@ -1065,7 +1065,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_database_drop(database givenError)
   if: flag
       matches += 1
   ```
@@ -1098,12 +1098,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255)
+- [`db.document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255)
 
   **Форма вызова [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
+  db.document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-327)
@@ -1116,12 +1116,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064)
+- [`db.document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064)
 
   **Форма вызова [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_name(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_name(input_database)
   ```
 
   **Реализация C:** [mongoc-database.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1229)
@@ -1134,12 +1134,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354)
+- [`db.document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354)
 
   **Форма вызова [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-213)
@@ -1152,12 +1152,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369)
+- [`db.document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369)
 
   **Форма вызова [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-255)
@@ -1170,12 +1170,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224)
+- [`db.document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224)
 
   **Форма вызова [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
+  db.document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-376)
@@ -1188,12 +1188,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181)
+- [`db.document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181)
 
   **Форма вызова [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
+  db.document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-356)
@@ -1206,12 +1206,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860)
+- [`db.document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860)
 
   **Форма вызова [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
   ```
 
   **Реализация C:** [mongoc-database.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1238)
@@ -1224,12 +1224,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293)
+- [`db.document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293)
 
   **Форма вызова [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-236)
@@ -1242,12 +1242,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270)
+- [`db.document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270)
 
   **Форма вызова [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_database(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2506)
@@ -1260,12 +1260,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563)
+- [`db.document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563)
 
   **Форма вызова [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
+  db.document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
   ```
 
   **Реализация C:** [mongoc-uri.c:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2513)
@@ -1287,7 +1287,7 @@ BCON строит BSON из последовательности описани�
 | --- | --- |
 | `_t`, `bson`, `ctx`, `varargs`, `opt`, `val`, `va`, `ap` | BCON получает документ, контекст построения и последовательность маркеров с их значениями. Маркер определяет, как читать следующий аргумент; ctx сохраняет вложенность. |
 
-- [`db\document\bcon_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44)
+- [`db.document\bcon_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44)
 
   **Форма вызова `bcon_append`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1301,7 +1301,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_append_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63)
+- [`db.document\bcon_append_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63)
 
   **Форма вызова `bcon_append_ctx`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1315,12 +1315,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386)
+- [`db.document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386)
 
   **Форма вызова [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
+  db.document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
   ```
 
   **Реализация C:** [bson-bcon.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-970)
@@ -1333,14 +1333,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521)
+- [`db.document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521)
 
   Append_ctx_va использует va_list до тех пор, пока не будет найден NULL, добавляя его в bson по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
 
   **Форма вызова [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
+  db.document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
 
   <details>
@@ -1364,12 +1364,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065)
+- [`db.document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065)
 
   **Форма вызова [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bool(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:67 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-67) · [LMX adapter: db.lm2:8059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059)
@@ -1382,12 +1382,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554)
+- [`db.document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554)
 
   **Форма вызова [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:68 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-68) · [LMX adapter: db.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548)
@@ -1400,12 +1400,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406)
+- [`db.document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406)
 
   **Форма вызова [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-70) · [LMX adapter: db.lm2:8400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400)
@@ -1418,12 +1418,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428)
+- [`db.document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428)
 
   **Форма вызова [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:53 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-53) · [LMX adapter: db.lm2:8422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422)
@@ -1436,12 +1436,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134)
+- [`db.document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134)
 
   **Форма вызова [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_type(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:69 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-69) · [LMX adapter: db.lm2:1128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128)
@@ -1454,12 +1454,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450)
+- [`db.document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450)
 
   **Форма вызова [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-71) · [LMX adapter: db.lm2:8444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444)
@@ -1472,12 +1472,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471)
+- [`db.document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471)
 
   **Форма вызова [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:52 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-52) · [LMX adapter: db.lm2:8465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465)
@@ -1490,12 +1490,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145)
+- [`db.document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145)
 
   **Форма вызова [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:48 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-48) · [LMX adapter: db.lm2:1139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139)
@@ -1508,12 +1508,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227)
+- [`db.document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227)
 
   **Форма вызова [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:49 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-49) · [LMX adapter: db.lm2:1221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221)
@@ -1526,12 +1526,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439)
+- [`db.document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439)
 
   **Форма вызова [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:66 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-66) · [LMX adapter: db.lm2:8433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433)
@@ -1544,12 +1544,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460)
+- [`db.document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460)
 
   **Форма вызова [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:60 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-60) · [LMX adapter: db.lm2:8455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455)
@@ -1562,12 +1562,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564)
+- [`db.document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564)
 
   **Форма вызова [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:61 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-61) · [LMX adapter: db.lm2:11559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559)
@@ -1580,12 +1580,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238)
+- [`db.document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238)
 
   **Форма вызова [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:56 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-56) · [LMX adapter: db.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232)
@@ -1598,12 +1598,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249)
+- [`db.document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249)
 
   **Форма вызова [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:57 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-57) · [LMX adapter: db.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243)
@@ -1616,12 +1616,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260)
+- [`db.document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260)
 
   **Форма вызова [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double(input__t)
+  db.document\mongo_c_driver\bcon_ensure_double(input__t)
   ```
 
   <a id="worked-capi_5111e71aaf0ced66"></a>
@@ -1631,7 +1631,7 @@ BCON строит BSON из последовательности описани�
 
   ```lm2
   double:
-      observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+      observed := db.document\mongo_c_driver\bcon_ensure_double(_t)
       difference := observed - reference
   ```
 
@@ -1647,12 +1647,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558)
+- [`db.document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558)
 
   **Форма вызова [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:51 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-51) · [LMX adapter: db.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552)
@@ -1665,12 +1665,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304)
+- [`db.document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304)
 
   **Форма вызова [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int32(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:62 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-62) · [LMX adapter: db.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298)
@@ -1683,12 +1683,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590)
+- [`db.document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590)
 
   **Форма вызова [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:63 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-63) · [LMX adapter: db.lm2:10584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584)
@@ -1701,12 +1701,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315)
+- [`db.document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315)
 
   **Форма вызова [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int64(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:64 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-64) · [LMX adapter: db.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309)
@@ -1719,12 +1719,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601)
+- [`db.document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601)
 
   **Форма вызова [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:65 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-65) · [LMX adapter: db.lm2:10595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595)
@@ -1737,12 +1737,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123)
+- [`db.document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123)
 
   **Форма вызова [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
+  db.document\mongo_c_driver\bcon_ensure_subtype(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:54 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-54) · [LMX adapter: db.lm2:1117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117)
@@ -1755,12 +1755,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417)
+- [`db.document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417)
 
   **Форма вызова [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:55 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-55) · [LMX adapter: db.lm2:8411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411)
@@ -1773,12 +1773,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586)
+- [`db.document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586)
 
   **Форма вызова [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
+  db.document\mongo_c_driver\bcon_ensure_uint32(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:58 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-58) · [LMX adapter: db.lm2:11580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580)
@@ -1791,12 +1791,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575)
+- [`db.document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575)
 
   **Форма вызова [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
   ```
 
   **Реализация в заголовке:** [bson-bcon.h:59 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-59) · [LMX adapter: db.lm2:11569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569) · [тело макроса: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569)
@@ -1809,7 +1809,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_extract`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320)
+- [`db.document\bcon_extract`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320)
 
   **Форма вызова `bcon_extract`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1823,7 +1823,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_extract_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab)
+- [`db.document\bcon_extract_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab)
 
   **Форма вызова `bcon_extract_ctx`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1837,12 +1837,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395)
+- [`db.document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395)
 
   **Форма вызова [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
+  db.document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
   ```
 
   **Реализация C:** [bson-bcon.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-903)
@@ -1855,14 +1855,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539)
+- [`db.document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539)
 
   extract_ctx_va использует va_list до тех пор, пока не будет найден NULL, извлекая значения по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
 
   **Форма вызова [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
+  db.document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
 
   <details>
@@ -1888,7 +1888,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_extract_va`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7)
+- [`db.document\bcon_extract_va`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7)
 
   **Форма вызова `bcon_extract_va`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1900,7 +1900,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\bcon_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3)
+- [`db.document\bcon_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3)
 
   **Форма вызова `bcon_new`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1914,12 +1914,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973)
+- [`db.document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973)
 
   **Форма вызова [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
+  db.document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
   ```
 
   **Реализация C:** [mongoc-optional.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-41)
@@ -1932,12 +1932,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874)
+- [`db.document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874)
 
   **Форма вызова [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_value(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_value(input_opt)
   ```
 
   **Реализация C:** [mongoc-optional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-34)
@@ -1962,14 +1962,14 @@ BCON строит BSON из последовательности описани�
 | `cursor_id`, `server_id`, `cursor_ids`, `number_of_cursor_ids`, `batch_size`, `limit`, `max_await_time_ms` | Идентификаторы курсора/сервера и пределы чтения: размер порции, общий limit и время ожидания в миллисекундах. Массив cursor_ids сопровождается числом элементов. |
 | `arg1`, `arg2`, `bson`, `reply`, `opts` | В mongoc_change_stream_next arg1 — change stream, arg2 — место для ссылки на следующий BSON-документ. В mongoc_cursor_next эти же роли называются cursor и bson; документ остаётся во владении читающего объекта. |
 
-- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729)
+- [`db.document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729)
 
   Получите field OP_GET_MORE cursorID .
 
   **Форма вызова [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
   <details>
@@ -1989,14 +1989,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712)
+- [`db.document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712)
 
   Установите field OP_GET_MORE cursorID .
 
   **Форма вызова [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   <details>
@@ -2016,14 +2016,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551)
+- [`db.document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551)
 
   Получите field OP_KILL_CURSORS cursorIDs .
 
   **Форма вызова [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
 
   <details>
@@ -2045,14 +2045,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677)
+- [`db.document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677)
 
   Получите field OP_KILL_CURSORS numberOfCursorIDs .
 
   **Форма вызова [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
   ```
 
   <a id="worked-capi_bdcaaefc777d41ad"></a>
@@ -2061,7 +2061,7 @@ BCON строит BSON из последовательности описани�
   Сравним результат `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+  measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2084,14 +2084,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403)
+- [`db.document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403)
 
   Установите field OP_KILL_CURSORS cursorIDs .
 
   **Форма вызова [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
 
   <details>
@@ -2111,14 +2111,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735)
+- [`db.document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735)
 
   Получите field OP_REPLY cursorID .
 
   **Форма вызова [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
 
   <details>
@@ -2138,14 +2138,14 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719)
+- [`db.document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719)
 
   Установите field OP_REPLY cursorID .
 
   **Форма вызова [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   <details>
@@ -2165,12 +2165,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787)
+- [`db.document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787)
 
   **Форма вызова [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
+  db.document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
   ```
 
   **Реализация C:** [mongoc-change-stream.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-614)
@@ -2183,12 +2183,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778)
+- [`db.document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778)
 
   **Форма вызова [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
+  db.document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
   ```
 
   **Реализация C:** [mongoc-change-stream.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-463)
@@ -2201,12 +2201,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922)
+- [`db.document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922)
 
   **Форма вызова [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
+  db.document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [mongoc-change-stream.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-474)
@@ -2219,12 +2219,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684)
+- [`db.document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684)
 
   **Форма вызова [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1210)
@@ -2237,12 +2237,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674)
+- [`db.document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674)
 
   **Форма вызова [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_current(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1258)
@@ -2255,7 +2255,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040)
+- [`db.document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040)
 
   **Фрагмент исходного примера:**
 
@@ -2280,7 +2280,7 @@ BCON строит BSON из последовательности описани�
   **Форма вызова [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-585)
@@ -2293,12 +2293,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694)
+- [`db.document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694)
 
   **Форма вызова [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1297)
@@ -2311,7 +2311,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d)
+- [`db.document\mongoc_cursor_get_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d)
 
   **Форма вызова `mongoc_cursor_get_hint`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2323,12 +2323,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063)
+- [`db.document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063)
 
   **Форма вызова [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
+  db.document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1183)
@@ -2341,12 +2341,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658)
+- [`db.document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658)
 
   **Форма вызова [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1373)
@@ -2359,12 +2359,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664)
+- [`db.document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664)
 
   **Форма вызова [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1324)
@@ -2377,12 +2377,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700)
+- [`db.document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700)
 
   **Форма вызова [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1393)
@@ -2395,12 +2395,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706)
+- [`db.document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706)
 
   **Форма вызова [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1364)
@@ -2413,12 +2413,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031)
+- [`db.document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031)
 
   **Форма вызова [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_more(input_cursor)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1168)
@@ -2431,12 +2431,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868)
+- [`db.document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868)
 
   **Форма вызова [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
+  db.document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1408)
@@ -2449,7 +2449,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077)
+- [`db.document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077)
 
   **Фрагмент исходного примера:**
 
@@ -2474,7 +2474,7 @@ BCON строит BSON из последовательности описани�
   **Форма вызова [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
+  db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1080)
@@ -2487,12 +2487,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089)
+- [`db.document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089)
 
   **Форма вызова [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
+  db.document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1267)
@@ -2505,7 +2505,7 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_set_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c)
+- [`db.document\mongoc_cursor_set_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c)
 
   **Форма вызова `mongoc_cursor_set_hint`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2517,12 +2517,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020)
+- [`db.document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020)
 
   **Форма вызова [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
+  db.document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1306)
@@ -2535,12 +2535,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101)
+- [`db.document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101)
 
   **Форма вызова [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
+  db.document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1382)
@@ -2553,12 +2553,12 @@ BCON строит BSON из последовательности описани�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113)
+- [`db.document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113)
 
   **Форма вызова [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
+  db.document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1343)
@@ -2583,7 +2583,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 | `opts`, `file_id`, `filename`, `filter`, `opt`, `source`, `iov`, `iovcnt` | Идентификатор и имя файла, фильтр GridFS либо источник/назначение передачи. iov содержит массив буферов, iovcnt задаёт его длину. |
 | `timeout_msec`, `min_bytes`, `delta`, `whence` | Предел ожидания в миллисекундах и минимальный объём чтения. delta вместе с whence задаёт перемещение позиции файла. |
 
-- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903)
+- [`db.document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903)
 
   --------------------------------------------------------------------------
 
@@ -2597,7 +2597,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   **Форма вызова [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
+  db.document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
   <details>
@@ -2625,12 +2625,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437)
+- [`db.document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437)
 
   **Форма вызова [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-537)
@@ -2643,12 +2643,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663)
+- [`db.document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663)
 
   **Форма вызова [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-445)
@@ -2661,12 +2661,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096)
+- [`db.document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096)
 
   **Форма вызова [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-526)
@@ -2679,12 +2679,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696)
+- [`db.document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696)
 
   **Форма вызова [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-409)
@@ -2697,12 +2697,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603)
+- [`db.document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603)
 
   **Форма вызова [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-487)
@@ -2715,12 +2715,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389)
+- [`db.document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389)
 
   **Форма вызова [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-84)
@@ -2733,12 +2733,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678)
+- [`db.document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678)
 
   **Форма вызова [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-334)
@@ -2751,12 +2751,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565)
+- [`db.document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565)
 
   **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-210)
@@ -2769,12 +2769,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624)
+- [`db.document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624)
 
   **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-163)
@@ -2787,12 +2787,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588)
+- [`db.document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588)
 
   **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-299)
@@ -2805,12 +2805,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647)
+- [`db.document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647)
 
   **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-242)
@@ -2823,14 +2823,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934)
+- [`db.document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934)
 
   создать пустой файл Gridfs
 
   **Форма вызова [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
+  db.document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-297)
@@ -2843,14 +2843,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950)
+- [`db.document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950)
 
   создать файл Gridfs из stream
 
   **Форма вызова [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
+  db.document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
 
   <details>
@@ -2870,12 +2870,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222)
+- [`db.document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222)
 
   **Форма вызова [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-162)
@@ -2888,12 +2888,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885)
+- [`db.document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885)
 
   **Форма вызова [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-141)
@@ -2906,12 +2906,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198)
+- [`db.document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198)
 
   **Форма вызова [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-371)
@@ -2924,12 +2924,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176)
+- [`db.document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176)
 
   **Форма вызова [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-105) · [тело макроса: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -2942,12 +2942,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143)
+- [`db.document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143)
 
   **Форма вызова [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1104)
@@ -2960,12 +2960,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124)
+- [`db.document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124)
 
   **Форма вызова [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-104) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -2978,12 +2978,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129)
+- [`db.document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129)
 
   **Форма вызова [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-103) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -2996,7 +2996,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_id`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac)
+- [`db.document\mongoc_gridfs_file_get_id`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac)
 
   **Форма вызова `mongoc_gridfs_file_get_id`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3010,12 +3010,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152)
+- [`db.document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152)
 
   **Форма вызова [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1096)
@@ -3028,12 +3028,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134)
+- [`db.document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134)
 
   **Форма вызова [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-102) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -3046,12 +3046,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181)
+- [`db.document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181)
 
   **Форма вызова [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-106) · [тело макроса: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -3064,12 +3064,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157)
+- [`db.document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157)
 
   **Форма вызова [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1112)
@@ -3082,12 +3082,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114)
+- [`db.document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114)
 
   **Форма вызова [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
   ```
 
   **Реализация C:** [mongoc-gridfs-file-list.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-120)
@@ -3100,12 +3100,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106)
+- [`db.document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106)
 
   **Форма вызова [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
   ```
 
   **Реализация C:** [mongoc-gridfs-file-list.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-93)
@@ -3118,14 +3118,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842)
+- [`db.document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842)
 
   readv для файла Gridfs timeout_msec не используется
 
   **Форма вызова [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-432)
@@ -3138,12 +3138,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771)
+- [`db.document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771)
 
   **Форма вызова [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1120)
@@ -3156,14 +3156,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167)
+- [`db.document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167)
 
   сохранить файл Gridfs
 
   **Форма вызова [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
   ```
 
   <a id="worked-capi_bd2c6530f2e16e42"></a>
@@ -3173,7 +3173,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+  flag :native_bool db.document\mongo_c_driver\mongoc_gridfs_file_save(file)
   if: flag
       matches += 1
   ```
@@ -3190,7 +3190,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751)
+- [`db.document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751)
 
   mongoc_gridfs_file_seek:
 
@@ -3200,7 +3200,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   **Форма вызова [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
+  db.document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
   <details>
@@ -3226,12 +3226,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783)
+- [`db.document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783)
 
   **Форма вызова [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-105) · [тело макроса: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -3244,12 +3244,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720)
+- [`db.document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720)
 
   **Форма вызова [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-104) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -3262,12 +3262,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726)
+- [`db.document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726)
 
   **Форма вызова [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-103) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -3280,14 +3280,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807)
+- [`db.document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807)
 
   mongoc_gridfs_file_set_id:
 
   **Форма вызова [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
 
   <details>
@@ -3307,12 +3307,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732)
+- [`db.document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732)
 
   **Форма вызова [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-102) · [тело макроса: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -3325,12 +3325,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790)
+- [`db.document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790)
 
   **Форма вызова [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
   ```
 
   **Реализация через макрос:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-106) · [тело макроса: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -3343,12 +3343,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190)
+- [`db.document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190)
 
   **Форма вызова [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1064)
@@ -3361,14 +3361,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824)
+- [`db.document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824)
 
   запись в файл Gridfs timeout_msec не используется
 
   **Форма вызова [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-500)
@@ -3381,14 +3381,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872)
+- [`db.document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872)
 
   найти один файл Gridfs по имени файла
 
   **Форма вызова [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-222)
@@ -3401,14 +3401,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920)
+- [`db.document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920)
 
   найти один файл Gridfs
 
   **Форма вызова [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-189)
@@ -3421,14 +3421,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901)
+- [`db.document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901)
 
   найти все соответствующие файлы Gridfs
 
   **Форма вызова [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
+  db.document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-181)
@@ -3441,12 +3441,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208)
+- [`db.document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208)
 
   **Форма вызова [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-320)
@@ -3459,14 +3459,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214)
+- [`db.document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214)
 
   function доступа для коллекций
 
   **Форма вызова [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-312)
@@ -3479,12 +3479,12 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857)
+- [`db.document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857)
 
   **Форма вызова [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-329)
@@ -3497,7 +3497,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_stream_gridfs_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_64f41dce47923f0a)
+- [`db.document\mongoc_stream_gridfs_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_64f41dce47923f0a)
 
   **Форма вызова `mongoc_stream_gridfs_new`:** Не удалось разрешить извлечённое исходное объявление
 
@@ -3521,14 +3521,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 | `str`, `strlen`, `buffer`, `bufsize`, `length`, `dst`, `dstptr` | Входной текст с длиной и место для преобразованного текста/кодовых точек. В utf8proc длины UTF-8 измеряются в байтах, буфер UTF-32 — числом кодовых точек. |
 | `codepoint`, `options`, `c`, `codepoint1`, `codepoint2`, `custom_func`, `custom_data`, `state` | Кодовые точки, флаги преобразования и состояние поиска границ. custom_func получает кодовую точку и custom_data для пользовательского преобразования. |
 
-- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518)
+- [`db.document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518)
 
   Нормализация NFC (`UTF8PROC_COMPOSE`).
 
   **Форма вызова [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFC(input_str)
+  db.document\mongo_c_driver\utf8proc_NFC(input_str)
   ```
 
   **Реализация C:** [utf8proc.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-812)
@@ -3541,14 +3541,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525)
+- [`db.document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525)
 
   Нормализация NFD (`UTF8PROC_DECOMPOSE`).
 
   **Форма вызова [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFD(input_str)
+  db.document\mongo_c_driver\utf8proc_NFD(input_str)
   ```
 
   **Реализация C:** [utf8proc.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-805)
@@ -3561,14 +3561,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532)
+- [`db.document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532)
 
   Нормализация NFKC (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT`).
 
   **Форма вызова [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKC(input_str)
   ```
 
   **Реализация C:** [utf8proc.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-826)
@@ -3581,14 +3581,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540)
+- [`db.document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540)
 
   Нормализация NFKC_Casefold (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT` и `UTF8PROC_CASEFOLD` и `UTF8PROC_IGNORE`).
 
   **Форма вызова [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
   ```
 
   **Реализация C:** [utf8proc.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-833)
@@ -3601,14 +3601,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547)
+- [`db.document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547)
 
   Нормализация NFKD (`UTF8PROC_DECOMPOSE` и `UTF8PROC_COMPAT`).
 
   **Форма вызова [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKD(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKD(input_str)
   ```
 
   **Реализация C:** [utf8proc.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-819)
@@ -3621,14 +3621,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681)
+- [`db.document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681)
 
   Возвращает категорию Юникода для кодовой точки (одну из констант utf8proc_category_t).
 
   **Форма вызова [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_category(input_codepoint)
   ```
 
   **Реализация C:** [utf8proc.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-439)
@@ -3641,14 +3641,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691)
+- [`db.document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691)
 
   Возвращает двухбуквенную (оканчивающуюся нулем) string категории Юникода для кодовой точки (например, `"Lu"` или `"Co"`).
 
   **Форма вызова [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_category_string(input_codepoint)
   ```
 
   **Реализация C:** [utf8proc.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-443)
@@ -3661,14 +3661,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653)
+- [`db.document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653)
 
   Учитывая кодовую точку, верните ширину символа, аналогичную `wcwidth(codepoint)`, за исключением того, что для непечатаемых кодовых точек возвращается ширина 0 вместо -1, как в `wcwidth`.
 
   **Форма вызова [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
 
   <details>
@@ -3691,14 +3691,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663)
+- [`db.document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663)
 
   Учитывая кодовую точку, выведите информацию о том, имеет ли она class ширины A в Восточной Азии (неоднозначно).
 
   **Форма вызова [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
   ```
 
   <a id="worked-capi_5ba8a95f36fa0c7f"></a>
@@ -3708,10 +3708,10 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   ```lm2
   ReadUtf8procCharwidthAmbiguous:
-      codepoint :db\document\mongo_c_driver\utf8proc_int32_t
-      return: db\document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
+      codepoint :db.document\mongo_c_driver\utf8proc_int32_t
+      return: db.document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
       run:
-          return: db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
+          return: db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
   ```
 
   При вызове `run` получим значение типа `UTF8PROC_DLLEXPORT_utf8proc_bool`. Его можно передать следующему методу с таким же типом входа.
@@ -3733,7 +3733,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671)
+- [`db.document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671)
 
   Проверьте, действителен ли код (независимо от того, присвоено ли ему значение текущим стандартом Unicode).
 
@@ -3742,7 +3742,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
   ```
 
   **Реализация C:** [utf8proc.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-173)
@@ -3755,14 +3755,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166)
+- [`db.document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166)
 
   То же, что utf8proc_decompose_char(), но действует на всю string UTF-8  и правильно упорядочивает разложенные последовательности.
 
   **Форма вызова [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
+  db.document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
 
   <details>
@@ -3785,7 +3785,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952)
+- [`db.document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952)
 
   Разложить кодовую точку на array кодовых точек.
 
@@ -3794,7 +3794,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
+  db.document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
 
   <details>
@@ -3814,14 +3814,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194)
+- [`db.document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194)
 
   То же, что и utf8proc_decompose(), но также использует function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`. См. также utf8proc_map_custom().
 
   **Форма вызова [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
+  db.document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
   ```
 
   **Реализация C:** [utf8proc.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-547)
@@ -3834,14 +3834,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966)
+- [`db.document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966)
 
   Кодирует кодовую точку как string UTF-8  в array byte, на который указывает `dst`. Длина этого array должна быть не менее 4 byte.
 
   **Форма вызова [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
+  db.document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
 
   <details>
@@ -3863,14 +3863,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714)
+- [`db.document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714)
 
   Возвращает информативную string ошибки для данного error code utf8proc (например, error code, возвращаемые utf8proc_map()).
 
   **Форма вызова [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
+  db.document\mongo_c_driver\utf8proc_errmsg(input_errcode)
   ```
 
   **Реализация C:** [utf8proc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-107)
@@ -3883,7 +3883,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702)
+- [`db.document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702)
 
   Найдите свойства для данного кода.
 
@@ -3892,7 +3892,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
   <details>
@@ -3912,14 +3912,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642)
+- [`db.document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642)
 
   То же, что utf8proc_grapheme_break_stateful(), за исключением того, что без поддержки дополнений Unicode 9 к алгоритму. Поддерживается по причинам наследия.
 
   **Форма вызова [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
+  db.document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
   ```
 
   **Реализация C:** [utf8proc.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-358)
@@ -3932,14 +3932,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984)
+- [`db.document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984)
 
   Учитывая пару последовательных кодовых точек, сообщите, разрешен ли между ними разрыв графемы (как определено расширенными кластерами графем в UAX#29).
 
   **Форма вызова [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
+  db.document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
 
   <details>
@@ -3959,14 +3959,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597)
+- [`db.document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597)
 
   Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу нижнего регистра, и `0` в противном случае.
 
   **Форма вызова [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_islower(input_c)
+  db.document\mongo_c_driver\utf8proc_islower(input_c)
   ```
 
   **Реализация C:** [utf8proc.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-417)
@@ -3979,14 +3979,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603)
+- [`db.document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603)
 
   Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу верхнего регистра, и `0` в противном случае.
 
   **Форма вызова [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_isupper(input_c)
+  db.document\mongo_c_driver\utf8proc_isupper(input_c)
   ```
 
   **Реализация C:** [utf8proc.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-423)
@@ -3999,14 +3999,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211)
+- [`db.document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211)
 
   Считывает один код из последовательности UTF-8 , на которую указывает `str`. Максимальное количество читаемых byte равно `strlen`, если `strlen` не является отрицательным (в этом случае считывается до 4 byte).
 
   **Форма вызова [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
+  db.document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
 
   <details>
@@ -4027,14 +4027,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144)
+- [`db.document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144)
 
   Сопоставляет заданную string UTF-8 , на которую указывает `str`, с новой string UTF-8 , динамически выделяемой `malloc` и возвращаемой через `dstptr`.
 
   **Форма вызова [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
+  db.document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
 
   <details>
@@ -4060,14 +4060,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124)
+- [`db.document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124)
 
   Подобно utf8proc_map(), но также принимает function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`.
 
   **Форма вызова [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
+  db.document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
   ```
 
   **Реализация C:** [utf8proc.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-775)
@@ -4080,7 +4080,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904)
+- [`db.document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904)
 
   Нормализует последовательность кодовых точек `length`, на которые указывает `buffer`, на месте (т. е. результат также сохраняется в `buffer`).
 
@@ -4089,7 +4089,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
+  db.document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
 
   <details>
@@ -4109,7 +4109,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920)
+- [`db.document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920)
 
   Перекодирует последовательность кодовых точек `length`, на которые указывают данные `buffer` UTF-8 , на месте (т. е. результат также сохраняется в `buffer`). При необходимости можно нормализовать последовательность UTF-32  перед преобразованием UTF-8 .
 
@@ -4118,7 +4118,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
+  db.document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
 
   <details>
@@ -4138,14 +4138,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614)
+- [`db.document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа нижнего регистра, если таковой имеется; в противном случае (если вариант в нижнем регистре отсутствует или `c` не является допустимым кодом) верните `c`.
 
   **Форма вызова [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_tolower(input_c)
+  db.document\mongo_c_driver\utf8proc_tolower(input_c)
   ```
 
   **Реализация C:** [utf8proc.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-399)
@@ -4158,14 +4158,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621)
+- [`db.document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа регистра заголовка, если таковой имеется; в противном случае (если вариант регистра заголовка отсутствует или если `c` не является допустимым кодом) верните `c`.
 
   **Форма вызова [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_totitle(input_c)
+  db.document\mongo_c_driver\utf8proc_totitle(input_c)
   ```
 
   **Реализация C:** [utf8proc.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-411)
@@ -4178,14 +4178,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628)
+- [`db.document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа верхнего регистра, если таковой имеется; в противном случае (если нет варианта в верхнем регистре или если `c` не является допустимым кодом) верните `c`.
 
   **Форма вызова [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_toupper(input_c)
+  db.document\mongo_c_driver\utf8proc_toupper(input_c)
   ```
 
   **Реализация C:** [utf8proc.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-405)
@@ -4198,14 +4198,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115)
+- [`db.document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115)
 
   Возвращает поддерживаемую utf8proc версию Юникода в виде string MAJOR.MINOR.PATCH..
 
   **Форма вызова [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_unicode_version()
+  db.document\mongo_c_driver\utf8proc_unicode_version()
   ```
 
   **Реализация C:** [utf8proc.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-103)
@@ -4218,14 +4218,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122)
+- [`db.document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122)
 
   Возвращает версию utf8proc API в виде string format MAJOR.MINOR.PATCH (http://semver.org ), возможно, с суффиксом "-dev" для версий разработки.
 
   **Форма вызова [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_version()
+  db.document\mongo_c_driver\utf8proc_version()
   ```
 
   <details>
@@ -4254,14 +4254,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 | --- | --- |
 | `opt`, `buf`, `num`, `source`, `copy`, `required_major`, `required_minor`, `required_micro` | Optional-объект и копируемое значение, буфер случайных данных либо проверяемая тройка версии. usec задаёт интервал в микросекундах. |
 
-- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293)
+- [`db.document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293)
 
   mongoc_check_version:
 
   **Форма вызова [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
+  db.document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   <details>
@@ -4281,7 +4281,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366)
+- [`db.document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366)
 
   **Фрагмент исходного примера:**
 
@@ -4302,7 +4302,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   **Форма вызова [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cleanup()
+  db.document\mongo_c_driver\mongoc_cleanup()
   ```
 
   **Реализация C:** [mongoc-init.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-init.c&lang=ru#line-205)
@@ -4315,7 +4315,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708b6ea3ca496f2e)
+- [`db.document\mongoc_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708b6ea3ca496f2e)
 
   mongoc_get_major_version:
 
@@ -4338,14 +4338,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095)
+- [`db.document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095)
 
   mongoc_get_micro_version:
 
   **Форма вызова [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_micro_version()
+  db.document\mongo_c_driver\mongoc_get_micro_version()
   ```
 
   <details>
@@ -4365,14 +4365,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101)
+- [`db.document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101)
 
   mongoc_get_minor_version:
 
   **Форма вызова [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_minor_version()
+  db.document\mongo_c_driver\mongoc_get_minor_version()
   ```
 
   <details>
@@ -4392,14 +4392,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086)
+- [`db.document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086)
 
   mongoc_get_version:
 
   **Форма вызова [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_version()
+  db.document\mongo_c_driver\mongoc_get_version()
   ```
 
   <a id="worked-capi_3413b52c6eb58a36"></a>
@@ -4408,7 +4408,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   Сохраним адрес, возвращённый `mongoc_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char db\document\mongo_c_driver\mongoc_get_version()
+  const: address :@char db.document\mongo_c_driver\mongoc_get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -4431,7 +4431,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_init`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017)
+- [`db.document\mongoc_init`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017)
 
   **Форма вызова `mongoc_init`:** Не удалось разрешить извлечённое исходное объявление
 
@@ -4465,12 +4465,12 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920)
+- [`db.document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920)
 
   **Форма вызова [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
+  db.document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
   ```
 
   **Реализация C:** [mongoc-optional.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-49)
@@ -4483,12 +4483,12 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271)
+- [`db.document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271)
 
   **Форма вызова [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_init(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_init(input_opt)
   ```
 
   **Реализация C:** [mongoc-optional.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-20)
@@ -4501,12 +4501,12 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868)
+- [`db.document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868)
 
   **Форма вызова [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_is_set(input_opt)
   ```
 
   **Реализация C:** [mongoc-optional.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-27)
@@ -4519,12 +4519,12 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414)
+- [`db.document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414)
 
   **Форма вызова [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
+  db.document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
   ```
 
   **Реализация C — варианты исходников:** [mongoc-rand-cng.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=ru#line-67) · [mongoc-rand-common-crypto.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=ru#line-43) · [mongoc-rand-openssl.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=ru#line-54)
@@ -4537,7 +4537,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_rand_seed`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2)
+- [`db.document\mongoc_rand_seed`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2)
 
   **Форма вызова `mongoc_rand_seed`:** Не удалось разрешить извлечённое исходное объявление
 
@@ -4551,12 +4551,12 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441)
+- [`db.document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441)
 
   **Форма вызова [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
+  db.document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
   ```
 
   **Реализация C:** [mongoc-util.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=ru#line-120)

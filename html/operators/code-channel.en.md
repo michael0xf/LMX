@@ -6,7 +6,7 @@ Error-correcting codes — the libcorrect library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `code\channel`.
+Group: `code.channel`.
 
 Encoding adds redundancy that lets a decoder detect and correct transmission errors. Choose the code parameters and create its working state, then encode or decode blocks; size queries help allocate the output array.
 
@@ -32,14 +32,14 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 | `encoded`, `parity` | `encoded` receives the codeword; `parity` receives Reed–Solomon parity bytes. Convolutional `encode_len` returns bits; round up to obtain the byte capacity. |
 | `x` | Word for `parity`: the result is 1 for an odd number of set bits, otherwise 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237)
+- [`code.channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237)
 
   correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function returns the length in bits.
 
   **Call shape [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
+  code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   <details>
@@ -67,14 +67,14 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275)
+- [`code.channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275)
 
   correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
 
   **Call shape [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
+  code.channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
   <a id="worked-capi_7417b0b7eb49a01f"></a>
@@ -83,7 +83,7 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   Compare the result of `correct_convolutional_encode_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+  measured :size_t code.channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -99,12 +99,12 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309)
+- [`code.channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309)
 
   **Call shape [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
+  code.channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Source: [correct-sse.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-297)
@@ -115,12 +115,12 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341)
+- [`code.channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341)
 
   **Call shape [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
+  code.channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
 
   Source: [correct-sse.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-333)
@@ -131,14 +131,14 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404)
+- [`code.channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404)
 
   correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter blocks will be encoded with virtual padding where the padding is not emitted.
 
   **Call shape [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
+  code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
   <details>
@@ -164,12 +164,12 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66)
+- [`code.channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66)
 
   **Call shape [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66):**
 
   ```lm2
-  code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
+  code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
 
   **C implementation:** [fec_shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-45)
@@ -182,14 +182,14 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L531)
+- [`code.channel\parity`](../../docs/core_catalog/bindings/code.lm2#L531)
 
   Misc other
 
   **LMX example:**
 
   ```lm2
-  code\channel\libcorrect\parity(7)
+  code.channel\libcorrect\parity(7)
   ```
 
   Expected result — `1`.
@@ -197,7 +197,7 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   **Call shape [`parity`](../../docs/core_catalog/bindings/code.lm2#L531):**
 
   ```lm2
-  code\channel\libcorrect\parity(input_x)
+  code.channel\libcorrect\parity(input_x)
   ```
 
   **Implementation in header:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-525)
@@ -220,7 +220,7 @@ OddBitCount:
     return: int
     run:
         word :uint 7
-        return: code\channel\libcorrect\parity(word)
+        return: code.channel\libcorrect\parity(word)
 ```
 
 Three set bits give 1. The value 3 has two set bits and gives 0.
@@ -245,14 +245,14 @@ The decoder uses the selected code’s redundancy to recover payload data. A sof
 
 In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 0, 255 bit 1, and 128 an erasure. `correct_*` decoders return bytes written or −1 on failure. The libcorrect `decode_rs_char` wrapper returns `void` and writes the recovered payload at the start of `block`. Check recovered-message integrity separately.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218)
+- [`code.channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218)
 
   correct_convolutional_decode uses the given conv instance to decode a block encoded by correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if there are too many bits corrupted, however, and will still write a message even if it is not recovered correctly. It is up to the user to perform checksums or CRC in order to guarantee that the decoded message is intact.
 
   **Call shape [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   <details>
@@ -288,14 +288,14 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259)
+- [`code.channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259)
 
   correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
 
   **Call shape [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   <details>
@@ -328,12 +328,12 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293)
+- [`code.channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293)
 
   **Call shape [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Source: [correct-sse.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-280)
@@ -344,12 +344,12 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328)
+- [`code.channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328)
 
   **Call shape [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Source: [correct-sse.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-314)
@@ -360,14 +360,14 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385)
+- [`code.channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385)
 
   correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity bytes. This function can recover in spite of some bytes being corrupted.
 
   **Call shape [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
+  code.channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
   <a id="worked-capi_bb61b7190aef74af"></a>
@@ -377,13 +377,13 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   ```lm2
   ReadCorrectReedSolomonDecode:
-      rs :@code\channel\libcorrect\correct_reed_solomon
+      rs :@code.channel\libcorrect\correct_reed_solomon
       const: encoded :@uint8_t
       encoded_length :size_t
       msg :@uint8_t
       return: native_ssize_t
       run:
-          return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
+          return: code.channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
   ```
 
   Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
@@ -414,14 +414,14 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366)
+- [`code.channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366)
 
   correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to be corrupted. This erasure information is typically provided by a demodulating or receiving device. This function can recover with some additional errors on top of the erasures.
 
   **Call shape [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
+  code.channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
   <details>
@@ -458,12 +458,12 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153)
+- [`code.channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153)
 
   **Call shape [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153):**
 
   ```lm2
-  code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
+  code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
 
   **C implementation:** [fec_shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-51)
@@ -492,12 +492,12 @@ The following methods operate on the selected family’s state and data.
 | `decoded`, `n_decoded_bits` | Decoded output bytes and requested decoded bit count. |
 | `_mystery` | Compatibility parameter of `chainback`; this wrapper ignores it, so pass 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169)
+- [`code.channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169)
 
   **Call shape [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179)
@@ -510,12 +510,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178)
+- [`code.channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178)
 
   **Call shape [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203)
@@ -528,12 +528,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187)
+- [`code.channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187)
 
   **Call shape [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227)
@@ -546,12 +546,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196)
+- [`code.channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196)
 
   **Call shape [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
@@ -564,12 +564,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471)
+- [`code.channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471)
 
   **Call shape [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi27(input_vit)
+  code.channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
   <a id="worked-capi_6f40a0da46ff3025"></a>
@@ -579,7 +579,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   if: releasePending
-      code\channel\libcorrect\delete_viterbi27(vit)
+      code.channel\libcorrect\delete_viterbi27(vit)
       releasePending := 0
   ```
 
@@ -595,12 +595,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476)
+- [`code.channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476)
 
   **Call shape [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi29(input_vit)
+  code.channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
   **C implementation:** [fec_shim.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-190)
@@ -613,12 +613,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481)
+- [`code.channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481)
 
   **Call shape [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi39(input_vit)
+  code.channel\libcorrect\delete_viterbi39(input_vit)
   ```
 
   **C implementation:** [fec_shim.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-214)
@@ -631,12 +631,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486)
+- [`code.channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486)
 
   **Call shape [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi615(input_vit)
+  code.channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
   **C implementation:** [fec_shim.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-238)
@@ -649,12 +649,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111)
+- [`code.channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111)
 
   **Call shape [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **C implementation:** [fec_shim.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-173)
@@ -667,12 +667,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119)
+- [`code.channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119)
 
   **Call shape [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **C implementation:** [fec_shim.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-197)
@@ -685,12 +685,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127)
+- [`code.channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127)
 
   **Call shape [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **C implementation:** [fec_shim.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-221)
@@ -703,12 +703,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135)
+- [`code.channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135)
 
   **Call shape [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **C implementation:** [fec_shim.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-245)
@@ -732,14 +732,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `symbol_size`, `pad` | Init_rs_char takes symbol_size = 8; pad shortens the block from 255 to 255 − pad bytes. |
 | `num_decoded_bits`, `vit`, `_mystery` | Create_viterbi takes decoded-message capacity in bits. Init_viterbi resets vit; _mystery is an interface-compatibility parameter passed as 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17)
+- [`code.channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17)
 
   Convolutional Methods
 
   **Call shape [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
   <a id="worked-capi_054767d4a3f7c150"></a>
@@ -748,7 +748,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `create_viterbi27` and check it before accessing the data.
 
   ```lm2
-  address :@ code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+  address :@ code.channel\libcorrect\create_viterbi27(num_decoded_bits)
   hasAddress :int (address != 0)
   ```
 
@@ -771,14 +771,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23)
+- [`code.channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23)
 
   Rate 1/2, k = 9
 
   **Call shape [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
   **C implementation:** [fec_shim.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-186)
@@ -791,14 +791,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29)
+- [`code.channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29)
 
   Rate 1/3, k = 9
 
   **Call shape [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
 
   **C implementation:** [fec_shim.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-210)
@@ -811,14 +811,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35)
+- [`code.channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35)
 
   Rate 1/6, k = 15
 
   **Call shape [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
   **C implementation:** [fec_shim.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-234)
@@ -831,14 +831,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52)
+- [`code.channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52)
 
   Reed-Solomon
 
   **Call shape [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52):**
 
   ```lm2
-  code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
+  code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
   **C implementation:** [fec_shim.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-16)
@@ -851,12 +851,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78)
+- [`code.channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78)
 
   **Call shape [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168)
@@ -869,12 +869,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84)
+- [`code.channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84)
 
   **Call shape [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192)
@@ -887,12 +887,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90)
+- [`code.channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90)
 
   **Call shape [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216)
@@ -905,12 +905,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96)
+- [`code.channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96)
 
   **Call shape [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
 
   **C implementation:** [fec_shim.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240)
@@ -923,14 +923,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421)
+- [`code.channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421)
 
   correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
   **Call shape [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
+  code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
   <details>
@@ -950,14 +950,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436)
+- [`code.channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436)
 
   SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse functions, and non-sse instances should not be used with the sse functions.
 
   **Call shape [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
+  code.channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
   Source: [correct-sse.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-8) · [LMX adapter: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425) · [correct-sse.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425)
@@ -968,14 +968,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453)
+- [`code.channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453)
 
   correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error correction code. The block size must be 255 bytes with 8-bit symbols.
 
   **Call shape [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
+  code.channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
 
   <details>
@@ -1024,14 +1024,14 @@ Creation and initialization prepare working state; reset returns it to the start
               i += 1
           encoded :[255]uchar
           restored :[247]uchar
-          codec :@code\channel\libcorrect\correct_reed_solomon code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
           Standard\assert(codec != 0)
-          Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+          Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
           encoded[1] := encoded[1] ^ 0x55
           encoded[249] := encoded[249] ^ 0xa3
-          Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+          Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
           Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
-          code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+          code.channel\libcorrect\correct_reed_solomon_destroy(codec)
           Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
           return: 0
   ```
@@ -1046,12 +1046,12 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conv` or `rs` is an object obtained from the corresponding create/init function. Destroy/free releases it; subsequent work uses a new object.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463)
+- [`code.channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463)
 
   **Call shape [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463):**
 
   ```lm2
-  code\channel\libcorrect\free_rs_char(input_rs)
+  code.channel\libcorrect\free_rs_char(input_rs)
   ```
 
   **C implementation:** [fec_shim.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-37)
@@ -1064,14 +1064,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498)
+- [`code.channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498)
 
   correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for further calls after calling destroy.
 
   **Call shape [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_destroy(input_conv)
+  code.channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
   **C implementation:** [convolutional.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-56)
@@ -1084,12 +1084,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508)
+- [`code.channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508)
 
   **Call shape [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
+  code.channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
 
   Source: [correct-sse.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-503)
@@ -1100,14 +1100,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520)
+- [`code.channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520)
 
   correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any functions after this call.
 
   **Call shape [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
+  code.channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
   <a id="worked-capi_b72530ca8e8be5f3"></a>
@@ -1117,7 +1117,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+      code.channel\libcorrect\correct_reed_solomon_destroy(rs)
       releasePending := 0
   ```
 

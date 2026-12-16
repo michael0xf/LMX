@@ -9,10 +9,10 @@ Before compressing 100 bytes, find the extra space needed beyond the input lengt
 
 ```lm2
 CompressionMargin:
-    return: archive\zlib\uLong
+    return: archive.zlib\uLong
     run:
-        sourceBytes :archive\zlib\uLong 100
-        capacity :archive\zlib\uLong archive\zlib\compressBound(sourceBytes)
+        sourceBytes :archive.zlib\uLong 100
+        capacity :archive.zlib\uLong archive.zlib\compressBound(sourceBytes)
         return: capacity - sourceBytes
 ```
 
@@ -64,7 +64,7 @@ ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
 **Call shape [`adler32`](../archive.lm2#L12433):**
 
 ```lm2
-archive\zlib\adler32(input_adler input_buf input_len)
+archive.zlib\adler32(input_adler input_buf input_len)
 ```
 
 **C implementation:** [adler32.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-128)
@@ -86,14 +86,14 @@ ZlibIncrementalAdler:
     return: int
     run:
         message :[]uchar [87 105 107 105 112 101 100 105 97]
-        state :archive\zlib\uLong archive\zlib\adler32(0 0 0)
-        state := archive\zlib\adler32(state @message[0] 2)
-        prefix :archive\zlib\uLong state
-        if: archive\zlib\adler32(state @message[2] 0) != prefix
+        state :archive.zlib\uLong archive.zlib\adler32(0 0 0)
+        state := archive.zlib\adler32(state @message[0] 2)
+        prefix :archive.zlib\uLong state
+        if: archive.zlib\adler32(state @message[2] 0) != prefix
             return: 1
-        state := archive\zlib\adler32(state @message[2] 4)
-        state := archive\zlib\adler32(state @message[6] 3)
-        if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+        state := archive.zlib\adler32(state @message[2] 4)
+        state := archive.zlib\adler32(state @message[6] 3)
+        if: state != archive.zlib\adler32(1 @message[0] 9) || state != 0x11e60398
             return: 1
         Standard\puts("zlib-incremental-adler: ok")
         return: 0
@@ -126,7 +126,7 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 **Call shape [`adler32_combine`](../archive.lm2#L12517):**
 
 ```lm2
-archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
+archive.zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [adler32.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-158)
@@ -158,7 +158,7 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 **Call shape [`adler32_combine64`](../archive.lm2#L12497):**
 
 ```lm2
-archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
+archive.zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [adler32.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-162)
@@ -192,7 +192,7 @@ ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len
 **Call shape [`adler32_z`](../archive.lm2#L12466):**
 
 ```lm2
-archive\zlib\adler32_z(input_adler input_buf input_len)
+archive.zlib\adler32_z(input_adler input_buf input_len)
 ```
 
 <details>
@@ -244,7 +244,7 @@ ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * s
 **Call shape [`compress`](../archive.lm2#L12317):**
 
 ```lm2
-archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\compress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 **C implementation:** [compress.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-82)
@@ -280,7 +280,7 @@ ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * 
 **Call shape [`compress2`](../archive.lm2#L12350):**
 
 ```lm2
-archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
+archive.zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 <details>
@@ -312,18 +312,18 @@ ZlibMessageRoundtrip:
     return: int
     run:
         input :[]uchar [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
-        inputSize :archive\zlib\uLong 29
-        packedSize :archive\zlib\uLongf archive\zlib\compressBound(inputSize)
-        packed :@archive\zlib\Bytef Standard\malloc(packedSize)
+        inputSize :archive.zlib\uLong 29
+        packedSize :archive.zlib\uLongf archive.zlib\compressBound(inputSize)
+        packed :@archive.zlib\Bytef Standard\malloc(packedSize)
         if: packed = 0
             return: 1
-        result :int archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+        result :int archive.zlib\compress2(packed @packedSize @input[0] inputSize 9)
         if: result != 0
             Standard\free(packed)
             return: 1
         restored :[29]uchar
-        restoredSize :archive\zlib\uLongf 29
-        result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
+        restoredSize :archive.zlib\uLongf 29
+        result := archive.zlib\uncompress(@restored[0] @restoredSize packed packedSize)
         Standard\free(packed)
         if: result != 0 || restoredSize != inputSize
             return: 1
@@ -364,7 +364,7 @@ ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Byte
 **Call shape [`compress2_z`](../archive.lm2#L12416):**
 
 ```lm2
-archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
+archive.zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 <details>
@@ -407,7 +407,7 @@ ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
 **Call shape [`compressBound`](../archive.lm2#L13000):**
 
 ```lm2
-archive\zlib\compressBound(input_sourceLen)
+archive.zlib\compressBound(input_sourceLen)
 ```
 
 <details>
@@ -448,7 +448,7 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 **Call shape [`compressBound_z`](../archive.lm2#L13032):**
 
 ```lm2
-archive\zlib\compressBound_z(input_sourceLen)
+archive.zlib\compressBound_z(input_sourceLen)
 ```
 
 **C implementation:** [compress.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-91)
@@ -481,7 +481,7 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 **Call shape [`compress_z`](../archive.lm2#L12386):**
 
 ```lm2
-archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 **C implementation:** [compress.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-77)
@@ -515,7 +515,7 @@ ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
 **Call shape [`crc32`](../archive.lm2#L12448):**
 
 ```lm2
-archive\zlib\crc32(input_crc input_buf input_len)
+archive.zlib\crc32(input_crc input_buf input_len)
 ```
 
 <details>
@@ -559,7 +559,7 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 **Call shape [`crc32_combine`](../archive.lm2#L12524):**
 
 ```lm2
-archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
+archive.zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [crc32.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-981)
@@ -585,13 +585,13 @@ ZlibCombineChecksums:
             first := [49 50 51 52]
             second := [53 54 55 56 57]
             whole := [49 50 51 52 53 54 55 56 57]
-        archive\zlib\uLong:
-            left := archive\zlib\crc32(0 @first[0] 4)
-            right := archive\zlib\crc32(0 @second[0] 5)
-            combined := archive\crc32_combine(left right 5)
-        if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+        archive.zlib\uLong:
+            left := archive.zlib\crc32(0 @first[0] 4)
+            right := archive.zlib\crc32(0 @second[0] 5)
+            combined := archive.crc32_combine(left right 5)
+        if: combined != archive.zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
             return: 1
-        if: archive\crc32_combine(left right 4) = combined
+        if: archive.crc32_combine(left right 4) = combined
             return: 1
         Standard\puts("zlib-combine-checksums: ok")
         return: 0
@@ -624,7 +624,7 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 **Call shape [`crc32_combine64`](../archive.lm2#L12504):**
 
 ```lm2
-archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
+archive.zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [crc32.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-976)
@@ -654,7 +654,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 **Call shape [`crc32_combine_gen`](../archive.lm2#L13020):**
 
 ```lm2
-archive\zlib\crc32_combine_gen(input_arg1)
+archive.zlib\crc32_combine_gen(input_arg1)
 ```
 
 **C implementation:** [crc32.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-964)
@@ -684,7 +684,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 **Call shape [`crc32_combine_gen64`](../archive.lm2#L13010):**
 
 ```lm2
-archive\zlib\crc32_combine_gen64(input_arg1)
+archive.zlib\crc32_combine_gen64(input_arg1)
 ```
 
 **C implementation:** [crc32.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-954)
@@ -718,7 +718,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
 **Call shape [`crc32_combine_op`](../archive.lm2#L12987):**
 
 ```lm2
-archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
+archive.zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 ```
 
 <details>
@@ -760,7 +760,7 @@ ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
 **Call shape [`crc32_z`](../archive.lm2#L12484):**
 
 ```lm2
-archive\zlib\crc32_z(input_crc input_buf input_len)
+archive.zlib\crc32_z(input_crc input_buf input_len)
 ```
 
 <details>
@@ -807,7 +807,7 @@ ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
 **Call shape [`deflate`](../archive.lm2#L12652):**
 
 ```lm2
-archive\zlib\deflate(input_strm input_flush)
+archive.zlib\deflate(input_strm input_flush)
 ```
 
 <details>
@@ -863,7 +863,7 @@ ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
 **Call shape [`deflateBound`](../archive.lm2#L12930):**
 
 ```lm2
-archive\zlib\deflateBound(input_strm input_sourceLen)
+archive.zlib\deflateBound(input_strm input_sourceLen)
 ```
 
 <details>
@@ -904,7 +904,7 @@ ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
 **Call shape [`deflateBound_z`](../archive.lm2#L12945):**
 
 ```lm2
-archive\zlib\deflateBound_z(input_strm input_sourceLen)
+archive.zlib\deflateBound_z(input_strm input_sourceLen)
 ```
 
 <details>
@@ -961,7 +961,7 @@ ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
 **Call shape [`deflateCopy`](../archive.lm2#L13079):**
 
 ```lm2
-archive\zlib\deflateCopy(input_dest input_source)
+archive.zlib\deflateCopy(input_dest input_source)
 ```
 
 <details>
@@ -1013,7 +1013,7 @@ ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
 **Call shape [`deflateEnd`](../archive.lm2#L13099):**
 
 ```lm2
-archive\zlib\deflateEnd(input_strm)
+archive.zlib\deflateEnd(input_strm)
 ```
 
 <details>
@@ -1156,7 +1156,7 @@ ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 **Call shape [`deflateGetDictionary`](../archive.lm2#L12844):**
 
 ```lm2
-archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
+archive.zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 <details>
@@ -1228,7 +1228,7 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 **Call shape [`deflateInit2_`](../archive.lm2#L12805):**
 
 ```lm2
-archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
+archive.zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
 ```
 
 **C implementation:** [deflate.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-387)
@@ -1263,7 +1263,7 @@ ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * ver
 **Call shape [`deflateInit_`](../archive.lm2#L12707):**
 
 ```lm2
-archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
+archive.zlib\deflateInit_(input_strm input_level input_version input_stream_size)
 ```
 
 **C implementation:** [deflate.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-379)
@@ -1297,7 +1297,7 @@ ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
 **Call shape [`deflateParams`](../archive.lm2#L12765):**
 
 ```lm2
-archive\zlib\deflateParams(input_strm input_level input_strategy)
+archive.zlib\deflateParams(input_strm input_level input_strategy)
 ```
 
 <details>
@@ -1339,7 +1339,7 @@ ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int *
 **Call shape [`deflatePending`](../archive.lm2#L12914):**
 
 ```lm2
-archive\zlib\deflatePending(input_strm input_pending input_bits)
+archive.zlib\deflatePending(input_strm input_pending input_bits)
 ```
 
 <details>
@@ -1385,7 +1385,7 @@ ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
 **Call shape [`deflatePrime`](../archive.lm2#L12738):**
 
 ```lm2
-archive\zlib\deflatePrime(input_strm input_bits input_value)
+archive.zlib\deflatePrime(input_strm input_bits input_value)
 ```
 
 <details>
@@ -1425,7 +1425,7 @@ ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
 **Call shape [`deflateReset`](../archive.lm2#L13105):**
 
 ```lm2
-archive\zlib\deflateReset(input_strm)
+archive.zlib\deflateReset(input_strm)
 ```
 
 <a id="worked-capi_0199d8daa46d846b"></a>
@@ -1434,7 +1434,7 @@ archive\zlib\deflateReset(input_strm)
 Compare the result of `deflateReset` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive\zlib\deflateReset(strm), matches := observed = expected
+int: observed := archive.zlib\deflateReset(strm), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1485,7 +1485,7 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 **Call shape [`deflateResetKeep`](../archive.lm2#L13042):**
 
 ```lm2
-archive\zlib\deflateResetKeep(input_arg1)
+archive.zlib\deflateResetKeep(input_arg1)
 ```
 
 **C implementation:** [deflate.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
@@ -1519,7 +1519,7 @@ ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictio
 **Call shape [`deflateSetDictionary`](../archive.lm2#L12871):**
 
 ```lm2
-archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
+archive.zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 <a id="worked-capi_0c48af9d462f9377"></a>
@@ -1529,7 +1529,7 @@ Compare the result of `deflateSetDictionary` with a reference value `expected` o
 
 ```lm2
 int:
-    observed := archive\zlib\deflateSetDictionary(strm dictionary dictLength)
+    observed := archive.zlib\deflateSetDictionary(strm dictionary dictLength)
     matches := observed = expected
 ```
 
@@ -1640,7 +1640,7 @@ ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
 **Call shape [`deflateSetHeader`](../archive.lm2#L12589):**
 
 ```lm2
-archive\zlib\deflateSetHeader(input_strm input_head)
+archive.zlib\deflateSetHeader(input_strm input_head)
 ```
 
 <details>
@@ -1685,7 +1685,7 @@ ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_laz
 **Call shape [`deflateTune`](../archive.lm2#L12784):**
 
 ```lm2
-archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
+archive.zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
 ```
 
 <details>
@@ -1748,7 +1748,7 @@ ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
 **Call shape [`deflateUsed`](../archive.lm2#L12897):**
 
 ```lm2
-archive\zlib\deflateUsed(input_strm input_bits)
+archive.zlib\deflateUsed(input_strm input_bits)
 ```
 
 <details>
@@ -1789,7 +1789,7 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 **Call shape [`get_crc_table`](../archive.lm2#L12965):**
 
 ```lm2
-archive\zlib\get_crc_table()
+archive.zlib\get_crc_table()
 ```
 
 **C implementation:** [crc32.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-482)
@@ -1822,7 +1822,7 @@ ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
 **Call shape [`gzbuffer`](../archive.lm2#L12186):**
 
 ```lm2
-archive\zlib\gzbuffer(input_file input_size)
+archive.zlib\gzbuffer(input_file input_size)
 ```
 
 <details>
@@ -1875,7 +1875,7 @@ ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
 **Call shape [`gzclearerr`](../archive.lm2#L12034):**
 
 ```lm2
-archive\zlib\gzclearerr(input_file)
+archive.zlib\gzclearerr(input_file)
 ```
 
 <details>
@@ -1922,7 +1922,7 @@ ZEXTERN int ZEXPORT gzclose ( gzFile file )
 **Call shape [`gzclose`](../archive.lm2#L11974):**
 
 ```lm2
-archive\zlib\gzclose(input_file)
+archive.zlib\gzclose(input_file)
 ```
 
 <details>
@@ -1981,7 +1981,7 @@ ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
 **Call shape [`gzclose_r`](../archive.lm2#L11982):**
 
 ```lm2
-archive\zlib\gzclose_r(input_file)
+archive.zlib\gzclose_r(input_file)
 ```
 
 <details>
@@ -2024,7 +2024,7 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 **Call shape [`gzclose_w`](../archive.lm2#L11988):**
 
 ```lm2
-archive\zlib\gzclose_w(input_file)
+archive.zlib\gzclose_w(input_file)
 ```
 
 **C implementation:** [gzwrite.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-702)
@@ -2056,7 +2056,7 @@ ZEXTERN int ZEXPORT gzdirect ( gzFile file )
 **Call shape [`gzdirect`](../archive.lm2#L11997):**
 
 ```lm2
-archive\zlib\gzdirect(input_file)
+archive.zlib\gzdirect(input_file)
 ```
 
 <details>
@@ -2100,7 +2100,7 @@ ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
 **Call shape [`gzdopen`](../archive.lm2#L12263):**
 
 ```lm2
-archive\zlib\gzdopen(input_fd input_mode)
+archive.zlib\gzdopen(input_fd input_mode)
 ```
 
 <details>
@@ -2189,7 +2189,7 @@ ZEXTERN int ZEXPORT gzeof ( gzFile file )
 **Call shape [`gzeof`](../archive.lm2#L12003):**
 
 ```lm2
-archive\zlib\gzeof(input_file)
+archive.zlib\gzeof(input_file)
 ```
 
 <details>
@@ -2235,7 +2235,7 @@ ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
 **Call shape [`gzerror`](../archive.lm2#L12170):**
 
 ```lm2
-archive\zlib\gzerror(input_file input_errnum)
+archive.zlib\gzerror(input_file input_errnum)
 ```
 
 <details>
@@ -2275,7 +2275,7 @@ ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
 **Call shape [`gzflush`](../archive.lm2#L12121):**
 
 ```lm2
-archive\zlib\gzflush(input_file input_flush)
+archive.zlib\gzflush(input_file input_flush)
 ```
 
 <details>
@@ -2322,7 +2322,7 @@ ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems ,
 **Call shape [`gzfread`](../archive.lm2#L12541):**
 
 ```lm2
-archive\zlib\gzfread(input_buf input_size input_nitems input_file)
+archive.zlib\gzfread(input_buf input_size input_nitems input_file)
 ```
 
 <details>
@@ -2396,7 +2396,7 @@ ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems
 **Call shape [`gzfwrite`](../archive.lm2#L12559):**
 
 ```lm2
-archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
+archive.zlib\gzfwrite(input_buf input_size input_nitems input_file)
 ```
 
 <details>
@@ -2437,7 +2437,7 @@ ZEXTERN int ZEXPORT gzgetc ( gzFile file )
 **Call shape [`gzgetc`](../archive.lm2#L12010):**
 
 ```lm2
-archive\zlib\gzgetc(input_file)
+archive.zlib\gzgetc(input_file)
 ```
 
 <details>
@@ -2476,7 +2476,7 @@ ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
 **Call shape [`gzgetc_`](../archive.lm2#L12016):**
 
 ```lm2
-archive\zlib\gzgetc_(input_file)
+archive.zlib\gzgetc_(input_file)
 ```
 
 **C implementation:** [gzread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-546)
@@ -2510,7 +2510,7 @@ ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
 **Call shape [`gzgets`](../archive.lm2#L12154):**
 
 ```lm2
-archive\zlib\gzgets(input_file input_buf input_len)
+archive.zlib\gzgets(input_file input_buf input_len)
 ```
 
 <details>
@@ -2556,7 +2556,7 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 **Call shape [`gzoffset`](../archive.lm2#L11957):**
 
 ```lm2
-archive\zlib\gzoffset(input_arg1)
+archive.zlib\gzoffset(input_arg1)
 ```
 
 <a id="worked-capi_823ffe2616e2fc21"></a>
@@ -2566,10 +2566,10 @@ Collect the inputs of `gzoffset` in one method description.
 
 ```lm2
 ReadGzoffset:
-    inputGzFile1 :archive\zlib\gzFile
-    return: archive\zlib\z_off_t
+    inputGzFile1 :archive.zlib\gzFile
+    return: archive.zlib\z_off_t
     run:
-        return: archive\zlib\gzoffset(inputGzFile1)
+        return: archive.zlib\gzoffset(inputGzFile1)
 ```
 
 Calling `run` yields a `z_off_t` value that another method of the same input type can receive.
@@ -2603,7 +2603,7 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 **Call shape [`gzoffset64`](../archive.lm2#L11941):**
 
 ```lm2
-archive\zlib\gzoffset64(input_arg1)
+archive.zlib\gzoffset64(input_arg1)
 ```
 
 **C implementation:** [gzlib.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
@@ -2636,7 +2636,7 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 **Call shape [`gzopen`](../archive.lm2#L11921):**
 
 ```lm2
-archive\zlib\gzopen(input_arg1 input_arg2)
+archive.zlib\gzopen(input_arg1 input_arg2)
 ```
 
 **C implementation:** [gzlib.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
@@ -2669,7 +2669,7 @@ ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
 **Call shape [`gzopen64`](../archive.lm2#L11930):**
 
 ```lm2
-archive\zlib\gzopen64(input_arg1 input_arg2)
+archive.zlib\gzopen64(input_arg1 input_arg2)
 ```
 
 <details>
@@ -2709,7 +2709,7 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 **Call shape [`gzopen_w`](../archive.lm2#L12058):**
 
 ```lm2
-archive\zlib\gzopen_w(input_path input_mode)
+archive.zlib\gzopen_w(input_path input_mode)
 ```
 
 **C implementation:** [gzlib.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-321)
@@ -2789,7 +2789,7 @@ ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
 **Call shape [`gzputc`](../archive.lm2#L12105):**
 
 ```lm2
-archive\zlib\gzputc(input_file input_c)
+archive.zlib\gzputc(input_file input_c)
 ```
 
 <details>
@@ -2838,7 +2838,7 @@ ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
 **Call shape [`gzputs`](../archive.lm2#L12074):**
 
 ```lm2
-archive\zlib\gzputs(input_file input_s)
+archive.zlib\gzputs(input_file input_s)
 ```
 
 <details>
@@ -2891,7 +2891,7 @@ ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
 **Call shape [`gzread`](../archive.lm2#L12202):**
 
 ```lm2
-archive\zlib\gzread(input_file input_buf input_len)
+archive.zlib\gzread(input_file input_buf input_len)
 ```
 
 <details>
@@ -2934,7 +2934,7 @@ ZEXTERN int ZEXPORT gzrewind ( gzFile file )
 **Call shape [`gzrewind`](../archive.lm2#L12022):**
 
 ```lm2
-archive\zlib\gzrewind(input_file)
+archive.zlib\gzrewind(input_file)
 ```
 
 <details>
@@ -2993,7 +2993,7 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 **Call shape [`gzseek`](../archive.lm2#L12250):**
 
 ```lm2
-archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
+archive.zlib\gzseek(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [gzlib.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
@@ -3027,7 +3027,7 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 **Call shape [`gzseek64`](../archive.lm2#L12235):**
 
 ```lm2
-archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
+archive.zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [gzlib.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
@@ -3061,7 +3061,7 @@ ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
 **Call shape [`gzsetparams`](../archive.lm2#L12139):**
 
 ```lm2
-archive\zlib\gzsetparams(input_file input_level input_strategy)
+archive.zlib\gzsetparams(input_file input_level input_strategy)
 ```
 
 <details>
@@ -3105,7 +3105,7 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 **Call shape [`gztell`](../archive.lm2#L11963):**
 
 ```lm2
-archive\zlib\gztell(input_arg1)
+archive.zlib\gztell(input_arg1)
 ```
 
 **C implementation:** [gzlib.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
@@ -3137,7 +3137,7 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 **Call shape [`gztell64`](../archive.lm2#L11947):**
 
 ```lm2
-archive\zlib\gztell64(input_arg1)
+archive.zlib\gztell64(input_arg1)
 ```
 
 **C implementation:** [gzlib.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
@@ -3170,7 +3170,7 @@ ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
 **Call shape [`gzungetc`](../archive.lm2#L12278):**
 
 ```lm2
-archive\zlib\gzungetc(input_c input_file)
+archive.zlib\gzungetc(input_c input_file)
 ```
 
 <details>
@@ -3220,7 +3220,7 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 **Call shape [`gzvprintf`](../archive.lm2#L12089):**
 
 ```lm2
-archive\zlib\gzvprintf(input_file input_format input_va)
+archive.zlib\gzvprintf(input_file input_format input_va)
 ```
 
 **C implementation:** [gzwrite.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-420)
@@ -3254,7 +3254,7 @@ ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
 **Call shape [`gzwrite`](../archive.lm2#L12220):**
 
 ```lm2
-archive\zlib\gzwrite(input_file input_buf input_len)
+archive.zlib\gzwrite(input_file input_buf input_len)
 ```
 
 <details>
@@ -3347,7 +3347,7 @@ will return Z_BUF_ERROR if it has not reached the end of the stream.
 **Call shape [`inflate`](../archive.lm2#L12675):**
 
 ```lm2
-archive\zlib\inflate(input_strm input_flush)
+archive.zlib\inflate(input_strm input_flush)
 ```
 
 <a id="worked-capi_a554bff72fc1c357"></a>
@@ -3356,7 +3356,7 @@ archive\zlib\inflate(input_strm input_flush)
 Compare the result of `inflate` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive\zlib\inflate(strm flush), matches := observed = expected
+int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3462,7 +3462,7 @@ ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_de
 **Call shape [`inflateBack`](../archive.lm2#L12620):**
 
 ```lm2
-archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
+archive.zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
 ```
 
 <details>
@@ -3521,7 +3521,7 @@ ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
 **Call shape [`inflateBackEnd`](../archive.lm2#L13114):**
 
 ```lm2
-archive\zlib\inflateBackEnd(input_strm)
+archive.zlib\inflateBackEnd(input_strm)
 ```
 
 <details>
@@ -3623,7 +3623,7 @@ ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigne
 **Call shape [`inflateBackInit_`](../archive.lm2#L12826):**
 
 ```lm2
-archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
+archive.zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
 ```
 
 <details>
@@ -3661,7 +3661,7 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 **Call shape [`inflateCodesUsed`](../archive.lm2#L13065):**
 
 ```lm2
-archive\zlib\inflateCodesUsed(input_arg1)
+archive.zlib\inflateCodesUsed(input_arg1)
 ```
 
 **C implementation:** [inflate.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
@@ -3694,7 +3694,7 @@ ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
 **Call shape [`inflateCopy`](../archive.lm2#L13087):**
 
 ```lm2
-archive\zlib\inflateCopy(input_dest input_source)
+archive.zlib\inflateCopy(input_dest input_source)
 ```
 
 <details>
@@ -3743,7 +3743,7 @@ ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
 **Call shape [`inflateEnd`](../archive.lm2#L13122):**
 
 ```lm2
-archive\zlib\inflateEnd(input_strm)
+archive.zlib\inflateEnd(input_strm)
 ```
 
 <details>
@@ -3898,7 +3898,7 @@ ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 **Call shape [`inflateGetDictionary`](../archive.lm2#L12854):**
 
 ```lm2
-archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
+archive.zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 <details>
@@ -3949,7 +3949,7 @@ ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
 **Call shape [`inflateGetHeader`](../archive.lm2#L12600):**
 
 ```lm2
-archive\zlib\inflateGetHeader(input_strm input_head)
+archive.zlib\inflateGetHeader(input_strm input_head)
 ```
 
 <details>
@@ -4004,7 +4004,7 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 **Call shape [`inflateInit2_`](../archive.lm2#L12722):**
 
 ```lm2
-archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
+archive.zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
 ```
 
 **C implementation:** [inflate.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-181)
@@ -4036,7 +4036,7 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 **Call shape [`inflateInit_`](../archive.lm2#L12573):**
 
 ```lm2
-archive\zlib\inflateInit_(input_strm input_version input_stream_size)
+archive.zlib\inflateInit_(input_strm input_version input_stream_size)
 ```
 
 **C implementation:** [inflate.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-222)
@@ -4068,7 +4068,7 @@ ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
 **Call shape [`inflateMark`](../archive.lm2#L13150):**
 
 ```lm2
-archive\zlib\inflateMark(input_strm)
+archive.zlib\inflateMark(input_strm)
 ```
 
 <details>
@@ -4126,7 +4126,7 @@ ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
 **Call shape [`inflatePrime`](../archive.lm2#L12749):**
 
 ```lm2
-archive\zlib\inflatePrime(input_strm input_bits input_value)
+archive.zlib\inflatePrime(input_strm input_bits input_value)
 ```
 
 <details>
@@ -4167,7 +4167,7 @@ ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
 **Call shape [`inflateReset`](../archive.lm2#L13128):**
 
 ```lm2
-archive\zlib\inflateReset(input_strm)
+archive.zlib\inflateReset(input_strm)
 ```
 
 <details>
@@ -4217,7 +4217,7 @@ ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
 **Call shape [`inflateReset2`](../archive.lm2#L12689):**
 
 ```lm2
-archive\zlib\inflateReset2(input_strm input_windowBits)
+archive.zlib\inflateReset2(input_strm input_windowBits)
 ```
 
 <details>
@@ -4255,7 +4255,7 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 **Call shape [`inflateResetKeep`](../archive.lm2#L13047):**
 
 ```lm2
-archive\zlib\inflateResetKeep(input_arg1)
+archive.zlib\inflateResetKeep(input_arg1)
 ```
 
 **C implementation:** [inflate.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
@@ -4289,7 +4289,7 @@ ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictio
 **Call shape [`inflateSetDictionary`](../archive.lm2#L12880):**
 
 ```lm2
-archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
+archive.zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 <a id="worked-capi_145ab89df2254791"></a>
@@ -4299,7 +4299,7 @@ Compare the result of `inflateSetDictionary` with a reference value `expected` o
 
 ```lm2
 int:
-    observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+    observed := archive.zlib\inflateSetDictionary(strm dictionary dictLength)
     matches := observed = expected
 ```
 
@@ -4394,7 +4394,7 @@ ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
 **Call shape [`inflateSync`](../archive.lm2#L13137):**
 
 ```lm2
-archive\zlib\inflateSync(input_strm)
+archive.zlib\inflateSync(input_strm)
 ```
 
 <details>
@@ -4434,7 +4434,7 @@ ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
 **Call shape [`inflateSyncPoint`](../archive.lm2#L13056):**
 
 ```lm2
-archive\zlib\inflateSyncPoint(input_arg1)
+archive.zlib\inflateSyncPoint(input_arg1)
 ```
 
 **C implementation:** [inflate.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
@@ -4465,7 +4465,7 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 **Call shape [`inflateUndermine`](../archive.lm2#L12633):**
 
 ```lm2
-archive\zlib\inflateUndermine(input_arg1 input_arg2)
+archive.zlib\inflateUndermine(input_arg1 input_arg2)
 ```
 
 **C implementation:** [inflate.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
@@ -4496,7 +4496,7 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 **Call shape [`inflateValidate`](../archive.lm2#L12639):**
 
 ```lm2
-archive\zlib\inflateValidate(input_arg1 input_arg2)
+archive.zlib\inflateValidate(input_arg1 input_arg2)
 ```
 
 **C implementation:** [inflate.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
@@ -4531,7 +4531,7 @@ ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef *
 **Call shape [`uncompress`](../archive.lm2#L12327):**
 
 ```lm2
-archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 **C implementation:** [uncompr.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-97)
@@ -4566,7 +4566,7 @@ ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef 
 **Call shape [`uncompress2`](../archive.lm2#L12297):**
 
 ```lm2
-archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 ```
 
 <details>
@@ -4612,7 +4612,7 @@ ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const By
 **Call shape [`uncompress2_z`](../archive.lm2#L12370):**
 
 ```lm2
-archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 <details>
@@ -4659,7 +4659,7 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 **Call shape [`uncompress_z`](../archive.lm2#L12394):**
 
 ```lm2
-archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
+archive.zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 **C implementation:** [uncompr.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-92)
@@ -4691,7 +4691,7 @@ ZEXTERN const char * ZEXPORT zError ( int )
 **Call shape [`zError`](../archive.lm2#L12045):**
 
 ```lm2
-archive\zlib\zError(input_arg1)
+archive.zlib\zError(input_arg1)
 ```
 
 <details>
@@ -4729,7 +4729,7 @@ ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 **Call shape [`zlibCompileFlags`](../archive.lm2#L12974):**
 
 ```lm2
-archive\zlib\zlibCompileFlags()
+archive.zlib\zlibCompileFlags()
 ```
 
 <details>
@@ -4767,7 +4767,7 @@ ZEXTERN const char * ZEXPORT zlibVersion ( void )
 **Call shape [`zlibVersion`](../archive.lm2#L12955):**
 
 ```lm2
-archive\zlib\zlibVersion()
+archive.zlib\zlibVersion()
 ```
 
 **C implementation:** [zutil.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-27)

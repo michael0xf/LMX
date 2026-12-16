@@ -1,36 +1,6 @@
 <details>
-<summary>Связанные материалы (97)</summary>
+<summary>Связанные материалы (67)</summary>
 
-- [LMX adapter: math.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1969)
-- [LMX adapter: math.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
-- [LMX adapter: math.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
-- [LMX adapter: math.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
-- [LMX adapter: math.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
-- [LMX adapter: math.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
-- [LMX adapter: math.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2160)
-- [LMX adapter: math.lm2:2183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
-- [LMX adapter: math.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
-- [LMX adapter: math.lm2:2259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
-- [LMX adapter: math.lm2:2286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
-- [LMX adapter: math.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
-- [LMX adapter: math.lm2:2363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
-- [LMX adapter: math.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2409)
-- [LMX adapter: math.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2421)
-- [LMX adapter: math.lm2:2443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2443)
-- [LMX adapter: math.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2469)
-- [LMX adapter: math.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2492)
-- [LMX adapter: math.lm2:2509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2509)
-- [LMX adapter: math.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2530)
-- [LMX adapter: math.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2553)
-- [LMX adapter: math.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2569)
-- [LMX adapter: math.lm2:2589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2589)
-- [LMX adapter: math.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2617)
-- [LMX adapter: math.lm2:2640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2640)
-- [LMX adapter: math.lm2:36495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
-- [LMX adapter: math.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
-- [LMX adapter: math.lm2:36516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
-- [LMX adapter: math.lm2:36552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
-- [LMX adapter: math.lm2:36562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
 - [Исходник C: cminpack.h:215 (cminpack: hybrd1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215)
 - [Исходник C: cminpack.h:223 (cminpack: hybrd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223)
 - [Исходник C: cminpack.h:233 (cminpack: hybrj1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233)
@@ -174,18 +144,18 @@ Objective function сопоставляет набору параметров ч
 x выделен через lbfgs_malloc(2) и начинается с (0,0); callback задаёт (x₀−3)²+(x₁+2)² и gradient.
 
 ```lmx
-parameters :math\optimize\liblbfgs\lbfgs_parameter_t
-math\optimize\lbfgs_parameter_init(@parameters)
-status :int math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+parameters :math.optimize\liblbfgs\lbfgs_parameter_t
+math.optimize\lbfgs_parameter_init(@parameters)
+status :int math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
 Standard\assert(status = LbfgsNative\success())
-Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
 Standard\assert(value < 1e-12)
-math\optimize\lbfgs_free(x)
+math.optimize\lbfgs_free(x)
 ```
 
 Получается (3,−2); маленький objective проверяется отдельно от success status.
 
-Пример и операции: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru#line-12) · [math\\optimize\\lbfgs\_parameter\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36557) · [math\\optimize\\lbfgs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36547) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [math\\optimize\\lbfgs\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36567).
+Полный пример: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru#line-12).
 
 <a id="reading-figure-4"></a>
 
@@ -212,17 +182,17 @@ calibrationResidual содержит четыре точки из полной �
 
 ```lmx
 parameters :[2]double [0, 0]
-result :math\fit\cmpfit\mp_result
+result :math.fit\cmpfit\mp_result
 Standard\memset(@result 0 sizeof(result))
-status :int math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+status :int math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
 Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
 Standard\assert(result\bestnorm < 1e-18)
 ```
 
 Parameters становятся [1,2], то есть y = 1 + 2x.
 
-Пример и операции: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=ru#line-7) · [math\\fit\\mpfit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2784) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=ru#line-7).
 
 <a id="reading-figure-5"></a>
 
@@ -245,15 +215,15 @@ Callback squareRootResidual вычисляет x² − 2.
     x := [1]
     residual
 work :[8]double
-status :int math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+status :int math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
 Standard\assert(status = 1)
-Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
-Standard\assert(math\fabs(residual[0]) < 1e-12)
+Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+Standard\assert(math.fabs(residual[0]) < 1e-12)
 ```
 
 Starting point 1 приводит к положительному root √2; это другая задача, чем общий minimum.
 
-Пример и операции: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru#line-7) · [math\\fit\\hybrd1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2178) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36753).
+Полный пример: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru#line-7).
 
 <a id="reading-figure-6"></a>
 
@@ -364,38 +334,8 @@ Starting point 1 приводит к положительному root √2; э�
 3. libLBFGS: introduction — перевод [L-BFGS решает задачу minimization без ограничений…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
 <details>
-<summary>Связанные материалы (97)</summary>
+<summary>Связанные материалы (67)</summary>
 
-- [LMX adapter: math.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1969)
-- [LMX adapter: math.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
-- [LMX adapter: math.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
-- [LMX adapter: math.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
-- [LMX adapter: math.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
-- [LMX adapter: math.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
-- [LMX adapter: math.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2160)
-- [LMX adapter: math.lm2:2183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
-- [LMX adapter: math.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
-- [LMX adapter: math.lm2:2259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
-- [LMX adapter: math.lm2:2286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
-- [LMX adapter: math.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
-- [LMX adapter: math.lm2:2363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
-- [LMX adapter: math.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2409)
-- [LMX adapter: math.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2421)
-- [LMX adapter: math.lm2:2443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2443)
-- [LMX adapter: math.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2469)
-- [LMX adapter: math.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2492)
-- [LMX adapter: math.lm2:2509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2509)
-- [LMX adapter: math.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2530)
-- [LMX adapter: math.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2553)
-- [LMX adapter: math.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2569)
-- [LMX adapter: math.lm2:2589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2589)
-- [LMX adapter: math.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2617)
-- [LMX adapter: math.lm2:2640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2640)
-- [LMX adapter: math.lm2:36495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
-- [LMX adapter: math.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
-- [LMX adapter: math.lm2:36516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
-- [LMX adapter: math.lm2:36552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
-- [LMX adapter: math.lm2:36562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
 - [Исходник C: cminpack.h:215 (cminpack: hybrd1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215)
 - [Исходник C: cminpack.h:223 (cminpack: hybrd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223)
 - [Исходник C: cminpack.h:233 (cminpack: hybrj1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233)

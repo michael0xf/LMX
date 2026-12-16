@@ -29,14 +29,14 @@
 | `r`, `v` | Выходные массивы по три координаты: положение в km, скорость в km/s. |
 | `epoch`, `opsmode` | Эпоха и выбранный режим SGP4 при инициализации. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L95)
+- [`orbit.dpper`](../../docs/core_catalog/bindings/orbit.lm2#L95)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L95):**
 
   ```lm2
-  orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
+  orbit.sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
   ```
 
   <details>
@@ -81,14 +81,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115)
+- [`orbit.dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115):**
 
   ```lm2
-  orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
+  orbit.sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
   ```
 
   <details>
@@ -169,14 +169,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129)
+- [`orbit.dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129):**
 
   ```lm2
-  orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
+  orbit.sgp4\dsinit(input_tc input_xpidot input_rec)
   ```
 
   <details>
@@ -217,14 +217,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+- [`orbit.dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154):**
 
   ```lm2
-  orbit\sgp4\dspace(input_tc input_rec)
+  orbit.sgp4\dspace(input_tc input_rec)
   ```
 
   <details>
@@ -267,14 +267,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186)
+- [`orbit.getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186):**
 
   ```lm2
-  orbit\sgp4\getgravconst(input_whichconst input_rec)
+  orbit.sgp4\getgravconst(input_whichconst input_rec)
   ```
 
   <details>
@@ -313,14 +313,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34)
+- [`orbit.gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34)
 
   -----------------------------------------------------------------------------
 
   **Пример LMX:**
 
   ```lm2
-  orbit\sgp4\gstime(2451545.0)
+  orbit.sgp4\gstime(2451545.0)
   ```
 
   Ожидаемый результат — `4.894961212823059`.
@@ -328,7 +328,7 @@
   **Форма вызова [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34):**
 
   ```lm2
-  orbit\sgp4\gstime(input_jdut1)
+  orbit.sgp4\gstime(input_jdut1)
   ```
 
   <details>
@@ -367,14 +367,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L142)
+- [`orbit.initl`](../../docs/core_catalog/bindings/orbit.lm2#L142)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L142):**
 
   ```lm2
-  orbit\sgp4\initl(input_epoch input_rec)
+  orbit.sgp4\initl(input_epoch input_rec)
   ```
 
   <details>
@@ -418,14 +418,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L173)
+- [`orbit.jday`](../../docs/core_catalog/bindings/orbit.lm2#L173)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L173):**
 
   ```lm2
-  orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
+  orbit.sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
   ```
 
   <details>
@@ -472,14 +472,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L202)
+- [`orbit.sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L202)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L202):**
 
   ```lm2
-  orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
+  orbit.sgp4\sgp4(input_satrec input_tsince input_r input_v)
   ```
 
   <details>
@@ -527,14 +527,14 @@
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47)
+- [`orbit.sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47)
 
   -----------------------------------------------------------------------------
 
   **Форма вызова [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47):**
 
   ```lm2
-  orbit\sgp4\sgp4init(input_opsmode input_satrec)
+  orbit.sgp4\sgp4init(input_opsmode input_satrec)
   ```
 
   <a id="worked-capi_e57a6d2055f8f964"></a>
@@ -544,7 +544,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool orbit\sgp4\sgp4init(opsmode satrec)
+  flag :native_bool orbit.sgp4\sgp4init(opsmode satrec)
   if: flag
       matches += 1
   ```
@@ -652,7 +652,7 @@ SiderealAngle:
     return: double
     run:
         julianDate :double 2451545.0
-        return: orbit\sgp4\gstime(julianDate)
+        return: orbit.sgp4\gstime(julianDate)
 ```
 
 Получим около 4,895 радиана. Формулы, работающие в градусах, требуют отдельного перевода.
@@ -673,12 +673,12 @@ SiderealAngle:
 | `r`, `v` | Выходные массивы из трёх координат: km и km/s. |
 | `rec`, `str` | Состояние орбиты и текст эпохи TLE для `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L229)
+- [`orbit.getRV`](../../docs/core_catalog/bindings/orbit.lm2#L229)
 
   **Форма вызова [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L229):**
 
   ```lm2
-  orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
+  orbit.sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
   ```
 
   **Реализация C:** [TLE.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-173)
@@ -707,20 +707,20 @@ SiderealAngle:
           [70]char: line1 line2
           Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
           Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
-          tle :orbit\sgp4\TLE
+          tle :orbit.sgp4\TLE
           Standard\memset(@tle 0 sizeof(tle))
           [3]double:
               position
               velocity
               expected_position := [7022.46529266, -1400.08296755, 0.03995155]
               expected_velocity := [1.893841015, 6.405893759, 4.534807250]
-          orbit\parseLines(@tle @line1[0] @line2[0])
-          orbit\getRV(@tle 0 @position[0] @velocity[0])
+          orbit.parseLines(@tle @line1[0] @line2[0])
+          orbit.getRV(@tle 0 @position[0] @velocity[0])
           Standard\assert(tle\sgp4Error = 0)
           i :int 0
           while: i < 3
-              Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
-              Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+              Standard\assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
+              Standard\assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
               i := i + 1
           Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
           return: 0
@@ -730,12 +730,12 @@ SiderealAngle:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru&ref=main#line-1)
 
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L243)
+- [`orbit.getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L243)
 
   **Форма вызова [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L243):**
 
   ```lm2
-  orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
+  orbit.sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
   ```
 
   **Реализация C:** [TLE.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-166)
@@ -748,12 +748,12 @@ SiderealAngle:
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215)
+- [`orbit.parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215)
 
   **Форма вызова [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215):**
 
   ```lm2
-  orbit\sgp4\parseEpoch(input_rec input_str)
+  orbit.sgp4\parseEpoch(input_rec input_str)
   ```
 
   <a id="worked-capi_0a7762e8915ff483"></a>
@@ -762,7 +762,7 @@ SiderealAngle:
   Сверим ответ `parseEpoch` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :long orbit\sgp4\parseEpoch(rec str)
+  observed :long orbit.sgp4\parseEpoch(rec str)
   matches :int (observed = expected)
   ```
 
@@ -778,12 +778,12 @@ SiderealAngle:
 
   [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256)
+- [`orbit.parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256)
 
   **Форма вызова [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256):**
 
   ```lm2
-  orbit\sgp4\parseLines(input_tle input_line1 input_line2)
+  orbit.sgp4\parseLines(input_tle input_line1 input_line2)
   ```
 
   **Реализация C:** [TLE.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-16)

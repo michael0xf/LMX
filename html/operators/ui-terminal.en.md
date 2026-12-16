@@ -6,7 +6,7 @@ Terminal — the Isocline and libvterm libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `ui\terminal`.
+Group: `ui.terminal`.
 
 A terminal combines a byte stream, screen cells and keyboard events. A line editor adds history and completion; a terminal emulator parses input and reports screen changes through callbacks.
 
@@ -46,14 +46,14 @@ The following methods operate on the selected family’s state and data.
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Completion and highlighting handlers for one readline_ex call, with their associated data. |
 | `s`, `pos`, `is_token_char`, `tokens` | The input string and token byte position. Is_token_char defines permitted characters; tokens is a NULL-terminated list of strings to test. |
 
-- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342)
+- [`ui.terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342)
 
   In a completion callback (usually from ic_complete_word()), use this function to add a completion. (the completion string is copied by isocline and do not need to be preserved or allocated).
 
   **Call shape [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
+  ui.terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
   <details>
@@ -74,14 +74,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
+- [`ui.terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
 
   In a completion callback (usually from ic_complete_word()), use this function to add a completion. The `display` is used to display the completion in the completion menu, and `help` is displayed for hints for example. Both can be `NULL` for the default. (all are copied by isocline and do not need to be preserved or allocated).
 
   **Call shape [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
+  ui.terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
 
   <details>
@@ -102,14 +102,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
+- [`ui.terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
 
   Primitive completion, cannot be used with most transformers (like `ic_complete_word` and `ic_complete_qword`). When completed, `delete_before` _bytes_ are deleted before the cursor position, `delete_after` _bytes_ are deleted after the cursor, and finally `completion` is inserted. The `display` is used to display the completion in the completion menu, and `help` is displayed with hinting. Both `display` and `help` can be NULL. (all are copied by isocline and do not need to be preserved or allocated).
 
   **Call shape [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
+  ui.terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
   <details>
@@ -130,14 +130,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
+- [`ui.terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
 
   In a completion callback (usually from ic_complete_word()), use this function to add completions. The `completions` array should be terminated with a NULL element, and all elements are added as completions if they start with `prefix`.
 
   **Call shape [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
+  ui.terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
   <details>
@@ -162,14 +162,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
+- [`ui.terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
 
   Complete a filename.
 
   **Call shape [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
+  ui.terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
 
   <details>
@@ -189,14 +189,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
+- [`ui.terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
 
   Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function.
 
   **Call shape [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
+  ui.terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   <details>
@@ -220,14 +220,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
+- [`ui.terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
 
   Complete a _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `is_word_char` is a set of characters that are part of a "word". Use NULL for the default (`&ic_char_is_nonseparator`). The `escape_char` is the escaping character, usually `\` but use 0 to not have escape characters. The `quote_chars` define the quotes, use NULL for the default `"\'\""` quotes.
 
   **Call shape [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
+  ui.terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
   <details>
@@ -245,14 +245,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
+- [`ui.terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
 
   Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to complete on the current _word_. Almost all user provided completers should use this function. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used. The `prefix` passed to `fun` is modified to only contain the current word, and any results from `ic_add_completion` are automatically adjusted to replace that part. For example, on the input "hello w", a the user `fun` only gets `w` and can just complete with "world" resulting in "hello world" without needing to consider `delete_before` etc.
 
   **Call shape [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
+  ui.terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   <details>
@@ -272,14 +272,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
+- [`ui.terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
 
   Get the completion argument passed to `ic_set_completer`.
 
   **Call shape [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756):**
 
   ```lm2
-  ui\terminal\isocline\ic_completion_arg(input_cenv)
+  ui.terminal\isocline\ic_completion_arg(input_cenv)
   ```
 
   **C implementation:** [completions.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
@@ -292,7 +292,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
+- [`ui.terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
   **Call form `ic_completion_input`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -304,14 +304,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
+- [`ui.terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
 
   Add an entry to the history
 
   **Call shape [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_add(input_entry)
+  ui.terminal\isocline\ic_history_add(input_entry)
   ```
 
   **C implementation:** [isocline.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
@@ -324,14 +324,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
+- [`ui.terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
 
   Clear the history.
 
   **Call shape [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_clear()
+  ui.terminal\isocline\ic_history_clear()
   ```
 
   **C implementation:** [isocline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
@@ -344,14 +344,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
+- [`ui.terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
 
   Remove the last entry in the history. The last returned input from ic_readline() is automatically added to the history; this function removes it.
 
   **Call shape [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_remove_last()
+  ui.terminal\isocline\ic_history_remove_last()
   ```
 
   **C implementation:** [isocline.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
@@ -364,14 +364,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
+- [`ui.terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
 
   Convenience: Do any of the specified tokens match? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0. while `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` returns 4.
 
   **Call shape [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
+  ui.terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
   <details>
@@ -394,7 +394,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
+- [`ui.terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
 
   Read input from the user using rich editing abilities.
 
@@ -410,7 +410,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline(input_prompt_text)
+  ui.terminal\isocline\ic_readline(input_prompt_text)
   ```
 
   <a id="worked-capi_209ce23533dedb8d"></a>
@@ -419,7 +419,7 @@ The following methods operate on the selected family’s state and data.
   Save the address returned by `ic_readline` and check it before accessing the data.
 
   ```lm2
-  address :@char ui\terminal\isocline\ic_readline(prompt_text)
+  address :@char ui.terminal\isocline\ic_readline(prompt_text)
   hasAddress :int (address != 0)
   ```
 
@@ -442,14 +442,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
+- [`ui.terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
 
   ------------------------------------------------------------- Readline with temporary completer and highlighter -------------------------------------------------------------
 
   **Call shape [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
+  ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
   ```
 
   **C implementation:** [isocline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
@@ -472,14 +472,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `fname`, `max_entries` | The history file and entry limit; fname = NULL disables disk persistence, while max_entries = -1 selects the default limit. |
 | `delay_ms` | The delay before showing a hint, in milliseconds. |
 
-- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586)
+- [`ui.terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586)
 
   Disable or enable duplicate entries in the history (disabled by default). Returns the previous setting.
 
   **Call shape [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
+  ui.terminal\isocline\ic_enable_history_duplicates(input_enable)
   ```
 
   <a id="worked-capi_a2e86ada4ec39d1c"></a>
@@ -489,7 +489,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_history_duplicates(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_history_duplicates(enable)
   if: flag
       matches += 1
   ```
@@ -506,14 +506,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
+- [`ui.terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
 
   Set millisecond delay before a hint is displayed. Can be zero. (500ms by default).
 
   **Call shape [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
+  ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
   ```
 
   **C implementation:** [isocline.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
@@ -526,12 +526,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
+- [`ui.terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
 
   **Call shape [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
+  ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
   ```
 
   **C implementation:** [isocline.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
@@ -559,14 +559,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `screen`, `default_fg`, `default_bg`, `state` | The VTerm screen/state and input default foreground/background colors. |
 | `index`, `col` | The palette index and new VTermColor for that entry. |
 
-- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560)
+- [`ui.terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560)
 
   Disable or enable color output (enabled by default). Returns the previous setting.
 
   **Call shape [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_color(input_enable)
+  ui.terminal\isocline\ic_enable_color(input_enable)
   ```
 
   <a id="worked-capi_24d07236d0cdd56d"></a>
@@ -576,7 +576,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_color(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_color(enable)
   if: flag
       matches += 1
   ```
@@ -593,14 +593,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
+- [`ui.terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
 
   Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
 
   **Call shape [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
   ```
 
   **C implementation:** [screen.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1172)
@@ -613,12 +613,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
+- [`ui.terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
 
   **Call shape [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   **C implementation:** [pen.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-242)
@@ -631,12 +631,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
+- [`ui.terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
 
   **Call shape [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
+  ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
   ```
 
   **C implementation:** [pen.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-257)
@@ -655,14 +655,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 No arguments. Closes the style region opened by ic_style_open and restores the preceding style.
 
-- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691)
+- [`ui.terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691)
 
   End a global style.
 
   **Call shape [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_close()
+  ui.terminal\isocline\ic_style_close()
   ```
 
   <a id="worked-capi_38e0ba10921e93bd"></a>
@@ -672,7 +672,7 @@ No arguments. Closes the style region opened by ic_style_open and restores the p
 
   ```lm2
   if: releasePending
-      ui\terminal\isocline\ic_style_close()
+      ui.terminal\isocline\ic_style_close()
       releasePending := 0
   ```
 
@@ -699,14 +699,14 @@ The following methods operate on the selected family’s state and data.
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb writes VTermColor to col from idx or input RGB components from 0 to 255. |
 | `screen`, `state` | Convert_color_to_rgb uses this screen/state palette and replaces col with its RGB value. |
 
-- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063)
+- [`ui.terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063)
 
   Define or redefine a style.
 
   **Call shape [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
+  ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
   ```
 
   **C implementation:** [isocline.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
@@ -719,14 +719,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
+- [`ui.terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
 
   Start a global style that is only reset when calling a matching ic_style_close().
 
   **Call shape [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_open(input_fmt)
+  ui.terminal\isocline\ic_style_open(input_fmt)
   ```
 
   <a id="worked-capi_b111cd99f579832a"></a>
@@ -736,7 +736,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   if: hasItem
-      ui\terminal\isocline\ic_style_open(fmt)
+      ui.terminal\isocline\ic_style_open(fmt)
       calls += 1
   ```
 
@@ -752,14 +752,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
+- [`ui.terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
 
   Set text attribute to ansi color palette index between 0 and 255 (or 256 for the ANSI "default" color). (auto matched to smaller palette if not supported)
 
   **Call shape [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
+  ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
   ```
 
   **C implementation:** [isocline.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
@@ -772,14 +772,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
+- [`ui.terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
 
   Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (auto matched to smaller palette if not supported)
 
   **Call shape [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
+  ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
   ```
 
   **C implementation:** [isocline.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
@@ -792,14 +792,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
+- [`ui.terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
 
   Set text attributes from a style.
 
   **Call shape [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_style(input_style)
+  ui.terminal\isocline\ic_term_style(input_style)
   ```
 
   **C implementation:** [isocline.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
@@ -812,14 +812,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
+- [`ui.terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
 
   Construct a new VTermColor instance representing an indexed color with the given index.
 
   **Call shape [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
+  ui.terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
 
   **Implementation in header:** [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346)
@@ -832,14 +832,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
+- [`ui.terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
 
   Constructs a new VTermColor instance representing the given RGB values.
 
   **Call shape [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
+  ui.terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
   **Implementation in header:** [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358)
@@ -852,14 +852,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
+- [`ui.terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
 
   Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
 
   **Call shape [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
+  ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
   ```
 
   **C implementation:** [screen.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1155)
@@ -872,14 +872,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
+- [`ui.terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
 
   Makes sure that the given color `col` is indeed an RGB colour. After this function returns, VTERM_COLOR_IS_RGB(col) will return true, while all other flags stored in `col->type` will have been reset.
 
   **Call shape [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
+  ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
   ```
 
   **C implementation:** [pen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-263)
@@ -904,14 +904,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Ic_term_get_color_bits takes no arguments and returns the terminal’s supported color depth.
 
-- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660)
+- [`ui.terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660)
 
   Get the palette used by the terminal: This is usually initialized from the COLORTERM environment variable. The possible values of COLORTERM for each palette are given in parenthesis.
 
   **Call shape [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_get_color_bits()
+  ui.terminal\isocline\ic_term_get_color_bits()
   ```
 
   <details>
@@ -935,14 +935,14 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
+- [`ui.terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
 
   Compares two colours. Returns true if the colors are equal, false otherwise.
 
   **Call shape [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
+  ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
   ```
 
   <a id="worked-capi_227a9c57f3389ea0"></a>
@@ -951,7 +951,7 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   Record the answer from `vterm_color_is_equal` and count true results.
 
   ```lm2
-  int: matches := 0, flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
+  int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
   if: flag
       matches += 1
   ```
@@ -968,12 +968,12 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
+- [`ui.terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
 
   **Call shape [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_attr_type(input_attr)
+  ui.terminal\libvterm\vterm_get_attr_type(input_attr)
   ```
 
   **C implementation:** [vterm.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-266)
@@ -986,12 +986,12 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
+- [`ui.terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
 
   **Call shape [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
+  ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
   ```
 
   **C implementation:** [screen.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1127)
@@ -1004,12 +1004,12 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
+- [`ui.terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
 
   **Call shape [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   **C implementation:** [pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-231)
@@ -1022,12 +1022,12 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
+- [`ui.terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
 
   **Call shape [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
+  ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
   ```
 
   **C implementation:** [pen.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-237)
@@ -1040,12 +1040,12 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
+- [`ui.terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
 
   **Call shape [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
+  ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
   ```
 
   **C implementation:** [pen.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-551)
@@ -1074,14 +1074,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `vt` | The terminal whose UTF-8 mode is queried. |
 | `screen`, `chars`, `len`, `rect`, `str` | Code points or UTF-8 are extracted from the screen rectangle into chars or str. Len is capacity in uint32_t elements for chars and bytes for str; the result reports required length. No terminating NUL is appended. |
 
-- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118)
+- [`ui.terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118)
 
   Convenience: character class for digits (`[0-9]`).
 
   **Call shape [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_digit(input_s input_len)
+  ui.terminal\isocline\ic_char_is_digit(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
@@ -1094,14 +1094,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
+- [`ui.terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
 
   Convenience: character class for filename letters (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
   **Call shape [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
   <details>
@@ -1121,14 +1121,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
+- [`ui.terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
 
   Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 
   **Call shape [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
+  ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
@@ -1141,14 +1141,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
+- [`ui.terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
 
   Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any unicode > 0x80).
 
   **Call shape [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
@@ -1161,14 +1161,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
+- [`ui.terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
 
   Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
 
   **Call shape [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_letter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_letter(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
@@ -1181,14 +1181,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
+- [`ui.terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
 
   Convenience: character class for non-separators.
 
   **Call shape [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
+  ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
@@ -1201,14 +1201,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
+- [`ui.terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
 
   Convenience: character class for non-whitespace `[^ \t\r\n]`.
 
   **Call shape [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
+  ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
   ```
 
   **C implementation:** [stringbuf.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
@@ -1221,14 +1221,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
+- [`ui.terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
 
   Convenience: character class for separators. (``[ \t\r\n,.;:/\\(){}\[\]]``.) This is used for word boundaries in isocline.
 
   **Call shape [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_separator(input_s input_len)
+  ui.terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
   <details>
@@ -1248,14 +1248,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
+- [`ui.terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
 
   Convenience: character class for whitespace `[ \t\r\n]`.
 
   **Call shape [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_white(input_s input_len)
+  ui.terminal\isocline\ic_char_is_white(input_s input_len)
   ```
 
   <a id="worked-capi_d8ef1e0e6a226db6"></a>
@@ -1265,7 +1265,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_char_is_white(s len)
+  flag :native_bool ui.terminal\isocline\ic_char_is_white(s len)
   if: flag
       matches += 1
   ```
@@ -1282,14 +1282,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
+- [`ui.terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
 
   Convenience: If this is a token start, return the length. Otherwise return 0.
 
   **Call shape [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211):**
 
   ```lm2
-  ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
+  ui.terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
 
   <details>
@@ -1309,12 +1309,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
+- [`ui.terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
 
   **Call shape [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_utf8(input_vt)
+  ui.terminal\libvterm\vterm_get_utf8(input_vt)
   ```
 
   **C implementation:** [vterm.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-128)
@@ -1327,14 +1327,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
+- [`ui.terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
 
   Neither of these functions NUL-terminate the buffer
 
   **Call shape [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
+  ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
   ```
 
   **C implementation:** [screen.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-960)
@@ -1347,12 +1347,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
+- [`ui.terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
 
   **Call shape [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
+  ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
   ```
 
   **C implementation:** [screen.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-965)
@@ -1376,7 +1376,7 @@ IsDigit:
     return: native_bool
     run:
         length :long 1
-        return: ui\terminal\isocline\ic_char_is_digit(text length)
+        return: ui.terminal\isocline\ic_char_is_digit(text length)
 ```
 
 The result is true. Subtracting the code of character `0` would give numeric value 7.
@@ -1397,14 +1397,14 @@ The following methods operate on the selected family’s state and data.
 | `is_token_char`, `token` | Match_token checks token equality using boundaries defined by is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar sends entered code point c to the terminal with modifier mask mod. |
 
-- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230)
+- [`ui.terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230)
 
   Convenience: Does this match the specified token? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0. while `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` returns 3.
 
   **Call shape [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
+  ui.terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
 
   <details>
@@ -1426,14 +1426,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
+- [`ui.terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
 
   Convenience: return the position of the next code point in a UTF-8 string `s` from postion `pos`. Returns `-1` if `pos < 0` or `pos >= strlen(s)` (or other errors).
 
   **Call shape [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188):**
 
   ```lm2
-  ui\terminal\isocline\ic_next_char(input_s input_pos)
+  ui.terminal\isocline\ic_next_char(input_s input_pos)
   ```
 
   **C implementation:** [stringbuf.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
@@ -1459,14 +1459,14 @@ The following methods operate on the selected family’s state and data.
       return: int
       run:
           text :[]char "Aé猫"
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
           Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
           return: 0
   ```
@@ -1475,14 +1475,14 @@ The following methods operate on the selected family’s state and data.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en&ref=main#line-1)
 
-- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196)
+- [`ui.terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196)
 
   ------------------------------------------------------------- String helpers -------------------------------------------------------------
 
   **Call shape [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196):**
 
   ```lm2
-  ui\terminal\isocline\ic_prev_char(input_s input_pos)
+  ui.terminal\isocline\ic_prev_char(input_s input_pos)
   ```
 
   <a id="worked-capi_7bf81d9788fd6f6e"></a>
@@ -1491,7 +1491,7 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :long ui\terminal\isocline\ic_prev_char(s pos)
+  observed :long ui.terminal\isocline\ic_prev_char(s pos)
   matches :int (observed = expected)
   ```
 
@@ -1507,12 +1507,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
+- [`ui.terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
 
   **Call shape [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
+  ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
   ```
 
   **C implementation:** [keyboard.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-7)
@@ -1531,7 +1531,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming text.
 
-- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622)
+- [`ui.terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622)
 
   **Upstream usage excerpt:**
 
@@ -1556,7 +1556,7 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
   **Call shape [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
+  ui.terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
   ```
 
   <a id="worked-capi_ca8bfde612dab884"></a>
@@ -1566,7 +1566,7 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
 
   ```lm2
   if: settingsChanged
-      ui\terminal\libvterm\vterm_set_utf8(vt is_utf8)
+      ui.terminal\libvterm\vterm_set_utf8(vt is_utf8)
       settingsChanged := 0
   ```
 
@@ -1598,12 +1598,12 @@ The following methods operate on the selected family’s state and data.
 | `dest`, `src`, `copycell`, `user` | Input destination/source rectangles; copycell copies individual cells and receives user. |
 | `screen` | Flush_damage reports accumulated screen changes to the registered handler. |
 
-- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034)
+- [`ui.terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034)
 
   **Call shape [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034):**
 
   ```lm2
-  ui\terminal\isocline\ic_print(input_s)
+  ui.terminal\isocline\ic_print(input_s)
   ```
 
   **C implementation:** [isocline.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
@@ -1616,7 +1616,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
+- [`ui.terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
 
   Print formatted with bbcode markup.
 
@@ -1639,14 +1639,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
+- [`ui.terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
 
   Print with bbcode markup ending with a newline.
 
   **Call shape [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040):**
 
   ```lm2
-  ui\terminal\isocline\ic_println(input_s)
+  ui.terminal\isocline\ic_println(input_s)
   ```
 
   <a id="worked-capi_8622c71372dcb45a"></a>
@@ -1656,7 +1656,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   if: hasItem
-      ui\terminal\isocline\ic_println(s)
+      ui.terminal\isocline\ic_println(s)
       calls += 1
   ```
 
@@ -1679,14 +1679,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
+- [`ui.terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
 
   Flush the terminal output. (happens automatically on newline characters ('\n') as well).
 
   **Call shape [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_flush()
+  ui.terminal\isocline\ic_term_flush()
   ```
 
   **C implementation:** [isocline.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
@@ -1699,14 +1699,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
+- [`ui.terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
 
   Write a formatted string to the console.
 
   **Call shape [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
+  ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
   ```
 
   **C implementation:** [isocline.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
@@ -1719,14 +1719,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
+- [`ui.terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
 
   Write a string to the console (and process CSI escape sequences).
 
   **Call shape [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_write(input_s)
+  ui.terminal\isocline\ic_term_write(input_s)
   ```
 
   **C implementation:** [isocline.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
@@ -1739,7 +1739,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
+- [`ui.terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
 
   Write a formatted string to the console. (and process CSI escape sequences)
 
@@ -1755,14 +1755,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
+- [`ui.terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
 
   Write a string to the console and end with a newline (and process CSI escape sequences).
 
   **Call shape [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_writeln(input_s)
+  ui.terminal\isocline\ic_term_writeln(input_s)
   ```
 
   **C implementation:** [isocline.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
@@ -1775,14 +1775,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
+- [`ui.terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
 
   Print formatted with bbcode markup.
 
   **Call shape [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288):**
 
   ```lm2
-  ui\terminal\isocline\ic_vprintf(input_fmt input_args)
+  ui.terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
 
   <details>
@@ -1802,12 +1802,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
+- [`ui.terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
 
   **Call shape [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
+  ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
   ```
 
   **C implementation:** [vterm.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-374)
@@ -1820,7 +1820,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
+- [`ui.terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
 
   **Upstream usage excerpt:**
 
@@ -1845,7 +1845,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
+  ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
   ```
 
   **C implementation:** [parser.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-111)
@@ -1858,14 +1858,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
+- [`ui.terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
 
   This too
 
   **Call shape [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
+  ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
   ```
 
   **C implementation:** [vterm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-251)
@@ -1878,12 +1878,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
+- [`ui.terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
 
   **Call shape [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
+  ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
   ```
 
   **C implementation:** [screen.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1074)
@@ -1903,12 +1903,12 @@ Write the three bytes `ABC` to a blank two-row, four-column terminal with the cu
 
 ```lm2
 WriteCaption:
-    terminal :@ui\terminal\libvterm\VTerm
+    terminal :@ui.terminal\libvterm\VTerm
     const: bytes :@char
     return: size_t
     run:
         length :size_t 3
-        return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
+        return: ui.terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
 All 3 bytes are consumed. One position remains free on the first row.
@@ -1928,12 +1928,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `vt` | The terminal whose output-buffer used, free or total byte capacity is queried. |
 | `screen`, `pos`, `cell` | Get_cell reads screen cell pos and writes its description to cell. |
 
-- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027)
+- [`ui.terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027)
 
   **Call shape [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
   ```
 
   **C implementation:** [vterm.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-241)
@@ -1946,12 +1946,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
+- [`ui.terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
 
   **Call shape [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
   ```
 
   **C implementation:** [vterm.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-246)
@@ -1964,14 +1964,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
+- [`ui.terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
 
   These buffer functions only work if output callback is NOT set These are deprecated and will be removed in a later version
 
   **Call shape [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_size(input_vt)
   ```
 
   <a id="worked-capi_4189fea112c1b213"></a>
@@ -1980,7 +1980,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `vterm_output_get_buffer_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+  measured :size_t ui.terminal\libvterm\vterm_output_get_buffer_size(vt)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1996,14 +1996,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
+- [`ui.terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
 
   Copy internal to external representation of a screen cell
 
   **Call shape [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
+  ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
   ```
 
   **C implementation:** [screen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-971)
@@ -2025,12 +2025,12 @@ Settings control subsequent work; a callback connects an event to an application
 | `vt` | The terminal whose output bytes are delivered to the handler. |
 | `func`, `user` | The callback receives output bytes, their length and user instead of buffering those bytes for output_read. |
 
-- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689)
+- [`ui.terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689)
 
   **Call shape [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
+  ui.terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
   ```
 
   <a id="worked-capi_fcb66b4b84a3f48b"></a>
@@ -2040,7 +2040,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: settingsChanged
-      ui\terminal\libvterm\vterm_output_set_callback(vt func user)
+      ui.terminal\libvterm\vterm_output_set_callback(vt func user)
       settingsChanged := 0
   ```
 
@@ -2068,12 +2068,12 @@ The input stream is parsed into keys, events and control sequences.
 | `button`, `pressed` | The mouse-button number and new state: true is pressed; false is released. |
 | `row`, `col` | The input mouse position in terminal-cell rows and columns. |
 
-- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952)
+- [`ui.terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952)
 
   **Call shape [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
+  ui.terminal\libvterm\vterm_keyboard_end_paste(input_vt)
   ```
 
   <a id="worked-capi_90536870260477b1"></a>
@@ -2083,7 +2083,7 @@ The input stream is parsed into keys, events and control sequences.
 
   ```lm2
   if: hasItem
-      ui\terminal\libvterm\vterm_keyboard_end_paste(vt)
+      ui.terminal\libvterm\vterm_keyboard_end_paste(vt)
       calls += 1
   ```
 
@@ -2099,12 +2099,12 @@ The input stream is parsed into keys, events and control sequences.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
+- [`ui.terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
 
   **Call shape [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
+  ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
   ```
 
   **C implementation:** [keyboard.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-128)
@@ -2117,12 +2117,12 @@ The input stream is parsed into keys, events and control sequences.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
+- [`ui.terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
 
   **Call shape [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
+  ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
   ```
 
   **C implementation:** [keyboard.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-216)
@@ -2135,12 +2135,12 @@ The input stream is parsed into keys, events and control sequences.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
+- [`ui.terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
 
   **Call shape [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
+  ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
   ```
 
   **C implementation:** [mouse.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-73)
@@ -2153,12 +2153,12 @@ The input stream is parsed into keys, events and control sequences.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
+- [`ui.terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
 
   **Call shape [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
+  ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
   ```
 
   **C implementation:** [mouse.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-54)
@@ -2182,14 +2182,14 @@ The cursor defines the current position; movement operations respect line or scr
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect moves rect contents by the given rows/columns. Moverect moves retained content; eraserect clears the exposed area; both receive user. |
 | `state`, `cursorpos` | Get_cursorpos writes state’s current cursor position to cursorpos. |
 
-- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380)
+- [`ui.terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380)
 
   move a rect
 
   **Call shape [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
+  ui.terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
   **Implementation in header:** [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372)
@@ -2202,12 +2202,12 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
+- [`ui.terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
 
   **Call shape [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
+  ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
   ```
 
   **C implementation:** [vterm.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-305)
@@ -2220,12 +2220,12 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
+- [`ui.terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
 
   **Call shape [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
+  ui.terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
   ```
 
   <a id="worked-capi_34ca528ffcc31c4e"></a>
@@ -2235,7 +2235,7 @@ The cursor defines the current position; movement operations respect line or scr
 
   ```lm2
   if: hasItem
-      ui\terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
+      ui.terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
       calls += 1
   ```
 
@@ -2271,14 +2271,14 @@ The following methods operate on the selected family’s state and data.
 | `a`, `b`, `r`, `p` | Input positions to compare, or rectangle r and position p for a containment test. |
 | `state`, `mask`, `frag` | State receives focus notifications or sends a selection. Mask selects the selection kind; frag holds bytes and first/last-fragment flags. |
 
-- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670)
+- [`ui.terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670)
 
   ------------------------------------------------------------- Interface -------------------------------------------------------------
 
   **Call shape [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670):**
 
   ```lm2
-  ui\terminal\isocline\ic_async_stop()
+  ui.terminal\isocline\ic_async_stop()
   ```
 
   **C implementation:** [isocline.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
@@ -2291,14 +2291,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
+- [`ui.terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
 
   Set the style of characters starting at position `pos`.
 
   **Call shape [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
+  ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
   ```
 
   **C implementation:** [highlight.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
@@ -2311,14 +2311,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
+- [`ui.terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
 
   Experimental: Convenience function for highlighting with bbcodes. Can be called in a `ic_highlight_fun_t` callback to colorize the `input` using the the provided `formatted` input that is the styled `input` with bbcodes. The content of `formatted` without bbcode tags should match `input` exactly.
 
   **Call shape [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
+  ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
   ```
 
   **C implementation:** [highlight.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
@@ -2331,14 +2331,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
+- [`ui.terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
 
   Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) case?
 
   **Call shape [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019):**
 
   ```lm2
-  ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
+  ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
   ```
 
   **C implementation:** [common.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
@@ -2351,14 +2351,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
+- [`ui.terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
 
   Convenience: does a string `s` starts with a given `prefix` ?
 
   **Call shape [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026):**
 
   ```lm2
-  ui\terminal\isocline\ic_starts_with(input_s input_prefix)
+  ui.terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
 
   <details>
@@ -2380,14 +2380,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
+- [`ui.terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
 
   Do we already have enough completions and should we return if possible? (for improved latency)
 
   **Call shape [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745):**
 
   ```lm2
-  ui\terminal\isocline\ic_stop_completing(input_cenv)
+  ui.terminal\isocline\ic_stop_completing(input_cenv)
   ```
 
   <a id="worked-capi_5c9430ea973b3a65"></a>
@@ -2397,7 +2397,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_stop_completing(cenv)
+  flag :native_bool ui.terminal\isocline\ic_stop_completing(cenv)
   if: flag
       matches += 1
   ```
@@ -2414,14 +2414,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
+- [`ui.terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
 
   Duplicate a string using the current memory allocator.
 
   **Call shape [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008):**
 
   ```lm2
-  ui\terminal\isocline\ic_strdup(input_s)
+  ui.terminal\isocline\ic_strdup(input_s)
   ```
 
   **C implementation:** [isocline.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
@@ -2434,14 +2434,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
+- [`ui.terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
 
   Set text attribute to bold.
 
   **Call shape [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_bold(input_enable)
+  ui.terminal\isocline\ic_term_bold(input_enable)
   ```
 
   **C implementation:** [isocline.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
@@ -2454,14 +2454,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
+- [`ui.terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
 
   Call this when done with the terminal functions.
 
   **Call shape [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_done()
+  ui.terminal\isocline\ic_term_done()
   ```
 
   **C implementation:** [isocline.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
@@ -2474,14 +2474,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
+- [`ui.terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
 
   Set text attribute to italic.
 
   **Call shape [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_italic(input_enable)
+  ui.terminal\isocline\ic_term_italic(input_enable)
   ```
 
   **C implementation:** [isocline.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
@@ -2494,14 +2494,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
+- [`ui.terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
 
   Set text attribute to reverse video.
 
   **Call shape [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reverse(input_enable)
+  ui.terminal\isocline\ic_term_reverse(input_enable)
   ```
 
   **C implementation:** [isocline.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
@@ -2514,14 +2514,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
+- [`ui.terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
 
   Set text attribute to underline.
 
   **Call shape [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_underline(input_enable)
+  ui.terminal\isocline\ic_term_underline(input_enable)
   ```
 
   **C implementation:** [isocline.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
@@ -2534,14 +2534,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
+- [`ui.terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
 
   A handy macro for defaulting values out of builder fields
 
   **Call shape [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_build(input_builder)
+  ui.terminal\libvterm\vterm_build(input_builder)
   ```
 
   **C implementation:** [vterm.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-51)
@@ -2554,12 +2554,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
+- [`ui.terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
 
   **Call shape [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_screen(input_vt)
+  ui.terminal\libvterm\vterm_obtain_screen(input_vt)
   ```
 
   **C implementation:** [screen.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1021)
@@ -2572,12 +2572,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
+- [`ui.terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
 
   **Call shape [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_state(input_vt)
+  ui.terminal\libvterm\vterm_obtain_state(input_vt)
   ```
 
   **C implementation:** [state.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2059)
@@ -2590,14 +2590,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
+- [`ui.terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
 
   order points by on-screen flow order
 
   **Call shape [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
+  ui.terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
   **Implementation in header:** [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238)
@@ -2610,14 +2610,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
+- [`ui.terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
 
   true if the rect contains the point
 
   **Call shape [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
+  ui.terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
   **Implementation in header:** [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282)
@@ -2630,12 +2630,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
+- [`ui.terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
 
   **Call shape [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_in(input_state)
+  ui.terminal\libvterm\vterm_state_focus_in(input_state)
   ```
 
   **C implementation:** [state.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2239)
@@ -2648,12 +2648,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
+- [`ui.terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
 
   **Call shape [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_out(input_state)
+  ui.terminal\libvterm\vterm_state_focus_out(input_state)
   ```
 
   **C implementation:** [state.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2245)
@@ -2666,12 +2666,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
+- [`ui.terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
 
   **Call shape [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
+  ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
   ```
 
   **C implementation:** [state.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2268)
@@ -2700,14 +2700,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `buffer`, `buflen` | The selection-transfer work buffer and its byte capacity. |
 | `prop`, `val` | Set_termprop takes a property ID and an input value of the matching type. |
 
-- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535)
+- [`ui.terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535)
 
   Disable or enable automatic tab completion after a completion to expand as far as possible if the completions are unique. (disabled by default). Returns the previous setting.
 
   **Call shape [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_auto_tab(input_enable)
+  ui.terminal\isocline\ic_enable_auto_tab(input_enable)
   ```
 
   **C implementation:** [isocline.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
@@ -2720,14 +2720,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
+- [`ui.terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
 
   Disable or enable sound (enabled by default). A beep is used when tab cannot find any completion for example. Returns the previous setting.
 
   **Call shape [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_beep(input_enable)
+  ui.terminal\isocline\ic_enable_beep(input_enable)
   ```
 
   **C implementation:** [isocline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
@@ -2740,14 +2740,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
+- [`ui.terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
 
   Enable automatic brace insertion (enabled by default).
 
   **Call shape [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
+  ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
   ```
 
   **C implementation:** [isocline.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
@@ -2760,14 +2760,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
+- [`ui.terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
 
   Enable highlighting of matching braces (and error highlight unmatched braces).`
 
   **Call shape [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_matching(input_enable)
+  ui.terminal\isocline\ic_enable_brace_matching(input_enable)
   ```
 
   **C implementation:** [isocline.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
@@ -2780,14 +2780,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
+- [`ui.terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
 
   Disable or enable preview of a completion selection (enabled by default) Returns the previous setting.
 
   **Call shape [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_completion_preview(input_enable)
+  ui.terminal\isocline\ic_enable_completion_preview(input_enable)
   ```
 
   **C implementation:** [isocline.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
@@ -2800,14 +2800,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
+- [`ui.terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
 
   Disable or enable syntax highlighting (enabled by default). This applies regardless whether a syntax highlighter callback was set (`ic_set_highlighter`) Returns the previous setting.
 
   **Call shape [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_highlight(input_enable)
+  ui.terminal\isocline\ic_enable_highlight(input_enable)
   ```
 
   **C implementation:** [isocline.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
@@ -2820,7 +2820,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
+- [`ui.terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
 
   Disable or enable hinting (enabled by default) Shows a hint inline when there is a single possible completion.
 
@@ -2829,7 +2829,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_hint(input_enable)
+  ui.terminal\isocline\ic_enable_hint(input_enable)
   ```
 
   <a id="worked-capi_2322d43fc14d4e73"></a>
@@ -2839,7 +2839,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_hint(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_hint(enable)
   if: flag
       matches += 1
   ```
@@ -2856,7 +2856,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
+- [`ui.terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
 
   Disable or enable display of short help messages for history search etc. (full help is always dispayed when pressing F1 regardless of this setting)
 
@@ -2865,7 +2865,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_inline_help(input_enable)
+  ui.terminal\isocline\ic_enable_inline_help(input_enable)
   ```
 
   **C implementation:** [isocline.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
@@ -2878,14 +2878,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
+- [`ui.terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
 
   Disable or enable multi-line input (enabled by default). Returns the previous setting.
 
   **Call shape [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline(input_enable)
+  ui.terminal\isocline\ic_enable_multiline(input_enable)
   ```
 
   **C implementation:** [isocline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
@@ -2898,14 +2898,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
+- [`ui.terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
 
   Disable or enable automatic identation of continuation lines in multiline input so it aligns with the initial prompt. Returns the previous setting.
 
   **Call shape [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
+  ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
   ```
 
   **C implementation:** [isocline.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
@@ -2918,14 +2918,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
+- [`ui.terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
 
   Set the default completion handler.
 
   **Call shape [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
+  ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
   ```
 
   **C implementation:** [completions.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
@@ -2938,14 +2938,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
+- [`ui.terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
 
   Set a syntax highlighter. There can only be one highlight function, setting it again disables the previous one.
 
   **Call shape [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
+  ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
   ```
 
   **C implementation:** [isocline.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
@@ -2958,14 +2958,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
+- [`ui.terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
 
   Set matching brace pairs for automatic insertion. Pass `NULL` for the default `()[]{}\"\"''`
 
   **Call shape [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
+  ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
   ```
 
   **C implementation:** [isocline.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
@@ -2978,14 +2978,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
+- [`ui.terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
 
   Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
 
   **Call shape [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
+  ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
   ```
 
   **C implementation:** [isocline.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
@@ -2998,12 +2998,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
+- [`ui.terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
 
   **Call shape [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
+  ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
   ```
 
   **C implementation:** [isocline.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
@@ -3016,14 +3016,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
+- [`ui.terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
 
   Set millisecond delay for reading escape sequences in order to distinguish a lone ESC from the start of a escape sequence. The defaults are 100ms and 10ms, but it may be increased if working with very slow terminals.
 
   **Call shape [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
+  ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
   ```
 
   **C implementation:** [isocline.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
@@ -3036,7 +3036,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
+- [`ui.terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
 
   **Upstream usage excerpt:**
 
@@ -3061,7 +3061,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
+  ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
   ```
 
   **C implementation:** [parser.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-388)
@@ -3074,7 +3074,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
+- [`ui.terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
 
   Normally NUL, CAN, SUB and DEL are ignored. Setting this true causes them to be emitted by the 'control' callback
 
@@ -3101,7 +3101,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
+  ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
   ```
 
   **C implementation:** [parser.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-399)
@@ -3114,14 +3114,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
+- [`ui.terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
 
   Back-compat alias for the brief time it was in 0.3-RC1
 
   **Call shape [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
+  ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
   ```
 
   **C implementation:** [screen.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1043)
@@ -3134,12 +3134,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
+- [`ui.terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
 
   **Call shape [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
+  ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
   ```
 
   **C implementation:** [screen.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1032)
@@ -3152,12 +3152,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
+- [`ui.terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
 
   **Call shape [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
+  ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
   ```
 
   **C implementation:** [screen.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1053)
@@ -3170,12 +3170,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
+- [`ui.terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
 
   **Call shape [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
+  ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
   ```
 
   **C implementation:** [screen.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1091)
@@ -3188,12 +3188,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
+- [`ui.terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
 
   **Call shape [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
+  ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
   ```
 
   **C implementation:** [screen.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1064)
@@ -3206,12 +3206,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
+- [`ui.terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
 
   **Call shape [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
+  ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
   ```
 
   **C implementation:** [pen.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-271)
@@ -3224,12 +3224,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
+- [`ui.terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
 
   **Call shape [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
+  ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
   ```
 
   **C implementation:** [state.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2144)
@@ -3242,12 +3242,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
+- [`ui.terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
 
   **Call shape [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
+  ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
   ```
 
   **C implementation:** [state.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2256)
@@ -3260,12 +3260,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
+- [`ui.terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
 
   **Call shape [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
+  ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
   ```
 
   **C implementation:** [state.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2181)
@@ -3278,12 +3278,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
+- [`ui.terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
 
   **Call shape [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
+  ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
   ```
 
   **C implementation:** [state.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2164)
@@ -3302,14 +3302,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 P is isocline-allocated memory for ic_free. Vt is the terminal to release with vterm_free.
 
-- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726)
+- [`ui.terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726)
 
   Free a potentially custom alloc'd pointer (in particular, the result returned from `ic_readline`)
 
   **Call shape [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726):**
 
   ```lm2
-  ui\terminal\isocline\ic_free(input_p)
+  ui.terminal\isocline\ic_free(input_p)
   ```
 
   <a id="worked-capi_687bed36b02f2175"></a>
@@ -3319,7 +3319,7 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   ```lm2
   if: releasePending
-      ui\terminal\isocline\ic_free(p)
+      ui.terminal\isocline\ic_free(p)
       releasePending := 0
   ```
 
@@ -3335,7 +3335,7 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
+- [`ui.terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
 
   **Upstream usage excerpt:**
 
@@ -3356,7 +3356,7 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
   **Call shape [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_free(input_vt)
+  ui.terminal\libvterm\vterm_free(input_vt)
   ```
 
   **C implementation:** [vterm.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-84)
@@ -3382,14 +3382,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size writes row/column counts through rowsp/colsp; set_size takes new rows/cols values. |
 | `pos`, `row` | The cell position for is_eol or row index for get_lineinfo. |
 
-- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644)
+- [`ui.terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644)
 
   Get the current continuation prompt marker.
 
   **Call shape [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644):**
 
   ```lm2
-  ui\terminal\isocline\ic_get_continuation_prompt_marker()
+  ui.terminal\isocline\ic_get_continuation_prompt_marker()
   ```
 
   **C implementation:** [isocline.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
@@ -3402,14 +3402,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
+- [`ui.terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
 
   Get the current prompt marker.
 
   **Call shape [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650):**
 
   ```lm2
-  ui\terminal\isocline\ic_get_prompt_marker()
+  ui.terminal\isocline\ic_get_prompt_marker()
   ```
 
   **C implementation:** [isocline.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
@@ -3422,14 +3422,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
+- [`ui.terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
 
   Do we have already some completions?
 
   **Call shape [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738):**
 
   ```lm2
-  ui\terminal\isocline\ic_has_completions(input_cenv)
+  ui.terminal\isocline\ic_has_completions(input_cenv)
   ```
 
   <a id="worked-capi_997c2493e3e5d4c7"></a>
@@ -3439,7 +3439,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_has_completions(cenv)
+  flag :native_bool ui.terminal\isocline\ic_has_completions(cenv)
   if: flag
       matches += 1
   ```
@@ -3456,12 +3456,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
+- [`ui.terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
 
   **Call shape [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_check_version(input_major input_minor)
+  ui.terminal\libvterm\vterm_check_version(input_major input_minor)
   ```
 
   **C implementation:** [vterm.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-415)
@@ -3474,12 +3474,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
+- [`ui.terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
 
   **Call shape [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_prop_type(input_prop)
+  ui.terminal\libvterm\vterm_get_prop_type(input_prop)
   ```
 
   **C implementation:** [vterm.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-287)
@@ -3492,12 +3492,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
+- [`ui.terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
 
   **Call shape [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
+  ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
   ```
 
   **C implementation:** [vterm.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-108)
@@ -3510,12 +3510,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
+- [`ui.terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
 
   **Call shape [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
+  ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
   ```
 
   **C implementation:** [parser.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-394)
@@ -3528,12 +3528,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
+- [`ui.terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
 
   **Call shape [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
+  ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
   ```
 
   **C implementation:** [screen.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1059)
@@ -3546,12 +3546,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
+- [`ui.terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
 
   **Call shape [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
+  ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
   ```
 
   **C implementation:** [screen.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1069)
@@ -3564,12 +3564,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
+- [`ui.terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
 
   **Call shape [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
+  ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
   ```
 
   **C implementation:** [screen.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1009)
@@ -3582,12 +3582,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
+- [`ui.terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
 
   **Call shape [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
+  ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
   ```
 
   **C implementation:** [vterm.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-116)
@@ -3600,12 +3600,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
+- [`ui.terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
 
   **Call shape [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
+  ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
   ```
 
   **C implementation:** [state.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2159)
@@ -3618,12 +3618,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
+- [`ui.terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
 
   **Call shape [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
+  ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
   ```
 
   **C implementation:** [state.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2251)
@@ -3636,12 +3636,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
+- [`ui.terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
 
   **Call shape [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
+  ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
   ```
 
   **C implementation:** [state.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2176)
@@ -3667,7 +3667,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
-- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced)
+- [`ui.terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced)
 
   Initialize with custom allocation functions. This must be called as the first function in a program!
 
@@ -3681,14 +3681,14 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
+- [`ui.terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
 
   Allocate using the current memory allocator.
 
   **Call shape [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767):**
 
   ```lm2
-  ui\terminal\isocline\ic_malloc(input_sz)
+  ui.terminal\isocline\ic_malloc(input_sz)
   ```
 
   <a id="worked-capi_5e2f6139bac65a1b"></a>
@@ -3697,7 +3697,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   Save the address returned by `ic_malloc` and check it before accessing the data.
 
   ```lm2
-  address :@ ui\terminal\isocline\ic_malloc(sz)
+  address :@ ui.terminal\isocline\ic_malloc(sz)
   hasAddress :int (address != 0)
   ```
 
@@ -3713,14 +3713,14 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
+- [`ui.terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
 
   ------------------------------------------------------------- Terminal -------------------------------------------------------------
 
   **Call shape [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_init()
+  ui.terminal\isocline\ic_term_init()
   ```
 
   **C implementation:** [isocline.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
@@ -3733,14 +3733,14 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
+- [`ui.terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
 
   Reset the text attributes.
 
   **Call shape [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reset()
+  ui.terminal\isocline\ic_term_reset()
   ```
 
   **C implementation:** [isocline.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
@@ -3753,7 +3753,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
+- [`ui.terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
 
   A convenient shortcut for default cases
 
@@ -3780,7 +3780,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   **Call shape [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new(input_rows input_cols)
+  ui.terminal\libvterm\vterm_new(input_rows input_cols)
   ```
 
   **C implementation:** [vterm.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-30)
@@ -3805,24 +3805,24 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   MoreSystemsTerminalCursor:
       return: int
       run:
-          terminal :@ui\terminal\libvterm\VTerm ui\terminal\libvterm\vterm_new(2 8)
+          terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
           Standard\assert(terminal != 0)
-          screen :@ui\terminal\libvterm\VTermScreen ui\terminal\libvterm\vterm_obtain_screen(terminal)
-          ui\terminal\libvterm\vterm_screen_reset(screen 1)
-          Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
-          area :ui\terminal\libvterm\VTermRect
+          screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
+          ui.terminal\libvterm\vterm_screen_reset(screen 1)
+          Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+          area :ui.terminal\libvterm\VTermRect
           area\start_row := 0
           area\end_row := 1
           area\start_col := 0
           area\end_col := 3
           text :[8]char
           Standard\memset(@text[0] 0 8)
-          Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+          Standard\assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
           Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
-          cursor :ui\terminal\libvterm\VTermPos
-          ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+          cursor :ui.terminal\libvterm\VTermPos
+          ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
           Standard\assert(cursor\row = 0 && cursor\col = 1)
-          ui\terminal\libvterm\vterm_free(terminal)
+          ui.terminal\libvterm\vterm_free(terminal)
           Standard\puts("terminal text = Xbc; cursor = (0, 1)")
           return: 0
   ```
@@ -3831,14 +3831,14 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en&ref=main#line-1)
 
-- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341)
+- [`ui.terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341)
 
   This shortcuts are generally discouraged in favour of just using vterm_build()
 
   **Call shape [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
+  ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
   ```
 
   **C implementation:** [vterm.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-38)
@@ -3851,12 +3851,12 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
+- [`ui.terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
 
   **Call shape [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
+  ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
   ```
 
   **C implementation:** [screen.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-902)
@@ -3869,12 +3869,12 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
-- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
+- [`ui.terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
 
   **Call shape [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
+  ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
   ```
 
   **C implementation:** [state.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2072)

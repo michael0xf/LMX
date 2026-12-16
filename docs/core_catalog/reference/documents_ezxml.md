@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_ezxml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L67552).
+Адаптеры: [document.markup](../bindings/document.lm2#L67552).
 
 Версия: `0.8.6`.
 Записей: **28**; кандидатов вызова: **19**; scalar prototypes: **0**.
 
-Пакеты: `document\markup`.
+Пакеты: `document.markup`.
 CMake: `LMX::ezxml`.
 
 | Категория | Записи |

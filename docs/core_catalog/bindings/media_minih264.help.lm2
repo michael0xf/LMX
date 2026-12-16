@@ -34,8 +34,8 @@ C99Help_media_minih264:
     ---
     Fixture:
         entry :[]char "capi_456860c95259f83f"
-        adapter :[]char "video\\H264E_sizeof"
-        call :[]char "video\\H264E_sizeof"
+        adapter :[]char "video.H264E_sizeof"
+        call :[]char "video.H264E_sizeof"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "param"
@@ -48,16 +48,16 @@ C99Help_media_minih264:
             meaning :[]char "Writable native int initialized to sentinel 88."
     ---
     Contracts:
-        ObservePersistentSizeUnchanged :: (const: input0 :@video\minih264\H264E_create_param_t; @int: input1 input2; nativeResult :int; return: int)
-        ObserveScratchSizeUnchanged :: (const: input0 :@video\minih264\H264E_create_param_t; @int: input1 input2; nativeResult :int; return: int)
+        ObservePersistentSizeUnchanged :: (const: input0 :@video.minih264\H264E_create_param_t; @int: input1 input2; nativeResult :int; return: int)
+        ObserveScratchSizeUnchanged :: (const: input0 :@video.minih264\H264E_create_param_t; @int: input1 input2; nativeResult :int; return: int)
     ---
     Examples:
         usage:
-            const: param :@video\minih264\H264E_create_param_t
+            const: param :@video.minih264\H264E_create_param_t
             @int: sizeof_persist sizeof_scratch
             return: int
             run:
-                return: video\H264E_sizeof(param sizeof_persist sizeof_scratch)
+                return: video.H264E_sizeof(param sizeof_persist sizeof_scratch)
     ---
     Tests:
         file :[]char "media_minih264.help.lm2"
@@ -77,7 +77,7 @@ C99Help_media_minih264:
             resultType :[]char "int"
             expected :[]char "88"
         behavior:
-            const: param :@video\minih264\H264E_create_param_t
+            const: param :@video.minih264\H264E_create_param_t
             @int: sizeof_persist sizeof_scratch
             observePersistentSizeUnchanged :@C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged
             observeScratchSizeUnchanged :@C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged
@@ -86,7 +86,7 @@ C99Help_media_minih264:
                 throws: copy(@(observePersistentSizeUnchanged\throws)) copy(@(observeScratchSizeUnchanged\throws))
                 savedPersistentSizeUnchanged :@C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged observePersistentSizeUnchanged
                 savedScratchSizeUnchanged :@C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged observeScratchSizeUnchanged
-                const: input00_00 :@video\minih264\H264E_create_param_t param
+                const: input00_00 :@video.minih264\H264E_create_param_t param
                 @int:
                     input00_01 := sizeof_persist
                     input00_02 := sizeof_scratch

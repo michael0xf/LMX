@@ -25,6 +25,7 @@ import implementation_help
 import worked_examples
 import reading_links
 import reading_routes
+import package_notation
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -61,6 +62,7 @@ def prepared_outputs(root):
         "bindings/method_help.ru.json": root / "bindings/method_help.ru.json",
         "project:third_party/lmx_c99_compact/SOURCES.json": project / "third_party/lmx_c99_compact/SOURCES.json",
         "tools/method_help.py": Path(method_help.__file__).resolve(),
+        "tools/package_notation.py": Path(package_notation.__file__).resolve(),
         "tools/method_source_links.py": Path(method_source_links.__file__).resolve(),
         "tools/typed_adapters.py": Path(typed_adapters.__file__).resolve(),
         "tools/build_method_help.py": Path(__file__).resolve(),

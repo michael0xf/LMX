@@ -25,7 +25,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 | --- | --- |
 | `fp`, `mode`, `data`, `length`, `fd`, `fn`, `path`, `size` | A BGZF stream, bytes and chunk length; delim selects a line boundary. Pos/whence identifies a virtual position in the compressed stream. |
 
-- [`seq\bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3927)
+- [`seq.bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3927)
 
   Check if the BGZF end-of-file (EOF) marker is present
 
@@ -34,7 +34,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3927):**
 
   ```lm2
-  seq\klib\bgzf_check_EOF(input_fp)
+  seq.klib\bgzf_check_EOF(input_fp)
   ```
 
   **C implementation:** [bgzf.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-460)
@@ -47,7 +47,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3934)
+- [`seq.bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3934)
 
   Close the BGZF and free all associated resources.
 
@@ -56,7 +56,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3934):**
 
   ```lm2
-  seq\klib\bgzf_close(input_fp)
+  seq.klib\bgzf_close(input_fp)
   ```
 
   **C implementation:** [bgzf.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-433)
@@ -69,7 +69,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2904)
+- [`seq.bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2904)
 
   Open an existing file descriptor for reading or writing.
 
@@ -78,7 +78,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2904):**
 
   ```lm2
-  seq\klib\bgzf_dopen(input_fd input_mode)
+  seq.klib\bgzf_dopen(input_fd input_mode)
   ```
 
   **C implementation:** [bgzf.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-154)
@@ -91,14 +91,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3940)
+- [`seq.bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3940)
 
   Write the data in the buffer to the file.
 
   **Call shape [`bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3940):**
 
   ```lm2
-  seq\klib\bgzf_flush(input_fp)
+  seq.klib\bgzf_flush(input_fp)
   ```
 
   **C implementation:** [bgzf.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-391)
@@ -111,14 +111,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3183)
+- [`seq.bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3183)
 
   Flush the file if the remaining buffer size is smaller than _size_
 
   **Call shape [`bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3183):**
 
   ```lm2
-  seq\klib\bgzf_flush_try(input_fp input_size)
+  seq.klib\bgzf_flush_try(input_fp input_size)
   ```
 
   **C implementation:** [bgzf.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-407)
@@ -131,7 +131,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3947)
+- [`seq.bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3947)
 
   Read one byte from a BGZF file. It is faster than bgzf_read()
 
@@ -140,7 +140,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3947):**
 
   ```lm2
-  seq\klib\bgzf_getc(input_fp)
+  seq.klib\bgzf_getc(input_fp)
   ```
 
   **C implementation:** [bgzf.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-505)
@@ -153,7 +153,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3170)
+- [`seq.bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3170)
 
   Read one line from a BGZF file. It is faster than bgzf_getc()
 
@@ -162,7 +162,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3170):**
 
   ```lm2
-  seq\klib\bgzf_getline(input_fp input_delim input_str)
+  seq.klib\bgzf_getline(input_fp input_delim input_str)
   ```
 
   **C implementation:** [bgzf.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-525)
@@ -175,7 +175,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2513)
+- [`seq.bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2513)
 
   Check if a file is in the BGZF format
 
@@ -184,7 +184,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2513):**
 
   ```lm2
-  seq\klib\bgzf_is_bgzf(input_fn)
+  seq.klib\bgzf_is_bgzf(input_fn)
   ```
 
   <a id="worked-capi_95c28d4ddeed065c"></a>
@@ -193,7 +193,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Record the answer from `bgzf_is_bgzf` and count true results.
 
   ```lm2
-  int: matches := 0, flag := seq\klib\bgzf_is_bgzf(fn)
+  int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
   if: flag
       matches += 1
   ```
@@ -210,14 +210,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2533)
+- [`seq.bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2533)
 
   Open the specified file for reading or writing.
 
   **Call shape [`bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2533):**
 
   ```lm2
-  seq\klib\bgzf_open(input_path input_mode)
+  seq.klib\bgzf_open(input_path input_mode)
   ```
 
   **C implementation:** [bgzf.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-137)
@@ -230,7 +230,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3199)
+- [`seq.bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3199)
 
   Read up to _length_ bytes from the file storing into _data_.
 
@@ -239,7 +239,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3199):**
 
   ```lm2
-  seq\klib\bgzf_read(input_fp input_data input_length)
+  seq.klib\bgzf_read(input_fp input_data input_length)
   ```
 
   **C implementation:** [bgzf.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-363)
@@ -252,14 +252,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3953)
+- [`seq.bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3953)
 
   Read the next BGZF block.
 
   **Call shape [`bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3953):**
 
   ```lm2
-  seq\klib\bgzf_read_block(input_fp)
+  seq.klib\bgzf_read_block(input_fp)
   ```
 
   **C implementation:** [bgzf.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-328)
@@ -272,7 +272,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3154)
+- [`seq.bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3154)
 
   Set the file to read from the location specified by _pos_.
 
@@ -281,7 +281,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3154):**
 
   ```lm2
-  seq\klib\bgzf_seek(input_fp input_pos input_whence)
+  seq.klib\bgzf_seek(input_fp input_pos input_whence)
   ```
 
   **C implementation:** [bgzf.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-472)
@@ -294,7 +294,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3126)
+- [`seq.bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3126)
 
   Write _length_ bytes from _data_ to the file.
 
@@ -303,7 +303,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3126):**
 
   ```lm2
-  seq\klib\bgzf_write(input_fp input_data input_length)
+  seq.klib\bgzf_write(input_fp input_data input_length)
   ```
 
   **C implementation:** [bgzf.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-414)
@@ -323,14 +323,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 | `a` | The selected family’s container: array, table, queue, list or brigade. Indices and operations refer to that instance. |
 | `a`, `elemsize`, `key`, `keysize`, `str`, `keyoffset`, `addlen`, `min_cap` | Element size, key and its offset within a record, or string ranges. Addlen/min_cap sets growth and minimum container capacity. |
 
-- [`seq\c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5860)
+- [`seq.c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5860)
 
   get next power of two
 
   **Call shape [`c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5860):**
 
   ```lm2
-  seq\stc\c_next_pow2(input_n)
+  seq.stc\c_next_pow2(input_n)
   ```
 
   **Implementation in header:** [common.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-285) · [LMX adapter: seq.lm2:5854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5854)
@@ -343,14 +343,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7048)
+- [`seq.c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7048)
 
   Similar to boost::dynamic_bitset / std::bitset
 
   **Call shape [`c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7048):**
 
   ```lm2
-  seq\stc\c_popcount(input_x)
+  seq.stc\c_popcount(input_x)
   ```
 
   <a id="worked-capi_661e888bfe3d7e20"></a>
@@ -359,7 +359,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Compare the result of `c_popcount` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := seq\stc\c_popcount(x), atLeast16 := measured >= 16
+  int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -405,12 +405,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5951)
+- [`seq.c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5951)
 
   **Call shape [`c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5951):**
 
   ```lm2
-  seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
+  seq.stc\c_strnstrn(input_str input_slen input_needle input_nlen)
   ```
 
   **Implementation in header:** [common.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-296) · [LMX adapter: seq.lm2:5940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5940)
@@ -423,12 +423,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5604)
+- [`seq.stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5604)
 
   **Call shape [`stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5604):**
 
   ```lm2
-  seq\stb\stbds_arrfreef(input_a)
+  seq.stb\stbds_arrfreef(input_a)
   ```
 
   **Implementation in header:** [stb_ds.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-855) · [LMX adapter: seq.lm2:5600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5600)
@@ -441,14 +441,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5550)
+- [`seq.stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5550)
 
   stbds_arr implementation
 
   **Call shape [`stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5550):**
 
   ```lm2
-  seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
+  seq.stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
   ```
 
   <details>
@@ -469,12 +469,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5521)
+- [`seq.stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5521)
 
   **Call shape [`stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5521):**
 
   ```lm2
-  seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
+  seq.stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
   ```
 
   **Implementation in header:** [stb_ds.h:1512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1512) · [LMX adapter: seq.lm2:5507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5507)
@@ -487,12 +487,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5455)
+- [`seq.stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5455)
 
   **Call shape [`stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5455):**
 
   ```lm2
-  seq\stb\stbds_hmfree_func(input_p input_elemsize)
+  seq.stb\stbds_hmfree_func(input_p input_elemsize)
   ```
 
   **Implementation in header:** [stb_ds.h:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1273) · [LMX adapter: seq.lm2:5449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5449)
@@ -505,12 +505,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5473)
+- [`seq.stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5473)
 
   **Call shape [`stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5473):**
 
   ```lm2
-  seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
+  seq.stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
   ```
 
   **Implementation in header:** [stb_ds.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1362) · [LMX adapter: seq.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5460)
@@ -523,12 +523,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5502)
+- [`seq.stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5502)
 
   **Call shape [`stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5502):**
 
   ```lm2
-  seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
+  seq.stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
   ```
 
   **Implementation in header:** [stb_ds.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1327) · [LMX adapter: seq.lm2:5487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5487)
@@ -541,12 +541,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5439)
+- [`seq.stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5439)
 
   **Call shape [`stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5439):**
 
   ```lm2
-  seq\stb\stbds_hminit_impl(input_a input_elemsize)
+  seq.stb\stbds_hminit_impl(input_a input_elemsize)
   ```
 
   **Implementation in header:** [stb_ds.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1349) · [LMX adapter: seq.lm2:5432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5432)
@@ -559,12 +559,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5445)
+- [`seq.stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5445)
 
   **Call shape [`stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5445):**
 
   ```lm2
-  seq\stb\stbds_hmput_default(input_a input_elemsize)
+  seq.stb\stbds_hmput_default(input_a input_elemsize)
   ```
 
   **Implementation in header:** [stb_ds.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1376) · [LMX adapter: seq.lm2:5432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5432)
@@ -577,12 +577,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5482)
+- [`seq.stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5482)
 
   **Call shape [`stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5482):**
 
   ```lm2
-  seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
+  seq.stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
   ```
 
   **Implementation in header:** [stb_ds.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1393) · [LMX adapter: seq.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5460)
@@ -595,12 +595,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5586)
+- [`seq.stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5586)
 
   **Call shape [`stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5586):**
 
   ```lm2
-  seq\stb\stbds_shmode_func(input_elemsize input_mode)
+  seq.stb\stbds_shmode_func(input_elemsize input_mode)
   ```
 
   **Implementation in header:** [stb_ds.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1501) · [LMX adapter: seq.lm2:5579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5579)
@@ -613,12 +613,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5574)
+- [`seq.stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5574)
 
   **Call shape [`stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5574):**
 
   ```lm2
-  seq\stb\stbds_stralloc(input_a input_str)
+  seq.stb\stbds_stralloc(input_a input_str)
   ```
 
   **Implementation in header:** [stb_ds.h:1591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1591) · [LMX adapter: seq.lm2:5567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5567)
@@ -631,12 +631,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5613)
+- [`seq.stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5613)
 
   **Call shape [`stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5613):**
 
   ```lm2
-  seq\stb\stbds_strreset(input_a)
+  seq.stb\stbds_strreset(input_a)
   ```
 
   **Implementation in header:** [stb_ds.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1639) · [LMX adapter: seq.lm2:5609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5609)
@@ -649,14 +649,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5595)
+- [`seq.stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5595)
 
   have to #define STBDS_UNIT_TESTS to call this
 
   **Call shape [`stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5595):**
 
   ```lm2
-  seq\stb\stbds_unit_tests()
+  seq.stb\stbds_unit_tests()
   ```
 
   **Implementation in header:** [stb_ds.h:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1682) · [LMX adapter: seq.lm2:5590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5590)
@@ -676,12 +676,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 | `self` | The selected family’s container: array, table, queue, list or brigade. Indices and operations refer to that instance. |
 | `self`, `other`, `size`, `value`, `pattern` | A bit set, another set for an operation, bit count and fill value/bit pattern. |
 
-- [`seq\cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L5685)
+- [`seq.cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L5685)
 
   **Call shape [`cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L5685):**
 
   ```lm2
-  seq\stc\cbits_clone(input_other)
+  seq.stc\cbits_clone(input_other)
   ```
 
   **Implementation in header:** [cbits.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-169) · [LMX adapter: seq.lm2:5680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5680)
@@ -694,12 +694,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6237)
+- [`seq.cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6237)
 
   **Call shape [`cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6237):**
 
   ```lm2
-  seq\stc\cbits_copy(input_self input_other)
+  seq.stc\cbits_copy(input_self input_other)
   ```
 
   **Implementation in header:** [cbits.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-175) · [LMX adapter: seq.lm2:6230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6230)
@@ -712,12 +712,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6734)
+- [`seq.cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6734)
 
   **Call shape [`cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6734):**
 
   ```lm2
-  seq\stc\cbits_drop(input_self)
+  seq.stc\cbits_drop(input_self)
   ```
 
   **Implementation in header:** [cbits.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-158) · [LMX adapter: seq.lm2:6730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6730)
@@ -730,12 +730,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6726)
+- [`seq.cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6726)
 
   **Call shape [`cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6726):**
 
   ```lm2
-  seq\stc\cbits_move(input_self)
+  seq.stc\cbits_move(input_self)
   ```
 
   **Implementation in header:** [cbits.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-203) · [LMX adapter: seq.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6721)
@@ -748,12 +748,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6203)
+- [`seq.cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6203)
 
   **Call shape [`cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6203):**
 
   ```lm2
-  seq\stc\cbits_resize(input_self input_size input_value)
+  seq.stc\cbits_resize(input_self input_size input_value)
   ```
 
   **Implementation in header:** [cbits.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-184) · [LMX adapter: seq.lm2:6194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6194)
@@ -766,12 +766,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L6776)
+- [`seq.cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L6776)
 
   **Call shape [`cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L6776):**
 
   ```lm2
-  seq\stc\cbits_size(input_self)
+  seq.stc\cbits_size(input_self)
   ```
 
   <a id="worked-capi_19dd638b323e7de6"></a>
@@ -781,10 +781,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   ```lm2
   ReadCbitsSize:
-      const: self :@seq\stc\cbits
-      return: seq\stc\isize
+      const: self :@seq.stc\cbits
+      return: seq.stc\isize
       run:
-          return: seq\stc\cbits_size(self)
+          return: seq.stc\cbits_size(self)
   ```
 
   Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -799,12 +799,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6189)
+- [`seq.cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6189)
 
   **Call shape [`cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6189):**
 
   ```lm2
-  seq\stc\cbits_take(input_self input_other)
+  seq.stc\cbits_take(input_self input_other)
   ```
 
   **Implementation in header:** [cbits.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-161) · [LMX adapter: seq.lm2:6182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6182)
@@ -817,12 +817,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5989)
+- [`seq.cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5989)
 
   **Call shape [`cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5989):**
 
   ```lm2
-  seq\stc\cbits_with_pattern(input_size input_pattern)
+  seq.stc\cbits_with_pattern(input_size input_pattern)
   ```
 
   **Implementation in header:** [cbits.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-215) · [LMX adapter: seq.lm2:5982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5982)
@@ -835,12 +835,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5977)
+- [`seq.cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5977)
 
   **Call shape [`cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5977):**
 
   ```lm2
-  seq\stc\cbits_with_size(input_size input_value)
+  seq.stc\cbits_with_size(input_size input_value)
   ```
 
   **Implementation in header:** [cbits.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-209) · [LMX adapter: seq.lm2:5970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5970)
@@ -859,12 +859,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 | --- | --- |
 | `tm`, `sec`, `arg1`, `co` | Coroutine/timer state and interval in seconds. In Sleep, arg1 specifies milliseconds; in GetSystemTimeAsFileTime it is FILETIME output storage. |
 
-- [`seq\GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L6973)
+- [`seq.GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L6973)
 
   **Call shape [`GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L6973):**
 
   ```lm2
-  seq\stc\GetSystemTimeAsFileTime(input_arg1)
+  seq.stc\GetSystemTimeAsFileTime(input_arg1)
   ```
 
   Source: [coroutine.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-375) · [LMX adapter: seq.lm2:6968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6968)
@@ -875,12 +875,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7058)
+- [`seq.Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7058)
 
   **Call shape [`Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7058):**
 
   ```lm2
-  seq\stc\Sleep(input_arg1)
+  seq.stc\Sleep(input_arg1)
   ```
 
   Source: [coroutine.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-376) · [LMX adapter: seq.lm2:7053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7053)
@@ -891,12 +891,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6766)
+- [`seq.cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6766)
 
   **Call shape [`cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6766):**
 
   ```lm2
-  seq\stc\cco_restart_timer(input_tm)
+  seq.stc\cco_restart_timer(input_tm)
   ```
 
   **Implementation in header:** [coroutine.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-415) · [LMX adapter: seq.lm2:6762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6762)
@@ -909,12 +909,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5827)
+- [`seq.cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5827)
 
   **Call shape [`cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5827):**
 
   ```lm2
-  seq\stc\cco_sleep_sec(input_sec)
+  seq.stc\cco_sleep_sec(input_sec)
   ```
 
   **Implementation in header — source variants:** [coroutine.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-384) · [LMX adapter: seq.lm2:5823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5823) · [coroutine.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-395) · [LMX adapter: seq.lm2:5823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5823)
@@ -927,12 +927,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6248)
+- [`seq.cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6248)
 
   **Call shape [`cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6248):**
 
   ```lm2
-  seq\stc\cco_start_timer_sec(input_tm input_sec)
+  seq.stc\cco_start_timer_sec(input_tm input_sec)
   ```
 
   **Implementation in header:** [coroutine.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-410) · [LMX adapter: seq.lm2:6242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6242)
@@ -945,12 +945,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L6983)
+- [`seq.cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L6983)
 
   **Call shape [`cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L6983):**
 
   ```lm2
-  seq\stc\cco_taskrunner(input_co)
+  seq.stc\cco_taskrunner(input_co)
   ```
 
   **Implementation in header:** [coroutine.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-258) · [LMX adapter: seq.lm2:6978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6978)
@@ -963,14 +963,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6690)
+- [`seq.cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6690)
 
   64-bit value representing 1/10th usecs since Jan 1 1601, 00:00 UTC
 
   **Call shape [`cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6690):**
 
   ```lm2
-  seq\stc\cco_time()
+  seq.stc\cco_time()
   ```
 
   <a id="worked-capi_5dce750745df44fd"></a>
@@ -979,7 +979,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Measure how far the result of `cco_time` lies from `reference`.
 
   ```lm2
-  double: observed := seq\stc\cco_time(), difference := observed - reference
+  double: observed := seq.stc\cco_time(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -994,12 +994,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6744)
+- [`seq.cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6744)
 
   **Call shape [`cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6744):**
 
   ```lm2
-  seq\stc\cco_timer_elapsed_sec(input_tm)
+  seq.stc\cco_timer_elapsed_sec(input_tm)
   ```
 
   **Implementation in header:** [coroutine.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-423) · [LMX adapter: seq.lm2:6739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6739)
@@ -1012,12 +1012,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6758)
+- [`seq.cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6758)
 
   **Call shape [`cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6758):**
 
   ```lm2
-  seq\stc\cco_timer_expired(input_tm)
+  seq.stc\cco_timer_expired(input_tm)
   ```
 
   **Implementation in header:** [coroutine.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-419) · [LMX adapter: seq.lm2:6753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6753)
@@ -1030,12 +1030,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6749)
+- [`seq.cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6749)
 
   **Call shape [`cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6749):**
 
   ```lm2
-  seq\stc\cco_timer_remaining_sec(input_tm)
+  seq.stc\cco_timer_remaining_sec(input_tm)
   ```
 
   **Implementation in header:** [coroutine.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-427) · [LMX adapter: seq.lm2:6739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6739)
@@ -1056,7 +1056,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 | `n`, `x`, `k`, `func`, `size`, `data`, `a`, `b` | Numeric inputs, data size and required accuracy. Func/data supplies the function and its state; xmin receives the located minimum. |
 | `km`, `kba`, `text`, `argv`, `fp`, `ptr`, `fd`, `mode` | An allocator/data object, file source or support-parser arguments; suffix_array and n_threads specify the corresponding algorithm’s output index and worker count. |
 
-- [`seq\coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6379)
+- [`seq.coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6379)
 
   **Result:** ASCII val for a short option; longopt.val for a long option;
   -1 if argv[] is fully processed; '?' for an unknown option or
@@ -1065,7 +1065,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6379):**
 
   ```lm2
-  seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
+  seq.stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
   ```
 
   **Implementation in header:** [coption.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-108) · [LMX adapter: seq.lm2:6362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6362)
@@ -1078,12 +1078,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6681)
+- [`seq.coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6681)
 
   **Call shape [`coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6681):**
 
   ```lm2
-  seq\stc\coption_init()
+  seq.stc\coption_init()
   ```
 
   **Implementation in header:** [coption.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-89) · [LMX adapter: seq.lm2:6676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6676)
@@ -1096,14 +1096,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5874)
+- [`seq.coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5874)
 
   move argv[j] over n elements to the left
 
   **Call shape [`coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5874):**
 
   ```lm2
-  seq\stc\coption_permute_(input_argv input_j input_n)
+  seq.stc\coption_permute_(input_argv input_j input_n)
   ```
 
   **Implementation in header:** [coption.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-95) · [LMX adapter: seq.lm2:5865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5865)
@@ -1116,7 +1116,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3291)
+- [`seq.kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3291)
 
   Allocate memory from a blocked arena
 
@@ -1126,7 +1126,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3291):**
 
   ```lm2
-  seq\klib\kba_alloc(input_kba input_len input_aln)
+  seq.klib\kba_alloc(input_kba input_len input_aln)
   ```
 
   **C implementation:** [kbarena.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-62)
@@ -1139,14 +1139,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2556)
+- [`seq.kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2556)
 
   Get the capacity in byte
 
   **Call shape [`kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2556):**
 
   ```lm2
-  seq\klib\kba_capacity(input_ba_)
+  seq.klib\kba_capacity(input_ba_)
   ```
 
   **C implementation:** [kbarena.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-52)
@@ -1159,14 +1159,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3872)
+- [`seq.kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3872)
 
   Destroy a blocked arena
 
   **Call shape [`kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3872):**
 
   ```lm2
-  seq\klib\kba_destroy(input_kba)
+  seq.klib\kba_destroy(input_kba)
   ```
 
   **C implementation:** [kbarena.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-42)
@@ -1179,7 +1179,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4185)
+- [`seq.kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4185)
 
   Initialize a blocked arena
 
@@ -1188,7 +1188,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4185):**
 
   ```lm2
-  seq\klib\kba_init(input_blen)
+  seq.klib\kba_init(input_blen)
   ```
 
   **C implementation:** [kbarena.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-29)
@@ -1201,14 +1201,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3857)
+- [`seq.kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3857)
 
   Restore the state (effectively free all memory allocated after the pairing save)
 
   **Call shape [`kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3857):**
 
   ```lm2
-  seq\klib\kba_restore(input_kba)
+  seq.klib\kba_restore(input_kba)
   ```
 
   **C implementation:** [kbarena.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-96)
@@ -1221,14 +1221,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3863)
+- [`seq.kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3863)
 
   Save the state
 
   **Call shape [`kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3863):**
 
   ```lm2
-  seq\klib\kba_save(input_kba)
+  seq.klib\kba_save(input_kba)
   ```
 
   **C implementation:** [kbarena.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-86)
@@ -1241,12 +1241,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3276)
+- [`seq.kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3276)
 
   **Call shape [`kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3276):**
 
   ```lm2
-  seq\klib\kcalloc(input_km input_count input_size)
+  seq.klib\kcalloc(input_km input_count input_size)
   ```
 
   **C implementation:** [kalloc.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-157)
@@ -1259,12 +1259,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kclose`](../../docs/core_catalog/bindings/seq.lm2#L3847)
+- [`seq.kclose`](../../docs/core_catalog/bindings/seq.lm2#L3847)
 
   **Call shape [`kclose`](../../docs/core_catalog/bindings/seq.lm2#L3847):**
 
   ```lm2
-  seq\klib\kclose(input_handle)
+  seq.klib\kclose(input_handle)
   ```
 
   **C implementation:** [kopen.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-305)
@@ -1277,7 +1277,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3545)
+- [`seq.ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3545)
 
   Parse command-line options and arguments
 
@@ -1288,7 +1288,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3545):**
 
   ```lm2
-  seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
+  seq.klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
   ```
 
   <details>
@@ -1312,12 +1312,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2697)
+- [`seq.ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2697)
 
   **Call shape [`ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2697):**
 
   ```lm2
-  seq\klib\ketopt_permute(input_argv input_j input_n)
+  seq.klib\ketopt_permute(input_argv input_j input_n)
   ```
 
   **Implementation in header:** [ketopt.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
@@ -1330,12 +1330,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2576)
+- [`seq.kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2576)
 
   **Call shape [`kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2576):**
 
   ```lm2
-  seq\klib\kf_betai(input_a input_b input_x)
+  seq.klib\kf_betai(input_a input_b input_x)
   ```
 
   **C implementation:** [kmath.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-405)
@@ -1348,14 +1348,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2603)
+- [`seq.kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2603)
 
   complementary error function {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2nd algorithm, http://lib.stat.cmu.edu/apstat/66
 
   **LMX example:**
 
   ```lm2
-  seq\klib\kf_erfc(0.0)
+  seq.klib\kf_erfc(0.0)
   ```
 
   Expected result — `1.0`.
@@ -1363,7 +1363,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Call shape [`kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2603):**
 
   ```lm2
-  seq\klib\kf_erfc(input_x)
+  seq.klib\kf_erfc(input_x)
   ```
 
   **C implementation:** [kmath.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-287)
@@ -1376,12 +1376,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2592)
+- [`seq.kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2592)
 
   **Call shape [`kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2592):**
 
   ```lm2
-  seq\klib\kf_gammaq(input_s input_z)
+  seq.klib\kf_gammaq(input_s input_z)
   ```
 
   **C implementation:** [kmath.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-369)
@@ -1394,14 +1394,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2613)
+- [`seq.kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2613)
 
   ****************** Special functions * *******************
 
   **Call shape [`kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2613):**
 
   ```lm2
-  seq\klib\kf_lgamma(input_z)
+  seq.klib\kf_lgamma(input_z)
   ```
 
   <a id="worked-capi_f822c21eb8a00132"></a>
@@ -1410,7 +1410,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Measure how far the result of `kf_lgamma` lies from `reference`.
 
   ```lm2
-  double: observed := seq\klib\kf_lgamma(z), difference := observed - reference
+  double: observed := seq.klib\kf_lgamma(z), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1434,12 +1434,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kfree`](../../docs/core_catalog/bindings/seq.lm2#L3881)
+- [`seq.kfree`](../../docs/core_catalog/bindings/seq.lm2#L3881)
 
   **Call shape [`kfree`](../../docs/core_catalog/bindings/seq.lm2#L3881):**
 
   ```lm2
-  seq\klib\kfree(input_km input_ptr)
+  seq.klib\kfree(input_km input_ptr)
   ```
 
   **C implementation:** [kalloc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-80)
@@ -1452,12 +1452,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3889)
+- [`seq.km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3889)
 
   **Call shape [`km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3889):**
 
   ```lm2
-  seq\klib\km_destroy(input_km)
+  seq.klib\km_destroy(input_km)
   ```
 
   **C implementation:** [kalloc.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-50)
@@ -1470,12 +1470,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\km_init`](../../docs/core_catalog/bindings/seq.lm2#L3822)
+- [`seq.km_init`](../../docs/core_catalog/bindings/seq.lm2#L3822)
 
   **Call shape [`km_init`](../../docs/core_catalog/bindings/seq.lm2#L3822):**
 
   ```lm2
-  seq\klib\km_init()
+  seq.klib\km_init()
   ```
 
   **C implementation:** [kalloc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-48)
@@ -1488,12 +1488,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3252)
+- [`seq.km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3252)
 
   **Call shape [`km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3252):**
 
   ```lm2
-  seq\klib\km_init2(input_km_par input_min_core_size)
+  seq.klib\km_init2(input_km_par input_min_core_size)
   ```
 
   **C implementation:** [kalloc.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-38)
@@ -1506,12 +1506,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2889)
+- [`seq.km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2889)
 
   **Call shape [`km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2889):**
 
   ```lm2
-  seq\klib\km_stat(input__km input_s)
+  seq.klib\km_stat(input__km input_s)
   ```
 
   **C implementation:** [kalloc.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-197)
@@ -1524,12 +1524,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2564)
+- [`seq.km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2564)
 
   **Call shape [`km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2564):**
 
   ```lm2
-  seq\klib\km_stat_print(input_km)
+  seq.klib\km_stat_print(input_km)
   ```
 
   **C implementation:** [kalloc.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-218)
@@ -1542,12 +1542,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3263)
+- [`seq.kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3263)
 
   **Call shape [`kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3263):**
 
   ```lm2
-  seq\klib\kmalloc(input_km input_size)
+  seq.klib\kmalloc(input_km input_size)
   ```
 
   **C implementation:** [kalloc.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-128)
@@ -1560,14 +1560,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3077)
+- [`seq.kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3077)
 
   I copied this function somewhere several years ago with some of my modifications, but I forgot the source.
 
   **Call shape [`kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3077):**
 
   ```lm2
-  seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
+  seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
   ```
 
   **C implementation:** [kmath.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-88)
@@ -1580,12 +1580,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3098)
+- [`seq.kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3098)
 
   **Call shape [`kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3098):**
 
   ```lm2
-  seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
+  seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
   ```
 
   **C implementation:** [kmath.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-46)
@@ -1598,12 +1598,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3498)
+- [`seq.kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3498)
 
   **Call shape [`kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3498):**
 
   ```lm2
-  seq\klib\kn_format(input_node input_root input_s)
+  seq.klib\kn_format(input_node input_root input_s)
   ```
 
   **C implementation:** [knhx.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-145)
@@ -1616,12 +1616,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2791)
+- [`seq.kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2791)
 
   **Call shape [`kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2791):**
 
   ```lm2
-  seq\klib\kn_parse(input_nhx input__n input__error)
+  seq.klib\kn_parse(input_nhx input__n input__error)
   ```
 
   **C implementation:** [knhx.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-44)
@@ -1634,12 +1634,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4100)
+- [`seq.knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4100)
 
   **Call shape [`knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4100):**
 
   ```lm2
-  seq\klib\knet_close(input_fp)
+  seq.klib\knet_close(input_fp)
   ```
 
   **C implementation:** [knetfile.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-572)
@@ -1652,14 +1652,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2916)
+- [`seq.knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2916)
 
   This only works with local files.
 
   **Call shape [`knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2916):**
 
   ```lm2
-  seq\klib\knet_dopen(input_fd input_mode)
+  seq.klib\knet_dopen(input_fd input_mode)
   ```
 
   **C implementation:** [knetfile.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-495)
@@ -1672,14 +1672,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2502)
+- [`seq.knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2502)
 
   ***************** Generic routines * ******************
 
   **Call shape [`knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2502):**
 
   ```lm2
-  seq\klib\knet_open(input_fn input_mode)
+  seq.klib\knet_open(input_fn input_mode)
   ```
 
   **C implementation:** [knetfile.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-451)
@@ -1692,14 +1692,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3648)
+- [`seq.knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3648)
 
   If ->is_ready==0, this routine updates ->fd; otherwise, it simply reads from ->fd.
 
   **Call shape [`knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3648):**
 
   ```lm2
-  seq\klib\knet_read(input_fp input_buf input_len)
+  seq.klib\knet_read(input_fp input_buf input_len)
   ```
 
   **C implementation:** [knetfile.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-503)
@@ -1712,14 +1712,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3633)
+- [`seq.knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3633)
 
   This routine only sets ->offset and ->is_ready=0. It does not communicate with the FTP server.
 
   **Call shape [`knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3633):**
 
   ```lm2
-  seq\klib\knet_seek(input_fp input_off input_whence)
+  seq.klib\knet_seek(input_fp input_off input_whence)
   ```
 
   **C implementation:** [knetfile.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-531)
@@ -1732,7 +1732,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_win32_destroy`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d2635788711bcae8)
+- [`seq.knet_win32_destroy`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d2635788711bcae8)
 
   **Call form `knet_win32_destroy`:** C99 f() does not establish the argument contract
 
@@ -1746,7 +1746,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\knet_win32_init`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_55800a160677fdd8)
+- [`seq.knet_win32_init`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_55800a160677fdd8)
 
   **Call form `knet_win32_init`:** C99 f() does not establish the argument contract
 
@@ -1760,12 +1760,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kopen`](../../docs/core_catalog/bindings/seq.lm2#L2778)
+- [`seq.kopen`](../../docs/core_catalog/bindings/seq.lm2#L2778)
 
   **Call shape [`kopen`](../../docs/core_catalog/bindings/seq.lm2#L2778):**
 
   ```lm2
-  seq\klib\kopen(input_filename input_fd)
+  seq.klib\kopen(input_filename input_fd)
   ```
 
   **C implementation:** [kopen.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-236)
@@ -1778,12 +1778,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4127)
+- [`seq.kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4127)
 
   **Call shape [`kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4127):**
 
   ```lm2
-  seq\klib\kr_jump_r(input_r)
+  seq.klib\kr_jump_r(input_r)
   ```
 
   **Implementation in header:** [krng.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4123)
@@ -1796,12 +1796,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4204)
+- [`seq.kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4204)
 
   **Call shape [`kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4204):**
 
   ```lm2
-  seq\klib\kr_splitmix64(input_x)
+  seq.klib\kr_splitmix64(input_x)
   ```
 
   **Implementation in header:** [krng.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4199)
@@ -1814,12 +1814,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3240)
+- [`seq.krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3240)
 
   **Call shape [`krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3240):**
 
   ```lm2
-  seq\klib\krealloc(input_km input_ptr input_size)
+  seq.klib\krealloc(input_km input_ptr input_size)
   ```
 
   **C implementation:** [kalloc.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-168)
@@ -1832,12 +1832,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3228)
+- [`seq.krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3228)
 
   **Call shape [`krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3228):**
 
   ```lm2
-  seq\klib\krelocate(input_km input_ap input_n_bytes)
+  seq.klib\krelocate(input_km input_ap input_n_bytes)
   ```
 
   **C implementation:** [kalloc.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-187)
@@ -1850,12 +1850,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L3781)
+- [`seq.ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L3781)
 
   **Call shape [`ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L3781):**
 
   ```lm2
-  seq\klib\ksa_bwt(input_text input_n input_k)
+  seq.klib\ksa_bwt(input_text input_n input_k)
   ```
 
   **C implementation:** [ksa.c:231 (SAIS_BWT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
@@ -1868,12 +1868,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L3768)
+- [`seq.ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L3768)
 
   **Call shape [`ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L3768):**
 
   ```lm2
-  seq\klib\ksa_bwt64(input_text input_n input_k)
+  seq.klib\ksa_bwt64(input_text input_n input_k)
   ```
 
   **C implementation:** [ksa.c:231 (SAIS_BWT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
@@ -1886,12 +1886,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2846)
+- [`seq.ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2846)
 
   **Call shape [`ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2846):**
 
   ```lm2
-  seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
+  seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
   ```
 
   **C implementation:** [ksa.c:224 (SAIS_MAIN)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
@@ -1904,12 +1904,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2831)
+- [`seq.ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2831)
 
   **Call shape [`ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2831):**
 
   ```lm2
-  seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
+  seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
   ```
 
   **C implementation:** [ksa.c:224 (SAIS_MAIN)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
@@ -1922,12 +1922,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2960)
+- [`seq.kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2960)
 
   **Call shape [`kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2960):**
 
   ```lm2
-  seq\klib\kt_for(input_n_threads input_func input_data input_n)
+  seq.klib\kt_for(input_n_threads input_func input_data input_n)
   ```
 
   **C implementation:** [kthread.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-48)
@@ -1940,12 +1940,12 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2976)
+- [`seq.kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2976)
 
   **Call shape [`kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2976):**
 
   ```lm2
-  seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
+  seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
   ```
 
   **C implementation:** [kthread.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-228)
@@ -1967,7 +1967,7 @@ Find the probability of exceeding the mean of a standard normal distribution. He
 UpperHalf:
     return: double
     run:
-        double: offset := 0.0, tail := seq\klib\kf_erfc(offset)
+        double: offset := 0.0, tail := seq.klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 

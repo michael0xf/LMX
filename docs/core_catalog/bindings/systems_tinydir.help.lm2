@@ -33,8 +33,8 @@ C99Help_systems_tinydir:
     ---
     Fixture:
         entry :[]char "capi_a1cfc64ca51a6dae"
-        adapter :[]char "os\\path\\tinydir_open"
-        call :[]char "os\\path\\tinydir_open"
+        adapter :[]char "os.path\\tinydir_open"
+        call :[]char "os.path\\tinydir_open"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "dir"
@@ -46,11 +46,11 @@ C99Help_systems_tinydir:
     ---
     Examples:
         usage:
-            dir :@os\path\tinydir\tinydir_dir
+            dir :@os.path\tinydir\tinydir_dir
             const: path :@char
             return: int
             run:
-                return: os\path\tinydir_open(dir path)
+                return: os.path\tinydir_open(dir path)
     ---
     Tests:
         file :[]char "systems_tinydir.help.lm2"
@@ -60,11 +60,11 @@ C99Help_systems_tinydir:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Reject the empty directory path with return value -1."
         behavior:
-            dir :@os\path\tinydir\tinydir_dir
+            dir :@os.path\tinydir\tinydir_dir
             const: path :@char
             return: int
             check:
-                input00_00 :@os\path\tinydir\tinydir_dir dir
+                input00_00 :@os.path\tinydir\tinydir_dir dir
                 const: input00_01 :@char path
                 actual00 :int C99Help_systems_tinydir\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)

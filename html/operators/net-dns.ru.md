@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\dns`.
+Группа: `net.dns`.
 
 DNS превращает имя в адрес и возвращает другие записи домена. Создайте resolver с его настройками, отправьте запрос и обслуживайте сокеты и таймеры до callback. Ответ разбирают по типу записи, после чего освобождают полученные данные.
 
@@ -32,14 +32,14 @@ DNS превращает имя в адрес и возвращает други
 
 Метод формирует пакет в памяти. Адрес пакета и его длину библиотека записывает через `buf` и `buflen`. Параметр `max_udp_size` сообщает серверу, какой размер ответа можно принять по UDP. Готовый пакет можно отправить отдельно.
 
-- [`net\dns\cares\ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18)
+- [`net.dns\cares\ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18)
 
   Формирует двоичный запрос DNS для указанного имени и типа записи. Возвращает адрес буфера и его размер в байтах.
 
   **Форма вызова [`ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18):**
 
   ```lm2
-  net\dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
+  net.dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
   ```
 
   <a id="worked-capi_d3385e7b78e22336"></a>
@@ -53,7 +53,7 @@ DNS превращает имя в адрес и возвращает други
   packet :@uchar
   int:
       length := 0
-      status := net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
+      status := net.dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
   ```
 
   При коде 0 получим пакет длиной 29 байтов. Последний нуль отключает дополнительные поля. После работы освободите пакет через ares_free_string.
@@ -76,7 +76,7 @@ DNS превращает имя в адрес и возвращает други
 | `buf`, `buflen`, `qbuf`, `qlen` | Mkquery возвращает выделенный пакет и его длину через buf/buflen. Send читает qlen байтов готового пакета qbuf. |
 | `callback`, `arg`, `qid` | Callback получает ответ и переданный arg после завершения запроса. Qid возвращает назначенный идентификатор запроса. |
 
-- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387)
+- [`net.dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387)
 
   Добавьте запрос к record DNS. Обычно record содержит только запрос 1. Большинство серверов DNS отклоняют запросы, содержащие более 1 вопросов.
 
@@ -85,7 +85,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
+  net.dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
   ```
 
   **Реализация C:** [ares_dns_record.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-252)
@@ -98,7 +98,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138)
+- [`net.dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138)
 
   Получите количество запросов в record DNS.
 
@@ -107,7 +107,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
+  net.dns\cares\ares_dns_record_query_cnt(input_dnsrec)
   ```
 
   <a id="worked-capi_4218afbeac84ae3a"></a>
@@ -116,7 +116,7 @@ DNS превращает имя в адрес и возвращает други
   Сверим ответ `ares_dns_record_query_cnt` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+  observed :size_t net.dns\cares\ares_dns_record_query_cnt(dnsrec)
   matches :int (observed = expected)
   ```
 
@@ -132,7 +132,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
+- [`net.dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
 
   **Форма вызова `ares_mkquery`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -146,7 +146,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
+- [`net.dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
 
   **Форма вызова `ares_query`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -160,7 +160,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112)
+- [`net.dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112)
 
   Выполните запрос DNS с callback, содержащим проанализированную record DNS.
 
@@ -169,7 +169,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112):**
 
   ```lm2
-  net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
+  net.dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
   ```
 
   **Реализация C:** [ares_query.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=ru#line-115)
@@ -182,7 +182,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_search`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1e5f90fa5f6dcce2)
+- [`net.dns\ares_search`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1e5f90fa5f6dcce2)
 
   Найдите имя DNS по заданному class и type. Обертка вокруг ares_search_int(), в которой сначала создается record DNS для поиска.
 
@@ -198,7 +198,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
+- [`net.dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
 
   Найдите полное сообщение DNS.
 
@@ -207,7 +207,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235):**
 
   ```lm2
-  net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
+  net.dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
   <details>
@@ -227,7 +227,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
+- [`net.dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
 
   **Форма вызова `ares_send`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -241,7 +241,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215)
+- [`net.dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215)
 
   Отправьте запрос DNS как ares_dns_record_t с callback, содержащим проанализированную record DNS.
 
@@ -250,7 +250,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215):**
 
   ```lm2
-  net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
+  net.dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
   ```
 
   **Реализация C:** [ares_send.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=ru#line-293)
@@ -273,7 +273,7 @@ DNS превращает имя в адрес и возвращает други
 | `channel`, `node`, `service`, `addr`, `addrlen`, `family`, `sa`, `salen`, `flags` | Channel выполняет поиск по имени node/name, service или адресу addr/sa. Family выбирает семейство адреса; addrlen/salen — размер адреса в байтах. Flags управляет getnameinfo. |
 | `hints`, `callback`, `arg`, `host` | Hints задаёт требования к результатам getaddrinfo. Callback получает асинхронный результат с arg; gethostbyname_file возвращает host непосредственно через указатель. |
 
-- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714)
+- [`net.dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714)
 
   Получите данные о запросе по предоставленному index.
 
@@ -282,7 +282,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
+  net.dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
   ```
 
   **Реализация C:** [ares_dns_record.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-323)
@@ -295,7 +295,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420)
+- [`net.dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420)
 
   Замените название вопроса на новое. Это можно использовать при выполнении поиска с псевдонимами.
 
@@ -304,7 +304,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
+  net.dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
   ```
 
   <a id="worked-capi_7b3036322d12205c"></a>
@@ -313,7 +313,7 @@ DNS превращает имя в адрес и возвращает други
   Вызовем `ares_dns_record_query_set_name` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
   matched :int (observed = expectedStatus)
   ```
 
@@ -336,12 +336,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132)
+- [`net.dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132)
 
   **Форма вызова [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132):**
 
   ```lm2
-  net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
+  net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
   ```
 
   **Реализация C:** [ares_getaddrinfo.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=ru#line-756)
@@ -354,12 +354,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179)
+- [`net.dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179)
 
   **Форма вызова [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
+  net.dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
   ```
 
   **Реализация C:** [ares_gethostbyaddr.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyaddr.c&lang=ru#line-108)
@@ -372,7 +372,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
+- [`net.dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
 
   **Форма вызова `ares_gethostbyname`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -386,12 +386,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148)
+- [`net.dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148)
 
   **Форма вызова [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
+  net.dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
   ```
 
   **Реализация C:** [ares_gethostbyname.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=ru#line-329)
@@ -404,12 +404,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296)
+- [`net.dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296)
 
   **Форма вызова [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296):**
 
   ```lm2
-  net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
+  net.dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
   ```
 
   **Реализация C:** [ares_getnameinfo.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getnameinfo.c&lang=ru#line-188)
@@ -428,7 +428,7 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec` — DNS record; `idx` выбирает вопрос в его массиве, `qtype` задаёт новый тип этого вопроса.
 
-- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404)
+- [`net.dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404)
 
   Замените type вопроса другим type. Это можно использовать, когда необходимо запросить более одного class адресов (например, A и AAAA).
 
@@ -437,7 +437,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
+  net.dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
   ```
 
   <a id="worked-capi_e1adc67dd016803f"></a>
@@ -446,7 +446,7 @@ DNS превращает имя в адрес и возвращает други
   Вызовем `ares_dns_record_query_set_type` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
   matched :int (observed = expectedStatus)
   ```
 
@@ -480,7 +480,7 @@ DNS превращает имя в адрес и возвращает други
 | `host`, `addrttls`, `naddrttls`, `caa_out`, `mx_out`, `naptr_out`, `soa_out`, `srv_out`, `txt_out`, `uri_out` | Parse_*_reply возвращает разобранный ответ через соответствующий выход. Naddrttls передаёт ёмкость массива addrttls в элементах и возвращает число записанных адресов с TTL. |
 | `qclass`, `str`, `opcode`, `rcode`, `qtype`, `section` | Fromstr читает строку str и записывает enum qclass/qtype. Tostr преобразует переданный class/type/opcode/rcode/section/key в текст. |
 
-- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213)
+- [`net.dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213)
 
   Преобразуйте IP-адрес в format PTR для in-addr.arpa или in6.arpa.
 
@@ -489,7 +489,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213):**
 
   ```lm2
-  net\dns\cares\ares_dns_addr_to_ptr(input_addr)
+  net.dns\cares\ares_dns_addr_to_ptr(input_addr)
   ```
 
   **Реализация C:** [ares_dns_record.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1496)
@@ -502,7 +502,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323)
+- [`net.dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323)
 
   Преобразовать имя class DNS в виде string в ares_dns_class_t.
 
@@ -511,7 +511,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
+  net.dns\cares\ares_dns_class_fromstr(input_qclass input_str)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-678)
@@ -524,7 +524,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699)
+- [`net.dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699)
 
   Строковое представление class DNS
 
@@ -533,7 +533,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_tostr(input_qclass)
+  net.dns\cares\ares_dns_class_tostr(input_qclass)
   ```
 
   <a id="worked-capi_879a54335204b2d6"></a>
@@ -542,7 +542,7 @@ DNS превращает имя в адрес и возвращает други
   Сохраним адрес, возвращённый `ares_dns_class_tostr`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_dns_class_tostr(qclass)
+  const: address :@char net.dns\cares\ares_dns_class_tostr(qclass)
   hasAddress :int (address != 0)
   ```
 
@@ -558,7 +558,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711)
+- [`net.dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711)
 
   Строковое представление DNS OpCode
 
@@ -567,7 +567,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711):**
 
   ```lm2
-  net\dns\cares\ares_dns_opcode_tostr(input_opcode)
+  net.dns\cares\ares_dns_opcode_tostr(input_opcode)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-268)
@@ -580,7 +580,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925)
+- [`net.dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925)
 
   Разберите полное сообщение DNS.
 
@@ -589,7 +589,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925):**
 
   ```lm2
-  net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
+  net.dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_parse.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_parse.c&lang=ru#line-1338)
@@ -602,7 +602,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870)
+- [`net.dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870)
 
   Преобразуйте любой действительный IP-адрес (ipv4 или ipv6) в структуру ares_addr и верните начальный pointer адреса сетевого byte order и длину адреса (4 или 16).
 
@@ -611,7 +611,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870):**
 
   ```lm2
-  net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
+  net.dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
   ```
 
   **Реализация C:** [ares_hosts_file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_hosts_file.c&lang=ru#line-103)
@@ -624,7 +624,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723)
+- [`net.dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723)
 
   Преобразование кода ответа DNS в виде string в ares_dns_rcode_t.
 
@@ -633,7 +633,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723):**
 
   ```lm2
-  net\dns\cares\ares_dns_rcode_tostr(input_rcode)
+  net.dns\cares\ares_dns_rcode_tostr(input_rcode)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-917)
@@ -646,7 +646,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337)
+- [`net.dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337)
 
   Преобразование type record DNS в виде string в ares_dns_rec_type_t.
 
@@ -655,7 +655,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
+  net.dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-707)
@@ -668,7 +668,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735)
+- [`net.dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735)
 
   Строковое представление type record DNS
 
@@ -677,7 +677,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_tostr(input_type)
+  net.dns\cares\ares_dns_rec_type_tostr(input_type)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-204)
@@ -690,7 +690,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127)
+- [`net.dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127)
 
   Дублируйте полное сообщение DNS. При этом не копируются внутренние элементы (например, возможность уменьшения ttl).
 
@@ -699,7 +699,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
+  net.dns\cares\ares_dns_record_duplicate(input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_record.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1695)
@@ -712,7 +712,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970)
+- [`net.dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970)
 
   Добавьте record ресурса в record DNS.
 
@@ -721,7 +721,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
+  net.dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
   ```
 
   **Реализация C:** [ares_dns_record.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-396)
@@ -734,7 +734,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660)
+- [`net.dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660)
 
   Получите количество record ресурсов в соответствующем разделе.
 
@@ -743,7 +743,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
+  net.dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
   ```
 
   **Реализация C:** [ares_dns_record.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-349)
@@ -756,7 +756,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353)
+- [`net.dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353)
 
   Удалить record ресурса на основе раздела и index
 
@@ -765,7 +765,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
   ```
 
   **Реализация C:** [ares_dns_record.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-450)
@@ -778,7 +778,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470)
+- [`net.dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470)
 
   Добавьте данные значения двоичного array (ABINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение будет добавлено как последний элемент array.
 
@@ -787,7 +787,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
+  net.dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-925)
@@ -800,7 +800,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532)
+- [`net.dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532)
 
   Удалить данные значения двоичного array (ABINP) для указанной record ресурса и ключа по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение в index будет удалено.
 
@@ -809,7 +809,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
+  net.dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
   ```
 
   **Реализация C:** [ares_dns_record.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-908)
@@ -822,7 +822,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582)
+- [`net.dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582)
 
   Удалите опцию для RR по идентификатору.
 
@@ -831,7 +831,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
+  net.dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
   ```
 
   **Реализация C:** [ares_dns_record.c:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1459)
@@ -844,7 +844,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747)
+- [`net.dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747)
 
   Получите datatype, связанный с ключом record ресурса.
 
@@ -853,7 +853,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_datatype(input_key)
+  net.dns\cares\ares_dns_rr_key_datatype(input_key)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-466)
@@ -866,7 +866,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758)
+- [`net.dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758)
 
   Получите type record ресурса DNS, связанный с ключом record ресурса.
 
@@ -875,7 +875,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
+  net.dns\cares\ares_dns_rr_key_to_rec_type(input_key)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-191)
@@ -888,7 +888,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769)
+- [`net.dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769)
 
   Строковое представление parameter record ресурса DNS
 
@@ -897,7 +897,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_tostr(input_key)
+  net.dns\cares\ares_dns_rr_key_tostr(input_key)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-285)
@@ -910,7 +910,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781)
+- [`net.dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781)
 
   Строковое представление раздела record ресурса DNS
 
@@ -919,7 +919,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781):**
 
   ```lm2
-  net\dns\cares\ares_dns_section_tostr(input_section)
+  net.dns\cares\ares_dns_section_tostr(input_section)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-752)
@@ -932,7 +932,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693)
+- [`net.dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693)
 
   Напишите полное сообщение DNS.
 
@@ -941,7 +941,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693):**
 
   ```lm2
-  net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
+  net.dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
   ```
 
   **Реализация C:** [ares_dns_write.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_write.c&lang=ru#line-1201)
@@ -954,7 +954,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_a_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_444979bf6982a56c)
+- [`net.dns\ares_parse_a_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_444979bf6982a56c)
 
   * Анализируем buffer, начиная с *abuf и длиной alen byte, * ранее полученный в результате вызова ares_search. Поместите результаты в *host, если оно не равно нулю. * Кроме того, если значение addrttls не равно null, поместите в этот array до *naddrttls IPv4-address вместе с * их TTL и задайте для *naddrttls количество address, * записанных таким образом.
 
@@ -970,7 +970,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
+- [`net.dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
 
   **Форма вызова `ares_parse_aaaa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -984,7 +984,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
+- [`net.dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
 
   **Форма вызова `ares_parse_caa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -998,7 +998,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
+- [`net.dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
 
   **Форма вызова `ares_parse_mx_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1012,7 +1012,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
+- [`net.dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
 
   **Форма вызова `ares_parse_naptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1026,7 +1026,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
+- [`net.dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
 
   **Форма вызова `ares_parse_ns_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1040,7 +1040,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
+- [`net.dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
 
   **Форма вызова `ares_parse_ptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1054,7 +1054,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
+- [`net.dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
 
   **Форма вызова `ares_parse_soa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1068,7 +1068,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
+- [`net.dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
 
   **Форма вызова `ares_parse_srv_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1082,7 +1082,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
+- [`net.dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
 
   **Форма вызова `ares_parse_txt_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1096,7 +1096,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
+- [`net.dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
 
   **Форма вызова `ares_parse_txt_reply_ext`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1110,7 +1110,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
+- [`net.dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
 
   **Форма вызова `ares_parse_uri_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1133,7 +1133,7 @@ DNS превращает имя в адрес и возвращает други
 | `dnsrec`, `dns_rr`, `rr`, `sect`, `idx`, `key`, `opt`, `type` | Dnsrec хранит сообщение, dns_rr/rr — отдельную запись. Sect/idx выбирает запись, key — поле; opt либо idx выбирает опцию поля. Type задаёт тип записи для запроса списка ключей. |
 | `len`, `val`, `val_len`, `cnt` | Len/val_len получает размер двоичного значения в байтах; val возвращает указатель на данные опции. Cnt получает число ключей, возвращённых get_keys. Данные getter принадлежат записи. |
 
-- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839)
+- [`net.dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839)
 
   Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть наилучшее соответствие datatype для интерпретации record parameter.
 
@@ -1142,7 +1142,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
+  net.dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-830)
@@ -1155,7 +1155,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853)
+- [`net.dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853)
 
   Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть имя, если опция известна.
 
@@ -1164,7 +1164,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
+  net.dns\cares\ares_dns_opt_get_name(input_key input_opt)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-903)
@@ -1177,7 +1177,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149)
+- [`net.dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149)
 
   Получите flag record DNS.
 
@@ -1186,7 +1186,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_flags(input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_record.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-109)
@@ -1199,7 +1199,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156)
+- [`net.dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156)
 
   Получите запрос DNS ID
 
@@ -1208,7 +1208,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_id(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_id(input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_record.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-92)
@@ -1221,7 +1221,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105)
+- [`net.dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105)
 
   Получить OpCode record DNS.
 
@@ -1230,7 +1230,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_opcode(input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_record.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-117)
@@ -1243,7 +1243,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116)
+- [`net.dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116)
 
   Получить RCode record DNS
 
@@ -1252,7 +1252,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_rcode(input_dnsrec)
   ```
 
   **Реализация C:** [ares_dns_record.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-125)
@@ -1265,7 +1265,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368)
+- [`net.dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368)
 
   Получите доступную для record record ресурса на основе раздела и index.
 
@@ -1274,7 +1274,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
   ```
 
   **Реализация C:** [ares_dns_record.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-474)
@@ -1287,7 +1287,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676)
+- [`net.dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676)
 
   Получите недоступную для record record ресурса на основе раздела и index.
 
@@ -1296,7 +1296,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
   ```
 
   **Реализация C:** [ares_dns_record.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-499)
@@ -1309,7 +1309,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875)
+- [`net.dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875)
 
   Получите pointer на данные двоичного array по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Если ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину. Если вы хотите объединить все элементы array, вместо этого можно использовать ares_dns_rr_get_bin().
 
@@ -1318,7 +1318,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
+  net.dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-890)
@@ -1331,7 +1331,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769)
+- [`net.dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769)
 
   Получите счетчик array сохраненных двоичных значений. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP.
 
@@ -1340,7 +1340,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-873)
@@ -1353,7 +1353,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755)
+- [`net.dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755)
 
   Получите pointer на адрес ipv4. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
@@ -1362,7 +1362,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-748)
@@ -1375,7 +1375,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742)
+- [`net.dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742)
 
   Получите pointer на адрес ipv6. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
@@ -1384,7 +1384,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-765)
@@ -1397,7 +1397,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834)
+- [`net.dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834)
 
   Получите pointer на двоичные данные. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP,  или ARES_DATATYPE_ABINP. Если BINP или ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину.
 
@@ -1406,7 +1406,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
+  net.dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-833)
@@ -1419,7 +1419,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168)
+- [`net.dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168)
 
   Получить class record ресурса
 
@@ -1428,7 +1428,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_class(input_rr)
+  net.dns\cares\ares_dns_rr_get_class(input_rr)
   ```
 
   **Реализация C:** [ares_dns_record.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-521)
@@ -1441,7 +1441,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824)
+- [`net.dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824)
 
   Получите список ключей record ресурсов, которые можно установить или получить для type record ресурса.
 
@@ -1450,7 +1450,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
+  net.dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
   ```
 
   **Реализация C:** [ares_dns_mapping.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=ru#line-603)
@@ -1463,7 +1463,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190)
+- [`net.dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190)
 
   Получить имя/имя хоста record ресурса
 
@@ -1472,7 +1472,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_name(input_rr)
+  net.dns\cares\ares_dns_rr_get_name(input_rr)
   ```
 
   **Реализация C:** [ares_dns_record.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-505)
@@ -1485,7 +1485,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855)
+- [`net.dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855)
 
   Получите опцию RR по index.
 
@@ -1494,7 +1494,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
+  net.dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1018)
@@ -1507,7 +1507,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896)
+- [`net.dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896)
 
   Получите опцию для RR по ключу/идентификатору опции.
 
@@ -1516,7 +1516,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
+  net.dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1056)
@@ -1529,7 +1529,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777)
+- [`net.dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777)
 
   Получите количество опций, сохраненных для RR.
 
@@ -1538,7 +1538,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1001)
@@ -1551,7 +1551,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729)
+- [`net.dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729)
 
   Получить pointer на string. Может использоваться только с ключами с datatype ARES_DATATYPE_STR и ARES_DATATYPE_NAME.
 
@@ -1560,7 +1560,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-983)
@@ -1573,7 +1573,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201)
+- [`net.dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201)
 
   Получите record ресурса TTL.
 
@@ -1582,7 +1582,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_ttl(input_rr)
+  net.dns\cares\ares_dns_rr_get_ttl(input_rr)
   ```
 
   <a id="worked-capi_4226932c0c050588"></a>
@@ -1591,7 +1591,7 @@ DNS превращает имя в адрес и возвращает други
   Сверим ответ `ares_dns_rr_get_ttl` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint net\dns\cares\ares_dns_rr_get_ttl(rr)
+  observed :uint net.dns\cares\ares_dns_rr_get_ttl(rr)
   matches :int (observed = expected)
   ```
 
@@ -1607,7 +1607,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179)
+- [`net.dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179)
 
   Получить type record ресурса
 
@@ -1616,7 +1616,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_type(input_rr)
+  net.dns\cares\ares_dns_rr_get_type(input_rr)
   ```
 
   **Реализация C:** [ares_dns_record.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-513)
@@ -1629,7 +1629,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816)
+- [`net.dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816)
 
   Получите 16-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
@@ -1638,7 +1638,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-799)
@@ -1651,7 +1651,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803)
+- [`net.dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803)
 
   Получить 32-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
@@ -1660,7 +1660,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-816)
@@ -1673,7 +1673,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790)
+- [`net.dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790)
 
   Получить 8-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
@@ -1682,7 +1682,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
   ```
 
   **Реализация C:** [ares_dns_record.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-782)
@@ -1701,7 +1701,7 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec`, `id`, `flags`, `opcode`, `rcode` — Dnsrec получает новое DNS-сообщение. Id, flags, opcode и rcode задают его заголовок: идентификатор, флаги, вид операции и код ответа.
 
-- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945)
+- [`net.dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945)
 
   Создайте новый object record DNS.
 
@@ -1710,7 +1710,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
+  net.dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
   ```
 
   <a id="worked-capi_d7c7020a8feffb51"></a>
@@ -1719,7 +1719,7 @@ DNS превращает имя в адрес и возвращает други
   Вызовем `ares_dns_record_create` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1741,14 +1741,14 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec` — DNS record, который destroy освобождает вместе с принадлежащими ему данными.
 
-- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071)
+- [`net.dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071)
 
   Уничтожить object record DNS.
 
   **Форма вызова [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_destroy(input_dnsrec)
+  net.dns\cares\ares_dns_record_destroy(input_dnsrec)
   ```
 
   <a id="worked-capi_3a08efdb6d63d01c"></a>
@@ -1758,7 +1758,7 @@ DNS превращает имя в адрес и возвращает други
 
   ```lm2
   if: releasePending
-      net\dns\cares\ares_dns_record_destroy(dnsrec)
+      net.dns\cares\ares_dns_record_destroy(dnsrec)
       releasePending := 0
   ```
 
@@ -1783,7 +1783,7 @@ DNS превращает имя в адрес и возвращает други
 | `dnsrec`, `id`, `dns_rr`, `key`, `opt` | Set_id меняет идентификатор сообщения dnsrec. Остальные setters выбирают поле key записи dns_rr; set_opt дополнительно выбирает ID опции opt. |
 | `addr`, `val`, `len`, `val_len` | Addr/val — новое значение поля: адрес, строка, число либо двоичные данные. Len/val_len задаёт длину двоичных данных в байтах. |
 
-- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434)
+- [`net.dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434)
 
   Перезаписать идентификатор запроса DNS.
 
@@ -1792,7 +1792,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
+  net.dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
   ```
 
   <a id="worked-capi_94a9d522015c7d62"></a>
@@ -1802,11 +1802,11 @@ DNS превращает имя в адрес и возвращает други
 
   ```lm2
   ReadAresDnsRecordSetId:
-      dnsrec :@net\dns\cares\ares_dns_record_t
+      dnsrec :@net.dns\cares\ares_dns_record_t
       id :ushort
-      return: net\dns\cares\ares_bool_t
+      return: net.dns\cares\ares_bool_t
       run:
-          return: net\dns\cares\ares_dns_record_set_id(dnsrec id)
+          return: net.dns\cares\ares_dns_record_set_id(dnsrec id)
   ```
 
   При вызове `run` получим значение типа `ares_bool_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1821,7 +1821,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515)
+- [`net.dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515)
 
   Установите datatype адреса ipv4 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
@@ -1830,7 +1830,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
+  net.dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
   ```
 
   **Реализация C:** [ares_dns_record.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1105)
@@ -1843,7 +1843,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498)
+- [`net.dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498)
 
   Установите datatype адреса ipv6 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
@@ -1852,7 +1852,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
+  net.dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
   ```
 
   **Реализация C:** [ares_dns_record.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1123)
@@ -1865,7 +1865,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481)
+- [`net.dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481)
 
   Установите двоичные данные (BIN или BINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN или ARES_DATATYPE_BINP.
 
@@ -1874,7 +1874,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
+  net.dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1242)
@@ -1887,7 +1887,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618)
+- [`net.dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618)
 
   Установите опцию для RR.
 
@@ -1896,7 +1896,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
+  net.dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   **Реализация C:** [ares_dns_record.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1424)
@@ -1909,7 +1909,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451)
+- [`net.dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451)
 
   Установите строковые данные для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_STR или ARES_DATATYPE_NAME.
 
@@ -1918,7 +1918,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
   ```
 
   **Реализация C:** [ares_dns_record.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1314)
@@ -1931,7 +1931,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598)
+- [`net.dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598)
 
   Установите 16-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
@@ -1940,7 +1940,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
   ```
 
   **Реализация C:** [ares_dns_record.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1160)
@@ -1953,7 +1953,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566)
+- [`net.dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566)
 
   Установите 32-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
@@ -1962,7 +1962,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
   ```
 
   **Реализация C:** [ares_dns_record.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1178)
@@ -1975,7 +1975,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549)
+- [`net.dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549)
 
   Установите 8-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
@@ -1984,7 +1984,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
   ```
 
   **Реализация C:** [ares_dns_record.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-1142)
@@ -2008,12 +2008,12 @@ DNS превращает имя в адрес и возвращает други
 | `af`, `src`, `dst`, `size` | Ntop читает двоичный src и пишет текст в dst ёмкостью size байтов. Pton читает текст src и пишет двоичный dst; af выбирает IPv4/IPv6. |
 | `host`, `ai` | Объект hostent или addrinfo, освобождаемый соответствующей функцией. |
 
-- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888)
+- [`net.dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888)
 
   **Форма вызова [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888):**
 
   ```lm2
-  net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
+  net.dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   **Реализация C:** [ares_expand_name.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_name.c&lang=ru#line-84)
@@ -2026,12 +2026,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906)
+- [`net.dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906)
 
   **Форма вызова [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906):**
 
   ```lm2
-  net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
+  net.dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   **Реализация C:** [ares_expand_string.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_string.c&lang=ru#line-93)
@@ -2044,12 +2044,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251)
+- [`net.dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251)
 
   **Форма вызова [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251):**
 
   ```lm2
-  net\dns\cares\ares_free_hostent(input_host)
+  net.dns\cares\ares_free_hostent(input_host)
   ```
 
   **Реализация C:** [ares_free_hostent.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_hostent.c&lang=ru#line-33)
@@ -2062,12 +2062,12 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232)
+- [`net.dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232)
 
   **Форма вызова [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232):**
 
   ```lm2
-  net\dns\cares\ares_freeaddrinfo(input_ai)
+  net.dns\cares\ares_freeaddrinfo(input_ai)
   ```
 
   **Реализация C:** [ares_freeaddrinfo.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_freeaddrinfo.c&lang=ru#line-57)
@@ -2080,7 +2080,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978)
+- [`net.dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978)
 
   char * inet_ntop(af, src, dst, size) преобразует адрес сетевого format в format представления.
 
@@ -2091,7 +2091,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978):**
 
   ```lm2
-  net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
+  net.dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   <a id="worked-capi_2a1d5121729b5dcd"></a>
@@ -2100,7 +2100,7 @@ DNS превращает имя в адрес и возвращает други
   Сохраним адрес, возвращённый `ares_inet_ntop`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_inet_ntop(af src dst size)
+  const: address :@char net.dns\cares\ares_inet_ntop(af src dst size)
   hasAddress :int (address != 0)
   ```
 
@@ -2116,7 +2116,7 @@ DNS превращает имя в адрес и возвращает други
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960)
+- [`net.dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960)
 
   int inet_pton(af, src, dst) преобразует адрес (не сеть) из представления в сетевой format, например POSIX inet_pton(). Длина префикса "/bits" обозначает префикс, а не адрес (RFC 4291 раздел 2.3 по сравнению с текстовыми формами адреса из раздела 2.2), и отклоняется; В случае успеха dst всегда записывается полностью (4 byte для AF_INET, 16 byte для AF_INET6). Для сети с длиной префикса используйте ares_inet_net_pton().
 
@@ -2126,7 +2126,7 @@ DNS превращает имя в адрес и возвращает други
   **Форма вызова [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960):**
 
   ```lm2
-  net\dns\cares\ares_inet_pton(input_af input_src input_dst)
+  net.dns\cares\ares_inet_pton(input_af input_src input_dst)
   ```
 
   **Реализация C:** [inet_net_pton.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-443)
@@ -2151,7 +2151,7 @@ ParseLoopback:
     bytes :@
     return: int
     run:
-        return: net\dns\cares\ares_inet_pton(family address bytes)
+        return: net.dns\cares\ares_inet_pton(family address bytes)
 ```
 
 При результате 1 буфер содержит байты `[127, 0, 0, 1]` в сетевом порядке.
@@ -2178,14 +2178,14 @@ Resolver хранит серверы, параметры и активные з�
 | `timeout_ms`, `maxtv`, `tv` | Queue_wait_empty ждёт не дольше timeout_ms миллисекунд. Timeout сравнивает ближайший срок resolver с maxtv и при необходимости записывает выбранное ожидание в tv. |
 | `options`, `optmask`, `code` | Save_options записывает настройки в options и их маску в optmask. Code задаёт код для strerror. |
 
-- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051)
+- [`net.dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051)
 
   ares_cancel() отменяет все текущие запросы/решения, которые могут происходить на данном канале. Он не убивает канал, используйте для этого ares_destroy().
 
   **Форма вызова [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051):**
 
   ```lm2
-  net\dns\cares\ares_cancel(input_channel)
+  net.dns\cares\ares_cancel(input_channel)
   ```
 
   **Реализация C:** [ares_cancel.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=ru#line-34)
@@ -2198,14 +2198,14 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909)
+- [`net.dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909)
 
   ares_dup() дублирует handle канала со всеми его параметрами и возвращает новый handle канала.
 
   **Форма вызова [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909):**
 
   ```lm2
-  net\dns\cares\ares_dup(input_dest input_src)
+  net.dns\cares\ares_dup(input_dest input_src)
   ```
 
   **Реализация C:** [ares_init.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-473)
@@ -2218,7 +2218,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
+- [`net.dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
 
   **Форма вызова `ares_fds`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2232,7 +2232,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_process`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_86dbe5150ff40109)
+- [`net.dns\ares_process`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_86dbe5150ff40109)
 
   На проводе произошло что-то интересное, или произошел timeout. Посмотрите, что происходит, и отреагируйте соответствующим образом.
 
@@ -2248,12 +2248,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046)
+- [`net.dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046)
 
   **Форма вызова [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046):**
 
   ```lm2
-  net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
+  net.dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
   ```
 
   **Реализация C:** [ares_process.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-342)
@@ -2266,7 +2266,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257)
+- [`net.dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257)
 
   Обработка событий для нескольких file descriptor на основе mask событий, связанной с каждым file descriptor. Рекомендуется вызывать ares_process_fd() несколько раз, поскольку это приведет к срабатыванию дополнительной логики, такой как обработка timeout при каждом вызове.
 
@@ -2275,7 +2275,7 @@ Resolver хранит серверы, параметры и активные з�
   **Форма вызова [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257):**
 
   ```lm2
-  net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
+  net.dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
   ```
 
   **Реализация C:** [ares_process.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-326)
@@ -2288,12 +2288,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061)
+- [`net.dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061)
 
   **Форма вызова [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061):**
 
   ```lm2
-  net\dns\cares\ares_process_pending_write(input_channel)
+  net.dns\cares\ares_process_pending_write(input_channel)
   ```
 
   **Реализация C:** [ares_process.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=ru#line-483)
@@ -2306,7 +2306,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093)
+- [`net.dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093)
 
   Получите общее количество активных запросов, ожидающих ответов от серверов. Некоторые запросы c-ares могут порождать несколько запросов, например ares_getaddrinfo() при использовании AF_UNSPEC, что будет отражено в этом числе.
 
@@ -2315,7 +2315,7 @@ Resolver хранит серверы, параметры и активные з�
   **Форма вызова [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093):**
 
   ```lm2
-  net\dns\cares\ares_queue_active_queries(input_channel)
+  net.dns\cares\ares_queue_active_queries(input_channel)
   ```
 
   **Реализация C:** [ares_send.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=ru#line-356)
@@ -2328,7 +2328,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194)
+- [`net.dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194)
 
   Блокировать до тех пор, пока не будет получено уведомление о том, что в queue больше нет запросов или пока не истечет указанное timeout.
 
@@ -2337,7 +2337,7 @@ Resolver хранит серверы, параметры и активные з�
   **Форма вызова [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194):**
 
   ```lm2
-  net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
+  net.dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
   <details>
@@ -2357,12 +2357,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633)
+- [`net.dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633)
 
   **Форма вызова [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633):**
 
   ```lm2
-  net\dns\cares\ares_save_options(input_channel input_options input_optmask)
+  net.dns\cares\ares_save_options(input_channel input_options input_optmask)
   ```
 
   **Реализация C:** [ares_options.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=ru#line-249)
@@ -2375,12 +2375,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791)
+- [`net.dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791)
 
   **Форма вызова [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791):**
 
   ```lm2
-  net\dns\cares\ares_strerror(input_code)
+  net.dns\cares\ares_strerror(input_code)
   ```
 
   **Реализация C:** [ares_strerror.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_strerror.c&lang=ru#line-30)
@@ -2393,7 +2393,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981)
+- [`net.dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981)
 
   Была ли библиотека c-ares построена с потокобезопасностью.
 
@@ -2402,7 +2402,7 @@ Resolver хранит серверы, параметры и активные з�
   **Форма вызова [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981):**
 
   ```lm2
-  net\dns\cares\ares_threadsafety()
+  net.dns\cares\ares_threadsafety()
   ```
 
   <a id="worked-capi_a168d376a044b0de"></a>
@@ -2412,9 +2412,9 @@ Resolver хранит серверы, параметры и активные з�
 
   ```lm2
   ReadAresThreadsafety:
-      return: net\dns\cares\ares_bool_t
+      return: net.dns\cares\ares_bool_t
       run:
-          return: net\dns\cares\ares_threadsafety()
+          return: net.dns\cares\ares_threadsafety()
   ```
 
   При вызове `run` получим значение типа `ares_bool_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2429,12 +2429,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646)
+- [`net.dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646)
 
   **Форма вызова [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646):**
 
   ```lm2
-  net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
+  net.dns\cares\ares_timeout(input_channel input_maxtv input_tv)
   ```
 
   **Реализация C:** [ares_timeout.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_timeout.c&lang=ru#line-146)
@@ -2453,12 +2453,12 @@ Resolver хранит серверы, параметры и активные з�
 
 `channel`, `options`, `dataptr`, `str` — Destroy освобождает channel, destroy_options — сохранённые options. Free_data/free_string освобождает результат c-ares соответствующего вида через dataptr/str. Library_cleanup аргументов не принимает.
 
-- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056)
+- [`net.dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056)
 
   **Форма вызова [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056):**
 
   ```lm2
-  net\dns\cares\ares_destroy(input_channel)
+  net.dns\cares\ares_destroy(input_channel)
   ```
 
   <a id="worked-capi_792ff55d21c6ae27"></a>
@@ -2468,7 +2468,7 @@ Resolver хранит серверы, параметры и активные з�
 
   ```lm2
   if: releasePending
-      net\dns\cares\ares_destroy(channel)
+      net.dns\cares\ares_destroy(channel)
       releasePending := 0
   ```
 
@@ -2484,12 +2484,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242)
+- [`net.dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242)
 
   **Форма вызова [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242):**
 
   ```lm2
-  net\dns\cares\ares_destroy_options(input_options)
+  net.dns\cares\ares_destroy_options(input_options)
   ```
 
   **Реализация C:** [ares_options.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=ru#line-37)
@@ -2502,14 +2502,14 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014)
+- [`net.dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014)
 
   * ares_free_data() — внешняя function API. * * Эта function должна использоваться приложением для освобождения memory данных, * которая была выделена внутри некоторой function c-ares и для которой pointer * уже был возвращен вызывающему приложению. Список * function c-ares, возвращающих pointer, которые необходимо освободить с помощью этой * function: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
   **Форма вызова [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014):**
 
   ```lm2
-  net\dns\cares\ares_free_data(input_dataptr)
+  net.dns\cares\ares_free_data(input_dataptr)
   ```
 
   **Реализация C:** [ares_data.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=ru#line-46)
@@ -2522,12 +2522,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022)
+- [`net.dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022)
 
   **Форма вызова [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022):**
 
   ```lm2
-  net\dns\cares\ares_free_string(input_str)
+  net.dns\cares\ares_free_string(input_str)
   ```
 
   **Реализация C:** [ares_free_string.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_string.c&lang=ru#line-30)
@@ -2540,12 +2540,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001)
+- [`net.dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001)
 
   **Форма вызова [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001):**
 
   ```lm2
-  net\dns\cares\ares_library_cleanup()
+  net.dns\cares\ares_library_cleanup()
   ```
 
   **Реализация C:** [ares_library_init.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-158)
@@ -2567,7 +2567,7 @@ Resolver хранит серверы, параметры и активные з�
 | `channel`, `servers` | Channel — resolver, чьи DNS-серверы запрашиваются. Servers получает выделенный список адресов; get_servers_csv возвращает строку результатом. |
 | `socks`, `numsocks`, `version` | Getsock заполняет массив socks ёмкостью numsocks элементов и возвращает маску готовности для ожидания. Version получает числовой номер версии; результат version — её строка. |
 
-- [`net\dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
+- [`net.dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
 
   **Форма вызова `ares_get_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2581,12 +2581,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081)
+- [`net.dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081)
 
   **Форма вызова [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081):**
 
   ```lm2
-  net\dns\cares\ares_get_servers_csv(input_channel)
+  net.dns\cares\ares_get_servers_csv(input_channel)
   ```
 
   **Реализация C:** [ares_update_servers.c:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1358)
@@ -2599,7 +2599,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
+- [`net.dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
 
   **Форма вызова `ares_get_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2613,7 +2613,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
+- [`net.dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
 
   **Форма вызова `ares_getsock`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2627,12 +2627,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223)
+- [`net.dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223)
 
   **Форма вызова [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223):**
 
   ```lm2
-  net\dns\cares\ares_version(input_version)
+  net.dns\cares\ares_version(input_version)
   ```
 
   <a id="worked-capi_c3ac82fe01cec1dd"></a>
@@ -2641,7 +2641,7 @@ Resolver хранит серверы, параметры и активные з�
   Сохраним адрес, возвращённый `ares_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_version(version)
+  const: address :@char net.dns\cares\ares_version(version)
   hasAddress :int (address != 0)
   ```
 
@@ -2666,7 +2666,7 @@ Resolver хранит серверы, параметры и активные з�
 | `channelptr`, `options`, `optmask`, `channel`, `flags` | Init возвращает новый resolver через channelptr; options задаёт настройки, выбранные optmask. Reinit обновляет channel. Flags выбирает глобальную инициализацию библиотеки. |
 | `connectivity_manager`, `jvm`, `amalloc`, `afree`, `arealloc` | Connectivity_manager и jvm подключают системное разрешение имён Android. Amalloc/afree/arealloc заменяют функции управления памятью. |
 
-- [`net\dns\ares_init`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_59e2ba490163eff2)
+- [`net.dns\ares_init`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_59e2ba490163eff2)
 
   Из бионических источников
 
@@ -2682,12 +2682,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924)
+- [`net.dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924)
 
   **Форма вызова [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924):**
 
   ```lm2
-  net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
+  net.dns\cares\ares_init_options(input_channelptr input_options input_optmask)
   ```
 
   **Реализация C:** [ares_init.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-256)
@@ -2700,12 +2700,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989)
+- [`net.dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989)
 
   **Форма вызова [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989):**
 
   ```lm2
-  net\dns\cares\ares_library_android_initialized()
+  net.dns\cares\ares_library_android_initialized()
   ```
 
   **Реализация C:** [ares_android.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-234)
@@ -2718,12 +2718,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800)
+- [`net.dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800)
 
   **Форма вызова [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800):**
 
   ```lm2
-  net\dns\cares\ares_library_init(input_flags)
+  net.dns\cares\ares_library_init(input_flags)
   ```
 
   <a id="worked-capi_3a55036aae11e3df"></a>
@@ -2732,7 +2732,7 @@ Resolver хранит серверы, параметры и активные з�
   Сверим ответ `ares_library_init` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\dns\cares\ares_library_init(flags), matches := observed = expected
+  int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2760,26 +2760,26 @@ Resolver хранит серверы, параметры и активные з�
   MoreSystemsCaresDnsPacket:
       return: int
       run:
-          Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
-          @net\dns\cares\ares_dns_record_t:
+          Standard\assert(net.dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+          @net.dns\cares\ares_dns_record_t:
               query := 0
               parsed := 0
-          Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
-          Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
           wire :@uchar 0
           size :size_t 0
-          Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
-          Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
-          Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+          Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
+          Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
           name :@char 0
-          type :net\dns\cares\ares_dns_rec_type_t
-          category :net\dns\cares\ares_dns_class_t
-          Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
+          type :net.dns\cares\ares_dns_rec_type_t
+          category :net.dns\cares\ares_dns_class_t
+          Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
           Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
-          net\dns\cares\ares_dns_record_destroy(parsed)
-          net\dns\cares\ares_free_string(wire)
-          net\dns\cares\ares_dns_record_destroy(query)
-          net\dns\cares\ares_library_cleanup()
+          net.dns\cares\ares_dns_record_destroy(parsed)
+          net.dns\cares\ares_free_string(wire)
+          net.dns\cares\ares_dns_record_destroy(query)
+          net.dns\cares\ares_library_cleanup()
           Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
           return: 0
   ```
@@ -2788,12 +2788,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.lm3&lang=ru&ref=main#line-1)
 
-- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810)
+- [`net.dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810)
 
   **Форма вызова [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810):**
 
   ```lm2
-  net\dns\cares\ares_library_init_android(input_connectivity_manager)
+  net.dns\cares\ares_library_init_android(input_connectivity_manager)
   ```
 
   **Реализация C:** [ares_android.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-107)
@@ -2806,12 +2806,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031)
+- [`net.dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031)
 
   **Форма вызова [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031):**
 
   ```lm2
-  net\dns\cares\ares_library_init_jvm(input_jvm)
+  net.dns\cares\ares_library_init_jvm(input_jvm)
   ```
 
   **Реализация C:** [ares_android.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=ru#line-102)
@@ -2824,12 +2824,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941)
+- [`net.dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941)
 
   **Форма вызова [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941):**
 
   ```lm2
-  net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
+  net.dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
   ```
 
   **Реализация C:** [ares_library_init.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-142)
@@ -2842,12 +2842,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994)
+- [`net.dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994)
 
   **Форма вызова [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994):**
 
   ```lm2
-  net\dns\cares\ares_library_initialized()
+  net.dns\cares\ares_library_initialized()
   ```
 
   **Реализация C:** [ares_library_init.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=ru#line-179)
@@ -2860,12 +2860,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041)
+- [`net.dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041)
 
   **Форма вызова [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041):**
 
   ```lm2
-  net\dns\cares\ares_reinit(input_channel)
+  net.dns\cares\ares_reinit(input_channel)
   ```
 
   **Реализация C:** [ares_init.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-425)
@@ -2888,14 +2888,14 @@ Resolver хранит серверы, параметры и активные з�
 | `servers`, `sortstr` | Servers задаёт DNS-серверы списком адресов либо CSV-строкой. Sortstr описывает порядок сортировки полученных адресов по сетям. |
 | `callback`, `user_data`, `funcs` | Callback с user_data обрабатывает создание/настройку сокетов, изменение состояния сервера либо ожидание записи — по выбранному setter. Funcs задаёт набор функций сокетов с тем же user_data. |
 
-- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058)
+- [`net.dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058)
 
   local_dev_name должен заканчиваться нулем.
 
   **Форма вызова [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058):**
 
   ```lm2
-  net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
+  net.dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
   ```
 
   **Реализация C:** [ares_init.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-596)
@@ -2908,14 +2908,14 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309)
+- [`net.dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309)
 
   Следующие 3 настраивают локальную binding для исходящего соединения socket. Используйте их для указания источника IP и/или сетевого устройства в многосетевых системах.
 
   **Форма вызова [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
+  net.dns\cares\ares_set_local_ip4(input_channel input_local_ip)
   ```
 
   **Реализация C:** [ares_init.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-574)
@@ -2928,14 +2928,14 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160)
+- [`net.dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160)
 
   local_ip6 должен иметь длину 16 byte.
 
   **Форма вызова [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
+  net.dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
   ```
 
   **Реализация C:** [ares_init.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-585)
@@ -2948,12 +2948,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992)
+- [`net.dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992)
 
   **Форма вызова [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992):**
 
   ```lm2
-  net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
   ```
 
   **Реализация C:** [ares_socket.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-445)
@@ -2966,12 +2966,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006)
+- [`net.dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006)
 
   **Форма вызова [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006):**
 
   ```lm2
-  net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
   ```
 
   **Реализация C:** [ares_update_servers.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1398)
@@ -2984,7 +2984,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
+- [`net.dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
 
   **Форма вызова `ares_set_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2998,14 +2998,14 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070)
+- [`net.dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070)
 
   format входящей string: хост[:порт][,хост[:порт]]...
 
   **Форма вызова [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_csv(input_channel input_servers)
+  net.dns\cares\ares_set_servers_csv(input_channel input_servers)
   ```
 
   <a id="worked-capi_715108815d0e7412"></a>
@@ -3015,7 +3015,7 @@ Resolver хранит серверы, параметры и активные з�
 
   ```lm2
   int:
-      observed := net\dns\cares\ares_set_servers_csv(channel servers)
+      observed := net.dns\cares\ares_set_servers_csv(channel servers)
       matches := observed = expected
   ```
 
@@ -3038,7 +3038,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
+- [`net.dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
 
   **Форма вызова `ares_set_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3052,12 +3052,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076)
+- [`net.dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076)
 
   **Форма вызова [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
+  net.dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
   ```
 
   **Реализация C:** [ares_update_servers.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1353)
@@ -3070,12 +3070,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034)
+- [`net.dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034)
 
   **Форма вызова [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
   ```
 
   **Реализация C:** [ares_socket.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-424)
@@ -3088,12 +3088,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020)
+- [`net.dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020)
 
   **Форма вызова [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
   ```
 
   **Реализация C:** [ares_socket.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=ru#line-434)
@@ -3106,7 +3106,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
+- [`net.dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
 
   **Форма вызова `ares_set_socket_functions`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3120,7 +3120,7 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276)
+- [`net.dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276)
 
   Переопределите собственные function socket для OS с помощью предоставленного набора. Можно указать дополнительный преобразователь пользовательских данных, который будет передаваться в каждый зарегистрированный callback. Заменяет ares_set_socket_functions().
 
@@ -3129,7 +3129,7 @@ Resolver хранит серверы, параметры и активные з�
   **Форма вызова [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
+  net.dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
   ```
 
   **Реализация C:** [ares_set_socket_functions.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=ru#line-89)
@@ -3142,12 +3142,12 @@ Resolver хранит серверы, параметры и активные з�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087)
+- [`net.dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087)
 
   **Форма вызова [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087):**
 
   ```lm2
-  net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
+  net.dns\cares\ares_set_sortlist(input_channel input_sortstr)
   ```
 
   **Реализация C:** [ares_init.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=ru#line-609)

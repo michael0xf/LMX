@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -25,14 +25,14 @@ TextReader последовательно переходит по узлам XML
 | `encoding`, `options`, `URL`, `URI`, `filename`, `fd`, `buffer`, `size` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `ioread`, `ioclose`, `ioctx` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117620)
+- [`document.xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117620)
 
   Освободите все ресурсы, связанные с устройством чтения.
 
   **Форма вызова [`xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L117620):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextReader(input_reader)
+  document.xml\libxml2\xmlFreeTextReader(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2125)
@@ -45,7 +45,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111933)
+- [`document.xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111933)
 
   Конструкторы и деструктор
 
@@ -54,7 +54,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L111933):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReader(input_input input_URI)
+  document.xml\libxml2\xmlNewTextReader(input_input input_URI)
   ```
 
   <details>
@@ -74,7 +74,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105388)
+- [`document.xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105388)
 
   Создайте structure xmlTextReader с ресурсом по адресу `URI`.
 
@@ -83,7 +83,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L105388):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
+  document.xml\libxml2\xmlNewTextReaderFilename(input_URI)
   ```
 
   <a id="worked-capi_d6b3f3e2af6285fa"></a>
@@ -92,7 +92,7 @@ TextReader последовательно переходит по узлам XML
   Сохраним адрес, возвращённый `xmlNewTextReaderFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlTextReader document\xml\libxml2\xmlNewTextReaderFilename(URI)
+  address :@document.xml\libxml2\xmlTextReader document.xml\libxml2\xmlNewTextReaderFilename(URI)
   hasAddress :int (address != 0)
   ```
 
@@ -108,7 +108,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107424)
+- [`document.xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107424)
 
   Создайте xmltextReader для документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
@@ -117,7 +117,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L107424):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4995)
@@ -130,7 +130,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106546)
+- [`document.xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106546)
 
   Создайте xmltextReader для XML из file descriptor. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. обратите внимание, что file descriptor не будет закрыт при закрытии или сбросе программы чтения.
 
@@ -139,7 +139,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L106546):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5080)
@@ -152,7 +152,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105927)
+- [`document.xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105927)
 
   проанализировать файл XML из файловой системы или сети. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
@@ -161,7 +161,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L105927):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
+  document.xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5018)
@@ -174,7 +174,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114208)
+- [`document.xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114208)
 
   Создайте xmltextReader для документа XML из function ввода-вывода и источника. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
@@ -183,7 +183,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L114208):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5132)
@@ -196,7 +196,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106175)
+- [`document.xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106175)
 
   Создайте xmltextReader для документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
@@ -205,7 +205,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L106175):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5044)
@@ -218,7 +218,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112754)
+- [`document.xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112754)
 
   Настройте xmltextReader для анализа документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -227,7 +227,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L112754):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5217)
@@ -240,7 +240,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112663)
+- [`document.xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112663)
 
   Настройте xmltextReader для анализа XML из file descriptor. обратите внимание, что file descriptor не будет закрыт при закрытии или сбросе программы чтения. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -249,7 +249,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L112663):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5335)
@@ -262,7 +262,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112578)
+- [`document.xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112578)
 
   проанализировать файл XML из файловой системы или сети. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -271,7 +271,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L112578):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
+  document.xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5245)
@@ -284,7 +284,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112950)
+- [`document.xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112950)
 
   Настройте xmltextReader для анализа документа XML на основе function ввода-вывода и источника. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -293,7 +293,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L112950):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5383)
@@ -306,7 +306,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112600)
+- [`document.xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112600)
 
   Настройте xmltextReader для анализа документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -315,7 +315,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L112600):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5302)
@@ -328,7 +328,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112815)
+- [`document.xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112815)
 
   Настройте xmltextReader для анализа подготовленного документа XML. Это повторно использует существующий `reader` xmlTextReader..
 
@@ -337,7 +337,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L112815):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
+  document.xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
   ```
 
   **Реализация C:** [xmlreader.c:5171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-5171)
@@ -350,7 +350,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115879)
+- [`document.xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115879)
 
   Новые, более полные API-интерфейсы для упрощения создания и повторного использования средств чтения.
 
@@ -359,7 +359,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L115879):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderWalker(input_doc)
+  document.xml\libxml2\xmlReaderWalker(input_doc)
   ```
 
   <details>
@@ -379,7 +379,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117237)
+- [`document.xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117237)
 
   method XmlTextReader
 
@@ -388,7 +388,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L117237):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderClose(input_reader)
+  document.xml\libxml2\xmlTextReaderClose(input_reader)
   ```
 
   <details>
@@ -408,7 +408,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112834)
+- [`document.xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112834)
 
   Настройте считыватель XML с новыми опциями
 
@@ -417,7 +417,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L112834):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
+  document.xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
   ```
 
   **Реализация C:** [xmlreader.c:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4714)
@@ -437,7 +437,7 @@ TextReader последовательно переходит по узлам XML
 | `reader` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `no`, `localName`, `namespaceURI`, `prefix` | Имя или номер атрибута, к которому перемещается reader. LocalName вместе с namespaceURI выбирают имя в пространстве имён. |
 
-- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117591)
+- [`document.xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117591)
 
   Считывает содержимое текущего узла и всего поддерева. Затем он делает поддерево доступным до следующего вызова #xmlTextReaderRead.
 
@@ -446,7 +446,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L117591):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderExpand(input_reader)
+  document.xml\libxml2\xmlTextReaderExpand(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1572)
@@ -459,7 +459,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112706)
+- [`document.xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112706)
 
   Предоставляет значение атрибута с указанным полным именем.
 
@@ -468,7 +468,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L112706):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
+  document.xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
   ```
 
   **Реализация C:** [xmlreader.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2298)
@@ -481,7 +481,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112629)
+- [`document.xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112629)
 
   Предоставляет значение атрибута с указанным index относительно содержащего его элемента.
 
@@ -490,7 +490,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112629):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
+  document.xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
   ```
 
   <a id="worked-capi_a7e85d34830d023b"></a>
@@ -499,7 +499,7 @@ TextReader последовательно переходит по узлам XML
   Сохраним адрес, возвращённый `xmlTextReaderGetAttributeNo`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlChar document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+  address :@document.xml\libxml2\xmlChar document.xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
   hasAddress :int (address != 0)
   ```
 
@@ -515,7 +515,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112784)
+- [`document.xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112784)
 
   Предоставляет значение указанного атрибута
 
@@ -524,7 +524,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112784):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
+  document.xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   **Реализация C:** [xmlreader.c:2382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2382)
@@ -537,7 +537,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112721)
+- [`document.xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112721)
 
   Разрешает префикс namespace в области текущего элемента.
 
@@ -546,7 +546,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L112721):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
+  document.xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
   ```
 
   **Реализация C:** [xmlreader.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2481)
@@ -559,7 +559,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112692)
+- [`document.xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112692)
 
   Перемещает позицию текущего instance в атрибут с указанным полным именем.
 
@@ -568,7 +568,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L112692):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
+  document.xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
   ```
 
   **Реализация C:** [xmlreader.c:2557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2557)
@@ -581,7 +581,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112615)
+- [`document.xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112615)
 
   Перемещает позицию текущего instance в атрибут с указанным index относительно содержащего его элемента.
 
@@ -590,7 +590,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L112615):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
+  document.xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
   ```
 
   **Реализация C:** [xmlreader.c:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2510)
@@ -603,7 +603,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112769)
+- [`document.xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112769)
 
   Перемещает позицию текущего instance в атрибут с указанным локальным именем и namespace URI.
 
@@ -612,7 +612,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L112769):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
+  document.xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   **Реализация C:** [xmlreader.c:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2659)
@@ -625,7 +625,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117308)
+- [`document.xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117308)
 
   Перемещает позицию текущего instance в узел, содержащий текущий узел Атрибута.
 
@@ -634,7 +634,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L117308):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToElement(input_reader)
+  document.xml\libxml2\xmlTextReaderMoveToElement(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2780)
@@ -647,7 +647,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117315)
+- [`document.xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117315)
 
   Перемещает позицию текущего instance к первому атрибуту, связанному с текущим узлом.
 
@@ -656,7 +656,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L117315):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
+  document.xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2716)
@@ -669,7 +669,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117322)
+- [`document.xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117322)
 
   Перемещает позицию текущего instance к следующему атрибуту, связанному с текущим узлом.
 
@@ -678,7 +678,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L117322):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
+  document.xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2743)
@@ -691,7 +691,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117329)
+- [`document.xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117329)
 
   Перейдите к узлу, следующему за текущим в порядке документов, избегая при этом поддерева, если таковое имеется.
 
@@ -700,7 +700,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L117329):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNext(input_reader)
+  document.xml\libxml2\xmlTextReaderNext(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1593)
@@ -713,7 +713,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117337)
+- [`document.xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117337)
 
   Перейдите к узлу, следующему за текущим в порядке документов, избегая при этом поддерева, если таковое имеется. В настоящее время реализовано только для Readers, созданных на основе документа.
 
@@ -722,7 +722,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L117337):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNextSibling(input_reader)
+  document.xml\libxml2\xmlTextReaderNextSibling(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1950)
@@ -735,7 +735,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117599)
+- [`document.xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117599)
 
   Это сообщает считывателю XML сохранить текущий узел. Вызывающий также должен использовать #xmlTextReaderCurrentDoc, чтобы сохранить handle результирующего документа после завершения синтаксического анализа.
 
@@ -744,7 +744,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L117599):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreserve(input_reader)
+  document.xml\libxml2\xmlTextReaderPreserve(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3814)
@@ -757,7 +757,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117368)
+- [`document.xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117368)
 
   iterator
 
@@ -766,7 +766,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L117368):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRead(input_reader)
+  document.xml\libxml2\xmlTextReaderRead(input_reader)
   ```
 
   <details>
@@ -793,7 +793,7 @@ TextReader последовательно переходит по узлам XML
 | `reader`, `schema` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `f`, `arg`, `prop`, `locator`, `schema`, `value`, `loader`, `data` | Свойство reader и его значение, схема проверки или обработчик ошибок/загрузки с состоянием. Locator описывает место текущего сообщения. |
 
-- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117230)
+- [`document.xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117230)
 
   Атрибуты узла
 
@@ -802,7 +802,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L117230):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
+  document.xml\libxml2\xmlTextReaderAttributeCount(input_reader)
   ```
 
   <details>
@@ -822,7 +822,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117492)
+- [`document.xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117492)
 
   используйте версию подпрограммы Const для повышения производительности и упрощения кода.
 
@@ -831,7 +831,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117492):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
+  document.xml\libxml2\xmlTextReaderBaseUri(input_reader)
   ```
 
   <details>
@@ -851,7 +851,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117402)
+- [`document.xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117402)
 
   Поиск по index
 
@@ -860,7 +860,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L117402):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
+  document.xml\libxml2\xmlTextReaderByteConsumed(input_reader)
   ```
 
   <details>
@@ -885,7 +885,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117413)
+- [`document.xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117413)
 
   База URI узла.
 
@@ -894,7 +894,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L117413):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
+  document.xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3347)
@@ -907,7 +907,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117421)
+- [`document.xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117421)
 
   Определить кодировку читаемого документа.
 
@@ -916,7 +916,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L117421):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstEncoding(input_reader)
+  document.xml\libxml2\xmlTextReaderConstEncoding(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2856)
@@ -929,7 +929,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117428)
+- [`document.xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117428)
 
   Локальное имя узла.
 
@@ -938,7 +938,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L117428):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstLocalName(input_reader)
+  document.xml\libxml2\xmlTextReaderConstLocalName(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3051)
@@ -951,7 +951,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117435)
+- [`document.xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117435)
 
   Полное имя узла, равное Prefix :LocalName.
 
@@ -960,7 +960,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L117435):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstName(input_reader)
+  document.xml\libxml2\xmlTextReaderConstName(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3151)
@@ -973,7 +973,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117442)
+- [`document.xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117442)
 
   URI, определяющий namespace, связанное с узлом.
 
@@ -982,7 +982,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117442):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
+  document.xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3300)
@@ -995,7 +995,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117449)
+- [`document.xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117449)
 
   Сокращенная ссылка на namespace, связанное с узлом.
 
@@ -1004,7 +1004,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L117449):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstPrefix(input_reader)
+  document.xml\libxml2\xmlTextReaderConstPrefix(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3244)
@@ -1017,7 +1017,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112734)
+- [`document.xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112734)
 
   Получить встроенную string из средства чтения, что позволяет, например, ускорить сравнение имен string.
 
@@ -1026,7 +1026,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L112734):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstString(input_reader input_str)
+  document.xml\libxml2\xmlTextReaderConstString(input_reader input_str)
   ```
 
   **Реализация C:** [xmlreader.c:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3627)
@@ -1039,7 +1039,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117456)
+- [`document.xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117456)
 
   Предоставляет текстовое значение узла, если оно присутствует.
 
@@ -1048,7 +1048,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L117456):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstValue(input_reader)
+  document.xml\libxml2\xmlTextReaderConstValue(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3498)
@@ -1061,7 +1061,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117463)
+- [`document.xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117463)
 
   Область xml:lang, в которой находится узел.
 
@@ -1070,7 +1070,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117463):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
+  document.xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3601)
@@ -1083,7 +1083,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117471)
+- [`document.xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117471)
 
   Определите версию XML читаемого документа.
 
@@ -1092,7 +1092,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L117471):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
+  document.xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:4405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4405)
@@ -1105,7 +1105,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117571)
+- [`document.xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117571)
 
   Интерфейс взлома, позволяющий получить xmlDoc, соответствующий текущему документу, к которому обращается xmlTextReader. примечание: в результате этого вызова программа чтения не уничтожит связанный документ XML, и вызов #xmlFreeDoc для результата необходим после завершения анализа программы чтения.
 
@@ -1114,7 +1114,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L117571):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
+  document.xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3897)
@@ -1127,7 +1127,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117583)
+- [`document.xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117583)
 
   Интерфейс взлома, позволяющий получить xmlNode, соответствующий текущему узлу, к которому обращается xmlTextReader. Это опасно, поскольку базовый узел может быть уничтожен при следующем чтении.
 
@@ -1136,7 +1136,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L117583):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentNode(input_reader)
+  document.xml\libxml2\xmlTextReaderCurrentNode(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3796)
@@ -1149,7 +1149,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117244)
+- [`document.xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117244)
 
   Глубина узла в дереве.
 
@@ -1158,7 +1158,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L117244):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderDepth(input_reader)
+  document.xml\libxml2\xmlTextReaderDepth(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3371)
@@ -1171,14 +1171,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112914)
+- [`document.xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112914)
 
   Получите callback ошибки и пользовательский argument.
 
   **Форма вызова [`xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112914):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
+  document.xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
   ```
 
   **Реализация C:** [xmlreader.c:4642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4642)
@@ -1191,14 +1191,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117481)
+- [`document.xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117481)
 
   **Результат:** последняя ошибка.
 
   **Форма вызова [`xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117481):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
+  document.xml\libxml2\xmlTextReaderGetLastError(input_reader)
   ```
 
   <details>
@@ -1218,7 +1218,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117251)
+- [`document.xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117251)
 
   Укажите номер столбца текущей точки синтаксического анализа.
 
@@ -1227,7 +1227,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117251):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
+  document.xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3778)
@@ -1240,7 +1240,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117258)
+- [`document.xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117258)
 
   Укажите номер строки текущей точки синтаксического анализа.
 
@@ -1249,7 +1249,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117258):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
+  document.xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
   ```
 
   <a id="worked-capi_794e953ea96b69f6"></a>
@@ -1259,7 +1259,7 @@ TextReader последовательно переходит по узлам XML
 
   ```lm2
   int:
-      measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+      measured := document.xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
       atLeast16 := measured >= 16
   ```
 
@@ -1275,7 +1275,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112642)
+- [`document.xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112642)
 
   Прочтите внутреннее свойство parser.
 
@@ -1284,7 +1284,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112642):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
+  document.xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
   ```
 
   **Реализация C:** [xmlreader.c:3729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3729)
@@ -1297,7 +1297,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117611)
+- [`document.xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117611)
 
   method получения остатка буферизованного XML. этот method останавливает анализатор, устанавливает его состояние в «Конец файла» и возвращает input stream с тем, что осталось, что анализатор не использовал.
 
@@ -1306,7 +1306,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L117611):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
+  document.xml\libxml2\xmlTextReaderGetRemainder(input_reader)
   ```
 
   <details>
@@ -1326,7 +1326,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117265)
+- [`document.xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117265)
 
   Имеет ли узел атрибуты.
 
@@ -1335,7 +1335,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L117265):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasAttributes(input_reader)
+  document.xml\libxml2\xmlTextReaderHasAttributes(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3393)
@@ -1348,7 +1348,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117272)
+- [`document.xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117272)
 
   Может ли узел иметь текстовое значение.
 
@@ -1357,7 +1357,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L117272):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasValue(input_reader)
+  document.xml\libxml2\xmlTextReaderHasValue(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3418)
@@ -1370,7 +1370,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117279)
+- [`document.xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117279)
 
   Был ли узел атрибута создан на основе значения по умолчанию, определенного в DTD или схеме.
 
@@ -1379,7 +1379,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L117279):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsDefault(input_reader)
+  document.xml\libxml2\xmlTextReaderIsDefault(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3558)
@@ -1392,7 +1392,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117286)
+- [`document.xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117286)
 
   Проверьте, пуст ли текущий узел
 
@@ -1401,7 +1401,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L117286):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
+  document.xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2994)
@@ -1414,7 +1414,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117294)
+- [`document.xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117294)
 
   Определите, является ли текущий узел объявлением namespace, а не обычным атрибутом.
 
@@ -1423,7 +1423,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L117294):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
+  document.xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:4380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4380)
@@ -1436,7 +1436,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117499)
+- [`document.xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117499)
 
   Локальное имя узла.
 
@@ -1445,7 +1445,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L117499):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocalName(input_reader)
+  document.xml\libxml2\xmlTextReaderLocalName(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3022)
@@ -1458,7 +1458,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118074)
+- [`document.xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118074)
 
   Получите базу URI для данного локатора.
 
@@ -1467,7 +1467,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L118074):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
+  document.xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
   ```
 
   **Реализация C:** [xmlreader.c:4493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4493)
@@ -1480,7 +1480,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118063)
+- [`document.xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118063)
 
   Получите номер строки для данного локатора.
 
@@ -1489,7 +1489,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L118063):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
+  document.xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
   ```
 
   **Реализация C:** [xmlreader.c:4458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4458)
@@ -1502,7 +1502,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117506)
+- [`document.xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117506)
 
   Полное имя узла, равное Prefix :LocalName.
 
@@ -1511,7 +1511,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L117506):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderName(input_reader)
+  document.xml\libxml2\xmlTextReaderName(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3080)
@@ -1524,7 +1524,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117513)
+- [`document.xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117513)
 
   URI, определяющий namespace, связанное с узлом.
 
@@ -1533,7 +1533,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L117513):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
+  document.xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3274)
@@ -1546,7 +1546,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117345)
+- [`document.xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117345)
 
   Получить type текущего узла. Ссылка: http://www.gnu.org/software/dotgnu/pnetlib-doc/System/Xml/XmlNodeType.html.
 
@@ -1555,7 +1555,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L117345):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNodeType(input_reader)
+  document.xml\libxml2\xmlTextReaderNodeType(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2927)
@@ -1568,7 +1568,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117354)
+- [`document.xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117354)
 
   Значение, указывающее, следует ли нормализовать значения пробелов и атрибутов. Поскольку значение атрибута и нормализация конца строки являются обязательными в спецификации XML, принимается только значение true. Нарушенное поведение при принятии символов вне диапазона, таких как &\#0; конечно, тоже не поддерживается.
 
@@ -1577,7 +1577,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L117354):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNormalization(input_reader)
+  document.xml\libxml2\xmlTextReaderNormalization(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3644)
@@ -1590,7 +1590,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117520)
+- [`document.xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117520)
 
   Сокращенная ссылка на namespace, связанное с узлом.
 
@@ -1599,7 +1599,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L117520):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPrefix(input_reader)
+  document.xml\libxml2\xmlTextReaderPrefix(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3214)
@@ -1612,7 +1612,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117361)
+- [`document.xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117361)
 
   Символ кавычки, используемый для заключения значения атрибута.
 
@@ -1621,7 +1621,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L117361):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderQuoteChar(input_reader)
+  document.xml\libxml2\xmlTextReaderQuoteChar(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3571)
@@ -1634,7 +1634,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117376)
+- [`document.xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117376)
 
   Анализирует значение атрибута в один или несколько узлов Text и EntityReference.
 
@@ -1643,7 +1643,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L117376):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
+  document.xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2803)
@@ -1656,7 +1656,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117528)
+- [`document.xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117528)
 
   Считывает содержимое текущего узла, включая дочерние узлы и разметку.
 
@@ -1665,7 +1665,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L117528):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
+  document.xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1656)
@@ -1678,7 +1678,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117536)
+- [`document.xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117536)
 
   Считывает содержимое текущего узла, включая дочерние узлы и разметку.
 
@@ -1687,7 +1687,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L117536):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
+  document.xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1695)
@@ -1700,7 +1700,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117383)
+- [`document.xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117383)
 
   Получает состояние чтения средства чтения.
 
@@ -1709,7 +1709,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L117383):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadState(input_reader)
+  document.xml\libxml2\xmlTextReaderReadState(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1557)
@@ -1722,7 +1722,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117544)
+- [`document.xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117544)
 
   Считывает содержимое элемента или текстового узла в виде string.
 
@@ -1732,7 +1732,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L117544):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadString(input_reader)
+  document.xml\libxml2\xmlTextReaderReadString(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1735)
@@ -1745,7 +1745,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112850)
+- [`document.xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112850)
 
   Используйте RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). если `schema` равен NULL, то проверка RelaxNG деактивируется. `schema` не следует освобождать до тех пор, пока устройство чтения не будет освобождено или его использование не будет деактивировано.
 
@@ -1754,7 +1754,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112850):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
+  document.xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
   ```
 
   **Реализация C:** [xmlreader.c:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3923)
@@ -1767,14 +1767,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112992)
+- [`document.xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112992)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях.
 
   **Форма вызова [`xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112992):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
+  document.xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
   ```
 
   <details>
@@ -1796,14 +1796,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112926)
+- [`document.xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112926)
 
   Установите максимальный коэффициент усиления. См. #xmlCtxtSetMaxAmplification.
 
   **Форма вызова [`xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L112926):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
+  document.xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
   ```
 
   **Реализация C:** [xmlreader.c:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4902)
@@ -1816,7 +1816,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112678)
+- [`document.xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112678)
 
   Расширения
 
@@ -1825,7 +1825,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L112678):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
+  document.xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
   ```
 
   <details>
@@ -1845,14 +1845,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112964)
+- [`document.xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112964)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки внешних ресурсов, таких как сущности.
 
   **Форма вызова [`xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L112964):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
+  document.xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
   ```
 
   <details>
@@ -1872,7 +1872,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112883)
+- [`document.xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112883)
 
   Используйте схему XSD для проверки документа во время его обработки. Активация возможна только до первого Read(). если `schema` равен NULL, то проверка схемы деактивируется. `schema` не следует освобождать до тех пор, пока устройство чтения не будет освобождено или его использование не будет деактивировано.
 
@@ -1881,7 +1881,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L112883):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
+  document.xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
   ```
 
   **Реализация C:** [xmlreader.c:4030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4030)
@@ -1894,14 +1894,14 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112978)
+- [`document.xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112978)
 
   xmlTextReaderSetStructuredErrorHandler:
 
   **Форма вызова [`xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112978):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
+  document.xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
   ```
 
   <details>
@@ -1923,7 +1923,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117391)
+- [`document.xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117391)
 
   Определить автономный статус читаемого документа.
 
@@ -1932,7 +1932,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L117391):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderStandalone(input_reader)
+  document.xml\libxml2\xmlTextReaderStandalone(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4431)
@@ -1945,7 +1945,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117551)
+- [`document.xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117551)
 
   Предоставляет текстовое значение узла, если оно присутствует.
 
@@ -1954,7 +1954,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L117551):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderValue(input_reader)
+  document.xml\libxml2\xmlTextReaderValue(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3451)
@@ -1967,7 +1967,7 @@ TextReader последовательно переходит по узлам XML
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117558)
+- [`document.xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117558)
 
   Область xml:lang, в которой находится узел.
 
@@ -1977,7 +1977,7 @@ TextReader последовательно переходит по узлам XML
   **Форма вызова [`xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L117558):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderXmlLang(input_reader)
+  document.xml\libxml2\xmlTextReaderXmlLang(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3586)

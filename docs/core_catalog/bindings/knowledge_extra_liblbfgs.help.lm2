@@ -35,8 +35,8 @@ C99Help_knowledge_extra_liblbfgs:
     ---
     Fixture:
         entry :[]char "capi_3269b6dba5e31cab"
-        adapter :[]char "math\\optimize\\lbfgs"
-        call :[]char "math\\optimize\\lbfgs"
+        adapter :[]char "math.optimize\\lbfgs"
+        call :[]char "math.optimize\\lbfgs"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "n"
@@ -62,19 +62,19 @@ C99Help_knowledge_extra_liblbfgs:
             meaning :[]char "Live parameter struct initialized with lbfgs_parameter_init, leaving default epsilon and orthantwise_c=0."
     ---
     Contracts:
-        ObserveObjective :: (input0 :int; @math\optimize\liblbfgs\lbfgsfloatval_t: input1 input2; input3 :math\optimize\liblbfgs\lbfgs_evaluate_t; input4 :math\optimize\liblbfgs\lbfgs_progress_t; input5 :@; input6 :@math\optimize\liblbfgs\lbfgs_parameter_t; nativeResult :int; return: double)
+        ObserveObjective :: (input0 :int; @math.optimize\liblbfgs\lbfgsfloatval_t: input1 input2; input3 :math.optimize\liblbfgs\lbfgs_evaluate_t; input4 :math.optimize\liblbfgs\lbfgs_progress_t; input5 :@; input6 :@math.optimize\liblbfgs\lbfgs_parameter_t; nativeResult :int; return: double)
     ---
     Examples:
         usage:
             n :int
-            @math\optimize\liblbfgs\lbfgsfloatval_t: x ptr_fx
-            proc_evaluate :math\optimize\liblbfgs\lbfgs_evaluate_t
-            proc_progress :math\optimize\liblbfgs\lbfgs_progress_t
+            @math.optimize\liblbfgs\lbfgsfloatval_t: x ptr_fx
+            proc_evaluate :math.optimize\liblbfgs\lbfgs_evaluate_t
+            proc_progress :math.optimize\liblbfgs\lbfgs_progress_t
             instance :@
-            param :@math\optimize\liblbfgs\lbfgs_parameter_t
+            param :@math.optimize\liblbfgs\lbfgs_parameter_t
             return: int
             run:
-                return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
+                return: math.optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
     ---
     Tests:
         file :[]char "knowledge_extra_liblbfgs.help.lm2"
@@ -90,24 +90,24 @@ C99Help_knowledge_extra_liblbfgs:
             expected :[]char "0.0"
         behavior:
             n :int
-            @math\optimize\liblbfgs\lbfgsfloatval_t: x ptr_fx
-            proc_evaluate :math\optimize\liblbfgs\lbfgs_evaluate_t
-            proc_progress :math\optimize\liblbfgs\lbfgs_progress_t
+            @math.optimize\liblbfgs\lbfgsfloatval_t: x ptr_fx
+            proc_evaluate :math.optimize\liblbfgs\lbfgs_evaluate_t
+            proc_progress :math.optimize\liblbfgs\lbfgs_progress_t
             instance :@
-            param :@math\optimize\liblbfgs\lbfgs_parameter_t
+            param :@math.optimize\liblbfgs\lbfgs_parameter_t
             observeObjective :@C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective
             return: int
             check:
                 throws: copy(@(observeObjective\throws))
                 savedObjective :@C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective observeObjective
                 input00_00 :int n
-                @math\optimize\liblbfgs\lbfgsfloatval_t:
+                @math.optimize\liblbfgs\lbfgsfloatval_t:
                     input00_01 := x
                     input00_02 := ptr_fx
-                input00_03 :math\optimize\liblbfgs\lbfgs_evaluate_t proc_evaluate
-                input00_04 :math\optimize\liblbfgs\lbfgs_progress_t proc_progress
+                input00_03 :math.optimize\liblbfgs\lbfgs_evaluate_t proc_evaluate
+                input00_04 :math.optimize\liblbfgs\lbfgs_progress_t proc_progress
                 input00_05 :@ instance
-                input00_06 :@math\optimize\liblbfgs\lbfgs_parameter_t param
+                input00_06 :@math.optimize\liblbfgs\lbfgs_parameter_t param
                 actual00 :int C99Help_knowledge_extra_liblbfgs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
                 if: actual00 != (2)
                     return: 0

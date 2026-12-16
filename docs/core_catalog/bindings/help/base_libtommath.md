@@ -12,7 +12,7 @@ PrimalityRounds:
     return: int
     run:
         bitCount :int 2048
-        return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
+        return: number.bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
 The result, 6, is a round count. A separate operation performs the primality test.
@@ -58,7 +58,7 @@ mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 **Call shape [`mp_2expt`](../number.lm2#L2510):**
 
 ```lm2
-number\bigint\libtommath\op_2expt(input_a input_b)
+number.bigint\libtommath\op_2expt(input_a input_b)
 ```
 
 <details>
@@ -89,13 +89,13 @@ include: "../bindings/extensions/base_libtommath.lm2"
 HundredBitInteger:
     return: int
     run:
-        value :number\bigint\libtommath\mp_int
+        value :number.bigint\libtommath\mp_int
         text :[32]char
-        Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
-        Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-        Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+        Standard\assert(number.bigint\init(@value) = LibTomMathNative\okay())
+        Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+        Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
         Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
-        number\bigint\clear(@value)
+        number.bigint\clear(@value)
         Standard\puts("2^100 = 1267650600228229401496703205376")
         return: 0
 ```
@@ -128,7 +128,7 @@ mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_abs`](../number.lm2#L2302):**
 
 ```lm2
-number\bigint\libtommath\abs(input_a input_b)
+number.bigint\libtommath\abs(input_a input_b)
 ```
 
 <details>
@@ -171,7 +171,7 @@ mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_add`](../number.lm2#L2088):**
 
 ```lm2
-number\bigint\libtommath\add(input_a input_b input_c)
+number.bigint\libtommath\add(input_a input_b input_c)
 ```
 
 <details>
@@ -212,7 +212,7 @@ mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 **Call shape [`mp_add_d`](../number.lm2#L1939):**
 
 ```lm2
-number\bigint\libtommath\add_d(input_a input_b input_c)
+number.bigint\libtommath\add_d(input_a input_b input_c)
 ```
 
 <details>
@@ -254,7 +254,7 @@ mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 **Call shape [`mp_addmod`](../number.lm2#L2020):**
 
 ```lm2
-number\bigint\libtommath\addmod(input_a input_b input_c input_d)
+number.bigint\libtommath\addmod(input_a input_b input_c input_d)
 ```
 
 **C implementation:** [bn_mp_addmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-7)
@@ -288,7 +288,7 @@ mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_and`](../number.lm2#L2096):**
 
 ```lm2
-number\bigint\libtommath\and(input_a input_b input_c)
+number.bigint\libtommath\and(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_and.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-7)
@@ -318,7 +318,7 @@ void mp_clamp ( mp_int * a )
 **Call shape [`mp_clamp`](../number.lm2#L3056):**
 
 ```lm2
-number\bigint\libtommath\clamp(input_a)
+number.bigint\libtommath\clamp(input_a)
 ```
 
 <details>
@@ -360,7 +360,7 @@ void mp_clear ( mp_int * a )
 **Call shape [`mp_clear`](../number.lm2#L3062):**
 
 ```lm2
-number\bigint\libtommath\clear(input_a)
+number.bigint\libtommath\clear(input_a)
 ```
 
 <details>
@@ -429,7 +429,7 @@ mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 **Call shape [`mp_cmp`](../number.lm2#L3011):**
 
 ```lm2
-number\bigint\libtommath\cmp(input_a input_b)
+number.bigint\libtommath\cmp(input_a input_b)
 ```
 
 <details>
@@ -469,7 +469,7 @@ mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 **Call shape [`mp_cmp_d`](../number.lm2#L1909):**
 
 ```lm2
-number\bigint\libtommath\cmp_d(input_a input_b)
+number.bigint\libtommath\cmp_d(input_a input_b)
 ```
 
 <details>
@@ -509,7 +509,7 @@ mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 **Call shape [`mp_cmp_mag`](../number.lm2#L3018):**
 
 ```lm2
-number\bigint\libtommath\cmp_mag(input_a input_b)
+number.bigint\libtommath\cmp_mag(input_a input_b)
 ```
 
 <details>
@@ -548,7 +548,7 @@ int mp_cnt_lsb ( const mp_int * a ) MP_WUR
 **Call shape [`mp_cnt_lsb`](../number.lm2#L2887):**
 
 ```lm2
-number\bigint\libtommath\cnt_lsb(input_a)
+number.bigint\libtommath\cnt_lsb(input_a)
 ```
 
 **C implementation:** [bn_mp_cnt_lsb.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-11)
@@ -581,7 +581,7 @@ mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_complement`](../number.lm2#L2309):**
 
 ```lm2
-number\bigint\libtommath\complement(input_a input_b)
+number.bigint\libtommath\complement(input_a input_b)
 ```
 
 <details>
@@ -621,7 +621,7 @@ mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_copy`](../number.lm2#L2316):**
 
 ```lm2
-number\bigint\libtommath\copy(input_a input_b)
+number.bigint\libtommath\copy(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_copy.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-7)
@@ -653,7 +653,7 @@ int mp_count_bits ( const mp_int * a ) MP_WUR
 **Call shape [`mp_count_bits`](../number.lm2#L2893):**
 
 ```lm2
-number\bigint\libtommath\count_bits(input_a)
+number.bigint\libtommath\count_bits(input_a)
 ```
 
 <details>
@@ -692,7 +692,7 @@ mp_err mp_decr ( mp_int * a ) MP_WUR
 **Call shape [`mp_decr`](../number.lm2#L3029):**
 
 ```lm2
-number\bigint\libtommath\decr(input_a)
+number.bigint\libtommath\decr(input_a)
 ```
 
 <a id="worked-capi_4f3c05bc6a799252"></a>
@@ -702,10 +702,10 @@ Collect the inputs of `decr` in one method description.
 
 ```lm2
 ReadDecr:
-    a :@number\bigint\libtommath\mp_int
-    return: number\bigint\libtommath\mp_err
+    a :@number.bigint\libtommath\mp_int
+    return: number.bigint\libtommath\mp_err
     run:
-        return: number\bigint\libtommath\decr(a)
+        return: number.bigint\libtommath\decr(a)
 ```
 
 Calling `run` yields a `mp_err` value that another method of the same input type can receive.
@@ -742,7 +742,7 @@ mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) 
 **Call shape [`mp_div`](../number.lm2#L2196):**
 
 ```lm2
-number\bigint\libtommath\div(input_a input_b input_c input_d)
+number.bigint\libtommath\div(input_a input_b input_c input_d)
 ```
 
 **C implementation — source variants:** [bn_mp_div.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-9) · [bn_mp_div.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-86)
@@ -775,7 +775,7 @@ mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_div_2`](../number.lm2#L2323):**
 
 ```lm2
-number\bigint\libtommath\div_2(input_a input_b)
+number.bigint\libtommath\div_2(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_div_2.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-7)
@@ -810,7 +810,7 @@ mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
 **Call shape [`mp_div_2d`](../number.lm2#L1896):**
 
 ```lm2
-number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
+number.bigint\libtommath\div_2d(input_a input_b input_c input_d)
 ```
 
 <details>
@@ -880,7 +880,7 @@ mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP
 **Call shape [`mp_div_d`](../number.lm2#L1972):**
 
 ```lm2
-number\bigint\libtommath\div_d(input_a input_b input_c input_d)
+number.bigint\libtommath\div_d(input_a input_b input_c input_d)
 ```
 
 <details>
@@ -919,7 +919,7 @@ mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 **Call shape [`mp_dr_is_modulus`](../number.lm2#L2933):**
 
 ```lm2
-number\bigint\libtommath\dr_is_modulus(input_a)
+number.bigint\libtommath\dr_is_modulus(input_a)
 ```
 
 <details>
@@ -960,7 +960,7 @@ mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 **Call shape [`mp_dr_reduce`](../number.lm2#L2725):**
 
 ```lm2
-number\bigint\libtommath\dr_reduce(input_x input_n input_k)
+number.bigint\libtommath\dr_reduce(input_x input_n input_k)
 ```
 
 <details>
@@ -1010,7 +1010,7 @@ void mp_dr_setup ( const mp_int * a , mp_digit * d )
 **Call shape [`mp_dr_setup`](../number.lm2#L2276):**
 
 ```lm2
-number\bigint\libtommath\dr_setup(input_a input_d)
+number.bigint\libtommath\dr_setup(input_a input_d)
 ```
 
 <details>
@@ -1049,7 +1049,7 @@ const char * mp_error_to_string ( mp_err code ) MP_WUR
 **Call shape [`mp_error_to_string`](../number.lm2#L2855):**
 
 ```lm2
-number\bigint\libtommath\error_to_string(input_code)
+number.bigint\libtommath\error_to_string(input_code)
 ```
 
 <details>
@@ -1087,7 +1087,7 @@ void mp_exch ( mp_int * a , mp_int * b )
 **Call shape [`mp_exch`](../number.lm2#L3078):**
 
 ```lm2
-number\bigint\libtommath\exch(input_a input_b)
+number.bigint\libtommath\exch(input_a input_b)
 ```
 
 <details>
@@ -1214,7 +1214,7 @@ mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 **Call shape [`mp_expt_n`](../number.lm2#L1848):**
 
 ```lm2
-number\bigint\libtommath\expt_n(input_a input_b input_c)
+number.bigint\libtommath\expt_n(input_a input_b input_c)
 ```
 
 <details>
@@ -1282,7 +1282,7 @@ mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_
 **Call shape [`mp_exptmod`](../number.lm2#L2006):**
 
 ```lm2
-number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
+number.bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 ```
 
 <details>
@@ -1328,7 +1328,7 @@ mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int
 **Call shape [`mp_exteuclid`](../number.lm2#L2212):**
 
 ```lm2
-number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
+number.bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 ```
 
 <details>
@@ -1370,7 +1370,7 @@ mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
 **Call shape [`mp_fread`](../number.lm2#L2608):**
 
 ```lm2
-number\bigint\libtommath\fread(input_a input_radix input_stream)
+number.bigint\libtommath\fread(input_a input_radix input_stream)
 ```
 
 **C implementation:** [bn_mp_fread.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-8)
@@ -1404,7 +1404,7 @@ mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 **Call shape [`mp_from_sbin`](../number.lm2#L2438):**
 
 ```lm2
-number\bigint\libtommath\from_sbin(input_a input_buf input_size)
+number.bigint\libtommath\from_sbin(input_a input_buf input_size)
 ```
 
 **C implementation:** [bn_mp_from_sbin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-7)
@@ -1438,7 +1438,7 @@ mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 **Call shape [`mp_from_ubin`](../number.lm2#L2446):**
 
 ```lm2
-number\bigint\libtommath\from_ubin(input_a input_buf input_size)
+number.bigint\libtommath\from_ubin(input_a input_buf input_size)
 ```
 
 **C implementation:** [bn_mp_from_ubin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-7)
@@ -1470,7 +1470,7 @@ mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
 **Call shape [`mp_fwrite`](../number.lm2#L1786):**
 
 ```lm2
-number\bigint\libtommath\fwrite(input_a input_radix input_stream)
+number.bigint\libtommath\fwrite(input_a input_radix input_stream)
 ```
 
 **C implementation:** [bn_mp_fwrite.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fwrite.c&lang=en#line-7)
@@ -1504,7 +1504,7 @@ mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_gcd`](../number.lm2#L2104):**
 
 ```lm2
-number\bigint\libtommath\gcd(input_a input_b input_c)
+number.bigint\libtommath\gcd(input_a input_b input_c)
 ```
 
 <details>
@@ -1570,7 +1570,7 @@ double mp_get_double ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_double`](../number.lm2#L2877):**
 
 ```lm2
-number\bigint\libtommath\get_double(input_a)
+number.bigint\libtommath\get_double(input_a)
 ```
 
 **C implementation:** [bn_mp_get_double.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_double.c&lang=en#line-6)
@@ -1602,7 +1602,7 @@ int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_i32`](../number.lm2#L2903):**
 
 ```lm2
-number\bigint\libtommath\get_i32(input_a)
+number.bigint\libtommath\get_i32(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i32.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2897)
@@ -1634,7 +1634,7 @@ int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_i64`](../number.lm2#L2913):**
 
 ```lm2
-number\bigint\libtommath\get_i64(input_a)
+number.bigint\libtommath\get_i64(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i64.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2907)
@@ -1692,7 +1692,7 @@ long mp_get_l ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_l`](../number.lm2#L2923):**
 
 ```lm2
-number\bigint\libtommath\get_l(input_a)
+number.bigint\libtommath\get_l(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_l.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2917)
@@ -1798,7 +1798,7 @@ uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_mag_u32`](../number.lm2#L2982):**
 
 ```lm2
-number\bigint\libtommath\get_mag_u32(input_a)
+number.bigint\libtommath\get_mag_u32(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_mag_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u32.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2976)
@@ -1828,7 +1828,7 @@ uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_mag_u64`](../number.lm2#L2991):**
 
 ```lm2
-number\bigint\libtommath\get_mag_u64(input_a)
+number.bigint\libtommath\get_mag_u64(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_mag_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u64.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2986)
@@ -1858,7 +1858,7 @@ unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
 **Call shape [`mp_get_mag_ul`](../number.lm2#L3000):**
 
 ```lm2
-number\bigint\libtommath\get_mag_ul(input_a)
+number.bigint\libtommath\get_mag_ul(input_a)
 ```
 
 **Macro-generated implementation:** [bn_mp_get_mag_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_ul.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2995)
@@ -1915,7 +1915,7 @@ mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 **Call shape [`mp_grow`](../number.lm2#L2483):**
 
 ```lm2
-number\bigint\libtommath\grow(input_a input_size)
+number.bigint\libtommath\grow(input_a input_size)
 ```
 
 <details>
@@ -1986,7 +1986,7 @@ mp_err mp_incr ( mp_int * a ) MP_WUR
 **Call shape [`mp_incr`](../number.lm2#L3035):**
 
 ```lm2
-number\bigint\libtommath\incr(input_a)
+number.bigint\libtommath\incr(input_a)
 ```
 
 **C implementation:** [bn_mp_incr.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-7)
@@ -2018,7 +2018,7 @@ mp_err mp_init ( mp_int * a ) MP_WUR
 **Call shape [`mp_init`](../number.lm2#L3041):**
 
 ```lm2
-number\bigint\libtommath\init(input_a)
+number.bigint\libtommath\init(input_a)
 ```
 
 <details>
@@ -2058,7 +2058,7 @@ mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 **Call shape [`mp_init_copy`](../number.lm2#L2667):**
 
 ```lm2
-number\bigint\libtommath\init_copy(input_a input_b)
+number.bigint\libtommath\init_copy(input_a input_b)
 ```
 
 <details>
@@ -2096,7 +2096,7 @@ mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
 **Call shape [`mp_init_i32`](../number.lm2#L2533):**
 
 ```lm2
-number\bigint\libtommath\init_i32(input_a input_b)
+number.bigint\libtommath\init_i32(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2526)
@@ -2127,7 +2127,7 @@ mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
 **Call shape [`mp_init_i64`](../number.lm2#L2555):**
 
 ```lm2
-number\bigint\libtommath\init_i64(input_a input_b)
+number.bigint\libtommath\init_i64(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
@@ -2158,7 +2158,7 @@ mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
 **Call shape [`mp_init_l`](../number.lm2#L2620):**
 
 ```lm2
-number\bigint\libtommath\init_l(input_a input_b)
+number.bigint\libtommath\init_l(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_l.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2613)
@@ -2247,7 +2247,7 @@ mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
 **Call shape [`mp_init_set`](../number.lm2#L2643):**
 
 ```lm2
-number\bigint\libtommath\init_set(input_a input_b)
+number.bigint\libtommath\init_set(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_init_set.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-7)
@@ -2305,7 +2305,7 @@ mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 **Call shape [`mp_init_size`](../number.lm2#L2490):**
 
 ```lm2
-number\bigint\libtommath\init_size(input_a input_size)
+number.bigint\libtommath\init_size(input_a input_size)
 ```
 
 <details>
@@ -2343,7 +2343,7 @@ mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
 **Call shape [`mp_init_u32`](../number.lm2#L2787):**
 
 ```lm2
-number\bigint\libtommath\init_u32(input_a input_b)
+number.bigint\libtommath\init_u32(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2780)
@@ -2374,7 +2374,7 @@ mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
 **Call shape [`mp_init_u64`](../number.lm2#L2810):**
 
 ```lm2
-number\bigint\libtommath\init_u64(input_a input_b)
+number.bigint\libtommath\init_u64(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2803)
@@ -2405,7 +2405,7 @@ mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
 **Call shape [`mp_init_ul`](../number.lm2#L2833):**
 
 ```lm2
-number\bigint\libtommath\init_ul(input_a input_b)
+number.bigint\libtommath\init_ul(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_init_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_ul.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2826)
@@ -2464,7 +2464,7 @@ mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_invmod`](../number.lm2#L2112):**
 
 ```lm2
-number\bigint\libtommath\invmod(input_a input_b input_c)
+number.bigint\libtommath\invmod(input_a input_b input_c)
 ```
 
 <details>
@@ -2504,7 +2504,7 @@ mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 **Call shape [`mp_is_square`](../number.lm2#L2250):**
 
 ```lm2
-number\bigint\libtommath\is_square(input_arg input_ret)
+number.bigint\libtommath\is_square(input_arg input_ret)
 ```
 
 <details>
@@ -2543,7 +2543,7 @@ mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 **Call shape [`mp_iseven`](../number.lm2#L2939):**
 
 ```lm2
-number\bigint\libtommath\iseven(input_a)
+number.bigint\libtommath\iseven(input_a)
 ```
 
 **C implementation:** [bn_mp_iseven.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_iseven.c&lang=en#line-6)
@@ -2573,7 +2573,7 @@ mp_bool mp_isodd ( const mp_int * a ) MP_WUR
 **Call shape [`mp_isodd`](../number.lm2#L2944):**
 
 ```lm2
-number\bigint\libtommath\isodd(input_a)
+number.bigint\libtommath\isodd(input_a)
 ```
 
 **C implementation:** [bn_mp_isodd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_isodd.c&lang=en#line-6)
@@ -2635,7 +2635,7 @@ mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 **Call shape [`mp_kronecker`](../number.lm2#L2052):**
 
 ```lm2
-number\bigint\libtommath\kronecker(input_a input_p input_c)
+number.bigint\libtommath\kronecker(input_a input_p input_c)
 ```
 
 <details>
@@ -2686,7 +2686,7 @@ mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_lcm`](../number.lm2#L2120):**
 
 ```lm2
-number\bigint\libtommath\lcm(input_a input_b input_c)
+number.bigint\libtommath\lcm(input_a input_b input_c)
 ```
 
 <details>
@@ -2727,7 +2727,7 @@ mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
 **Call shape [`mp_log_n`](../number.lm2#L1801):**
 
 ```lm2
-number\bigint\libtommath\log_n(input_a input_base input_c)
+number.bigint\libtommath\log_n(input_a input_base input_c)
 ```
 
 **C implementation:** [bn_mp_log_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_log_n.c&lang=en#line-6)
@@ -2786,7 +2786,7 @@ mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 **Call shape [`mp_lshd`](../number.lm2#L2502):**
 
 ```lm2
-number\bigint\libtommath\lshd(input_a input_b)
+number.bigint\libtommath\lshd(input_a input_b)
 ```
 
 <details>
@@ -2827,7 +2827,7 @@ mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_mod`](../number.lm2#L2128):**
 
 ```lm2
-number\bigint\libtommath\mod(input_a input_b input_c)
+number.bigint\libtommath\mod(input_a input_b input_c)
 ```
 
 <details>
@@ -2868,7 +2868,7 @@ mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 **Call shape [`mp_mod_2d`](../number.lm2#L1856):**
 
 ```lm2
-number\bigint\libtommath\mod_2d(input_a input_b input_c)
+number.bigint\libtommath\mod_2d(input_a input_b input_c)
 ```
 
 <details>
@@ -2909,7 +2909,7 @@ mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
 **Call shape [`mp_mod_d`](../number.lm2#L1924):**
 
 ```lm2
-number\bigint\libtommath\mod_d(input_a input_b input_c)
+number.bigint\libtommath\mod_d(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_mod_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_d.c&lang=en#line-6)
@@ -2942,7 +2942,7 @@ mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
 **Call shape [`mp_montgomery_calc_normalization`](../number.lm2#L2675):**
 
 ```lm2
-number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
+number.bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 ```
 
 <details>
@@ -2986,7 +2986,7 @@ mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_
 **Call shape [`mp_montgomery_reduce`](../number.lm2#L2711):**
 
 ```lm2
-number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
+number.bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 ```
 
 <details>
@@ -3026,7 +3026,7 @@ mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 **Call shape [`mp_montgomery_setup`](../number.lm2#L2289):**
 
 ```lm2
-number\bigint\libtommath\montgomery_setup(input_n input_rho)
+number.bigint\libtommath\montgomery_setup(input_n input_rho)
 ```
 
 <details>
@@ -3067,7 +3067,7 @@ mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_mul`](../number.lm2#L2136):**
 
 ```lm2
-number\bigint\libtommath\mul(input_a input_b input_c)
+number.bigint\libtommath\mul(input_a input_b input_c)
 ```
 
 <details>
@@ -3107,7 +3107,7 @@ mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_mul_2`](../number.lm2#L2330):**
 
 ```lm2
-number\bigint\libtommath\mul_2(input_a input_b)
+number.bigint\libtommath\mul_2(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_mul_2.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-7)
@@ -3141,7 +3141,7 @@ mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 **Call shape [`mp_mul_2d`](../number.lm2#L1864):**
 
 ```lm2
-number\bigint\libtommath\mul_2d(input_a input_b input_c)
+number.bigint\libtommath\mul_2d(input_a input_b input_c)
 ```
 
 <details>
@@ -3182,7 +3182,7 @@ mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 **Call shape [`mp_mul_d`](../number.lm2#L1947):**
 
 ```lm2
-number\bigint\libtommath\mul_d(input_a input_b input_c)
+number.bigint\libtommath\mul_d(input_a input_b input_c)
 ```
 
 <details>
@@ -3224,7 +3224,7 @@ mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 **Call shape [`mp_mulmod`](../number.lm2#L2029):**
 
 ```lm2
-number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
+number.bigint\libtommath\mulmod(input_a input_b input_c input_d)
 ```
 
 **C implementation:** [bn_mp_mulmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-7)
@@ -3310,7 +3310,7 @@ mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_neg`](../number.lm2#L2337):**
 
 ```lm2
-number\bigint\libtommath\neg(input_a input_b)
+number.bigint\libtommath\neg(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_neg.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-7)
@@ -3344,7 +3344,7 @@ mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_or`](../number.lm2#L2144):**
 
 ```lm2
-number\bigint\libtommath\or(input_a input_b input_c)
+number.bigint\libtommath\or(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_or.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-7)
@@ -3383,7 +3383,7 @@ mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order orde
 **Call shape [`mp_pack`](../number.lm2#L1772):**
 
 ```lm2
-number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
+number.bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
 ```
 
 **C implementation:** [bn_mp_pack.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-9)
@@ -3417,7 +3417,7 @@ size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
 **Call shape [`mp_pack_count`](../number.lm2#L2408):**
 
 ```lm2
-number\bigint\libtommath\pack_count(input_a input_nails input_size)
+number.bigint\libtommath\pack_count(input_a input_nails input_size)
 ```
 
 **C implementation:** [bn_mp_pack_count.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack_count.c&lang=en#line-6)
@@ -3451,7 +3451,7 @@ mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result 
 **Call shape [`mp_prime_fermat`](../number.lm2#L2066):**
 
 ```lm2
-number\bigint\libtommath\prime_fermat(input_a input_b input_result)
+number.bigint\libtommath\prime_fermat(input_a input_b input_result)
 ```
 
 <details>
@@ -3497,7 +3497,7 @@ mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_W
 **Call shape [`mp_prime_frobenius_underwood`](../number.lm2#L2226):**
 
 ```lm2
-number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
+number.bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 ```
 
 <details>
@@ -3571,7 +3571,7 @@ mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 **Call shape [`mp_prime_is_prime`](../number.lm2#L1832):**
 
 ```lm2
-number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
+number.bigint\libtommath\prime_is_prime(input_a input_t input_result)
 ```
 
 <details>
@@ -3612,7 +3612,7 @@ mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * r
 **Call shape [`mp_prime_miller_rabin`](../number.lm2#L2074):**
 
 ```lm2
-number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
+number.bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 ```
 
 <details>
@@ -3658,7 +3658,7 @@ mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
 **Call shape [`mp_prime_next_prime`](../number.lm2#L2579):**
 
 ```lm2
-number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
+number.bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 ```
 
 <details>
@@ -3697,7 +3697,7 @@ int mp_prime_rabin_miller_trials ( int size ) MP_WUR
 **LMX example:**
 
 ```lm2
-number\bigint\libtommath\prime_rabin_miller_trials(2048)
+number.bigint\libtommath\prime_rabin_miller_trials(2048)
 ```
 
 Expected result — `6`.
@@ -3705,7 +3705,7 @@ Expected result — `6`.
 **Call shape [`mp_prime_rabin_miller_trials`](../number.lm2#L1747):**
 
 ```lm2
-number\bigint\libtommath\prime_rabin_miller_trials(input_size)
+number.bigint\libtommath\prime_rabin_miller_trials(input_size)
 ```
 
 <details>
@@ -3745,7 +3745,7 @@ mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
 **Call shape [`mp_prime_rand`](../number.lm2#L2593):**
 
 ```lm2
-number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
+number.bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 ```
 
 **C implementation:** [bn_mp_prime_rand.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rand.c&lang=en#line-139)
@@ -3824,7 +3824,7 @@ mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) M
 **Call shape [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2238):**
 
 ```lm2
-number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
+number.bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 ```
 
 **C implementation:** [bn_mp_prime_strong_lucas_selfridge.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_strong_lucas_selfridge.c&lang=en#line-57)
@@ -3858,7 +3858,7 @@ mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
 **Call shape [`mp_radix_size`](../number.lm2#L1815):**
 
 ```lm2
-number\bigint\libtommath\radix_size(input_a input_radix input_size)
+number.bigint\libtommath\radix_size(input_a input_radix input_size)
 ```
 
 **C implementation:** [bn_mp_radix_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-7)
@@ -3891,7 +3891,7 @@ mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
 **Call shape [`mp_rand`](../number.lm2#L2471):**
 
 ```lm2
-number\bigint\libtommath\rand(input_a input_digits)
+number.bigint\libtommath\rand(input_a input_digits)
 ```
 
 **C implementation:** [bn_mp_rand.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rand.c&lang=en#line-13)
@@ -3947,7 +3947,7 @@ void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
 **Call shape [`mp_rand_source`](../number.lm2#L2866):**
 
 ```lm2
-number\bigint\libtommath\rand_source(input_source)
+number.bigint\libtommath\rand_source(input_source)
 ```
 
 <a id="worked-capi_12ca1caf1f2a83a0"></a>
@@ -3957,7 +3957,7 @@ Count calls to `rand_source` while processing the next item.
 
 ```lm2
 if: hasItem
-    number\bigint\libtommath\rand_source(source)
+    number.bigint\libtommath\rand_source(source)
     calls += 1
 ```
 
@@ -3994,7 +3994,7 @@ mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
 **Call shape [`mp_read_radix`](../number.lm2#L2423):**
 
 ```lm2
-number\bigint\libtommath\read_radix(input_a input_str input_radix)
+number.bigint\libtommath\read_radix(input_a input_str input_radix)
 ```
 
 **C implementation:** [bn_mp_read_radix.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-9)
@@ -4080,7 +4080,7 @@ mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 **Call shape [`mp_reduce`](../number.lm2#L2752):**
 
 ```lm2
-number\bigint\libtommath\reduce(input_x input_m input_mu)
+number.bigint\libtommath\reduce(input_x input_m input_mu)
 ```
 
 <details>
@@ -4126,7 +4126,7 @@ mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 **Call shape [`mp_reduce_2k`](../number.lm2#L2697):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k(input_a input_n input_d)
+number.bigint\libtommath\reduce_2k(input_a input_n input_d)
 ```
 
 <details>
@@ -4167,7 +4167,7 @@ mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WU
 **Call shape [`mp_reduce_2k_l`](../number.lm2#L2739):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
+number.bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 ```
 
 <details>
@@ -4209,7 +4209,7 @@ mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 **Call shape [`mp_reduce_2k_setup`](../number.lm2#L2264):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_setup(input_a input_d)
+number.bigint\libtommath\reduce_2k_setup(input_a input_d)
 ```
 
 <details>
@@ -4249,7 +4249,7 @@ mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 **Call shape [`mp_reduce_2k_setup_l`](../number.lm2#L2356):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
+number.bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 ```
 
 <details>
@@ -4288,7 +4288,7 @@ mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 **Call shape [`mp_reduce_is_2k`](../number.lm2#L2950):**
 
 ```lm2
-number\bigint\libtommath\reduce_is_2k(input_a)
+number.bigint\libtommath\reduce_is_2k(input_a)
 ```
 
 <details>
@@ -4327,7 +4327,7 @@ mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 **Call shape [`mp_reduce_is_2k_l`](../number.lm2#L2956):**
 
 ```lm2
-number\bigint\libtommath\reduce_is_2k_l(input_a)
+number.bigint\libtommath\reduce_is_2k_l(input_a)
 ```
 
 <details>
@@ -4367,7 +4367,7 @@ mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 **Call shape [`mp_reduce_setup`](../number.lm2#L2682):**
 
 ```lm2
-number\bigint\libtommath\reduce_setup(input_a input_b)
+number.bigint\libtommath\reduce_setup(input_a input_b)
 ```
 
 <details>
@@ -4409,7 +4409,7 @@ mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 **Call shape [`mp_root_n`](../number.lm2#L1872):**
 
 ```lm2
-number\bigint\libtommath\root_n(input_a input_b input_c)
+number.bigint\libtommath\root_n(input_a input_b input_c)
 ```
 
 <details>
@@ -4482,7 +4482,7 @@ void mp_rshd ( mp_int * a , int b )
 **Call shape [`mp_rshd`](../number.lm2#L2521):**
 
 ```lm2
-number\bigint\libtommath\rshd(input_a input_b)
+number.bigint\libtommath\rshd(input_a input_b)
 ```
 
 <details>
@@ -4521,7 +4521,7 @@ size_t mp_sbin_size ( const mp_int * a ) MP_WUR
 **Call shape [`mp_sbin_size`](../number.lm2#L2966):**
 
 ```lm2
-number\bigint\libtommath\sbin_size(input_a)
+number.bigint\libtommath\sbin_size(input_a)
 ```
 
 <a id="worked-capi_64f7b3ffed7be063"></a>
@@ -4530,7 +4530,7 @@ number\bigint\libtommath\sbin_size(input_a)
 Compare the result of `sbin_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t number\bigint\libtommath\sbin_size(a)
+measured :size_t number.bigint\libtommath\sbin_size(a)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -4564,7 +4564,7 @@ void mp_set ( mp_int * a , mp_digit b )
 **Call shape [`mp_set`](../number.lm2#L2654):**
 
 ```lm2
-number\bigint\libtommath\set(input_a input_b)
+number.bigint\libtommath\set(input_a input_b)
 ```
 
 <details>
@@ -4602,7 +4602,7 @@ mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
 **Call shape [`mp_set_double`](../number.lm2#L2458):**
 
 ```lm2
-number\bigint\libtommath\set_double(input_a input_b)
+number.bigint\libtommath\set_double(input_a input_b)
 ```
 
 **C implementation:** [bn_mp_set_double.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_double.c&lang=en#line-7)
@@ -4631,7 +4631,7 @@ void mp_set_i32 ( mp_int * a , int32_t b )
 **Call shape [`mp_set_i32`](../number.lm2#L2543):**
 
 ```lm2
-number\bigint\libtommath\set_i32(input_a input_b)
+number.bigint\libtommath\set_i32(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i32.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2537)
@@ -4660,7 +4660,7 @@ void mp_set_i64 ( mp_int * a , int64_t b )
 **Call shape [`mp_set_i64`](../number.lm2#L2565):**
 
 ```lm2
-number\bigint\libtommath\set_i64(input_a input_b)
+number.bigint\libtommath\set_i64(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i64.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2559)
@@ -4714,7 +4714,7 @@ void mp_set_l ( mp_int * a , long b )
 **Call shape [`mp_set_l`](../number.lm2#L2630):**
 
 ```lm2
-number\bigint\libtommath\set_l(input_a input_b)
+number.bigint\libtommath\set_l(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_l.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2624)
@@ -4820,7 +4820,7 @@ void mp_set_u32 ( mp_int * a , uint32_t b )
 **Call shape [`mp_set_u32`](../number.lm2#L2798):**
 
 ```lm2
-number\bigint\libtommath\set_u32(input_a input_b)
+number.bigint\libtommath\set_u32(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u32.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2791)
@@ -4851,7 +4851,7 @@ void mp_set_u64 ( mp_int * a , uint64_t b )
 **Call shape [`mp_set_u64`](../number.lm2#L2821):**
 
 ```lm2
-number\bigint\libtommath\set_u64(input_a input_b)
+number.bigint\libtommath\set_u64(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u64.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2814)
@@ -4882,7 +4882,7 @@ void mp_set_ul ( mp_int * a , unsigned long b )
 **Call shape [`mp_set_ul`](../number.lm2#L2844):**
 
 ```lm2
-number\bigint\libtommath\set_ul(input_a input_b)
+number.bigint\libtommath\set_ul(input_a input_b)
 ```
 
 **Macro-generated implementation:** [bn_mp_set_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_ul.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2837)
@@ -4941,7 +4941,7 @@ mp_err mp_shrink ( mp_int * a ) MP_WUR
 **Call shape [`mp_shrink`](../number.lm2#L3047):**
 
 ```lm2
-number\bigint\libtommath\shrink(input_a)
+number.bigint\libtommath\shrink(input_a)
 ```
 
 <details>
@@ -5006,7 +5006,7 @@ mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
 **Call shape [`mp_signed_rsh`](../number.lm2#L1880):**
 
 ```lm2
-number\bigint\libtommath\signed_rsh(input_a input_b input_c)
+number.bigint\libtommath\signed_rsh(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_signed_rsh.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-7)
@@ -5039,7 +5039,7 @@ mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 **Call shape [`mp_sqr`](../number.lm2#L2344):**
 
 ```lm2
-number\bigint\libtommath\sqr(input_a input_b)
+number.bigint\libtommath\sqr(input_a input_b)
 ```
 
 <details>
@@ -5080,7 +5080,7 @@ mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_sqrmod`](../number.lm2#L2152):**
 
 ```lm2
-number\bigint\libtommath\sqrmod(input_a input_b input_c)
+number.bigint\libtommath\sqrmod(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_sqrmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-7)
@@ -5113,7 +5113,7 @@ mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 **Call shape [`mp_sqrt`](../number.lm2#L2368):**
 
 ```lm2
-number\bigint\libtommath\sqrt(input_arg input_ret)
+number.bigint\libtommath\sqrt(input_arg input_ret)
 ```
 
 <details>
@@ -5154,7 +5154,7 @@ mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret
 **Call shape [`mp_sqrtmod_prime`](../number.lm2#L2181):**
 
 ```lm2
-number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
+number.bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 ```
 
 <details>
@@ -5197,7 +5197,7 @@ mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_sub`](../number.lm2#L2160):**
 
 ```lm2
-number\bigint\libtommath\sub(input_a input_b input_c)
+number.bigint\libtommath\sub(input_a input_b input_c)
 ```
 
 <details>
@@ -5238,7 +5238,7 @@ mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 **Call shape [`mp_sub_d`](../number.lm2#L1955):**
 
 ```lm2
-number\bigint\libtommath\sub_d(input_a input_b input_c)
+number.bigint\libtommath\sub_d(input_a input_b input_c)
 ```
 
 <details>
@@ -5280,7 +5280,7 @@ mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 **Call shape [`mp_submod`](../number.lm2#L2038):**
 
 ```lm2
-number\bigint\libtommath\submod(input_a input_b input_c input_d)
+number.bigint\libtommath\submod(input_a input_b input_c input_d)
 ```
 
 **C implementation:** [bn_mp_submod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-7)
@@ -5428,7 +5428,7 @@ mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * wr
 **Call shape [`mp_to_radix`](../number.lm2#L1991):**
 
 ```lm2
-number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
+number.bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
 ```
 
 <details>
@@ -5471,7 +5471,7 @@ mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 **Call shape [`mp_to_sbin`](../number.lm2#L2385):**
 
 ```lm2
-number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
+number.bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
 ```
 
 **C implementation:** [bn_mp_to_sbin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-7)
@@ -5557,7 +5557,7 @@ mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 **Call shape [`mp_to_ubin`](../number.lm2#L2394):**
 
 ```lm2
-number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
+number.bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
 ```
 
 **C implementation:** [bn_mp_to_ubin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-7)
@@ -5693,7 +5693,7 @@ size_t mp_ubin_size ( const mp_int * a ) MP_WUR
 **Call shape [`mp_ubin_size`](../number.lm2#L2972):**
 
 ```lm2
-number\bigint\libtommath\ubin_size(input_a)
+number.bigint\libtommath\ubin_size(input_a)
 ```
 
 **C implementation:** [bn_mp_ubin_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-7)
@@ -5731,7 +5731,7 @@ mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , 
 **Call shape [`mp_unpack`](../number.lm2#L2775):**
 
 ```lm2
-number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
+number.bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
 ```
 
 <details>
@@ -5797,7 +5797,7 @@ mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 **Call shape [`mp_xor`](../number.lm2#L2168):**
 
 ```lm2
-number\bigint\libtommath\xor(input_a input_b input_c)
+number.bigint\libtommath\xor(input_a input_b input_c)
 ```
 
 **C implementation:** [bn_mp_xor.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-7)
@@ -5827,7 +5827,7 @@ void mp_zero ( mp_int * a )
 **Call shape [`mp_zero`](../number.lm2#L3068):**
 
 ```lm2
-number\bigint\libtommath\zero(input_a)
+number.bigint\libtommath\zero(input_a)
 ```
 
 **C implementation:** [bn_mp_zero.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-7)

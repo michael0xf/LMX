@@ -9,11 +9,11 @@ Pass 3.25 to a neuron’s linear activation function with a live Genann network.
 
 ```lm2
 LinearOutput:
-    const: network :@ml\genann\genann
+    const: network :@ml.genann\genann
     return: double
     run:
         signal :double 3.25
-        return: ml\genann\genann_act_linear(network signal)
+        return: ml.genann\genann_act_linear(network signal)
 ```
 
 A linear activation passes through the input unchanged. Values above one, such as 3.25, remain intact.
@@ -58,7 +58,7 @@ double genann_act_linear ( const genann * ann , double a )
 **Call shape [`genann_act_linear`](../ml.lm2#L298):**
 
 ```lm2
-ml\genann\genann_act_linear(input_ann input_a)
+ml.genann\genann_act_linear(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-88)
@@ -89,7 +89,7 @@ double genann_act_relu ( const genann * ann , double a )
 **Call shape [`genann_act_relu`](../ml.lm2#L304):**
 
 ```lm2
-ml\genann\genann_act_relu(input_ann input_a)
+ml.genann\genann_act_relu(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-100)
@@ -120,7 +120,7 @@ double genann_act_sigmoid ( const genann * ann , double a )
 **Call shape [`genann_act_sigmoid`](../ml.lm2#L310):**
 
 ```lm2
-ml\genann\genann_act_sigmoid(input_ann input_a)
+ml.genann\genann_act_sigmoid(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-58)
@@ -151,7 +151,7 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 **Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L316):**
 
 ```lm2
-ml\genann\genann_act_sigmoid_cached(input_ann input_a)
+ml.genann\genann_act_sigmoid_cached(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-74)
@@ -182,7 +182,7 @@ double genann_act_tanh ( const genann * ann , double a )
 **Call shape [`genann_act_tanh`](../ml.lm2#L322):**
 
 ```lm2
-ml\genann\genann_act_tanh(input_ann input_a)
+ml.genann\genann_act_tanh(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-96)
@@ -213,7 +213,7 @@ double genann_act_threshold ( const genann * ann , double a )
 **Call shape [`genann_act_threshold`](../ml.lm2#L328):**
 
 ```lm2
-ml\genann\genann_act_threshold(input_ann input_a)
+ml.genann\genann_act_threshold(input_ann input_a)
 ```
 
 **C implementation:** [genann.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-92)
@@ -245,7 +245,7 @@ genann * genann_copy ( genann const * ann )
 **Call shape [`genann_copy`](../ml.lm2#L415):**
 
 ```lm2
-ml\genann\genann_copy(input_ann)
+ml.genann\genann_copy(input_ann)
 ```
 
 **C implementation:** [genann.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-181)
@@ -267,25 +267,25 @@ include: "../bindings/extensions/genann.lm2"
 GenannIndependentCopy:
     return: int
     run:
-        original :@ml\genann\genann ml\genann_init(1 0 0 1)
+        original :@ml.genann\genann ml.genann_init(1 0 0 1)
         Standard\assert(original != 0)
         GenannNative\useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
-        copied :@ml\genann\genann ml\genann_copy(original)
+        copied :@ml.genann\genann ml.genann_copy(original)
         Standard\assert(copied != 0)
         Standard\assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
         input :[1]double [3.0]
-        const: originalResult :@double ml\genann_run(original @input[0])
+        const: originalResult :@double ml.genann_run(original @input[0])
         first :double originalResult[0]
-        const: copiedResult :@double ml\genann_run(copied @input[0])
+        const: copiedResult :@double ml.genann_run(copied @input[0])
         second :double copiedResult[0]
         Standard\assert(first = 7.0)
         Standard\assert(second = 10.0)
         Standard\assert(original\weight[1] = 2.0)
-        ml\genann_free(copied)
-        ml\genann_free(original)
+        ml.genann_free(copied)
+        ml.genann_free(original)
         Standard\puts("original = 7; independent copy = 10")
         return: 0
 ```
@@ -315,7 +315,7 @@ void genann_free ( genann * ann )
 **Call shape [`genann_free`](../ml.lm2#L398):**
 
 ```lm2
-ml\genann\genann_free(input_ann)
+ml.genann\genann_free(input_ann)
 ```
 
 <a id="worked-capi_beec36282fb8680b"></a>
@@ -325,7 +325,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    ml\genann\genann_free(ann)
+    ml.genann\genann_free(ann)
     releasePending := 0
 ```
 
@@ -363,7 +363,7 @@ genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs
 **Call shape [`genann_init`](../ml.lm2#L286):**
 
 ```lm2
-ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
+ml.genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
 ```
 
 **C implementation:** [genann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-104)
@@ -391,7 +391,7 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 **Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L388):**
 
 ```lm2
-ml\genann\genann_init_sigmoid_lookup(input_ann)
+ml.genann\genann_init_sigmoid_lookup(input_ann)
 ```
 
 **C implementation:** [genann.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-64)
@@ -421,7 +421,7 @@ void genann_randomize ( genann * ann )
 **Call shape [`genann_randomize`](../ml.lm2#L404):**
 
 ```lm2
-ml\genann\genann_randomize(input_ann)
+ml.genann\genann_randomize(input_ann)
 ```
 
 **C implementation:** [genann.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-197)
@@ -453,7 +453,7 @@ genann * genann_read ( FILE * in )
 **Call shape [`genann_read`](../ml.lm2#L379):**
 
 ```lm2
-ml\genann\genann_read(input_in)
+ml.genann\genann_read(input_in)
 ```
 
 <a id="worked-capi_1065de2c0e707572"></a>
@@ -462,7 +462,7 @@ ml\genann\genann_read(input_in)
 Save the address returned by `genann_read` and check it before accessing the data.
 
 ```lm2
-address :@ml\genann\genann ml\genann\genann_read(in)
+address :@ml.genann\genann ml.genann\genann_read(in)
 hasAddress :int (address != 0)
 ```
 
@@ -498,7 +498,7 @@ double const * genann_run ( genann const * ann , double const * inputs )
 **Call shape [`genann_run`](../ml.lm2#L341):**
 
 ```lm2
-ml\genann\genann_run(input_ann input_inputs)
+ml.genann\genann_run(input_ann input_inputs)
 ```
 
 **C implementation:** [genann.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-213)
@@ -531,7 +531,7 @@ void genann_train ( genann const * ann , double const * inputs , double const * 
 **Call shape [`genann_train`](../ml.lm2#L356):**
 
 ```lm2
-ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
+ml.genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
 ```
 
 **C implementation:** [genann.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-291)
@@ -554,7 +554,7 @@ include: "../bindings/extensions/genann.lm2"
 GenannOneLearningStep:
     return: int
     run:
-        network :@ml\genann\genann ml\genann_init(1 0 0 1)
+        network :@ml.genann\genann ml.genann_init(1 0 0 1)
         Standard\assert(network != 0)
         GenannNative\useLinearOutput(network)
         network\weight[0] := 0.0
@@ -562,15 +562,15 @@ GenannOneLearningStep:
         [1]double:
             input := [2.0]
             desired := [4.0]
-        prediction :@double ml\genann_run(network @input[0])
+        prediction :@double ml.genann_run(network @input[0])
         before :double prediction[0]
-        ml\genann_train(network @input[0] @desired[0] 0.1)
-        prediction := ml\genann_run(network @input[0])
+        ml.genann_train(network @input[0] @desired[0] 0.1)
+        prediction := ml.genann_run(network @input[0])
         after :double prediction[0]
         Standard\assert(before = 0.0)
-        Standard\assert(math\fabs(after - 2.0) < 1e-12)
-        Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
-        ml\genann_free(network)
+        Standard\assert(math.fabs(after - 2.0) < 1e-12)
+        Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+        ml.genann_free(network)
         Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
         return: 0
 ```
@@ -601,7 +601,7 @@ void genann_write ( genann const * ann , FILE * out )
 **Call shape [`genann_write`](../ml.lm2#L368):**
 
 ```lm2
-ml\genann\genann_write(input_ann input_out)
+ml.genann\genann_write(input_ann input_out)
 ```
 
 **C implementation:** [genann.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-408)

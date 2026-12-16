@@ -6,7 +6,7 @@ Datasets — the HDF5 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\hdf5`.
+Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `size`, `dst_buf` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 | `idx`, `dsid`, `label`, `dim`, `dimname`, `with_new_ref` | Dimension number, label and scale dataset. These arguments associate a dataset dimension with its descriptive scale. |
 
-- [`document\hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052)
+- [`document.hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052)
 
   -------------------------------------------------------------------------- Define Dimension Scale `dsid` to be associated with dimension `idx` of dataset `did.`
 
@@ -46,7 +46,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -84,7 +84,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066)
+- [`document.hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066)
 
   -------------------------------------------------------------------------- If possible, deletes association of Dimension Scale `dsid` with dimension `idx` of dataset `did.` This deletes the entries in the #DIMENSION_LIST and #REFERENCE_LIST attributes, as defined in `subsec_dim_scales_spec_store` section of the `H5DS_UG`.
 
@@ -105,7 +105,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -140,7 +140,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855)
+- [`document.hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855)
 
   -------------------------------------------------------------------------- Returns the value of the #DIMENSION_LABELS for dimension `idx` of dataset `did`, if set. Up to `size` characters of the name are copied into the buffer `label.` If the label is longer than size, it will be truncated to fit. The parameter size is set to the size of the returned `label.`
 
@@ -154,7 +154,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
+  document.hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
   ```
 
   <details>
@@ -187,7 +187,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350)
+- [`document.hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350)
 
   -------------------------------------------------------------------------- H5DSget_num_scales() determines how many Dimension Scales are attached to dimension `idx` of dataset `did.`
 
@@ -203,7 +203,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
+  document.hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
   ```
 
   <a id="worked-capi_7c70ae63a6457ee4"></a>
@@ -213,11 +213,11 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   ```lm2
   ReadH5DSgetNumScales:
-      did :document\hdf5\hdf5\hid_t
+      did :document.hdf5\hdf5\hid_t
       idx :uint
-      return: document\hdf5\hdf5\H5HL_DLL_int
+      return: document.hdf5\hdf5\H5HL_DLL_int
       run:
-          return: document\hdf5\hdf5\H5DSget_num_scales(did idx)
+          return: document.hdf5\hdf5\H5DSget_num_scales(did idx)
   ```
 
   Calling `run` yields a `H5HL_DLL_int` value that another method of the same input type can receive.
@@ -242,7 +242,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948)
+- [`document.hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948)
 
   -------------------------------------------------------------------------- H5DSget_scale_name() retrieves the name attribute for scale `did.`
 
@@ -256,7 +256,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
+  document.hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
   ```
 
   <details>
@@ -301,7 +301,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083)
+- [`document.hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083)
 
   -------------------------------------------------------------------------- Report if dimension scale `dsid` is currently attached to dimension `idx` of dataset `did.`
 
@@ -320,7 +320,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -351,7 +351,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585)
+- [`document.hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585)
 
   -------------------------------------------------------------------------- H5DSis_scale() determines if `did` is a Dimension Scale, i.e., has class="DIMENSION_SCALE").
 
@@ -364,7 +364,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_scale(input_did)
+  document.hdf5\hdf5\H5DSis_scale(input_did)
   ```
 
   <details>
@@ -387,7 +387,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878)
+- [`document.hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878)
 
   -------------------------------------------------------------------------- H5DSiterate_scales() iterates over the scales attached to dimension `dim` of dataset `did.` For each scale in the list, the `visitor_data` and some additional information, specified below, are passed to the `visitor` function.
 
@@ -397,7 +397,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
+  document.hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
   ```
 
   <details>
@@ -475,7 +475,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759)
+- [`document.hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759)
 
   -------------------------------------------------------------------------- Sets the #DIMENSION_LABELS for dimension `idx` of dataset `did.` If the dimension had a label, the new value replaces the old.
 
@@ -488,7 +488,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
+  document.hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
   ```
 
   <details>
@@ -514,7 +514,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872)
+- [`document.hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872)
 
   -------------------------------------------------------------------------- The dataset `dsid` is converted to a Dimension Scale dataset, as defined above. Creates the CLASS attribute, set to the value "DIMENSION_SCALE" and an empty #REFERENCE_LIST attribute, as described in `subsec_dim_scales_spec_store` section of the `H5DS_UG`.
 
@@ -527,7 +527,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
+  document.hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
   ```
 
   <details>
@@ -568,7 +568,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765)
+- [`document.hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765)
 
   -------------------------------------------------------------------------- H5DSwith_new_ref() takes any object identifier and checks if new references are used for dimension scales. Currently, new references are used when the object's terminal VOL connector is not the native one -- a pass-through connector stacked over the native connector still has a native terminal connector, and so does not count -- or when H5_DIMENSION_SCALES_WITH_NEW_REF is set up via configure option.
 
@@ -581,7 +581,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
+  document.hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
   ```
 
   <details>
@@ -611,7 +611,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146)
+- [`document.hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146)
 
   -------------------------------------------------------------------------- H5Dscatter() retrieves data from the supplied callback op and scatters it to the supplied buffer `dst_buf` in a manner similar to data being written to a dataset.
 
@@ -620,7 +620,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
+  document.hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
   ```
 
   <details>
@@ -654,7 +654,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352)
+- [`document.hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352)
 
   -------------------------------------------------------------------------- H5Dset_extent() sets the current dimensions of the chunked dataset `dset_id` to the sizes specified in size.
 
@@ -667,7 +667,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
+  document.hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
   ```
 
   <details>
@@ -736,7 +736,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462)
+- [`document.hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462)
 
   ------------------------------------------------------------------------- Function: H5Dset_extent_async
 
@@ -747,7 +747,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
+  document.hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
   ```
 
   <details>
@@ -779,7 +779,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `buf`, `size`, `data_size`, `buf_size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 | `offset`, `filters`, `filter_mask`, `addr`, `size`, `chk_idx`, `chunk_bytes`, `nchunks` | Chunk coordinates/index, applied-filter mask and byte size. Axis/extension selects the dimension and amount by which to extend the dataset. |
 
-- [`document\hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154)
+- [`document.hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154)
 
   -------------------------------------------------------------------------- The H5DOappend() routine extends a dataset by `extension` number of elements along a dimension specified by a dimension `axis` and writes `buf` of elements to the dataset. Dimension `axis` is 0-based. Elements’ type is described by `memtype.`
 
@@ -792,7 +792,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
+  document.hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
   ```
 
   <details>
@@ -834,7 +834,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914)
+- [`document.hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914)
 
   -------------------------------------------------------------------------- The H5DOread_chunk() reads a raw data chunk as specified by its logical `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
@@ -847,7 +847,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+  document.hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   <details>
@@ -907,7 +907,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107)
+- [`document.hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107)
 
   -------------------------------------------------------------------------- The H5DOwrite_chunk() writes a raw data chunk as specified by its logical `offset` in a chunked dataset `dset_id` from the application memory buffer `buf` to the dataset in the file. Typically, the data in `buf` is preprocessed in memory by a custom transformation, such as compression. The chunk will bypass the library's internal data transfer pipeline, including filters, and will be written directly to the file.
 
@@ -920,7 +920,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+  document.hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   <details>
@@ -997,7 +997,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471)
+- [`document.hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471)
 
   -------------------------------------------------------------------------- H5Dchunk_iter iterates over all chunks in the dataset, calling the user supplied callback with the details of the chunk and the supplied context `op_data.`
 
@@ -1010,7 +1010,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
+  document.hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
   ```
 
   <details>
@@ -1052,12 +1052,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983)
+- [`document.hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983)
 
   **Call shape [`H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
+  document.hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
   ```
 
   **C implementation:** [H5D.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2177)
@@ -1070,7 +1070,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827)
+- [`document.hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827)
 
   -------------------------------------------------------------------------- H5Dget_chunk_info() retrieves the offset coordinates, offset, filter mask, `filter_mask`, size, `size`, and address addr for the dataset specified by the identifier `dset_id` and the chunk specified by the index `index.` The chunk belongs to a set of chunks in the selection specified by `fspace_id.` If the queried chunk does not exist in the file, the size will be set to 0 and address to #HADDR_UNDEF. The value pointed to by filter_mask will not be modified. `NULL` can be passed in for any `out` parameters.
 
@@ -1079,7 +1079,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
+  document.hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
   ```
 
   <details>
@@ -1120,7 +1120,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266)
+- [`document.hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266)
 
   -------------------------------------------------------------------------- H5Dget_chunk_info_by_coord() retrieves the `filter_mask`, `size`, and `addr` for a chunk in the dataset specified by `dset_id`, using the coordinates specified by `offset.`
 
@@ -1129,7 +1129,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
+  document.hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
   ```
 
   <details>
@@ -1160,7 +1160,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244)
+- [`document.hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244)
 
   -------------------------------------------------------------------------- H5Dget_chunk_storage_size() returns the size in bytes allocated in the file for a raw data chunk as specified by its logical `offset` in the dataset `dset_id.` The size is returned in `chunk_nbytes.` It is the size of the compressed data if the chunk is filtered and the size may be zero if no storage is allocated yet for the dataset.
 
@@ -1169,7 +1169,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
+  document.hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
   ```
 
   <details>
@@ -1189,7 +1189,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977)
+- [`document.hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977)
 
   -------------------------------------------------------------------------- H5Dget_num_chunks() retrieves the number of chunks nchunks in a set of selected elements specified by `fspace_id` for a dataset specified by the identifier `dset_id.` If \p fspace_id is #H5S_ALL, the function will retrieve the total number of chunks stored for the dataset.
 
@@ -1198,7 +1198,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
+  document.hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
   ```
 
   <a id="worked-capi_b4f86ceac6ec246b"></a>
@@ -1207,7 +1207,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   Check the HDF5 status after `H5Dget_num_chunks`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
   failed :int (status < 0)
   ```
 
@@ -1240,7 +1240,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964)
+- [`document.hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964)
 
   -------------------------------------------------------------------------- H5Dopen1() opens an existing dataset for access at the location specified by `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for loc_id then the dataset will be opened at the location where the attribute, dataset, or named datatype is attached. name is a dataset name and is used to identify the dataset in the file.
 
@@ -1256,7 +1256,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen1(input_loc_id input_name)
+  document.hdf5\hdf5\H5Dopen1(input_loc_id input_name)
   ```
 
   <details>
@@ -1291,7 +1291,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828)
+- [`document.hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828)
 
   -------------------------------------------------------------------------- H5Dopen2() opens the existing dataset specified by a location identifier and name, `loc_id` and `name`, respectively.
 
@@ -1306,7 +1306,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
+  document.hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
   ```
 
   <details>
@@ -1342,7 +1342,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154)
+- [`document.hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154)
 
   ------------------------------------------------------------------------- Function: H5Dopen_async
 
@@ -1354,7 +1354,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
+  document.hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
   ```
 
   <details>
@@ -1374,7 +1374,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935)
+- [`document.hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935)
 
   -------------------------------------------------------------------------- H5Dread_chunk1() reads a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
@@ -1385,7 +1385,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+  document.hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   <details>
@@ -1444,7 +1444,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959)
+- [`document.hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959)
 
   -------------------------------------------------------------------------- H5Dread_chunk2() reads a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
@@ -1453,7 +1453,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
+  document.hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
   ```
 
   <details>
@@ -1509,7 +1509,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130)
+- [`document.hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130)
 
   -------------------------------------------------------------------------- H5Dwrite_chunk() writes a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the application memory buffer `buf` to the dataset in the file. Typically, the data in `buf` is preprocessed in memory by a custom transformation, such as compression. The chunk will bypass the library's internal data transfer pipeline, including filters, and will be written directly to the file. Only one chunk can be written with this function.
 
@@ -1522,7 +1522,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+  document.hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   <details>
@@ -1596,7 +1596,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241)
+- [`document.hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241)
 
   ------------------------------------------------------------------------- Function: H5dont_atexit
 
@@ -1610,7 +1610,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241):**
 
   ```lm2
-  document\hdf5\hdf5\H5dont_atexit()
+  document.hdf5\hdf5\H5dont_atexit()
   ```
 
   <details>
@@ -1649,7 +1649,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `operator_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `buf`, `fill`, `fill_type_id`, `buf_type_id`, `size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 
-- [`document\hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387)
+- [`document.hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387)
 
   -------------------------------------------------------------------------- H5Dfill() fills the dataspace selection, `space_id`, in memory with the fill value specified in `fill.` If `fill` is NULL, a fill value of 0 (zero) is used.
 
@@ -1658,7 +1658,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
+  document.hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
   ```
 
   <details>
@@ -1716,7 +1716,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970)
+- [`document.hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970)
 
   -------------------------------------------------------------------------- H5Diterate() iterates over all the data elements in the memory buffer `buf`, executing the callback function op once for each such data element.
 
@@ -1735,7 +1735,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970):**
 
   ```lm2
-  document\hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
+  document.hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
   ```
 
   <details>
@@ -1814,7 +1814,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746)
+- [`document.hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746)
 
   -------------------------------------------------------------------------- H5Dread() reads a dataset, specified by its identifier dset_id, from the file into an application memory buffer \p buf. Data transfer properties are defined by the argument \p dxpl_id. The memory datatype of the (partial) dataset is identified by the identifier `mem_type_id.` The part of the dataset to read is defined by `mem_space_id` and \p file_space_id.
 
@@ -1823,7 +1823,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1934,12 +1934,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834)
+- [`document.hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834)
 
   **Call shape [`H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   **C implementation:** [H5D.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1067)
@@ -1952,7 +1952,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067)
+- [`document.hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067)
 
   -------------------------------------------------------------------------- H5Dread_multi() reads data from `count` datasets, whose identifiers are listed in the `dset_id` array, from the file into multiple application memory buffers listed in the `buf` array.
 
@@ -1961,7 +1961,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1997,12 +1997,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092)
+- [`document.hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092)
 
   **Call shape [`H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   **C implementation:** [H5D.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1139)
@@ -2015,7 +2015,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801)
+- [`document.hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801)
 
   -------------------------------------------------------------------------- H5Dvlen_get_buf_size() determines the number of bytes required to store the VL data from the dataset, using \p space_id for the selection in the dataset on disk and the \p type_id for the memory representation of the VL data in memory. size is returned with the number of bytes required to store the VL data in memory.
 
@@ -2024,7 +2024,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
+  document.hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
   ```
 
   <details>
@@ -2044,7 +2044,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764)
+- [`document.hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764)
 
   -------------------------------------------------------------------------- H5Dvlen_reclaim() reclaims memory buffers created to store VL datatypes.
 
@@ -2059,7 +2059,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
   ```
 
   <a id="worked-capi_311b16c29a2c052b"></a>
@@ -2068,7 +2068,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   Check the HDF5 status after `H5Dvlen_reclaim`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
   failed :int (status < 0)
   ```
 
@@ -2114,7 +2114,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725)
+- [`document.hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725)
 
   -------------------------------------------------------------------------- H5Dwrite() writes a (partial) dataset, specified by its identifier `dset_id`, from the application memory buffer \p buf into the file. Data transfer properties are defined by the argument `dxpl_id.` The memory datatype of the (partial) dataset is identified by the identifier `mem_type_id.` The part of the dataset to write is defined by `mem_space_id` and `file_space_id.`
 
@@ -2127,7 +2127,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -2310,25 +2310,25 @@ A dataset associates values with an element type and dataspace. Reads and writes
   Hdf5Dataset:
       return: int
       run:
-          dimensions :[1]document\hdf5\hdf5\hsize_t [3]
+          dimensions :[1]document.hdf5\hdf5\hsize_t [3]
           [3]int:
               input := [2, 4, 8]
               output
-          file :document\hdf5\hdf5\hid_t document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          file :document.hdf5\hdf5\hid_t document.hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(file >= 0)
-          space :document\hdf5\hdf5\hid_t document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+          space :document.hdf5\hdf5\hid_t document.hdf5\H5Screate_simple(1, @dimensions[0], 0)
           Standard\assert(space >= 0)
-          dataset :document\hdf5\hdf5\hid_t document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          dataset :document.hdf5\hdf5\hid_t document.hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(dataset >= 0)
-          Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
-          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
-          file := document\hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
+          Standard\assert(document.hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
+          Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Sclose(space) >= 0 && document.hdf5\H5Fclose(file) >= 0)
+          file := document.hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(file >= 0)
-          dataset := document\hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
+          dataset := document.hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
           Standard\assert(dataset >= 0)
-          Standard\assert(document\hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
+          Standard\assert(document.hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
           Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
+          Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
           Standard\puts("HDF5 samples: 2, 4, 8")
           return: 0
   ```
@@ -2337,7 +2337,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.lm3&lang=en&ref=main#line-1)
 
-- [`document\hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805)
+- [`document.hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805)
 
   ------------------------------------------------------------------------- Function: H5Dwrite_async
 
@@ -2348,7 +2348,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   <details>
@@ -2368,7 +2368,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043)
+- [`document.hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043)
 
   -------------------------------------------------------------------------- H5Dwrite_multi() writes data to `count` datasets, whose identifiers are listed in the `dset_id` array, from multiple application memory buffers listed in the `buf` array.
 
@@ -2381,7 +2381,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -2424,7 +2424,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127)
+- [`document.hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127)
 
   ------------------------------------------------------------------------- Function: H5Dwrite_multi_async
 
@@ -2435,7 +2435,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   <details>
@@ -2468,7 +2468,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `src_buf`, `dst_buf`, `size`, `dst_buf_size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 
-- [`document\hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656)
+- [`document.hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656)
 
   ------------------------------------------------------------------------- Function: H5Dclose
 
@@ -2479,7 +2479,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose(input_dset_id)
+  document.hdf5\hdf5\H5Dclose(input_dset_id)
   ```
 
   <details>
@@ -2501,7 +2501,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504)
+- [`document.hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504)
 
   ------------------------------------------------------------------------- Function: H5Dclose_async
 
@@ -2512,7 +2512,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+  document.hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   <details>
@@ -2532,7 +2532,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194)
+- [`document.hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194)
 
   -------------------------------------------------------------------------- H5Dcreate1() creates a data set with a name, `name`, in the location specified by the identifier `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for `loc_id` then the dataset will be created at the location where the attribute, dataset, or named datatype is attached.
 
@@ -2554,7 +2554,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
+  document.hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
   ```
 
   <details>
@@ -2632,7 +2632,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289)
+- [`document.hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289)
 
   -------------------------------------------------------------------------- H5Dcreate2() creates a new dataset named `name` at the location specified by `loc_id`, and associates constant and initial persistent properties with that dataset, including the datatype `dtype_id`, the dataspace `space_id`, and other properties as specified by the dataset creation property list `dcpl_id` and the access property list `dapl_id`, respectively. Once created, the dataset is opened for access.
 
@@ -2652,7 +2652,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
+  document.hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
   ```
 
   <details>
@@ -2718,7 +2718,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141)
+- [`document.hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141)
 
   -------------------------------------------------------------------------- loc_id may specify a file, group, dataset, named datatype, or attribute. If an attribute, dataset, or named datatype is specified, then the dataset will be created at the location where the attribute, dataset, or named datatype is attached.
 
@@ -2739,7 +2739,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
+  document.hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
   ```
 
   <details>
@@ -2790,7 +2790,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969)
+- [`document.hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969)
 
   ------------------------------------------------------------------------- Function: H5Dcreate_async
 
@@ -2802,7 +2802,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
+  document.hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
   ```
 
   <details>
@@ -2822,7 +2822,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663)
+- [`document.hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663)
 
   Internal API routines
 
@@ -2833,7 +2833,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ddebug(input_dset_id)
+  document.hdf5\hdf5\H5Ddebug(input_dset_id)
   ```
 
   <details>
@@ -2857,7 +2857,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342)
+- [`document.hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342)
 
   -------------------------------------------------------------------------- H5Dextend() verifies that the dataset is at least of size `size`, extending it if necessary. The length of `size` is the same as that of the dataspace of the dataset being changed.
 
@@ -2872,7 +2872,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dextend(input_dset_id input_size)
+  document.hdf5\hdf5\H5Dextend(input_dset_id input_size)
   ```
 
   <details>
@@ -2921,7 +2921,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671)
+- [`document.hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671)
 
   ------------------------------------------------------------------------- Function: H5Dflush
 
@@ -2932,7 +2932,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dflush(input_dset_id)
+  document.hdf5\hdf5\H5Dflush(input_dset_id)
   ```
 
   <details>
@@ -2952,7 +2952,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679)
+- [`document.hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679)
 
   ------------------------------------------------------------------------- Function: H5Dformat_convert (Internal)
 
@@ -2963,7 +2963,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dformat_convert(input_dset_id)
+  document.hdf5\hdf5\H5Dformat_convert(input_dset_id)
   ```
 
   <details>
@@ -2988,7 +2988,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378)
+- [`document.hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378)
 
   -------------------------------------------------------------------------- H5Dgather() retrieves data from a selection within the supplied buffer src_buf and passes it to the supplied callback function op in a contiguous form.
 
@@ -2997,7 +2997,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
+  document.hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
   ```
 
   <details>
@@ -3052,7 +3052,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608)
+- [`document.hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608)
 
   ------------------------------------------------------------------------- Function: H5Dget_access_plist
 
@@ -3067,7 +3067,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_access_plist(input_dset_id)
+  document.hdf5\hdf5\H5Dget_access_plist(input_dset_id)
   ```
 
   <details>
@@ -3104,7 +3104,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616)
+- [`document.hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616)
 
   ------------------------------------------------------------------------- Function: H5Dget_create_plist
 
@@ -3119,7 +3119,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_create_plist(input_dset_id)
+  document.hdf5\hdf5\H5Dget_create_plist(input_dset_id)
   ```
 
   <details>
@@ -3139,7 +3139,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644)
+- [`document.hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644)
 
   ------------------------------------------------------------------------- Function: H5Dget_offset
 
@@ -3152,7 +3152,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_offset(input_dset_id)
+  document.hdf5\hdf5\H5Dget_offset(input_dset_id)
   ```
 
   <details>
@@ -3172,7 +3172,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624)
+- [`document.hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624)
 
   ------------------------------------------------------------------------- Function: H5Dget_space
 
@@ -3187,7 +3187,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space(input_dset_id)
+  document.hdf5\hdf5\H5Dget_space(input_dset_id)
   ```
 
   <details>
@@ -3207,7 +3207,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525)
+- [`document.hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525)
 
   ------------------------------------------------------------------------- Function: H5Dget_space_async
 
@@ -3222,7 +3222,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+  document.hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   <details>
@@ -3242,7 +3242,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078)
+- [`document.hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078)
 
   -------------------------------------------------------------------------- H5Dget_space_status() determines whether space has been allocated for the dataset `dset_id.`
 
@@ -3251,7 +3251,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
+  document.hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
   ```
 
   <details>
@@ -3286,7 +3286,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702)
+- [`document.hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702)
 
   -------------------------------------------------------------------------- For contiguous datasets, the returned size equals the current allocated size of the raw data. For unfiltered chunked datasets, the returned size is the number of allocated chunks times the chunk size. For filtered chunked datasets, the returned size is the space required to store the filtered data. For example, if a compression filter is in use, H5Dget_storage_size() will return the total space required to store the compressed chunks.
 
@@ -3301,7 +3301,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_storage_size(input_dset_id)
+  document.hdf5\hdf5\H5Dget_storage_size(input_dset_id)
   ```
 
   <a id="worked-capi_08a1add6458fb598"></a>
@@ -3311,10 +3311,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   ```lm2
   ReadH5DgetStorageSize:
-      dset_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hsize_t
+      dset_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hsize_t
       run:
-          return: document\hdf5\hdf5\H5Dget_storage_size(dset_id)
+          return: document.hdf5\hdf5\H5Dget_storage_size(dset_id)
   ```
 
   Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
@@ -3356,7 +3356,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632)
+- [`document.hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632)
 
   ------------------------------------------------------------------------- Function: H5Dget_type
 
@@ -3371,7 +3371,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_type(input_dset_id)
+  document.hdf5\hdf5\H5Dget_type(input_dset_id)
   ```
 
   <details>
@@ -3391,7 +3391,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687)
+- [`document.hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687)
 
   ------------------------------------------------------------------------- Function: H5Drefresh
 
@@ -3402,7 +3402,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
   **Call shape [`H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687):**
 
   ```lm2
-  document\hdf5\hdf5\H5Drefresh(input_dset_id)
+  document.hdf5\hdf5\H5Drefresh(input_dset_id)
   ```
 
   <details>

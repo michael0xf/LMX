@@ -9,12 +9,12 @@
 
 ```lm2
 PixelStorage:
-    decoder :@image\libspng\spng_ctx
+    decoder :@image.libspng\spng_ctx
     byteCount :@size_t
     return: int
     run:
         format :int 1
-        return: image\libspng\spng_decoded_image_size(decoder format byteCount)
+        return: image.libspng\spng_decoded_image_size(decoder format byteCount)
 ```
 
 При успехе функция вернёт 0, а в `byteCount` запишет 4. Размер выходного буфера читают только после проверки кода.
@@ -75,7 +75,7 @@ const char *color_type_str(enum spng_color_type color_type)
 **Форма вызова [`spng_ctx_free`](../image.lm2#L65401):**
 
 ```lm2
-image\libspng\spng_ctx_free(input_ctx)
+image.libspng\spng_ctx_free(input_ctx)
 ```
 
 **Реализация C:** [spng.c:4949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4949)
@@ -125,7 +125,7 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 **Форма вызова [`spng_ctx_new`](../image.lm2#L64703):**
 
 ```lm2
-image\libspng\spng_ctx_new(input_flags)
+image.libspng\spng_ctx_new(input_flags)
 ```
 
 **Реализация C:** [spng.c:4878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4878)
@@ -148,16 +148,16 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsSpngDecode:
     return: int
     run:
-        context :@image\libspng\spng_ctx image\libspng\spng_ctx_new(0)
+        context :@image.libspng\spng_ctx image.libspng\spng_ctx_new(0)
         Standard\assert(context != 0)
-        Standard\assert(image\libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
+        Standard\assert(image.libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
         size :size_t 0
-        Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+        Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
         pixels :[8]uchar
         expected :[]uchar [255 0 0 255 0 255 0 128]
-        Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+        Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
         Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
-        image\libspng\spng_ctx_free(context)
+        image.libspng\spng_ctx_free(context)
         Standard\puts("libspng: 8 RGBA bytes decoded")
         return: 0
 ```
@@ -188,7 +188,7 @@ SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 **Форма вызова [`spng_ctx_new2`](../image.lm2#L65369):**
 
 ```lm2
-image\libspng\spng_ctx_new2(input_alloc input_flags)
+image.libspng\spng_ctx_new2(input_alloc input_flags)
 ```
 
 **Реализация C:** [spng.c:4891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4891)
@@ -218,7 +218,7 @@ SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 **Форма вызова [`spng_decode_chunks`](../image.lm2#L65388):**
 
 ```lm2
-image\libspng\spng_decode_chunks(input_ctx)
+image.libspng\spng_decode_chunks(input_ctx)
 ```
 
 **Реализация C:** [spng.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3608)
@@ -274,7 +274,7 @@ if(ret)
 **Форма вызова [`spng_decode_image`](../image.lm2#L64881):**
 
 ```lm2
-image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
+image.libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
 ```
 
 **Реализация C:** [spng.c:3618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3618)
@@ -326,7 +326,7 @@ if(ret != SPNG_EOI)
 **Форма вызова [`spng_decode_row`](../image.lm2#L64855):**
 
 ```lm2
-image\libspng\spng_decode_row(input_ctx input_out input_len)
+image.libspng\spng_decode_row(input_ctx input_out input_len)
 ```
 
 **Реализация C:** [spng.c:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3551)
@@ -360,7 +360,7 @@ SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
 **Форма вызова [`spng_decode_scanline`](../image.lm2#L64863):**
 
 ```lm2
-image\libspng\spng_decode_scanline(input_ctx input_out input_len)
+image.libspng\spng_decode_scanline(input_ctx input_out input_len)
 ```
 
 **Реализация C:** [spng.c:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3289)
@@ -412,7 +412,7 @@ if(image == NULL) goto error;
 **Форма вызова [`spng_decoded_image_size`](../image.lm2#L64829):**
 
 ```lm2
-image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
+image.libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 ```
 
 **Реализация C:** [spng.c:5360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5360)
@@ -442,7 +442,7 @@ SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 **Форма вызова [`spng_encode_chunks`](../image.lm2#L65393):**
 
 ```lm2
-image\libspng\spng_encode_chunks(input_ctx)
+image.libspng\spng_encode_chunks(input_ctx)
 ```
 
 **Реализация C:** [spng.c:4703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4703)
@@ -498,7 +498,7 @@ if(ret)
 **Форма вызова [`spng_encode_image`](../image.lm2#L64762):**
 
 ```lm2
-image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
+image.libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
 ```
 
 **Реализация C:** [spng.c:4737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4737)
@@ -530,7 +530,7 @@ SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 **Форма вызова [`spng_encode_row`](../image.lm2#L64730):**
 
 ```lm2
-image\libspng\spng_encode_row(input_ctx input_row input_len)
+image.libspng\spng_encode_row(input_ctx input_row input_len)
 ```
 
 **Реализация C:** [spng.c:4694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4694)
@@ -564,7 +564,7 @@ SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , siz
 **Форма вызова [`spng_encode_scanline`](../image.lm2#L64744):**
 
 ```lm2
-image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
+image.libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 ```
 
 **Реализация C:** [spng.c:4685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4685)
@@ -595,7 +595,7 @@ SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 **Форма вызова [`spng_get_bkgd`](../image.lm2#L64946):**
 
 ```lm2
-image\libspng\spng_get_bkgd(input_ctx input_bkgd)
+image.libspng\spng_get_bkgd(input_ctx input_bkgd)
 ```
 
 <a id="worked-capi_6fb9848c8f91d4d8"></a>
@@ -604,7 +604,7 @@ image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 Сверим ответ `spng_get_bkgd` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image\libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
+int: observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -637,7 +637,7 @@ SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 **Форма вызова [`spng_get_chrm`](../image.lm2#L64964):**
 
 ```lm2
-image\libspng\spng_get_chrm(input_ctx input_chrm)
+image.libspng\spng_get_chrm(input_ctx input_chrm)
 ```
 
 **Реализация C:** [spng.c:5403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5403)
@@ -668,7 +668,7 @@ SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 **Форма вызова [`spng_get_chrm_int`](../image.lm2#L64983):**
 
 ```lm2
-image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
+image.libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 ```
 
 **Реализация C:** [spng.c:5419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5419)
@@ -700,7 +700,7 @@ SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size
 **Форма вызова [`spng_get_chunk_limits`](../image.lm2#L64920):**
 
 ```lm2
-image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
+image.libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
 
 **Реализация C:** [spng.c:5171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5171)
@@ -731,7 +731,7 @@ SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 **Форма вызова [`spng_get_exif`](../image.lm2#L65002):**
 
 ```lm2
-image\libspng\spng_get_exif(input_ctx input_exif)
+image.libspng\spng_get_exif(input_ctx input_exif)
 ```
 
 **Реализация C:** [spng.c:5595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5595)
@@ -762,7 +762,7 @@ SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 **Форма вызова [`spng_get_gama`](../image.lm2#L64893):**
 
 ```lm2
-image\libspng\spng_get_gama(input_ctx input_gamma)
+image.libspng\spng_get_gama(input_ctx input_gamma)
 ```
 
 **Реализация C:** [spng.c:5428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5428)
@@ -793,7 +793,7 @@ SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 **Форма вызова [`spng_get_gama_int`](../image.lm2#L65282):**
 
 ```lm2
-image\libspng\spng_get_gama_int(input_ctx input_gama_int)
+image.libspng\spng_get_gama_int(input_ctx input_gama_int)
 ```
 
 **Реализация C:** [spng.c:5438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5438)
@@ -824,7 +824,7 @@ SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 **Форма вызова [`spng_get_hist`](../image.lm2#L65020):**
 
 ```lm2
-image\libspng\spng_get_hist(input_ctx input_hist)
+image.libspng\spng_get_hist(input_ctx input_hist)
 ```
 
 **Реализация C:** [spng.c:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5517)
@@ -855,7 +855,7 @@ SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 **Форма вызова [`spng_get_iccp`](../image.lm2#L65038):**
 
 ```lm2
-image\libspng\spng_get_iccp(input_ctx input_iccp)
+image.libspng\spng_get_iccp(input_ctx input_iccp)
 ```
 
 **Реализация C:** [spng.c:5448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5448)
@@ -906,7 +906,7 @@ if(ret)
 **Форма вызова [`spng_get_ihdr`](../image.lm2#L65056):**
 
 ```lm2
-image\libspng\spng_get_ihdr(input_ctx input_ihdr)
+image.libspng\spng_get_ihdr(input_ctx input_ihdr)
 ```
 
 **Реализация C:** [spng.c:5373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5373)
@@ -938,7 +938,7 @@ SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_
 **Форма вызова [`spng_get_image_limits`](../image.lm2#L65295):**
 
 ```lm2
-image\libspng\spng_get_image_limits(input_ctx input_width input_height)
+image.libspng\spng_get_image_limits(input_ctx input_width input_height)
 ```
 
 **Реализация C:** [spng.c:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5150)
@@ -971,7 +971,7 @@ SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
 **Форма вызова [`spng_get_offs`](../image.lm2#L65075):**
 
 ```lm2
-image\libspng\spng_get_offs(input_ctx input_offs)
+image.libspng\spng_get_offs(input_ctx input_offs)
 ```
 
 **Реализация C:** [spng.c:5586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5586)
@@ -1003,7 +1003,7 @@ SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * 
 **Форма вызова [`spng_get_option`](../image.lm2#L64802):**
 
 ```lm2
-image\libspng\spng_get_option(input_ctx input_option input_value)
+image.libspng\spng_get_option(input_ctx input_option input_value)
 ```
 
 **Реализация C:** [spng.c:5285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5285)
@@ -1034,7 +1034,7 @@ SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 **Форма вызова [`spng_get_phys`](../image.lm2#L65094):**
 
 ```lm2
-image\libspng\spng_get_phys(input_ctx input_phys)
+image.libspng\spng_get_phys(input_ctx input_phys)
 ```
 
 **Реализация C:** [spng.c:5526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5526)
@@ -1085,7 +1085,7 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 **Форма вызова [`spng_get_plte`](../image.lm2#L65112):**
 
 ```lm2
-image\libspng\spng_get_plte(input_ctx input_plte)
+image.libspng\spng_get_plte(input_ctx input_plte)
 ```
 
 **Реализация C:** [spng.c:5385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5385)
@@ -1137,7 +1137,7 @@ if(png_buf == NULL)
 **Форма вызова [`spng_get_png_buffer`](../image.lm2#L64907):**
 
 ```lm2
-image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
+image.libspng\spng_get_png_buffer(input_ctx input_len input_error)
 ```
 
 **Реализация C:** [spng.c:5113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5113)
@@ -1190,7 +1190,7 @@ if(ret != SPNG_EOI)
 **Форма вызова [`spng_get_row_info`](../image.lm2#L65131):**
 
 ```lm2
-image\libspng\spng_get_row_info(input_ctx input_row_info)
+image.libspng\spng_get_row_info(input_ctx input_row_info)
 ```
 
 **Реализация C:** [spng.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4009)
@@ -1221,7 +1221,7 @@ SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 **Форма вызова [`spng_get_sbit`](../image.lm2#L65143):**
 
 ```lm2
-image\libspng\spng_get_sbit(input_ctx input_sbit)
+image.libspng\spng_get_sbit(input_ctx input_sbit)
 ```
 
 **Реализация C:** [spng.c:5457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5457)
@@ -1253,7 +1253,7 @@ SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 **Форма вызова [`spng_get_splt`](../image.lm2#L65163):**
 
 ```lm2
-image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
+image.libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 ```
 
 **Реализация C:** [spng.c:5535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5535)
@@ -1284,7 +1284,7 @@ SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 **Форма вызова [`spng_get_srgb`](../image.lm2#L65307):**
 
 ```lm2
-image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
+image.libspng\spng_get_srgb(input_ctx input_rendering_intent)
 ```
 
 **Реализация C:** [spng.c:5466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5466)
@@ -1336,7 +1336,7 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 **Форма вызова [`spng_get_text`](../image.lm2#L65191):**
 
 ```lm2
-image\libspng\spng_get_text(input_ctx input_text input_n_text)
+image.libspng\spng_get_text(input_ctx input_text input_n_text)
 ```
 
 **Реализация C:** [spng.c:5476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5476)
@@ -1367,7 +1367,7 @@ SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 **Форма вызова [`spng_get_time`](../image.lm2#L65217):**
 
 ```lm2
-image\libspng\spng_get_time(input_ctx input_time)
+image.libspng\spng_get_time(input_ctx input_time)
 ```
 
 **Реализация C:** [spng.c:5556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5556)
@@ -1398,7 +1398,7 @@ SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 **Форма вызова [`spng_get_trns`](../image.lm2#L65235):**
 
 ```lm2
-image\libspng\spng_get_trns(input_ctx input_trns)
+image.libspng\spng_get_trns(input_ctx input_trns)
 ```
 
 **Реализация C:** [spng.c:5394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5394)
@@ -1430,7 +1430,7 @@ SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 **Форма вызова [`spng_get_unknown_chunks`](../image.lm2#L65255):**
 
 ```lm2
-image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
+image.libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
 
 **Реализация C:** [spng.c:5565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5565)
@@ -1461,7 +1461,7 @@ SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 **Форма вызова [`spng_set_bkgd`](../image.lm2#L64952):**
 
 ```lm2
-image\libspng\spng_set_bkgd(input_ctx input_bkgd)
+image.libspng\spng_set_bkgd(input_ctx input_bkgd)
 ```
 
 **Реализация C:** [spng.c:5870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5870)
@@ -1492,7 +1492,7 @@ SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 **Форма вызова [`spng_set_chrm`](../image.lm2#L64970):**
 
 ```lm2
-image\libspng\spng_set_chrm(input_ctx input_chrm)
+image.libspng\spng_set_chrm(input_ctx input_chrm)
 ```
 
 **Реализация C:** [spng.c:5671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5671)
@@ -1523,7 +1523,7 @@ SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 **Форма вызова [`spng_set_chrm_int`](../image.lm2#L64990):**
 
 ```lm2
-image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
+image.libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 ```
 
 **Реализация C:** [spng.c:5696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5696)
@@ -1575,7 +1575,7 @@ ret = spng_get_ihdr(ctx, &ihdr);
 **Форма вызова [`spng_set_chunk_limits`](../image.lm2#L65320):**
 
 ```lm2
-image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
+image.libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
 
 **Реализация C:** [spng.c:5160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5160)
@@ -1627,7 +1627,7 @@ spng_set_chunk_limits(ctx, limit, limit);
 **Форма вызова [`spng_set_crc_action`](../image.lm2#L64815):**
 
 ```lm2
-image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
+image.libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 ```
 
 **Реализация C:** [spng.c:5182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5182)
@@ -1658,7 +1658,7 @@ SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 **Форма вызова [`spng_set_exif`](../image.lm2#L65008):**
 
 ```lm2
-image\libspng\spng_set_exif(input_ctx input_exif)
+image.libspng\spng_set_exif(input_ctx input_exif)
 ```
 
 **Реализация C:** [spng.c:6025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-6025)
@@ -1689,7 +1689,7 @@ SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 **Форма вызова [`spng_set_gama`](../image.lm2#L64774):**
 
 ```lm2
-image\libspng\spng_set_gama(input_ctx input_gamma)
+image.libspng\spng_set_gama(input_ctx input_gamma)
 ```
 
 **Реализация C:** [spng.c:5710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5710)
@@ -1720,7 +1720,7 @@ SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 **Форма вызова [`spng_set_gama_int`](../image.lm2#L65332):**
 
 ```lm2
-image\libspng\spng_set_gama_int(input_ctx input_gamma)
+image.libspng\spng_set_gama_int(input_ctx input_gamma)
 ```
 
 **Реализация C:** [spng.c:5727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5727)
@@ -1751,7 +1751,7 @@ SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 **Форма вызова [`spng_set_hist`](../image.lm2#L65026):**
 
 ```lm2
-image\libspng\spng_set_hist(input_ctx input_hist)
+image.libspng\spng_set_hist(input_ctx input_hist)
 ```
 
 **Реализация C:** [spng.c:5900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5900)
@@ -1782,7 +1782,7 @@ SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 **Форма вызова [`spng_set_iccp`](../image.lm2#L65044):**
 
 ```lm2
-image\libspng\spng_set_iccp(input_ctx input_iccp)
+image.libspng\spng_set_iccp(input_ctx input_iccp)
 ```
 
 **Реализация C:** [spng.c:5742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5742)
@@ -1833,7 +1833,7 @@ ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 **Форма вызова [`spng_set_ihdr`](../image.lm2#L65062):**
 
 ```lm2
-image\libspng\spng_set_ihdr(input_ctx input_ihdr)
+image.libspng\spng_set_ihdr(input_ctx input_ihdr)
 ```
 
 **Реализация C:** [spng.c:5604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5604)
@@ -1865,7 +1865,7 @@ SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t 
 **Форма вызова [`spng_set_image_limits`](../image.lm2#L65345):**
 
 ```lm2
-image\libspng\spng_set_image_limits(input_ctx input_width input_height)
+image.libspng\spng_set_image_limits(input_ctx input_width input_height)
 ```
 
 **Реализация C:** [spng.c:5138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5138)
@@ -1898,7 +1898,7 @@ SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
 **Форма вызова [`spng_set_offs`](../image.lm2#L65082):**
 
 ```lm2
-image\libspng\spng_set_offs(input_ctx input_offs)
+image.libspng\spng_set_offs(input_ctx input_offs)
 ```
 
 **Реализация C:** [spng.c:6011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-6011)
@@ -1950,7 +1950,7 @@ ihdr.color_type = color_type;
 **Форма вызова [`spng_set_option`](../image.lm2#L64788):**
 
 ```lm2
-image\libspng\spng_set_option(input_ctx input_option input_value)
+image.libspng\spng_set_option(input_ctx input_option input_value)
 ```
 
 **Реализация C:** [spng.c:5198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5198)
@@ -1981,7 +1981,7 @@ SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 **Форма вызова [`spng_set_phys`](../image.lm2#L65100):**
 
 ```lm2
-image\libspng\spng_set_phys(input_ctx input_phys)
+image.libspng\spng_set_phys(input_ctx input_phys)
 ```
 
 **Реализация C:** [spng.c:5914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5914)
@@ -2012,7 +2012,7 @@ SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 **Форма вызова [`spng_set_plte`](../image.lm2#L65118):**
 
 ```lm2
-image\libspng\spng_set_plte(input_ctx input_plte)
+image.libspng\spng_set_plte(input_ctx input_plte)
 ```
 
 **Реализация C:** [spng.c:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5621)
@@ -2044,7 +2044,7 @@ SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t si
 **Форма вызова [`spng_set_png_buffer`](../image.lm2#L64717):**
 
 ```lm2
-image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
+image.libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 ```
 
 **Реализация C:** [spng.c:5048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5048)
@@ -2095,7 +2095,7 @@ if(ret)
 **Форма вызова [`spng_set_png_file`](../image.lm2#L64841):**
 
 ```lm2
-image\libspng\spng_set_png_file(input_ctx input_file)
+image.libspng\spng_set_png_file(input_ctx input_file)
 ```
 
 **Реализация C:** [spng.c:5104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5104)
@@ -2127,7 +2127,7 @@ SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void 
 **Форма вызова [`spng_set_png_stream`](../image.lm2#L64934):**
 
 ```lm2
-image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
+image.libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 ```
 
 **Реализация C:** [spng.c:5068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5068)
@@ -2158,7 +2158,7 @@ SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 **Форма вызова [`spng_set_sbit`](../image.lm2#L65149):**
 
 ```lm2
-image\libspng\spng_set_sbit(input_ctx input_sbit)
+image.libspng\spng_set_sbit(input_ctx input_sbit)
 ```
 
 **Реализация C:** [spng.c:5760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5760)
@@ -2190,7 +2190,7 @@ SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 **Форма вызова [`spng_set_splt`](../image.lm2#L65177):**
 
 ```lm2
-image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
+image.libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 ```
 
 **Реализация C:** [spng.c:5928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5928)
@@ -2221,7 +2221,7 @@ SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 **Форма вызова [`spng_set_srgb`](../image.lm2#L65357):**
 
 ```lm2
-image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
+image.libspng\spng_set_srgb(input_ctx input_rendering_intent)
 ```
 
 **Реализация C:** [spng.c:5776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5776)
@@ -2253,7 +2253,7 @@ SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t
 **Форма вызова [`spng_set_text`](../image.lm2#L65205):**
 
 ```lm2
-image\libspng\spng_set_text(input_ctx input_text input_n_text)
+image.libspng\spng_set_text(input_ctx input_text input_n_text)
 ```
 
 **Реализация C:** [spng.c:5790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5790)
@@ -2284,7 +2284,7 @@ SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 **Форма вызова [`spng_set_time`](../image.lm2#L65223):**
 
 ```lm2
-image\libspng\spng_set_time(input_ctx input_time)
+image.libspng\spng_set_time(input_ctx input_time)
 ```
 
 **Реализация C:** [spng.c:5958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5958)
@@ -2315,7 +2315,7 @@ SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 **Форма вызова [`spng_set_trns`](../image.lm2#L65241):**
 
 ```lm2
-image\libspng\spng_set_trns(input_ctx input_trns)
+image.libspng\spng_set_trns(input_ctx input_trns)
 ```
 
 **Реализация C:** [spng.c:5639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5639)
@@ -2347,7 +2347,7 @@ SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 **Форма вызова [`spng_set_unknown_chunks`](../image.lm2#L65269):**
 
 ```lm2
-image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
+image.libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
 
 **Реализация C:** [spng.c:5972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5972)
@@ -2397,7 +2397,7 @@ void *png_buf = NULL;
 **Форма вызова [`spng_strerror`](../image.lm2#L64694):**
 
 ```lm2
-image\libspng\spng_strerror(input_err)
+image.libspng\spng_strerror(input_err)
 ```
 
 <a id="worked-capi_62a2bb3ea6e3219e"></a>
@@ -2406,7 +2406,7 @@ image\libspng\spng_strerror(input_err)
 Сохраним адрес, возвращённый `spng_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char image\libspng\spng_strerror(err)
+const: address :@char image.libspng\spng_strerror(err)
 hasAddress :int (address != 0)
 ```
 
@@ -2437,7 +2437,7 @@ SPNG_API const char * spng_version_string ( void )
 **Форма вызова [`spng_version_string`](../image.lm2#L65378):**
 
 ```lm2
-image\libspng\spng_version_string()
+image.libspng\spng_version_string()
 ```
 
 **Реализация C:** [spng.c:6137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-6137)

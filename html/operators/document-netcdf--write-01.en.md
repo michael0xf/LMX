@@ -6,7 +6,7 @@ Writing variables — the netCDF and PnetCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -30,14 +30,14 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 | `bufcounts`, `datatypes`, `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\ncmpi_bput_varn`](../../docs/core_catalog/bindings/document.lm2#L80458)
+- [`document.netcdf\ncmpi_bput_varn`](../../docs/core_catalog/bindings/document.lm2#L80458)
 
   Begin of nonblocking bput_varn{kind}
 
   **Call shape [`ncmpi_bput_varn`](../../docs/core_catalog/bindings/document.lm2#L80458):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:3401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3401) · [LMX adapter: document.lm2:80434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80434) · [pnetcdf.h.in:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3404) · [LMX adapter: document.lm2:80434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80434)
@@ -48,12 +48,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80379)
+- [`document.netcdf\ncmpi_bput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80379)
 
   **Call shape [`ncmpi_bput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80379):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_double(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_double(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3434) · [LMX adapter: document.lm2:80362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80362) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -64,12 +64,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80844)
+- [`document.netcdf\ncmpi_bput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80844)
 
   **Call shape [`ncmpi_bput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80844):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_float(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_float(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3429) · [LMX adapter: document.lm2:80827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80827) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -80,12 +80,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80576)
+- [`document.netcdf\ncmpi_bput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80576)
 
   **Call shape [`ncmpi_bput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80576):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_int(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_int(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3424) · [LMX adapter: document.lm2:80559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80559) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -96,12 +96,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80686)
+- [`document.netcdf\ncmpi_bput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80686)
 
   **Call shape [`ncmpi_bput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80686):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_long(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_long(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3463) · [LMX adapter: document.lm2:80669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80669) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -112,12 +112,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80808)
+- [`document.netcdf\ncmpi_bput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80808)
 
   **Call shape [`ncmpi_bput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80808):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3439) · [LMX adapter: document.lm2:80791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80791) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -128,12 +128,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80650)
+- [`document.netcdf\ncmpi_bput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80650)
 
   **Call shape [`ncmpi_bput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80650):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_schar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_schar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3414) · [LMX adapter: document.lm2:80633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80633) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -144,12 +144,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80343)
+- [`document.netcdf\ncmpi_bput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80343)
 
   **Call shape [`ncmpi_bput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80343):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_short(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_short(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3419) · [LMX adapter: document.lm2:80326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80326) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -160,12 +160,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80415)
+- [`document.netcdf\ncmpi_bput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80415)
 
   **Call shape [`ncmpi_bput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80415):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_text(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_text(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3409) · [LMX adapter: document.lm2:80398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80398) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -176,14 +176,14 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80613)
+- [`document.netcdf\ncmpi_bput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80613)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_bput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80613):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3445) · [LMX adapter: document.lm2:80595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80595) · [pnetcdf.h.in:3448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3448) · [LMX adapter: document.lm2:80595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80595)
@@ -194,12 +194,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80744)
+- [`document.netcdf\ncmpi_bput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80744)
 
   **Call shape [`ncmpi_bput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80744):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_uint(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_uint(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3458) · [LMX adapter: document.lm2:80727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80727) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -210,12 +210,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81295)
+- [`document.netcdf\ncmpi_bput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81295)
 
   **Call shape [`ncmpi_bput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81295):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3468) · [LMX adapter: document.lm2:81278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81278) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -226,12 +226,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80540)
+- [`document.netcdf\ncmpi_bput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80540)
 
   **Call shape [`ncmpi_bput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80540):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3453) · [LMX adapter: document.lm2:80523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80523) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -242,14 +242,14 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn`](../../docs/core_catalog/bindings/document.lm2#L80477)
+- [`document.netcdf\ncmpi_iput_varn`](../../docs/core_catalog/bindings/document.lm2#L80477)
 
   Begin of nonblocking {iput,iget}_varn{kind}
 
   **Call shape [`ncmpi_iput_varn`](../../docs/core_catalog/bindings/document.lm2#L80477):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:3255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3255) · [LMX adapter: document.lm2:80434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80434) · [pnetcdf.h.in:3258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3258) · [LMX adapter: document.lm2:80434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80434)
@@ -260,12 +260,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80393)
+- [`document.netcdf\ncmpi_iput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80393)
 
   **Call shape [`ncmpi_iput_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80393):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_double(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_double(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3293) · [LMX adapter: document.lm2:80362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80362) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -276,12 +276,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80858)
+- [`document.netcdf\ncmpi_iput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80858)
 
   **Call shape [`ncmpi_iput_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80858):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_float(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_float(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3288) · [LMX adapter: document.lm2:80827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80827) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -292,12 +292,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80590)
+- [`document.netcdf\ncmpi_iput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80590)
 
   **Call shape [`ncmpi_iput_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80590):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_int(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_int(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3283) · [LMX adapter: document.lm2:80559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80559) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -308,12 +308,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80700)
+- [`document.netcdf\ncmpi_iput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80700)
 
   **Call shape [`ncmpi_iput_varn_long`](../../docs/core_catalog/bindings/document.lm2#L80700):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_long(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_long(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3322) · [LMX adapter: document.lm2:80669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80669) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -324,12 +324,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80822)
+- [`document.netcdf\ncmpi_iput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80822)
 
   **Call shape [`ncmpi_iput_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80822):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3298) · [LMX adapter: document.lm2:80791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80791) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -340,12 +340,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80664)
+- [`document.netcdf\ncmpi_iput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80664)
 
   **Call shape [`ncmpi_iput_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L80664):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_schar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_schar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3273) · [LMX adapter: document.lm2:80633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80633) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -356,12 +356,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80357)
+- [`document.netcdf\ncmpi_iput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80357)
 
   **Call shape [`ncmpi_iput_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80357):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_short(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_short(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3278) · [LMX adapter: document.lm2:80326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80326) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -372,12 +372,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80429)
+- [`document.netcdf\ncmpi_iput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80429)
 
   **Call shape [`ncmpi_iput_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80429):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_text(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_text(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3268) · [LMX adapter: document.lm2:80398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80398) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -388,14 +388,14 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80628)
+- [`document.netcdf\ncmpi_iput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80628)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80628):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3304) · [LMX adapter: document.lm2:80595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80595) · [pnetcdf.h.in:3307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3307) · [LMX adapter: document.lm2:80595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80595)
@@ -406,12 +406,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80758)
+- [`document.netcdf\ncmpi_iput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80758)
 
   **Call shape [`ncmpi_iput_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80758):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_uint(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_uint(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3317) · [LMX adapter: document.lm2:80727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80727) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -422,12 +422,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81309)
+- [`document.netcdf\ncmpi_iput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81309)
 
   **Call shape [`ncmpi_iput_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81309):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3327) · [LMX adapter: document.lm2:81278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81278) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -438,12 +438,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80554)
+- [`document.netcdf\ncmpi_iput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80554)
 
   **Call shape [`ncmpi_iput_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80554):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3312) · [LMX adapter: document.lm2:80523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80523) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -454,14 +454,14 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var`](../../docs/core_catalog/bindings/document.lm2#L93582)
+- [`document.netcdf\ncmpi_mput_var`](../../docs/core_catalog/bindings/document.lm2#L93582)
 
   skip all mput/mget APIs as Fortran cannot handle array of buffers
 
   **Call shape [`ncmpi_mput_var`](../../docs/core_catalog/bindings/document.lm2#L93582):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var(input_ncid input_num input_varids input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_var(input_ncid input_num input_varids input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3479) · [LMX adapter: document.lm2:93563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93563) · [pnetcdf.h.in:3482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3482) · [LMX adapter: document.lm2:93563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93563)
@@ -472,12 +472,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1`](../../docs/core_catalog/bindings/document.lm2#L93132)
+- [`document.netcdf\ncmpi_mput_var1`](../../docs/core_catalog/bindings/document.lm2#L93132)
 
   **Call shape [`ncmpi_mput_var1`](../../docs/core_catalog/bindings/document.lm2#L93132):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1(input_ncid input_num input_varids input_starts input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_var1(input_ncid input_num input_varids input_starts input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3553) · [LMX adapter: document.lm2:93111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93111) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -488,12 +488,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_all`](../../docs/core_catalog/bindings/document.lm2#L93148)
+- [`document.netcdf\ncmpi_mput_var1_all`](../../docs/core_catalog/bindings/document.lm2#L93148)
 
   **Call shape [`ncmpi_mput_var1_all`](../../docs/core_catalog/bindings/document.lm2#L93148):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_all(input_ncid input_num input_varids input_starts input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_all(input_ncid input_num input_varids input_starts input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3557) · [LMX adapter: document.lm2:93111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93111) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -504,12 +504,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89144)
+- [`document.netcdf\ncmpi_mput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89144)
 
   **Call shape [`ncmpi_mput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89144):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_double(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_double(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3625) · [LMX adapter: document.lm2:89129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89129) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -520,12 +520,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L89156)
+- [`document.netcdf\ncmpi_mput_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L89156)
 
   **Call shape [`ncmpi_mput_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L89156):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_double_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_double_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3628) · [LMX adapter: document.lm2:89129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89129) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -536,12 +536,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L89208)
+- [`document.netcdf\ncmpi_mput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L89208)
 
   **Call shape [`ncmpi_mput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L89208):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_float(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_float(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3618) · [LMX adapter: document.lm2:89193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89193) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -552,12 +552,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L89220)
+- [`document.netcdf\ncmpi_mput_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L89220)
 
   **Call shape [`ncmpi_mput_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L89220):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_float_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_float_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3621) · [LMX adapter: document.lm2:89193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89193) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -568,12 +568,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L89272)
+- [`document.netcdf\ncmpi_mput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L89272)
 
   **Call shape [`ncmpi_mput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L89272):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_int(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_int(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3597) · [LMX adapter: document.lm2:89257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89257) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -584,12 +584,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L89284)
+- [`document.netcdf\ncmpi_mput_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L89284)
 
   **Call shape [`ncmpi_mput_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L89284):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_int_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_int_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3600) · [LMX adapter: document.lm2:89257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89257) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -600,12 +600,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L89336)
+- [`document.netcdf\ncmpi_mput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L89336)
 
   **Call shape [`ncmpi_mput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L89336):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_long(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_long(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3611) · [LMX adapter: document.lm2:89321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89321) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -616,12 +616,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L89348)
+- [`document.netcdf\ncmpi_mput_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L89348)
 
   **Call shape [`ncmpi_mput_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L89348):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_long_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_long_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3614) · [LMX adapter: document.lm2:89321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89321) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -632,12 +632,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L89401)
+- [`document.netcdf\ncmpi_mput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L89401)
 
   **Call shape [`ncmpi_mput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L89401):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_longlong(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_longlong(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3632) · [LMX adapter: document.lm2:89385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89385) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -648,12 +648,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89414)
+- [`document.netcdf\ncmpi_mput_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89414)
 
   **Call shape [`ncmpi_mput_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89414):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_longlong_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_longlong_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3635) · [LMX adapter: document.lm2:89385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89385) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -664,12 +664,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L92715)
+- [`document.netcdf\ncmpi_mput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L92715)
 
   **Call shape [`ncmpi_mput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L92715):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_schar(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_schar(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3569) · [LMX adapter: document.lm2:92699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92699) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -680,12 +680,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92728)
+- [`document.netcdf\ncmpi_mput_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92728)
 
   **Call shape [`ncmpi_mput_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92728):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_schar_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_schar_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3572) · [LMX adapter: document.lm2:92699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92699) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -696,12 +696,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L92780)
+- [`document.netcdf\ncmpi_mput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L92780)
 
   **Call shape [`ncmpi_mput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L92780):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_short(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_short(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3583) · [LMX adapter: document.lm2:92765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92765) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -712,12 +712,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L92792)
+- [`document.netcdf\ncmpi_mput_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L92792)
 
   **Call shape [`ncmpi_mput_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L92792):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_short_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_short_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3586) · [LMX adapter: document.lm2:92765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92765) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -728,12 +728,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L89080)
+- [`document.netcdf\ncmpi_mput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L89080)
 
   **Call shape [`ncmpi_mput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L89080):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_text(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_text(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3562) · [LMX adapter: document.lm2:89065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89065) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -744,12 +744,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L89092)
+- [`document.netcdf\ncmpi_mput_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L89092)
 
   **Call shape [`ncmpi_mput_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L89092):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_text_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_text_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3565) · [LMX adapter: document.lm2:89065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89065) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -760,12 +760,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L92847)
+- [`document.netcdf\ncmpi_mput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L92847)
 
   **Call shape [`ncmpi_mput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L92847):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_uchar(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_uchar(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3576) · [LMX adapter: document.lm2:92831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92831) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -776,12 +776,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L92860)
+- [`document.netcdf\ncmpi_mput_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L92860)
 
   **Call shape [`ncmpi_mput_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L92860):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_uchar_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_uchar_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3579) · [LMX adapter: document.lm2:92831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92831) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -792,12 +792,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L92915)
+- [`document.netcdf\ncmpi_mput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L92915)
 
   **Call shape [`ncmpi_mput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L92915):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_uint(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_uint(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3604) · [LMX adapter: document.lm2:92899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92899) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -808,12 +808,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92928)
+- [`document.netcdf\ncmpi_mput_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92928)
 
   **Call shape [`ncmpi_mput_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92928):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_uint_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_uint_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3607) · [LMX adapter: document.lm2:92899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92899) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -824,12 +824,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L92983)
+- [`document.netcdf\ncmpi_mput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L92983)
 
   **Call shape [`ncmpi_mput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L92983):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_ulonglong(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_ulonglong(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3639) · [LMX adapter: document.lm2:92967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92967) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -840,12 +840,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L92996)
+- [`document.netcdf\ncmpi_mput_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L92996)
 
   **Call shape [`ncmpi_mput_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L92996):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_ulonglong_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_ulonglong_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3642) · [LMX adapter: document.lm2:92967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92967) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -856,12 +856,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L93051)
+- [`document.netcdf\ncmpi_mput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L93051)
 
   **Call shape [`ncmpi_mput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L93051):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_ushort(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_ushort(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3590) · [LMX adapter: document.lm2:93035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93035) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -872,12 +872,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93064)
+- [`document.netcdf\ncmpi_mput_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93064)
 
   **Call shape [`ncmpi_mput_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93064):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var1_ushort_all(input_ncid input_num input_varids input_starts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var1_ushort_all(input_ncid input_num input_varids input_starts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3593) · [LMX adapter: document.lm2:93035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93035) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -888,12 +888,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_all`](../../docs/core_catalog/bindings/document.lm2#L93596)
+- [`document.netcdf\ncmpi_mput_var_all`](../../docs/core_catalog/bindings/document.lm2#L93596)
 
   **Call shape [`ncmpi_mput_var_all`](../../docs/core_catalog/bindings/document.lm2#L93596):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_all(input_ncid input_num input_varids input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_var_all(input_ncid input_num input_varids input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3486) · [LMX adapter: document.lm2:93563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93563) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -904,12 +904,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_double`](../../docs/core_catalog/bindings/document.lm2#L88785)
+- [`document.netcdf\ncmpi_mput_var_double`](../../docs/core_catalog/bindings/document.lm2#L88785)
 
   **Call shape [`ncmpi_mput_var_double`](../../docs/core_catalog/bindings/document.lm2#L88785):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_double(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_double(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3536) · [LMX adapter: document.lm2:88773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88773) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -920,12 +920,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88795)
+- [`document.netcdf\ncmpi_mput_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88795)
 
   **Call shape [`ncmpi_mput_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88795):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_double_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_double_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3538) · [LMX adapter: document.lm2:88773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88773) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -936,12 +936,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_float`](../../docs/core_catalog/bindings/document.lm2#L88839)
+- [`document.netcdf\ncmpi_mput_var_float`](../../docs/core_catalog/bindings/document.lm2#L88839)
 
   **Call shape [`ncmpi_mput_var_float`](../../docs/core_catalog/bindings/document.lm2#L88839):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_float(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_float(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3531) · [LMX adapter: document.lm2:88827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88827) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -952,12 +952,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88849)
+- [`document.netcdf\ncmpi_mput_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88849)
 
   **Call shape [`ncmpi_mput_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88849):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_float_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_float_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3533) · [LMX adapter: document.lm2:88827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88827) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -968,12 +968,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_int`](../../docs/core_catalog/bindings/document.lm2#L88893)
+- [`document.netcdf\ncmpi_mput_var_int`](../../docs/core_catalog/bindings/document.lm2#L88893)
 
   **Call shape [`ncmpi_mput_var_int`](../../docs/core_catalog/bindings/document.lm2#L88893):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_int(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_int(input_ncid input_num input_varids input_buf)
   ```
 
   <a id="worked-capi_a9191ae210bf2798"></a>
@@ -983,7 +983,7 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
+      status := document.netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
       succeeded := status = 0
   ```
 
@@ -997,12 +997,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88903)
+- [`document.netcdf\ncmpi_mput_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88903)
 
   **Call shape [`ncmpi_mput_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88903):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_int_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_int_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3518) · [LMX adapter: document.lm2:88881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88881) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1013,12 +1013,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_long`](../../docs/core_catalog/bindings/document.lm2#L88947)
+- [`document.netcdf\ncmpi_mput_var_long`](../../docs/core_catalog/bindings/document.lm2#L88947)
 
   **Call shape [`ncmpi_mput_var_long`](../../docs/core_catalog/bindings/document.lm2#L88947):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_long(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_long(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3526) · [LMX adapter: document.lm2:88935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88935) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1029,12 +1029,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L88957)
+- [`document.netcdf\ncmpi_mput_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L88957)
 
   **Call shape [`ncmpi_mput_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L88957):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_long_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_long_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3528) · [LMX adapter: document.lm2:88935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88935) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1045,12 +1045,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L89002)
+- [`document.netcdf\ncmpi_mput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L89002)
 
   **Call shape [`ncmpi_mput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L89002):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_longlong(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_longlong(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3541) · [LMX adapter: document.lm2:88989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88989) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1061,12 +1061,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89013)
+- [`document.netcdf\ncmpi_mput_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89013)
 
   **Call shape [`ncmpi_mput_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89013):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_longlong_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_longlong_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3543) · [LMX adapter: document.lm2:88989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88989) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1077,12 +1077,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93224)
+- [`document.netcdf\ncmpi_mput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93224)
 
   **Call shape [`ncmpi_mput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93224):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_schar(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_schar(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3495) · [LMX adapter: document.lm2:93211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93211) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1093,12 +1093,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93235)
+- [`document.netcdf\ncmpi_mput_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93235)
 
   **Call shape [`ncmpi_mput_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93235):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_schar_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_schar_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3497) · [LMX adapter: document.lm2:93211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93211) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1109,12 +1109,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_short`](../../docs/core_catalog/bindings/document.lm2#L93279)
+- [`document.netcdf\ncmpi_mput_var_short`](../../docs/core_catalog/bindings/document.lm2#L93279)
 
   **Call shape [`ncmpi_mput_var_short`](../../docs/core_catalog/bindings/document.lm2#L93279):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_short(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_short(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3505) · [LMX adapter: document.lm2:93267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93267) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1125,12 +1125,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93289)
+- [`document.netcdf\ncmpi_mput_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93289)
 
   **Call shape [`ncmpi_mput_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93289):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_short_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_short_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3507) · [LMX adapter: document.lm2:93267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93267) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1141,12 +1141,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_text`](../../docs/core_catalog/bindings/document.lm2#L88731)
+- [`document.netcdf\ncmpi_mput_var_text`](../../docs/core_catalog/bindings/document.lm2#L88731)
 
   **Call shape [`ncmpi_mput_var_text`](../../docs/core_catalog/bindings/document.lm2#L88731):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_text(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_text(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3490) · [LMX adapter: document.lm2:88719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88719) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1157,12 +1157,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L88741)
+- [`document.netcdf\ncmpi_mput_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L88741)
 
   **Call shape [`ncmpi_mput_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L88741):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_text_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_text_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3492) · [LMX adapter: document.lm2:88719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88719) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1173,12 +1173,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93336)
+- [`document.netcdf\ncmpi_mput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93336)
 
   **Call shape [`ncmpi_mput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93336):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_uchar(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_uchar(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3500) · [LMX adapter: document.lm2:93323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93323) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1189,12 +1189,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93347)
+- [`document.netcdf\ncmpi_mput_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93347)
 
   **Call shape [`ncmpi_mput_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93347):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_uchar_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_uchar_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3502) · [LMX adapter: document.lm2:93323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93323) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1205,12 +1205,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93394)
+- [`document.netcdf\ncmpi_mput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93394)
 
   **Call shape [`ncmpi_mput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93394):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_uint(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_uint(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3521) · [LMX adapter: document.lm2:93381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93381) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1221,12 +1221,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93405)
+- [`document.netcdf\ncmpi_mput_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93405)
 
   **Call shape [`ncmpi_mput_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93405):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_uint_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_uint_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3523) · [LMX adapter: document.lm2:93381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93381) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1237,12 +1237,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93452)
+- [`document.netcdf\ncmpi_mput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93452)
 
   **Call shape [`ncmpi_mput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93452):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_ulonglong(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_ulonglong(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3546) · [LMX adapter: document.lm2:93439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93439) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1253,12 +1253,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93463)
+- [`document.netcdf\ncmpi_mput_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93463)
 
   **Call shape [`ncmpi_mput_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93463):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_ulonglong_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_ulonglong_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3549) · [LMX adapter: document.lm2:93439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93439) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1269,12 +1269,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93510)
+- [`document.netcdf\ncmpi_mput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93510)
 
   **Call shape [`ncmpi_mput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93510):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_ushort(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_ushort(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3510) · [LMX adapter: document.lm2:93497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93497) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1285,12 +1285,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93521)
+- [`document.netcdf\ncmpi_mput_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93521)
 
   **Call shape [`ncmpi_mput_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93521):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_var_ushort_all(input_ncid input_num input_varids input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_var_ushort_all(input_ncid input_num input_varids input_buf)
   ```
 
   Source: [pnetcdf.h.in:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3512) · [LMX adapter: document.lm2:93497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-93497) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1301,12 +1301,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara`](../../docs/core_catalog/bindings/document.lm2#L92062)
+- [`document.netcdf\ncmpi_mput_vara`](../../docs/core_catalog/bindings/document.lm2#L92062)
 
   **Call shape [`ncmpi_mput_vara`](../../docs/core_catalog/bindings/document.lm2#L92062):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara(input_ncid input_num input_varids input_starts input_counts input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_vara(input_ncid input_num input_varids input_starts input_counts input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3647) · [LMX adapter: document.lm2:92039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92039) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1317,12 +1317,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_all`](../../docs/core_catalog/bindings/document.lm2#L92080)
+- [`document.netcdf\ncmpi_mput_vara_all`](../../docs/core_catalog/bindings/document.lm2#L92080)
 
   **Call shape [`ncmpi_mput_vara_all`](../../docs/core_catalog/bindings/document.lm2#L92080):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_all(input_ncid input_num input_varids input_starts input_counts input_buf input_bufcounts input_datatypes)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_all(input_ncid input_num input_varids input_starts input_counts input_buf input_bufcounts input_datatypes)
   ```
 
   Source: [pnetcdf.h.in:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3651) · [LMX adapter: document.lm2:92039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-92039) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1333,12 +1333,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L90648)
+- [`document.netcdf\ncmpi_mput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L90648)
 
   **Call shape [`ncmpi_mput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L90648):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_double(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_double(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3737) · [LMX adapter: document.lm2:90631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90631) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1349,12 +1349,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L90662)
+- [`document.netcdf\ncmpi_mput_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L90662)
 
   **Call shape [`ncmpi_mput_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L90662):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_double_all(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_double_all(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3741) · [LMX adapter: document.lm2:90631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90631) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1365,12 +1365,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89666)
+- [`document.netcdf\ncmpi_mput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89666)
 
   **Call shape [`ncmpi_mput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89666):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_float(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_float(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3728) · [LMX adapter: document.lm2:89649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89649) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1381,12 +1381,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L89680)
+- [`document.netcdf\ncmpi_mput_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L89680)
 
   **Call shape [`ncmpi_mput_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L89680):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_float_all(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_float_all(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3732) · [LMX adapter: document.lm2:89649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89649) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1397,12 +1397,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L90684)
+- [`document.netcdf\ncmpi_mput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L90684)
 
   **Call shape [`ncmpi_mput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L90684):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_int(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_int(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3701) · [LMX adapter: document.lm2:90667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90667) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1413,12 +1413,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L90698)
+- [`document.netcdf\ncmpi_mput_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L90698)
 
   **Call shape [`ncmpi_mput_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L90698):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_int_all(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_int_all(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3705) · [LMX adapter: document.lm2:90667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90667) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1429,12 +1429,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L91926)
+- [`document.netcdf\ncmpi_mput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L91926)
 
   **Call shape [`ncmpi_mput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L91926):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_long(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_long(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3719) · [LMX adapter: document.lm2:91909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-91909) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1445,12 +1445,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L91940)
+- [`document.netcdf\ncmpi_mput_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L91940)
 
   **Call shape [`ncmpi_mput_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L91940):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_long_all(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_long_all(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3723) · [LMX adapter: document.lm2:91909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-91909) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1461,12 +1461,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89881)
+- [`document.netcdf\ncmpi_mput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89881)
 
   **Call shape [`ncmpi_mput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89881):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_longlong(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_longlong(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3746) · [LMX adapter: document.lm2:89863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89863) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1477,12 +1477,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89896)
+- [`document.netcdf\ncmpi_mput_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89896)
 
   **Call shape [`ncmpi_mput_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89896):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_longlong_all(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_longlong_all(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3750) · [LMX adapter: document.lm2:89863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-89863) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1493,12 +1493,12 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_mput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L90043)
+- [`document.netcdf\ncmpi_mput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L90043)
 
   **Call shape [`ncmpi_mput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L90043):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_mput_vara_schar(input_ncid input_num input_varids input_starts input_counts input_buf)
+  document.netcdf\pnetcdf\ncmpi_mput_vara_schar(input_ncid input_num input_varids input_starts input_counts input_buf)
   ```
 
   Source: [pnetcdf.h.in:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3665) · [LMX adapter: document.lm2:90025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90025) · [var_getput.m4:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L614)
@@ -1521,14 +1521,14 @@ The index contains one coordinate for each variable dimension.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\nc_put_var1`](../../docs/core_catalog/bindings/document.lm2#L74336)
+- [`document.netcdf\nc_put_var1`](../../docs/core_catalog/bindings/document.lm2#L74336)
 
   Write one value.
 
   **Call shape [`nc_put_var1`](../../docs/core_catalog/bindings/document.lm2#L74336):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
   ```
 
   <a id="worked-capi_0e65af8e3e8bb5d8"></a>
@@ -1538,7 +1538,7 @@ The index contains one coordinate for each variable dimension.
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+      status := document.netcdf\netcdf\nc_put_var1(ncid varid indexp op)
       succeeded := status = 0
   ```
 
@@ -1554,12 +1554,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_double`](../../docs/core_catalog/bindings/document.lm2#L72194)
+- [`document.netcdf\nc_put_var1_double`](../../docs/core_catalog/bindings/document.lm2#L72194)
 
   **Call shape [`nc_put_var1_double`](../../docs/core_catalog/bindings/document.lm2#L72194):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-831)
@@ -1572,12 +1572,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_float`](../../docs/core_catalog/bindings/document.lm2#L72210)
+- [`document.netcdf\nc_put_var1_float`](../../docs/core_catalog/bindings/document.lm2#L72210)
 
   **Call shape [`nc_put_var1_float`](../../docs/core_catalog/bindings/document.lm2#L72210):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-825)
@@ -1590,12 +1590,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_int`](../../docs/core_catalog/bindings/document.lm2#L72226)
+- [`document.netcdf\nc_put_var1_int`](../../docs/core_catalog/bindings/document.lm2#L72226)
 
   **Call shape [`nc_put_var1_int`](../../docs/core_catalog/bindings/document.lm2#L72226):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-813)
@@ -1608,12 +1608,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_long`](../../docs/core_catalog/bindings/document.lm2#L72242)
+- [`document.netcdf\nc_put_var1_long`](../../docs/core_catalog/bindings/document.lm2#L72242)
 
   **Call shape [`nc_put_var1_long`](../../docs/core_catalog/bindings/document.lm2#L72242):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-819)
@@ -1626,12 +1626,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L72258)
+- [`document.netcdf\nc_put_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L72258)
 
   **Call shape [`nc_put_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L72258):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-855)
@@ -1644,12 +1644,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L72274)
+- [`document.netcdf\nc_put_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L72274)
 
   **Call shape [`nc_put_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L72274):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-795)
@@ -1662,12 +1662,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_short`](../../docs/core_catalog/bindings/document.lm2#L72290)
+- [`document.netcdf\nc_put_var1_short`](../../docs/core_catalog/bindings/document.lm2#L72290)
 
   **Call shape [`nc_put_var1_short`](../../docs/core_catalog/bindings/document.lm2#L72290):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-807)
@@ -1680,12 +1680,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_string`](../../docs/core_catalog/bindings/document.lm2#L72178)
+- [`document.netcdf\nc_put_var1_string`](../../docs/core_catalog/bindings/document.lm2#L72178)
 
   **Call shape [`nc_put_var1_string`](../../docs/core_catalog/bindings/document.lm2#L72178):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-867)
@@ -1698,14 +1698,14 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_text`](../../docs/core_catalog/bindings/document.lm2#L72162)
+- [`document.netcdf\nc_put_var1_text`](../../docs/core_catalog/bindings/document.lm2#L72162)
 
   Begin {put,get}_var1
 
   **Call shape [`nc_put_var1_text`](../../docs/core_catalog/bindings/document.lm2#L72162):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-789)
@@ -1718,12 +1718,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74258)
+- [`document.netcdf\nc_put_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74258)
 
   **Call shape [`nc_put_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74258):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-837)
@@ -1736,12 +1736,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74268)
+- [`document.netcdf\nc_put_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74268)
 
   **Call shape [`nc_put_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74268):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-801)
@@ -1754,12 +1754,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74285)
+- [`document.netcdf\nc_put_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74285)
 
   **Call shape [`nc_put_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74285):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-849)
@@ -1772,12 +1772,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74302)
+- [`document.netcdf\nc_put_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74302)
 
   **Call shape [`nc_put_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74302):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-861)
@@ -1790,12 +1790,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74319)
+- [`document.netcdf\nc_put_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74319)
 
   **Call shape [`nc_put_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74319):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
+  document.netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
   ```
 
   **C implementation:** [dvarput.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-843)
@@ -1808,12 +1808,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1`](../../docs/core_catalog/bindings/document.lm2#L82861)
+- [`document.netcdf\ncmpi_bput_var1`](../../docs/core_catalog/bindings/document.lm2#L82861)
 
   **Call shape [`ncmpi_bput_var1`](../../docs/core_catalog/bindings/document.lm2#L82861):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1(input_ncid input_varid input_start input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1(input_ncid input_varid input_start input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2437) · [LMX adapter: document.lm2:82841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82841) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -1824,12 +1824,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82237)
+- [`document.netcdf\ncmpi_bput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82237)
 
   **Call shape [`ncmpi_bput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82237):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_double(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_double(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2461) · [LMX adapter: document.lm2:82223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82223) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1840,12 +1840,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82292)
+- [`document.netcdf\ncmpi_bput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82292)
 
   **Call shape [`ncmpi_bput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82292):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_float(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_float(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2457) · [LMX adapter: document.lm2:82278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82278) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1856,12 +1856,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82347)
+- [`document.netcdf\ncmpi_bput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82347)
 
   **Call shape [`ncmpi_bput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82347):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_int(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_int(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2453) · [LMX adapter: document.lm2:82333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82333) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1872,12 +1872,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82402)
+- [`document.netcdf\ncmpi_bput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82402)
 
   **Call shape [`ncmpi_bput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82402):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_long(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_long(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Source: [pnetcdf.h.in:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2524) · [LMX adapter: document.lm2:82388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82388) · [pnetcdf.m4:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L891)
@@ -1888,12 +1888,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82457)
+- [`document.netcdf\ncmpi_bput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82457)
 
   **Call shape [`ncmpi_bput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82457):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_longlong(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_longlong(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2465) · [LMX adapter: document.lm2:82443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82443) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1904,12 +1904,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82512)
+- [`document.netcdf\ncmpi_bput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82512)
 
   **Call shape [`ncmpi_bput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82512):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_schar(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_schar(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2445) · [LMX adapter: document.lm2:82498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82498) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1920,12 +1920,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82567)
+- [`document.netcdf\ncmpi_bput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82567)
 
   **Call shape [`ncmpi_bput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82567):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_short(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_short(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2449) · [LMX adapter: document.lm2:82553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82553) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1936,12 +1936,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82182)
+- [`document.netcdf\ncmpi_bput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82182)
 
   **Call shape [`ncmpi_bput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82182):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_text(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_text(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2441) · [LMX adapter: document.lm2:82168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82168) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1952,12 +1952,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82623)
+- [`document.netcdf\ncmpi_bput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82623)
 
   **Call shape [`ncmpi_bput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82623):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_uchar(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_uchar(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2512) · [LMX adapter: document.lm2:82609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82609) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1968,12 +1968,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82679)
+- [`document.netcdf\ncmpi_bput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82679)
 
   **Call shape [`ncmpi_bput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82679):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_uint(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_uint(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2520) · [LMX adapter: document.lm2:82665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82665) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -1984,12 +1984,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82734)
+- [`document.netcdf\ncmpi_bput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82734)
 
   **Call shape [`ncmpi_bput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82734):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_ulonglong(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_ulonglong(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2528) · [LMX adapter: document.lm2:82720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82720) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2000,12 +2000,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82789)
+- [`document.netcdf\ncmpi_bput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82789)
 
   **Call shape [`ncmpi_bput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82789):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var1_ushort(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var1_ushort(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2516) · [LMX adapter: document.lm2:82775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82775) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2016,14 +2016,14 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1`](../../docs/core_catalog/bindings/document.lm2#L82877)
+- [`document.netcdf\ncmpi_iput_var1`](../../docs/core_catalog/bindings/document.lm2#L82877)
 
   Begin {iput,iget,bput}_var1
 
   **Call shape [`ncmpi_iput_var1`](../../docs/core_catalog/bindings/document.lm2#L82877):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1(input_ncid input_varid input_start input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1(input_ncid input_varid input_start input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2369) · [LMX adapter: document.lm2:82841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82841) · [pnetcdf.h.in:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2372) · [LMX adapter: document.lm2:82841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82841)
@@ -2034,12 +2034,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82248)
+- [`document.netcdf\ncmpi_iput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82248)
 
   **Call shape [`ncmpi_iput_var1_double`](../../docs/core_catalog/bindings/document.lm2#L82248):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_double(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_double(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2397) · [LMX adapter: document.lm2:82223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82223) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2050,12 +2050,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82303)
+- [`document.netcdf\ncmpi_iput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82303)
 
   **Call shape [`ncmpi_iput_var1_float`](../../docs/core_catalog/bindings/document.lm2#L82303):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_float(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_float(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2393) · [LMX adapter: document.lm2:82278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82278) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2066,12 +2066,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82358)
+- [`document.netcdf\ncmpi_iput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82358)
 
   **Call shape [`ncmpi_iput_var1_int`](../../docs/core_catalog/bindings/document.lm2#L82358):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_int(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_int(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2389) · [LMX adapter: document.lm2:82333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82333) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2082,12 +2082,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82413)
+- [`document.netcdf\ncmpi_iput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82413)
 
   **Call shape [`ncmpi_iput_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82413):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_long(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_long(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Source: [pnetcdf.h.in:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2484) · [LMX adapter: document.lm2:82388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82388) · [pnetcdf.m4:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L891)
@@ -2098,12 +2098,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82468)
+- [`document.netcdf\ncmpi_iput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82468)
 
   **Call shape [`ncmpi_iput_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82468):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_longlong(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_longlong(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2401) · [LMX adapter: document.lm2:82443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82443) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2114,12 +2114,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82523)
+- [`document.netcdf\ncmpi_iput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82523)
 
   **Call shape [`ncmpi_iput_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82523):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_schar(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_schar(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2381) · [LMX adapter: document.lm2:82498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82498) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2130,12 +2130,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82578)
+- [`document.netcdf\ncmpi_iput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82578)
 
   **Call shape [`ncmpi_iput_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82578):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_short(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_short(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2385) · [LMX adapter: document.lm2:82553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82553) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2146,12 +2146,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82193)
+- [`document.netcdf\ncmpi_iput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82193)
 
   **Call shape [`ncmpi_iput_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82193):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_text(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_text(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2377) · [LMX adapter: document.lm2:82168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82168) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2162,14 +2162,14 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82635)
+- [`document.netcdf\ncmpi_iput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82635)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L82635):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_uchar(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_uchar(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2469) · [LMX adapter: document.lm2:82609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82609) · [pnetcdf.h.in:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2472) · [LMX adapter: document.lm2:82609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82609)
@@ -2180,12 +2180,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82690)
+- [`document.netcdf\ncmpi_iput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82690)
 
   **Call shape [`ncmpi_iput_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82690):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_uint(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_uint(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2480) · [LMX adapter: document.lm2:82665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82665) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2196,12 +2196,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82745)
+- [`document.netcdf\ncmpi_iput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82745)
 
   **Call shape [`ncmpi_iput_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82745):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_ulonglong(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_ulonglong(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2488) · [LMX adapter: document.lm2:82720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82720) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2212,12 +2212,12 @@ The index contains one coordinate for each variable dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82800)
+- [`document.netcdf\ncmpi_iput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82800)
 
   **Call shape [`ncmpi_iput_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L82800):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var1_ushort(input_ncid input_varid input_start input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var1_ushort(input_ncid input_varid input_start input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2476) · [LMX adapter: document.lm2:82775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82775) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -2240,12 +2240,12 @@ start specifies the origin; count gives the number of elements along each axis.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\NC_RO_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73962)
+- [`document.netcdf\NC_RO_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73962)
 
   **Call shape [`NC_RO_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73962):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
+  document.netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
   ```
 
   **C implementation:** [dreadonly.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-168)
@@ -2258,14 +2258,14 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73941)
+- [`document.netcdf\nc_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73941)
 
   Write an array of values.
 
   **Call shape [`nc_put_vara`](../../docs/core_catalog/bindings/document.lm2#L73941):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   <a id="worked-capi_c839cd27849faf59"></a>
@@ -2275,7 +2275,7 @@ start specifies the origin; count gives the number of elements along each axis.
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+      status := document.netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
       succeeded := status = 0
   ```
 
@@ -2291,12 +2291,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_double`](../../docs/core_catalog/bindings/document.lm2#L72345)
+- [`document.netcdf\nc_put_vara_double`](../../docs/core_catalog/bindings/document.lm2#L72345)
 
   **Call shape [`nc_put_vara_double`](../../docs/core_catalog/bindings/document.lm2#L72345):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-702)
@@ -2309,12 +2309,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_float`](../../docs/core_catalog/bindings/document.lm2#L72363)
+- [`document.netcdf\nc_put_vara_float`](../../docs/core_catalog/bindings/document.lm2#L72363)
 
   **Call shape [`nc_put_vara_float`](../../docs/core_catalog/bindings/document.lm2#L72363):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-694)
@@ -2327,12 +2327,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_int`](../../docs/core_catalog/bindings/document.lm2#L72381)
+- [`document.netcdf\nc_put_vara_int`](../../docs/core_catalog/bindings/document.lm2#L72381)
 
   **Call shape [`nc_put_vara_int`](../../docs/core_catalog/bindings/document.lm2#L72381):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-678)
@@ -2345,12 +2345,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_long`](../../docs/core_catalog/bindings/document.lm2#L72399)
+- [`document.netcdf\nc_put_vara_long`](../../docs/core_catalog/bindings/document.lm2#L72399)
 
   **Call shape [`nc_put_vara_long`](../../docs/core_catalog/bindings/document.lm2#L72399):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-686)
@@ -2363,12 +2363,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L72417)
+- [`document.netcdf\nc_put_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L72417)
 
   **Call shape [`nc_put_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L72417):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-734)
@@ -2381,12 +2381,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L73816)
+- [`document.netcdf\nc_put_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L73816)
 
   **Call shape [`nc_put_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L73816):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-654)
@@ -2399,12 +2399,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_short`](../../docs/core_catalog/bindings/document.lm2#L73834)
+- [`document.netcdf\nc_put_vara_short`](../../docs/core_catalog/bindings/document.lm2#L73834)
 
   **Call shape [`nc_put_vara_short`](../../docs/core_catalog/bindings/document.lm2#L73834):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-670)
@@ -2417,12 +2417,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_string`](../../docs/core_catalog/bindings/document.lm2#L72327)
+- [`document.netcdf\nc_put_vara_string`](../../docs/core_catalog/bindings/document.lm2#L72327)
 
   **Call shape [`nc_put_vara_string`](../../docs/core_catalog/bindings/document.lm2#L72327):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-750)
@@ -2435,14 +2435,14 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_text`](../../docs/core_catalog/bindings/document.lm2#L72309)
+- [`document.netcdf\nc_put_vara_text`](../../docs/core_catalog/bindings/document.lm2#L72309)
 
   Begin {put,get}_vara
 
   **Call shape [`nc_put_vara_text`](../../docs/core_catalog/bindings/document.lm2#L72309):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-646)
@@ -2455,12 +2455,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73853)
+- [`document.netcdf\nc_put_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73853)
 
   **Call shape [`nc_put_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73853):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-710)
@@ -2473,12 +2473,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L73865)
+- [`document.netcdf\nc_put_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L73865)
 
   **Call shape [`nc_put_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L73865):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-662)
@@ -2491,12 +2491,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L73884)
+- [`document.netcdf\nc_put_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L73884)
 
   **Call shape [`nc_put_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L73884):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-726)
@@ -2509,12 +2509,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73903)
+- [`document.netcdf\nc_put_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73903)
 
   **Call shape [`nc_put_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73903):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-742)
@@ -2527,12 +2527,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L73922)
+- [`document.netcdf\nc_put_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L73922)
 
   **Call shape [`nc_put_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L73922):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
+  document.netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
   ```
 
   **C implementation:** [dvarput.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-718)
@@ -2545,12 +2545,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara`](../../docs/core_catalog/bindings/document.lm2#L83766)
+- [`document.netcdf\ncmpi_bput_vara`](../../docs/core_catalog/bindings/document.lm2#L83766)
 
   **Call shape [`ncmpi_bput_vara`](../../docs/core_catalog/bindings/document.lm2#L83766):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara(input_ncid input_varid input_start input_count input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara(input_ncid input_varid input_start input_count input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2735) · [LMX adapter: document.lm2:83744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83744) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -2561,12 +2561,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83094)
+- [`document.netcdf\ncmpi_bput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83094)
 
   **Call shape [`ncmpi_bput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83094):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_double(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_double(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2760) · [LMX adapter: document.lm2:83078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83078) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2577,12 +2577,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83157)
+- [`document.netcdf\ncmpi_bput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83157)
 
   **Call shape [`ncmpi_bput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83157):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_float(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_float(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2756) · [LMX adapter: document.lm2:83141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83141) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2593,12 +2593,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83220)
+- [`document.netcdf\ncmpi_bput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83220)
 
   **Call shape [`ncmpi_bput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83220):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_int(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_int(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2752) · [LMX adapter: document.lm2:83204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83204) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2609,12 +2609,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83283)
+- [`document.netcdf\ncmpi_bput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83283)
 
   **Call shape [`ncmpi_bput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83283):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_long(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_long(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2824) · [LMX adapter: document.lm2:83267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83267) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2625,12 +2625,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83346)
+- [`document.netcdf\ncmpi_bput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83346)
 
   **Call shape [`ncmpi_bput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83346):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_longlong(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_longlong(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2764) · [LMX adapter: document.lm2:83330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83330) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2641,12 +2641,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83409)
+- [`document.netcdf\ncmpi_bput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83409)
 
   **Call shape [`ncmpi_bput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83409):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_schar(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_schar(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2740) · [LMX adapter: document.lm2:83393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83393) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2657,12 +2657,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83472)
+- [`document.netcdf\ncmpi_bput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83472)
 
   **Call shape [`ncmpi_bput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83472):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_short(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_short(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2748) · [LMX adapter: document.lm2:83456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83456) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2673,12 +2673,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83031)
+- [`document.netcdf\ncmpi_bput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83031)
 
   **Call shape [`ncmpi_bput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83031):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_text(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_text(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2744) · [LMX adapter: document.lm2:83015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83015) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2689,12 +2689,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83536)
+- [`document.netcdf\ncmpi_bput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83536)
 
   **Call shape [`ncmpi_bput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83536):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_uchar(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_uchar(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2812) · [LMX adapter: document.lm2:83520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83520) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2705,12 +2705,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83600)
+- [`document.netcdf\ncmpi_bput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83600)
 
   **Call shape [`ncmpi_bput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83600):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_uint(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_uint(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2820) · [LMX adapter: document.lm2:83584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83584) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2721,12 +2721,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83663)
+- [`document.netcdf\ncmpi_bput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83663)
 
   **Call shape [`ncmpi_bput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83663):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_ulonglong(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_ulonglong(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2828) · [LMX adapter: document.lm2:83647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83647) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2737,12 +2737,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83726)
+- [`document.netcdf\ncmpi_bput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83726)
 
   **Call shape [`ncmpi_bput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83726):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vara_ushort(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vara_ushort(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2816) · [LMX adapter: document.lm2:83710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83710) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2753,14 +2753,14 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara`](../../docs/core_catalog/bindings/document.lm2#L83784)
+- [`document.netcdf\ncmpi_iput_vara`](../../docs/core_catalog/bindings/document.lm2#L83784)
 
   Begin {iput,iget,bput}_vara
 
   **Call shape [`ncmpi_iput_vara`](../../docs/core_catalog/bindings/document.lm2#L83784):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara(input_ncid input_varid input_start input_count input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara(input_ncid input_varid input_start input_count input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2666) · [LMX adapter: document.lm2:83744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83744) · [pnetcdf.h.in:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2669) · [LMX adapter: document.lm2:83744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83744)
@@ -2771,12 +2771,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83107)
+- [`document.netcdf\ncmpi_iput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83107)
 
   **Call shape [`ncmpi_iput_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83107):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_double(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_double(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2694) · [LMX adapter: document.lm2:83078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83078) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2787,12 +2787,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83170)
+- [`document.netcdf\ncmpi_iput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83170)
 
   **Call shape [`ncmpi_iput_vara_float`](../../docs/core_catalog/bindings/document.lm2#L83170):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_float(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_float(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2690) · [LMX adapter: document.lm2:83141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83141) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2803,12 +2803,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83233)
+- [`document.netcdf\ncmpi_iput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83233)
 
   **Call shape [`ncmpi_iput_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83233):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_int(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_int(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2686) · [LMX adapter: document.lm2:83204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83204) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2819,12 +2819,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83296)
+- [`document.netcdf\ncmpi_iput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83296)
 
   **Call shape [`ncmpi_iput_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83296):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_long(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_long(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2783) · [LMX adapter: document.lm2:83267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83267) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2835,12 +2835,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83359)
+- [`document.netcdf\ncmpi_iput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83359)
 
   **Call shape [`ncmpi_iput_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83359):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_longlong(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_longlong(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2698) · [LMX adapter: document.lm2:83330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83330) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2851,12 +2851,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83422)
+- [`document.netcdf\ncmpi_iput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83422)
 
   **Call shape [`ncmpi_iput_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83422):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_schar(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_schar(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2674) · [LMX adapter: document.lm2:83393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83393) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2867,12 +2867,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83485)
+- [`document.netcdf\ncmpi_iput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83485)
 
   **Call shape [`ncmpi_iput_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83485):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_short(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_short(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2682) · [LMX adapter: document.lm2:83456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83456) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2883,12 +2883,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83044)
+- [`document.netcdf\ncmpi_iput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83044)
 
   **Call shape [`ncmpi_iput_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83044):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_text(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_text(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2678) · [LMX adapter: document.lm2:83015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83015) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2899,14 +2899,14 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83550)
+- [`document.netcdf\ncmpi_iput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83550)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L83550):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_uchar(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_uchar(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2768) · [LMX adapter: document.lm2:83520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83520) · [pnetcdf.h.in:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2771) · [LMX adapter: document.lm2:83520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83520)
@@ -2917,12 +2917,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83613)
+- [`document.netcdf\ncmpi_iput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83613)
 
   **Call shape [`ncmpi_iput_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L83613):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_uint(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_uint(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2779) · [LMX adapter: document.lm2:83584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83584) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2933,12 +2933,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83676)
+- [`document.netcdf\ncmpi_iput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83676)
 
   **Call shape [`ncmpi_iput_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83676):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_ulonglong(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_ulonglong(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2787) · [LMX adapter: document.lm2:83647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83647) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2949,12 +2949,12 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83739)
+- [`document.netcdf\ncmpi_iput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83739)
 
   **Call shape [`ncmpi_iput_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L83739):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vara_ushort(input_ncid input_varid input_start input_count input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vara_ushort(input_ncid input_varid input_start input_count input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2775) · [LMX adapter: document.lm2:83710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-83710) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2978,14 +2978,14 @@ stride selects the distance between adjacent elements along each file dimension.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\nc_put_vars`](../../docs/core_catalog/bindings/document.lm2#L73428)
+- [`document.netcdf\nc_put_vars`](../../docs/core_catalog/bindings/document.lm2#L73428)
 
   Write slices of an array of values.
 
   **Call shape [`nc_put_vars`](../../docs/core_catalog/bindings/document.lm2#L73428):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   <a id="worked-capi_cbe044c35f1a5049"></a>
@@ -2995,7 +2995,7 @@ stride selects the distance between adjacent elements along each file dimension.
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+      status := document.netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
       succeeded := status = 0
   ```
 
@@ -3011,12 +3011,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73178)
+- [`document.netcdf\nc_put_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73178)
 
   **Call shape [`nc_put_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73178):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1124)
@@ -3029,12 +3029,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73199)
+- [`document.netcdf\nc_put_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73199)
 
   **Call shape [`nc_put_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73199):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1114)
@@ -3047,12 +3047,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73220)
+- [`document.netcdf\nc_put_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73220)
 
   **Call shape [`nc_put_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73220):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1094)
@@ -3065,12 +3065,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73241)
+- [`document.netcdf\nc_put_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73241)
 
   **Call shape [`nc_put_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73241):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1104)
@@ -3083,12 +3083,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73262)
+- [`document.netcdf\nc_put_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73262)
 
   **Call shape [`nc_put_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73262):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1164)
@@ -3101,12 +3101,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73283)
+- [`document.netcdf\nc_put_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73283)
 
   **Call shape [`nc_put_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73283):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1065)
@@ -3119,12 +3119,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73304)
+- [`document.netcdf\nc_put_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73304)
 
   **Call shape [`nc_put_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73304):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1084)
@@ -3137,12 +3137,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73157)
+- [`document.netcdf\nc_put_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73157)
 
   **Call shape [`nc_put_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73157):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1184)
@@ -3155,14 +3155,14 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73136)
+- [`document.netcdf\nc_put_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73136)
 
   Begin {put,get}_vars
 
   **Call shape [`nc_put_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73136):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1056)
@@ -3175,12 +3175,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73326)
+- [`document.netcdf\nc_put_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73326)
 
   **Call shape [`nc_put_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73326):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1134)
@@ -3193,12 +3193,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73340)
+- [`document.netcdf\nc_put_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73340)
 
   **Call shape [`nc_put_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73340):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1074)
@@ -3211,12 +3211,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73362)
+- [`document.netcdf\nc_put_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73362)
 
   **Call shape [`nc_put_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73362):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1154)
@@ -3229,12 +3229,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73384)
+- [`document.netcdf\nc_put_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73384)
 
   **Call shape [`nc_put_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73384):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1174)
@@ -3247,12 +3247,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73406)
+- [`document.netcdf\nc_put_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73406)
 
   **Call shape [`nc_put_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73406):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
+  document.netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
   ```
 
   **C implementation:** [dvarput.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1144)
@@ -3265,12 +3265,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars`](../../docs/core_catalog/bindings/document.lm2#L84299)
+- [`document.netcdf\ncmpi_bput_vars`](../../docs/core_catalog/bindings/document.lm2#L84299)
 
   **Call shape [`ncmpi_bput_vars`](../../docs/core_catalog/bindings/document.lm2#L84299):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars(input_ncid input_varid input_start input_count input_stride input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars(input_ncid input_varid input_start input_count input_stride input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2920) · [LMX adapter: document.lm2:84275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84275) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -3281,12 +3281,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84417)
+- [`document.netcdf\ncmpi_bput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84417)
 
   **Call shape [`ncmpi_bput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84417):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_double(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_double(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2951) · [LMX adapter: document.lm2:84399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84399) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3297,12 +3297,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84750)
+- [`document.netcdf\ncmpi_bput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84750)
 
   **Call shape [`ncmpi_bput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84750):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_float(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_float(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2946) · [LMX adapter: document.lm2:84732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84732) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3313,12 +3313,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86898)
+- [`document.netcdf\ncmpi_bput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86898)
 
   **Call shape [`ncmpi_bput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86898):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_int(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_int(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2941) · [LMX adapter: document.lm2:86880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86880) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3329,12 +3329,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85166)
+- [`document.netcdf\ncmpi_bput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85166)
 
   **Call shape [`ncmpi_bput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85166):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_long(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_long(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3029) · [LMX adapter: document.lm2:85148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85148) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3345,12 +3345,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84342)
+- [`document.netcdf\ncmpi_bput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84342)
 
   **Call shape [`ncmpi_bput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84342):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_longlong(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_longlong(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2956) · [LMX adapter: document.lm2:84324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84324) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3361,12 +3361,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85266)
+- [`document.netcdf\ncmpi_bput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85266)
 
   **Call shape [`ncmpi_bput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85266):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_schar(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_schar(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2926) · [LMX adapter: document.lm2:85248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85248) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3377,12 +3377,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87081)
+- [`document.netcdf\ncmpi_bput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87081)
 
   **Call shape [`ncmpi_bput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87081):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_short(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_short(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2936) · [LMX adapter: document.lm2:87063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87063) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3393,12 +3393,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86119)
+- [`document.netcdf\ncmpi_bput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86119)
 
   **Call shape [`ncmpi_bput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86119):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_text(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_text(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2931) · [LMX adapter: document.lm2:86101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86101) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3409,12 +3409,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87309)
+- [`document.netcdf\ncmpi_bput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87309)
 
   **Call shape [`ncmpi_bput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87309):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_uchar(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_uchar(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3014) · [LMX adapter: document.lm2:87291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87291) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3425,12 +3425,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85858)
+- [`document.netcdf\ncmpi_bput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85858)
 
   **Call shape [`ncmpi_bput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85858):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_uint(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_uint(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3024) · [LMX adapter: document.lm2:85840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85840) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3441,12 +3441,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87445)
+- [`document.netcdf\ncmpi_bput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87445)
 
   **Call shape [`ncmpi_bput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87445):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3034) · [LMX adapter: document.lm2:87427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87427) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3457,12 +3457,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86719)
+- [`document.netcdf\ncmpi_bput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86719)
 
   **Call shape [`ncmpi_bput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86719):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_vars_ushort(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_vars_ushort(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3019) · [LMX adapter: document.lm2:86701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86701) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3473,14 +3473,14 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars`](../../docs/core_catalog/bindings/document.lm2#L84319)
+- [`document.netcdf\ncmpi_iput_vars`](../../docs/core_catalog/bindings/document.lm2#L84319)
 
   Begin {iput,iget,bput}_vars
 
   **Call shape [`ncmpi_iput_vars`](../../docs/core_catalog/bindings/document.lm2#L84319):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars(input_ncid input_varid input_start input_count input_stride input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars(input_ncid input_varid input_start input_count input_stride input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2836) · [LMX adapter: document.lm2:84275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84275) · [pnetcdf.h.in:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2839) · [LMX adapter: document.lm2:84275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84275)
@@ -3491,12 +3491,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84432)
+- [`document.netcdf\ncmpi_iput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84432)
 
   **Call shape [`ncmpi_iput_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84432):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_double(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_double(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2870) · [LMX adapter: document.lm2:84399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84399) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3507,12 +3507,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84765)
+- [`document.netcdf\ncmpi_iput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84765)
 
   **Call shape [`ncmpi_iput_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84765):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_float(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_float(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2865) · [LMX adapter: document.lm2:84732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84732) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3523,12 +3523,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86913)
+- [`document.netcdf\ncmpi_iput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86913)
 
   **Call shape [`ncmpi_iput_vars_int`](../../docs/core_catalog/bindings/document.lm2#L86913):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_int(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_int(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2860) · [LMX adapter: document.lm2:86880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86880) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3539,12 +3539,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85181)
+- [`document.netcdf\ncmpi_iput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85181)
 
   **Call shape [`ncmpi_iput_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85181):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_long(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_long(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2979) · [LMX adapter: document.lm2:85148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85148) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3555,12 +3555,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84357)
+- [`document.netcdf\ncmpi_iput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84357)
 
   **Call shape [`ncmpi_iput_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L84357):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_longlong(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_longlong(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2875) · [LMX adapter: document.lm2:84324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84324) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3571,12 +3571,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85281)
+- [`document.netcdf\ncmpi_iput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85281)
 
   **Call shape [`ncmpi_iput_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85281):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_schar(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_schar(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2845) · [LMX adapter: document.lm2:85248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85248) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3587,12 +3587,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87096)
+- [`document.netcdf\ncmpi_iput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87096)
 
   **Call shape [`ncmpi_iput_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87096):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_short(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_short(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2855) · [LMX adapter: document.lm2:87063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87063) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3603,12 +3603,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86134)
+- [`document.netcdf\ncmpi_iput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86134)
 
   **Call shape [`ncmpi_iput_vars_text`](../../docs/core_catalog/bindings/document.lm2#L86134):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_text(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_text(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2850) · [LMX adapter: document.lm2:86101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86101) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3619,14 +3619,14 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87325)
+- [`document.netcdf\ncmpi_iput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87325)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L87325):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_uchar(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_uchar(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2961) · [LMX adapter: document.lm2:87291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87291) · [pnetcdf.h.in:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2964) · [LMX adapter: document.lm2:87291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87291)
@@ -3637,12 +3637,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85873)
+- [`document.netcdf\ncmpi_iput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85873)
 
   **Call shape [`ncmpi_iput_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85873):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_uint(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_uint(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2974) · [LMX adapter: document.lm2:85840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85840) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3653,12 +3653,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87460)
+- [`document.netcdf\ncmpi_iput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87460)
 
   **Call shape [`ncmpi_iput_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87460):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2984) · [LMX adapter: document.lm2:87427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87427) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3669,12 +3669,12 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86734)
+- [`document.netcdf\ncmpi_iput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86734)
 
   **Call shape [`ncmpi_iput_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L86734):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_vars_ushort(input_ncid input_varid input_start input_count input_stride input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_vars_ushort(input_ncid input_varid input_start input_count input_stride input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2969) · [LMX adapter: document.lm2:86701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86701) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3699,7 +3699,7 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\NC_NOTNC3_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72884)
+- [`document.netcdf\NC_NOTNC3_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72884)
 
   This function only does anything for netcdf-3 files.
 
@@ -3708,7 +3708,7 @@ imap specifies per-axis element spacing in memory, separately from file strides.
   **Call shape [`NC_NOTNC3_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72884):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
+  document.netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
   ```
 
   <a id="worked-capi_e4bdd0f8ad60c9ba"></a>
@@ -3718,7 +3718,7 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   ```lm2
   int:
-      observed := document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+      observed := document.netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
       matches := observed = expected
   ```
 
@@ -3734,14 +3734,14 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72537)
+- [`document.netcdf\nc_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72537)
 
   Write mapped slices of an array of values.
 
   **Call shape [`nc_put_varm`](../../docs/core_catalog/bindings/document.lm2#L72537):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1243)
@@ -3754,12 +3754,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72790)
+- [`document.netcdf\nc_put_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72790)
 
   **Call shape [`nc_put_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72790):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1320)
@@ -3772,12 +3772,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72656)
+- [`document.netcdf\nc_put_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72656)
 
   **Call shape [`nc_put_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72656):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1310)
@@ -3790,12 +3790,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_int`](../../docs/core_catalog/bindings/document.lm2#L72727)
+- [`document.netcdf\nc_put_varm_int`](../../docs/core_catalog/bindings/document.lm2#L72727)
 
   **Call shape [`nc_put_varm_int`](../../docs/core_catalog/bindings/document.lm2#L72727):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1290)
@@ -3808,12 +3808,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72955)
+- [`document.netcdf\nc_put_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72955)
 
   **Call shape [`nc_put_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72955):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1300)
@@ -3826,12 +3826,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L72861)
+- [`document.netcdf\nc_put_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L72861)
 
   **Call shape [`nc_put_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L72861):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1360)
@@ -3844,12 +3844,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L73026)
+- [`document.netcdf\nc_put_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L73026)
 
   **Call shape [`nc_put_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L73026):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1260)
@@ -3862,12 +3862,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73451)
+- [`document.netcdf\nc_put_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73451)
 
   **Call shape [`nc_put_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73451):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1280)
@@ -3880,12 +3880,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72440)
+- [`document.netcdf\nc_put_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72440)
 
   **Call shape [`nc_put_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72440):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1380)
@@ -3898,14 +3898,14 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72979)
+- [`document.netcdf\nc_put_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72979)
 
   Begin {put,get}_varm
 
   **Call shape [`nc_put_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72979):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1251)
@@ -3918,12 +3918,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73050)
+- [`document.netcdf\nc_put_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73050)
 
   **Call shape [`nc_put_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73050):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1330)
@@ -3936,12 +3936,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L73066)
+- [`document.netcdf\nc_put_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L73066)
 
   **Call shape [`nc_put_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L73066):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1270)
@@ -3954,12 +3954,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72609)
+- [`document.netcdf\nc_put_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72609)
 
   **Call shape [`nc_put_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72609):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1350)
@@ -3972,12 +3972,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72814)
+- [`document.netcdf\nc_put_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72814)
 
   **Call shape [`nc_put_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72814):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1370)
@@ -3990,12 +3990,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72680)
+- [`document.netcdf\nc_put_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72680)
 
   **Call shape [`nc_put_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72680):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+  document.netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
   ```
 
   **C implementation:** [dvarput.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1340)
@@ -4008,12 +4008,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm`](../../docs/core_catalog/bindings/document.lm2#L85434)
+- [`document.netcdf\ncmpi_bput_varm`](../../docs/core_catalog/bindings/document.lm2#L85434)
 
   **Call shape [`ncmpi_bput_varm`](../../docs/core_catalog/bindings/document.lm2#L85434):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm(input_ncid input_varid input_start input_count input_stride input_imap input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm(input_ncid input_varid input_start input_count input_stride input_imap input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:3128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3128) · [LMX adapter: document.lm2:85408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85408) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -4024,12 +4024,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85051)
+- [`document.netcdf\ncmpi_bput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85051)
 
   **Call shape [`ncmpi_bput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85051):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3159) · [LMX adapter: document.lm2:85031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85031) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4040,12 +4040,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85093)
+- [`document.netcdf\ncmpi_bput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85093)
 
   **Call shape [`ncmpi_bput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85093):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3154) · [LMX adapter: document.lm2:85073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85073) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4056,12 +4056,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84939)
+- [`document.netcdf\ncmpi_bput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84939)
 
   **Call shape [`ncmpi_bput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84939):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3149) · [LMX adapter: document.lm2:84919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84919) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4072,12 +4072,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86656)
+- [`document.netcdf\ncmpi_bput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86656)
 
   **Call shape [`ncmpi_bput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86656):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3241) · [LMX adapter: document.lm2:86636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86636) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4088,12 +4088,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84457)
+- [`document.netcdf\ncmpi_bput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84457)
 
   **Call shape [`ncmpi_bput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84457):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3164) · [LMX adapter: document.lm2:84437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84437) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4104,12 +4104,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86159)
+- [`document.netcdf\ncmpi_bput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86159)
 
   **Call shape [`ncmpi_bput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86159):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3134) · [LMX adapter: document.lm2:86139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86139) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4120,12 +4120,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84860)
+- [`document.netcdf\ncmpi_bput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84860)
 
   **Call shape [`ncmpi_bput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84860):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3144) · [LMX adapter: document.lm2:84840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84840) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4136,12 +4136,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86938)
+- [`document.netcdf\ncmpi_bput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86938)
 
   **Call shape [`ncmpi_bput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86938):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3139) · [LMX adapter: document.lm2:86918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86918) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4152,12 +4152,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87040)
+- [`document.netcdf\ncmpi_bput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87040)
 
   **Call shape [`ncmpi_bput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87040):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3223) · [LMX adapter: document.lm2:87020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87020) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4168,12 +4168,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86317)
+- [`document.netcdf\ncmpi_bput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86317)
 
   **Call shape [`ncmpi_bput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86317):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3235) · [LMX adapter: document.lm2:86297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86297) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4184,12 +4184,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87485)
+- [`document.netcdf\ncmpi_bput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87485)
 
   **Call shape [`ncmpi_bput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87485):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3246) · [LMX adapter: document.lm2:87465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87465) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4200,12 +4200,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86415)
+- [`document.netcdf\ncmpi_bput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86415)
 
   **Call shape [`ncmpi_bput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86415):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3229) · [LMX adapter: document.lm2:86395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86395) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4216,14 +4216,14 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm`](../../docs/core_catalog/bindings/document.lm2#L85456)
+- [`document.netcdf\ncmpi_iput_varm`](../../docs/core_catalog/bindings/document.lm2#L85456)
 
   Begin {iput,iget,bput}_varm
 
   **Call shape [`ncmpi_iput_varm`](../../docs/core_catalog/bindings/document.lm2#L85456):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm(input_ncid input_varid input_start input_count input_stride input_imap input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm(input_ncid input_varid input_start input_count input_stride input_imap input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3042) · [LMX adapter: document.lm2:85408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85408) · [pnetcdf.h.in:3045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3045) · [LMX adapter: document.lm2:85408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85408)
@@ -4234,12 +4234,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85068)
+- [`document.netcdf\ncmpi_iput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85068)
 
   **Call shape [`ncmpi_iput_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85068):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3077) · [LMX adapter: document.lm2:85031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85031) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4250,12 +4250,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85110)
+- [`document.netcdf\ncmpi_iput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85110)
 
   **Call shape [`ncmpi_iput_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85110):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3072) · [LMX adapter: document.lm2:85073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-85073) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4266,12 +4266,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84956)
+- [`document.netcdf\ncmpi_iput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84956)
 
   **Call shape [`ncmpi_iput_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84956):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3067) · [LMX adapter: document.lm2:84919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84919) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4282,12 +4282,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86673)
+- [`document.netcdf\ncmpi_iput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86673)
 
   **Call shape [`ncmpi_iput_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86673):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3187) · [LMX adapter: document.lm2:86636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86636) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4298,12 +4298,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84474)
+- [`document.netcdf\ncmpi_iput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84474)
 
   **Call shape [`ncmpi_iput_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L84474):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3082) · [LMX adapter: document.lm2:84437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84437) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4314,12 +4314,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86176)
+- [`document.netcdf\ncmpi_iput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86176)
 
   **Call shape [`ncmpi_iput_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L86176):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3051) · [LMX adapter: document.lm2:86139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86139) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4330,12 +4330,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84877)
+- [`document.netcdf\ncmpi_iput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84877)
 
   **Call shape [`ncmpi_iput_varm_short`](../../docs/core_catalog/bindings/document.lm2#L84877):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3062) · [LMX adapter: document.lm2:84840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-84840) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4346,12 +4346,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86955)
+- [`document.netcdf\ncmpi_iput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86955)
 
   **Call shape [`ncmpi_iput_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86955):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3057) · [LMX adapter: document.lm2:86918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86918) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4362,14 +4362,14 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87058)
+- [`document.netcdf\ncmpi_iput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87058)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L87058):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3169) · [LMX adapter: document.lm2:87020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87020) · [pnetcdf.h.in:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3172) · [LMX adapter: document.lm2:87020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87020)
@@ -4380,12 +4380,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86334)
+- [`document.netcdf\ncmpi_iput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86334)
 
   **Call shape [`ncmpi_iput_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L86334):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3182) · [LMX adapter: document.lm2:86297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86297) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4396,12 +4396,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87502)
+- [`document.netcdf\ncmpi_iput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87502)
 
   **Call shape [`ncmpi_iput_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87502):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3192) · [LMX adapter: document.lm2:87465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-87465) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4412,12 +4412,12 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86432)
+- [`document.netcdf\ncmpi_iput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86432)
 
   **Call shape [`ncmpi_iput_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86432):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:3177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-3177) · [LMX adapter: document.lm2:86395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-86395) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4439,14 +4439,14 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\nc_put_var`](../../docs/core_catalog/bindings/document.lm2#L74663)
+- [`document.netcdf\nc_put_var`](../../docs/core_catalog/bindings/document.lm2#L74663)
 
   Write entire var of any type.
 
   **Call shape [`nc_put_var`](../../docs/core_catalog/bindings/document.lm2#L74663):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
   ```
 
   <a id="worked-capi_fbb74916c051a8c7"></a>
@@ -4455,7 +4455,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `nc_put_var` succeeded.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4470,12 +4470,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_double`](../../docs/core_catalog/bindings/document.lm2#L71927)
+- [`document.netcdf\nc_put_var_double`](../../docs/core_catalog/bindings/document.lm2#L71927)
 
   **Call shape [`nc_put_var_double`](../../docs/core_catalog/bindings/document.lm2#L71927):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-970)
@@ -4488,12 +4488,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_float`](../../docs/core_catalog/bindings/document.lm2#L71940)
+- [`document.netcdf\nc_put_var_float`](../../docs/core_catalog/bindings/document.lm2#L71940)
 
   **Call shape [`nc_put_var_float`](../../docs/core_catalog/bindings/document.lm2#L71940):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-964)
@@ -4506,12 +4506,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_int`](../../docs/core_catalog/bindings/document.lm2#L71953)
+- [`document.netcdf\nc_put_var_int`](../../docs/core_catalog/bindings/document.lm2#L71953)
 
   **Call shape [`nc_put_var_int`](../../docs/core_catalog/bindings/document.lm2#L71953):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-952)
@@ -4541,17 +4541,17 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
           [3]int:
               input := [5, 10, 15]
               output
-          Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
-          Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document.netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
           Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+          Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
           Standard\puts("netCDF readings: 5, 10, 15")
           return: 0
   ```
@@ -4560,12 +4560,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.lm3&lang=en&ref=main#line-1)
 
-- [`document\netcdf\nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L71966)
+- [`document.netcdf\nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L71966)
 
   **Call shape [`nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L71966):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-958)
@@ -4578,12 +4578,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L72119)
+- [`document.netcdf\nc_put_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L72119)
 
   **Call shape [`nc_put_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L72119):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-994)
@@ -4596,12 +4596,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_schar`](../../docs/core_catalog/bindings/document.lm2#L72132)
+- [`document.netcdf\nc_put_var_schar`](../../docs/core_catalog/bindings/document.lm2#L72132)
 
   **Call shape [`nc_put_var_schar`](../../docs/core_catalog/bindings/document.lm2#L72132):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-934)
@@ -4614,12 +4614,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_short`](../../docs/core_catalog/bindings/document.lm2#L72145)
+- [`document.netcdf\nc_put_var_short`](../../docs/core_catalog/bindings/document.lm2#L72145)
 
   **Call shape [`nc_put_var_short`](../../docs/core_catalog/bindings/document.lm2#L72145):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-946)
@@ -4632,12 +4632,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_string`](../../docs/core_catalog/bindings/document.lm2#L71491)
+- [`document.netcdf\nc_put_var_string`](../../docs/core_catalog/bindings/document.lm2#L71491)
 
   **Call shape [`nc_put_var_string`](../../docs/core_catalog/bindings/document.lm2#L71491):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1006)
@@ -4650,14 +4650,14 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_text`](../../docs/core_catalog/bindings/document.lm2#L71086)
+- [`document.netcdf\nc_put_var_text`](../../docs/core_catalog/bindings/document.lm2#L71086)
 
   Begin {put,get}_var
 
   **Call shape [`nc_put_var_text`](../../docs/core_catalog/bindings/document.lm2#L71086):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-928)
@@ -4670,12 +4670,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74599)
+- [`document.netcdf\nc_put_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74599)
 
   **Call shape [`nc_put_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74599):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-976)
@@ -4688,12 +4688,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L74607)
+- [`document.netcdf\nc_put_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L74607)
 
   **Call shape [`nc_put_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L74607):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-940)
@@ -4706,12 +4706,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_uint`](../../docs/core_catalog/bindings/document.lm2#L74621)
+- [`document.netcdf\nc_put_var_uint`](../../docs/core_catalog/bindings/document.lm2#L74621)
 
   **Call shape [`nc_put_var_uint`](../../docs/core_catalog/bindings/document.lm2#L74621):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-988)
@@ -4724,12 +4724,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74635)
+- [`document.netcdf\nc_put_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74635)
 
   **Call shape [`nc_put_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74635):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1000)
@@ -4742,12 +4742,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L74649)
+- [`document.netcdf\nc_put_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L74649)
 
   **Call shape [`nc_put_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L74649):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
+  document.netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
   ```
 
   **C implementation:** [dvarput.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-982)
@@ -4760,12 +4760,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var`](../../docs/core_catalog/bindings/document.lm2#L80265)
+- [`document.netcdf\ncmpi_bput_var`](../../docs/core_catalog/bindings/document.lm2#L80265)
 
   **Call shape [`ncmpi_bput_var`](../../docs/core_catalog/bindings/document.lm2#L80265):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var(input_ncid input_varid input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var(input_ncid input_varid input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2588) · [LMX adapter: document.lm2:80248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80248) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -4776,12 +4776,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79751)
+- [`document.netcdf\ncmpi_bput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79751)
 
   **Call shape [`ncmpi_bput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79751):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_double(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_double(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2607) · [LMX adapter: document.lm2:79740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79740) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4792,12 +4792,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79796)
+- [`document.netcdf\ncmpi_bput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79796)
 
   **Call shape [`ncmpi_bput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79796):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_float(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_float(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2604) · [LMX adapter: document.lm2:79785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79785) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4808,12 +4808,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79841)
+- [`document.netcdf\ncmpi_bput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79841)
 
   **Call shape [`ncmpi_bput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79841):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_int(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_int(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2601) · [LMX adapter: document.lm2:79830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79830) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4824,12 +4824,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79886)
+- [`document.netcdf\ncmpi_bput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79886)
 
   **Call shape [`ncmpi_bput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79886):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_long(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_long(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2656) · [LMX adapter: document.lm2:79875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79875) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4840,12 +4840,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79931)
+- [`document.netcdf\ncmpi_bput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79931)
 
   **Call shape [`ncmpi_bput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79931):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_longlong(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_longlong(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2610) · [LMX adapter: document.lm2:79920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79920) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4856,12 +4856,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79976)
+- [`document.netcdf\ncmpi_bput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79976)
 
   **Call shape [`ncmpi_bput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79976):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_schar(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_schar(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2592) · [LMX adapter: document.lm2:79965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79965) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4872,12 +4872,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80021)
+- [`document.netcdf\ncmpi_bput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80021)
 
   **Call shape [`ncmpi_bput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80021):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_short(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_short(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2598) · [LMX adapter: document.lm2:80010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80010) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4888,12 +4888,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79545)
+- [`document.netcdf\ncmpi_bput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79545)
 
   **Call shape [`ncmpi_bput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79545):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_text(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_text(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2595) · [LMX adapter: document.lm2:79534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79534) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4904,12 +4904,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80067)
+- [`document.netcdf\ncmpi_bput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80067)
 
   **Call shape [`ncmpi_bput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80067):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_uchar(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_uchar(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2647) · [LMX adapter: document.lm2:80056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80056) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4920,12 +4920,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80113)
+- [`document.netcdf\ncmpi_bput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80113)
 
   **Call shape [`ncmpi_bput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80113):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_uint(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_uint(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2653) · [LMX adapter: document.lm2:80102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80102) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4936,12 +4936,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80158)
+- [`document.netcdf\ncmpi_bput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80158)
 
   **Call shape [`ncmpi_bput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80158):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_ulonglong(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_ulonglong(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2659) · [LMX adapter: document.lm2:80147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80147) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4952,12 +4952,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_bput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80203)
+- [`document.netcdf\ncmpi_bput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80203)
 
   **Call shape [`ncmpi_bput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80203):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_bput_var_ushort(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_bput_var_ushort(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2650) · [LMX adapter: document.lm2:80192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80192) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -4968,14 +4968,14 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var`](../../docs/core_catalog/bindings/document.lm2#L80279)
+- [`document.netcdf\ncmpi_iput_var`](../../docs/core_catalog/bindings/document.lm2#L80279)
 
   Begin {iput,iget,bput}_var
 
   **Call shape [`ncmpi_iput_var`](../../docs/core_catalog/bindings/document.lm2#L80279):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var(input_ncid input_varid input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var(input_ncid input_varid input_op input_bufcount input_buftype input_req)
   ```
 
   Source: [pnetcdf.h.in:2535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2535) · [LMX adapter: document.lm2:80248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80248) · [pnetcdf.h.in:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2538) · [LMX adapter: document.lm2:80248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80248)
@@ -4986,12 +4986,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79760)
+- [`document.netcdf\ncmpi_iput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79760)
 
   **Call shape [`ncmpi_iput_var_double`](../../docs/core_catalog/bindings/document.lm2#L79760):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_double(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_double(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2557) · [LMX adapter: document.lm2:79740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79740) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5002,12 +5002,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79805)
+- [`document.netcdf\ncmpi_iput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79805)
 
   **Call shape [`ncmpi_iput_var_float`](../../docs/core_catalog/bindings/document.lm2#L79805):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_float(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_float(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2554) · [LMX adapter: document.lm2:79785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79785) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5018,12 +5018,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79850)
+- [`document.netcdf\ncmpi_iput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79850)
 
   **Call shape [`ncmpi_iput_var_int`](../../docs/core_catalog/bindings/document.lm2#L79850):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_int(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_int(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2551) · [LMX adapter: document.lm2:79830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79830) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5034,12 +5034,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79895)
+- [`document.netcdf\ncmpi_iput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79895)
 
   **Call shape [`ncmpi_iput_var_long`](../../docs/core_catalog/bindings/document.lm2#L79895):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_long(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_long(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2625) · [LMX adapter: document.lm2:79875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79875) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5050,12 +5050,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79940)
+- [`document.netcdf\ncmpi_iput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79940)
 
   **Call shape [`ncmpi_iput_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L79940):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_longlong(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_longlong(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2560) · [LMX adapter: document.lm2:79920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79920) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5066,12 +5066,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79985)
+- [`document.netcdf\ncmpi_iput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79985)
 
   **Call shape [`ncmpi_iput_var_schar`](../../docs/core_catalog/bindings/document.lm2#L79985):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_schar(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_schar(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2542) · [LMX adapter: document.lm2:79965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79965) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5082,12 +5082,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80030)
+- [`document.netcdf\ncmpi_iput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80030)
 
   **Call shape [`ncmpi_iput_var_short`](../../docs/core_catalog/bindings/document.lm2#L80030):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_short(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_short(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2548) · [LMX adapter: document.lm2:80010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80010) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5098,12 +5098,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79554)
+- [`document.netcdf\ncmpi_iput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79554)
 
   **Call shape [`ncmpi_iput_var_text`](../../docs/core_catalog/bindings/document.lm2#L79554):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_text(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_text(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2545) · [LMX adapter: document.lm2:79534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79534) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5114,14 +5114,14 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80077)
+- [`document.netcdf\ncmpi_iput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80077)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_iput_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80077):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_uchar(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_uchar(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2613) · [LMX adapter: document.lm2:80056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80056) · [pnetcdf.h.in:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2616) · [LMX adapter: document.lm2:80056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80056)
@@ -5132,12 +5132,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80122)
+- [`document.netcdf\ncmpi_iput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80122)
 
   **Call shape [`ncmpi_iput_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80122):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_uint(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_uint(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2622) · [LMX adapter: document.lm2:80102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80102) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5148,12 +5148,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80167)
+- [`document.netcdf\ncmpi_iput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80167)
 
   **Call shape [`ncmpi_iput_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80167):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_ulonglong(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_ulonglong(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2628) · [LMX adapter: document.lm2:80147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80147) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5164,12 +5164,12 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_iput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80212)
+- [`document.netcdf\ncmpi_iput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80212)
 
   **Call shape [`ncmpi_iput_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80212):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iput_var_ushort(input_ncid input_varid input_op input_req)
+  document.netcdf\pnetcdf\ncmpi_iput_var_ushort(input_ncid input_varid input_op input_req)
   ```
 
   Source: [pnetcdf.h.in:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-2619) · [LMX adapter: document.lm2:80192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80192) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
@@ -5189,7 +5189,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 | `vlen_element`, `len`, `data`, `typeid1` | A variable-length value, its element count and data. get_vlen_element reads its contents; put_vlen_element constructs a value of the given type. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | In NC_NOTNC4_get/put_vlen_element signatures, arg1–5 corresponds to ncid, typeid1, vlen_element, len and data. Get takes len as result storage; put takes it as an element count. |
 
-- [`document\netcdf\NC_NOTNC4_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74876)
+- [`document.netcdf\NC_NOTNC4_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74876)
 
   Not implemented for a dispatch table.
 
@@ -5198,7 +5198,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   **Call shape [`NC_NOTNC4_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74876):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [dnotnc4.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-417)
@@ -5211,7 +5211,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74896)
+- [`document.netcdf\nc_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74896)
 
   Put or get one element in a vlen array.
 
@@ -5225,7 +5225,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   **Call shape [`nc_put_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74896):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
+  document.netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
   ```
 
   <a id="worked-capi_d846a8435725ec33"></a>
@@ -5235,7 +5235,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+      status := document.netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
       succeeded := status = 0
   ```
 

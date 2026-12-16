@@ -6,7 +6,7 @@ Monitoring and diagnostics — the libbson and MongoDB C Driver libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -24,12 +24,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 | `error` | Storage for a diagnostic error, command reply or result. Read BSON replies after a successful call and release them according to document ownership. |
 | `event`, `callbacks`, `cb` | An event or log entry to inspect; callbacks/cb/log_func configure handlers, while context/user_data supplies their user state. |
 
-- [`db\document\mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794)
+- [`db.document\mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794)
 
   **Call shape [`mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-487)
@@ -42,12 +42,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839)
+- [`db.document\mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839)
 
   **Call shape [`mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-553)
@@ -60,12 +60,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800)
+- [`db.document\mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800)
 
   **Call shape [`mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-560)
@@ -78,14 +78,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811)
+- [`db.document\mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811)
 
   command-failed event fields
 
   **Call shape [`mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
   ```
 
   <a id="worked-capi_70b9d642ad945b16"></a>
@@ -94,7 +94,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Compare the result of `mongoc_apm_command_failed_get_duration` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :int64_t db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+  observed :int64_t db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
   matches :int (observed = expected)
   ```
 
@@ -110,12 +110,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648)
+- [`db.document\mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648)
 
   **Call shape [`mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
   ```
 
   **C implementation:** [mongoc-apm.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-494)
@@ -128,12 +128,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869)
+- [`db.document\mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869)
 
   **Call shape [`mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-520)
@@ -146,12 +146,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817)
+- [`db.document\mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817)
 
   **Call shape [`mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-513)
@@ -164,12 +164,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859)
+- [`db.document\mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859)
 
   **Call shape [`mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-500)
@@ -182,12 +182,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823)
+- [`db.document\mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823)
 
   **Call shape [`mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-506)
@@ -200,12 +200,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829)
+- [`db.document\mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829)
 
   **Call shape [`mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-546)
@@ -218,12 +218,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879)
+- [`db.document\mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879)
 
   **Call shape [`mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-527)
@@ -236,12 +236,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849)
+- [`db.document\mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849)
 
   **Call shape [`mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-534)
@@ -254,14 +254,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949)
+- [`db.document\mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949)
 
   command-started event fields
 
   **Call shape [`mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-321)
@@ -274,12 +274,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890)
+- [`db.document\mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890)
 
   **Call shape [`mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-335)
@@ -292,12 +292,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928)
+- [`db.document\mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928)
 
   **Call shape [`mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-389)
@@ -310,12 +310,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896)
+- [`db.document\mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896)
 
   **Call shape [`mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-328)
@@ -328,12 +328,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959)
+- [`db.document\mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959)
 
   **Call shape [`mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-356)
@@ -346,12 +346,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906)
+- [`db.document\mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906)
 
   **Call shape [`mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-349)
@@ -364,12 +364,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912)
+- [`db.document\mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912)
 
   **Call shape [`mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-342)
@@ -382,12 +382,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918)
+- [`db.document\mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918)
 
   **Call shape [`mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-382)
@@ -400,12 +400,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969)
+- [`db.document\mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969)
 
   **Call shape [`mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-363)
@@ -418,12 +418,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938)
+- [`db.document\mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938)
 
   **Call shape [`mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-370)
@@ -436,12 +436,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980)
+- [`db.document\mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980)
 
   **Call shape [`mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-412)
@@ -454,12 +454,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025)
+- [`db.document\mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025)
 
   **Call shape [`mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-471)
@@ -472,12 +472,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986)
+- [`db.document\mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986)
 
   **Call shape [`mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-418)
@@ -490,14 +490,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997)
+- [`db.document\mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997)
 
   command-succeeded event fields
 
   **Call shape [`mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-398)
@@ -510,12 +510,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055)
+- [`db.document\mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055)
 
   **Call shape [`mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-438)
@@ -528,12 +528,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003)
+- [`db.document\mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003)
 
   **Call shape [`mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-431)
@@ -546,12 +546,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045)
+- [`db.document\mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045)
 
   **Call shape [`mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-405)
@@ -564,12 +564,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009)
+- [`db.document\mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009)
 
   **Call shape [`mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-424)
@@ -582,12 +582,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015)
+- [`db.document\mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015)
 
   **Call shape [`mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-464)
@@ -600,12 +600,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065)
+- [`db.document\mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065)
 
   **Call shape [`mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-445)
@@ -618,12 +618,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035)
+- [`db.document\mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035)
 
   **Call shape [`mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-452)
@@ -636,12 +636,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871)
+- [`db.document\mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871)
 
   **Call shape [`mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-839)
@@ -654,12 +654,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882)
+- [`db.document\mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882)
 
   **Call shape [`mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-825)
@@ -672,12 +672,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893)
+- [`db.document\mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893)
 
   **Call shape [`mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-832)
@@ -697,12 +697,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 | `error` | Storage for a diagnostic error, command reply or result. Read BSON replies after a successful call and release them according to document ownership. |
 | `event`, `callbacks`, `cb`, `topology_id`, `td`, `description` | An event or log entry to inspect; callbacks/cb/log_func configure handlers, while context/user_data supplies their user state. |
 
-- [`db\document\mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076)
+- [`db.document\mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076)
 
   **Call shape [`mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-597)
@@ -715,14 +715,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087)
+- [`db.document\mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087)
 
   server-changed event fields
 
   **Call shape [`mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-569)
@@ -735,12 +735,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097)
+- [`db.document\mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097)
 
   **Call shape [`mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-590)
@@ -753,12 +753,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103)
+- [`db.document\mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103)
 
   **Call shape [`mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-583)
@@ -771,12 +771,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660)
+- [`db.document\mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660)
 
   **Call shape [`mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-576)
@@ -789,12 +789,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113)
+- [`db.document\mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113)
 
   **Call shape [`mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-643)
@@ -807,14 +807,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123)
+- [`db.document\mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123)
 
   server-closed event fields
 
   **Call shape [`mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-629)
@@ -827,12 +827,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671)
+- [`db.document\mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671)
 
   **Call shape [`mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-636)
@@ -845,12 +845,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145)
 
   **Call shape [`mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-799)
@@ -863,12 +863,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155)
 
   **Call shape [`mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-793)
@@ -881,14 +881,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135)
 
   heartbeat-failed event fields
 
   **Call shape [`mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-772)
@@ -901,12 +901,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684)
 
   **Call shape [`mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
   ```
 
   **C implementation:** [mongoc-apm.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-779)
@@ -919,12 +919,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165)
 
   **Call shape [`mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-786)
@@ -937,12 +937,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176)
 
   **Call shape [`mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-727)
@@ -955,12 +955,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186)
 
   **Call shape [`mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-721)
@@ -973,14 +973,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197)
 
   heartbeat-started event field
 
   **Call shape [`mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-714)
@@ -993,12 +993,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219)
 
   **Call shape [`mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-763)
@@ -1011,12 +1011,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229)
 
   **Call shape [`mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-757)
@@ -1029,14 +1029,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209)
 
   heartbeat-succeeded event fields
 
   **Call shape [`mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-736)
@@ -1049,12 +1049,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249)
 
   **Call shape [`mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-750)
@@ -1067,12 +1067,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239)
 
   **Call shape [`mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-743)
@@ -1085,12 +1085,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260)
+- [`db.document\mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260)
 
   **Call shape [`mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-620)
@@ -1103,14 +1103,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271)
+- [`db.document\mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271)
 
   server-opening event fields
 
   **Call shape [`mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-606)
@@ -1123,12 +1123,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696)
+- [`db.document\mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696)
 
   **Call shape [`mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-613)
@@ -1141,12 +1141,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904)
+- [`db.document\mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904)
 
   **Call shape [`mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-845)
@@ -1159,12 +1159,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915)
+- [`db.document\mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915)
 
   **Call shape [`mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-859)
@@ -1177,12 +1177,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926)
+- [`db.document\mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926)
 
   **Call shape [`mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-903)
@@ -1195,12 +1195,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937)
+- [`db.document\mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937)
 
   **Call shape [`mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-887)
@@ -1213,12 +1213,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948)
+- [`db.document\mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948)
 
   **Call shape [`mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-895)
@@ -1231,12 +1231,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959)
+- [`db.document\mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959)
 
   **Call shape [`mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-852)
@@ -1249,12 +1249,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970)
+- [`db.document\mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970)
 
   **Call shape [`mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-866)
@@ -1267,12 +1267,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981)
+- [`db.document\mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981)
 
   **Call shape [`mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-880)
@@ -1285,12 +1285,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992)
+- [`db.document\mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992)
 
   **Call shape [`mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
   ```
 
   **C implementation:** [mongoc-apm.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-873)
@@ -1303,12 +1303,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282)
+- [`db.document\mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282)
 
   **Call shape [`mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-673)
@@ -1321,12 +1321,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292)
+- [`db.document\mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292)
 
   **Call shape [`mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-666)
@@ -1339,12 +1339,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298)
+- [`db.document\mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298)
 
   **Call shape [`mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-659)
@@ -1357,14 +1357,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709)
+- [`db.document\mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709)
 
   topology-changed event fields
 
   **Call shape [`mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-652)
@@ -1377,12 +1377,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309)
+- [`db.document\mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309)
 
   **Call shape [`mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-705)
@@ -1395,14 +1395,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722)
+- [`db.document\mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722)
 
   topology-closed event field
 
   **Call shape [`mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-698)
@@ -1415,12 +1415,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320)
+- [`db.document\mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320)
 
   **Call shape [`mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
   ```
 
   **C implementation:** [mongoc-apm.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-689)
@@ -1433,14 +1433,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735)
+- [`db.document\mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735)
 
   topology-opening event field
 
   **Call shape [`mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
   ```
 
   **C implementation:** [mongoc-apm.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-682)
@@ -1453,12 +1453,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063)
+- [`db.document\mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063)
 
   **Call shape [`mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
+  db.document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
   ```
 
   **C implementation:** [mongoc-server-api.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-92)
@@ -1471,12 +1471,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976)
+- [`db.document\mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976)
 
   **Call shape [`mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
   ```
 
   **C implementation:** [mongoc-server-api.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-99)
@@ -1489,7 +1489,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504)
+- [`db.document\mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504)
 
   --------------------------------------------------------------------------
 
@@ -1503,7 +1503,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
+  db.document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
   ```
 
   <details>
@@ -1526,12 +1526,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973)
+- [`db.document\mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973)
 
   **Call shape [`mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
+  db.document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
   ```
 
   **C implementation:** [mongoc-topology-description.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2660)
@@ -1544,14 +1544,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961)
+- [`db.document\mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961)
 
   --------------------------------------------------------------------------
 
   **Call shape [`mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
+  db.document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
   ```
 
   <details>
@@ -1579,14 +1579,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204)
+- [`db.document\mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204)
 
   --------------------------------------------------------------------------
 
   **Call shape [`mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
+  db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
   ```
 
   <a id="worked-capi_f64970a89ff9f956"></a>
@@ -1596,7 +1596,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+  flag :native_bool db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
   if: flag
       matches += 1
   ```
@@ -1628,7 +1628,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183)
+- [`db.document\mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183)
 
   -------------------------------------------------------------------------
 
@@ -1643,7 +1643,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
+  db.document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
   ```
 
   <details>
@@ -1666,7 +1666,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194)
+- [`db.document\mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194)
 
   --------------------------------------------------------------------------
 
@@ -1677,7 +1677,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
+  db.document\mongo_c_driver\mongoc_topology_description_type(input_td)
   ```
 
   <details>
@@ -1703,12 +1703,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288)
+- [`db.document\mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288)
 
   **Call shape [`mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2928)
@@ -1721,12 +1721,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627)
+- [`db.document\mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627)
 
   **Call shape [`mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
   ```
 
   **C implementation:** [mongoc-uri.c:2937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2937)
@@ -1748,12 +1748,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 | `entry`, `user_data`, `log_func` | An event or log entry to inspect; callbacks/cb/log_func configure handlers, while context/user_data supplies their user state. |
 | `opts`, `log_level`, `level`, `component`, `log_domain`, `name`, `out`, `message` | Logging component and level, message and document-length limit. Format supplies the template for a formatted message. |
 
-- [`db\document\mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674)
+- [`db.document\mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674)
 
   **Call shape [`mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
+  db.document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
   ```
 
   **C implementation:** [mongoc-client-pool.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-600)
@@ -1766,12 +1766,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265)
+- [`db.document\mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265)
 
   **Call shape [`mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
   ```
 
   **C implementation:** [mongoc-client.c:2396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2396)
@@ -1784,7 +1784,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8978f1b99abc518f)
+- [`db.document\mongoc_log`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8978f1b99abc518f)
 
   **Call form `mongoc_log`:** variadic arguments require a finite typed specialization
 
@@ -1798,12 +1798,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491)
+- [`db.document\mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491)
 
   **Call shape [`mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
+  db.document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
   ```
 
   **C implementation:** [mongoc-log.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=en#line-152)
@@ -1816,12 +1816,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994)
+- [`db.document\mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994)
 
   **Call shape [`mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_level_str(input_log_level)
+  db.document\mongo_c_driver\mongoc_log_level_str(input_log_level)
   ```
 
   **C implementation:** [mongoc-log.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=en#line-128)
@@ -1834,12 +1834,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477)
+- [`db.document\mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477)
 
   **Call shape [`mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
+  db.document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
   ```
 
   **C implementation:** [mongoc-log.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=en#line-58)
@@ -1852,12 +1852,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371)
+- [`db.document\mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371)
 
   **Call shape [`mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_trace_disable()
+  db.document\mongo_c_driver\mongoc_log_trace_disable()
   ```
 
   **C implementation:** [mongoc-log.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=en#line-84)
@@ -1870,12 +1870,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376)
+- [`db.document\mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376)
 
   **Call shape [`mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_trace_enable()
+  db.document\mongo_c_driver\mongoc_log_trace_enable()
   ```
 
   **C implementation:** [mongoc-log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=en#line-75)
@@ -1888,12 +1888,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138)
+- [`db.document\mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138)
 
   **Call shape [`mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
   ```
 
   **C implementation:** [mongoc-structured-log.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-96)
@@ -1906,12 +1906,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148)
+- [`db.document\mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148)
 
   **Call shape [`mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
   ```
 
   **C implementation:** [mongoc-structured-log.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-89)
@@ -1924,12 +1924,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128)
+- [`db.document\mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128)
 
   **Call shape [`mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
   ```
 
   **C implementation:** [mongoc-structured-log.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-103)
@@ -1942,12 +1942,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158)
+- [`db.document\mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158)
 
   **Call shape [`mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
   ```
 
   **C implementation:** [mongoc-structured-log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-75)
@@ -1960,12 +1960,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044)
+- [`db.document\mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044)
 
   **Call shape [`mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
+  db.document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
   ```
 
   **C implementation:** [mongoc-structured-log.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-256)
@@ -1978,12 +1978,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054)
+- [`db.document\mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054)
 
   **Call shape [`mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
   ```
 
   **C implementation:** [mongoc-structured-log.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-217)
@@ -1996,12 +1996,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377)
+- [`db.document\mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377)
 
   **Call shape [`mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
+  db.document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
   ```
 
   **C implementation:** [mongoc-structured-log.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-264)
@@ -2014,12 +2014,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389)
+- [`db.document\mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389)
 
   **Call shape [`mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
+  db.document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
   ```
 
   **C implementation:** [mongoc-structured-log.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-225)
@@ -2032,12 +2032,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493)
+- [`db.document\mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493)
 
   **Call shape [`mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-structured-log.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-471)
@@ -2050,12 +2050,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169)
+- [`db.document\mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169)
 
   **Call shape [`mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
   ```
 
   <a id="worked-capi_73d620024c460422"></a>
@@ -2064,7 +2064,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Compare the result of `mongoc_structured_log_opts_get_max_document_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+  measured :size_t db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2080,12 +2080,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947)
+- [`db.document\mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947)
 
   **Call shape [`mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
   ```
 
   **C implementation:** [mongoc-structured-log.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-112)
@@ -2098,12 +2098,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341)
+- [`db.document\mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341)
 
   **Call shape [`mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_new()
+  db.document\mongo_c_driver\mongoc_structured_log_opts_new()
   ```
 
   **C implementation:** [mongoc-structured-log.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-450)
@@ -2116,12 +2116,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478)
+- [`db.document\mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478)
 
   **Call shape [`mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
   ```
 
   **C implementation:** [mongoc-structured-log.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-126)
@@ -2134,12 +2134,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502)
+- [`db.document\mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502)
 
   **Call shape [`mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
   ```
 
   **C implementation:** [mongoc-structured-log.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-286)
@@ -2152,12 +2152,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480)
+- [`db.document\mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480)
 
   **Call shape [`mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
   ```
 
   **C implementation:** [mongoc-structured-log.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-297)
@@ -2170,12 +2170,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490)
+- [`db.document\mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490)
 
   **Call shape [`mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
   ```
 
   **C implementation:** [mongoc-structured-log.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-162)
@@ -2188,12 +2188,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465)
+- [`db.document\mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465)
 
   **Call shape [`mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
   ```
 
   **C implementation:** [mongoc-structured-log.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-146)
@@ -2206,12 +2206,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485)
+- [`db.document\mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485)
 
   **Call shape [`mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
   ```
 
   **C implementation:** [mongoc-structured-log.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=en#line-337)
@@ -2232,12 +2232,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 | `error`, `reply` | Storage for a diagnostic error, command reply or result. Read BSON replies after a successful call and release them according to document ownership. |
 | `self`, `callbacks`, `context` | An event or log entry to inspect; callbacks/cb/log_func configure handlers, while context/user_data supplies their user state. |
 
-- [`db\document\mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657)
+- [`db.document\mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657)
 
   **Call shape [`mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
+  db.document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
   ```
 
   **C implementation:** [mongoc-apm.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-818)
@@ -2250,14 +2250,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157)
+- [`db.document\mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157)
 
   registering callbacks
 
   **Call shape [`mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_callbacks_new()
+  db.document\mongo_c_driver\mongoc_apm_callbacks_new()
   ```
 
   **C implementation:** [mongoc-apm.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=en#line-809)
@@ -2270,14 +2270,14 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750)
+- [`db.document\mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750)
 
   Returns true if there was a top-level error.
 
   **Call shape [`mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1055)
@@ -2290,12 +2290,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398)
+- [`db.document\mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398)
 
   **Call shape [`mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1082)
@@ -2308,12 +2308,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404)
+- [`db.document\mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404)
 
   **Call shape [`mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1075)
@@ -2326,12 +2326,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410)
+- [`db.document\mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410)
 
   **Call shape [`mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1068)
@@ -2344,12 +2344,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767)
+- [`db.document\mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767)
 
   **Call shape [`mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
+  db.document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [mongoc-change-stream.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-593)
@@ -2362,12 +2362,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084)
+- [`db.document\mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084)
 
   **Call shape [`mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
+  db.document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
   ```
 
   **C implementation:** [mongoc-client.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1069)
@@ -2380,12 +2380,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071)
+- [`db.document\mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071)
 
   **Call shape [`mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
+  db.document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
   ```
 
   **C implementation:** [mongoc-client-pool.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-149)
@@ -2398,12 +2398,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688)
+- [`db.document\mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688)
 
   **Call shape [`mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
+  db.document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
   ```
 
   **C implementation:** [mongoc-client-pool.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-572)
@@ -2416,12 +2416,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621)
+- [`db.document\mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621)
 
   **Call shape [`mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
+  db.document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
   ```
 
   **C implementation:** [mongoc-client-pool.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-623)
@@ -2434,12 +2434,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479)
+- [`db.document\mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479)
 
   **Call shape [`mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1227)
@@ -2452,12 +2452,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295)
+- [`db.document\mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295)
 
   **Call shape [`mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
+  db.document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
   ```
 
   **C implementation:** [mongoc-client.c:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2379)
@@ -2470,7 +2470,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064)
+- [`db.document\mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064)
 
   **Upstream usage excerpt:**
 
@@ -2495,7 +2495,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
+  db.document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
   ```
 
   **C implementation:** [mongoc-client.c:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2497)
@@ -2508,7 +2508,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034)
+- [`db.document\mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034)
 
   **Upstream usage excerpt:**
 
@@ -2533,7 +2533,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
+  db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
   ```
 
   **C implementation:** [mongoc-cursor.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1013)
@@ -2546,12 +2546,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051)
+- [`db.document\mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051)
 
   **Call shape [`mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
+  db.document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
   ```
 
   **C implementation:** [mongoc-cursor.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1022)
@@ -2564,12 +2564,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552)
+- [`db.document\mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552)
 
   **Call shape [`mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
+  db.document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
   ```
 
   <a id="worked-capi_48591b72c79465ab"></a>
@@ -2579,7 +2579,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+  flag :native_bool db.document\mongo_c_driver\mongoc_error_has_label(reply label)
   if: flag
       matches += 1
   ```
@@ -2596,12 +2596,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411)
+- [`db.document\mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411)
 
   **Call shape [`mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-502)
@@ -2614,12 +2614,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764)
+- [`db.document\mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764)
 
   **Call shape [`mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1072)
@@ -2632,12 +2632,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709)
+- [`db.document\mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709)
 
   **Call shape [`mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-file-list.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=en#line-113)
@@ -2650,12 +2650,12 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106)
+- [`db.document\mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106)
 
   **Call shape [`mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_rand_status()
+  db.document\mongo_c_driver\mongoc_rand_status()
   ```
 
   **C implementation — source variants:** [mongoc-rand-cng.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=en#line-76) · [mongoc-rand-common-crypto.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=en#line-49) · [mongoc-rand-openssl.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=en#line-60)
@@ -2668,7 +2668,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353)
+- [`db.document\mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353)
 
   **Upstream usage excerpt:**
 
@@ -2693,7 +2693,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   **Call shape [`mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
+  db.document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
   ```
 
   **C implementation:** [mongoc-uri.c:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2358)
@@ -2706,7 +2706,7 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\void`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_128612db227d4819)
+- [`db.document\void`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_128612db227d4819)
 
   Given a `bson_error_t` pointer l-value, ensure that it is non-null, and clear any error value that it might hold.
 

@@ -11,7 +11,7 @@ Check for Zstandard 1.6.0 or later. The version number combines the major part t
 HasZstd16:
     return: int
     run:
-        version :uint archive\zstd\versionNumber()
+        version :uint archive.zstd\versionNumber()
         return: version >= 10600
 ```
 
@@ -96,7 +96,7 @@ ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t max
 **Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L15523):**
 
 ```lm2
-archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 <details>
@@ -155,7 +155,7 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 **Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L13992):**
 
 ```lm2
-archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
+archive.zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 ```
 
 <a id="worked-capi_6db03808d7ca41c3"></a>
@@ -164,8 +164,8 @@ archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 A Zstandard dictionary stores a header before its content. Compute the length of the data after that header.
 
 ```lm2
-headerBytes :size_t archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
-failed :uint archive\zstd\ZDICT_isError(headerBytes)
+headerBytes :size_t archive.zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+failed :uint archive.zstd\ZDICT_isError(headerBytes)
 if: failed = 0
     contentBytes :size_t (dictionaryBytes - headerBytes)
 ```
@@ -202,7 +202,7 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 **Call shape [`ZDICT_getDictID`](../archive.lm2#L14004):**
 
 ```lm2
-archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
+archive.zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 ```
 
 **C implementation:** [zstd.c:52826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52826)
@@ -232,7 +232,7 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 **Call shape [`ZDICT_getErrorName`](../archive.lm2#L16051):**
 
 ```lm2
-archive\zstd\ZDICT_getErrorName(input_errorCode)
+archive.zstd\ZDICT_getErrorName(input_errorCode)
 ```
 
 **C implementation:** [zstd.c:52824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52824)
@@ -262,7 +262,7 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 **Call shape [`ZDICT_isError`](../archive.lm2#L16060):**
 
 ```lm2
-archive\zstd\ZDICT_isError(input_errorCode)
+archive.zstd\ZDICT_isError(input_errorCode)
 ```
 
 **C implementation:** [zstd.c:52822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52822)
@@ -299,7 +299,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 **Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15398):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 <details>
@@ -346,7 +346,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15424):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 <details>
@@ -393,7 +393,7 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 **Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L15297):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
+archive.zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
 ```
 
 **C implementation:** [zstd.c:53835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53835)
@@ -430,7 +430,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 **Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15322):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 **C implementation:** [zstd.c:49452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-49452)
@@ -467,7 +467,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 **Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15347):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 **C implementation:** [zstd.c:52505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52505)
@@ -504,7 +504,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 **Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15373):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+archive.zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 **C implementation:** [zstd.c:53812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53812)
@@ -538,7 +538,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 **Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15621):**
 
 ```lm2
-archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
+archive.zstd\CCtxParams_getParameter(input_params input_param input_value)
 ```
 
 **C implementation:** [zstd.c:24611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24611)
@@ -571,7 +571,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 **Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L14482):**
 
 ```lm2
-archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
+archive.zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:23941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23941)
@@ -607,11 +607,11 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cct
 Example:
     return: int
     run:
-        @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+        @archive.zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
         if: options = 0
             return: 0
-        archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
-        size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
+        archive.zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        size_t: status archive.zstd\CCtxParams_init_advanced(options parameters)
         c.ZSTD_freeCCtxParams(options)
         return: c.ZSTD_isError(status) = 0
 ```
@@ -621,7 +621,7 @@ Enable the advanced Zstandard interface. The method creates a parameter set, che
 **Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14468):**
 
 ```lm2
-archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
+archive.zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 ```
 
 <details>
@@ -660,7 +660,7 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14499):**
 
 ```lm2
-archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
+archive.zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
 ```
 
 <details>
@@ -702,7 +702,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 **Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L15827):**
 
 ```lm2
-archive\zstd\CCtxParams_reset(input_params)
+archive.zstd\CCtxParams_reset(input_params)
 ```
 
 **C implementation:** [zstd.c:23936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23936)
@@ -737,7 +737,7 @@ ZSTD_isError()).
 **Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14449):**
 
 ```lm2
-archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
+archive.zstd\CCtxParams_setParameter(input_params input_param input_value)
 ```
 
 **C implementation:** [zstd.c:24353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24353)
@@ -771,7 +771,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 **Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L15604):**
 
 ```lm2
-archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
+archive.zstd\CCtx_getParameter(input_cctx input_param input_value)
 ```
 
 **C implementation:** [zstd.c:24606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24606)
@@ -817,7 +817,7 @@ prefer employing ZSTD_CCtx_refPrefix() described below.
 **Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14357):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
+archive.zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:24911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24911)
@@ -853,7 +853,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 **Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14432):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+archive.zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 **C implementation:** [zstd.c:24873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24873)
@@ -887,7 +887,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 **Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14366):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
+archive.zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:24904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24904)
@@ -924,7 +924,7 @@ Note 2 : CDict is just referenced, its lifetime must outlive its usage within CC
 **Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L14762):**
 
 ```lm2
-archive\zstd\CCtx_refCDict(input_cctx input_cdict)
+archive.zstd\CCtx_refCDict(input_cctx input_cdict)
 ```
 
 **C implementation:** [zstd.c:24918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24918)
@@ -966,7 +966,7 @@ Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawConte
 **Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14391):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
+archive.zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 ```
 
 **C implementation:** [zstd.c:24945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24945)
@@ -1001,7 +1001,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 **Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14410):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
+archive.zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 **C implementation:** [zstd.c:24950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24950)
@@ -1032,7 +1032,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 **Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14531):**
 
 ```lm2
-archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
+archive.zstd\CCtx_refThreadPool(input_cctx input_pool)
 ```
 
 **C implementation:** [zstd.c:24928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24928)
@@ -1065,7 +1065,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 **Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L14268):**
 
 ```lm2
-archive\zstd\CCtx_reset(input_cctx input_reset)
+archive.zstd\CCtx_reset(input_cctx input_reset)
 ```
 
 <details>
@@ -1110,7 +1110,7 @@ On failure, no parameters are updated.
 **Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L14302):**
 
 ```lm2
-archive\zstd\CCtx_setCParams(input_cctx input_cparams)
+archive.zstd\CCtx_setCParams(input_cctx input_cparams)
 ```
 
 **C implementation:** [zstd.c:24775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24775)
@@ -1143,7 +1143,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 **Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L14317):**
 
 ```lm2
-archive\zstd\CCtx_setFParams(input_cctx input_fparams)
+archive.zstd\CCtx_setFParams(input_cctx input_fparams)
 ```
 
 **C implementation:** [zstd.c:24791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24791)
@@ -1197,7 +1197,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L14286):**
 
 ```lm2
-archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
+archive.zstd\CCtx_setParameter(input_cctx input_param input_value)
 ```
 
 <details>
@@ -1237,7 +1237,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 **Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14742):**
 
 ```lm2
-archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
+archive.zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 ```
 
 **C implementation:** [zstd.c:24761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24761)
@@ -1270,7 +1270,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 **Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L14331):**
 
 ```lm2
-archive\zstd\CCtx_setParams(input_cctx input_params)
+archive.zstd\CCtx_setParams(input_cctx input_params)
 ```
 
 **C implementation:** [zstd.c:24801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24801)
@@ -1312,7 +1312,7 @@ this value is automatically overridden by srcSize instead.
 **Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14784):**
 
 ```lm2
-archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
+archive.zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 ```
 
 **C implementation:** [zstd.c:24813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24813)
@@ -1362,7 +1362,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L15761):**
 
 ```lm2
-archive\zstd\CStreamInSize()
+archive.zstd\CStreamInSize()
 ```
 
 <details>
@@ -1425,7 +1425,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L15767):**
 
 ```lm2
-archive\zstd\CStreamOutSize()
+archive.zstd\CStreamOutSize()
 ```
 
 **C implementation:** [zstd.c:29546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29546)
@@ -1459,7 +1459,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 **Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L14885):**
 
 ```lm2
-archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
+archive.zstd\DCtx_getParameter(input_dctx input_param input_value)
 ```
 
 **C implementation:** [zstd.c:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45079)
@@ -1502,7 +1502,7 @@ how dictionary content is loaded and interpreted.
 **Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L14909):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
+archive.zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:44918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44918)
@@ -1538,7 +1538,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 **Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L14993):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+archive.zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 **C implementation:** [zstd.c:44894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44894)
@@ -1572,7 +1572,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 **Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L14919):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
+archive.zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:44913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44913)
@@ -1607,7 +1607,7 @@ Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx
 **Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L15115):**
 
 ```lm2
-archive\zstd\DCtx_refDDict(input_dctx input_ddict)
+archive.zstd\DCtx_refDDict(input_dctx input_ddict)
 ```
 
 <details>
@@ -1668,7 +1668,7 @@ Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost. A f
 **Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L14951):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
+archive.zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
 ```
 
 <details>
@@ -1722,7 +1722,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 **Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L14971):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
+archive.zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 **C implementation:** [zstd.c:44923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44923)
@@ -1755,7 +1755,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 **Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L14851):**
 
 ```lm2
-archive\zstd\DCtx_reset(input_dctx input_reset)
+archive.zstd\DCtx_reset(input_dctx input_reset)
 ```
 
 **C implementation:** [zstd.c:45155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45155)
@@ -1813,7 +1813,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 **Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15137):**
 
 ```lm2
-archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
+archive.zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 ```
 
 **C implementation:** [zstd.c:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45006)
@@ -1847,7 +1847,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 **Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L14869):**
 
 ```lm2
-archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
+archive.zstd\DCtx_setParameter(input_dctx input_param input_value)
 ```
 
 **C implementation:** [zstd.c:45108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45108)
@@ -1897,7 +1897,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L15773):**
 
 ```lm2
-archive\zstd\DStreamInSize()
+archive.zstd\DStreamInSize()
 ```
 
 <a id="worked-capi_4d8d9157edf28331"></a>
@@ -1906,7 +1906,7 @@ archive\zstd\DStreamInSize()
 Compare the result of `DStreamInSize` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t archive\zstd\DStreamInSize()
+measured :size_t archive.zstd\DStreamInSize()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1959,7 +1959,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L15780):**
 
 ```lm2
-archive\zstd\DStreamOutSize()
+archive.zstd\DStreamOutSize()
 ```
 
 **C implementation:** [zstd.c:44892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44892)
@@ -1993,7 +1993,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 **Call shape [`ZSTD_adjustCParams`](../archive.lm2#L13936):**
 
 ```lm2
-archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
+archive.zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 ```
 
 **C implementation:** [zstd.c:25216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25216)
@@ -2027,7 +2027,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 **Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L13819):**
 
 ```lm2
-archive\zstd\cParam_getBounds(input_cParam)
+archive.zstd\cParam_getBounds(input_cParam)
 ```
 
 **C implementation:** [zstd.c:24002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24002)
@@ -2059,7 +2059,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 **Call shape [`ZSTD_checkCParams`](../archive.lm2#L13845):**
 
 ```lm2
-archive\zstd\checkCParams(input_params)
+archive.zstd\checkCParams(input_params)
 ```
 
 **C implementation:** [zstd.c:24992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24992)
@@ -2116,7 +2116,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_compress`](../archive.lm2#L15546):**
 
 ```lm2
-archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
+archive.zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:29049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29049)
@@ -2153,7 +2153,7 @@ or an error code if it fails (which can be tested using ZSTD_isError()).
 **Call shape [`ZSTD_compress2`](../archive.lm2#L14569):**
 
 ```lm2
-archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
+archive.zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 <details>
@@ -2378,7 +2378,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_compressBound`](../archive.lm2#L16119):**
 
 ```lm2
-archive\zstd\compressBound(input_srcSize)
+archive.zstd\compressBound(input_srcSize)
 ```
 
 **C implementation:** [zstd.c:23641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23641)
@@ -2415,7 +2415,7 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 **Call shape [`ZSTD_compressCCtx`](../archive.lm2#L14620):**
 
 ```lm2
-archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
+archive.zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:29039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29039)
@@ -2439,7 +2439,7 @@ ZstdReuseContext:
         []char:
             first := "first packet"
             second := "second packet: longer and independent"
-        context :@archive\zstd\ZSTD_CCtx archive\createCCtx()
+        context :@archive.zstd\ZSTD_CCtx archive.createCCtx()
         if: context = 0
             return: 1
         packed :[128]uchar
@@ -2453,19 +2453,19 @@ ZstdReuseContext:
             if: i = 1
                 message := @second[0]
                 messageSize := length(second)
-            count :size_t archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
-            if: archive\isError(count) != 0
+            count :size_t archive.compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+            if: archive.isError(count) != 0
                 failed := 1
                 break
-            decoded :size_t archive\decompress(@restored[0] 64 @packed[0] count)
-            if: archive\isError(decoded) != 0 || decoded != messageSize
+            decoded :size_t archive.decompress(@restored[0] 64 @packed[0] count)
+            if: archive.isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
             if: Standard\memcmp(@restored[0] message messageSize) != 0
                 failed := 1
                 break
             i += 1
-        if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
+        if: archive.isError(archive.freeCCtx(context)) != 0 || failed != 0
             return: 1
         Standard\puts("zstd-reuse-context: ok")
         return: 0
@@ -2560,7 +2560,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst
 **Call shape [`ZSTD_compressSequences`](../archive.lm2#L14701):**
 
 ```lm2
-archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
+archive.zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
 ```
 
 <details>
@@ -2635,7 +2635,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 **Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14673):**
 
 ```lm2
-archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
+archive.zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
 ```
 
 <details>
@@ -2680,7 +2680,7 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 **Call shape [`ZSTD_compressStream`](../archive.lm2#L14834):**
 
 ```lm2
-archive\zstd\compressStream(input_zcs input_output input_input)
+archive.zstd\compressStream(input_zcs input_output input_input)
 ```
 
 **C implementation:** [zstd.c:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29893)
@@ -2735,7 +2735,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_compressStream2`](../archive.lm2#L14519):**
 
 ```lm2
-archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
+archive.zstd\compressStream2(input_cctx input_output input_input input_endOp)
 ```
 
 <details>
@@ -2789,7 +2789,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 **Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14727):**
 
 ```lm2
-archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
+archive.zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
 ```
 
 **C implementation:** [zstd.c:30157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30157)
@@ -2877,7 +2877,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L14643):**
 
 ```lm2
-archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
+archive.zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
 ```
 
 **C implementation:** [zstd.c:29504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29504)
@@ -2946,7 +2946,7 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 **Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L14597):**
 
 ```lm2
-archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
+archive.zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:29024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29024)
@@ -2994,7 +2994,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_createCCtx`](../archive.lm2#L15713):**
 
 ```lm2
-archive\zstd\createCCtx()
+archive.zstd\createCCtx()
 ```
 
 **C implementation:** [zstd.c:23668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23668)
@@ -3024,7 +3024,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 **Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L15725):**
 
 ```lm2
-archive\zstd\createCCtxParams()
+archive.zstd\createCCtxParams()
 ```
 
 <details>
@@ -3062,7 +3062,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 **Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L13855):**
 
 ```lm2
-archive\zstd\createCCtx_advanced(input_customMem)
+archive.zstd\createCCtx_advanced(input_customMem)
 ```
 
 **C implementation:** [zstd.c:23687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23687)
@@ -3116,7 +3116,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_createCDict`](../archive.lm2#L14208):**
 
 ```lm2
-archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
+archive.zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 <details>
@@ -3162,7 +3162,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 **Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L14170):**
 
 ```lm2
-archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
+archive.zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
 ```
 
 **C implementation:** [zstd.c:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29215)
@@ -3199,7 +3199,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 **Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L14148):**
 
 ```lm2
-archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
+archive.zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
 ```
 
 **C implementation:** [zstd.c:29292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29292)
@@ -3233,7 +3233,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 **Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L14218):**
 
 ```lm2
-archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
+archive.zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:29318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29318)
@@ -3261,7 +3261,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 **Call shape [`ZSTD_createCStream`](../archive.lm2#L15733):**
 
 ```lm2
-archive\zstd\createCStream()
+archive.zstd\createCStream()
 ```
 
 **C implementation:** [zstd.c:29519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29519)
@@ -3291,7 +3291,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 **Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L13864):**
 
 ```lm2
-archive\zstd\createCStream_advanced(input_customMem)
+archive.zstd\createCStream_advanced(input_customMem)
 ```
 
 **C implementation:** [zstd.c:29530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29530)
@@ -3339,7 +3339,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_createDCtx`](../archive.lm2#L15741):**
 
 ```lm2
-archive\zstd\createDCtx()
+archive.zstd\createDCtx()
 ```
 
 **C implementation:** [zstd.c:43436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43436)
@@ -3369,7 +3369,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 **Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L13873):**
 
 ```lm2
-archive\zstd\createDCtx_advanced(input_customMem)
+archive.zstd\createDCtx_advanced(input_customMem)
 ```
 
 **C implementation:** [zstd.c:43431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43431)
@@ -3422,7 +3422,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_createDDict`](../archive.lm2#L13971):**
 
 ```lm2
-archive\zstd\createDDict(input_dictBuffer input_dictSize)
+archive.zstd\createDDict(input_dictBuffer input_dictSize)
 ```
 
 **C implementation:** [zstd.c:42976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42976)
@@ -3456,7 +3456,7 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 **Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L14190):**
 
 ```lm2
-archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
+archive.zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
 ```
 
 **C implementation:** [zstd.c:42960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42960)
@@ -3489,7 +3489,7 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 **Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L13980):**
 
 ```lm2
-archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
+archive.zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 ```
 
 **C implementation:** [zstd.c:42986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42986)
@@ -3517,7 +3517,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 **Call shape [`ZSTD_createDStream`](../archive.lm2#L15749):**
 
 ```lm2
-archive\zstd\createDStream()
+archive.zstd\createDStream()
 ```
 
 **C implementation:** [zstd.c:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44867)
@@ -3547,7 +3547,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 **Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L13882):**
 
 ```lm2
-archive\zstd\createDStream_advanced(input_customMem)
+archive.zstd\createDStream_advanced(input_customMem)
 ```
 
 **C implementation:** [zstd.c:44878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44878)
@@ -3577,7 +3577,7 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 **Call shape [`ZSTD_createThreadPool`](../archive.lm2#L16088):**
 
 ```lm2
-archive\zstd\createThreadPool(input_numThreads)
+archive.zstd\createThreadPool(input_numThreads)
 ```
 
 **C implementation:** [zstd.c:7925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-7925)
@@ -3611,7 +3611,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 **Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L13896):**
 
 ```lm2
-archive\zstd\dParam_getBounds(input_dParam)
+archive.zstd\dParam_getBounds(input_dParam)
 ```
 
 **C implementation:** [zstd.c:45023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45023)
@@ -3644,7 +3644,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 **Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16140):**
 
 ```lm2
-archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
+archive.zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 ```
 
 **C implementation:** [zstd.c:45195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45195)
@@ -3700,7 +3700,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_decompress`](../archive.lm2#L15446):**
 
 ```lm2
-archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
+archive.zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
 ```
 
 **C implementation:** [zstd.c:44373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44373)
@@ -3732,7 +3732,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 **Call shape [`ZSTD_decompressBegin`](../archive.lm2#L15878):**
 
 ```lm2
-archive\zstd\decompressBegin(input_dctx)
+archive.zstd\decompressBegin(input_dctx)
 ```
 
 **C implementation:** [zstd.c:44747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44747)
@@ -3763,7 +3763,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 **Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15121):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
+archive.zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 ```
 
 **C implementation:** [zstd.c:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44792)
@@ -3795,7 +3795,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 **Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L14926):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
+archive.zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:44776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44776)
@@ -3864,7 +3864,7 @@ upper-bound = # blocks * min(128 KB, Window_Size)
 **Call shape [`ZSTD_decompressBound`](../archive.lm2#L14094):**
 
 ```lm2
-archive\zstd\decompressBound(input_src input_srcSize)
+archive.zstd\decompressBound(input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:43957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43957)
@@ -3900,7 +3900,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 **Call shape [`ZSTD_decompressContinue`](../archive.lm2#L15014):**
 
 ```lm2
-archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
+archive.zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:44447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44447)
@@ -3936,7 +3936,7 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 **Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L15026):**
 
 ```lm2
-archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
+archive.zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:44358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44358)
@@ -4001,7 +4001,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_decompressStream`](../archive.lm2#L15163):**
 
 ```lm2
-archive\zstd\decompressStream(input_zds input_output input_input)
+archive.zstd\decompressStream(input_zds input_output input_input)
 ```
 
 <details>
@@ -4046,7 +4046,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 **Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15098):**
 
 ```lm2
-archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
+archive.zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
 ```
 
 **C implementation:** [zstd.c:45621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45621)
@@ -4103,7 +4103,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L15074):**
 
 ```lm2
-archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
+archive.zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
 ```
 
 **C implementation:** [zstd.c:44851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44851)
@@ -4141,7 +4141,7 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 **Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L15051):**
 
 ```lm2
-archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
+archive.zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:44330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44330)
@@ -4174,7 +4174,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t s
 **Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14032):**
 
 ```lm2
-archive\zstd\decompressionMargin(input_src input_srcSize)
+archive.zstd\decompressionMargin(input_src input_srcSize)
 ```
 
 <details>
@@ -4221,7 +4221,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 **Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L15684):**
 
 ```lm2
-archive\zstd\defaultCLevel()
+archive.zstd\defaultCLevel()
 ```
 
 **C implementation:** [zstd.c:31933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31933)
@@ -4254,7 +4254,7 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 **Call shape [`ZSTD_endStream`](../archive.lm2#L14810):**
 
 ```lm2
-archive\zstd\endStream(input_zcs input_output)
+archive.zstd\endStream(input_zcs input_output)
 ```
 
 **C implementation:** [zstd.c:31777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31777)
@@ -4286,7 +4286,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 **Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L13909):**
 
 ```lm2
-archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
+archive.zstd\estimateCCtxSize(input_maxCompressionLevel)
 ```
 
 <details>
@@ -4342,7 +4342,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 **Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L15962):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
+archive.zstd\estimateCCtxSize_usingCCtxParams(input_params)
 ```
 
 **C implementation:** [zstd.c:25358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25358)
@@ -4372,7 +4372,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 **Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13829):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
+archive.zstd\estimateCCtxSize_usingCParams(input_cParams)
 ```
 
 **C implementation:** [zstd.c:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25377)
@@ -4405,7 +4405,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compres
 **Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L15665):**
 
 ```lm2
-archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
+archive.zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 ```
 
 **C implementation:** [zstd.c:29109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29109)
@@ -4437,7 +4437,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 **Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15636):**
 
 ```lm2
-archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
+archive.zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
 ```
 
 **C implementation:** [zstd.c:29096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29096)
@@ -4469,7 +4469,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 **Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L13918):**
 
 ```lm2
-archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
+archive.zstd\estimateCStreamSize(input_maxCompressionLevel)
 ```
 
 <details>
@@ -4520,7 +4520,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 **Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L15967):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
+archive.zstd\estimateCStreamSize_usingCCtxParams(input_params)
 ```
 
 **C implementation:** [zstd.c:25419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25419)
@@ -4550,7 +4550,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 **Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13834):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
+archive.zstd\estimateCStreamSize_usingCParams(input_cParams)
 ```
 
 **C implementation:** [zstd.c:25443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25443)
@@ -4578,7 +4578,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 **Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L15785):**
 
 ```lm2
-archive\zstd\estimateDCtxSize()
+archive.zstd\estimateDCtxSize()
 ```
 
 **C implementation:** [zstd.c:43353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43353)
@@ -4609,7 +4609,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 **Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L15649):**
 
 ```lm2
-archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
+archive.zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 ```
 
 **C implementation:** [zstd.c:43030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43030)
@@ -4639,7 +4639,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 **Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L16079):**
 
 ```lm2
-archive\zstd\estimateDStreamSize(input_maxWindowSize)
+archive.zstd\estimateDStreamSize(input_maxWindowSize)
 ```
 
 **C implementation:** [zstd.c:45200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45200)
@@ -4670,7 +4670,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 **Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14038):**
 
 ```lm2
-archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
+archive.zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:45208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45208)
@@ -4718,7 +4718,7 @@ however it does mean that all frame data must be present and valid.
 **Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L14114):**
 
 ```lm2
-archive\zstd\findDecompressedSize(input_src input_srcSize)
+archive.zstd\findDecompressedSize(input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:43786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43786)
@@ -4758,7 +4758,7 @@ which is always equal to its content size + 8 bytes for headers.
 **Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14051):**
 
 ```lm2
-archive\zstd\findFrameCompressedSize(input_src input_srcSize)
+archive.zstd\findFrameCompressedSize(input_src input_srcSize)
 ```
 
 <a id="worked-capi_aa79a7c76921c349"></a>
@@ -4767,7 +4767,7 @@ archive\zstd\findFrameCompressedSize(input_src input_srcSize)
 Compare the result of `findFrameCompressedSize` with a reference value `expected` of the same type.
 
 ```lm2
-observed :size_t archive\zstd\findFrameCompressedSize(src srcSize)
+observed :size_t archive.zstd\findFrameCompressedSize(src srcSize)
 matches :int (observed = expected)
 ```
 
@@ -4803,7 +4803,7 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 **Call shape [`ZSTD_flushStream`](../archive.lm2#L14817):**
 
 ```lm2
-archive\zstd\flushStream(input_zcs input_output)
+archive.zstd\flushStream(input_zcs input_output)
 ```
 
 **C implementation:** [zstd.c:31770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31770)
@@ -4837,7 +4837,7 @@ or an error code (if srcSize is too small)
 **Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L14059):**
 
 ```lm2
-archive\zstd\frameHeaderSize(input_src input_srcSize)
+archive.zstd\frameHeaderSize(input_src input_srcSize)
 ```
 
 <a id="worked-capi_d0600b77263e088d"></a>
@@ -4846,8 +4846,8 @@ archive\zstd\frameHeaderSize(input_src input_srcSize)
 Locate the byte after the Zstandard frame header before reading the first block.
 
 ```lm2
-headerBytes :size_t archive\zstd\frameHeaderSize(source sourceBytes)
-failed :uint archive\zstd\isError(headerBytes)
+headerBytes :size_t archive.zstd\frameHeaderSize(source sourceBytes)
+failed :uint archive.zstd\isError(headerBytes)
 if: failed = 0
     firstBlockOffset :size_t headerBytes
 ```
@@ -4903,7 +4903,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_freeCCtx`](../archive.lm2#L15805):**
 
 ```lm2
-archive\zstd\freeCCtx(input_cctx)
+archive.zstd\freeCCtx(input_cctx)
 ```
 
 **C implementation:** [zstd.c:23756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23756)
@@ -4935,7 +4935,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 **Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L15833):**
 
 ```lm2
-archive\zstd\freeCCtxParams(input_params)
+archive.zstd\freeCCtxParams(input_params)
 ```
 
 **C implementation:** [zstd.c:23929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23929)
@@ -4983,7 +4983,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_freeCDict`](../archive.lm2#L15844):**
 
 ```lm2
-archive\zstd\freeCDict(input_CDict)
+archive.zstd\freeCDict(input_CDict)
 ```
 
 **C implementation:** [zstd.c:29329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29329)
@@ -5015,7 +5015,7 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 **Call shape [`ZSTD_freeCStream`](../archive.lm2#L15855):**
 
 ```lm2
-archive\zstd\freeCStream(input_zcs)
+archive.zstd\freeCStream(input_zcs)
 ```
 
 **C implementation:** [zstd.c:29535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29535)
@@ -5067,7 +5067,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_freeDCtx`](../archive.lm2#L15884):**
 
 ```lm2
-archive\zstd\freeDCtx(input_dctx)
+archive.zstd\freeDCtx(input_dctx)
 ```
 
 **C implementation:** [zstd.c:43476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43476)
@@ -5115,7 +5115,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_freeDDict`](../archive.lm2#L15900):**
 
 ```lm2
-archive\zstd\freeDDict(input_ddict)
+archive.zstd\freeDDict(input_ddict)
 ```
 
 **C implementation:** [zstd.c:43017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43017)
@@ -5147,7 +5147,7 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 **Call shape [`ZSTD_freeDStream`](../archive.lm2#L15911):**
 
 ```lm2
-archive\zstd\freeDStream(input_zds)
+archive.zstd\freeDStream(input_zds)
 ```
 
 **C implementation:** [zstd.c:44883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44883)
@@ -5177,7 +5177,7 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 **Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L15928):**
 
 ```lm2
-archive\zstd\freeThreadPool(input_pool)
+archive.zstd\freeThreadPool(input_pool)
 ```
 
 **C implementation:** [zstd.c:8018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-8018)
@@ -5262,7 +5262,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Call shape [`ZSTD_getCParams`](../archive.lm2#L14235):**
 
 ```lm2
-archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
+archive.zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 **C implementation:** [zstd.c:32045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32045)
@@ -5319,7 +5319,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 **Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L15989):**
 
 ```lm2
-archive\zstd\getDictID_fromCDict(input_cdict)
+archive.zstd\getDictID_fromCDict(input_cdict)
 ```
 
 **C implementation:** [zstd.c:29406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29406)
@@ -5371,7 +5371,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16031):**
 
 ```lm2
-archive\zstd\getDictID_fromDDict(input_ddict)
+archive.zstd\getDictID_fromDDict(input_ddict)
 ```
 
 **C implementation:** [zstd.c:43048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43048)
@@ -5404,7 +5404,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 **Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L14017):**
 
 ```lm2
-archive\zstd\getDictID_fromDict(input_dict input_dictSize)
+archive.zstd\getDictID_fromDict(input_dict input_dictSize)
 ```
 
 **C implementation:** [zstd.c:44819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44819)
@@ -5457,7 +5457,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14074):**
 
 ```lm2
-archive\zstd\getDictID_fromFrame(input_src input_srcSize)
+archive.zstd\getDictID_fromFrame(input_src input_srcSize)
 ```
 
 <details>
@@ -5498,7 +5498,7 @@ ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 **Call shape [`ZSTD_getErrorCode`](../archive.lm2#L16070):**
 
 ```lm2
-archive\zstd\getErrorCode(input_functionResult)
+archive.zstd\getErrorCode(input_functionResult)
 ```
 
 **C implementation:** [zstd.c:16061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16061)
@@ -5530,7 +5530,7 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 **Call shape [`ZSTD_getErrorName`](../archive.lm2#L16098):**
 
 ```lm2
-archive\zstd\getErrorName(input_result)
+archive.zstd\getErrorName(input_result)
 ```
 
 **C implementation:** [zstd.c:16057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16057)
@@ -5562,7 +5562,7 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 **Call shape [`ZSTD_getErrorString`](../archive.lm2#L13805):**
 
 ```lm2
-archive\zstd\getErrorString(input_code)
+archive.zstd\getErrorString(input_code)
 ```
 
 **C implementation:** [zstd.c:16065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16065)
@@ -5617,7 +5617,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L14125):**
 
 ```lm2
-archive\zstd\getFrameContentSize(input_src input_srcSize)
+archive.zstd\getFrameContentSize(input_src input_srcSize)
 ```
 
 <details>
@@ -5670,15 +5670,15 @@ ZstdFrameSize:
         while: i < 512
             input[i] := i % 17
             i += 1
-        count :size_t archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
-        if: archive\isError(count) != 0
+        count :size_t archive.zstd\compress(@packed[0] 600 @input[0] 512 3)
+        if: archive.isError(count) != 0
             return: 1
-        if: archive\getFrameContentSize(@packed[0] count) != 512
+        if: archive.getFrameContentSize(@packed[0] count) != 512
             return: 1
-        if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
+        if: archive.getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
             return: 1
-        decoded :size_t archive\decompress(@restored[0] 512 @packed[0] count)
-        if: archive\isError(decoded) != 0 || decoded != 512
+        decoded :size_t archive.decompress(@restored[0] 512 @packed[0] count)
+        if: archive.isError(decoded) != 0 || decoded != 512
             return: 1
         if: Standard\memcmp(@input[0] @restored[0] 512) != 0
             return: 1
@@ -5717,7 +5717,7 @@ or an error code, which can be tested using ZSTD_isError()
 **Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L15181):**
 
 ```lm2
-archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
+archive.zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 ```
 
 **C implementation:** [zstd.c:43702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43702)
@@ -5752,7 +5752,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 **Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15199):**
 
 ```lm2
-archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
+archive.zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
 ```
 
 **C implementation:** [zstd.c:43590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43590)
@@ -5784,7 +5784,7 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 **Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L15941):**
 
 ```lm2
-archive\zstd\getFrameProgression(input_cctx)
+archive.zstd\getFrameProgression(input_cctx)
 ```
 
 **C implementation:** [zstd.c:25481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25481)
@@ -5818,7 +5818,7 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 **Call shape [`ZSTD_getParams`](../archive.lm2#L14252):**
 
 ```lm2
-archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
+archive.zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 **C implementation:** [zstd.c:32071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32071)
@@ -5851,7 +5851,7 @@ ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel 
 **Call shape [`ZSTD_initCStream`](../archive.lm2#L14797):**
 
 ```lm2
-archive\zstd\initCStream(input_zcs input_compressionLevel)
+archive.zstd\initCStream(input_zcs input_compressionLevel)
 ```
 
 <details>
@@ -6028,7 +6028,7 @@ ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 **Call shape [`ZSTD_initDStream`](../archive.lm2#L15918):**
 
 ```lm2
-archive\zstd\initDStream(input_zds)
+archive.zstd\initDStream(input_zds)
 ```
 
 <details>
@@ -6133,7 +6133,7 @@ Limitation 3 : static dctx is incompatible with legacy support.
 **Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L15239):**
 
 ```lm2
-archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
+archive.zstd\initStaticCCtx(input_workspace input_workspaceSize)
 ```
 
 **C implementation:** [zstd.c:23699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23699)
@@ -6169,7 +6169,7 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 **Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L15472):**
 
 ```lm2
-archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
+archive.zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
 ```
 
 **C implementation:** [zstd.c:29355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29355)
@@ -6202,7 +6202,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 **Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L15251):**
 
 ```lm2
-archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
+archive.zstd\initStaticCStream(input_workspace input_workspaceSize)
 ```
 
 **C implementation:** [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525)
@@ -6233,7 +6233,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 **Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L15262):**
 
 ```lm2
-archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
+archive.zstd\initStaticDCtx(input_workspace input_workspaceSize)
 ```
 
 **C implementation:** [zstd.c:43408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43408)
@@ -6268,7 +6268,7 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 **Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L15494):**
 
 ```lm2
-archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+archive.zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 **C implementation:** [zstd.c:42993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42993)
@@ -6301,7 +6301,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 **Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L15274):**
 
 ```lm2
-archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
+archive.zstd\initStaticDStream(input_workspace input_workspaceSize)
 ```
 
 **C implementation:** [zstd.c:44873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44873)
@@ -6359,7 +6359,7 @@ ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 **Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L15693):**
 
 ```lm2
-archive\zstd\isDeterministicBuild()
+archive.zstd\isDeterministicBuild()
 ```
 
 **C implementation:** [zstd.c:16067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16067)
@@ -6411,7 +6411,7 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 **Call shape [`ZSTD_isError`](../archive.lm2#L16109):**
 
 ```lm2
-archive\zstd\isError(input_result)
+archive.zstd\isError(input_result)
 ```
 
 **C implementation:** [zstd.c:16053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16053)
@@ -6444,7 +6444,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 **Call shape [`ZSTD_isFrame`](../archive.lm2#L13951):**
 
 ```lm2
-archive\zstd\isFrame(input_buffer input_size)
+archive.zstd\isFrame(input_buffer input_size)
 ```
 
 **C implementation:** [zstd.c:43528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43528)
@@ -6477,7 +6477,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 **Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L13958):**
 
 ```lm2
-archive\zstd\isSkippableFrame(input_buffer input_size)
+archive.zstd\isSkippableFrame(input_buffer input_size)
 ```
 
 **C implementation:** [zstd.c:43545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43545)
@@ -6507,7 +6507,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 **Call shape [`ZSTD_maxCLevel`](../archive.lm2#L15699):**
 
 ```lm2
-archive\zstd\maxCLevel()
+archive.zstd\maxCLevel()
 ```
 
 **C implementation:** [zstd.c:31931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31931)
@@ -6540,7 +6540,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 **Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15215):**
 
 ```lm2
-archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
+archive.zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 ```
 
 <details>
@@ -6581,7 +6581,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 **Call shape [`ZSTD_minCLevel`](../archive.lm2#L15705):**
 
 ```lm2
-archive\zstd\minCLevel()
+archive.zstd\minCLevel()
 ```
 
 **C implementation:** [zstd.c:31932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31932)
@@ -6611,7 +6611,7 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 **Call shape [`ZSTD_nextInputType`](../archive.lm2#L15865):**
 
 ```lm2
-archive\zstd\nextInputType(input_dctx)
+archive.zstd\nextInputType(input_dctx)
 ```
 
 **C implementation:** [zstd.c:44414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44414)
@@ -6641,7 +6641,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 **Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L15889):**
 
 ```lm2
-archive\zstd\nextSrcSizeToDecompress(input_dctx)
+archive.zstd\nextSrcSizeToDecompress(input_dctx)
 ```
 
 **C implementation:** [zstd.c:44394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44394)
@@ -6677,7 +6677,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapac
 **Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L15588):**
 
 ```lm2
-archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
+archive.zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
 ```
 
 <details>
@@ -6720,7 +6720,7 @@ ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void 
 **Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L14546):**
 
 ```lm2
-archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
+archive.zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
 ```
 
 <details>
@@ -6826,7 +6826,7 @@ note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Seque
 **Call shape [`ZSTD_sequenceBound`](../archive.lm2#L16127):**
 
 ```lm2
-archive\zstd\sequenceBound(input_srcSize)
+archive.zstd\sequenceBound(input_srcSize)
 ```
 
 **C implementation:** [zstd.c:27044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27044)
@@ -6858,7 +6858,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 **Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L15952):**
 
 ```lm2
-archive\zstd\sizeof_CCtx(input_cctx)
+archive.zstd\sizeof_CCtx(input_cctx)
 ```
 
 **C implementation:** [zstd.c:23781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23781)
@@ -6888,7 +6888,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 **Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L15977):**
 
 ```lm2
-archive\zstd\sizeof_CDict(input_cdict)
+archive.zstd\sizeof_CDict(input_cdict)
 ```
 
 <a id="worked-capi_8fe3f13389cb8466"></a>
@@ -6897,7 +6897,7 @@ archive\zstd\sizeof_CDict(input_cdict)
 Compare the result of `sizeof_CDict` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t archive\zstd\sizeof_CDict(cdict)
+measured :size_t archive.zstd\sizeof_CDict(cdict)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -6930,7 +6930,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 **Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L15999):**
 
 ```lm2
-archive\zstd\sizeof_CStream(input_zcs)
+archive.zstd\sizeof_CStream(input_zcs)
 ```
 
 **C implementation:** [zstd.c:23791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23791)
@@ -6960,7 +6960,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 **Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L16009):**
 
 ```lm2
-archive\zstd\sizeof_DCtx(input_dctx)
+archive.zstd\sizeof_DCtx(input_dctx)
 ```
 
 **C implementation:** [zstd.c:43345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43345)
@@ -6990,7 +6990,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 **Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L16019):**
 
 ```lm2
-archive\zstd\sizeof_DDict(input_ddict)
+archive.zstd\sizeof_DDict(input_ddict)
 ```
 
 **C implementation:** [zstd.c:43038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43038)
@@ -7020,7 +7020,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 **Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L16041):**
 
 ```lm2
-archive\zstd\sizeof_DStream(input_zds)
+archive.zstd\sizeof_DStream(input_zds)
 ```
 
 **C implementation:** [zstd.c:45172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45172)
@@ -7058,7 +7058,7 @@ irrespective of the speed of concurrent (and newer) jobs.
 **Call shape [`ZSTD_toFlushNow`](../archive.lm2#L15816):**
 
 ```lm2
-archive\zstd\toFlushNow(input_cctx)
+archive.zstd\toFlushNow(input_cctx)
 ```
 
 **C implementation:** [zstd.c:25505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25505)
@@ -7088,7 +7088,7 @@ ZSTDLIB_API unsigned ZSTD_versionNumber ( void )
 **LMX example:**
 
 ```lm2
-archive\zstd\versionNumber()
+archive.zstd\versionNumber()
 ```
 
 Expected result — `10600`.
@@ -7096,7 +7096,7 @@ Expected result — `10600`.
 **Call shape [`ZSTD_versionNumber`](../archive.lm2#L15794):**
 
 ```lm2
-archive\zstd\versionNumber()
+archive.zstd\versionNumber()
 ```
 
 **C implementation:** [zstd.c:16041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16041)
@@ -7126,7 +7126,7 @@ ZSTDLIB_API const char * ZSTD_versionString ( void )
 **Call shape [`ZSTD_versionString`](../archive.lm2#L15675):**
 
 ```lm2
-archive\zstd\versionString()
+archive.zstd\versionString()
 ```
 
 **C implementation:** [zstd.c:16043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16043)
@@ -7162,7 +7162,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 **Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L15566):**
 
 ```lm2
-archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
+archive.zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
 ```
 
 <details>

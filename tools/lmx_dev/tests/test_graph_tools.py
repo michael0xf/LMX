@@ -133,10 +133,10 @@ Document:
 <a id="invalid"></a>
 ```lm2
 P:
-    return: item.length
+    return: item.length.extra
 ```
 ```text
-P: ) item.length
+P: ) item.length.extra
 ```
 ''')
         result=self.tools.check_doc_examples(['examples.md'])
@@ -148,7 +148,7 @@ P: ) item.length
         exceptions={'format':'lmx-doc-example-exceptions-1','examples':[{'file':'examples.md','anchor':'invalid','sha256':bad['sha256'],'expected':'refused','messageContains':'unexpected dot'}]}
         (self.root/'tools/lmx_dev/doc_examples.json').write_text(json.dumps(exceptions))
         self.assertEqual(self.tools.check_doc_examples(['examples.md'])['result'],'passed')
-        document.write_text(document.read_text().replace('item.length','other.length'))
+        document.write_text(document.read_text().replace('item.length.extra','other.length.extra'))
         result=self.tools.check_doc_examples(['examples.md'])
         self.assertEqual(result['result'],'rejected');self.assertEqual(len(result['staleExceptions']),1)
 

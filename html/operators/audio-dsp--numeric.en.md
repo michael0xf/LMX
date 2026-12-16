@@ -6,7 +6,7 @@ Numeric and special functions — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 Numeric methods evaluate special functions, polynomials and supporting quantities for signal processing. Arguments are explicit; coefficients and valid domains belong to each particular function.
 
@@ -28,14 +28,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_level`, `_callback`, `_context`, `_config`, `_fid` | Log settings: message threshold, callback with user data, configuration or output stream. |
 | `_i`, `_wlen` | Index and window length for auxiliary window functions. |
 
-- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8093)
+- [`audio.dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8093)
 
   log Modified Bessel function of the first kind
 
   **Call shape [`liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
+  audio.dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
   ```
 
   <details>
@@ -55,14 +55,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8086)
+- [`audio.dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8086)
 
   Bessel function of the first kind
 
   **Call shape [`liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_besseljf(input__nu input__z)
+  audio.dsp\liquid_dsp\liquid_besseljf(input__nu input__z)
   ```
 
   **C implementation:** [math.bessel.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=en#line-124)
@@ -75,14 +75,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8409)
+- [`audio.dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8409)
 
   Bessel function of the first kind (order zero)
 
   **Call shape [`liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_besselj0f(input__z)
+  audio.dsp\liquid_dsp\liquid_besselj0f(input__z)
   ```
 
   **C implementation:** [math.bessel.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=en#line-170)
@@ -95,14 +95,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8079)
+- [`audio.dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8079)
 
   Modified Bessel function of the first kind
 
   **Call shape [`liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_besselif(input__nu input__z)
+  audio.dsp\liquid_dsp\liquid_besselif(input__nu input__z)
   ```
 
   **C implementation:** [math.bessel.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=en#line-94)
@@ -115,14 +115,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8403)
+- [`audio.dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8403)
 
   Modified Bessel function of the first kind (order zero)
 
   **Call shape [`liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
+  audio.dsp\liquid_dsp\liquid_besseli0f(input__z)
   ```
 
   <details>
@@ -142,14 +142,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L7951)
+- [`audio.dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L7951)
 
   Marcum Q-function (M=1)
 
   **Call shape [`liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L7951):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
+  audio.dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
   ```
 
   <details>
@@ -171,14 +171,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L15653)
+- [`audio.dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L15653)
 
   Marcum Q-function
 
   **Call shape [`liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L15653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
+  audio.dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
   ```
 
   <details>
@@ -200,14 +200,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8397)
+- [`audio.dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8397)
 
   Q function
 
   **Call shape [`liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_Qf(input__z)
+  audio.dsp\liquid_dsp\liquid_Qf(input__z)
   ```
 
   <details>
@@ -231,14 +231,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8415)
+- [`audio.dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8415)
 
   Gamma(z)
 
   **Call shape [`liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_gammaf(input__z)
+  audio.dsp\liquid_dsp\liquid_gammaf(input__z)
   ```
 
   **C implementation:** [math.gamma.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-74)
@@ -251,14 +251,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L18310)
+- [`audio.dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L18310)
 
   n-dimensional inverse Gauss utility function (minimum at _v = {0,0,0...}
 
   **Call shape [`liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L18310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
   ```
 
   <details>
@@ -278,14 +278,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8421)
+- [`audio.dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8421)
 
   MODULE : math
 
   **Call shape [`liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8421):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
+  audio.dsp\liquid_dsp\liquid_lngammaf(input__z)
   ```
 
   <details>
@@ -315,14 +315,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8433)
+- [`audio.dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8433)
 
   lower incomplete gamma function
 
   **Call shape [`liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
+  audio.dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
   ```
 
   **C implementation:** [math.gamma.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-96)
@@ -335,14 +335,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8441)
+- [`audio.dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8441)
 
   upper incomplete gamma function
 
   **Call shape [`liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
+  audio.dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
   ```
 
   **C implementation:** [math.gamma.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-136)
@@ -355,7 +355,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_log`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_028aff9a92fc9a9b)
+- [`audio.dsp\liquid_log`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_028aff9a92fc9a9b)
 
   append a log message to the logger
 
@@ -371,14 +371,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L16614)
+- [`audio.dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L16614)
 
   add callback with context
 
   **Call shape [`liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L16614):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
+  audio.dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
   ```
 
   <details>
@@ -398,14 +398,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L16642)
+- [`audio.dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L16642)
 
   add file pointer for which to append logs; use :api:`liquid_logger_close_file` to cease appending to the file
 
   **Call shape [`liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L16642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
+  audio.dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
   ```
 
   <details>
@@ -425,14 +425,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L16535)
+- [`audio.dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L16535)
 
   open file for appending logs, returning pointer to file handle (or NULL upon error); use :api:`liquid_logger_close_file` to cease appending to the file _fid : file handle _return : FILE pointer if file was successfully opened for writing, otherwise NULL
 
   **Call shape [`liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L16535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
+  audio.dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
   ```
 
   <details>
@@ -453,14 +453,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L16627)
+- [`audio.dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L16627)
 
   close file and remove from callback list
 
   **Call shape [`liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L16627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
+  audio.dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
   ```
 
   <details>
@@ -480,7 +480,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_32a3f9c0da9f80a6)
+- [`audio.dsp\liquid_logger_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_32a3f9c0da9f80a6)
 
   create logger object with default parameters
 
@@ -496,14 +496,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9536)
+- [`audio.dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9536)
 
   destroy logger object, freeing all internal memory
 
   **Call shape [`liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_destroy(input__q)
+  audio.dsp\liquid_dsp\liquid_logger_destroy(input__q)
   ```
 
   **C implementation — source variants:** [logging.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-293) · [logging.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-706)
@@ -516,14 +516,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L9558)
+- [`audio.dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L9558)
 
   get output configuration
 
   **Call shape [`liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L9558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_config(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_config(input_q)
   ```
 
   **C implementation:** [logging.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-365)
@@ -536,14 +536,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L9564)
+- [`audio.dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L9564)
 
   get logging level for main display
 
   **Call shape [`liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L9564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_level(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_level(input_q)
   ```
 
   **C implementation:** [logging.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-349)
@@ -556,14 +556,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L9574)
+- [`audio.dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L9574)
 
   get the number of callbacks currently used _return : the number of callbacks currently used
 
   **Call shape [`liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L9574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
   ```
 
   <details>
@@ -583,14 +583,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L9580)
+- [`audio.dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L9580)
 
   get the number of "debug" log events _return : the number of "debug" events logged
 
   **Call shape [`liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L9580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_debug(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_debug(input_q)
   ```
 
   **C implementation:** [logging.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-596)
@@ -603,14 +603,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L9586)
+- [`audio.dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L9586)
 
   get the number of "error" log events _return : the number of "error" events logged
 
   **Call shape [`liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L9586):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_error(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_error(input_q)
   ```
 
   **C implementation:** [logging.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-611)
@@ -623,14 +623,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L9592)
+- [`audio.dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L9592)
 
   get the total number of log events _return : the total number of log events
 
   **Call shape [`liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L9592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_events(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_events(input_q)
   ```
 
   **C implementation:** [logging.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-583)
@@ -643,14 +643,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L9598)
+- [`audio.dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L9598)
 
   get the number of "fatal" log events _return : the number of "fatal" events logged
 
   **Call shape [`liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L9598):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_fatal(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_fatal(input_q)
   ```
 
   **C implementation:** [logging.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-616)
@@ -663,14 +663,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L9604)
+- [`audio.dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L9604)
 
   get the number of "info" log events _return : the number of "info" events logged
 
   **Call shape [`liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L9604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_info(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_info(input_q)
   ```
 
   **C implementation:** [logging.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-601)
@@ -683,14 +683,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L9610)
+- [`audio.dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L9610)
 
   get the number of "trace" log events _return : the number of "trace" events logged
 
   **Call shape [`liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L9610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_trace(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_trace(input_q)
   ```
 
   **C implementation:** [logging.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-591)
@@ -703,14 +703,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L9616)
+- [`audio.dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L9616)
 
   get the number of "warning" log events _return : the number of "warning" events logged
 
   **Call shape [`liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L9616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_get_num_warn(input_q)
+  audio.dsp\liquid_dsp\liquid_logger_get_num_warn(input_q)
   ```
 
   **C implementation:** [logging.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-606)
@@ -723,14 +723,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L9542)
+- [`audio.dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L9542)
 
   print logger information to stdout
 
   **Call shape [`liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L9542):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_print(input__q)
+  audio.dsp\liquid_dsp\liquid_logger_print(input__q)
   ```
 
   **C implementation — source variants:** [logging.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-318) · [logging.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-714)
@@ -743,14 +743,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L9548)
+- [`audio.dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L9548)
 
   reset internal logger object counters, reset level, clear callbacks
 
   **Call shape [`liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L9548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_reset(input__q)
+  audio.dsp\liquid_dsp\liquid_logger_reset(input__q)
   ```
 
   **C implementation — source variants:** [logging.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-299) · [logging.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-710)
@@ -763,14 +763,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L16549)
+- [`audio.dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L16549)
 
   set output display configuration
 
   **Call shape [`liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L16549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
+  audio.dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
   ```
 
   <details>
@@ -790,14 +790,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L16518)
+- [`audio.dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L16518)
 
   Configure the logging object based on string. This sets both the output display as well as the level to allow for easy command-line parsing.
 
   **Call shape [`liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L16518):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
+  audio.dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
   ```
 
   <details>
@@ -817,14 +817,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L16561)
+- [`audio.dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L16561)
 
   set log level; any value below this will not be logged
 
   **Call shape [`liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L16561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_set_level(input_q input__level)
+  audio.dsp\liquid_dsp\liquid_logger_set_level(input_q input__level)
   ```
 
   **C implementation — source variants:** [logging.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-335) · [logging.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-718)
@@ -837,14 +837,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L16597)
+- [`audio.dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L16597)
 
   add lock function with context
 
   **Call shape [`liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L16597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_logger_set_lock(input__q input__callback input__context)
+  audio.dsp\liquid_dsp\liquid_logger_set_lock(input__q input__callback input__context)
   ```
 
   **C implementation — source variants:** [logging.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-451) · [logging.c:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-726)
@@ -857,14 +857,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8449)
+- [`audio.dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8449)
 
   lower incomplete gamma function
 
   **Call shape [`liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
+  audio.dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
   ```
 
   **C implementation:** [math.gamma.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-143)
@@ -877,14 +877,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L30516)
+- [`audio.dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L30516)
 
   Triangular window
 
   **Call shape [`liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L30516):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
+  audio.dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
   ```
 
   <details>
@@ -904,14 +904,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8457)
+- [`audio.dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8457)
 
   upper incomplete gamma function
 
   **Call shape [`liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
+  audio.dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
   ```
 
   **C implementation:** [math.gamma.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-149)
@@ -924,14 +924,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L8223)
+- [`audio.dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L8223)
 
   sin(pi x) / (pi x)
 
   **Call shape [`sincf`](../../docs/core_catalog/bindings/audio.lm2#L8223):**
 
   ```lm2
-  audio\dsp\liquid_dsp\sincf(input__x)
+  audio.dsp\liquid_dsp\sincf(input__x)
   ```
 
   <a id="worked-capi_460fee59c444a0ba"></a>
@@ -940,7 +940,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   Measure how far the result of `sincf` lies from `reference`.
 
   ```lm2
-  float: observed := audio\dsp\liquid_dsp\sincf(_x), difference := observed - reference
+  float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -962,12 +962,12 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L30523)
+- [`audio.dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L30523)
 
   **Call shape [`triangular`](../../docs/core_catalog/bindings/audio.lm2#L30523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\triangular(input__i input__wlen input__n)
+  audio.dsp\liquid_dsp\triangular(input__i input__wlen input__n)
   ```
 
   **C implementation:** [windows.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-392)
@@ -988,14 +988,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_theta`, `_n` | Array of `_n` phases in radians; `unwrap` modifies it in place to remove 2π jumps. |
 | `_v`, `_val`, `_unit`, `_scale` | Value to express with a scale factor; `_unit`/`_scale` receive the selected unit and scale. |
 
-- [`audio\dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L28521)
+- [`audio.dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L28521)
 
   convert a raw value into a metric-scaled magnitude and return the unit prefix, example: 0.01397 -> 13.97 with unit 'm'
 
   **Call shape [`liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L28521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_convert_units(input__v)
+  audio.dsp\liquid_dsp\liquid_convert_units(input__v)
   ```
 
   <a id="worked-capi_915e5fd82b4d51c5"></a>
@@ -1008,7 +1008,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
       _v :@float
       return: char
       run:
-          return: audio\dsp\liquid_dsp\liquid_convert_units(_v)
+          return: audio.dsp\liquid_dsp\liquid_convert_units(_v)
   ```
 
   Calling `run` yields a `char` value that another method of the same input type can receive.
@@ -1031,14 +1031,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14098)
+- [`audio.dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14098)
 
   get scale for constant, particularly for plotting purposes
 
   **Call shape [`liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_get_scale(input__val input__unit input__scale)
+  audio.dsp\liquid_dsp\liquid_get_scale(input__val input__unit input__scale)
   ```
 
   **C implementation:** [utility.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=en#line-40)
@@ -1051,14 +1051,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334)
+- [`audio.dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334)
 
   nco utilities
 
   **Call shape [`liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
+  audio.dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
   ```
 
   <details>
@@ -1080,14 +1080,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L19341)
+- [`audio.dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L19341)
 
   unwrap phase of array (advanced)
 
   **Call shape [`liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L19341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
+  audio.dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
   ```
 
   <details>
@@ -1116,14 +1116,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_n`, `_p`, `_q`, `_base`, `_exp`, `_k`, `_x` | Integer arguments for factorization, modular exponentiation, primality or bit operations. |
 | `_factors`, `_num_factors` | Array of factors found and destination for their count. |
 
-- [`audio\dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L25557)
+- [`audio.dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L25557)
 
   compute number's prime factors
 
   **Call shape [`liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L25557):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
+  audio.dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
   ```
 
   <details>
@@ -1143,14 +1143,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30931)
+- [`audio.dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30931)
 
   n!
 
   **Call shape [`liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30931):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_factorialf(input__n)
+  audio.dsp\liquid_dsp\liquid_factorialf(input__n)
   ```
 
   <details>
@@ -1170,14 +1170,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L31164)
+- [`audio.dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L31164)
 
   compute greatest common divisor between to integers \(p\) and \(q\)
 
   **Call shape [`liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L31164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_gcd(input__p input__q)
+  audio.dsp\liquid_dsp\liquid_gcd(input__p input__q)
   ```
 
   **C implementation:** [modular_arithmetic.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-116)
@@ -1190,14 +1190,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30951)
+- [`audio.dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30951)
 
   is number prime?
 
   **Call shape [`liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30951):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_is_prime(input__n)
+  audio.dsp\liquid_dsp\liquid_is_prime(input__n)
   ```
 
   <a id="worked-capi_a5f1c9643ff35e5f"></a>
@@ -1207,7 +1207,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   ```lm2
   candidate :uint 17
-  prime :int audio\dsp\liquid_dsp\liquid_is_prime(candidate)
+  prime :int audio.dsp\liquid_dsp\liquid_is_prime(candidate)
   ```
 
   Its only positive divisors are 1 and 17.
@@ -1231,14 +1231,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L30431)
+- [`audio.dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L30431)
 
   compute c = base^exp (mod n)
 
   **Call shape [`liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L30431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modpow(input__base input__exp input__n)
+  audio.dsp\liquid_dsp\liquid_modpow(input__base input__exp input__n)
   ```
 
   **C implementation:** [modular_arithmetic.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-147)
@@ -1251,14 +1251,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30879)
+- [`audio.dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30879)
 
   (n choose k) = n! / ( k! (n-k)! )
 
   **Call shape [`liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_nchoosek(input__n input__k)
+  audio.dsp\liquid_dsp\liquid_nchoosek(input__n input__k)
   ```
 
   **C implementation:** [math.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-159)
@@ -1271,14 +1271,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L31286)
+- [`audio.dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L31286)
 
   next power of 2 : y = ceil(log2(_x))
 
   **Call shape [`liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L31286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_nextpow2(input__x)
+  audio.dsp\liquid_dsp\liquid_nextpow2(input__x)
   ```
 
   **C implementation:** [math.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-142)
@@ -1291,14 +1291,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30856)
+- [`audio.dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30856)
 
   find smallest primitive root of _n
 
   **Call shape [`liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_primitive_root(input__n)
+  audio.dsp\liquid_dsp\liquid_primitive_root(input__n)
   ```
 
   **C implementation:** [modular_arithmetic.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-160)
@@ -1311,14 +1311,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30862)
+- [`audio.dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30862)
 
   find smallest primitive root of _n, assuming _n is prime
 
   **Call shape [`liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30862):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
+  audio.dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
   ```
 
   <details>
@@ -1338,14 +1338,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30868)
+- [`audio.dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30868)
 
   Euler's totient function
 
   **Call shape [`liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_totient(input__n)
+  audio.dsp\liquid_dsp\liquid_totient(input__n)
   ```
 
   **C implementation:** [modular_arithmetic.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-225)
@@ -1358,14 +1358,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L25565)
+- [`audio.dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L25565)
 
   compute number's unique prime factors
 
   **Call shape [`liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L25565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)
+  audio.dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)
   ```
 
   <details>

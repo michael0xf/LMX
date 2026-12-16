@@ -9,10 +9,10 @@
 
 ```lm2
 HasThreeItems:
-    arrayTag :@document\binary\mpack\mpack_tag_t
+    arrayTag :@document.binary\mpack\mpack_tag_t
     return: int
     run:
-        count :uint32_t document\binary\mpack\mpack_tag_array_count(arrayTag)
+        count :uint32_t document.binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -59,7 +59,7 @@ void mpack_assert_fail ( const char * message )
 **Форма вызова [`mpack_assert_fail`](../document.lm2#L2775):**
 
 ```lm2
-document\binary\mpack\mpack_assert_fail(input_message)
+document.binary\mpack\mpack_assert_fail(input_message)
 ```
 
 <details>
@@ -100,7 +100,7 @@ void mpack_break_hit ( const char * message )
 **Форма вызова [`mpack_break_hit`](../document.lm2#L2782):**
 
 ```lm2
-document\binary\mpack\mpack_break_hit(input_message)
+document.binary\mpack\mpack_break_hit(input_message)
 ```
 
 <details>
@@ -164,7 +164,7 @@ void mpack_build_array ( struct mpack_writer_t * writer )
 **Форма вызова [`mpack_build_array`](../document.lm2#L6795):**
 
 ```lm2
-document\binary\mpack\mpack_build_array(input_writer)
+document.binary\mpack\mpack_build_array(input_writer)
 ```
 
 <details>
@@ -209,7 +209,7 @@ void mpack_build_map ( struct mpack_writer_t * writer )
 **Форма вызова [`mpack_build_map`](../document.lm2#L6801):**
 
 ```lm2
-document\binary\mpack\mpack_build_map(input_writer)
+document.binary\mpack\mpack_build_map(input_writer)
 ```
 
 <details>
@@ -260,10 +260,10 @@ MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
 **Форма вызова [`mpack_builder_compound_pop`](../document.lm2#L6726):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_pop(input_writer)
+document.binary\mpack\mpack_builder_compound_pop(input_writer)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -288,10 +288,10 @@ MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
 **Форма вызова [`mpack_builder_compound_push`](../document.lm2#L6731):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_push(input_writer)
+document.binary\mpack\mpack_builder_compound_push(input_writer)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -318,7 +318,7 @@ void mpack_complete_array ( struct mpack_writer_t * writer )
 **Форма вызова [`mpack_complete_array`](../document.lm2#L6807):**
 
 ```lm2
-document\binary\mpack\mpack_complete_array(input_writer)
+document.binary\mpack\mpack_complete_array(input_writer)
 ```
 
 <details>
@@ -355,7 +355,7 @@ void mpack_complete_map ( struct mpack_writer_t * writer )
 **Форма вызова [`mpack_complete_map`](../document.lm2#L6813):**
 
 ```lm2
-document\binary\mpack\mpack_complete_map(input_writer)
+document.binary\mpack\mpack_complete_map(input_writer)
 ```
 
 <details>
@@ -392,7 +392,7 @@ void mpack_discard ( mpack_reader_t * reader )
 **Форма вызова [`mpack_discard`](../document.lm2#L6428):**
 
 ```lm2
-document\binary\mpack\mpack_discard(input_reader)
+document.binary\mpack\mpack_discard(input_reader)
 ```
 
 **Реализация C:** [mpack-reader.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-991)
@@ -422,7 +422,7 @@ MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
 **Форма вызова [`mpack_done_array`](../document.lm2#L6434):**
 
 ```lm2
-document\binary\mpack\mpack_done_array(input_reader)
+document.binary\mpack\mpack_done_array(input_reader)
 ```
 
 <details>
@@ -432,7 +432,7 @@ document\binary\mpack\mpack_done_array(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-761) · [Адаптер LMX: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
+**Реализация в заголовке:** [mpack-reader.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-761) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
 Источник: [mpack-reader.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-756) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422) · [mpack-reader.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-761) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
@@ -459,7 +459,7 @@ MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
 **Форма вызова [`mpack_done_bin`](../document.lm2#L6440):**
 
 ```lm2
-document\binary\mpack\mpack_done_bin(input_reader)
+document.binary\mpack\mpack_done_bin(input_reader)
 ```
 
 <details>
@@ -471,7 +471,7 @@ document\binary\mpack\mpack_done_bin(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-794) · [Адаптер LMX: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
+**Реализация в заголовке:** [mpack-reader.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-794) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
 Источник: [mpack-reader.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-787) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422) · [mpack-reader.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-794) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
@@ -498,7 +498,7 @@ MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
 **Форма вызова [`mpack_done_ext`](../document.lm2#L6446):**
 
 ```lm2
-document\binary\mpack\mpack_done_ext(input_reader)
+document.binary\mpack\mpack_done_ext(input_reader)
 ```
 
 <details>
@@ -512,7 +512,7 @@ document\binary\mpack\mpack_done_ext(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-808) · [Адаптер LMX: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
+**Реализация в заголовке:** [mpack-reader.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-808) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
 Источник: [mpack-reader.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-799) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422) · [mpack-reader.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-808) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
@@ -539,7 +539,7 @@ MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
 **Форма вызова [`mpack_done_map`](../document.lm2#L6452):**
 
 ```lm2
-document\binary\mpack\mpack_done_map(input_reader)
+document.binary\mpack\mpack_done_map(input_reader)
 ```
 
 <details>
@@ -551,7 +551,7 @@ document\binary\mpack\mpack_done_map(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-772) · [Адаптер LMX: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
+**Реализация в заголовке:** [mpack-reader.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-772) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
 Источник: [mpack-reader.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-765) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422) · [mpack-reader.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-772) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
@@ -578,7 +578,7 @@ MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
 **Форма вызова [`mpack_done_str`](../document.lm2#L6458):**
 
 ```lm2
-document\binary\mpack\mpack_done_str(input_reader)
+document.binary\mpack\mpack_done_str(input_reader)
 ```
 
 <details>
@@ -590,7 +590,7 @@ document\binary\mpack\mpack_done_str(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-783) · [Адаптер LMX: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
+**Реализация в заголовке:** [mpack-reader.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-783) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
 Источник: [mpack-reader.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-776) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422) · [mpack-reader.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-783) · [LMX adapter: document.lm2:6422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6422)
 
@@ -618,7 +618,7 @@ void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
 **Форма вызова [`mpack_done_type`](../document.lm2#L4059):**
 
 ```lm2
-document\binary\mpack\mpack_done_type(input_reader input_type)
+document.binary\mpack\mpack_done_type(input_reader input_type)
 ```
 
 <details>
@@ -630,7 +630,7 @@ document\binary\mpack\mpack_done_type(input_reader input_type)
 
 **Реализация C:** [mpack-reader.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1082)
 
-**Реализация в заголовке:** [mpack-reader.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-750) · [Адаптер LMX: document.lm2:4052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4052)
+**Реализация в заголовке:** [mpack-reader.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-750) · [LMX adapter: document.lm2:4052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4052)
 
 Источник: [mpack-reader.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-742) · [LMX adapter: document.lm2:4052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4052) · [mpack-reader.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-748) · [LMX adapter: document.lm2:4052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4052)
 
@@ -659,7 +659,7 @@ const char * mpack_error_to_string ( mpack_error_t error )
 **Форма вызова [`mpack_error_to_string`](../document.lm2#L5718):**
 
 ```lm2
-document\binary\mpack\mpack_error_to_string(input_error)
+document.binary\mpack\mpack_error_to_string(input_error)
 ```
 
 **Реализация C:** [mpack-common.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-28)
@@ -691,7 +691,7 @@ uint32_t mpack_expect_array ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_array`](../document.lm2#L6362):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array(input_reader)
+document.binary\mpack\mpack_expect_array(input_reader)
 ```
 
 <details>
@@ -735,7 +735,7 @@ void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_
 **Форма вызова [`mpack_expect_array_alloc_impl`](../document.lm2#L4551):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
+document.binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
 ```
 
 **Реализация C:** [mpack-expect.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-454)
@@ -766,7 +766,7 @@ void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
 **Форма вызова [`mpack_expect_array_match`](../document.lm2#L4603):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_match(input_reader input_count)
+document.binary\mpack\mpack_expect_array_match(input_reader input_count)
 ```
 
 <details>
@@ -809,7 +809,7 @@ MPACK_INLINE uint32_t mpack_expect_array_max ( mpack_reader_t * reader , uint32_
 **Форма вызова [`mpack_expect_array_max`](../document.lm2#L4637):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
+document.binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 ```
 
 <details>
@@ -824,7 +824,7 @@ mpack_error_type, если значение не является array или �
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-801) · [Адаптер LMX: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
+**Реализация в заголовке:** [mpack-expect.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-801) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
 
 Источник: [mpack-expect.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-789) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629) · [mpack-expect.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-801) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
 
@@ -855,7 +855,7 @@ bool mpack_expect_array_max_or_nil ( mpack_reader_t * reader , uint32_t max_coun
 **Форма вызова [`mpack_expect_array_max_or_nil`](../document.lm2#L4696):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
+document.binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
 ```
 
 <details>
@@ -897,7 +897,7 @@ bool mpack_expect_array_or_nil ( mpack_reader_t * reader , uint32_t * count )
 **Форма вызова [`mpack_expect_array_or_nil`](../document.lm2#L4363):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
+document.binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 ```
 
 <a id="worked-capi_1e82a50ef8dea3e4"></a>
@@ -907,7 +907,7 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_array_or_nil(reader count)
+flag :native_bool document.binary\mpack\mpack_expect_array_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -956,7 +956,7 @@ uint32_t mpack_expect_array_range ( mpack_reader_t * reader , uint32_t min_count
 **Форма вызова [`mpack_expect_array_range`](../document.lm2#L4721):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
+document.binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
 ```
 
 <details>
@@ -1000,7 +1000,7 @@ uint32_t mpack_expect_bin ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_bin`](../document.lm2#L6368):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin(input_reader)
+document.binary\mpack\mpack_expect_bin(input_reader)
 ```
 
 <details>
@@ -1043,7 +1043,7 @@ char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_
 **Форма вызова [`mpack_expect_bin_alloc`](../document.lm2#L4532):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
+document.binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
 ```
 
 **Реализация C:** [mpack-expect.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-717)
@@ -1077,7 +1077,7 @@ size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size
 **Форма вызова [`mpack_expect_bin_buf`](../document.lm2#L4141):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1117,7 +1117,7 @@ MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t 
 **Форма вызова [`mpack_expect_bin_max`](../document.lm2#L4669):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 ```
 
 <details>
@@ -1129,7 +1129,7 @@ mpack_error_type возникает, если значение не являет
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1115) · [Адаптер LMX: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
+**Реализация в заголовке:** [mpack-expect.h:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1115) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
 
 Источник: [mpack-expect.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1104) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660) · [mpack-expect.h:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1115) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
 
@@ -1157,7 +1157,7 @@ MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t cou
 **Форма вызова [`mpack_expect_bin_size`](../document.lm2#L4610):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
+document.binary\mpack\mpack_expect_bin_size(input_reader input_count)
 ```
 
 <details>
@@ -1169,7 +1169,7 @@ mpack_error_type, если значение не является двоичны
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1135) · [Адаптер LMX: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
+**Реализация в заголовке:** [mpack-expect.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1135) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
 
 Источник: [mpack-expect.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1124) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596) · [mpack-expect.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1135) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
 
@@ -1198,7 +1198,7 @@ void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t
 **Форма вызова [`mpack_expect_bin_size_buf`](../document.lm2#L4266):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1239,7 +1239,7 @@ bool mpack_expect_bool ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_bool`](../document.lm2#L6322):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bool(input_reader)
+document.binary\mpack\mpack_expect_bool(input_reader)
 ```
 
 <a id="worked-capi_f7b8a7cc8e78cdb5"></a>
@@ -1249,7 +1249,7 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_bool(reader)
+flag :native_bool document.binary\mpack\mpack_expect_bool(reader)
 if: flag
     matches += 1
 ```
@@ -1292,7 +1292,7 @@ void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
 **Форма вызова [`mpack_expect_cstr`](../document.lm2#L4155):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1333,7 +1333,7 @@ char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 **Форма вызова [`mpack_expect_cstr_alloc`](../document.lm2#L4478):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 ```
 
 <details>
@@ -1374,7 +1374,7 @@ MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char
 **Форма вызова [`mpack_expect_cstr_match`](../document.lm2#L3674):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
+document.binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 ```
 
 <details>
@@ -1384,7 +1384,7 @@ document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1079) · [Адаптер LMX: document.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3667)
+**Реализация в заголовке:** [mpack-expect.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1079) · [LMX adapter: document.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3667)
 
 Источник: [mpack-expect.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1072) · [LMX adapter: document.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3667) · [mpack-expect.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1079) · [LMX adapter: document.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3667)
 
@@ -1413,7 +1413,7 @@ double mpack_expect_double ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_double`](../document.lm2#L6178):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double(input_reader)
+document.binary\mpack\mpack_expect_double(input_reader)
 ```
 
 <details>
@@ -1456,7 +1456,7 @@ double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , 
 **Форма вызова [`mpack_expect_double_range`](../document.lm2#L3793):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -1497,7 +1497,7 @@ double mpack_expect_double_strict ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_double_strict`](../document.lm2#L6185):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_strict(input_reader)
+document.binary\mpack\mpack_expect_double_strict(input_reader)
 ```
 
 <details>
@@ -1547,7 +1547,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum(reader, fruits, COUNT);
 **Форма вызова [`mpack_expect_enum`](../document.lm2#L3726):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
+document.binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
 ```
 
 <details>
@@ -1605,7 +1605,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum_optional(reader, fruits, COUNT);
 **Форма вызова [`mpack_expect_enum_optional`](../document.lm2#L3736):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
+document.binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
 ```
 
 <details>
@@ -1653,7 +1653,7 @@ uint32_t mpack_expect_ext ( mpack_reader_t * reader , int8_t * type )
 **Форма вызова [`mpack_expect_ext`](../document.lm2#L4279):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext(input_reader input_type)
+document.binary\mpack\mpack_expect_ext(input_reader input_type)
 ```
 
 <details>
@@ -1705,7 +1705,7 @@ char * mpack_expect_ext_alloc ( mpack_reader_t * reader , int8_t * type , size_t
 **Форма вызова [`mpack_expect_ext_alloc`](../document.lm2#L4316):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
+document.binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
 ```
 
 <details>
@@ -1757,7 +1757,7 @@ size_t mpack_expect_ext_buf ( mpack_reader_t * reader , int8_t * type , char * b
 **Форма вызова [`mpack_expect_ext_buf`](../document.lm2#L4297):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
+document.binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
 ```
 
 <details>
@@ -1808,7 +1808,7 @@ MPACK_INLINE uint32_t mpack_expect_ext_max ( mpack_reader_t * reader , int8_t * 
 **Форма вызова [`mpack_expect_ext_max`](../document.lm2#L4347):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
+document.binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
 ```
 
 <details>
@@ -1830,7 +1830,7 @@ type будет определяемым пользователем type в ди
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:1228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1228) · [Адаптер LMX: document.lm2:4335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4335)
+**Реализация в заголовке:** [mpack-expect.h:1228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1228) · [LMX adapter: document.lm2:4335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4335)
 
 Источник: [mpack-expect.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1202) · [LMX adapter: document.lm2:4335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4335) · [mpack-expect.h:1228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1228) · [LMX adapter: document.lm2:4335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4335)
 
@@ -1859,7 +1859,7 @@ MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * typ
 **Форма вызова [`mpack_expect_ext_size`](../document.lm2#L4331):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
+document.binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 ```
 
 <details>
@@ -1881,7 +1881,7 @@ type будет определяемым пользователем type в ди
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1263) · [Адаптер LMX: document.lm2:4321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4321)
+**Реализация в заголовке:** [mpack-expect.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1263) · [LMX adapter: document.lm2:4321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4321)
 
 Источник: [mpack-expect.h:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1237) · [LMX adapter: document.lm2:4321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4321) · [mpack-expect.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1263) · [LMX adapter: document.lm2:4321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4321)
 
@@ -1908,7 +1908,7 @@ void mpack_expect_false ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_false`](../document.lm2#L6464):**
 
 ```lm2
-document\binary\mpack\mpack_expect_false(input_reader)
+document.binary\mpack\mpack_expect_false(input_reader)
 ```
 
 **Реализация C:** [mpack-expect.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-339)
@@ -1940,7 +1940,7 @@ float mpack_expect_float ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_float`](../document.lm2#L6196):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float(input_reader)
+document.binary\mpack\mpack_expect_float(input_reader)
 ```
 
 <details>
@@ -1983,7 +1983,7 @@ float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , flo
 **Форма вызова [`mpack_expect_float_range`](../document.lm2#L3808):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2024,7 +2024,7 @@ float mpack_expect_float_strict ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_float_strict`](../document.lm2#L6203):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_strict(input_reader)
+document.binary\mpack\mpack_expect_float_strict(input_reader)
 ```
 
 <details>
@@ -2063,7 +2063,7 @@ int16_t mpack_expect_i16 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_i16`](../document.lm2#L6223):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16(input_reader)
+document.binary\mpack\mpack_expect_i16(input_reader)
 ```
 
 <details>
@@ -2105,7 +2105,7 @@ MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t ma
 **Форма вызова [`mpack_expect_i16_max`](../document.lm2#L3834):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2117,7 +2117,7 @@ document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3826)
+**Реализация в заголовке:** [mpack-expect.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-418) · [LMX adapter: document.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3826)
 
 Источник: [mpack-expect.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-409) · [LMX adapter: document.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3826) · [mpack-expect.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-418) · [LMX adapter: document.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3826)
 
@@ -2148,7 +2148,7 @@ int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , i
 **Форма вызова [`mpack_expect_i16_range`](../document.lm2#L3848):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2189,7 +2189,7 @@ int32_t mpack_expect_i32 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_i32`](../document.lm2#L6233):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32(input_reader)
+document.binary\mpack\mpack_expect_i32(input_reader)
 ```
 
 <details>
@@ -2231,7 +2231,7 @@ MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t ma
 **Форма вызова [`mpack_expect_i32_max`](../document.lm2#L3861):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2243,7 +2243,7 @@ document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-431) · [Адаптер LMX: document.lm2:3853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3853)
+**Реализация в заголовке:** [mpack-expect.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-431) · [LMX adapter: document.lm2:3853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3853)
 
 Источник: [mpack-expect.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-422) · [LMX adapter: document.lm2:3853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3853) · [mpack-expect.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-431) · [LMX adapter: document.lm2:3853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3853)
 
@@ -2274,7 +2274,7 @@ int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , i
 **Форма вызова [`mpack_expect_i32_range`](../document.lm2#L3875):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2315,7 +2315,7 @@ int64_t mpack_expect_i64 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_i64`](../document.lm2#L6243):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64(input_reader)
+document.binary\mpack\mpack_expect_i64(input_reader)
 ```
 
 <details>
@@ -2357,7 +2357,7 @@ MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t ma
 **Форма вызова [`mpack_expect_i64_max`](../document.lm2#L3888):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2369,7 +2369,7 @@ document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-444) · [Адаптер LMX: document.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3880)
+**Реализация в заголовке:** [mpack-expect.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-444) · [LMX adapter: document.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3880)
 
 Источник: [mpack-expect.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-435) · [LMX adapter: document.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3880) · [mpack-expect.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-444) · [LMX adapter: document.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3880)
 
@@ -2400,7 +2400,7 @@ int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , i
 **Форма вызова [`mpack_expect_i64_range`](../document.lm2#L3913):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2441,7 +2441,7 @@ int8_t mpack_expect_i8 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_i8`](../document.lm2#L6259):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8(input_reader)
+document.binary\mpack\mpack_expect_i8(input_reader)
 ```
 
 <details>
@@ -2483,7 +2483,7 @@ MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_v
 **Форма вызова [`mpack_expect_i8_max`](../document.lm2#L3926):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2495,7 +2495,7 @@ document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3918)
+**Реализация в заголовке:** [mpack-expect.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-405) · [LMX adapter: document.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3918)
 
 Источник: [mpack-expect.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-396) · [LMX adapter: document.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3918) · [mpack-expect.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-405) · [LMX adapter: document.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3918)
 
@@ -2526,7 +2526,7 @@ int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8
 **Форма вызова [`mpack_expect_i8_range`](../document.lm2#L3940):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2567,7 +2567,7 @@ MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_int`](../document.lm2#L6213):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int(input_reader)
+document.binary\mpack\mpack_expect_int(input_reader)
 ```
 
 <details>
@@ -2579,7 +2579,7 @@ document\binary\mpack\mpack_expect_int(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6207)
+**Реализация в заголовке:** [mpack-expect.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [LMX adapter: document.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6207)
 
 Источник: [mpack-expect.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-520) · [LMX adapter: document.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6207) · [mpack-expect.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [LMX adapter: document.lm2:6207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6207)
 
@@ -2607,7 +2607,7 @@ void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
 **Форма вызова [`mpack_expect_int_match`](../document.lm2#L3899):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_match(input_reader input_value)
+document.binary\mpack\mpack_expect_int_match(input_reader input_value)
 ```
 
 <details>
@@ -2647,7 +2647,7 @@ MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value 
 **Форма вызова [`mpack_expect_int_max`](../document.lm2#L3821):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2659,7 +2659,7 @@ document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:3813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3813)
+**Реализация в заголовке:** [mpack-expect.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [LMX adapter: document.lm2:3813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3813)
 
 Источник: [mpack-expect.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-448) · [LMX adapter: document.lm2:3813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3813) · [mpack-expect.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [LMX adapter: document.lm2:3813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3813)
 
@@ -2690,7 +2690,7 @@ MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_valu
 **Форма вызова [`mpack_expect_int_range`](../document.lm2#L3954):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2702,7 +2702,7 @@ document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3945)
+**Реализация в заголовке:** [mpack-expect.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [LMX adapter: document.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3945)
 
 Источник: [mpack-expect.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-380) · [LMX adapter: document.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3945) · [mpack-expect.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [LMX adapter: document.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3945)
 
@@ -2734,7 +2734,7 @@ size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] ,
 **Форма вызова [`mpack_expect_key_cstr`](../document.lm2#L3710):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
+document.binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
 ```
 
 <details>
@@ -2783,7 +2783,7 @@ size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t
 **Форма вызова [`mpack_expect_key_uint`](../document.lm2#L4075):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
+document.binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
 ```
 
 <details>
@@ -2828,7 +2828,7 @@ uint32_t mpack_expect_map ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_map`](../document.lm2#L6374):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map(input_reader)
+document.binary\mpack\mpack_expect_map(input_reader)
 ```
 
 <details>
@@ -2874,7 +2874,7 @@ void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
 **Форма вызова [`mpack_expect_map_match`](../document.lm2#L4617):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_match(input_reader input_count)
+document.binary\mpack\mpack_expect_map_match(input_reader input_count)
 ```
 
 <details>
@@ -2918,7 +2918,7 @@ MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t 
 **Форма вызова [`mpack_expect_map_max`](../document.lm2#L4644):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
+document.binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 ```
 
 <details>
@@ -2934,7 +2934,7 @@ mpack_error_type, если значение не является картой �
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [Адаптер LMX: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
+**Реализация в заголовке:** [mpack-expect.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
 
 Источник: [mpack-expect.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-674) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629) · [mpack-expect.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [LMX adapter: document.lm2:4629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4629)
 
@@ -2965,7 +2965,7 @@ bool mpack_expect_map_max_or_nil ( mpack_reader_t * reader , uint32_t max_count 
 **Форма вызова [`mpack_expect_map_max_or_nil`](../document.lm2#L4707):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
+document.binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
 ```
 
 <details>
@@ -3009,7 +3009,7 @@ bool mpack_expect_map_or_nil ( mpack_reader_t * reader , uint32_t * count )
 **Форма вызова [`mpack_expect_map_or_nil`](../document.lm2#L4373):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
+document.binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 ```
 
 <a id="worked-capi_e6daeed1dae0a129"></a>
@@ -3019,7 +3019,7 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_map_or_nil(reader count)
+flag :native_bool document.binary\mpack\mpack_expect_map_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -3070,7 +3070,7 @@ uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count ,
 **Форма вызова [`mpack_expect_map_range`](../document.lm2#L4729):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
+document.binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
 ```
 
 <details>
@@ -3113,7 +3113,7 @@ void mpack_expect_nil ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_nil`](../document.lm2#L6470):**
 
 ```lm2
-document\binary\mpack\mpack_expect_nil(input_reader)
+document.binary\mpack\mpack_expect_nil(input_reader)
 ```
 
 <details>
@@ -3152,7 +3152,7 @@ uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_raw_double`](../document.lm2#L6402):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_double(input_reader)
+document.binary\mpack\mpack_expect_raw_double(input_reader)
 ```
 
 <details>
@@ -3191,7 +3191,7 @@ uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_raw_float`](../document.lm2#L6380):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_float(input_reader)
+document.binary\mpack\mpack_expect_raw_float(input_reader)
 ```
 
 <details>
@@ -3230,7 +3230,7 @@ uint32_t mpack_expect_str ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_str`](../document.lm2#L6386):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str(input_reader)
+document.binary\mpack\mpack_expect_str(input_reader)
 ```
 
 <details>
@@ -3277,7 +3277,7 @@ size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufs
 **Форма вызова [`mpack_expect_str_buf`](../document.lm2#L4118):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
+document.binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 ```
 
 <details>
@@ -3317,7 +3317,7 @@ MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t c
 **Форма вызова [`mpack_expect_str_length`](../document.lm2#L4625):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_length(input_reader input_count)
+document.binary\mpack\mpack_expect_str_length(input_reader input_count)
 ```
 
 <details>
@@ -3329,7 +3329,7 @@ mpack_error_type возникает, если значение не являет
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
+**Реализация в заголовке:** [mpack-expect.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
 
 Источник: [mpack-expect.h:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-986) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596) · [mpack-expect.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [LMX adapter: document.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4596)
 
@@ -3358,7 +3358,7 @@ void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_
 **Форма вызова [`mpack_expect_str_match`](../document.lm2#L3778):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
+document.binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
 ```
 
 <details>
@@ -3398,7 +3398,7 @@ MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t 
 **Форма вызова [`mpack_expect_str_max`](../document.lm2#L4678):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 ```
 
 <details>
@@ -3411,7 +3411,7 @@ mpack_error_too_big Если длина string в byte превышает зад
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
+**Реализация в заголовке:** [mpack-expect.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
 
 Источник: [mpack-expect.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-966) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660) · [mpack-expect.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [LMX adapter: document.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4660)
 
@@ -3439,7 +3439,7 @@ void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
 **Форма вызова [`mpack_expect_tag`](../document.lm2#L4047):**
 
 ```lm2
-document\binary\mpack\mpack_expect_tag(input_reader input_tag)
+document.binary\mpack\mpack_expect_tag(input_reader input_tag)
 ```
 
 <details>
@@ -3487,7 +3487,7 @@ mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_timestamp`](../document.lm2#L6312):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp(input_reader)
+document.binary\mpack\mpack_expect_timestamp(input_reader)
 ```
 
 <details>
@@ -3526,7 +3526,7 @@ int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_timestamp_truncate`](../document.lm2#L6249):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
+document.binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 ```
 
 <details>
@@ -3563,7 +3563,7 @@ void mpack_expect_true ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_true`](../document.lm2#L6476):**
 
 ```lm2
-document\binary\mpack\mpack_expect_true(input_reader)
+document.binary\mpack\mpack_expect_true(input_reader)
 ```
 
 **Реализация C:** [mpack-expect.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-334)
@@ -3595,7 +3595,7 @@ uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_u16`](../document.lm2#L6352):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16(input_reader)
+document.binary\mpack\mpack_expect_u16(input_reader)
 ```
 
 <details>
@@ -3637,7 +3637,7 @@ MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t 
 **Форма вызова [`mpack_expect_u16_max`](../document.lm2#L4577):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 ```
 
 <details>
@@ -3649,7 +3649,7 @@ document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:4569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4569)
+**Реализация в заголовке:** [mpack-expect.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [LMX adapter: document.lm2:4569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4569)
 
 Источник: [mpack-expect.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-292) · [LMX adapter: document.lm2:4569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4569) · [mpack-expect.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [LMX adapter: document.lm2:4569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4569)
 
@@ -3680,7 +3680,7 @@ uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value ,
 **Форма вызова [`mpack_expect_u16_range`](../document.lm2#L4591):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -3721,7 +3721,7 @@ uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_u32`](../document.lm2#L6392):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32(input_reader)
+document.binary\mpack\mpack_expect_u32(input_reader)
 ```
 
 <details>
@@ -3763,7 +3763,7 @@ MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t 
 **Форма вызова [`mpack_expect_u32_max`](../document.lm2#L4656):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 ```
 
 <details>
@@ -3775,7 +3775,7 @@ document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4648)
+**Реализация в заголовке:** [mpack-expect.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [LMX adapter: document.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4648)
 
 Источник: [mpack-expect.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-304) · [LMX adapter: document.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4648) · [mpack-expect.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [LMX adapter: document.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4648)
 
@@ -3806,7 +3806,7 @@ uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value ,
 **Форма вызова [`mpack_expect_u32_range`](../document.lm2#L4742):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -3847,7 +3847,7 @@ uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_u64`](../document.lm2#L6408):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64(input_reader)
+document.binary\mpack\mpack_expect_u64(input_reader)
 ```
 
 <details>
@@ -3889,7 +3889,7 @@ MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t 
 **Форма вызова [`mpack_expect_u64_max`](../document.lm2#L4755):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 ```
 
 <details>
@@ -3901,7 +3901,7 @@ document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4747)
+**Реализация в заголовке:** [mpack-expect.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [LMX adapter: document.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4747)
 
 Источник: [mpack-expect.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-316) · [LMX adapter: document.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4747) · [mpack-expect.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [LMX adapter: document.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4747)
 
@@ -3932,7 +3932,7 @@ uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value ,
 **Форма вызова [`mpack_expect_u64_range`](../document.lm2#L4780):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -3973,7 +3973,7 @@ MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpac
 **Форма вызова [`mpack_expect_u8`](../document.lm2#L6418):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8(input_reader)
+document.binary\mpack\mpack_expect_u8(input_reader)
 ```
 
 <details>
@@ -4017,7 +4017,7 @@ MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max
 **Форма вызова [`mpack_expect_u8_max`](../document.lm2#L4793):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4029,7 +4029,7 @@ document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:4785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4785)
+**Реализация в заголовке:** [mpack-expect.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [LMX adapter: document.lm2:4785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4785)
 
 Источник: [mpack-expect.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-280) · [LMX adapter: document.lm2:4785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4785) · [mpack-expect.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [LMX adapter: document.lm2:4785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4785)
 
@@ -4060,7 +4060,7 @@ uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , ui
 **Форма вызова [`mpack_expect_u8_range`](../document.lm2#L4807):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4101,7 +4101,7 @@ MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
 **Форма вызова [`mpack_expect_uint`](../document.lm2#L6342):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint(input_reader)
+document.binary\mpack\mpack_expect_uint(input_reader)
 ```
 
 <details>
@@ -4113,7 +4113,7 @@ document\binary\mpack\mpack_expect_uint(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [Адаптер LMX: document.lm2:6336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6336)
+**Реализация в заголовке:** [mpack-expect.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [LMX adapter: document.lm2:6336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6336)
 
 Источник: [mpack-expect.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-501) · [LMX adapter: document.lm2:6336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6336) · [mpack-expect.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [LMX adapter: document.lm2:6336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6336)
 
@@ -4141,7 +4141,7 @@ void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
 **Форма вызова [`mpack_expect_uint_match`](../document.lm2#L4766):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
+document.binary\mpack\mpack_expect_uint_match(input_reader input_value)
 ```
 
 <details>
@@ -4183,7 +4183,7 @@ MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsi
 **Форма вызова [`mpack_expect_uint_max`](../document.lm2#L4564):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4195,7 +4195,7 @@ document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:4556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4556)
+**Реализация в заголовке:** [mpack-expect.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [LMX adapter: document.lm2:4556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4556)
 
 Источник: [mpack-expect.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-328) · [LMX adapter: document.lm2:4556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4556) · [mpack-expect.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [LMX adapter: document.lm2:4556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4556)
 
@@ -4226,7 +4226,7 @@ MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , un
 **Форма вызова [`mpack_expect_uint_range`](../document.lm2#L4821):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4238,7 +4238,7 @@ document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input
 
 </details>
 
-**Реализация в заголовке:** [mpack-expect.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:4812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4812)
+**Реализация в заголовке:** [mpack-expect.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [LMX adapter: document.lm2:4812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4812)
 
 Источник: [mpack-expect.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-264) · [LMX adapter: document.lm2:4812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4812) · [mpack-expect.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [LMX adapter: document.lm2:4812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4812)
 
@@ -4269,7 +4269,7 @@ size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize
 **Форма вызова [`mpack_expect_utf8`](../document.lm2#L4126):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
+document.binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 ```
 
 <details>
@@ -4315,7 +4315,7 @@ void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size
 **Форма вызова [`mpack_expect_utf8_cstr`](../document.lm2#L4165):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 ```
 
 <details>
@@ -4358,7 +4358,7 @@ char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4488):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 ```
 
 <details>
@@ -4402,7 +4402,7 @@ MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
 **Форма вызова [`mpack_finish_array`](../document.lm2#L6737):**
 
 ```lm2
-document\binary\mpack\mpack_finish_array(input_writer)
+document.binary\mpack\mpack_finish_array(input_writer)
 ```
 
 <details>
@@ -4416,7 +4416,7 @@ document\binary\mpack\mpack_finish_array(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-731) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -4443,7 +4443,7 @@ MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
 **Форма вызова [`mpack_finish_bin`](../document.lm2#L6743):**
 
 ```lm2
-document\binary\mpack\mpack_finish_bin(input_writer)
+document.binary\mpack\mpack_finish_bin(input_writer)
 ```
 
 <details>
@@ -4458,7 +4458,7 @@ document\binary\mpack\mpack_finish_bin(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1039) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -4485,7 +4485,7 @@ MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
 **Форма вызова [`mpack_finish_ext`](../document.lm2#L6749):**
 
 ```lm2
-document\binary\mpack\mpack_finish_ext(input_writer)
+document.binary\mpack\mpack_finish_ext(input_writer)
 ```
 
 <details>
@@ -4502,7 +4502,7 @@ document\binary\mpack\mpack_finish_ext(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1055) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -4529,7 +4529,7 @@ MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
 **Форма вызова [`mpack_finish_map`](../document.lm2#L6755):**
 
 ```lm2
-document\binary\mpack\mpack_finish_map(input_writer)
+document.binary\mpack\mpack_finish_map(input_writer)
 ```
 
 <details>
@@ -4543,7 +4543,7 @@ document\binary\mpack\mpack_finish_map(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-747) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -4570,7 +4570,7 @@ MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
 **Форма вызова [`mpack_finish_str`](../document.lm2#L6761):**
 
 ```lm2
-document\binary\mpack\mpack_finish_str(input_writer)
+document.binary\mpack\mpack_finish_str(input_writer)
 ```
 
 <details>
@@ -4585,7 +4585,7 @@ document\binary\mpack\mpack_finish_str(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+**Реализация в заголовке:** [mpack-writer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
 Источник: [mpack-writer.h:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1024) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
@@ -4613,7 +4613,7 @@ MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t typ
 **Форма вызова [`mpack_finish_type`](../document.lm2#L5424):**
 
 ```lm2
-document\binary\mpack\mpack_finish_type(input_writer input_type)
+document.binary\mpack\mpack_finish_type(input_writer input_type)
 ```
 
 <details>
@@ -4625,7 +4625,7 @@ document\binary\mpack\mpack_finish_type(input_writer input_type)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [Адаптер LMX: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+**Реализация в заголовке:** [mpack-writer.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
 Источник: [mpack-writer.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1073) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417) · [mpack-writer.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
@@ -4652,10 +4652,10 @@ MPACK_INLINE double mpack_load_double ( const char * p )
 **Форма вызова [`mpack_load_double`](../document.lm2#L2791):**
 
 ```lm2
-document\binary\mpack\mpack_load_double(input_p)
+document.binary\mpack\mpack_load_double(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [Адаптер LMX: document.lm2:2786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2786)
+**Реализация в заголовке:** [mpack-common.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [LMX adapter: document.lm2:2786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2786)
 
 Источник: [mpack-common.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [LMX adapter: document.lm2:2786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2786)
 
@@ -4682,10 +4682,10 @@ MPACK_INLINE float mpack_load_float ( const char * p )
 **Форма вызова [`mpack_load_float`](../document.lm2#L2800):**
 
 ```lm2
-document\binary\mpack\mpack_load_float(input_p)
+document.binary\mpack\mpack_load_float(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [Адаптер LMX: document.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2795)
+**Реализация в заголовке:** [mpack-common.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [LMX adapter: document.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2795)
 
 Источник: [mpack-common.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [LMX adapter: document.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2795)
 
@@ -4712,10 +4712,10 @@ MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
 **Форма вызова [`mpack_load_i16`](../document.lm2#L2809):**
 
 ```lm2
-document\binary\mpack\mpack_load_i16(input_p)
+document.binary\mpack\mpack_load_i16(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [Адаптер LMX: document.lm2:2804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2804)
+**Реализация в заголовке:** [mpack-common.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [LMX adapter: document.lm2:2804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2804)
 
 Источник: [mpack-common.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [LMX adapter: document.lm2:2804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2804)
 
@@ -4742,10 +4742,10 @@ MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
 **Форма вызова [`mpack_load_i32`](../document.lm2#L2818):**
 
 ```lm2
-document\binary\mpack\mpack_load_i32(input_p)
+document.binary\mpack\mpack_load_i32(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2813)
+**Реализация в заголовке:** [mpack-common.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [LMX adapter: document.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2813)
 
 Источник: [mpack-common.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [LMX adapter: document.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2813)
 
@@ -4772,10 +4772,10 @@ MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
 **Форма вызова [`mpack_load_i64`](../document.lm2#L2827):**
 
 ```lm2
-document\binary\mpack\mpack_load_i64(input_p)
+document.binary\mpack\mpack_load_i64(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2822)
+**Реализация в заголовке:** [mpack-common.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [LMX adapter: document.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2822)
 
 Источник: [mpack-common.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [LMX adapter: document.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2822)
 
@@ -4802,10 +4802,10 @@ MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
 **Форма вызова [`mpack_load_i8`](../document.lm2#L2836):**
 
 ```lm2
-document\binary\mpack\mpack_load_i8(input_p)
+document.binary\mpack\mpack_load_i8(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2831)
+**Реализация в заголовке:** [mpack-common.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [LMX adapter: document.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2831)
 
 Источник: [mpack-common.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [LMX adapter: document.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2831)
 
@@ -4832,10 +4832,10 @@ MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
 **Форма вызова [`mpack_load_u16`](../document.lm2#L2845):**
 
 ```lm2
-document\binary\mpack\mpack_load_u16(input_p)
+document.binary\mpack\mpack_load_u16(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [Адаптер LMX: document.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2840)
+**Реализация в заголовке:** [mpack-common.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [LMX adapter: document.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2840)
 
 Источник: [mpack-common.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [LMX adapter: document.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2840)
 
@@ -4862,10 +4862,10 @@ MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
 **Форма вызова [`mpack_load_u32`](../document.lm2#L2854):**
 
 ```lm2
-document\binary\mpack\mpack_load_u32(input_p)
+document.binary\mpack\mpack_load_u32(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [Адаптер LMX: document.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2849)
+**Реализация в заголовке:** [mpack-common.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [LMX adapter: document.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2849)
 
 Источник: [mpack-common.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [LMX adapter: document.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2849)
 
@@ -4892,10 +4892,10 @@ MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
 **Форма вызова [`mpack_load_u64`](../document.lm2#L2863):**
 
 ```lm2
-document\binary\mpack\mpack_load_u64(input_p)
+document.binary\mpack\mpack_load_u64(input_p)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [Адаптер LMX: document.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2858)
+**Реализация в заголовке:** [mpack-common.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [LMX adapter: document.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2858)
 
 Источник: [mpack-common.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [LMX adapter: document.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2858)
 
@@ -4924,7 +4924,7 @@ MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
 **Форма вызова [`mpack_load_u8`](../document.lm2#L2874):**
 
 ```lm2
-document\binary\mpack\mpack_load_u8(input_p)
+document.binary\mpack\mpack_load_u8(input_p)
 ```
 
 <details>
@@ -4934,7 +4934,7 @@ document\binary\mpack\mpack_load_u8(input_p)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [Адаптер LMX: document.lm2:2867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2867)
+**Реализация в заголовке:** [mpack-common.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [LMX adapter: document.lm2:2867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2867)
 
 Источник: [mpack-common.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-838) · [LMX adapter: document.lm2:2867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2867) · [mpack-common.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [LMX adapter: document.lm2:2867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2867)
 
@@ -4965,7 +4965,7 @@ int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
 **Форма вызова [`mpack_memcmp`](../document.lm2#L3056):**
 
 ```lm2
-document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 ```
 
 <details>
@@ -5005,7 +5005,7 @@ void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 
 **Форма вызова [`mpack_memcpy`](../document.lm2#L5707):**
 
 ```lm2
-document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 ```
 
 **Реализация C:** [mpack-platform.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-157)
@@ -5037,7 +5037,7 @@ void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
 **Форма вызова [`mpack_memmove`](../document.lm2#L3501):**
 
 ```lm2
-document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 ```
 
 **Реализация C:** [mpack-platform.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-167)
@@ -5069,7 +5069,7 @@ void * mpack_memset ( void * s , int c , size_t n )
 **Форма вызова [`mpack_memset`](../document.lm2#L3515):**
 
 ```lm2
-document\binary\mpack\mpack_memset(input_s input_c input_n)
+document.binary\mpack\mpack_memset(input_s input_c input_n)
 ```
 
 **Реализация C:** [mpack-platform.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-183)
@@ -5102,10 +5102,10 @@ MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t *
 **Форма вызова [`mpack_node`](../document.lm2#L5078):**
 
 ```lm2
-document\binary\mpack\mpack_node(input_tree input_data)
+document.binary\mpack\mpack_node(input_tree input_data)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5069)
+**Реализация в заголовке:** [mpack-node.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-277) · [LMX adapter: document.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5069)
 
 Источник: [mpack-node.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-275) · [LMX adapter: document.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5069) · [mpack-node.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-277) · [LMX adapter: document.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5069)
 
@@ -5135,7 +5135,7 @@ mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
 **Форма вызова [`mpack_node_array_at`](../document.lm2#L3348):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_at(input_node input_index)
+document.binary\mpack\mpack_node_array_at(input_node input_index)
 ```
 
 **Реализация C:** [mpack-node.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2347)
@@ -5167,7 +5167,7 @@ size_t mpack_node_array_length ( mpack_node_t node )
 **Форма вызова [`mpack_node_array_length`](../document.lm2#L5917):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_length(input_node)
+document.binary\mpack\mpack_node_array_length(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2335)
@@ -5199,7 +5199,7 @@ const char * mpack_node_bin_data ( mpack_node_t node )
 **Форма вызова [`mpack_node_bin_data`](../document.lm2#L5729):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_data(input_node)
+document.binary\mpack\mpack_node_bin_data(input_node)
 ```
 
 <details>
@@ -5240,7 +5240,7 @@ size_t mpack_node_bin_size ( mpack_node_t node )
 **Форма вызова [`mpack_node_bin_size`](../document.lm2#L5923):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_size(input_node)
+document.binary\mpack\mpack_node_bin_size(input_node)
 ```
 
 <a id="worked-capi_af3c39b2306fc97e"></a>
@@ -5249,7 +5249,7 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 Сравним результат `mpack_node_bin_size` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t document\binary\mpack\mpack_node_bin_size(givenNode)
+measured :size_t document.binary\mpack\mpack_node_bin_size(givenNode)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5293,7 +5293,7 @@ bool mpack_node_bool ( mpack_node_t node )
 **Форма вызова [`mpack_node_bool`](../document.lm2#L5894):**
 
 ```lm2
-document\binary\mpack\mpack_node_bool(input_node)
+document.binary\mpack\mpack_node_bool(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1970)
@@ -5323,7 +5323,7 @@ void mpack_node_check_utf8 ( mpack_node_t node )
 **Форма вызова [`mpack_node_check_utf8`](../document.lm2#L6026):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8(input_node)
+document.binary\mpack\mpack_node_check_utf8(input_node)
 ```
 
 <details>
@@ -5367,7 +5367,7 @@ void mpack_node_check_utf8_cstr ( mpack_node_t node )
 **Форма вызова [`mpack_node_check_utf8_cstr`](../document.lm2#L6032):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
+document.binary\mpack\mpack_node_check_utf8_cstr(input_node)
 ```
 
 <details>
@@ -5416,10 +5416,10 @@ MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t c
 **Форма вызова [`mpack_node_child`](../document.lm2#L3334):**
 
 ```lm2
-document\binary\mpack\mpack_node_child(input_node input_child)
+document.binary\mpack\mpack_node_child(input_node input_child)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-284) · [Адаптер LMX: document.lm2:3327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3327)
+**Реализация в заголовке:** [mpack-node.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-284) · [LMX adapter: document.lm2:3327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3327)
 
 Источник: [mpack-node.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-284) · [LMX adapter: document.lm2:3327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3327)
 
@@ -5448,7 +5448,7 @@ void mpack_node_copy_cstr ( mpack_node_t node , char * buffer , size_t size )
 **Форма вызова [`mpack_node_copy_cstr`](../document.lm2#L3313):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
+document.binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
 ```
 
 <details>
@@ -5491,7 +5491,7 @@ size_t mpack_node_copy_data ( mpack_node_t node , char * buffer , size_t bufsize
 **Форма вызова [`mpack_node_copy_data`](../document.lm2#L3289):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
+document.binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
 ```
 
 <details>
@@ -5532,7 +5532,7 @@ size_t mpack_node_copy_utf8 ( mpack_node_t node , char * buffer , size_t bufsize
 **Форма вызова [`mpack_node_copy_utf8`](../document.lm2#L3299):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
+document.binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
 ```
 
 <details>
@@ -5571,7 +5571,7 @@ void mpack_node_copy_utf8_cstr ( mpack_node_t node , char * buffer , size_t size
 **Форма вызова [`mpack_node_copy_utf8_cstr`](../document.lm2#L3322):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
+document.binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
 ```
 
 <details>
@@ -5613,7 +5613,7 @@ char * mpack_node_cstr_alloc ( mpack_node_t node , size_t maxsize )
 **Форма вызова [`mpack_node_cstr_alloc`](../document.lm2#L3375):**
 
 ```lm2
-document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -5654,7 +5654,7 @@ const char * mpack_node_data ( mpack_node_t node )
 **Форма вызова [`mpack_node_data`](../document.lm2#L5735):**
 
 ```lm2
-document\binary\mpack\mpack_node_data(input_node)
+document.binary\mpack\mpack_node_data(input_node)
 ```
 
 <details>
@@ -5703,7 +5703,7 @@ char * mpack_node_data_alloc ( mpack_node_t node , size_t maxsize )
 **Форма вызова [`mpack_node_data_alloc`](../document.lm2#L3383):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -5744,7 +5744,7 @@ uint32_t mpack_node_data_len ( mpack_node_t node )
 **Форма вызова [`mpack_node_data_len`](../document.lm2#L5967):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_len(input_node)
+document.binary\mpack\mpack_node_data_len(input_node)
 ```
 
 <details>
@@ -5785,7 +5785,7 @@ double mpack_node_double ( mpack_node_t node )
 **Форма вызова [`mpack_node_double`](../document.lm2#L5752):**
 
 ```lm2
-document\binary\mpack\mpack_node_double(input_node)
+document.binary\mpack\mpack_node_double(input_node)
 ```
 
 <details>
@@ -5826,7 +5826,7 @@ double mpack_node_double_strict ( mpack_node_t node )
 **Форма вызова [`mpack_node_double_strict`](../document.lm2#L5759):**
 
 ```lm2
-document\binary\mpack\mpack_node_double_strict(input_node)
+document.binary\mpack\mpack_node_double_strict(input_node)
 ```
 
 <details>
@@ -5876,7 +5876,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum(node, fruits, COUNT);
 **Форма вызова [`mpack_node_enum`](../document.lm2#L3133):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
+document.binary\mpack\mpack_node_enum(input_node input_strings input_count)
 ```
 
 <details>
@@ -5930,7 +5930,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum_optional(node, fruits, COUNT);
 **Форма вызова [`mpack_node_enum_optional`](../document.lm2#L3143):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
+document.binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
 ```
 
 <details>
@@ -5973,10 +5973,10 @@ MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
 **Форма вызова [`mpack_node_error`](../document.lm2#L5853):**
 
 ```lm2
-document\binary\mpack\mpack_node_error(input_node)
+document.binary\mpack\mpack_node_error(input_node)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-619) · [Адаптер LMX: document.lm2:5847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5847)
+**Реализация в заголовке:** [mpack-node.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-619) · [LMX adapter: document.lm2:5847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5847)
 
 Источник: [mpack-node.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-616) · [LMX adapter: document.lm2:5847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5847) · [mpack-node.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-619) · [LMX adapter: document.lm2:5847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5847)
 
@@ -6005,7 +6005,7 @@ int8_t mpack_node_exttype ( mpack_node_t node )
 **Форма вызова [`mpack_node_exttype`](../document.lm2#L5836):**
 
 ```lm2
-document\binary\mpack\mpack_node_exttype(input_node)
+document.binary\mpack\mpack_node_exttype(input_node)
 ```
 
 <details>
@@ -6044,7 +6044,7 @@ void mpack_node_false ( mpack_node_t node )
 **Форма вызова [`mpack_node_false`](../document.lm2#L6038):**
 
 ```lm2
-document\binary\mpack\mpack_node_false(input_node)
+document.binary\mpack\mpack_node_false(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1986)
@@ -6075,7 +6075,7 @@ void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
 **Форма вызова [`mpack_node_flag_error`](../document.lm2#L3232):**
 
 ```lm2
-document\binary\mpack\mpack_node_flag_error(input_node input_error)
+document.binary\mpack\mpack_node_flag_error(input_node input_error)
 ```
 
 <details>
@@ -6118,7 +6118,7 @@ float mpack_node_float ( mpack_node_t node )
 **Форма вызова [`mpack_node_float`](../document.lm2#L5770):**
 
 ```lm2
-document\binary\mpack\mpack_node_float(input_node)
+document.binary\mpack\mpack_node_float(input_node)
 ```
 
 <details>
@@ -6159,7 +6159,7 @@ float mpack_node_float_strict ( mpack_node_t node )
 **Форма вызова [`mpack_node_float_strict`](../document.lm2#L5777):**
 
 ```lm2
-document\binary\mpack\mpack_node_float_strict(input_node)
+document.binary\mpack\mpack_node_float_strict(input_node)
 ```
 
 <details>
@@ -6198,7 +6198,7 @@ int16_t mpack_node_i16 ( mpack_node_t node )
 **Форма вызова [`mpack_node_i16`](../document.lm2#L5798):**
 
 ```lm2
-document\binary\mpack\mpack_node_i16(input_node)
+document.binary\mpack\mpack_node_i16(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2039)
@@ -6230,7 +6230,7 @@ int32_t mpack_node_i32 ( mpack_node_t node )
 **Форма вызова [`mpack_node_i32`](../document.lm2#L5809):**
 
 ```lm2
-document\binary\mpack\mpack_node_i32(input_node)
+document.binary\mpack\mpack_node_i32(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2071)
@@ -6262,7 +6262,7 @@ int64_t mpack_node_i64 ( mpack_node_t node )
 **Форма вызова [`mpack_node_i64`](../document.lm2#L5820):**
 
 ```lm2
-document\binary\mpack\mpack_node_i64(input_node)
+document.binary\mpack\mpack_node_i64(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2102)
@@ -6294,7 +6294,7 @@ int8_t mpack_node_i8 ( mpack_node_t node )
 **Форма вызова [`mpack_node_i8`](../document.lm2#L5843):**
 
 ```lm2
-document\binary\mpack\mpack_node_i8(input_node)
+document.binary\mpack\mpack_node_i8(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2007)
@@ -6326,7 +6326,7 @@ int mpack_node_int ( mpack_node_t node )
 **Форма вызова [`mpack_node_int`](../document.lm2#L5787):**
 
 ```lm2
-document\binary\mpack\mpack_node_int(input_node)
+document.binary\mpack\mpack_node_int(input_node)
 ```
 
 <details>
@@ -6367,7 +6367,7 @@ bool mpack_node_is_missing ( mpack_node_t node )
 **Форма вызова [`mpack_node_is_missing`](../document.lm2#L5900):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_missing(input_node)
+document.binary\mpack\mpack_node_is_missing(input_node)
 ```
 
 <details>
@@ -6406,7 +6406,7 @@ bool mpack_node_is_nil ( mpack_node_t node )
 **Форма вызова [`mpack_node_is_nil`](../document.lm2#L5906):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_nil(input_node)
+document.binary\mpack\mpack_node_is_nil(input_node)
 ```
 
 <details>
@@ -6446,7 +6446,7 @@ bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
 **Форма вызова [`mpack_node_map_contains_cstr`](../document.lm2#L3117):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
+document.binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 ```
 
 <details>
@@ -6488,7 +6488,7 @@ bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
 **Форма вызова [`mpack_node_map_contains_int`](../document.lm2#L3220):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
+document.binary\mpack\mpack_node_map_contains_int(input_node input_num)
 ```
 
 <details>
@@ -6531,7 +6531,7 @@ bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t
 **Форма вызова [`mpack_node_map_contains_str`](../document.lm2#L3184):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
 ```
 
 <details>
@@ -6573,7 +6573,7 @@ bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
 **Форма вызова [`mpack_node_map_contains_uint`](../document.lm2#L3427):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
+document.binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 ```
 
 <details>
@@ -6614,7 +6614,7 @@ size_t mpack_node_map_count ( mpack_node_t node )
 **Форма вызова [`mpack_node_map_count`](../document.lm2#L5930):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_count(input_node)
+document.binary\mpack\mpack_node_map_count(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2364)
@@ -6647,7 +6647,7 @@ mpack_node_t mpack_node_map_cstr ( mpack_node_t node , const char * cstr )
 **Форма вызова [`mpack_node_map_cstr`](../document.lm2#L3095):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
+document.binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 ```
 
 <details>
@@ -6684,29 +6684,29 @@ MpackRecord:
             nameKey := "name\0"
             personName := "Ada\0"
             retriesKey := "retries\0"
-        writer :document\binary\mpack\mpack_writer_t
-        tree :document\binary\mpack\mpack_tree_t
+        writer :document.binary\mpack\mpack_writer_t
+        tree :document.binary\mpack\mpack_tree_t
         data :@char 0
         bytes :size_t 0
-        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-        document\binary\mpack_start_map(@writer, 2)
-        document\binary\mpack_write_cstr(@writer, @nameKey[0])
-        document\binary\mpack_write_cstr(@writer, @personName[0])
-        document\binary\mpack_write_cstr(@writer, @retriesKey[0])
-        document\binary\mpack_write_u32(@writer, 4)
-        document\binary\mpack_finish_map(@writer)
-        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+        document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document.binary\mpack_start_map(@writer, 2)
+        document.binary\mpack_write_cstr(@writer, @nameKey[0])
+        document.binary\mpack_write_cstr(@writer, @personName[0])
+        document.binary\mpack_write_cstr(@writer, @retriesKey[0])
+        document.binary\mpack_write_u32(@writer, 4)
+        document.binary\mpack_finish_map(@writer)
+        Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
         Standard\assert(data != 0 && bytes > 0)
-        document\binary\mpack_tree_init_data(@tree, data, bytes)
-        document\binary\mpack_tree_parse(@tree)
-        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        document\binary\mpack\mpack_node_t:
-            root := document\binary\mpack_tree_root(@tree)
-            name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
-        Standard\assert(document\binary\mpack_node_strlen(name) = 3)
-        Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-        Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack_tree_init_data(@tree, data, bytes)
+        document.binary\mpack_tree_parse(@tree)
+        Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack\mpack_node_t:
+            root := document.binary\mpack_tree_root(@tree)
+            name := document.binary\mpack_node_map_cstr(root, @nameKey[0])
+        Standard\assert(document.binary\mpack_node_strlen(name) = 3)
+        Standard\assert(Standard\memcmp(document.binary\mpack_node_str(name), "Ada", 3) = 0)
+        Standard\assert(document.binary\mpack_node_u32(document.binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+        Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
         Standard\free(data)
         Standard\puts("record: Ada, retries: 4")
         return: 0
@@ -6740,7 +6740,7 @@ mpack_node_t mpack_node_map_cstr_optional ( mpack_node_t node , const char * cst
 **Форма вызова [`mpack_node_map_cstr_optional`](../document.lm2#L3105):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
+document.binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 ```
 
 <details>
@@ -6784,7 +6784,7 @@ mpack_node_t mpack_node_map_int ( mpack_node_t node , int64_t num )
 **Форма вызова [`mpack_node_map_int`](../document.lm2#L3198):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int(input_node input_num)
+document.binary\mpack\mpack_node_map_int(input_node input_num)
 ```
 
 <details>
@@ -6828,7 +6828,7 @@ mpack_node_t mpack_node_map_int_optional ( mpack_node_t node , int64_t num )
 **Форма вызова [`mpack_node_map_int_optional`](../document.lm2#L3208):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
+document.binary\mpack\mpack_node_map_int_optional(input_node input_num)
 ```
 
 <details>
@@ -6872,7 +6872,7 @@ mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
 **Форма вызова [`mpack_node_map_key_at`](../document.lm2#L3355):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_key_at(input_node input_index)
+document.binary\mpack\mpack_node_map_key_at(input_node input_index)
 ```
 
 <details>
@@ -6915,7 +6915,7 @@ mpack_node_t mpack_node_map_str ( mpack_node_t node , const char * str , size_t 
 **Форма вызова [`mpack_node_map_str`](../document.lm2#L3159):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_str(input_node input_str input_length)
 ```
 
 <details>
@@ -6960,7 +6960,7 @@ mpack_node_t mpack_node_map_str_optional ( mpack_node_t node , const char * str 
 **Форма вызова [`mpack_node_map_str_optional`](../document.lm2#L3170):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
 ```
 
 <details>
@@ -7004,7 +7004,7 @@ mpack_node_t mpack_node_map_uint ( mpack_node_t node , uint64_t num )
 **Форма вызова [`mpack_node_map_uint`](../document.lm2#L3405):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint(input_node input_num)
+document.binary\mpack\mpack_node_map_uint(input_node input_num)
 ```
 
 <details>
@@ -7048,7 +7048,7 @@ mpack_node_t mpack_node_map_uint_optional ( mpack_node_t node , uint64_t num )
 **Форма вызова [`mpack_node_map_uint_optional`](../document.lm2#L3415):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
+document.binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 ```
 
 <details>
@@ -7092,7 +7092,7 @@ mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
 **Форма вызова [`mpack_node_map_value_at`](../document.lm2#L3362):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_value_at(input_node input_index)
+document.binary\mpack\mpack_node_map_value_at(input_node input_index)
 ```
 
 <details>
@@ -7131,7 +7131,7 @@ void mpack_node_missing ( mpack_node_t node )
 **Форма вызова [`mpack_node_missing`](../document.lm2#L6044):**
 
 ```lm2
-document\binary\mpack\mpack_node_missing(input_node)
+document.binary\mpack\mpack_node_missing(input_node)
 ```
 
 <details>
@@ -7168,7 +7168,7 @@ void mpack_node_nil ( mpack_node_t node )
 **Форма вызова [`mpack_node_nil`](../document.lm2#L6050):**
 
 ```lm2
-document\binary\mpack\mpack_node_nil(input_node)
+document.binary\mpack\mpack_node_nil(input_node)
 ```
 
 <details>
@@ -7205,7 +7205,7 @@ MPACK_INLINE void mpack_node_print ( mpack_node_t node )
 **Форма вызова [`mpack_node_print`](../document.lm2#L6056):**
 
 ```lm2
-document\binary\mpack\mpack_node_print(input_node)
+document.binary\mpack\mpack_node_print(input_node)
 ```
 
 <details>
@@ -7215,7 +7215,7 @@ document\binary\mpack\mpack_node_print(input_node)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-680) · [Адаптер LMX: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
+**Реализация в заголовке:** [mpack-node.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-680) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
 
 Источник: [mpack-node.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-675) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021) · [mpack-node.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-680) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
 
@@ -7244,7 +7244,7 @@ void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buf
 **Форма вызова [`mpack_node_print_to_buffer`](../document.lm2#L3274):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
+document.binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
 ```
 
 <details>
@@ -7285,7 +7285,7 @@ void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t c
 **Форма вызова [`mpack_node_print_to_callback`](../document.lm2#L3247):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
+document.binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
 ```
 
 <details>
@@ -7325,7 +7325,7 @@ void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
 **Форма вызова [`mpack_node_print_to_file`](../document.lm2#L3259):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_file(input_node input_file)
+document.binary\mpack\mpack_node_print_to_file(input_node input_file)
 ```
 
 <details>
@@ -7362,7 +7362,7 @@ MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
 **Форма вызова [`mpack_node_print_to_stdout`](../document.lm2#L6062):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_stdout(input_node)
+document.binary\mpack\mpack_node_print_to_stdout(input_node)
 ```
 
 <details>
@@ -7372,7 +7372,7 @@ document\binary\mpack\mpack_node_print_to_stdout(input_node)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-671) · [Адаптер LMX: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
+**Реализация в заголовке:** [mpack-node.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-671) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
 
 Источник: [mpack-node.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-664) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021) · [mpack-node.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-671) · [LMX adapter: document.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6021)
 
@@ -7401,7 +7401,7 @@ uint64_t mpack_node_raw_double ( mpack_node_t node )
 **Форма вызова [`mpack_node_raw_double`](../document.lm2#L5999):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_double(input_node)
+document.binary\mpack\mpack_node_raw_double(input_node)
 ```
 
 <details>
@@ -7440,7 +7440,7 @@ uint32_t mpack_node_raw_float ( mpack_node_t node )
 **Форма вызова [`mpack_node_raw_float`](../document.lm2#L5974):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_float(input_node)
+document.binary\mpack\mpack_node_raw_float(input_node)
 ```
 
 <details>
@@ -7479,7 +7479,7 @@ const char * mpack_node_str ( mpack_node_t node )
 **Форма вызова [`mpack_node_str`](../document.lm2#L5741):**
 
 ```lm2
-document\binary\mpack\mpack_node_str(input_node)
+document.binary\mpack\mpack_node_str(input_node)
 ```
 
 <details>
@@ -7526,7 +7526,7 @@ size_t mpack_node_strlen ( mpack_node_t node )
 **Форма вызова [`mpack_node_strlen`](../document.lm2#L5936):**
 
 ```lm2
-document\binary\mpack\mpack_node_strlen(input_node)
+document.binary\mpack\mpack_node_strlen(input_node)
 ```
 
 <details>
@@ -7567,7 +7567,7 @@ mpack_tag_t mpack_node_tag ( mpack_node_t node )
 **Форма вызова [`mpack_node_tag`](../document.lm2#L5863):**
 
 ```lm2
-document\binary\mpack\mpack_node_tag(input_node)
+document.binary\mpack\mpack_node_tag(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1253)
@@ -7599,7 +7599,7 @@ mpack_timestamp_t mpack_node_timestamp ( mpack_node_t node )
 **Форма вызова [`mpack_node_timestamp`](../document.lm2#L5873):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp(input_node)
+document.binary\mpack\mpack_node_timestamp(input_node)
 ```
 
 <details>
@@ -7642,7 +7642,7 @@ uint32_t mpack_node_timestamp_nanoseconds ( mpack_node_t node )
 **Форма вызова [`mpack_node_timestamp_nanoseconds`](../document.lm2#L5981):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
+document.binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 ```
 
 <details>
@@ -7683,7 +7683,7 @@ int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
 **Форма вызова [`mpack_node_timestamp_seconds`](../document.lm2#L5826):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_seconds(input_node)
+document.binary\mpack\mpack_node_timestamp_seconds(input_node)
 ```
 
 <details>
@@ -7722,7 +7722,7 @@ void mpack_node_true ( mpack_node_t node )
 **Форма вызова [`mpack_node_true`](../document.lm2#L6068):**
 
 ```lm2
-document\binary\mpack\mpack_node_true(input_node)
+document.binary\mpack\mpack_node_true(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1981)
@@ -7754,7 +7754,7 @@ mpack_type_t mpack_node_type ( mpack_node_t node )
 **Форма вызова [`mpack_node_type`](../document.lm2#L5883):**
 
 ```lm2
-document\binary\mpack\mpack_node_type(input_node)
+document.binary\mpack\mpack_node_type(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1934)
@@ -7786,7 +7786,7 @@ uint16_t mpack_node_u16 ( mpack_node_t node )
 **Форма вызова [`mpack_node_u16`](../document.lm2#L5957):**
 
 ```lm2
-document\binary\mpack\mpack_node_u16(input_node)
+document.binary\mpack\mpack_node_u16(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2023)
@@ -7818,7 +7818,7 @@ uint32_t mpack_node_u32 ( mpack_node_t node )
 **Форма вызова [`mpack_node_u32`](../document.lm2#L5988):**
 
 ```lm2
-document\binary\mpack\mpack_node_u32(input_node)
+document.binary\mpack\mpack_node_u32(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2055)
@@ -7850,7 +7850,7 @@ uint64_t mpack_node_u64 ( mpack_node_t node )
 **Форма вызова [`mpack_node_u64`](../document.lm2#L6006):**
 
 ```lm2
-document\binary\mpack\mpack_node_u64(input_node)
+document.binary\mpack\mpack_node_u64(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:2087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2087)
@@ -7882,7 +7882,7 @@ uint8_t mpack_node_u8 ( mpack_node_t node )
 **Форма вызова [`mpack_node_u8`](../document.lm2#L6017):**
 
 ```lm2
-document\binary\mpack\mpack_node_u8(input_node)
+document.binary\mpack\mpack_node_u8(input_node)
 ```
 
 **Реализация C:** [mpack-node.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1991)
@@ -7914,7 +7914,7 @@ unsigned int mpack_node_uint ( mpack_node_t node )
 **Форма вызова [`mpack_node_uint`](../document.lm2#L5946):**
 
 ```lm2
-document\binary\mpack\mpack_node_uint(input_node)
+document.binary\mpack\mpack_node_uint(input_node)
 ```
 
 <details>
@@ -7956,7 +7956,7 @@ char * mpack_node_utf8_cstr_alloc ( mpack_node_t node , size_t maxsize )
 **Форма вызова [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3391):**
 
 ```lm2
-document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -7998,7 +7998,7 @@ mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
 **Форма вызова [`mpack_peek_tag`](../document.lm2#L6296):**
 
 ```lm2
-document\binary\mpack\mpack_peek_tag(input_reader)
+document.binary\mpack\mpack_peek_tag(input_reader)
 ```
 
 <details>
@@ -8041,7 +8041,7 @@ MPACK_INLINE void mpack_print ( const char * data , size_t len )
 **Форма вызова [`mpack_print`](../document.lm2#L2960):**
 
 ```lm2
-document\binary\mpack\mpack_print(input_data input_len)
+document.binary\mpack\mpack_print(input_data input_len)
 ```
 
 <details>
@@ -8051,7 +8051,7 @@ document\binary\mpack\mpack_print(input_data input_len)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879) · [Адаптер LMX: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [mpack-reader.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
 
 Источник: [mpack-reader.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-874) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953) · [mpack-reader.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
 
@@ -8078,7 +8078,7 @@ void mpack_print_append ( mpack_print_t * print , const char * data , size_t cou
 **Форма вызова [`mpack_print_append`](../document.lm2#L3662):**
 
 ```lm2
-document\binary\mpack\mpack_print_append(input_print input_data input_count)
+document.binary\mpack\mpack_print_append(input_print input_data input_count)
 ```
 
 **Реализация C:** [mpack-common.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-708)
@@ -8107,10 +8107,10 @@ MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char *
 **Форма вызова [`mpack_print_append_cstr`](../document.lm2#L3649):**
 
 ```lm2
-document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
+document.binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
+**Реализация в заголовке:** [mpack-common.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
 
 Источник: [mpack-common.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
 
@@ -8140,7 +8140,7 @@ void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * 
 **Форма вызова [`mpack_print_data_to_buffer`](../document.lm2#L3041):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
+document.binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
 ```
 
 <details>
@@ -8182,7 +8182,7 @@ void mpack_print_data_to_callback ( const char * data , size_t size , mpack_prin
 **Форма вызова [`mpack_print_data_to_callback`](../document.lm2#L3010):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
+document.binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
 ```
 
 <details>
@@ -8223,7 +8223,7 @@ void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
 **Форма вызова [`mpack_print_data_to_file`](../document.lm2#L3024):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
+document.binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 ```
 
 **Реализация C:** [mpack-reader.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1252)
@@ -8254,10 +8254,10 @@ MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
 **Форма вызова [`mpack_print_data_to_stdout`](../document.lm2#L2967):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
+document.binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [Адаптер LMX: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [mpack-reader.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
 
 Источник: [mpack-reader.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-859) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953) · [mpack-reader.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
 
@@ -8284,7 +8284,7 @@ void mpack_print_file_callback ( void * context , const char * data , size_t cou
 **Форма вызова [`mpack_print_file_callback`](../document.lm2#L3487):**
 
 ```lm2
-document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
+document.binary\mpack\mpack_print_file_callback(input_context input_data input_count)
 ```
 
 **Реализация C:** [mpack-common.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-745)
@@ -8312,7 +8312,7 @@ void mpack_print_flush ( mpack_print_t * print )
 **Форма вызова [`mpack_print_flush`](../document.lm2#L6166):**
 
 ```lm2
-document\binary\mpack\mpack_print_flush(input_print)
+document.binary\mpack\mpack_print_flush(input_print)
 ```
 
 **Реализация C:** [mpack-common.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-738)
@@ -8344,7 +8344,7 @@ void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t call
 **Форма вызова [`mpack_print_stdfile_to_callback`](../document.lm2#L3474):**
 
 ```lm2
-document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
+document.binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
 ```
 
 **Реализация C:** [mpack-reader.c:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1269)
@@ -8376,7 +8376,7 @@ void mpack_read_bytes ( mpack_reader_t * reader , char * p , size_t count )
 **Форма вызова [`mpack_read_bytes`](../document.lm2#L4191):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
+document.binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 ```
 
 <details>
@@ -8420,7 +8420,7 @@ MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t co
 **Форма вызова [`mpack_read_bytes_alloc`](../document.lm2#L4451):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
+document.binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 ```
 
 <a id="worked-capi_a1ec6f051041eb91"></a>
@@ -8429,7 +8429,7 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 Сохраним адрес, возвращённый `mpack_read_bytes_alloc`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char document\binary\mpack\mpack_read_bytes_alloc(reader count)
+address :@char document.binary\mpack\mpack_read_bytes_alloc(reader count)
 hasAddress :int (address != 0)
 ```
 
@@ -8444,7 +8444,7 @@ hasAddress :int (address != 0)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621) · [Адаптер LMX: document.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4442)
+**Реализация в заголовке:** [mpack-reader.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621) · [LMX adapter: document.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4442)
 
 Источник: [mpack-reader.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-612) · [LMX adapter: document.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4442) · [mpack-reader.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621) · [LMX adapter: document.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4442)
 
@@ -8475,7 +8475,7 @@ char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bo
 **Форма вызова [`mpack_read_bytes_alloc_impl`](../document.lm2#L4516):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
+document.binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
 ```
 
 **Реализация C:** [mpack-reader.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-508)
@@ -8508,7 +8508,7 @@ const char * mpack_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
 **Форма вызова [`mpack_read_bytes_inplace`](../document.lm2#L4387):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
+document.binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 ```
 
 <details>
@@ -8562,7 +8562,7 @@ void mpack_read_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size
 **Форма вызова [`mpack_read_cstr`](../document.lm2#L4225):**
 
 ```lm2
-document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
+document.binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 <details>
@@ -8614,10 +8614,10 @@ MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_
 **Форма вызова [`mpack_read_native`](../document.lm2#L4200):**
 
 ```lm2
-document\binary\mpack\mpack_read_native(input_reader input_p input_count)
+document.binary\mpack\mpack_read_native(input_reader input_p input_count)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [Адаптер LMX: document.lm2:4182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4182)
+**Реализация в заголовке:** [mpack-reader.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [LMX adapter: document.lm2:4182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4182)
 
 Источник: [mpack-reader.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-916) · [LMX adapter: document.lm2:4182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4182) · [mpack-reader.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [LMX adapter: document.lm2:4182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4182)
 
@@ -8646,7 +8646,7 @@ void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t co
 **Форма вызова [`mpack_read_native_straddle`](../document.lm2#L4208):**
 
 ```lm2
-document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
+document.binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
 ```
 
 **Реализация C:** [mpack-reader.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-294)
@@ -8678,7 +8678,7 @@ mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
 **Форма вызова [`mpack_read_tag`](../document.lm2#L6302):**
 
 ```lm2
-document\binary\mpack\mpack_read_tag(input_reader)
+document.binary\mpack\mpack_read_tag(input_reader)
 ```
 
 <details>
@@ -8729,7 +8729,7 @@ mpack_timestamp_t mpack_read_timestamp ( mpack_reader_t * reader , size_t size )
 **Форма вызова [`mpack_read_timestamp`](../document.lm2#L4500):**
 
 ```lm2
-document\binary\mpack\mpack_read_timestamp(input_reader input_size)
+document.binary\mpack\mpack_read_timestamp(input_reader input_size)
 ```
 
 <details>
@@ -8774,7 +8774,7 @@ void mpack_read_utf8 ( mpack_reader_t * reader , char * p , size_t byte_count )
 **Форма вызова [`mpack_read_utf8`](../document.lm2#L4178):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
+document.binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 ```
 
 <details>
@@ -8824,7 +8824,7 @@ void mpack_read_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t buffer
 **Форма вызова [`mpack_read_utf8_cstr`](../document.lm2#L4236):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
+document.binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 <details>
@@ -8878,7 +8878,7 @@ const char * mpack_read_utf8_inplace ( mpack_reader_t * reader , size_t count )
 **Форма вызова [`mpack_read_utf8_inplace`](../document.lm2#L4395):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
+document.binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 ```
 
 <details>
@@ -8934,7 +8934,7 @@ MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
 **Форма вызова [`mpack_reader_context`](../document.lm2#L6332):**
 
 ```lm2
-document\binary\mpack\mpack_reader_context(input_reader)
+document.binary\mpack\mpack_reader_context(input_reader)
 ```
 
 <details>
@@ -8946,7 +8946,7 @@ document\binary\mpack\mpack_reader_context(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:6326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6326)
+**Реализация в заголовке:** [mpack-reader.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305) · [LMX adapter: document.lm2:6326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6326)
 
 Источник: [mpack-reader.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-298) · [LMX adapter: document.lm2:6326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6326) · [mpack-reader.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305) · [LMX adapter: document.lm2:6326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6326)
 
@@ -8975,7 +8975,7 @@ mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
 **Форма вызова [`mpack_reader_destroy`](../document.lm2#L6270):**
 
 ```lm2
-document\binary\mpack\mpack_reader_destroy(input_reader)
+document.binary\mpack\mpack_reader_destroy(input_reader)
 ```
 
 <details>
@@ -9019,10 +9019,10 @@ MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
 **Форма вызова [`mpack_reader_ensure`](../document.lm2#L4425):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure(input_reader input_count)
+document.binary\mpack\mpack_reader_ensure(input_reader input_count)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [Адаптер LMX: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
+**Реализация в заголовке:** [mpack-reader.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
 Источник: [mpack-reader.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-900) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416) · [mpack-reader.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
@@ -9050,7 +9050,7 @@ bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
 **Форма вызова [`mpack_reader_ensure_straddle`](../document.lm2#L4431):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
+document.binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 ```
 
 Источник: [mpack-reader.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-898) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
@@ -9080,7 +9080,7 @@ MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
 **Форма вызова [`mpack_reader_error`](../document.lm2#L6276):**
 
 ```lm2
-document\binary\mpack\mpack_reader_error(input_reader)
+document.binary\mpack\mpack_reader_error(input_reader)
 ```
 
 <details>
@@ -9090,7 +9090,7 @@ document\binary\mpack\mpack_reader_error(input_reader)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
+**Реализация в заголовке:** [mpack-reader.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
 Источник: [mpack-reader.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-385) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263) · [mpack-reader.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
@@ -9118,7 +9118,7 @@ void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
 **Форма вызова [`mpack_reader_flag_error`](../document.lm2#L3979):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
+document.binary\mpack\mpack_reader_flag_error(input_reader input_error)
 ```
 
 <details>
@@ -9160,7 +9160,7 @@ MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader 
 **Форма вызова [`mpack_reader_flag_if_error`](../document.lm2#L3968):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
+document.binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 ```
 
 <details>
@@ -9172,7 +9172,7 @@ document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417) · [Адаптер LMX: document.lm2:3959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
+**Реализация в заголовке:** [mpack-reader.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417) · [LMX adapter: document.lm2:3959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
 
 Источник: [mpack-reader.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-407) · [LMX adapter: document.lm2:3959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959) · [mpack-reader.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417) · [LMX adapter: document.lm2:3959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
 
@@ -9202,7 +9202,7 @@ void mpack_reader_init ( mpack_reader_t * reader , char * buffer , size_t size ,
 **Форма вызова [`mpack_reader_init`](../document.lm2#L4251):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
+document.binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
 ```
 
 **Реализация C:** [mpack-reader.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-32)
@@ -9234,7 +9234,7 @@ void mpack_reader_init_data ( mpack_reader_t * reader , const char * data , size
 **Форма вызова [`mpack_reader_init_data`](../document.lm2#L3765):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
+document.binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
 ```
 
 **Реализация C:** [mpack-reader.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-57)
@@ -9265,7 +9265,7 @@ void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
 **Форма вызова [`mpack_reader_init_error`](../document.lm2#L3987):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_error(input_reader input_error)
+document.binary\mpack\mpack_reader_init_error(input_reader input_error)
 ```
 
 **Реализация C:** [mpack-reader.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-49)
@@ -9296,7 +9296,7 @@ MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char 
 **Форма вызова [`mpack_reader_init_file`](../document.lm2#L3685):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
+document.binary\mpack\mpack_reader_init_file(input_reader input_filename)
 ```
 
 <details>
@@ -9306,7 +9306,7 @@ document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3678)
+**Реализация в заголовке:** [mpack-reader.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217) · [LMX adapter: document.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3678)
 
 Источник: [mpack-reader.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-212) · [LMX adapter: document.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3678) · [mpack-reader.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217) · [LMX adapter: document.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3678)
 
@@ -9334,7 +9334,7 @@ void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filenam
 **Форма вызова [`mpack_reader_init_filename`](../document.lm2#L3692):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
+document.binary\mpack\mpack_reader_init_filename(input_reader input_filename)
 ```
 
 <details>
@@ -9373,7 +9373,7 @@ void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool
 **Форма вызова [`mpack_reader_init_stdfile`](../document.lm2#L4103):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
+document.binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
 ```
 
 <details>
@@ -9413,7 +9413,7 @@ size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
 **Форма вызова [`mpack_reader_remaining`](../document.lm2#L3750):**
 
 ```lm2
-document\binary\mpack\mpack_reader_remaining(input_reader input_data)
+document.binary\mpack\mpack_reader_remaining(input_reader input_data)
 ```
 
 <details>
@@ -9455,7 +9455,7 @@ MPACK_INLINE void mpack_reader_set_context ( mpack_reader_t * reader , void * co
 **Форма вызова [`mpack_reader_set_context`](../document.lm2#L4087):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_context(input_reader input_context)
+document.binary\mpack\mpack_reader_set_context(input_reader input_context)
 ```
 
 <details>
@@ -9465,7 +9465,7 @@ document\binary\mpack\mpack_reader_set_context(input_reader input_context)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4080)
+**Реализация в заголовке:** [mpack-reader.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294) · [LMX adapter: document.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4080)
 
 Источник: [mpack-reader.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-285) · [LMX adapter: document.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4080) · [mpack-reader.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294) · [LMX adapter: document.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4080)
 
@@ -9493,7 +9493,7 @@ MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpa
 **Форма вызова [`mpack_reader_set_error_handler`](../document.lm2#L3999):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
+document.binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
 ```
 
 <details>
@@ -9507,7 +9507,7 @@ document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359) · [Адаптер LMX: document.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3992)
+**Реализация в заголовке:** [mpack-reader.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359) · [LMX adapter: document.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3992)
 
 Источник: [mpack-reader.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-346) · [LMX adapter: document.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3992) · [mpack-reader.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359) · [LMX adapter: document.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3992)
 
@@ -9535,7 +9535,7 @@ void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill 
 **Форма вызова [`mpack_reader_set_fill`](../document.lm2#L4011):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
+document.binary\mpack\mpack_reader_set_fill(input_reader input_fill)
 ```
 
 <details>
@@ -9577,7 +9577,7 @@ void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip 
 **Форма вызова [`mpack_reader_set_skip`](../document.lm2#L4023):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
+document.binary\mpack\mpack_reader_set_skip(input_reader input_skip)
 ```
 
 <details>
@@ -9619,7 +9619,7 @@ MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_re
 **Форма вызова [`mpack_reader_set_teardown`](../document.lm2#L4035):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
+document.binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 ```
 
 <details>
@@ -9629,7 +9629,7 @@ document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4028)
+**Реализация в заголовке:** [mpack-reader.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372) · [LMX adapter: document.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4028)
 
 Источник: [mpack-reader.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-363) · [LMX adapter: document.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4028) · [mpack-reader.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372) · [LMX adapter: document.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4028)
 
@@ -9657,10 +9657,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , 
 **Форма вызова [`mpack_reader_track_bytes`](../document.lm2#L4406):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
+document.binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
+**Реализация в заголовке:** [mpack-reader.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
 
 Источник: [mpack-reader.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
 
@@ -9687,10 +9687,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader 
 **Форма вызова [`mpack_reader_track_element`](../document.lm2#L6281):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_element(input_reader)
+document.binary\mpack\mpack_reader_track_element(input_reader)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [Адаптер LMX: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
+**Реализация в заголовке:** [mpack-reader.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
 Источник: [mpack-reader.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
@@ -9717,10 +9717,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * re
 **Форма вызова [`mpack_reader_track_peek_element`](../document.lm2#L6286):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_peek_element(input_reader)
+document.binary\mpack\mpack_reader_track_peek_element(input_reader)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
+**Реализация в заголовке:** [mpack-reader.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
 Источник: [mpack-reader.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
 
@@ -9748,10 +9748,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * r
 **Форма вызова [`mpack_reader_track_str_bytes_all`](../document.lm2#L4412):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
+document.binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 ```
 
-**Реализация в заголовке:** [mpack-reader.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [Адаптер LMX: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
+**Реализация в заголовке:** [mpack-reader.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
 
 Источник: [mpack-reader.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
 
@@ -9780,12 +9780,12 @@ void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
 **Форма вызова [`mpack_realloc`](../document.lm2#L3528):**
 
 ```lm2
-document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
+document.binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
 ```
 
 **Реализация C:** [mpack-platform.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-204)
 
-**Реализация в заголовке:** [mpack-platform.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.h&lang=ru#line-1817) · [Адаптер LMX: document.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3520)
+**Реализация в заголовке:** [mpack-platform.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.h&lang=ru#line-1817) · [LMX adapter: document.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3520)
 
 Источник: [mpack-platform.h:1822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.h&lang=ru#line-1822) · [LMX adapter: document.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3520)
 
@@ -9814,7 +9814,7 @@ MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
 **Форма вызова [`mpack_shorten_raw_double_to_float`](../document.lm2#L6858):**
 
 ```lm2
-document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
+document.binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 ```
 
 <details>
@@ -9824,7 +9824,7 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-1007) · [Адаптер LMX: document.lm2:6851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6851)
+**Реализация в заголовке:** [mpack-common.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-1007) · [LMX adapter: document.lm2:6851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6851)
 
 Источник: [mpack-common.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-998) · [LMX adapter: document.lm2:6851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6851) · [mpack-common.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-1007) · [LMX adapter: document.lm2:6851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6851)
 
@@ -9854,7 +9854,7 @@ MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , si
 **Форма вызова [`mpack_should_read_bytes_inplace`](../document.lm2#L4438):**
 
 ```lm2
-document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
+document.binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 ```
 
 <details>
@@ -9868,7 +9868,7 @@ document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 
 </details>
 
-**Реализация в заголовке:** [mpack-reader.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
+**Реализация в заголовке:** [mpack-reader.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
 Источник: [mpack-reader.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-694) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416) · [mpack-reader.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
@@ -9896,7 +9896,7 @@ void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
 **Форма вызова [`mpack_skip_bytes`](../document.lm2#L4463):**
 
 ```lm2
-document\binary\mpack\mpack_skip_bytes(input_reader input_count)
+document.binary\mpack\mpack_skip_bytes(input_reader input_count)
 ```
 
 **Реализация C:** [mpack-reader.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-395)
@@ -9927,7 +9927,7 @@ void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
 **Форма вызова [`mpack_start_array`](../document.lm2#L5606):**
 
 ```lm2
-document\binary\mpack\mpack_start_array(input_writer input_count)
+document.binary\mpack\mpack_start_array(input_writer input_count)
 ```
 
 <details>
@@ -9970,7 +9970,7 @@ void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
 **Форма вызова [`mpack_start_bin`](../document.lm2#L5614):**
 
 ```lm2
-document\binary\mpack\mpack_start_bin(input_writer input_count)
+document.binary\mpack\mpack_start_bin(input_writer input_count)
 ```
 
 **Реализация C:** [mpack-writer.c:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1202)
@@ -10002,7 +10002,7 @@ void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count
 **Форма вызова [`mpack_start_ext`](../document.lm2#L5368):**
 
 ```lm2
-document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
+document.binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 ```
 
 <details>
@@ -10042,7 +10042,7 @@ void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
 **Форма вызова [`mpack_start_map`](../document.lm2#L5621):**
 
 ```lm2
-document\binary\mpack\mpack_start_map(input_writer input_count)
+document.binary\mpack\mpack_start_map(input_writer input_count)
 ```
 
 <details>
@@ -10087,7 +10087,7 @@ void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
 **Форма вызова [`mpack_start_str`](../document.lm2#L5629):**
 
 ```lm2
-document\binary\mpack\mpack_start_str(input_writer input_count)
+document.binary\mpack\mpack_start_str(input_writer input_count)
 ```
 
 <details>
@@ -10125,10 +10125,10 @@ MPACK_INLINE void mpack_store_double ( char * p , double value )
 **Форма вызова [`mpack_store_double`](../document.lm2#L3539):**
 
 ```lm2
-document\binary\mpack\mpack_store_double(input_p input_value)
+document.binary\mpack\mpack_store_double(input_p input_value)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
+**Реализация в заголовке:** [mpack-common.h:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
 
 Источник: [mpack-common.h:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
 
@@ -10154,10 +10154,10 @@ MPACK_INLINE void mpack_store_float ( char * p , float value )
 **Форма вызова [`mpack_store_float`](../document.lm2#L3550):**
 
 ```lm2
-document\binary\mpack\mpack_store_float(input_p input_value)
+document.binary\mpack\mpack_store_float(input_p input_value)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
+**Реализация в заголовке:** [mpack-common.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
 
 Источник: [mpack-common.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
 
@@ -10183,10 +10183,10 @@ MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
 **Форма вызова [`mpack_store_i16`](../document.lm2#L3561):**
 
 ```lm2
-document\binary\mpack\mpack_store_i16(input_p input_val)
+document.binary\mpack\mpack_store_i16(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
+**Реализация в заголовке:** [mpack-common.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
 
 Источник: [mpack-common.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
 
@@ -10212,10 +10212,10 @@ MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
 **Форма вызова [`mpack_store_i32`](../document.lm2#L3572):**
 
 ```lm2
-document\binary\mpack\mpack_store_i32(input_p input_val)
+document.binary\mpack\mpack_store_i32(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
+**Реализация в заголовке:** [mpack-common.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
 
 Источник: [mpack-common.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
 
@@ -10241,10 +10241,10 @@ MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
 **Форма вызова [`mpack_store_i64`](../document.lm2#L3583):**
 
 ```lm2
-document\binary\mpack\mpack_store_i64(input_p input_val)
+document.binary\mpack\mpack_store_i64(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
+**Реализация в заголовке:** [mpack-common.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
 
 Источник: [mpack-common.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
 
@@ -10270,10 +10270,10 @@ MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
 **Форма вызова [`mpack_store_i8`](../document.lm2#L3594):**
 
 ```lm2
-document\binary\mpack\mpack_store_i8(input_p input_val)
+document.binary\mpack\mpack_store_i8(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
+**Реализация в заголовке:** [mpack-common.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
 
 Источник: [mpack-common.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
 
@@ -10299,10 +10299,10 @@ MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
 **Форма вызова [`mpack_store_u16`](../document.lm2#L3605):**
 
 ```lm2
-document\binary\mpack\mpack_store_u16(input_p input_val)
+document.binary\mpack\mpack_store_u16(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
+**Реализация в заголовке:** [mpack-common.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
 
 Источник: [mpack-common.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
 
@@ -10328,10 +10328,10 @@ MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
 **Форма вызова [`mpack_store_u32`](../document.lm2#L3616):**
 
 ```lm2
-document\binary\mpack\mpack_store_u32(input_p input_val)
+document.binary\mpack\mpack_store_u32(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
+**Реализация в заголовке:** [mpack-common.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
 
 Источник: [mpack-common.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
 
@@ -10357,10 +10357,10 @@ MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
 **Форма вызова [`mpack_store_u64`](../document.lm2#L3627):**
 
 ```lm2
-document\binary\mpack\mpack_store_u64(input_p input_val)
+document.binary\mpack\mpack_store_u64(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
+**Реализация в заголовке:** [mpack-common.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
 
 Источник: [mpack-common.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
 
@@ -10386,10 +10386,10 @@ MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
 **Форма вызова [`mpack_store_u8`](../document.lm2#L3638):**
 
 ```lm2
-document\binary\mpack\mpack_store_u8(input_p input_val)
+document.binary\mpack\mpack_store_u8(input_p input_val)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
+**Реализация в заголовке:** [mpack-common.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
 
 Источник: [mpack-common.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
 
@@ -10419,7 +10419,7 @@ bool mpack_str_check_no_null ( const char * str , size_t bytes )
 **Форма вызова [`mpack_str_check_no_null`](../document.lm2#L2979):**
 
 ```lm2
-document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
+document.binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 ```
 
 **Реализация C:** [mpack-common.c:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-699)
@@ -10449,7 +10449,7 @@ size_t mpack_strlen ( const char * s )
 **Форма вызова [`mpack_strlen`](../document.lm2#L2883):**
 
 ```lm2
-document\binary\mpack\mpack_strlen(input_s)
+document.binary\mpack\mpack_strlen(input_s)
 ```
 
 **Реализация C:** [mpack-platform.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-193)
@@ -10479,7 +10479,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
 **Форма вызова [`mpack_tag_array`](../document.lm2#L2913):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array(input_count)
+document.binary\mpack\mpack_tag_array(input_count)
 ```
 
 <details>
@@ -10489,7 +10489,7 @@ document\binary\mpack\mpack_tag_array(input_count)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-806) · [Адаптер LMX: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
+**Реализация в заголовке:** [mpack-common.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-806) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
 
 Источник: [mpack-common.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-805) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908) · [mpack-common.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-806) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
 
@@ -10518,7 +10518,7 @@ MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_array_count`](../document.lm2#L6527):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array_count(input_tag)
+document.binary\mpack\mpack_tag_array_count(input_tag)
 ```
 
 <details>
@@ -10530,7 +10530,7 @@ document\binary\mpack\mpack_tag_array_count(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-528) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -10557,7 +10557,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
 **Форма вызова [`mpack_tag_bin`](../document.lm2#L2927):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin(input_length)
+document.binary\mpack\mpack_tag_bin(input_length)
 ```
 
 <details>
@@ -10567,7 +10567,7 @@ document\binary\mpack\mpack_tag_bin(input_length)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-821) · [Адаптер LMX: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
+**Реализация в заголовке:** [mpack-common.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-821) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
 
 Источник: [mpack-common.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-820) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922) · [mpack-common.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-821) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
 
@@ -10596,7 +10596,7 @@ MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_bin_length`](../document.lm2#L6533):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin_length(input_tag)
+document.binary\mpack\mpack_tag_bin_length(input_tag)
 ```
 
 <details>
@@ -10608,7 +10608,7 @@ document\binary\mpack\mpack_tag_bin_length(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-575) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-575) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-567) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-575) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -10635,7 +10635,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
 **Форма вызова [`mpack_tag_bool`](../document.lm2#L6114):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool(input_value)
+document.binary\mpack\mpack_tag_bool(input_value)
 ```
 
 <details>
@@ -10645,7 +10645,7 @@ document\binary\mpack\mpack_tag_bool(input_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-767) · [Адаптер LMX: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
+**Реализация в заголовке:** [mpack-common.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-767) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
 
 Источник: [mpack-common.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-766) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109) · [mpack-common.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-767) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
 
@@ -10674,7 +10674,7 @@ MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_bool_value`](../document.lm2#L6517):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool_value(input_tag)
+document.binary\mpack\mpack_tag_bool_value(input_tag)
 ```
 
 <details>
@@ -10684,7 +10684,7 @@ document\binary\mpack\mpack_tag_bool_value(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6511)
+**Реализация в заголовке:** [mpack-common.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-443) · [LMX adapter: document.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6511)
 
 Источник: [mpack-common.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-436) · [LMX adapter: document.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6511) · [mpack-common.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-443) · [LMX adapter: document.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6511)
 
@@ -10713,7 +10713,7 @@ MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_bytes`](../document.lm2#L6539):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bytes(input_tag)
+document.binary\mpack\mpack_tag_bytes(input_tag)
 ```
 
 <a id="worked-capi_11dc1d7811d71460"></a>
@@ -10722,7 +10722,7 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 Сравним результат `mpack_tag_bytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint32_t document\binary\mpack\mpack_tag_bytes(tag)
+measured :uint32_t document.binary\mpack\mpack_tag_bytes(tag)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -10739,7 +10739,7 @@ atLeast16 :int (measured >= 16)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-623) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-623) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-612) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-623) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -10769,7 +10769,7 @@ int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
 **Форма вызова [`mpack_tag_cmp`](../document.lm2#L6081):**
 
 ```lm2
-document\binary\mpack\mpack_tag_cmp(input_left input_right)
+document.binary\mpack\mpack_tag_cmp(input_left input_right)
 ```
 
 <details>
@@ -10813,7 +10813,7 @@ void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_
 **Форма вызова [`mpack_tag_debug_describe`](../document.lm2#L3441):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
+document.binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
 ```
 
 <details>
@@ -10854,7 +10854,7 @@ void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buff
 **Форма вызова [`mpack_tag_debug_pseudo_json`](../document.lm2#L3459):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
+document.binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
 ```
 
 <details>
@@ -10893,7 +10893,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 **Форма вызова [`mpack_tag_double`](../document.lm2#L2893):**
 
 ```lm2
-document\binary\mpack\mpack_tag_double(input_value)
+document.binary\mpack\mpack_tag_double(input_value)
 ```
 
 <details>
@@ -10903,7 +10903,7 @@ document\binary\mpack\mpack_tag_double(input_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-800) · [Адаптер LMX: document.lm2:2888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2888)
+**Реализация в заголовке:** [mpack-common.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-800) · [LMX adapter: document.lm2:2888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2888)
 
 Источник: [mpack-common.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-799) · [LMX adapter: document.lm2:2888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2888) · [mpack-common.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-800) · [LMX adapter: document.lm2:2888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2888)
 
@@ -10933,7 +10933,7 @@ MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
 **Форма вызова [`mpack_tag_equal`](../document.lm2#L6093):**
 
 ```lm2
-document\binary\mpack\mpack_tag_equal(input_left input_right)
+document.binary\mpack\mpack_tag_equal(input_left input_right)
 ```
 
 <details>
@@ -10948,7 +10948,7 @@ document\binary\mpack\mpack_tag_equal(input_left input_right)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-684) · [Адаптер LMX: document.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6085)
+**Реализация в заголовке:** [mpack-common.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-684) · [LMX adapter: document.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6085)
 
 Источник: [mpack-common.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-668) · [LMX adapter: document.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6085) · [mpack-common.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-684) · [LMX adapter: document.lm2:6085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6085)
 
@@ -10976,7 +10976,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
 **Форма вызова [`mpack_tag_ext`](../document.lm2#L3068):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext(input_exttype input_length)
+document.binary\mpack\mpack_tag_ext(input_exttype input_length)
 ```
 
 <details>
@@ -10986,7 +10986,7 @@ document\binary\mpack\mpack_tag_ext(input_exttype input_length)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-827) · [Адаптер LMX: document.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3061)
+**Реализация в заголовке:** [mpack-common.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-827) · [LMX adapter: document.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3061)
 
 Источник: [mpack-common.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-826) · [LMX adapter: document.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3061) · [mpack-common.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-827) · [LMX adapter: document.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3061)
 
@@ -11015,7 +11015,7 @@ MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_ext_exttype`](../document.lm2#L6497):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_exttype(input_tag)
+document.binary\mpack\mpack_tag_ext_exttype(input_tag)
 ```
 
 <details>
@@ -11029,7 +11029,7 @@ document\binary\mpack\mpack_tag_ext_exttype(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-606) · [Адаптер LMX: document.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6491)
+**Реализация в заголовке:** [mpack-common.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-606) · [LMX adapter: document.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6491)
 
 Источник: [mpack-common.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-596) · [LMX adapter: document.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6491) · [mpack-common.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-606) · [LMX adapter: document.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6491)
 
@@ -11058,7 +11058,7 @@ MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_ext_length`](../document.lm2#L6545):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_length(input_tag)
+document.binary\mpack\mpack_tag_ext_length(input_tag)
 ```
 
 <details>
@@ -11072,7 +11072,7 @@ document\binary\mpack\mpack_tag_ext_length(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-591) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-591) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-581) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-591) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -11097,7 +11097,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 **Форма вызова [`mpack_tag_false`](../document.lm2#L6129):**
 
 ```lm2
-document\binary\mpack\mpack_tag_false()
+document.binary\mpack\mpack_tag_false()
 ```
 
 <details>
@@ -11107,7 +11107,7 @@ document\binary\mpack\mpack_tag_false()
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-777) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-777) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-776) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-777) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11134,7 +11134,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 **Форма вызова [`mpack_tag_float`](../document.lm2#L2903):**
 
 ```lm2
-document\binary\mpack\mpack_tag_float(input_value)
+document.binary\mpack\mpack_tag_float(input_value)
 ```
 
 <details>
@@ -11144,7 +11144,7 @@ document\binary\mpack\mpack_tag_float(input_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-793) · [Адаптер LMX: document.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2898)
+**Реализация в заголовке:** [mpack-common.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-793) · [LMX adapter: document.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2898)
 
 Источник: [mpack-common.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-792) · [LMX adapter: document.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2898) · [mpack-common.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-793) · [LMX adapter: document.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2898)
 
@@ -11171,7 +11171,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
 **Форма вызова [`mpack_tag_int`](../document.lm2#L2942):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int(input_value)
+document.binary\mpack\mpack_tag_int(input_value)
 ```
 
 <details>
@@ -11181,7 +11181,7 @@ document\binary\mpack\mpack_tag_int(input_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-782) · [Адаптер LMX: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
+**Реализация в заголовке:** [mpack-common.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-782) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
 
 Источник: [mpack-common.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-781) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937) · [mpack-common.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-782) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
 
@@ -11210,7 +11210,7 @@ MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_int_value`](../document.lm2#L6487):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int_value(input_tag)
+document.binary\mpack\mpack_tag_int_value(input_tag)
 ```
 
 <details>
@@ -11224,7 +11224,7 @@ document\binary\mpack\mpack_tag_int_value(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-461) · [Адаптер LMX: document.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6481)
+**Реализация в заголовке:** [mpack-common.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-461) · [LMX adapter: document.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6481)
 
 Источник: [mpack-common.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-448) · [LMX adapter: document.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6481) · [mpack-common.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-461) · [LMX adapter: document.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6481)
 
@@ -11253,10 +11253,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
 **Форма вызова [`mpack_tag_make_array`](../document.lm2#L6824):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_array(input_count)
+document.binary\mpack\mpack_tag_make_array(input_count)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
+**Реализация в заголовке:** [mpack-common.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-374) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
 
 Источник: [mpack-common.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-373) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818) · [mpack-common.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-374) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
 
@@ -11285,10 +11285,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
 **Форма вызова [`mpack_tag_make_bin`](../document.lm2#L6840):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bin(input_length)
+document.binary\mpack\mpack_tag_make_bin(input_length)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
+**Реализация в заголовке:** [mpack-common.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-398) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
 
 Источник: [mpack-common.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-397) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834) · [mpack-common.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-398) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
 
@@ -11317,10 +11317,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
 **Форма вызова [`mpack_tag_make_bool`](../document.lm2#L6120):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bool(input_value)
+document.binary\mpack\mpack_tag_make_bool(input_value)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
+**Реализация в заголовке:** [mpack-common.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-306) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
 
 Источник: [mpack-common.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-305) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109) · [mpack-common.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-306) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
 
@@ -11350,7 +11350,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
 **Форма вызова [`mpack_tag_make_ext`](../document.lm2#L3081):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
+document.binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 ```
 
 <details>
@@ -11360,7 +11360,7 @@ document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3073)
+**Реализация в заголовке:** [mpack-common.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-411) · [LMX adapter: document.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3073)
 
 Источник: [mpack-common.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-406) · [LMX adapter: document.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3073) · [mpack-common.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-411) · [LMX adapter: document.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3073)
 
@@ -11387,10 +11387,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_false ( void )
 **Форма вызова [`mpack_tag_make_false`](../document.lm2#L6135):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_false()
+document.binary\mpack\mpack_tag_make_false()
 ```
 
-**Реализация в заголовке:** [mpack-common.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-322) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-321) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-322) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11419,10 +11419,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
 **Форма вызова [`mpack_tag_make_int`](../document.lm2#L2948):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_int(input_value)
+document.binary\mpack\mpack_tag_make_int(input_value)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
+**Реализация в заголовке:** [mpack-common.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-330) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
 
 Источник: [mpack-common.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-329) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937) · [mpack-common.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-330) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
 
@@ -11451,10 +11451,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
 **Форма вызова [`mpack_tag_make_map`](../document.lm2#L6830):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_map(input_count)
+document.binary\mpack\mpack_tag_make_map(input_count)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-382) · [Адаптер LMX: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
+**Реализация в заголовке:** [mpack-common.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-382) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
 
 Источник: [mpack-common.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-381) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818) · [mpack-common.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-382) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
 
@@ -11481,10 +11481,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_nil ( void )
 **Форма вызова [`mpack_tag_make_nil`](../document.lm2#L6141):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_nil()
+document.binary\mpack\mpack_tag_make_nil()
 ```
 
-**Реализация в заголовке:** [mpack-common.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-299) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-298) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-299) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11565,10 +11565,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
 **Форма вызова [`mpack_tag_make_str`](../document.lm2#L6846):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_str(input_length)
+document.binary\mpack\mpack_tag_make_str(input_length)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
+**Реализация в заголовке:** [mpack-common.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-390) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
 
 Источник: [mpack-common.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-389) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834) · [mpack-common.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-390) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
 
@@ -11595,10 +11595,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_true ( void )
 **Форма вызова [`mpack_tag_make_true`](../document.lm2#L6147):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_true()
+document.binary\mpack\mpack_tag_make_true()
 ```
 
-**Реализация в заголовке:** [mpack-common.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-314) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-313) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-314) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11627,10 +11627,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
 **Форма вызова [`mpack_tag_make_uint`](../document.lm2#L6868):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_uint(input_value)
+document.binary\mpack\mpack_tag_make_uint(input_value)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-338) · [Адаптер LMX: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
+**Реализация в заголовке:** [mpack-common.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-338) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
 
 Источник: [mpack-common.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-337) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862) · [mpack-common.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-338) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
 
@@ -11657,7 +11657,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
 **Форма вызова [`mpack_tag_map`](../document.lm2#L2918):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map(input_count)
+document.binary\mpack\mpack_tag_map(input_count)
 ```
 
 <details>
@@ -11667,7 +11667,7 @@ document\binary\mpack\mpack_tag_map(input_count)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-811) · [Адаптер LMX: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
+**Реализация в заголовке:** [mpack-common.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-811) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
 
 Источник: [mpack-common.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-810) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908) · [mpack-common.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-811) · [LMX adapter: document.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2908)
 
@@ -11696,7 +11696,7 @@ MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_map_count`](../document.lm2#L6551):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map_count(input_tag)
+document.binary\mpack\mpack_tag_map_count(input_tag)
 ```
 
 <details>
@@ -11708,7 +11708,7 @@ document\binary\mpack\mpack_tag_map_count(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-549) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-549) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-541) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-549) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -11733,7 +11733,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 **Форма вызова [`mpack_tag_nil`](../document.lm2#L6152):**
 
 ```lm2
-document\binary\mpack\mpack_tag_nil()
+document.binary\mpack\mpack_tag_nil()
 ```
 
 <details>
@@ -11743,7 +11743,7 @@ document\binary\mpack\mpack_tag_nil()
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-762) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-762) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-761) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-762) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11818,7 +11818,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
 **Форма вызова [`mpack_tag_str`](../document.lm2#L2932):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str(input_length)
+document.binary\mpack\mpack_tag_str(input_length)
 ```
 
 <details>
@@ -11828,7 +11828,7 @@ document\binary\mpack\mpack_tag_str(input_length)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-816) · [Адаптер LMX: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
+**Реализация в заголовке:** [mpack-common.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-816) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
 
 Источник: [mpack-common.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-815) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922) · [mpack-common.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-816) · [LMX adapter: document.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2922)
 
@@ -11857,7 +11857,7 @@ MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_str_length`](../document.lm2#L6557):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str_length(input_tag)
+document.binary\mpack\mpack_tag_str_length(input_tag)
 ```
 
 <details>
@@ -11869,7 +11869,7 @@ document\binary\mpack\mpack_tag_str_length(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-562) · [Адаптер LMX: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
+**Реализация в заголовке:** [mpack-common.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-562) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
 Источник: [mpack-common.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-554) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521) · [mpack-common.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-562) · [LMX adapter: document.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6521)
 
@@ -11894,7 +11894,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 **Форма вызова [`mpack_tag_true`](../document.lm2#L6157):**
 
 ```lm2
-document\binary\mpack\mpack_tag_true()
+document.binary\mpack\mpack_tag_true()
 ```
 
 <details>
@@ -11904,7 +11904,7 @@ document\binary\mpack\mpack_tag_true()
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-772) · [Адаптер LMX: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
+**Реализация в заголовке:** [mpack-common.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-772) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
 Источник: [mpack-common.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-771) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124) · [mpack-common.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-772) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
 
@@ -11933,10 +11933,10 @@ MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_type`](../document.lm2#L6507):**
 
 ```lm2
-document\binary\mpack\mpack_tag_type(input_tag)
+document.binary\mpack\mpack_tag_type(input_tag)
 ```
 
-**Реализация в заголовке:** [mpack-common.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-432) · [Адаптер LMX: document.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6501)
+**Реализация в заголовке:** [mpack-common.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-432) · [LMX adapter: document.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6501)
 
 Источник: [mpack-common.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-429) · [LMX adapter: document.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6501) · [mpack-common.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-432) · [LMX adapter: document.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6501)
 
@@ -11963,7 +11963,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
 **Форма вызова [`mpack_tag_uint`](../document.lm2#L6873):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint(input_value)
+document.binary\mpack\mpack_tag_uint(input_value)
 ```
 
 <details>
@@ -11973,7 +11973,7 @@ document\binary\mpack\mpack_tag_uint(input_value)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-787) · [Адаптер LMX: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
+**Реализация в заголовке:** [mpack-common.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-787) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
 
 Источник: [mpack-common.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-786) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862) · [mpack-common.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-787) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
 
@@ -12002,7 +12002,7 @@ MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
 **Форма вызова [`mpack_tag_uint_value`](../document.lm2#L6567):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint_value(input_tag)
+document.binary\mpack\mpack_tag_uint_value(input_tag)
 ```
 
 <details>
@@ -12016,7 +12016,7 @@ document\binary\mpack\mpack_tag_uint_value(input_tag)
 
 </details>
 
-**Реализация в заголовке:** [mpack-common.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6561)
+**Реализация в заголовке:** [mpack-common.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-479) · [LMX adapter: document.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6561)
 
 Источник: [mpack-common.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-466) · [LMX adapter: document.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6561) · [mpack-common.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-479) · [LMX adapter: document.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6561)
 
@@ -12045,7 +12045,7 @@ mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t cou
 **Форма вызова [`mpack_track_bytes`](../document.lm2#L4904):**
 
 ```lm2
-document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
+document.binary\mpack\mpack_track_bytes(input_track input_read input_count)
 ```
 
 **Реализация C:** [mpack-common.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-528)
@@ -12075,7 +12075,7 @@ mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
 **Форма вызова [`mpack_track_check_empty`](../document.lm2#L6577):**
 
 ```lm2
-document\binary\mpack\mpack_track_check_empty(input_track)
+document.binary\mpack\mpack_track_check_empty(input_track)
 ```
 
 **Реализация C:** [mpack-common.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-581)
@@ -12106,7 +12106,7 @@ mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
 **Форма вызова [`mpack_track_destroy`](../document.lm2#L4873):**
 
 ```lm2
-document\binary\mpack\mpack_track_destroy(input_track input_cancel)
+document.binary\mpack\mpack_track_destroy(input_track input_cancel)
 ```
 
 **Реализация C:** [mpack-common.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-589)
@@ -12137,7 +12137,7 @@ mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
 **Форма вызова [`mpack_track_element`](../document.lm2#L4884):**
 
 ```lm2
-document\binary\mpack\mpack_track_element(input_track input_read)
+document.binary\mpack\mpack_track_element(input_track input_read)
 ```
 
 **Реализация C:** [mpack-common.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-508)
@@ -12167,7 +12167,7 @@ mpack_error_t mpack_track_grow ( mpack_track_t * track )
 **Форма вызова [`mpack_track_grow`](../document.lm2#L6582):**
 
 ```lm2
-document\binary\mpack\mpack_track_grow(input_track)
+document.binary\mpack\mpack_track_grow(input_track)
 ```
 
 **Реализация C:** [mpack-common.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-376)
@@ -12199,7 +12199,7 @@ mpack_error_t mpack_track_init ( mpack_track_t * track )
 **Форма вызова [`mpack_track_init`](../document.lm2#L6589):**
 
 ```lm2
-document\binary\mpack\mpack_track_init(input_track)
+document.binary\mpack\mpack_track_init(input_track)
 ```
 
 **Реализация C:** [mpack-common.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-367)
@@ -12230,7 +12230,7 @@ mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
 **Форма вызова [`mpack_track_peek_element`](../document.lm2#L4890):**
 
 ```lm2
-document\binary\mpack\mpack_track_peek_element(input_track input_read)
+document.binary\mpack\mpack_track_peek_element(input_track input_read)
 ```
 
 **Реализация C:** [mpack-common.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-483)
@@ -12261,7 +12261,7 @@ mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
 **Форма вызова [`mpack_track_pop`](../document.lm2#L4833):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop(input_track input_type)
+document.binary\mpack\mpack_track_pop(input_track input_type)
 ```
 
 **Реализация C:** [mpack-common.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-475)
@@ -12292,7 +12292,7 @@ mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t typ
 **Форма вызова [`mpack_track_pop_builder`](../document.lm2#L4839):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop_builder(input_track input_type)
+document.binary\mpack\mpack_track_pop_builder(input_track input_type)
 ```
 
 **Реализация C:** [mpack-common.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-479)
@@ -12324,7 +12324,7 @@ mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uin
 **Форма вызова [`mpack_track_push`](../document.lm2#L4860):**
 
 ```lm2
-document\binary\mpack\mpack_track_push(input_track input_type input_count)
+document.binary\mpack\mpack_track_push(input_track input_type input_count)
 ```
 
 **Реализация C:** [mpack-common.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-392)
@@ -12357,7 +12357,7 @@ mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t ty
 **Форма вызова [`mpack_track_push_builder`](../document.lm2#L4846):**
 
 ```lm2
-document\binary\mpack\mpack_track_push_builder(input_track input_type)
+document.binary\mpack\mpack_track_push_builder(input_track input_type)
 ```
 
 **Реализация C:** [mpack-common.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-413)
@@ -12389,7 +12389,7 @@ mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , si
 **Форма вызова [`mpack_track_str_bytes_all`](../document.lm2#L4911):**
 
 ```lm2
-document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
+document.binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
 ```
 
 **Реализация C:** [mpack-common.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-561)
@@ -12421,7 +12421,7 @@ MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_context`](../document.lm2#L6646):**
 
 ```lm2
-document\binary\mpack\mpack_tree_context(input_tree)
+document.binary\mpack\mpack_tree_context(input_tree)
 ```
 
 <details>
@@ -12432,7 +12432,7 @@ document\binary\mpack\mpack_tree_context(input_tree)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-549) · [Адаптер LMX: document.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6640)
+**Реализация в заголовке:** [mpack-node.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-549) · [LMX adapter: document.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6640)
 
 Источник: [mpack-node.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-543) · [LMX adapter: document.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6640) · [mpack-node.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-549) · [LMX adapter: document.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6640)
 
@@ -12461,7 +12461,7 @@ mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_destroy`](../document.lm2#L6600):**
 
 ```lm2
-document\binary\mpack\mpack_tree_destroy(input_tree)
+document.binary\mpack\mpack_tree_destroy(input_tree)
 ```
 
 **Реализация C:** [mpack-node.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1218)
@@ -12493,10 +12493,10 @@ MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_error`](../document.lm2#L6606):**
 
 ```lm2
-document\binary\mpack\mpack_tree_error(input_tree)
+document.binary\mpack\mpack_tree_error(input_tree)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-508) · [Адаптер LMX: document.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6594)
+**Реализация в заголовке:** [mpack-node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-508) · [LMX adapter: document.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6594)
 
 Источник: [mpack-node.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-505) · [LMX adapter: document.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6594) · [mpack-node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-508) · [LMX adapter: document.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6594)
 
@@ -12524,7 +12524,7 @@ void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
 **Форма вызова [`mpack_tree_flag_error`](../document.lm2#L4985):**
 
 ```lm2
-document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
+document.binary\mpack\mpack_tree_flag_error(input_tree input_error)
 ```
 
 <details>
@@ -12565,7 +12565,7 @@ MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , si
 **Форма вызова [`mpack_tree_init`](../document.lm2#L4925):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
+document.binary\mpack\mpack_tree_init(input_tree input_data input_length)
 ```
 
 <details>
@@ -12575,7 +12575,7 @@ document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4916)
+**Реализация в заголовке:** [mpack-node.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-325) · [LMX adapter: document.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4916)
 
 Источник: [mpack-node.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-320) · [LMX adapter: document.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4916) · [mpack-node.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-325) · [LMX adapter: document.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4916)
 
@@ -12604,7 +12604,7 @@ void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t len
 **Форма вызова [`mpack_tree_init_data`](../document.lm2#L4933):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
+document.binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 ```
 
 <details>
@@ -12646,7 +12646,7 @@ void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
 **Форма вызова [`mpack_tree_init_error`](../document.lm2#L4993):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_error(input_tree input_error)
+document.binary\mpack\mpack_tree_init_error(input_tree input_error)
 ```
 
 **Реализация C:** [mpack-node.c:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1063)
@@ -12678,7 +12678,7 @@ MPACK_INLINE void mpack_tree_init_file ( mpack_tree_t * tree , const char * file
 **Форма вызова [`mpack_tree_init_file`](../document.lm2#L4946):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
+document.binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
 ```
 
 <details>
@@ -12688,7 +12688,7 @@ document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_b
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937)
+**Реализация в заголовке:** [mpack-node.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-400) · [LMX adapter: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937)
 
 Источник: [mpack-node.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-395) · [LMX adapter: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937) · [mpack-node.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-400) · [LMX adapter: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937) · [mpack-node.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-400) · [LMX adapter: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937) · [mpack-node.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-382) · [LMX adapter: document.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4937)
 
@@ -12717,7 +12717,7 @@ void mpack_tree_init_filename ( mpack_tree_t * tree , const char * filename , si
 **Форма вызова [`mpack_tree_init_filename`](../document.lm2#L4955):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
+document.binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
 ```
 
 <details>
@@ -12758,7 +12758,7 @@ void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t len
 **Форма вызова [`mpack_tree_init_pool`](../document.lm2#L4973):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
+document.binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
 ```
 
 <details>
@@ -12802,7 +12802,7 @@ void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max
 **Форма вызова [`mpack_tree_init_stdfile`](../document.lm2#L5064):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
+document.binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
 ```
 
 <details>
@@ -12847,7 +12847,7 @@ void mpack_tree_init_stream ( mpack_tree_t * tree , mpack_tree_read_t read_fn , 
 **Форма вызова [`mpack_tree_init_stream`](../document.lm2#L5022):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
+document.binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
 ```
 
 <details>
@@ -12893,10 +12893,10 @@ MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_missing_node`](../document.lm2#L6615):**
 
 ```lm2
-document\binary\mpack\mpack_tree_missing_node(input_tree)
+document.binary\mpack\mpack_tree_missing_node(input_tree)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
+**Реализация в заголовке:** [mpack-node.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-292) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
 
 Источник: [mpack-node.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-292) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
 
@@ -12923,10 +12923,10 @@ MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_nil_node`](../document.lm2#L6620):**
 
 ```lm2
-document\binary\mpack\mpack_tree_nil_node(input_tree)
+document.binary\mpack\mpack_tree_nil_node(input_tree)
 ```
 
-**Реализация в заголовке:** [mpack-node.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
+**Реализация в заголовке:** [mpack-node.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-288) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
 
 Источник: [mpack-node.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-288) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
 
@@ -12953,7 +12953,7 @@ void mpack_tree_parse ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_parse`](../document.lm2#L6665):**
 
 ```lm2
-document\binary\mpack\mpack_tree_parse(input_tree)
+document.binary\mpack\mpack_tree_parse(input_tree)
 ```
 
 <details>
@@ -12999,7 +12999,7 @@ mpack_node_t mpack_tree_root ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_root`](../document.lm2#L6626):**
 
 ```lm2
-document\binary\mpack\mpack_tree_root(input_tree)
+document.binary\mpack\mpack_tree_root(input_tree)
 ```
 
 <details>
@@ -13041,7 +13041,7 @@ MPACK_INLINE void mpack_tree_set_context ( mpack_tree_t * tree , void * context 
 **Форма вызова [`mpack_tree_set_context`](../document.lm2#L5046):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_context(input_tree input_context)
+document.binary\mpack\mpack_tree_set_context(input_tree input_context)
 ```
 
 <details>
@@ -13051,7 +13051,7 @@ document\binary\mpack\mpack_tree_set_context(input_tree input_context)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-539) · [Адаптер LMX: document.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5039)
+**Реализация в заголовке:** [mpack-node.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-539) · [LMX adapter: document.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5039)
 
 Источник: [mpack-node.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-531) · [LMX adapter: document.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5039) · [mpack-node.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-539) · [LMX adapter: document.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5039)
 
@@ -13079,7 +13079,7 @@ MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tre
 **Форма вызова [`mpack_tree_set_error_handler`](../document.lm2#L5005):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
+document.binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 ```
 
 <details>
@@ -13093,7 +13093,7 @@ document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-566) · [Адаптер LMX: document.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4998)
+**Реализация в заголовке:** [mpack-node.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-566) · [LMX adapter: document.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4998)
 
 Источник: [mpack-node.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-553) · [LMX adapter: document.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4998) · [mpack-node.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-566) · [LMX adapter: document.lm2:4998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4998)
 
@@ -13122,7 +13122,7 @@ void mpack_tree_set_limits ( mpack_tree_t * tree , size_t max_message_size , siz
 **Форма вызова [`mpack_tree_set_limits`](../document.lm2#L5091):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
+document.binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
 ```
 
 <details>
@@ -13164,7 +13164,7 @@ MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_tea
 **Форма вызова [`mpack_tree_set_teardown`](../document.lm2#L5034):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
+document.binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 ```
 
 <details>
@@ -13174,7 +13174,7 @@ document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:5027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5027)
+**Реализация в заголовке:** [mpack-node.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-579) · [LMX adapter: document.lm2:5027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5027)
 
 Источник: [mpack-node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-570) · [LMX adapter: document.lm2:5027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5027) · [mpack-node.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-579) · [LMX adapter: document.lm2:5027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5027)
 
@@ -13203,7 +13203,7 @@ MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_size`](../document.lm2#L6656):**
 
 ```lm2
-document\binary\mpack\mpack_tree_size(input_tree)
+document.binary\mpack\mpack_tree_size(input_tree)
 ```
 
 <a id="worked-capi_a5ac14d4475c244a"></a>
@@ -13212,7 +13212,7 @@ document\binary\mpack\mpack_tree_size(input_tree)
 Сравним результат `mpack_tree_size` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t document\binary\mpack\mpack_tree_size(tree)
+measured :size_t document.binary\mpack\mpack_tree_size(tree)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -13227,7 +13227,7 @@ atLeast16 :int (measured >= 16)
 
 </details>
 
-**Реализация в заголовке:** [mpack-node.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-522) · [Адаптер LMX: document.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6650)
+**Реализация в заголовке:** [mpack-node.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-522) · [LMX adapter: document.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6650)
 
 Источник: [mpack-node.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-512) · [LMX adapter: document.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6650) · [mpack-node.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-522) · [LMX adapter: document.lm2:6650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6650)
 
@@ -13256,7 +13256,7 @@ bool mpack_tree_try_parse ( mpack_tree_t * tree )
 **Форма вызова [`mpack_tree_try_parse`](../document.lm2#L6636):**
 
 ```lm2
-document\binary\mpack\mpack_tree_try_parse(input_tree)
+document.binary\mpack\mpack_tree_try_parse(input_tree)
 ```
 
 <details>
@@ -13303,7 +13303,7 @@ const char * mpack_type_to_string ( mpack_type_t type )
 **Форма вызова [`mpack_type_to_string`](../document.lm2#L6104):**
 
 ```lm2
-document\binary\mpack\mpack_type_to_string(input_type)
+document.binary\mpack\mpack_type_to_string(input_type)
 ```
 
 **Реализация C:** [mpack-common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-52)
@@ -13336,7 +13336,7 @@ bool mpack_utf8_check ( const char * str , size_t bytes )
 **Форма вызова [`mpack_utf8_check`](../document.lm2#L2986):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check(input_str input_bytes)
+document.binary\mpack\mpack_utf8_check(input_str input_bytes)
 ```
 
 **Реализация C:** [mpack-common.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-691)
@@ -13369,7 +13369,7 @@ bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
 **Форма вызова [`mpack_utf8_check_no_null`](../document.lm2#L2993):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
+document.binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 ```
 
 **Реализация C:** [mpack-common.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-695)
@@ -13402,25 +13402,25 @@ MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int
 **Форма вызова [`mpack_write`](../document.lm2#L5326):**
 
 ```lm2
-document\binary\mpack\mpack_write(input_writer input_value)
+document.binary\mpack\mpack_write(input_writer input_value)
 ```
 
 <details>
 <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-- [mpack-writer.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-- [mpack-writer.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [Адаптер LMX: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+- [mpack-writer.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [LMX adapter: document.lm2:5318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
 
 </details>
 
@@ -13451,7 +13451,7 @@ void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t co
 **Форма вызова [`mpack_write_bin`](../document.lm2#L5200):**
 
 ```lm2
-document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
+document.binary\mpack\mpack_write_bin(input_writer input_data input_count)
 ```
 
 <details>
@@ -13484,20 +13484,20 @@ MpackBinary:
     run:
         payloadBytes :[]char "A\0B!\0"
         const: payload :@char @payloadBytes[0]
-        writer :document\binary\mpack\mpack_writer_t
-        tree :document\binary\mpack\mpack_tree_t
+        writer :document.binary\mpack\mpack_writer_t
+        tree :document.binary\mpack\mpack_tree_t
         data :@char 0
         bytes :size_t 0
-        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-        document\binary\mpack_write_bin(@writer, payload, 4)
-        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
-        document\binary\mpack_tree_init_data(@tree, data, bytes)
-        document\binary\mpack_tree_parse(@tree)
-        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        value :document\binary\mpack\mpack_node_t document\binary\mpack_tree_root(@tree)
-        Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
-        Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document.binary\mpack_write_bin(@writer, payload, 4)
+        Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+        document.binary\mpack_tree_init_data(@tree, data, bytes)
+        document.binary\mpack_tree_parse(@tree)
+        Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+        value :document.binary\mpack\mpack_node_t document.binary\mpack_tree_root(@tree)
+        Standard\assert(document.binary\mpack_node_bin_size(value) = 4)
+        Standard\assert(Standard\memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
+        Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
         Standard\free(data)
         Standard\puts("binary bytes: 4, zero preserved")
         return: 0
@@ -13529,7 +13529,7 @@ void mpack_write_bool ( mpack_writer_t * writer , bool value )
 **Форма вызова [`mpack_write_bool`](../document.lm2#L5515):**
 
 ```lm2
-document\binary\mpack\mpack_write_bool(input_writer input_value)
+document.binary\mpack\mpack_write_bool(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-648)
@@ -13561,7 +13561,7 @@ void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t co
 **Форма вызова [`mpack_write_bytes`](../document.lm2#L5186):**
 
 ```lm2
-document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
+document.binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 ```
 
 <details>
@@ -13612,7 +13612,7 @@ void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
 **Форма вызова [`mpack_write_cstr`](../document.lm2#L5103):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
+document.binary\mpack\mpack_write_cstr(input_writer input_cstr)
 ```
 
 <details>
@@ -13652,7 +13652,7 @@ void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
 **Форма вызова [`mpack_write_cstr_or_nil`](../document.lm2#L5111):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
+document.binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 ```
 
 <details>
@@ -13692,7 +13692,7 @@ void mpack_write_double ( mpack_writer_t * writer , double value )
 **Форма вызова [`mpack_write_double`](../document.lm2#L5233):**
 
 ```lm2
-document\binary\mpack\mpack_write_double(input_writer input_value)
+document.binary\mpack\mpack_write_double(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1084)
@@ -13725,7 +13725,7 @@ void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * d
 **Форма вызова [`mpack_write_ext`](../document.lm2#L5353):**
 
 ```lm2
-document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
+document.binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
 ```
 
 <details>
@@ -13768,7 +13768,7 @@ void mpack_write_false ( mpack_writer_t * writer )
 **Форма вызова [`mpack_write_false`](../document.lm2#L6767):**
 
 ```lm2
-document\binary\mpack\mpack_write_false(input_writer)
+document.binary\mpack\mpack_write_false(input_writer)
 ```
 
 **Реализация C:** [mpack-writer.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-656)
@@ -13799,7 +13799,7 @@ void mpack_write_float ( mpack_writer_t * writer , float value )
 **Форма вызова [`mpack_write_float`](../document.lm2#L5245):**
 
 ```lm2
-document\binary\mpack\mpack_write_float(input_writer input_value)
+document.binary\mpack\mpack_write_float(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1072)
@@ -13830,7 +13830,7 @@ void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
 **Форма вызова [`mpack_write_i16`](../document.lm2#L5257):**
 
 ```lm2
-document\binary\mpack\mpack_write_i16(input_writer input_value)
+document.binary\mpack\mpack_write_i16(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-986)
@@ -13861,7 +13861,7 @@ void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
 **Форма вызова [`mpack_write_i32`](../document.lm2#L5269):**
 
 ```lm2
-document\binary\mpack\mpack_write_i32(input_writer input_value)
+document.binary\mpack\mpack_write_i32(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1008)
@@ -13892,7 +13892,7 @@ void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
 **Форма вызова [`mpack_write_i64`](../document.lm2#L5292):**
 
 ```lm2
-document\binary\mpack\mpack_write_i64(input_writer input_value)
+document.binary\mpack\mpack_write_i64(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1034)
@@ -13923,7 +13923,7 @@ void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
 **Форма вызова [`mpack_write_i8`](../document.lm2#L5337):**
 
 ```lm2
-document\binary\mpack\mpack_write_i8(input_writer input_value)
+document.binary\mpack\mpack_write_i8(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-972)
@@ -13954,10 +13954,10 @@ MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
 **Форма вызова [`mpack_write_int`](../document.lm2#L5299):**
 
 ```lm2
-document\binary\mpack\mpack_write_int(input_writer input_value)
+document.binary\mpack\mpack_write_int(input_writer input_value)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:5285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
+**Реализация в заголовке:** [mpack-writer.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
 
 Источник: [mpack-writer.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-571) · [LMX adapter: document.lm2:5285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285) · [mpack-writer.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
 
@@ -13986,25 +13986,25 @@ MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , 
 **Форма вызова [`mpack_write_kv`](../document.lm2#L5158):**
 
 ```lm2
-document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
+document.binary\mpack\mpack_write_kv(input_writer input_key input_value)
 ```
 
 <details>
 <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-- [mpack-writer.h:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-- [mpack-writer.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+- [mpack-writer.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [LMX adapter: document.lm2:5149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
 
 </details>
 
@@ -14033,7 +14033,7 @@ void mpack_write_nil ( mpack_writer_t * writer )
 **Форма вызова [`mpack_write_nil`](../document.lm2#L6773):**
 
 ```lm2
-document\binary\mpack\mpack_write_nil(input_writer)
+document.binary\mpack\mpack_write_nil(input_writer)
 ```
 
 **Реализация C:** [mpack-writer.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-644)
@@ -14065,7 +14065,7 @@ void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , si
 **Форма вызова [`mpack_write_object_bytes`](../document.lm2#L5172):**
 
 ```lm2
-document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
+document.binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
 ```
 
 **Реализация C:** [mpack-writer.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-660)
@@ -14096,7 +14096,7 @@ void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
 **Форма вызова [`mpack_write_raw_double`](../document.lm2#L5663):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
+document.binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1089)
@@ -14127,7 +14127,7 @@ void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
 **Форма вызова [`mpack_write_raw_float`](../document.lm2#L5640):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
+document.binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 ```
 
 **Реализация C:** [mpack-writer.c:1077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1077)
@@ -14159,7 +14159,7 @@ void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t len
 **Форма вызова [`mpack_write_str`](../document.lm2#L5213):**
 
 ```lm2
-document\binary\mpack\mpack_write_str(input_writer input_str input_length)
+document.binary\mpack\mpack_write_str(input_writer input_str input_length)
 ```
 
 <details>
@@ -14203,7 +14203,7 @@ void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
 **Форма вызова [`mpack_write_tag`](../document.lm2#L5400):**
 
 ```lm2
-document\binary\mpack\mpack_write_tag(input_writer input_tag)
+document.binary\mpack\mpack_write_tag(input_writer input_tag)
 ```
 
 <details>
@@ -14250,7 +14250,7 @@ void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_
 **Форма вызова [`mpack_write_timestamp`](../document.lm2#L5313):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
+document.binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
 ```
 
 <details>
@@ -14288,7 +14288,7 @@ MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int6
 **Форма вызова [`mpack_write_timestamp_seconds`](../document.lm2#L5281):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
+document.binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 ```
 
 <details>
@@ -14298,7 +14298,7 @@ document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
+**Реализация в заголовке:** [mpack-writer.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
 
 Источник: [mpack-writer.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-645) · [LMX adapter: document.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274) · [mpack-writer.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
 
@@ -14326,7 +14326,7 @@ MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack
 **Форма вызова [`mpack_write_timestamp_struct`](../document.lm2#L5412):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
+document.binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 ```
 
 <details>
@@ -14336,7 +14336,7 @@ document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:5405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
+**Реализация в заголовке:** [mpack-writer.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
 
 Источник: [mpack-writer.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-657) · [LMX adapter: document.lm2:5405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405) · [mpack-writer.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
 
@@ -14363,7 +14363,7 @@ void mpack_write_true ( mpack_writer_t * writer )
 **Форма вызова [`mpack_write_true`](../document.lm2#L6779):**
 
 ```lm2
-document\binary\mpack\mpack_write_true(input_writer)
+document.binary\mpack\mpack_write_true(input_writer)
 ```
 
 **Реализация C:** [mpack-writer.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-652)
@@ -14394,7 +14394,7 @@ void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
 **Форма вызова [`mpack_write_u16`](../document.lm2#L5594):**
 
 ```lm2
-document\binary\mpack\mpack_write_u16(input_writer input_value)
+document.binary\mpack\mpack_write_u16(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-924)
@@ -14425,7 +14425,7 @@ void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
 **Форма вызова [`mpack_write_u32`](../document.lm2#L5651):**
 
 ```lm2
-document\binary\mpack\mpack_write_u32(input_writer input_value)
+document.binary\mpack\mpack_write_u32(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-939)
@@ -14456,7 +14456,7 @@ void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
 **Форма вызова [`mpack_write_u64`](../document.lm2#L5674):**
 
 ```lm2
-document\binary\mpack\mpack_write_u64(input_writer input_value)
+document.binary\mpack\mpack_write_u64(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-956)
@@ -14487,7 +14487,7 @@ void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
 **Форма вызова [`mpack_write_u8`](../document.lm2#L5693):**
 
 ```lm2
-document\binary\mpack\mpack_write_u8(input_writer input_value)
+document.binary\mpack\mpack_write_u8(input_writer input_value)
 ```
 
 **Реализация C:** [mpack-writer.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-911)
@@ -14518,10 +14518,10 @@ MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
 **Форма вызова [`mpack_write_uint`](../document.lm2#L5681):**
 
 ```lm2
-document\binary\mpack\mpack_write_uint(input_writer input_value)
+document.binary\mpack\mpack_write_uint(input_writer input_value)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
+**Реализация в заголовке:** [mpack-writer.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
 
 Источник: [mpack-writer.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-588) · [LMX adapter: document.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667) · [mpack-writer.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
 
@@ -14550,7 +14550,7 @@ void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t le
 **Форма вызова [`mpack_write_utf8`](../document.lm2#L5221):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
+document.binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 ```
 
 <details>
@@ -14592,7 +14592,7 @@ void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
 **Форма вызова [`mpack_write_utf8_cstr`](../document.lm2#L5118):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
+document.binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 ```
 
 <details>
@@ -14634,7 +14634,7 @@ void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr 
 **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L5126):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
+document.binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 ```
 
 <details>
@@ -14677,10 +14677,10 @@ MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_buffer_left`](../document.lm2#L6704):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_left(input_writer)
+document.binary\mpack\mpack_writer_buffer_left(input_writer)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+**Реализация в заголовке:** [mpack-writer.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
 Источник: [mpack-writer.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-488) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
@@ -14709,7 +14709,7 @@ MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_buffer_size`](../document.lm2#L6711):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_size(input_writer)
+document.binary\mpack\mpack_writer_buffer_size(input_writer)
 ```
 
 <a id="worked-capi_c65c200fe1e86757"></a>
@@ -14718,13 +14718,13 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 Сверим ответ `mpack_writer_buffer_size` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t document\binary\mpack\mpack_writer_buffer_size(writer)
+observed :size_t document.binary\mpack\mpack_writer_buffer_size(writer)
 matches :int (observed = expected)
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [mpack-writer.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+**Реализация в заголовке:** [mpack-writer.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
 Источник: [mpack-writer.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-496) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
@@ -14753,10 +14753,10 @@ MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_buffer_used`](../document.lm2#L6718):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_used(input_writer)
+document.binary\mpack\mpack_writer_buffer_used(input_writer)
 ```
 
-**Реализация в заголовке:** [mpack-writer.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [Адаптер LMX: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+**Реализация в заголовке:** [mpack-writer.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
 Источник: [mpack-writer.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-479) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
@@ -14785,7 +14785,7 @@ MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_context`](../document.lm2#L6693):**
 
 ```lm2
-document\binary\mpack\mpack_writer_context(input_writer)
+document.binary\mpack\mpack_writer_context(input_writer)
 ```
 
 <details>
@@ -14796,7 +14796,7 @@ document\binary\mpack\mpack_writer_context(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:6687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
+**Реализация в заголовке:** [mpack-writer.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
 
 Источник: [mpack-writer.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-394) · [LMX adapter: document.lm2:6687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687) · [mpack-writer.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
 
@@ -14825,7 +14825,7 @@ mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_destroy`](../document.lm2#L6677):**
 
 ```lm2
-document\binary\mpack\mpack_writer_destroy(input_writer)
+document.binary\mpack\mpack_writer_destroy(input_writer)
 ```
 
 <details>
@@ -14874,7 +14874,7 @@ MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_error`](../document.lm2#L6683):**
 
 ```lm2
-document\binary\mpack\mpack_writer_error(input_writer)
+document.binary\mpack\mpack_writer_error(input_writer)
 ```
 
 <details>
@@ -14884,7 +14884,7 @@ document\binary\mpack\mpack_writer_error(input_writer)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
+**Реализация в заголовке:** [mpack-writer.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
 
 Источник: [mpack-writer.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-522) · [LMX adapter: document.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670) · [mpack-writer.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
 
@@ -14912,7 +14912,7 @@ void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
 **Форма вызова [`mpack_writer_flag_error`](../document.lm2#L5380):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
+document.binary\mpack\mpack_writer_flag_error(input_writer input_error)
 ```
 
 <details>
@@ -14954,7 +14954,7 @@ void mpack_writer_flush_message ( mpack_writer_t * writer )
 **Форма вызова [`mpack_writer_flush_message`](../document.lm2#L6785):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flush_message(input_writer)
+document.binary\mpack\mpack_writer_flush_message(input_writer)
 ```
 
 <details>
@@ -14999,7 +14999,7 @@ void mpack_writer_init ( mpack_writer_t * writer , char * buffer , size_t size )
 **Форма вызова [`mpack_writer_init`](../document.lm2#L5557):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
+document.binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 ```
 
 <details>
@@ -15037,7 +15037,7 @@ void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
 **Форма вызова [`mpack_writer_init_error`](../document.lm2#L5388):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_error(input_writer input_error)
+document.binary\mpack\mpack_writer_init_error(input_writer input_error)
 ```
 
 **Реализация C:** [mpack-writer.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-139)
@@ -15068,7 +15068,7 @@ MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char 
 **Форма вызова [`mpack_writer_init_file`](../document.lm2#L5137):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
+document.binary\mpack\mpack_writer_init_file(input_writer input_filename)
 ```
 
 <details>
@@ -15078,7 +15078,7 @@ document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
+**Реализация в заголовке:** [mpack-writer.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
 
 Источник: [mpack-writer.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-282) · [LMX adapter: document.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130) · [mpack-writer.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
 
@@ -15106,7 +15106,7 @@ void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filenam
 **Форма вызова [`mpack_writer_init_filename`](../document.lm2#L5144):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
+document.binary\mpack\mpack_writer_init_filename(input_writer input_filename)
 ```
 
 <details>
@@ -15145,7 +15145,7 @@ void mpack_writer_init_growable ( mpack_writer_t * writer , char * * data , size
 **Форма вызова [`mpack_writer_init_growable`](../document.lm2#L5571):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
+document.binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
 ```
 
 <details>
@@ -15188,7 +15188,7 @@ void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool
 **Форма вызова [`mpack_writer_init_stdfile`](../document.lm2#L5543):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
+document.binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
 ```
 
 <details>
@@ -15228,7 +15228,7 @@ MPACK_INLINE void mpack_writer_set_context ( mpack_writer_t * writer , void * co
 **Форма вызова [`mpack_writer_set_context`](../document.lm2#L5527):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_context(input_writer input_context)
+document.binary\mpack\mpack_writer_set_context(input_writer input_context)
 ```
 
 <details>
@@ -15238,7 +15238,7 @@ document\binary\mpack\mpack_writer_set_context(input_writer input_context)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:5520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
+**Реализация в заголовке:** [mpack-writer.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
 
 Источник: [mpack-writer.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-381) · [LMX adapter: document.lm2:5520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520) · [mpack-writer.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
 
@@ -15266,7 +15266,7 @@ MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpa
 **Форма вызова [`mpack_writer_set_error_handler`](../document.lm2#L5479):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
+document.binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
 ```
 
 <details>
@@ -15280,7 +15280,7 @@ document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
+**Реализация в заголовке:** [mpack-writer.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
 
 Источник: [mpack-writer.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-420) · [LMX adapter: document.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472) · [mpack-writer.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
 
@@ -15308,7 +15308,7 @@ void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flu
 **Форма вызова [`mpack_writer_set_flush`](../document.lm2#L5491):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
+document.binary\mpack\mpack_writer_set_flush(input_writer input_flush)
 ```
 
 <details>
@@ -15350,7 +15350,7 @@ MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_wr
 **Форма вызова [`mpack_writer_set_teardown`](../document.lm2#L5503):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
+document.binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 ```
 
 <details>
@@ -15360,7 +15360,7 @@ document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:5496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
+**Реализация в заголовке:** [mpack-writer.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
 
 Источник: [mpack-writer.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-437) · [LMX adapter: document.lm2:5496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496) · [mpack-writer.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
 
@@ -15388,7 +15388,7 @@ MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_ver
 **Форма вызова [`mpack_writer_set_version`](../document.lm2#L5467):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_version(input_writer input_version)
+document.binary\mpack\mpack_writer_set_version(input_writer input_version)
 ```
 
 <details>
@@ -15400,7 +15400,7 @@ document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 
 </details>
 
-**Реализация в заголовке:** [mpack-writer.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
+**Реализация в заголовке:** [mpack-writer.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
 
 Источник: [mpack-writer.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-368) · [LMX adapter: document.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460) · [mpack-writer.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
 
@@ -15426,12 +15426,12 @@ void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
 **Форма вызова [`mpack_writer_track_bytes`](../document.lm2#L5582):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
+document.binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 ```
 
 **Реализация C:** [mpack-writer.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-60)
 
-**Реализация в заголовке:** [mpack-writer.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:5576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
+**Реализация в заголовке:** [mpack-writer.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [LMX adapter: document.lm2:5576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
 
 Источник: [mpack-writer.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-199) · [LMX adapter: document.lm2:5576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
 
@@ -15457,12 +15457,12 @@ void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
 **Форма вызова [`mpack_writer_track_pop`](../document.lm2#L5430):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
+document.binary\mpack\mpack_writer_track_pop(input_writer input_type)
 ```
 
 **Реализация C:** [mpack-writer.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-50)
 
-**Реализация в заголовке:** [mpack-writer.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+**Реализация в заголовке:** [mpack-writer.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
 Источник: [mpack-writer.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-197) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
@@ -15488,12 +15488,12 @@ void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t typ
 **Форма вызова [`mpack_writer_track_pop_builder`](../document.lm2#L5436):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
+document.binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 ```
 
 **Реализация C:** [mpack-writer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-55)
 
-**Реализация в заголовке:** [mpack-writer.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+**Реализация в заголовке:** [mpack-writer.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
 Источник: [mpack-writer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-198) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
@@ -15520,12 +15520,12 @@ void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uin
 **Форма вызова [`mpack_writer_track_push`](../document.lm2#L5455):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
+document.binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
 ```
 
 **Реализация C:** [mpack-writer.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-40)
 
-**Реализация в заголовке:** [mpack-writer.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:5447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
+**Реализация в заголовке:** [mpack-writer.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [LMX adapter: document.lm2:5447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
 
 Источник: [mpack-writer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-195) · [LMX adapter: document.lm2:5447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
 
@@ -15551,12 +15551,12 @@ void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t ty
 **Форма вызова [`mpack_writer_track_push_builder`](../document.lm2#L5442):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
+document.binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
 ```
 
 **Реализация C:** [mpack-writer.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-45)
 
-**Реализация в заголовке:** [mpack-writer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+**Реализация в заголовке:** [mpack-writer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
 Источник: [mpack-writer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-196) · [LMX adapter: document.lm2:5417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 

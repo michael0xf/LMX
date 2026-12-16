@@ -4,7 +4,7 @@ include: "../bindings/math.lm2"
 LinmathTriangleNormal:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             a := [0.0, 0.0, 0.0]
             b := [3.0, 0.0, 0.0]
             c := [0.0, 4.0, 0.0]
@@ -12,12 +12,12 @@ LinmathTriangleNormal:
             ac := [0.0, 0.0, 0.0]
             cross := [0.0, 0.0, 0.0]
             normal := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_sub(ab b a)
-        math\linear\linmath\vec3_sub(ac c a)
-        math\linear\vec3_mul_cross(cross ab ac)
-        area :float (0.5 * math\linear\vec3_len(cross))
+        math.linear\linmath\vec3_sub(ab b a)
+        math.linear\linmath\vec3_sub(ac c a)
+        math.linear\vec3_mul_cross(cross ab ac)
+        area :float (0.5 * math.linear\vec3_len(cross))
         Standard\assert(area > 0.0)
-        math\linear\linmath\vec3_norm(normal cross)
+        math.linear\linmath\vec3_norm(normal cross)
         Standard\assert(area = 6.0)
         Standard\assert(normal[0] = 0.0)
         Standard\assert(normal[1] = 0.0)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `io\device`.
+Группа: `io.device`.
 
 Устройства HID передают кнопки, оси и другие значения в отчётах — байтовых блоках заданного устройством формата. Начните с перечисления и открытия устройства, затем принимайте входные отчёты, отправляйте выходные и читайте или меняйте feature reports.
 
@@ -32,7 +32,7 @@
 | `buf`, `buf_size` | Буфер для двоичного дескриптора отчёта и его ёмкость в байтах. |
 | `milliseconds` | Предел ожидания read_timeout в миллисекундах; -1 означает блокирующее ожидание. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162)
+- [`io.device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162)
 
   Получите отчет о входных данных с устройства HID.
 
@@ -41,7 +41,7 @@
   **Форма вызова [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162):**
 
   ```lm2
-  io\device\sdl\hid_get_input_report(input_dev input_data input_length)
+  io.device\sdl\hid_get_input_report(input_dev input_data input_length)
   ```
 
   <a id="worked-capi_52c8bc95baeec7cc"></a>
@@ -51,7 +51,7 @@
 
   ```lm2
   int:
-      observed := io\device\sdl\hid_get_input_report(dev data length)
+      observed := io.device\sdl\hid_get_input_report(dev data length)
       matches := observed = expected
   ```
 
@@ -77,7 +77,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130)
+- [`io.device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130)
 
   Получите descriptor отчета с устройства HID.
 
@@ -86,7 +86,7 @@
   **Форма вызова [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130):**
 
   ```lm2
-  io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
+  io.device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
 
   <details>
@@ -108,7 +108,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L173)
+- [`io.device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L173)
 
   Прочтите отчет о вводе с устройства HID.
 
@@ -117,7 +117,7 @@
   **Форма вызова [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L173):**
 
   ```lm2
-  io\device\sdl\hid_read(input_dev input_data input_length)
+  io.device\sdl\hid_read(input_dev input_data input_length)
   ```
 
   <details>
@@ -140,7 +140,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193)
+- [`io.device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193)
 
   Прочтите отчет о вводе с устройства HID с timeout.
 
@@ -149,7 +149,7 @@
   **Форма вызова [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193):**
 
   ```lm2
-  io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
+  io.device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
 
   <details>
@@ -182,7 +182,7 @@
 | `dev` | Открытое HID-устройство назначения. |
 | `data`, `length` | Входной отчёт и его размер в байтах, включая идентификатор отчёта в data[0]. Для отчёта без номера первым байтом передают 0. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73)
+- [`io.device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73)
 
   Отправьте отчет о функции на устройство.
 
@@ -191,7 +191,7 @@
   **Форма вызова [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73):**
 
   ```lm2
-  io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
+  io.device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
 
   <details>
@@ -213,7 +213,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L82)
+- [`io.device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L82)
 
   Напишите отчет о выводе на устройство HID.
 
@@ -222,7 +222,7 @@
   **Форма вызова [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L82):**
 
   ```lm2
-  io\device\sdl\hid_write(input_dev input_data input_length)
+  io.device\sdl\hid_write(input_dev input_data input_length)
   ```
 
   <a id="worked-capi_8fbd36be6838c0d6"></a>
@@ -231,7 +231,7 @@
   Сверим ответ `hid_write` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := io\device\sdl\hid_write(dev data length), matches := observed = expected
+  int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -274,14 +274,14 @@
 
 Init/exit управляют подсистемой HID без аргументов; device_change_count возвращает счётчик изменений списка устройств.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
+- [`io.device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
 
   Запустите или остановите сканирование BLE на iOS и tvOS для сопряжения контроллеров Steam.
 
   **Форма вызова [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253):**
 
   ```lm2
-  io\device\sdl\hid_ble_scan(input_active)
+  io.device\sdl\hid_ble_scan(input_active)
   ```
 
   <details>
@@ -301,7 +301,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
+- [`io.device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Закройте устройство HID.
 
@@ -310,7 +310,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L305):**
 
   ```lm2
-  io\device\sdl\hid_close(input_dev)
+  io.device\sdl\hid_close(input_dev)
   ```
 
   <details>
@@ -330,7 +330,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
+- [`io.device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Проверьте, были ли добавлены или удалены устройства.
 
@@ -339,7 +339,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265):**
 
   ```lm2
-  io\device\sdl\hid_device_change_count()
+  io.device\sdl\hid_device_change_count()
   ```
 
   <details>
@@ -365,7 +365,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342)
+- [`io.device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342)
 
   Перечислите устройства HID.
 
@@ -374,7 +374,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342):**
 
   ```lm2
-  io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
+  io.device\sdl\hid_enumerate(input_vendor_id input_product_id)
   ```
 
   <a id="worked-capi_1951b67f3cebbbd8"></a>
@@ -383,7 +383,7 @@ Init/exit управляют подсистемой HID без аргумент�
   Сохраним адрес, возвращённый `hid_enumerate`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@io\device\sdl\SDL_hid_device_info io\device\sdl\hid_enumerate(vendor_id product_id)
+  address :@io.device\sdl\SDL_hid_device_info io.device\sdl\hid_enumerate(vendor_id product_id)
   hasAddress :int (address != 0)
   ```
 
@@ -412,7 +412,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
+- [`io.device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Завершите работу над библиотекой HIDAPI.
 
@@ -421,7 +421,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275):**
 
   ```lm2
-  io\device\sdl\hid_exit()
+  io.device\sdl\hid_exit()
   ```
 
   <details>
@@ -445,14 +445,14 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
+- [`io.device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Освободите связанный список перечисления.
 
   **Форма вызова [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327):**
 
   ```lm2
-  io\device\sdl\hid_free_enumeration(input_devs)
+  io.device\sdl\hid_free_enumeration(input_devs)
   ```
 
   <details>
@@ -474,7 +474,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
+- [`io.device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
   Получите информацию об устройстве с устройства HID.
 
@@ -483,7 +483,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317):**
 
   ```lm2
-  io\device\sdl\hid_get_device_info(input_dev)
+  io.device\sdl\hid_get_device_info(input_dev)
   ```
 
   <details>
@@ -503,7 +503,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149)
+- [`io.device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149)
 
   Получите отчет о функциях устройства HID.
 
@@ -512,7 +512,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149):**
 
   ```lm2
-  io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
+  io.device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
 
   <details>
@@ -535,7 +535,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114)
+- [`io.device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114)
 
   Получите string от устройства HID на основе его строкового index.
 
@@ -544,7 +544,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114):**
 
   ```lm2
-  io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
+  io.device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
 
   <details>
@@ -564,7 +564,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209)
+- [`io.device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209)
 
   Получите string производителя с устройства HID.
 
@@ -573,7 +573,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209):**
 
   ```lm2
-  io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -593,7 +593,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218)
+- [`io.device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218)
 
   Получите string продукта с устройства HID.
 
@@ -602,7 +602,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218):**
 
   ```lm2
-  io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -622,7 +622,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
+- [`io.device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Получите свойства, связанные с SDL_hid_device.
 
@@ -631,7 +631,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294):**
 
   ```lm2
-  io\device\sdl\hid_get_properties(input_dev)
+  io.device\sdl\hid_get_properties(input_dev)
   ```
 
   <details>
@@ -655,7 +655,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227)
+- [`io.device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227)
 
   Получите string серийного номера с устройства HID.
 
@@ -664,7 +664,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227):**
 
   ```lm2
-  io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -684,7 +684,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
+- [`io.device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Инициализируйте библиотеку HIDAPI.
 
@@ -693,7 +693,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L282):**
 
   ```lm2
-  io\device\sdl\hid_init()
+  io.device\sdl\hid_init()
   ```
 
   <details>
@@ -719,7 +719,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
+- [`io.device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Откройте устройство HID, используя продукт ID (VID),  от производителя ID (PID)  и, при необходимости, серийный номер.
 
@@ -728,7 +728,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L243):**
 
   ```lm2
-  io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
+  io.device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
 
   <details>
@@ -750,7 +750,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57)
+- [`io.device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57)
 
   Откройте устройство HID по его пути.
 
@@ -759,7 +759,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57):**
 
   ```lm2
-  io\device\sdl\hid_open_path(input_path)
+  io.device\sdl\hid_open_path(input_path)
   ```
 
   <details>
@@ -781,7 +781,7 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96)
+- [`io.device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96)
 
   Установите неблокирующий handle устройства.
 
@@ -790,7 +790,7 @@ Init/exit управляют подсистемой HID без аргумент�
   **Форма вызова [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96):**
 
   ```lm2
-  io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
+  io.device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
 
   <details>

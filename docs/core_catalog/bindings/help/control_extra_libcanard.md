@@ -12,7 +12,7 @@ InitialChecksum:
     return: uint16_t
     run:
         const: signature :uint64_t 0
-        return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
+        return: net.can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
 ```
 
 The result is 12606. It is the starting value for processing the message bytes.
@@ -57,7 +57,7 @@ void canard_destroy ( canard_t * const self )
 **Call shape [`canard_destroy`](../net.lm2#L1200):**
 
 ```lm2
-net\can\libcanard\canard_destroy(input_self)
+net.can\libcanard\canard_destroy(input_self)
 ```
 
 <a id="worked-capi_6517eaa0e95eb228"></a>
@@ -67,7 +67,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    net\can\libcanard\canard_destroy(self)
+    net.can\libcanard\canard_destroy(self)
     releasePending := 0
 ```
 
@@ -104,7 +104,7 @@ canard_subscription_t * canard_find_subscription ( const canard_t * const self ,
 **Call shape [`canard_find_subscription`](../net.lm2#L1790):**
 
 ```lm2
-net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
+net.can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 ```
 
 **C implementation:** [canard.c:1843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1843)
@@ -140,7 +140,7 @@ bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp ,
 **Call shape [`canard_ingest_frame`](../net.lm2#L1618):**
 
 ```lm2
-net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
+net.can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
 ```
 
 <a id="worked-capi_458b5233f44f5823"></a>
@@ -150,7 +150,7 @@ Record the answer from `canard_ingest_frame` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
+flag :native_bool net.can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
 if: flag
     matches += 1
 ```
@@ -184,7 +184,7 @@ static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 **Call shape [`canard_kind_version`](../net.lm2#L1223):**
 
 ```lm2
-net\can\libcanard\canard_kind_version(input_kind)
+net.can\libcanard\canard_kind_version(input_kind)
 ```
 
 <a id="worked-capi_0429dec83766e5b5"></a>
@@ -194,10 +194,10 @@ Collect the inputs of `canard_kind_version` in one method description.
 
 ```lm2
 ReadCanardKindVersion:
-    const: kind :net\can\libcanard\canard_kind_t
+    const: kind :net.can\libcanard\canard_kind_t
     return: uint_least8_t
     run:
-        return: net\can\libcanard\canard_kind_version(kind)
+        return: net.can\libcanard\canard_kind_version(kind)
 ```
 
 Calling `run` yields a `uint_least8_t` value that another method of the same input type can receive.
@@ -237,7 +237,7 @@ bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable ,
 **Call shape [`canard_new`](../net.lm2#L1740):**
 
 ```lm2
-net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
+net.can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
 ```
 
 <a id="worked-capi_076a70152a96d111"></a>
@@ -247,7 +247,7 @@ Record the answer from `canard_new` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+flag :native_bool net.can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
 if: flag
     matches += 1
 ```
@@ -320,21 +320,21 @@ MoreSystemsCanardFrame:
         CanardNative\Callbacks: callbacks
         CanardNative\configureCallbacks(@callbacks)
         CanardNative\Node: node
-        Standard\assert(net\can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
+        Standard\assert(net.can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
         \user_context := @bus
         \tx\fd := 0
-        Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
+        Standard\assert(net.can\libcanard\canard_set_node_id(@node 11))
         payload :[]uchar [10 20 30]
         CanardNative\Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]
         data\next := 0
-        Standard\assert(net\can\libcanard\canard_publish_13b(@node 2000 1 CanardNative\canard_prio_nominal() 123 7 data 0))
-        Standard\assert(net\can\libcanard\canard_pending_ifaces(@node) = 1)
-        net\can\libcanard\canard_poll(@node 1)
-        Standard\assert(net\can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)
+        Standard\assert(net.can\libcanard\canard_publish_13b(@node 2000 1 CanardNative\canard_prio_nominal() 123 7 data 0))
+        Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 1)
+        net.can\libcanard\canard_poll(@node 1)
+        Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)
         Standard\assert(Standard\memcmp(bus\bytes @payload[0] 3) = 0 && bus\bytes[3] = 0xe7)
-        net\can\libcanard\canard_destroy(@node)
+        net.can\libcanard\canard_destroy(@node)
         Standard\assert(bus\allocations = 0)
         Standard\puts("CAN frame: 0A 14 1E E7; queue drained")
         return: 0
@@ -367,7 +367,7 @@ uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 **Call shape [`canard_pending_ifaces`](../net.lm2#L1235):**
 
 ```lm2
-net\can\libcanard\canard_pending_ifaces(input_self)
+net.can\libcanard\canard_pending_ifaces(input_self)
 ```
 
 **C implementation:** [canard.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-870)
@@ -398,7 +398,7 @@ void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bi
 **Call shape [`canard_poll`](../net.lm2#L1772):**
 
 ```lm2
-net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
+net.can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 ```
 
 **C implementation:** [canard.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2023)
@@ -435,7 +435,7 @@ bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , c
 **Call shape [`canard_publish_13b`](../net.lm2#L1650):**
 
 ```lm2
-net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
 ```
 
 **C implementation:** [canard.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-916)
@@ -474,7 +474,7 @@ bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , c
 **Call shape [`canard_publish_16b`](../net.lm2#L1674):**
 
 ```lm2
-net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
 ```
 
 <details>
@@ -517,7 +517,7 @@ void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 **Call shape [`canard_refcount_dec`](../net.lm2#L1465):**
 
 ```lm2
-net\can\libcanard\canard_refcount_dec(input_self input_obj)
+net.can\libcanard\canard_refcount_dec(input_self input_obj)
 ```
 
 <a id="worked-capi_e3ddba7cf40ddc84"></a>
@@ -527,7 +527,7 @@ Count calls to `canard_refcount_dec` while processing the next item.
 
 ```lm2
 if: hasItem
-    net\can\libcanard\canard_refcount_dec(self obj)
+    net.can\libcanard\canard_refcount_dec(self obj)
     calls += 1
 ```
 
@@ -560,7 +560,7 @@ void canard_refcount_inc ( const canard_bytes_t obj )
 **Call shape [`canard_refcount_inc`](../net.lm2#L1212):**
 
 ```lm2
-net\can\libcanard\canard_refcount_inc(input_obj)
+net.can\libcanard\canard_refcount_inc(input_obj)
 ```
 
 **C implementation:** [canard.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-379)
@@ -599,7 +599,7 @@ bool canard_request ( canard_t * const self , const canard_us_t deadline , const
 **Call shape [`canard_request`](../net.lm2#L1528):**
 
 ```lm2
-net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
 ```
 
 **C implementation:** [canard.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-960)
@@ -638,7 +638,7 @@ bool canard_respond ( canard_t * const self , const canard_us_t deadline , const
 **Call shape [`canard_respond`](../net.lm2#L1497):**
 
 ```lm2
-net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
 ```
 
 **C implementation:** [canard.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-973)
@@ -671,7 +671,7 @@ bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 **Call shape [`canard_set_node_id`](../net.lm2#L1757):**
 
 ```lm2
-net\can\libcanard\canard_set_node_id(input_self input_node_id)
+net.can\libcanard\canard_set_node_id(input_self input_node_id)
 ```
 
 <a id="worked-capi_746362f4d7058aec"></a>
@@ -681,7 +681,7 @@ Record the answer from `canard_set_node_id` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool net\can\libcanard\canard_set_node_id(self node_id)
+flag :native_bool net.can\libcanard\canard_set_node_id(self node_id)
 if: flag
     matches += 1
 ```
@@ -720,7 +720,7 @@ canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_su
 **Call shape [`canard_subscribe_13b`](../net.lm2#L1318):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
+net.can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 **C implementation:** [canard.c:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1801)
@@ -757,7 +757,7 @@ canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_su
 **Call shape [`canard_subscribe_16b`](../net.lm2#L1337):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
+net.can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 <details>
@@ -806,7 +806,7 @@ canard_subscription_t * canard_subscribe_request ( canard_t * const self , canar
 **Call shape [`canard_subscribe_request`](../net.lm2#L1293):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
+net.can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 **C implementation:** [canard.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1819)
@@ -842,7 +842,7 @@ canard_subscription_t * canard_subscribe_response ( canard_t * const self , cana
 **Call shape [`canard_subscribe_response`](../net.lm2#L1393):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
+net.can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
 ```
 
 **C implementation:** [canard.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1832)
@@ -873,7 +873,7 @@ void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const 
 **Call shape [`canard_unsubscribe`](../net.lm2#L1263):**
 
 ```lm2
-net\can\libcanard\canard_unsubscribe(input_self input_subscription)
+net.can\libcanard\canard_unsubscribe(input_self input_subscription)
 ```
 
 **C implementation:** [canard.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1891)
@@ -905,7 +905,7 @@ uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_
 **Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1248):**
 
 ```lm2
-net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
+net.can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
 ```
 
 **C implementation:** [canard.c:2097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2097)
@@ -945,7 +945,7 @@ bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , co
 **Call shape [`canard_v0_publish`](../net.lm2#L1709):**
 
 ```lm2
-net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
 ```
 
 <details>
@@ -1026,7 +1026,7 @@ bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , co
 **Call shape [`canard_v0_request`](../net.lm2#L1595):**
 
 ```lm2
-net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
 ```
 
 **C implementation:** [canard.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1031)
@@ -1066,7 +1066,7 @@ bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , co
 **Call shape [`canard_v0_respond`](../net.lm2#L1562):**
 
 ```lm2
-net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
+net.can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
 ```
 
 **C implementation:** [canard.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1045)
@@ -1104,7 +1104,7 @@ canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_sub
 **Call shape [`canard_v0_subscribe`](../net.lm2#L1367):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
+net.can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
 ```
 
 **C implementation:** [canard.c:1850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1850)
@@ -1142,7 +1142,7 @@ canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , ca
 **Call shape [`canard_v0_subscribe_request`](../net.lm2#L1423):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
+net.can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
 ```
 
 **C implementation:** [canard.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1862)
@@ -1179,7 +1179,7 @@ canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , c
 **Call shape [`canard_v0_subscribe_response`](../net.lm2#L1451):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
+net.can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
 ```
 
 **C implementation:** [canard.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1880)

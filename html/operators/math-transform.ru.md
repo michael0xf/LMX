@@ -36,14 +36,14 @@
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Спектры двух сигналов, место для спектра их свёртки и коэффициент масштаба. |
 | `mem`, `lenmem` | Готовая память плана и её размер в байтах; запрос размера позволяет подготовить её заранее. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L40089)
+- [`math.transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L40089)
 
   hsfft.c
 
   **Форма вызова [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L40089):**
 
   ```lm2
-  math\transform\wavelib\fft_init(input_N input_sgn)
+  math.transform\wavelib\fft_init(input_N input_sgn)
   ```
 
   <details>
@@ -64,14 +64,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L40100)
+- [`math.transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L40100)
 
   реальный.с
 
   **Форма вызова [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L40100):**
 
   ```lm2
-  math\transform\wavelib\fft_real_init(input_N input_sgn)
+  math.transform\wavelib\fft_real_init(input_N input_sgn)
   ```
 
   <details>
@@ -92,14 +92,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L39085)
+- [`math.transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L39085)
 
   передовой комплекс FFT
 
   **Форма вызова [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L39085):**
 
   ```lm2
-  math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
+  math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
   ```
 
   **Реализация C:** [kfc.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-75)
@@ -112,14 +112,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L39093)
+- [`math.transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L39093)
 
   обратный комплекс FFT
 
   **Форма вызова [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L39093):**
 
   ```lm2
-  math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
+  math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
   ```
 
   **Реализация C:** [kfc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-80)
@@ -132,14 +132,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L39108)
+- [`math.transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L39108)
 
   kiss_fft(cfg,in_out_buf)
 
   **Форма вызова [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L39108):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
+  math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
   ```
 
   <details>
@@ -176,7 +176,7 @@
               values := [1.0, 2.0, 3.0, 0.0]
               taps := [1.0, -1.0, 0.0, 0.0]
               expected := [1.0, 1.0, 1.0, -3.0]
-          [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
+          [4]math.transform\kissfft\kiss_fft_cpx: input filter a b product output
           i :int 0
           while: i < 4
               input[i]\r := values[i]
@@ -184,23 +184,23 @@
               filter[i]\r := taps[i]
               filter[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg:
-              forward := math\transform\kiss_fft_alloc(4 0 0 0)
-              inverse := math\transform\kiss_fft_alloc(4 1 0 0)
+          math.transform\kissfft\kiss_fft_cfg:
+              forward := math.transform\kiss_fft_alloc(4 0 0 0)
+              inverse := math.transform\kiss_fft_alloc(4 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
-          math\transform\kiss_fft(forward @input[0] @a[0])
-          math\transform\kiss_fft(forward @filter[0] @b[0])
+          math.transform\kiss_fft(forward @input[0] @a[0])
+          math.transform\kiss_fft(forward @filter[0] @b[0])
           i := 0
           while: i < 4
               product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
               product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
               i := i + 1
-          math\transform\kiss_fft(inverse @product[0] @output[0])
+          math.transform\kiss_fft(inverse @product[0] @output[0])
           i := 0
           while: i < 4
-              Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-              Standard\assert(math\fabs(output[i]\i) < 1e-5)
+              Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              Standard\assert(math.fabs(output[i]\i) < 1e-5)
               i := i + 1
           Standard\free(inverse)
           Standard\free(forward)
@@ -212,14 +212,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L39056)
+- [`math.transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L39056)
 
   kiss_fft_alloc
 
   **Форма вызова [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L39056):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   <details>
@@ -255,14 +255,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39217)
+- [`math.transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39217)
 
   Очищает часть memory, которая управляется внутри. Вызывать не обязательно, но перед выходом вы можете очистить выходные данные compiler.
 
   **Форма вызова [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39217):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_cleanup()
+  math.transform\kissfft\kiss_fft_cleanup()
   ```
 
   **Реализация C:** [kiss_fft.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-403)
@@ -275,14 +275,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L39004)
+- [`math.transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L39004)
 
   Возвращает наименьшее integer k, такое, что k>=n и k имеет только множители "fast" (2,3,5)
 
   **Пример LMX:**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_next_fast_size(17)
+  math.transform\kissfft\kiss_fft_next_fast_size(17)
   ```
 
   Ожидаемый результат — `18`.
@@ -290,7 +290,7 @@
   **Форма вызова [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L39004):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_next_fast_size(input_n)
+  math.transform\kissfft\kiss_fft_next_fast_size(input_n)
   ```
 
   **Реализация C:** [kiss_fft.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-408)
@@ -303,14 +303,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L39125)
+- [`math.transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L39125)
 
   Более общая версия вышеуказанной function. Он считывает входные данные из каждой N-й выборки.
 
   **Форма вызова [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L39125):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
+  math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
   ```
 
   **Реализация C:** [kiss_fft.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-371)
@@ -336,24 +336,24 @@
       return: int
       run:
           values :[8]float [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
-          interleaved :[8]math\transform\kissfft\kiss_fft_cpx
-          [4]math\transform\kissfft\kiss_fft_cpx: left right
+          interleaved :[8]math.transform\kissfft\kiss_fft_cpx
+          [4]math.transform\kissfft\kiss_fft_cpx: left right
           i :int 0
           while: i < 8
               interleaved[i]\r := values[i]
               interleaved[i]\i := 0.0
               i := i + 1
-          plan :math\transform\kissfft\kiss_fft_cfg math\transform\kiss_fft_alloc(4 0 0 0)
+          plan :math.transform\kissfft\kiss_fft_cfg math.transform\kiss_fft_alloc(4 0 0 0)
           Standard\assert(plan != 0)
-          math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
-          math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-          Standard\assert(math\fabs(left[0]\r) < 1e-5)
-          Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
-          Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
+          math.transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+          math.transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+          Standard\assert(math.fabs(left[0]\r) < 1e-5)
+          Standard\assert(math.fabs(left[1]\r - 2.0) < 1e-5)
+          Standard\assert(math.fabs(right[0]\r - 8.0) < 1e-5)
           i := 1
           while: i < 4
-              Standard\assert(math\fabs(right[i]\r) < 1e-5)
-              Standard\assert(math\fabs(right[i]\i) < 1e-5)
+              Standard\assert(math.fabs(right[i]\r) < 1e-5)
+              Standard\assert(math.fabs(right[i]\i) < 1e-5)
               i := i + 1
           Standard\free(plan)
           Standard\puts("left bin 1 = 2; right DC = 8")
@@ -364,14 +364,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L39140)
+- [`math.transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L39140)
 
   Это работает, рассматривая одно измерение за раз.
 
   **Форма вызова [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L39140):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+  math.transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
   ```
 
   <details>
@@ -420,12 +420,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L39022)
+- [`math.transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L39022)
 
   **Форма вызова [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L39022):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   **Реализация C:** [kiss_fftnd.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-20)
@@ -438,14 +438,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L39171)
+- [`math.transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L39171)
 
   dims[0] должны быть четными
 
   **Форма вызова [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L39171):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
+  math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
   ```
 
   <details>
@@ -465,12 +465,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39039)
+- [`math.transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39039)
 
   **Форма вызова [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39039):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   **Реализация C:** [kiss_fftndr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-30)
@@ -483,14 +483,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L39156)
+- [`math.transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L39156)
 
   входные временные данные имеют dims[0] X dims[1] X ... X dims[ndims-1] скалярные точки выходные данные частоты имеют dims[0] X dims[1] X ... X dims[ndims-1]/2+1 комплексные точки
 
   **Форма вызова [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L39156):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
+  math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
   ```
 
   **Реализация C:** [kiss_fftndr.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-100)
@@ -503,14 +503,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L39201)
+- [`math.transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L39201)
 
   нффт должно быть четным
 
   **Форма вызова [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L39201):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
+  math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
   ```
 
   <details>
@@ -542,28 +542,28 @@
   KissfftRealTone:
       return: int
       run:
-          [8]math\transform\kissfft\kiss_fft_scalar:
+          [8]math.transform\kissfft\kiss_fft_scalar:
               input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
               restored
-          spectrum :[5]math\transform\kissfft\kiss_fft_cpx
-          math\transform\kissfft\kiss_fftr_cfg:
-              forward := math\transform\kiss_fftr_alloc(8 0 0 0)
-              inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+          spectrum :[5]math.transform\kissfft\kiss_fft_cpx
+          math.transform\kissfft\kiss_fftr_cfg:
+              forward := math.transform\kiss_fftr_alloc(8 0 0 0)
+              inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
-          math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+          math.transform\kiss_fftr(forward @input[0] @spectrum[0])
           k :int 0
           while: k < 5
               expected :float 0.0
               if: k = 2
                   expected := 4.0
-              Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
-              Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
+              Standard\assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
+              Standard\assert(math.fabs(spectrum[k]\i) < 1e-5)
               k := k + 1
-          math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+          math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
           i :int 0
           while: i < 8
-              Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+              Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
               i := i + 1
           Standard\free(inverse)
           Standard\free(forward)
@@ -575,12 +575,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39071)
+- [`math.transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39071)
 
   **Форма вызова [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39071):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   **Реализация C:** [kiss_fftr.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-21)
@@ -593,14 +593,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L39186)
+- [`math.transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L39186)
 
   Входные данные времени имеют скалярные точки nfft. Выходные данные частоты имеют комплексные точки nfft/2+1 .
 
   **Форма вызова [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L39186):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
+  math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
   ```
 
   **Реализация C:** [kiss_fftr.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-119)
@@ -613,14 +613,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L39481)
+- [`math.transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L39481)
 
   Выполните быструю свертку.
 
   **Форма вызова [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L39481):**
 
   ```lm2
-  math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+  math.transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
   ```
 
   <details>
@@ -653,12 +653,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39882)
+- [`math.transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39882)
 
   **Форма вызова [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39882):**
 
   ```lm2
-  math\transform\pffft\pffastconv_destroy_setup(input_arg1)
+  math.transform\pffft\pffastconv_destroy_setup(input_arg1)
   ```
 
   **Реализация C:** [pffastconv.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
@@ -671,12 +671,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L39862)
+- [`math.transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L39862)
 
   **Форма вызова [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L39862):**
 
   ```lm2
-  math\transform\pffft\pffastconv_free(input_arg1)
+  math.transform\pffft\pffastconv_free(input_arg1)
   ```
 
   **Реализация C:** [pffastconv.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
@@ -689,14 +689,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L39911)
+- [`math.transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L39911)
 
   обнаружить вкус compiler
 
   **Форма вызова [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L39911):**
 
   ```lm2
-  math\transform\pffft\pffastconv_malloc(input_nb_bytes)
+  math.transform\pffft\pffastconv_malloc(input_nb_bytes)
   ```
 
   **Реализация C:** [pffastconv.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-27)
@@ -709,14 +709,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39389)
+- [`math.transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39389)
 
   подготовьтесь к выполнению быстрой свертки 'filterLen' с входными данными 'blockLen'. Выходные данные 'blockLen' могут быть больше, чтобы обеспечить быструю свертку.
 
   **Форма вызова [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39389):**
 
   ```lm2
-  math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
+  math.transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
   ```
 
   <details>
@@ -754,12 +754,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39867)
+- [`math.transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39867)
 
   **Форма вызова [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39867):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_free(input_arg1)
+  math.transform\pffft\pffft_aligned_free(input_arg1)
   ```
 
   **Реализация C:** [pffft_common.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
@@ -772,14 +772,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39918)
+- [`math.transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39918)
 
   buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
   **Форма вызова [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39918):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
+  math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
   ```
 
   **Реализация C:** [pffft_common.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-47)
@@ -792,12 +792,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39900)
+- [`math.transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39900)
 
   **Форма вызова [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39900):**
 
   ```lm2
-  math\transform\pffft\pffft_destroy_setup(input_arg1)
+  math.transform\pffft\pffft_destroy_setup(input_arg1)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [LMX adapter: math.lm2:39896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
@@ -810,14 +810,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39350)
+- [`math.transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39350)
 
   простой помощник для определения степени 2 - возвращает bool
 
   **Форма вызова [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39350):**
 
   ```lm2
-  math\transform\pffft\pffft_is_power_of_two(input_N)
+  math.transform\pffft\pffft_is_power_of_two(input_N)
   ```
 
   <a id="worked-capi_188a6ab40bb54de2"></a>
@@ -830,7 +830,7 @@
       return: int
       run:
           samples :int 768
-          return: math\transform\pffft\pffft_is_power_of_two(samples)
+          return: math.transform\pffft\pffft_is_power_of_two(samples)
   ```
 
   Результат равен 0. Число 768 лежит между 512 и 1024.
@@ -845,14 +845,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39403)
+- [`math.transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39403)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
 
   **Форма вызова [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39403):**
 
   ```lm2
-  math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
+  math.transform\pffft\pffft_is_valid_size(input_N input_cplx)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [LMX adapter: math.lm2:39394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
@@ -865,14 +865,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39847)
+- [`math.transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39847)
 
   простой помощник для получения минимально возможного размера FFT
 
   **Форма вызова [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39847):**
 
   ```lm2
-  math\transform\pffft\pffft_min_fft_size(input_transform)
+  math.transform\pffft\pffft_min_fft_size(input_transform)
   ```
 
   <a id="worked-capi_9e60a93b1dd3493c"></a>
@@ -882,7 +882,7 @@
 
   ```lm2
   int:
-      measured := math\transform\pffft\pffft_min_fft_size(transform)
+      measured := math.transform\pffft\pffft_min_fft_size(transform)
       atLeast16 := measured >= 16
   ```
 
@@ -898,14 +898,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39452)
+- [`math.transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39452)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
   **Форма вызова [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39452):**
 
   ```lm2
-  math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
+  math.transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [LMX adapter: math.lm2:39441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
@@ -918,14 +918,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39436)
+- [`math.transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39436)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
   **Форма вызова [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39436):**
 
   ```lm2
-  math\transform\pffft\pffft_new_setup(input_N input_transform)
+  math.transform\pffft\pffft_new_setup(input_N input_transform)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [LMX adapter: math.lm2:39427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
@@ -938,14 +938,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39356)
+- [`math.transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39356)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
   **Форма вызова [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39356):**
 
   ```lm2
-  math\transform\pffft\pffft_next_power_of_two(input_N)
+  math.transform\pffft\pffft_next_power_of_two(input_N)
   ```
 
   **Реализация C:** [pffft_common.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-49)
@@ -958,14 +958,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L39827)
+- [`math.transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L39827)
 
   идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
 
   **Форма вызова [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L39827):**
 
   ```lm2
-  math\transform\pffft\pffft_simd_arch()
+  math.transform\pffft\pffft_simd_arch()
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [LMX adapter: math.lm2:39821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
@@ -978,14 +978,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L39836)
+- [`math.transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L39836)
 
   вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
 
   **Форма вызова [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L39836):**
 
   ```lm2
-  math\transform\pffft\pffft_simd_size()
+  math.transform\pffft\pffft_simd_size()
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [LMX adapter: math.lm2:39830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
@@ -998,14 +998,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L39804)
+- [`math.transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L39804)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
   **Форма вызова [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L39804):**
 
   ```lm2
-  math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1037,14 +1037,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39817)
+- [`math.transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39817)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
   **Форма вызова [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39817):**
 
   ```lm2
-  math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1076,31 +1076,31 @@
   RealFftRoundtrip:
       return: int
       run:
-          plan :@math\transform\pffft\PFFFT_Setup math\transform\pffft_new_setup(32 PffftNative\realTransform())
+          plan :@math.transform\pffft\PFFFT_Setup math.transform\pffft_new_setup(32 PffftNative\realTransform())
           @float:
-              input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-              spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-              output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+              input := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+              spectrum := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+              output := math.transform\pffft_aligned_malloc(32 * sizeof(float))
           Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
           i :int 0
           while: i < 32
               input[i] := 1
               i := i + 1
-          math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
-          Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+          math.transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+          Standard\assert(math.fabsf(spectrum[0] - 32) < 1e-5)
           i := 1
           while: i < 32
-              Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+              Standard\assert(math.fabsf(spectrum[i]) < 1e-5)
               i := i + 1
-          math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+          math.transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
           i := 0
           while: i < 32
-              Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+              Standard\assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
               i := i + 1
-          math\transform\pffft_aligned_free(output)
-          math\transform\pffft_aligned_free(spectrum)
-          math\transform\pffft_aligned_free(input)
-          math\transform\pffft_destroy_setup(plan)
+          math.transform\pffft_aligned_free(output)
+          math.transform\pffft_aligned_free(spectrum)
+          math.transform\pffft_aligned_free(input)
+          math.transform\pffft_destroy_setup(plan)
           Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
           return: 0
   ```
@@ -1109,14 +1109,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39763)
+- [`math.transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39763)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffft_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
   **Форма вызова [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39763):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+  math.transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   <details>
@@ -1142,14 +1142,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39668)
+- [`math.transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39668)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
   **Форма вызова [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39668):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+  math.transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   <details>
@@ -1171,14 +1171,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39709)
+- [`math.transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39709)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
   **Форма вызова [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39709):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1200,14 +1200,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39741)
+- [`math.transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39741)
 
   устаревший синоним для pffft_zconvolve_scale()
 
   **Форма вызова [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39741):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1227,14 +1227,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39723)
+- [`math.transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39723)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
   **Форма вызова [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39723):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1256,14 +1256,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39688)
+- [`math.transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39688)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. . Без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер Transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
   **Форма вызова [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39688):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+  math.transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   <details>
@@ -1283,14 +1283,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39782)
+- [`math.transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39782)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
   **Форма вызова [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39782):**
 
   ```lm2
-  math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
+  math.transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
   ```
 
   <details>
@@ -1312,12 +1312,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39872)
+- [`math.transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39872)
 
   **Форма вызова [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L39872):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_free(input_arg1)
+  math.transform\pffft\pffftd_aligned_free(input_arg1)
   ```
 
   **Реализация C:** [pffft_common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
@@ -1330,14 +1330,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39925)
+- [`math.transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39925)
 
   buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
   **Форма вызова [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L39925):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
+  math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
   ```
 
   **Реализация C:** [pffft_common.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-52)
@@ -1350,12 +1350,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39891)
+- [`math.transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39891)
 
   **Форма вызова [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L39891):**
 
   ```lm2
-  math\transform\pffft\pffftd_destroy_setup(input_arg1)
+  math.transform\pffft\pffftd_destroy_setup(input_arg1)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [LMX adapter: math.lm2:39887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
@@ -1368,14 +1368,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39362)
+- [`math.transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39362)
 
   простой помощник для определения степени 2 - возвращает bool
 
   **Форма вызова [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39362):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_power_of_two(input_N)
+  math.transform\pffft\pffftd_is_power_of_two(input_N)
   ```
 
   **Реализация C:** [pffft_common.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-55)
@@ -1388,14 +1388,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39410)
+- [`math.transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39410)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
 
   **Форма вызова [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L39410):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
+  math.transform\pffft\pffftd_is_valid_size(input_N input_cplx)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [LMX adapter: math.lm2:39394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
@@ -1408,14 +1408,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39853)
+- [`math.transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39853)
 
   простой помощник для получения минимально возможного размера FFT
 
   **Форма вызова [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L39853):**
 
   ```lm2
-  math\transform\pffft\pffftd_min_fft_size(input_transform)
+  math.transform\pffft\pffftd_min_fft_size(input_transform)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [LMX adapter: math.lm2:39841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
@@ -1428,14 +1428,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39461)
+- [`math.transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39461)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
   **Форма вызова [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L39461):**
 
   ```lm2
-  math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
+  math.transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [LMX adapter: math.lm2:39441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
@@ -1448,14 +1448,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39423)
+- [`math.transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39423)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
   **Форма вызова [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L39423):**
 
   ```lm2
-  math\transform\pffft\pffftd_new_setup(input_N input_transform)
+  math.transform\pffft\pffftd_new_setup(input_N input_transform)
   ```
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [LMX adapter: math.lm2:39414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
@@ -1468,14 +1468,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39368)
+- [`math.transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39368)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
   **Форма вызова [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L39368):**
 
   ```lm2
-  math\transform\pffft\pffftd_next_power_of_two(input_N)
+  math.transform\pffft\pffftd_next_power_of_two(input_N)
   ```
 
   <a id="worked-capi_7485ae620a95019d"></a>
@@ -1488,7 +1488,7 @@
       return: int
       run:
           samples :int 1000
-          return: math\transform\pffft\pffftd_next_power_of_two(samples)
+          return: math.transform\pffft\pffftd_next_power_of_two(samples)
   ```
 
   Получаем 1024. Для дополнения блока нужно 24 нуля.
@@ -1535,14 +1535,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L39636)
+- [`math.transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L39636)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
   **Форма вызова [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L39636):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1568,14 +1568,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39649)
+- [`math.transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39649)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
   **Форма вызова [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L39649):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1595,14 +1595,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39595)
+- [`math.transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39595)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffftd_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
   **Форма вызова [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L39595):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+  math.transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   <details>
@@ -1629,14 +1629,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39500)
+- [`math.transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39500)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
   **Форма вызова [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L39500):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+  math.transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   <details>
@@ -1658,14 +1658,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39541)
+- [`math.transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39541)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
   **Форма вызова [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L39541):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1687,14 +1687,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39573)
+- [`math.transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39573)
 
   устаревший синоним для pffftd_zconvolve_scale()
 
   **Форма вызова [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L39573):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1714,14 +1714,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39555)
+- [`math.transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39555)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
   **Форма вызова [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L39555):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1743,14 +1743,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39520)
+- [`math.transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39520)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. , без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
   **Форма вызова [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L39520):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+  math.transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   <details>
@@ -1770,14 +1770,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39614)
+- [`math.transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39614)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
   **Форма вызова [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L39614):**
 
   ```lm2
-  math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
+  math.transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
   ```
 
   <details>
@@ -1810,7 +1810,7 @@ PaddingForTransform:
     run:
         int:
             samples := 17
-            length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
+            length := math.transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -1835,7 +1835,7 @@ PaddingToPowerOfTwo:
     run:
         int:
             samples := 17
-            length := math\transform\pffft\pffft_next_power_of_two(samples)
+            length := math.transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -1858,12 +1858,12 @@ PaddingToPowerOfTwo:
 | `ext`, `extension`, `dwtop` | Способ продолжения границ и вариант вычисления DWT. |
 | `dt`, `s0`, `dj` | Шаг исходного сигнала, начальный масштаб и шаг по масштабам CWT. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L40131)
+- [`math.transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L40131)
 
   **Форма вызова [`cwt`](../../docs/core_catalog/bindings/math.lm2#L40131):**
 
   ```lm2
-  math\transform\wavelib\cwt(input_wt input_inp)
+  math.transform\wavelib\cwt(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1569)
@@ -1876,12 +1876,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L40049)
+- [`math.transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L40049)
 
   **Форма вызова [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L40049):**
 
   ```lm2
-  math\transform\wavelib\cwt_free(input_object)
+  math.transform\wavelib\cwt_free(input_object)
   ```
 
   <a id="worked-capi_bc0457d07f3f13ac"></a>
@@ -1891,7 +1891,7 @@ PaddingToPowerOfTwo:
 
   ```lm2
   if: releasePending
-      math\transform\wavelib\cwt_free(object)
+      math.transform\wavelib\cwt_free(object)
       releasePending := 0
   ```
 
@@ -1907,12 +1907,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L40119)
+- [`math.transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L40119)
 
   **Форма вызова [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L40119):**
 
   ```lm2
-  math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
+  math.transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
   ```
 
   **Реализация C:** [wavelib.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-274)
@@ -1925,12 +1925,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L40058)
+- [`math.transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L40058)
 
   **Форма вызова [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L40058):**
 
   ```lm2
-  math\transform\wavelib\cwt_summary(input_wt)
+  math.transform\wavelib\cwt_summary(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4199)
@@ -1943,12 +1943,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L40469)
+- [`math.transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L40469)
 
   **Форма вызова [`dwt`](../../docs/core_catalog/bindings/math.lm2#L40469):**
 
   ```lm2
-  math\transform\wavelib\dwt(input_wt input_inp)
+  math.transform\wavelib\dwt(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-728)
@@ -1976,18 +1976,18 @@ PaddingToPowerOfTwo:
           [8]double:
               input := [1, 2, 3, 4, 5, 6, 7, 8]
               output
-          wave :math\transform\wavelib\wave_object math\transform\wave_init("haar")
+          wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
           Standard\assert(wave != 0)
-          transform :math\transform\wavelib\wt_object math\transform\wt_init(wave "dwt" 8 1)
+          transform :math.transform\wavelib\wt_object math.transform\wt_init(wave "dwt" 8 1)
           Standard\assert(transform != 0)
-          math\transform\dwt(transform @input[0])
-          math\transform\idwt(transform @output[0])
+          math.transform\dwt(transform @input[0])
+          math.transform\idwt(transform @output[0])
           i :int 0
           while: i < 8
-              Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+              Standard\assert(math.fabs(output[i] - input[i]) < 1e-12)
               i := i + 1
-          math\transform\wt_free(transform)
-          math\transform\wave_free(wave)
+          math.transform\wt_free(transform)
+          math.transform\wave_free(wave)
           Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
           return: 0
   ```
@@ -1996,12 +1996,12 @@ PaddingToPowerOfTwo:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L40367)
+- [`math.transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L40367)
 
   **Форма вызова [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L40367):**
 
   ```lm2
-  math\transform\wavelib\dwt2(input_wt input_inp)
+  math.transform\wavelib\dwt2(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3362)
@@ -2014,12 +2014,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L40068)
+- [`math.transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L40068)
 
   **Пример LMX:**
 
   ```lm2
-  math\transform\wavelib\getCWTScaleLength(8)
+  math.transform\wavelib\getCWTScaleLength(8)
   ```
 
   Ожидаемый результат — `4`.
@@ -2027,7 +2027,7 @@ PaddingToPowerOfTwo:
   **Форма вызова [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L40068):**
 
   ```lm2
-  math\transform\wavelib\getCWTScaleLength(input_N)
+  math.transform\wavelib\getCWTScaleLength(input_N)
   ```
 
   **Реализация C:** [wavelib.c:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1506)
@@ -2052,12 +2052,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L40189)
+- [`math.transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L40189)
 
   **Форма вызова [`icwt`](../../docs/core_catalog/bindings/math.lm2#L40189):**
 
   ```lm2
-  math\transform\wavelib\icwt(input_wt input_cwtop)
+  math.transform\wavelib\icwt(input_wt input_cwtop)
   ```
 
   **Реализация C:** [wavelib.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1601)
@@ -2070,12 +2070,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L40495)
+- [`math.transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L40495)
 
   **Форма вызова [`idwt`](../../docs/core_catalog/bindings/math.lm2#L40495):**
 
   ```lm2
-  math\transform\wavelib\idwt(input_wt input_dwtop)
+  math.transform\wavelib\idwt(input_wt input_dwtop)
   ```
 
   **Реализация C:** [wavelib.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1677)
@@ -2088,12 +2088,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L40414)
+- [`math.transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L40414)
 
   **Форма вызова [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L40414):**
 
   ```lm2
-  math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
+  math.transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
   ```
 
   **Реализация C:** [wavelib.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3509)
@@ -2106,12 +2106,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L40502)
+- [`math.transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L40502)
 
   **Форма вызова [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L40502):**
 
   ```lm2
-  math\transform\wavelib\imodwt(input_wt input_dwtop)
+  math.transform\wavelib\imodwt(input_wt input_dwtop)
   ```
 
   **Реализация C:** [wavelib.c:3250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3250)
@@ -2124,12 +2124,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L40422)
+- [`math.transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L40422)
 
   **Форма вызова [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L40422):**
 
   ```lm2
-  math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
+  math.transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
   ```
 
   **Реализация C:** [wavelib.c:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3940)
@@ -2142,12 +2142,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L40476)
+- [`math.transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L40476)
 
   **Форма вызова [`modwt`](../../docs/core_catalog/bindings/math.lm2#L40476):**
 
   ```lm2
-  math\transform\wavelib\modwt(input_wt input_inp)
+  math.transform\wavelib\modwt(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:2852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2852)
@@ -2160,12 +2160,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L40374)
+- [`math.transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L40374)
 
   **Форма вызова [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L40374):**
 
   ```lm2
-  math\transform\wavelib\modwt2(input_wt input_inp)
+  math.transform\wavelib\modwt2(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3852)
@@ -2190,12 +2190,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L40177)
+- [`math.transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L40177)
 
   **Форма вызова [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L40177):**
 
   ```lm2
-  math\transform\wavelib\setCWTPadding(input_wt input_pad)
+  math.transform\wavelib\setCWTPadding(input_wt input_pad)
   ```
 
   **Реализация C:** [wavelib.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1560)
@@ -2208,12 +2208,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L40148)
+- [`math.transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L40148)
 
   **Форма вызова [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L40148):**
 
   ```lm2
-  math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
+  math.transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
   ```
 
   **Реализация C:** [wavelib.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1544)
@@ -2226,12 +2226,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L40165)
+- [`math.transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L40165)
 
   **Форма вызова [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L40165):**
 
   ```lm2
-  math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
+  math.transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
   ```
 
   **Реализация C:** [wavelib.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1518)
@@ -2244,12 +2244,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L40354)
+- [`math.transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L40354)
 
   **Форма вызова [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L40354):**
 
   ```lm2
-  math\transform\wavelib\setDWT2Extension(input_wt input_extension)
+  math.transform\wavelib\setDWT2Extension(input_wt input_extension)
   ```
 
   **Реализация C:** [wavelib.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3303)
@@ -2262,12 +2262,12 @@ PaddingToPowerOfTwo:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L40457)
+- [`math.transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L40457)
 
   **Форма вызова [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L40457):**
 
   ```lm2
-  math\transform\wavelib\setDWTExtension(input_wt input_extension)
+  math.transform\wavelib\setDWTExtension(input_wt input_extension)
   ```
 
   **Реализация C:** [wavelib.c:3264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3264)
@@ -2289,7 +2289,7 @@ PaddingToPowerOfTwo:
 ScalePositions:
     return: int
     run:
-        int: samples := 8, scales := math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
@@ -2313,12 +2313,12 @@ ScalePositions:
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Сигнал или матрица входных данных и коэффициенты; `rows` задаёт число строк двумерного случая. |
 | `denoised`, `thresh`, `level` | Выходной сигнал после удаления шума, способ порога и выбранный уровень. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L40078)
+- [`math.transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L40078)
 
   **Форма вызова [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L40078):**
 
   ```lm2
-  math\transform\wavelib\conv_init(input_N input_L)
+  math.transform\wavelib\conv_init(input_N input_L)
   ```
 
   **Реализация C:** [conv.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fconv.c&lang=ru#line-55)
@@ -2367,12 +2367,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40201)
+- [`math.transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40201)
 
   **Форма вызова [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40201):**
 
   ```lm2
-  math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
+  math.transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
   ```
 
   **Реализация C:** [wavelib.c:4047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4047)
@@ -2385,12 +2385,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L40300)
+- [`math.transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L40300)
 
   **Форма вызова [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L40300):**
 
   ```lm2
-  math\transform\wavelib\dwpt(input_wt input_inp)
+  math.transform\wavelib\dwpt(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1150)
@@ -2403,12 +2403,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L40330)
+- [`math.transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L40330)
 
   **Форма вызова [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L40330):**
 
   ```lm2
-  math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
+  math.transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   **Реализация C:** [wavelib.c:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1455)
@@ -2421,12 +2421,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L40313)
+- [`math.transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L40313)
 
   **Форма вызова [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L40313):**
 
   ```lm2
-  math\transform\wavelib\getDWPTNodelength(input_wt input_X)
+  math.transform\wavelib\getDWPTNodelength(input_wt input_X)
   ```
 
   <a id="worked-capi_4a1f3d25be4691a1"></a>
@@ -2436,7 +2436,7 @@ ScalePositions:
 
   ```lm2
   int:
-      measured := math\transform\wavelib\getDWPTNodelength(wt X)
+      measured := math.transform\wavelib\getDWPTNodelength(wt X)
       atLeast16 := measured >= 16
   ```
 
@@ -2452,12 +2452,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L40526)
+- [`math.transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L40526)
 
   **Форма вызова [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L40526):**
 
   ```lm2
-  math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
   ```
 
   **Реализация C:** [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
@@ -2470,12 +2470,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L40534)
+- [`math.transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L40534)
 
   **Форма вызова [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L40534):**
 
   ```lm2
-  math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
   ```
 
   **Реализация C:** [wavelib.c:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
@@ -2488,12 +2488,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L40542)
+- [`math.transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L40542)
 
   **Форма вызова [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L40542):**
 
   ```lm2
-  math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
   ```
 
   **Реализация C:** [wavelib.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468)
@@ -2506,12 +2506,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40401)
+- [`math.transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40401)
 
   **Форма вызова [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L40401):**
 
   ```lm2
-  math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
+  math.transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
   ```
 
   **Реализация C:** [wavelib.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4001)
@@ -2524,12 +2524,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L40596)
+- [`math.transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L40596)
 
   **Форма вызова [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L40596):**
 
   ```lm2
-  math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
+  math.transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   **Реализация C:** [wavelib.c:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1416)
@@ -2542,12 +2542,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L40579)
+- [`math.transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L40579)
 
   **Форма вызова [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L40579):**
 
   ```lm2
-  math\transform\wavelib\getWTREENodelength(input_wt input_X)
+  math.transform\wavelib\getWTREENodelength(input_wt input_X)
   ```
 
   **Реализация C:** [wavelib.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1384)
@@ -2560,12 +2560,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L40342)
+- [`math.transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L40342)
 
   **Форма вызова [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L40342):**
 
   ```lm2
-  math\transform\wavelib\idwpt(input_wt input_dwtop)
+  math.transform\wavelib\idwpt(input_wt input_dwtop)
   ```
 
   **Реализация C:** [wavelib.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1894)
@@ -2578,12 +2578,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L40513)
+- [`math.transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L40513)
 
   **Форма вызова [`iswt`](../../docs/core_catalog/bindings/math.lm2#L40513):**
 
   ```lm2
-  math\transform\wavelib\iswt(input_wt input_swtop)
+  math.transform\wavelib\iswt(input_wt input_swtop)
   ```
 
   **Реализация C:** [wavelib.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2490)
@@ -2596,12 +2596,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L40434)
+- [`math.transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L40434)
 
   **Форма вызова [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L40434):**
 
   ```lm2
-  math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
+  math.transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
   ```
 
   **Реализация C:** [wavelib.c:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3764)
@@ -2614,14 +2614,14 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39210)
+- [`math.transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39210)
 
   освободить все кэшированные object
 
   **Форма вызова [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L39210):**
 
   ```lm2
-  math\transform\kissfft\kfc_cleanup()
+  math.transform\kissfft\kfc_cleanup()
   ```
 
   **Реализация C:** [kfc.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-63)
@@ -2646,12 +2646,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L40288)
+- [`math.transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L40288)
 
   **Форма вызова [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L40288):**
 
   ```lm2
-  math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
+  math.transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
   ```
 
   **Реализация C:** [wavelib.c:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3328)
@@ -2664,12 +2664,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L40273)
+- [`math.transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L40273)
 
   **Форма вызова [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L40273):**
 
   ```lm2
-  math\transform\wavelib\setDWPTExtension(input_wt input_extension)
+  math.transform\wavelib\setDWPTExtension(input_wt input_extension)
   ```
 
   **Реализация C:** [wavelib.c:3290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3290)
@@ -2730,12 +2730,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L40446)
+- [`math.transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L40446)
 
   **Форма вызова [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L40446):**
 
   ```lm2
-  math\transform\wavelib\setWTConv(input_wt input_cmethod)
+  math.transform\wavelib\setWTConv(input_wt input_cmethod)
   ```
 
   **Реализация C:** [wavelib.c:3349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3349)
@@ -2748,12 +2748,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L40554)
+- [`math.transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L40554)
 
   **Форма вызова [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L40554):**
 
   ```lm2
-  math\transform\wavelib\setWTREEExtension(input_wt input_extension)
+  math.transform\wavelib\setWTREEExtension(input_wt input_extension)
   ```
 
   **Реализация C:** [wavelib.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3277)
@@ -2778,12 +2778,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L40483)
+- [`math.transform\swt`](../../docs/core_catalog/bindings/math.lm2#L40483)
 
   **Форма вызова [`swt`](../../docs/core_catalog/bindings/math.lm2#L40483):**
 
   ```lm2
-  math\transform\wavelib\swt(input_wt input_inp)
+  math.transform\wavelib\swt(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2311)
@@ -2796,12 +2796,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L40381)
+- [`math.transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L40381)
 
   **Форма вызова [`swt2`](../../docs/core_catalog/bindings/math.lm2#L40381):**
 
   ```lm2
-  math\transform\wavelib\swt2(input_wt input_inp)
+  math.transform\wavelib\swt2(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3684)
@@ -2826,12 +2826,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L40615)
+- [`math.transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L40615)
 
   **Форма вызова [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L40615):**
 
   ```lm2
-  math\transform\wavelib\wave_free(input_object)
+  math.transform\wavelib\wave_free(input_object)
   ```
 
   **Реализация C:** [wavelib.c:4264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4264)
@@ -2844,12 +2844,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L40039)
+- [`math.transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L40039)
 
   **Форма вызова [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L40039):**
 
   ```lm2
-  math\transform\wavelib\wave_init(input_wname)
+  math.transform\wavelib\wave_init(input_wname)
   ```
 
   **Реализация C:** [wavelib.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-14)
@@ -2862,12 +2862,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L40606)
+- [`math.transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L40606)
 
   **Форма вызова [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L40606):**
 
   ```lm2
-  math\transform\wavelib\wave_summary(input_obj)
+  math.transform\wavelib\wave_summary(input_obj)
   ```
 
   **Реализация C:** [wavelib.c:4060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4060)
@@ -2880,12 +2880,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L40625)
+- [`math.transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L40625)
 
   **Форма вызова [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L40625):**
 
   ```lm2
-  math\transform\wavelib\wpt_free(input_object)
+  math.transform\wavelib\wpt_free(input_object)
   ```
 
   **Реализация C:** [wavelib.c:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4276)
@@ -2898,12 +2898,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L40248)
+- [`math.transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L40248)
 
   **Форма вызова [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L40248):**
 
   ```lm2
-  math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
+  math.transform\wavelib\wpt_init(input_wave input_siglength input_J)
   ```
 
   **Реализация C:** [wavelib.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-198)
@@ -2916,12 +2916,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L40634)
+- [`math.transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L40634)
 
   **Форма вызова [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L40634):**
 
   ```lm2
-  math\transform\wavelib\wpt_summary(input_wt)
+  math.transform\wavelib\wpt_summary(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4158)
@@ -2934,12 +2934,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L40644)
+- [`math.transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L40644)
 
   **Форма вызова [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L40644):**
 
   ```lm2
-  math\transform\wavelib\wt2_free(input_wt)
+  math.transform\wavelib\wt2_free(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4284)
@@ -2952,12 +2952,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L40234)
+- [`math.transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L40234)
 
   **Форма вызова [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L40234):**
 
   ```lm2
-  math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
+  math.transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
   ```
 
   **Реализация C:** [wavelib.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-369)
@@ -2970,12 +2970,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L40650)
+- [`math.transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L40650)
 
   **Форма вызова [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L40650):**
 
   ```lm2
-  math\transform\wavelib\wt2_summary(input_wt)
+  math.transform\wavelib\wt2_summary(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4223)
@@ -2988,12 +2988,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L40660)
+- [`math.transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L40660)
 
   **Форма вызова [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L40660):**
 
   ```lm2
-  math\transform\wavelib\wt_free(input_object)
+  math.transform\wavelib\wt_free(input_object)
   ```
 
   **Реализация C:** [wavelib.c:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4268)
@@ -3006,12 +3006,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L40217)
+- [`math.transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L40217)
 
   **Форма вызова [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L40217):**
 
   ```lm2
-  math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
+  math.transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
   ```
 
   **Реализация C:** [wavelib.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-40)
@@ -3024,12 +3024,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L40669)
+- [`math.transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L40669)
 
   **Форма вызова [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L40669):**
 
   ```lm2
-  math\transform\wavelib\wt_summary(input_wt)
+  math.transform\wavelib\wt_summary(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4093)
@@ -3042,12 +3042,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L40566)
+- [`math.transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L40566)
 
   **Форма вызова [`wtree`](../../docs/core_catalog/bindings/math.lm2#L40566):**
 
   ```lm2
-  math\transform\wavelib\wtree(input_wt input_inp)
+  math.transform\wavelib\wtree(input_wt input_inp)
   ```
 
   **Реализация C:** [wavelib.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1008)
@@ -3060,12 +3060,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L40679)
+- [`math.transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L40679)
 
   **Форма вызова [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L40679):**
 
   ```lm2
-  math\transform\wavelib\wtree_free(input_object)
+  math.transform\wavelib\wtree_free(input_object)
   ```
 
   **Реализация C:** [wavelib.c:4272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4272)
@@ -3078,12 +3078,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L40261)
+- [`math.transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L40261)
 
   **Форма вызова [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L40261):**
 
   ```lm2
-  math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
+  math.transform\wavelib\wtree_init(input_wave input_siglength input_J)
   ```
 
   **Реализация C:** [wavelib.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-136)
@@ -3096,12 +3096,12 @@ ScalePositions:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L40688)
+- [`math.transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L40688)
 
   **Форма вызова [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L40688):**
 
   ```lm2
-  math\transform\wavelib\wtree_summary(input_wt)
+  math.transform\wavelib\wtree_summary(input_wt)
   ```
 
   **Реализация C:** [wavelib.c:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4126)

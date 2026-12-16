@@ -12,7 +12,7 @@ SiderealAngle:
     return: double
     run:
         julianDate :double 2451545.0
-        return: orbit\sgp4\gstime(julianDate)
+        return: orbit.sgp4\gstime(julianDate)
 ```
 
 Получим около 4,895 радиана. Формулы, работающие в градусах, требуют отдельного перевода.
@@ -89,7 +89,7 @@ void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , do
 **Форма вызова [`dpper`](../orbit.lm2#L95):**
 
 ```lm2
-orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
+orbit.sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
 ```
 
 <details>
@@ -158,7 +158,7 @@ void dscom ( double epoch , double ep , double argpp , double tc , double inclp 
 **Форма вызова [`dscom`](../orbit.lm2#L115):**
 
 ```lm2
-orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
+orbit.sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
 ```
 
 <details>
@@ -258,7 +258,7 @@ void dsinit ( double tc , double xpidot , ElsetRec * rec )
 **Форма вызова [`dsinit`](../orbit.lm2#L129):**
 
 ```lm2
-orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
+orbit.sgp4\dsinit(input_tc input_xpidot input_rec)
 ```
 
 <details>
@@ -317,7 +317,7 @@ void dspace ( double tc , ElsetRec * rec )
 **Форма вызова [`dspace`](../orbit.lm2#L154):**
 
 ```lm2
-orbit\sgp4\dspace(input_tc input_rec)
+orbit.sgp4\dspace(input_tc input_rec)
 ```
 
 <details>
@@ -378,7 +378,7 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 **Форма вызова [`getRV`](../orbit.lm2#L229):**
 
 ```lm2
-orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
+orbit.sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 ```
 
 **Реализация C:** [TLE.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-173)
@@ -403,20 +403,20 @@ SatelliteEpochState:
         [70]char: line1 line2
         Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
         Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
-        tle :orbit\sgp4\TLE
+        tle :orbit.sgp4\TLE
         Standard\memset(@tle 0 sizeof(tle))
         [3]double:
             position
             velocity
             expected_position := [7022.46529266, -1400.08296755, 0.03995155]
             expected_velocity := [1.893841015, 6.405893759, 4.534807250]
-        orbit\parseLines(@tle @line1[0] @line2[0])
-        orbit\getRV(@tle 0 @position[0] @velocity[0])
+        orbit.parseLines(@tle @line1[0] @line2[0])
+        orbit.getRV(@tle 0 @position[0] @velocity[0])
         Standard\assert(tle\sgp4Error = 0)
         i :int 0
         while: i < 3
-            Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
-            Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+            Standard\assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
+            Standard\assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
             i := i + 1
         Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
         return: 0
@@ -448,7 +448,7 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 **Форма вызова [`getRVForDate`](../orbit.lm2#L243):**
 
 ```lm2
-orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
+orbit.sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 ```
 
 **Реализация C:** [TLE.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-166)
@@ -479,7 +479,7 @@ void getgravconst ( int whichconst , ElsetRec * rec )
 **Форма вызова [`getgravconst`](../orbit.lm2#L186):**
 
 ```lm2
-orbit\sgp4\getgravconst(input_whichconst input_rec)
+orbit.sgp4\getgravconst(input_whichconst input_rec)
 ```
 
 <details>
@@ -537,7 +537,7 @@ double gstime ( double jdut1 )
 **Пример LMX:**
 
 ```lm2
-orbit\sgp4\gstime(2451545.0)
+orbit.sgp4\gstime(2451545.0)
 ```
 
 Ожидаемый результат — `4.894961212823059`.
@@ -545,7 +545,7 @@ orbit\sgp4\gstime(2451545.0)
 **Форма вызова [`gstime`](../orbit.lm2#L34):**
 
 ```lm2
-orbit\sgp4\gstime(input_jdut1)
+orbit.sgp4\gstime(input_jdut1)
 ```
 
 <details>
@@ -602,7 +602,7 @@ void initl ( double epoch , ElsetRec * rec )
 **Форма вызова [`initl`](../orbit.lm2#L142):**
 
 ```lm2
-orbit\sgp4\initl(input_epoch input_rec)
+orbit.sgp4\initl(input_epoch input_rec)
 ```
 
 <details>
@@ -670,7 +670,7 @@ void jday ( int year , int mon , int day , int hr , int minute , double sec , do
 **Форма вызова [`jday`](../orbit.lm2#L173):**
 
 ```lm2
-orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
+orbit.sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
 ```
 
 <details>
@@ -735,7 +735,7 @@ long parseEpoch ( ElsetRec * rec , char * str )
 **Форма вызова [`parseEpoch`](../orbit.lm2#L215):**
 
 ```lm2
-orbit\sgp4\parseEpoch(input_rec input_str)
+orbit.sgp4\parseEpoch(input_rec input_str)
 ```
 
 <a id="worked-capi_0a7762e8915ff483"></a>
@@ -744,7 +744,7 @@ orbit\sgp4\parseEpoch(input_rec input_str)
 Сверим ответ `parseEpoch` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :long orbit\sgp4\parseEpoch(rec str)
+observed :long orbit.sgp4\parseEpoch(rec str)
 matches :int (observed = expected)
 ```
 
@@ -777,7 +777,7 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 **Форма вызова [`parseLines`](../orbit.lm2#L256):**
 
 ```lm2
-orbit\sgp4\parseLines(input_tle input_line1 input_line2)
+orbit.sgp4\parseLines(input_tle input_line1 input_line2)
 ```
 
 **Реализация C:** [TLE.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-16)
@@ -812,7 +812,7 @@ bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
 **Форма вызова [`sgp4`](../orbit.lm2#L202):**
 
 ```lm2
-orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
+orbit.sgp4\sgp4(input_satrec input_tsince input_r input_v)
 ```
 
 <details>
@@ -880,7 +880,7 @@ bool sgp4init ( char opsmode , ElsetRec * satrec )
 **Форма вызова [`sgp4init`](../orbit.lm2#L47):**
 
 ```lm2
-orbit\sgp4\sgp4init(input_opsmode input_satrec)
+orbit.sgp4\sgp4init(input_opsmode input_satrec)
 ```
 
 <a id="worked-capi_e57a6d2055f8f964"></a>
@@ -890,7 +890,7 @@ orbit\sgp4\sgp4init(input_opsmode input_satrec)
 
 ```lm2
 matches :int 0
-flag :native_bool orbit\sgp4\sgp4init(opsmode satrec)
+flag :native_bool orbit.sgp4\sgp4init(opsmode satrec)
 if: flag
     matches += 1
 ```

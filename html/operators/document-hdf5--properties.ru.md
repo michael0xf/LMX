@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\hdf5`.
+Группа: `document.hdf5`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Property list настраивает создание, доступ и пере�
 | `plist_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `table_id`, `nrecords`, `data`, `pt_index`, `chunk_size`, `start`, `buff`, `bufflen` | Packet table, начальная запись и число записей для передачи. Буфер содержит записи, chunk_size и compression настраивают хранение при создании. |
 
-- [`document\hdf5\H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L54977)
+- [`document.hdf5\H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L54977)
 
   ---------------------------------------------------------- Функция H5PTappend() записывает packet `nrecords` в конец таблицы packet, указанной `table_id.` `data` , и представляет собой buffer, содержащий данные для записи. Для таблицы packet, содержащей packet фиксированной длины, эти данные должны относиться к datatype таблицы packet. Для таблицы packet переменной длины данные должны быть в форме структур #hvl_t.
 
@@ -39,7 +39,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L54977):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
+  document.hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
   ```
 
   <details>
@@ -62,7 +62,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L42774)
+- [`document.hdf5\H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L42774)
 
   -------------------------------------------------------------------------- H5PTclose() завершает доступ к таблице packet, указанной `table_id.`.
 
@@ -74,7 +74,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L42774):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTclose(input_table_id)
+  document.hdf5\hdf5\H5PTclose(input_table_id)
   ```
 
   <details>
@@ -97,7 +97,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L49336)
+- [`document.hdf5\H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L49336)
 
   ------------------------------------------------------------------------- H5PTcreate() создает и открывает таблицу packet с именем dset_name, прикрепленную к object, указанному идентификатором `loc_id.`. Созданная таблица packet в конечном итоге должна быть закрыта с помощью H5PTclose().
 
@@ -110,7 +110,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L49336):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
+  document.hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
   ```
 
   <details>
@@ -142,7 +142,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L49357)
+- [`document.hdf5\H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L49357)
 
   Эту function можно удалить из таблицы packet в версии 1.8.19..
 
@@ -153,7 +153,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L49357):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
+  document.hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
   ```
 
   <details>
@@ -178,7 +178,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L42785)
+- [`document.hdf5\H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L42785)
 
   ------------------------------------------------------------------------- В каждой таблице packet хранится index packet "current", чтобы `get_next` мог перебирать packet по порядку. H5PTcreate_index() инициализирует index таблицы packet и должен вызываться перед использованием `get_next.`. index должен инициализироваться каждый раз, когда создается или открывается таблица packet; эта информация теряется при закрытии таблицы packet.
 
@@ -190,7 +190,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L42785):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTcreate_index(input_table_id)
+  document.hdf5\hdf5\H5PTcreate_index(input_table_id)
   ```
 
   <details>
@@ -213,7 +213,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L55013)
+- [`document.hdf5\H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L55013)
 
   ---------------------------------------------------------- При чтении packet переменной длины для их хранения автоматически выделяется memory, которую необходимо освободить. H5PTfree_vlen_buff() освобождает эту memory, и ее следует вызывать всякий раз, когда packet считываются из таблицы packet переменной длины.
 
@@ -226,7 +226,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L55013):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
+  document.hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
   ```
 
   <details>
@@ -252,7 +252,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L42818)
+- [`document.hdf5\H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L42818)
 
   ------------------------------------------------------------------------- H5PTget_dataset() возвращает идентификатор dataset, хранящего таблицу packet `table_id.`. Этот идентификатор dataset будет закрыт с помощью H5PTclose().
 
@@ -264,7 +264,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L42818):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTget_dataset(input_table_id)
+  document.hdf5\hdf5\H5PTget_dataset(input_table_id)
   ```
 
   <details>
@@ -289,7 +289,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L53527)
+- [`document.hdf5\H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L53527)
 
   ------------------------------------------------------------------------- Функция H5PTget_index() возвращает index текущей record pt_index для таблицы, идентифицированной `table_id.`.
 
@@ -298,7 +298,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L53527):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
+  document.hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
   ```
 
   <details>
@@ -318,7 +318,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L55032)
+- [`document.hdf5\H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L55032)
 
   ------------------------------------------------------------------------- H5PTget_next() считывает packet `nrecords`, начиная с "current index", из таблицы packet, указанной `table_id.`. index таблицы packet устанавливается и сбрасывается с помощью H5PTset_index(), а H5PTcreate_index(). `data`  представляет собой buffer, в который должны помещаться данные. читать.
 
@@ -330,7 +330,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L55032):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
+  document.hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
   ```
 
   <details>
@@ -356,7 +356,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L53513)
+- [`document.hdf5\H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L53513)
 
   ------------------------------------------------------------------------- Функция H5PTget_num_packets() возвращает по ссылке количество packet в таблице packet, указанной `table_id.`.
 
@@ -368,7 +368,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L53513):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
+  document.hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
   ```
 
   <details>
@@ -391,7 +391,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L42828)
+- [`document.hdf5\H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L42828)
 
   ------------------------------------------------------------------------- H5PTget_type() возвращает идентификатор datatype, используемый таблицей packet `table_id.`. Этот идентификатор datatype будет закрыт с помощью H5PTclose().
 
@@ -403,7 +403,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L42828):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTget_type(input_table_id)
+  document.hdf5\hdf5\H5PTget_type(input_table_id)
   ```
 
   <details>
@@ -428,7 +428,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L42794)
+- [`document.hdf5\H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L42794)
 
   -------------------------------------------------------------------------- H5PTis_valid() возвращает неотрицательное значение, если table_id соответствует открытой таблице packet, и возвращает отрицательное значение в противном случае.
 
@@ -440,7 +440,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L42794):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTis_valid(input_table_id)
+  document.hdf5\hdf5\H5PTis_valid(input_table_id)
   ```
 
   <details>
@@ -463,7 +463,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L42804)
+- [`document.hdf5\H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L42804)
 
   ---------------------------------------------------------- Функция H5PTis_varlen() возвращает 1 (TRUE) , если `table_id` представляет собой таблицу packet, содержащую record переменной длины. Он возвращает 0 (FALSE) , если `table_id` представляет собой таблицу packet, содержащую record фиксированной длины. Если `table_id` не является таблицей packet, возвращается отрицательное значение.
 
@@ -475,7 +475,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L42804):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTis_varlen(input_table_id)
+  document.hdf5\hdf5\H5PTis_varlen(input_table_id)
   ```
 
   <a id="worked-capi_83aabe3eacfc255a"></a>
@@ -484,7 +484,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5PTis_varlen`.
 
   ```lm2
-  status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5PTis_varlen(table_id)
+  status :document.hdf5\hdf5\H5HL_DLL_herr_t document.hdf5\hdf5\H5PTis_varlen(table_id)
   failed :int (status < 0)
   ```
 
@@ -513,7 +513,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L46935)
+- [`document.hdf5\H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L46935)
 
   -------------------------------------------------------------------------- H5PTopen() открывает существующую таблицу packet в файле или группе, указанной `loc_id.` `dset_name`  — это имя таблицы packet и используется для ее идентификации в файле. Эта function используется для открытия как таблиц packet фиксированной длины, так и таблиц packet переменной длины. Таблица packet позже должна быть закрыта с помощью H5PTclose().
 
@@ -526,7 +526,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L46935):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
+  document.hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
   ```
 
   <details>
@@ -549,7 +549,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L51491)
+- [`document.hdf5\H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L51491)
 
   ------------------------------------------------------------------------- Функция H5PTread_packets() считывает packet `nrecords`, начиная с номера packet `start`, из таблицы packet, указанной table_id. `data` , — это buffer, в который должны считываться данные.
 
@@ -561,7 +561,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L51491):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
+  document.hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
   ```
 
   <details>
@@ -586,7 +586,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L51291)
+- [`document.hdf5\H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L51291)
 
   ------------------------------------------------------------------------- В каждой таблице packet хранится index packet "current", чтобы `get_next` мог перебирать packet по порядку. H5PTset_index() устанавливает этот index так, чтобы он указывал на указанный пользователем packet (packet имеют нулевой index).
 
@@ -595,7 +595,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L51291):**
 
   ```lm2
-  document\hdf5\hdf5\H5PTset_index(input_table_id input_pt_index)
+  document.hdf5\hdf5\H5PTset_index(input_table_id input_pt_index)
   ```
 
   **Реализация C:** [H5PT.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-628)
@@ -615,7 +615,7 @@ Property list настраивает создание, доступ и пере�
 | `fapl_id`, `plist_id`, `dxpl_id`, `lapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `fa`, `fa_out`, `block_size`, `comm`, `info`, `xfer_mode`, `driver_config`, `config_ptr` | MPI-коммуникатор/Info, режим I/O и настройки файлового драйвера. Get-варианты возвращают настройку через соответствующий результат, set-варианты получают её. |
 
-- [`document\hdf5\H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L42361)
+- [`document.hdf5\H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L42361)
 
   {doc} таблицы/fileDriverLists.dox supported_file_driver_table </div>
 
@@ -628,7 +628,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L42361):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_driver(input_plist_id)
+  document.hdf5\hdf5\H5Pget_driver(input_plist_id)
   ```
 
   <details>
@@ -659,7 +659,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L52966)
+- [`document.hdf5\H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L52966)
 
   H5Pget_driver_config_str() извлекает строковое представление конфигурации для драйвера, установленного в данном FAPL. Возвращенную string можно использовать для настройки того же драйвера аналогичным образом.
 
@@ -672,7 +672,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L52966):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
+  document.hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
   ```
 
   <details>
@@ -701,7 +701,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L42414)
+- [`document.hdf5\H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L42414)
 
   H5Pget_driver_info() возвращает pointer на информацию, специфичную для драйвера файла, для драйвера низкого уровня, связанного со списком свойств доступа к файлу или передачи данных `plist_id.`
 
@@ -716,7 +716,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L42414):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_driver_info(input_plist_id)
+  document.hdf5\hdf5\H5Pget_driver_info(input_plist_id)
   ```
 
   <details>
@@ -750,7 +750,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52300)
+- [`document.hdf5\H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52300)
 
   H5Pget_dxpl_mpio() запрашивает режим передачи данных, установленный в данный момент в списке свойств передачи данных `dxpl_id.`.
 
@@ -759,7 +759,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52300):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
+  document.hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
   ```
 
   <details>
@@ -783,7 +783,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42058)
+- [`document.hdf5\H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42058)
 
   ------------------------------------------------------------------------- function: H5Pget_elink_fapl
 
@@ -794,7 +794,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42058):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
+  document.hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
   ```
 
   <details>
@@ -814,7 +814,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54170)
+- [`document.hdf5\H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54170)
 
   H5Pget_fapl_core() запрашивает свойства драйвера #H5FD_CORE, установленные H5Pset_fapl_core().
 
@@ -823,7 +823,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54170):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
+  document.hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
   ```
 
   <details>
@@ -843,7 +843,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L54262)
+- [`document.hdf5\H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L54262)
 
   H5Pget_fapl_direct() извлекает необходимое memory alignment (alignment \p), размер блока файловой системы (`block_size`) и размер buffer копирования (`cbuf_size`) для драйвера прямого ввода-вывода #H5FD_DIRECT из списка свойств доступа к файлу `fapl_id.`.
 
@@ -852,7 +852,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L54262):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
+  document.hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
   ```
 
   <details>
@@ -874,7 +874,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L53586)
+- [`document.hdf5\H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L53586)
 
   H5Pget_fapl_family() возвращает список свойств доступа к файлу для использования с семейным драйвером. Эта информация возвращается через выходные parameter.
 
@@ -883,7 +883,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L53586):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
+  document.hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
   ```
 
   <details>
@@ -903,7 +903,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52175)
+- [`document.hdf5\H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52175)
 
   H5Pget_fapl_hdfs() запрашивает свойства драйвера #H5FD_HDFS, установленные H5Pset_fapl_hdfs().
 
@@ -912,7 +912,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52175):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
+  document.hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
   ```
 
   <details>
@@ -932,7 +932,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52206)
+- [`document.hdf5\H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52206)
 
   H5Pget_fapl_ioc() запрашивает указанный список свойств доступа к файлам для свойств драйвера #H5FD_IOC, установленных H5Pset_fapl_ioc(). Если драйвер #H5FD_IOC не установлен в списке свойств доступа к файлам, возвращается конфигурация по умолчанию. Приложение HDF5 может использовать эту функцию для ручной настройки драйвера #H5FD_IOC, вызывая H5Pget_fapl_ioc() для вновь созданного списка свойств доступа к файлам, корректируя значения по умолчанию, а затем вызывая H5Pset_fapl_ioc() с настроенной structure H5FD_ioc_config_t.
 
@@ -944,7 +944,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52206):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
+  document.hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
   ```
 
   <details>
@@ -971,7 +971,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52273)
+- [`document.hdf5\H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52273)
 
   H5Pget_fapl_mirror() запрашивает свойства драйвера #H5FD_MIRROR, установленные H5Pset_fapl_mirror().
 
@@ -980,7 +980,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52273):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
+  document.hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
   ```
 
   <details>
@@ -1000,7 +1000,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52724)
+- [`document.hdf5\H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52724)
 
   Если в списке свойств доступа к файлу установлен драйвер #H5FD_MPIO, H5Pget_fapl_mpio() возвращает дубликаты сохраненного коммуникатора MPI и object Info через pointer `comm` и `info`, если эти значения не равны нулю.
 
@@ -1009,7 +1009,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52724):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
+  document.hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
   ```
 
   <details>
@@ -1033,7 +1033,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L52259)
+- [`document.hdf5\H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L52259)
 
   H5Pget_fapl_multi() возвращает информацию о списке свойств доступа к нескольким файлам.
 
@@ -1042,7 +1042,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L52259):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
+  document.hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
   ```
 
   <details>
@@ -1062,7 +1062,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L52316)
+- [`document.hdf5\H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L52316)
 
   ---------------------------------------------------------- H5Pget_fapl_onion() извлекает structure H5FD_onion_fapl_info_t из списка свойств доступа к файлу, установленного для лукового драйвера VFD.
 
@@ -1075,7 +1075,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L52316):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
+  document.hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
   ```
 
   <details>
@@ -1100,14 +1100,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L52329)
+- [`document.hdf5\H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L52329)
 
   **Результат:** \herr_t
 
   **Форма вызова [`H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L52329):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_ros3(input_fapl_id input_fa_out)
+  document.hdf5\hdf5\H5Pget_fapl_ros3(input_fapl_id input_fa_out)
   ```
 
   **Реализация C:** [H5FDros3.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-499)
@@ -1120,7 +1120,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L54244)
+- [`document.hdf5\H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L54244)
 
   ------------------------------------------------------------------------- function: H5Pget_fapl_ros3_block_caching
 
@@ -1132,7 +1132,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L54244):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
+  document.hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
   ```
 
   <details>
@@ -1154,14 +1154,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L55084)
+- [`document.hdf5\H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L55084)
 
   **Результат:** \herr_t
 
   **Форма вызова [`H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L55084):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
+  document.hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
   ```
 
   <details>
@@ -1181,14 +1181,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L55098)
+- [`document.hdf5\H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L55098)
 
   **Результат:** \herr_t
 
   **Форма вызова [`H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L55098):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
+  document.hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
   ```
 
   <details>
@@ -1208,7 +1208,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52343)
+- [`document.hdf5\H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52343)
 
   H5Pset_fapl_splitter() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера разделителя.
 
@@ -1217,7 +1217,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52343):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
+  document.hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
   ```
 
   <details>
@@ -1241,7 +1241,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L52369)
+- [`document.hdf5\H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L52369)
 
   H5Pget_fapl_subfiling() запрашивает указанный список свойств доступа к файлам для свойств драйвера #H5FD_SUBFILING, установленных H5Pset_fapl_subfiling(). Если драйвер #H5FD_SUBFILING не установлен в списке свойств доступа к файлам, возвращается конфигурация по умолчанию. Приложение HDF5 может использовать эту функцию для ручной настройки драйвера #H5FD_SUBFILING, вызывая H5Pget_fapl_subfiling() для вновь созданного списка свойств доступа к файлам, корректируя значения по умолчанию, а затем вызывая H5Pset_fapl_subfiling() с настроенной structure H5FD_subfiling_config_t.
 
@@ -1254,7 +1254,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L52369):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
+  document.hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
   ```
 
   <details>
@@ -1285,7 +1285,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L52032)
+- [`document.hdf5\H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L52032)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5Pset_dxpl_mpio(). Однако HDF5 иногда игнорирует этот запрос и вместо этого выполняет независимый ввод-вывод. Это свойство позволяет пользователю увидеть, какой тип ввода-вывода HDF5 фактически выполнялся. Используемое совместно с H5Pget_mpio_actual_io_mode(), это свойство позволяет пользователю точно определить, что сделал HDF5 при попытке коллективного ввода-вывода.
 
@@ -1294,7 +1294,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L52032):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
+  document.hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
   ```
 
   <details>
@@ -1319,7 +1319,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L52049)
+- [`document.hdf5\H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L52049)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5Pset_dxpl_mpio(). Однако HDF5 иногда игнорирует этот запрос и вместо этого выполняет независимый ввод-вывод. Это свойство позволяет пользователю увидеть, какой тип ввода-вывода HDF5 фактически выполнялся. Используемое в сочетании с H5Pget_mpio_actual_chunk_opt_mode(), это свойство позволяет пользователю точно определить, что HDF5 сделал при попытке коллективного ввода-вывода.
 
@@ -1328,7 +1328,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L52049):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
+  document.hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
   ```
 
   <details>
@@ -1359,7 +1359,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L54568)
+- [`document.hdf5\H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L54568)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5P_SET_DXPL_MPIO. Однако существуют условия, при которых HDF5 может отказаться от коллективного ввода-вывода и выполнить независимый ввод-вывод. Такие причины могут быть разными в разных процессах параллельного приложения. Эта function позволяет пользователю определить, что заставило библиотеку HDF5 пропускать коллективный ввод-вывод локально, то есть в локальном процессе, и глобально, во всех процессах.
 
@@ -1368,7 +1368,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L54568):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
+  document.hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
   ```
 
   <details>
@@ -1397,7 +1397,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L50585)
+- [`document.hdf5\H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L50585)
 
   H5Pset_driver() устанавливает файловый драйвер driver_id для списка свойств доступа к файлу или передачи данных `plist_id` и предоставляет необязательную структуру, содержащую свойства, специфичные для драйвера, `driver_info.`.
 
@@ -1411,7 +1411,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L50585):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
+  document.hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
   ```
 
   <details>
@@ -1440,7 +1440,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L47988)
+- [`document.hdf5\H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L47988)
 
   H5Pset_driver_by_name() устанавливает файловый драйвер по имени driver_name для списка свойств доступа к файлу или передачи данных, plist_id, и предоставляет необязательную string, содержащую свойства, специфичные для драйвера, `driver_config.`. string свойств драйвера будет скопирована в список свойств.
 
@@ -1453,7 +1453,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L47988):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
+  document.hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
   ```
 
   <details>
@@ -1483,7 +1483,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L45651)
+- [`document.hdf5\H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L45651)
 
   H5Pset_driver_by_value() устанавливает драйвер файла по значению driver_value для списка свойств доступа к файлу или передачи данных, plist_id, и предоставляет необязательную string, содержащую свойства, специфичные для драйвера, `driver_config.`. string свойств драйвера будет скопирована в список свойств.
 
@@ -1496,7 +1496,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L45651):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
+  document.hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
   ```
 
   <details>
@@ -1526,7 +1526,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L45719)
+- [`document.hdf5\H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L45719)
 
   H5Pset_dxpl_mpio() устанавливает список свойств передачи данных `dxpl_id` для использования режима передачи `xfer_mode.`. Список свойств затем можно использовать для управления режимом передачи ввода-вывода во время операций ввода-вывода данных.
 
@@ -1540,7 +1540,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L45719):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
+  document.hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
   ```
 
   <details>
@@ -1574,7 +1574,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L45685)
+- [`document.hdf5\H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L45685)
 
   H5Pset_dxpl_mpio_chunk_opt() указывает, будет ли ввод-вывод выполняться как связанный ввод-вывод или как многочанковый ввод-вывод. Эта function переопределяет внутренний алгоритм библиотеки HDF5, определяющий, какой механизм использовать.
 
@@ -1588,7 +1588,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L45685):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
+  document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
   ```
 
   <details>
@@ -1628,7 +1628,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L55364)
+- [`document.hdf5\H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L55364)
 
   H5Pset_dxpl_mpio_chunk_opt_num() устанавливает числовой порог для использования ввода-вывода связанных фрагментов.
 
@@ -1642,7 +1642,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L55364):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_per_proc)
+  document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_per_proc)
   ```
 
   <a id="worked-capi_7b8052692efb06bc"></a>
@@ -1651,7 +1651,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pset_dxpl_mpio_chunk_opt_num`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
   failed :int (status < 0)
   ```
 
@@ -1683,7 +1683,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L55380)
+- [`document.hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L55380)
 
   H5Pset_dxpl_mpio_chunk_opt_ratio() устанавливает порог использования коллективного ввода-вывода на основе соотношения процессов с коллективным доступом к dataset с фрагментированным storage. Решение о том, использовать ли коллективный ввод-вывод, принимается для каждого блока.
 
@@ -1697,7 +1697,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L55380):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
+  document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
   ```
 
   <details>
@@ -1726,7 +1726,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L45703)
+- [`document.hdf5\H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L45703)
 
   H5Pset_dxpl_mpio_collective_opt() устанавливает список свойств передачи данных `dxpl_id` для использования режима передачи `opt_mode` при выполнении ввода-вывода.
 
@@ -1740,7 +1740,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L45703):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
+  document.hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
   ```
 
   <details>
@@ -1770,7 +1770,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42071)
+- [`document.hdf5\H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42071)
 
   fapl_id, будет использоваться при доступе к целевому файлу внешней ссылки, связанной с `lapl_id.`.
 
@@ -1781,7 +1781,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42071):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
+  document.hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
   ```
 
   <details>
@@ -1806,7 +1806,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54994)
+- [`document.hdf5\H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54994)
 
   H5Pset_fapl_core() изменяет список свойств доступа к файлам для использования драйвера #H5FD_CORE.
 
@@ -1819,7 +1819,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54994):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
+  document.hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
   ```
 
   <details>
@@ -1855,7 +1855,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55272)
+- [`document.hdf5\H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55272)
 
   H5Pset_fapl_direct() устанавливает список свойств доступа к файлам `fapl_id` для использования драйвера прямого ввода-вывода #H5FD_DIRECT. С помощью этого драйвера данные записываются в файл или считываются из него синхронно, без кэширования системой.
 
@@ -1868,7 +1868,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55272):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
+  document.hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
   ```
 
   <details>
@@ -1903,7 +1903,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L51392)
+- [`document.hdf5\H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L51392)
 
   H5Pset_fapl_family() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера семейства.
 
@@ -1918,7 +1918,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L51392):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
+  document.hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
   ```
 
   <details>
@@ -1953,7 +1953,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52188)
+- [`document.hdf5\H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52188)
 
   H5Pset_fapl_hdfs() изменяет список свойств доступа к файлам для использования драйвера #H5FD_HDFS.
 
@@ -1966,7 +1966,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52188):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
+  document.hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
   ```
 
   <details>
@@ -1991,7 +1991,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52219)
+- [`document.hdf5\H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52219)
 
   H5Pset_fapl_ioc() изменяет список свойств доступа к файлам для использования драйвера #H5FD_IOC.
 
@@ -2003,7 +2003,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52219):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
+  document.hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
   ```
 
   <details>
@@ -2036,7 +2036,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L50325)
+- [`document.hdf5\H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L50325)
 
   H5Pset_fapl_log() изменяет список свойств доступа к файлам для использования драйвера журналирования #H5FD_LOG. Драйвер виртуального файла регистрации (VFD) представляет собой клон стандартного драйвера SEC2 (#H5FD_SEC2) с дополнительными возможностями для регистрации показателей и активности VFD в файл.
 
@@ -2049,7 +2049,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L50325):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
+  document.hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
   ```
 
   <details>
@@ -2373,7 +2373,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52286)
+- [`document.hdf5\H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52286)
 
   H5Pset_fapl_mirror() изменяет список свойств доступа к файлам для использования драйвера #H5FD_MIRROR.
 
@@ -2385,7 +2385,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
+  document.hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
   ```
 
   <details>
@@ -2410,7 +2410,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46801)
+- [`document.hdf5\H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46801)
 
   H5Pset_fapl_mpio() сохраняет предоставленные пользователем parameter MPI IO \p comm для коммуникатора и `info` для информации в списке свойств доступа к файлу `fapl_id.`. Этот список свойств затем можно использовать для создания и/или открытия файла.
 
@@ -2424,7 +2424,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46801):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
+  document.hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
   ```
 
   <details>
@@ -2467,7 +2467,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53101)
+- [`document.hdf5\H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53101)
 
   H5Pset_fapl_multi() устанавливает список свойств доступа к файлам `fapl_id` для использования многофайлового драйвера.
 
@@ -2510,7 +2510,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53101):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
+  document.hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
   ```
 
   <details>
@@ -2633,7 +2633,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53117)
+- [`document.hdf5\H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53117)
 
   -------------------------------------------------------------------------- H5Pset_fapl_onion() устанавливает structure H5FD_onion_fapl_info_t для списка свойств доступа к файлу, который установлен для лукового драйвера VFD.
 
@@ -2646,7 +2646,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53117):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
+  document.hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
   ```
 
   <details>
@@ -2672,7 +2672,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53131)
+- [`document.hdf5\H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53131)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_ros3
 
@@ -2684,7 +2684,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53131):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
+  document.hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
   ```
 
   <details>
@@ -2708,7 +2708,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55230)
+- [`document.hdf5\H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55230)
 
   H5Pset_fapl_ros3_block_caching() устанавливает parameter, управляющие тем, как драйвер #H5FD_ROS3 кэширует ввод-вывод, чтобы уменьшить количество запросов к S3. По умолчанию драйвер #H5FD_ROS3 выполняет ввод-вывод большими блоками фиксированного размера (по умолчанию #HDF5_ROS3_VFD_DEFAULT_BLOCK_SIZE byte), которые кэшируются в memory и используются для обслуживания запросов ввода-вывода. Эту function можно использовать для изменения parameter по умолчанию, чтобы они лучше соответствовали определенному шаблону ввода-вывода.
 
@@ -2718,7 +2718,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55230):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
+  document.hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
   ```
 
   <details>
@@ -2760,7 +2760,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L46888)
+- [`document.hdf5\H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L46888)
 
   H5Pset_fapl_ros3_endpoint() изменяет существующий список свойств доступа к файлам, который используется драйвером #H5FD_ROS3, добавляя или обновляя конечную точку URL списка свойств.
 
@@ -2772,7 +2772,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L46888):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
+  document.hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
   ```
 
   <details>
@@ -2803,7 +2803,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L46904)
+- [`document.hdf5\H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L46904)
 
   H5Pset_fapl_ros3_token() изменяет существующий список свойств доступа к файлам, который используется драйвером #H5FD_ROS3, путем добавления или обновления token сеанса/безопасности списка свойств. Имейте в виду: чтобы сначала установить token, вам необходимо создать правильный список свойств доступа к файлу с помощью H5Pset_fapl_ros() и использовать этот список в качестве входного argument function H5Pset_fapl_ros3_token().
 
@@ -2815,7 +2815,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L46904):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
+  document.hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
   ```
 
   <details>
@@ -2842,7 +2842,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L41795)
+- [`document.hdf5\H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L41795)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_sec2
 
@@ -2853,7 +2853,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L41795):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
+  document.hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
   ```
 
   <details>
@@ -2873,7 +2873,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L49026)
+- [`document.hdf5\H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L49026)
 
   H5Pset_fapl_split() — это function совместимости, которая позволяет многофайловому драйверу эмулировать разделенный драйвер из выпусков HDF5 1.0 и 1.2. Драйвер разделенного файла хранил метаданные и необработанные данные в отдельных файлах, но не обеспечивал механизма разделения type метаданных.
 
@@ -2908,7 +2908,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L49026):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
+  document.hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
   ```
 
   <details>
@@ -2947,7 +2947,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52351)
+- [`document.hdf5\H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52351)
 
   H5Pset_fapl_splitter() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера разделителя.
 
@@ -2959,7 +2959,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52351):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
+  document.hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
   ```
 
   <details>
@@ -2988,7 +2988,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L41803)
+- [`document.hdf5\H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L41803)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_stdio
 
@@ -2999,7 +2999,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L41803):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
+  document.hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
   ```
 
   <details>
@@ -3019,7 +3019,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53146)
+- [`document.hdf5\H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53146)
 
   H5Pset_fapl_subfiling() изменяет список свойств доступа к файлам для использования драйвера #H5FD_SUBFILING.
 
@@ -3032,7 +3032,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53146):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
+  document.hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
   ```
 
   <details>
@@ -3069,7 +3069,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L41811)
+- [`document.hdf5\H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L41811)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_windows
 
@@ -3080,7 +3080,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L41811):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
+  document.hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
   ```
 
   <details>
@@ -3112,7 +3112,7 @@ Property list настраивает создание, доступ и пере�
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `cd_nelmts`, `cd_values`, `flags`, `filter`, `dim`, `fill_time`, `alloc_time`, `value` | Размеры chunk, фильтр и массив его параметров, уровень сжатия и режим заполнения/выделения. Значение fill передают с type_id. |
 
-- [`document\hdf5\H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L42480)
+- [`document.hdf5\H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L42480)
 
   1.8.5 function расширена для работы со списками свойств создания групп.
 
@@ -3124,7 +3124,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L42480):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
+  document.hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
   ```
 
   <details>
@@ -3149,7 +3149,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L52014)
+- [`document.hdf5\H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L52014)
 
   H5Pfill_value_defined() определяет, определено ли значение заполнения в списке свойств создания dataset. `plist.` Допустимые значения, возвращаемые в статусе:
 
@@ -3162,7 +3162,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L52014):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
+  document.hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
   ```
 
   <details>
@@ -3202,7 +3202,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L51971)
+- [`document.hdf5\H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L51971)
 
   H5Pget_alloc_time() извлекает время выделения места для хранения необработанных данных dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Настройка времени возвращается в `alloc_time` в виде одного из следующих значений:
 
@@ -3211,7 +3211,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L51971):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
+  document.hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
   ```
 
   <details>
@@ -3252,7 +3252,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L51561)
+- [`document.hdf5\H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L51561)
 
   H5Pget_chunk() извлекает размер фрагментов необработанных данных фрагментированного dataset макета. Эта function действительна только для списков свойств создания dataset. В лучшем случае будут инициализированы элементы `max_ndims` из `dim`.
 
@@ -3261,7 +3261,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L51561):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
+  document.hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
   ```
 
   <details>
@@ -3281,7 +3281,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L54219)
+- [`document.hdf5\H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L54219)
 
   H5Pget_chunk_cache() извлекает количество слотов фрагментов в hash table cache фрагментов необработанных данных, максимально возможное количество byte в cache фрагментов необработанных данных и значение политики вытеснения.
 
@@ -3290,7 +3290,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L54219):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+  document.hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
 
   <details>
@@ -3314,7 +3314,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L54514)
+- [`document.hdf5\H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L54514)
 
   H5Pget_chunk_opts() извлекает настройку параметра реберного фрагмента, хранящуюся в списке свойств создания dataset `plist_id.`.
 
@@ -3323,7 +3323,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L54514):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
+  document.hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
   ```
 
   <details>
@@ -3343,7 +3343,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L55979)
+- [`document.hdf5\H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L55979)
 
   H5Pget_external() возвращает информацию о внешнем файле. Внешний файл определяется его index `idx`, который представляет собой число от нуля до N-1, где N — значение, возвращаемое функцией H5Pget_external_count(). В array `name` копируется не более символов `name_size`. Если имя внешнего файла длиннее `name_size` с нулевым ограничителем, return value не завершается нулем (аналогично strncpy()).
 
@@ -3352,7 +3352,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L55979):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
+  document.hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
   ```
 
   <details>
@@ -3379,7 +3379,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L42492)
+- [`document.hdf5\H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L42492)
 
   ------------------------------------------------------------------------- function: H5Pget_external_count
 
@@ -3392,7 +3392,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L42492):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_external_count(input_plist_id)
+  document.hdf5\hdf5\H5Pget_external_count(input_plist_id)
   ```
 
   <a id="worked-capi_1de738d357c04e3b"></a>
@@ -3402,7 +3402,7 @@ Property list настраивает создание, доступ и пере�
 
   ```lm2
   int:
-      measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+      measured := document.hdf5\hdf5\H5Pget_external_count(plist_id)
       atLeast16 := measured >= 16
   ```
 
@@ -3425,7 +3425,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L51998)
+- [`document.hdf5\H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L51998)
 
   H5Pget_fill_time() проверяет список свойств создания dataset plist_id, чтобы определить, когда значения заполнения должны быть записаны в dataset. Допустимые значения, возвращаемые в `fill_time`, следующие:
 
@@ -3434,7 +3434,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L51998):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
+  document.hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
   ```
 
   <details>
@@ -3471,7 +3471,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50892)
+- [`document.hdf5\H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50892)
 
   value H5Pget_fill_value() возвращает значение заполнения dataset, определенное в списке свойств создания dataset `plist_id.` Значение заполнения возвращается через pointer `value` и преобразуется в datatype, указанный `type_id.`. Этот datatype может отличаться от datatype значения заполнения в списке свойств, но библиотека HDF5 должна иметь возможность конвертировать между ними datatype.
 
@@ -3480,7 +3480,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50892):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
+  document.hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
   ```
 
   <details>
@@ -3507,7 +3507,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L55936)
+- [`document.hdf5\H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L55936)
 
   H5Pget_filter1() возвращает информацию о фильтре, заданном его номером фильтра, в конвейере фильтров, указанном списком свойств, с которым он связан.
 
@@ -3516,7 +3516,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L55936):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
+  document.hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
   ```
 
   <details>
@@ -3553,7 +3553,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L55910)
+- [`document.hdf5\H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L55910)
 
   H5Pget_filter2() возвращает информацию о фильтре, указанном его номером фильтра, в конвейере фильтров, указанном в списке свойств, с которым он связан.
 
@@ -3568,7 +3568,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L55910):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
+  document.hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
   ```
 
   <details>
@@ -3602,7 +3602,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L46508)
+- [`document.hdf5\H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L46508)
 
   H5Pget_filter_by_id1() возвращает информацию о фильтре, указанную в `id`, идентификаторе фильтра.
 
@@ -3611,7 +3611,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L46508):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
+  document.hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
   ```
 
   <details>
@@ -3647,7 +3647,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L46484)
+- [`document.hdf5\H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L46484)
 
   H5Pget_filter_by_id2() возвращает информацию о фильтре, указанном в `filter_id`, идентификаторе фильтра.
 
@@ -3656,7 +3656,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L46484):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
+  document.hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
   ```
 
   <details>
@@ -3690,7 +3690,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L42384)
+- [`document.hdf5\H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L42384)
 
   1.10.0 #H5D_VIRTUAL добавлен в этот выпуск.
 
@@ -3703,7 +3703,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L42384):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_layout(input_plist_id)
+  document.hdf5\hdf5\H5Pget_layout(input_plist_id)
   ```
 
   <details>
@@ -3728,7 +3728,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L42500)
+- [`document.hdf5\H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L42500)
 
   ------------------------------------------------------------------------- function: H5Pget_nfilters
 
@@ -3741,7 +3741,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L42500):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_nfilters(input_plist_id)
+  document.hdf5\hdf5\H5Pget_nfilters(input_plist_id)
   ```
 
   <details>
@@ -3761,7 +3761,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L54046)
+- [`document.hdf5\H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L54046)
 
   H5Pget_virtual_count() получает количество сопоставлений для виртуального dataset, список свойств создания которого указан в `dcpl_id.`.
 
@@ -3770,7 +3770,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L54046):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
+  document.hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
   ```
 
   <details>
@@ -3792,7 +3792,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L55120)
+- [`document.hdf5\H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L55120)
 
   H5Pget_virtual_dsetname() принимает список свойств создания dataset для виртуального dataset, `dcpl_id`, index сопоставления, index, размер имени dataset для исходного dataset, размер и извлекает имя исходного dataset, используемого при сопоставлении.
 
@@ -3801,7 +3801,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L55120):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
+  document.hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
   ```
 
   <details>
@@ -3827,7 +3827,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L55134)
+- [`document.hdf5\H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L55134)
 
   H5Pget_virtual_filename() принимает список свойств создания dataset для виртуального dataset, `dcpl_id`, index сопоставления, index, размер имени файла для исходного dataset, размер и извлекает имя файла для исходного dataset, используемого при сопоставлении.
 
@@ -3836,7 +3836,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L55134):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
+  document.hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
   ```
 
   <details>
@@ -3862,7 +3862,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L52930)
+- [`document.hdf5\H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L52930)
 
   H5Pget_virtual_prefix() извлекает префикс, примененный к пути всех пройденных исходных файлов VDS.
 
@@ -3871,7 +3871,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L52930):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
+  document.hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
   ```
 
   <details>
@@ -3897,7 +3897,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L53390)
+- [`document.hdf5\H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L53390)
 
   H5Pget_virtual_printf_gap() возвращает максимальное количество отсутствующих файлов и/или dataset в стиле printf для определения размера неограниченного виртуального dataset `gap_size` с использованием списка свойств доступа для виртуального dataset `dapl_id.`.
 
@@ -3906,7 +3906,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L53390):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
+  document.hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
   ```
 
   <details>
@@ -3928,7 +3928,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L53676)
+- [`document.hdf5\H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L53676)
 
   H5Pget_virtual_spatial_tree() извлекает настройку flag <i>use пространственного дерева</i> для списка свойств создания dataset `dcpl_id.`. Этот параметр определяет, будет ли dataset, созданный с помощью списка свойств создания dataset `dcpl_id`, строить пространственное дерево и использовать его в попытке оптимизировать определенные операции. Значение параметра возвращается в виде boolean pointer use_tree.
 
@@ -3942,7 +3942,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L53676):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
+  document.hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
   ```
 
   <details>
@@ -3979,7 +3979,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L54786)
+- [`document.hdf5\H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L54786)
 
   H5Pget_virtual_srcspace() принимает список свойств создания dataset для виртуального dataset `dcpl_id` и index сопоставления `index` и возвращает идентификатор dataspace для выбора в исходном dataset, используемом при сопоставлении.
 
@@ -3992,7 +3992,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L54786):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
+  document.hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
   ```
 
   <details>
@@ -4019,7 +4019,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L52092)
+- [`document.hdf5\H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L52092)
 
   dapl_id
 
@@ -4028,7 +4028,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L52092):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
+  document.hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
   ```
 
   <details>
@@ -4053,7 +4053,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L54798)
+- [`document.hdf5\H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L54798)
 
   H5Pget_virtual_vspace() принимает список свойств создания dataset для виртуального dataset `dcpl_id` и index сопоставления `index` и возвращает идентификатор dataspace для выбора в виртуальном dataset, используемом при сопоставлении.
 
@@ -4066,7 +4066,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L54798):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
+  document.hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
   ```
 
   <details>
@@ -4093,7 +4093,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L46529)
+- [`document.hdf5\H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L46529)
 
   H5Pmodify_filter() изменяет указанный `filter` в конвейере фильтра. `plist_id` должен быть списком свойств создания dataset или группы.
 
@@ -4102,7 +4102,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L46529):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
+  document.hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
   ```
 
   <details>
@@ -4126,7 +4126,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L46458)
+- [`document.hdf5\H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L46458)
 
   H5Premove_filter() удаляет указанный `filter` из конвейера фильтра в списке свойств создания dataset или группы `plist_id.`.
 
@@ -4139,7 +4139,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L46458):**
 
   ```lm2
-  document\hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
+  document.hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
   ```
 
   <details>
@@ -4204,7 +4204,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L45475)
+- [`document.hdf5\H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L45475)
 
   H5Pset_alloc_time() устанавливает время выделения места для хранения необработанных данных dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Время указывается в `alloc_time` с одним из следующих значений:
 
@@ -4217,7 +4217,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L45475):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
+  document.hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
   ```
 
   <details>
@@ -4271,7 +4271,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L51508)
+- [`document.hdf5\H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L51508)
 
   H5Pset_chunk() устанавливает размер фрагментов, используемых для хранения фрагментированного dataset макета. Эта function действительна только для списков свойств создания dataset.
 
@@ -4280,7 +4280,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L51508):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
+  document.hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
   ```
 
   <details>
@@ -4317,7 +4317,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55207)
+- [`document.hdf5\H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55207)
 
   H5Pset_chunk_cache() устанавливает количество элементов, общее количество byte и значение политики вытеснения в cache фрагментов необработанных данных в списке свойств доступа к dataset. После вызова этой function значения, установленные в списке свойств, переопределят значения в списке свойств доступа к файлу.
 
@@ -4329,7 +4329,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55207):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+  document.hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
 
   <details>
@@ -4377,7 +4377,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55592)
+- [`document.hdf5\H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55592)
 
   #H5D_CHUNK_DONT_FILTER_PARTIAL_CHUNKS Если этот параметр включен, фильтры не применяются к частям частичных ребер. Если этот параметр отключен, частичные фрагменты ребер фильтруются. Включение этой опции повысит производительность при добавлении к dataset и, при использовании фильтров сжатия, предотвратит перераспределение этих фрагментов. dataset, созданные с включенной этой опцией, будут недоступны в версиях библиотеки HDF5 до выпуска 1.10. По умолчанию: `Disabled` 0 (zero) Отключает опцию; частичные фрагменты ребер будут сжаты.
 
@@ -4390,7 +4390,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55592):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
+  document.hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
   ```
 
   <details>
@@ -4423,7 +4423,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L55559)
+- [`document.hdf5\H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L55559)
 
   H5Pset_deflate() устанавливает method сжатия Deflate и уровень сжатия `level` для списка свойств создания dataset или группы, `plist_id.`.
 
@@ -4438,7 +4438,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L55559):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
+  document.hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
   ```
 
   <details>
@@ -4497,7 +4497,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L47920)
+- [`document.hdf5\H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L47920)
 
   Первый вызов H5Pset_external() устанавливает свойство внешнего storage в списке свойств, тем самым обозначая, что dataset будет храниться в одном или нескольких файлах, отличных от HDF5, внешних по отношению к файлу HDF5. Этот вызов также добавляет имя файла в качестве первого файла в списке внешних файлов. Последующие вызовы function добавляют указанный файл в качестве следующего файла в списке.
 
@@ -4510,7 +4510,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L47920):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
+  document.hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
   ```
 
   <details>
@@ -4551,7 +4551,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L45491)
+- [`document.hdf5\H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L45491)
 
   H5Pset_fill_time() устанавливает время записи значений заполнения в dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Время указывается в `fill_time` с одним из следующих значений:
 
@@ -4564,7 +4564,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L45491):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
+  document.hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
   ```
 
   <details>
@@ -4607,7 +4607,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50618)
+- [`document.hdf5\H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50618)
 
   H5Pset_fill_value() устанавливает значение заполнения для dataset в списке свойств создания dataset. `value` интерпретируется как datatype `type_id.`. Этот datatype может отличаться от datatype dataset, но библиотека HDF5 должна иметь возможность преобразовывать `value` в datatype dataset при создании dataset.
 
@@ -4620,7 +4620,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L50618):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
+  document.hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
   ```
 
   <details>
@@ -4658,7 +4658,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L46541)
+- [`document.hdf5\H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L46541)
 
   H5Pset_filter() добавляет указанный идентификатор `filter` и соответствующие свойства в конец конвейера выходного фильтра.
 
@@ -4667,7 +4667,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L46541):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
+  document.hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
   ```
 
   <details>
@@ -4835,7 +4835,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L46442)
+- [`document.hdf5\H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L46442)
 
   H5Pset_filter_callback() устанавливает пользовательскую callback фильтра `func` в списке свойств передачи dataset `plist_id.`
 
@@ -4848,7 +4848,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L46442):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
+  document.hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
   ```
 
   <details>
@@ -4880,7 +4880,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L42452)
+- [`document.hdf5\H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L42452)
 
   1.8.5 function расширена для работы со списками свойств создания групп. 1.6.3 Ошибка в вычислении контрольной суммы в системах с прямым порядком байтов исправлена ​​в этом выпуске.
 
@@ -4891,7 +4891,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L42452):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
+  document.hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
   ```
 
   <details>
@@ -4916,7 +4916,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L45507)
+- [`document.hdf5\H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L45507)
 
   H5Pset_layout() устанавливает type storage, используемого для хранения необработанных данных для dataset. Эта function действительна только для списков свойств создания dataset.
 
@@ -4929,7 +4929,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L45507):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
+  document.hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
   ```
 
   <details>
@@ -4963,7 +4963,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L46424)
+- [`document.hdf5\H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L46424)
 
   H5Pset_scaleoffset() устанавливает фильтр offset масштаба #H5Z_FILTER_SCALEOFFSET для dataset.
 
@@ -4978,7 +4978,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L46424):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
+  document.hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
   ```
 
   <details>
@@ -5066,7 +5066,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L42468)
+- [`document.hdf5\H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L42468)
 
   ------------------------------------------------------------------------- function: H5Pset_shuffle
 
@@ -5077,7 +5077,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L42468):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_shuffle(input_plist_id)
+  document.hdf5\hdf5\H5Pset_shuffle(input_plist_id)
   ```
 
   <details>
@@ -5097,7 +5097,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L56097)
+- [`document.hdf5\H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L56097)
 
   ------------------------------------------------------------------------- function: H5Pset_szip
 
@@ -5108,7 +5108,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L56097):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
+  document.hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
   ```
 
   <details>
@@ -5128,7 +5128,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L50531)
+- [`document.hdf5\H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L50531)
 
   src_file_name. dataset может еще не существовать. Имя dataset можно указать с помощью оператора `printf` в стиле C, как описано ниже. H5Pset_virtual() сопоставляет элементы виртуального dataset (VDS), описанного идентификатором виртуального dataspace `vspace_id`, с элементами исходного dataset, описанными идентификатором dataspace исходного dataset `src_space_id.`. Исходный dataset идентифицируется по имени файла, в котором он расположен, src_file_name, и имени dataset. `src_dset_name.`
 
@@ -5141,7 +5141,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L50531):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
+  document.hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
   ```
 
   <details>
@@ -5218,7 +5218,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L46838)
+- [`document.hdf5\H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L46838)
 
   H5Pset_virtual_prefix() устанавливает префикс, который будет применяться к пути любых пройденных исходных файлов VDS. Префикс добавляется к имени файла, хранящемуся в виртуальном файле VDS, заданном с помощью H5Pset_virtual().
 
@@ -5230,7 +5230,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L46838):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
+  document.hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
   ```
 
   <details>
@@ -5265,7 +5265,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L51173)
+- [`document.hdf5\H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L51173)
 
   H5Pset_virtual_printf_gap() устанавливает список свойств доступа для виртуального dataset `dapl_id`, чтобы указать библиотеке прекратить поиск сопоставленных данных, хранящихся в файлах и/или dataset с именами в стиле printf, после того, как файлы и/или dataset gap_size не найдены. Найденные исходные файлы и dataset будут определять размер неограниченного виртуального dataset с помощью сопоставлений в стиле printf.
 
@@ -5277,7 +5277,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L51173):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
+  document.hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
   ```
 
   <details>
@@ -5312,7 +5312,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L51628)
+- [`document.hdf5\H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L51628)
 
   H5Pset_virtual_spatial_tree() устанавливает flag дерева использования для списка свойств создания dataset. `dcpl_id.` dataset, созданные с помощью списка свойств создания dataset `dcpl_id`, будут строить пространственное дерево и использовать его в попытке оптимизировать операции проверки пересечений при сопоставлениях, когда для `use_tree` установлено значение true.
 
@@ -5326,7 +5326,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L51628):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
+  document.hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
   ```
 
   <details>
@@ -5363,7 +5363,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L45539)
+- [`document.hdf5\H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L45539)
 
   H5Pset_virtual_view() принимает список свойств доступа для виртуального dataset `dapl_id` и flag `view` и устанавливает представление VDS в соответствии со значением flag.
 
@@ -5375,7 +5375,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L45539):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
+  document.hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
   ```
 
   <details>
@@ -5415,7 +5415,7 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `size`, `rdcc_nslots`, `rdcc_nbytes`, `rdcc_w0`, `threshold`, `alignment`, `tconv`, `bkg` | Ёмкость cache/буфера, число хеш-слотов и политика вытеснения; threshold/alignment задают выравнивание, tconv/bkg — рабочую память преобразования типов. |
 
-- [`document\hdf5\H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L53602)
+- [`document.hdf5\H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L53602)
 
   H5Pget_alignment() извлекает текущие настройки свойств alignment из списка свойств доступа к файлу. Пороговые pointer и/или pointer `alignment` могут быть null pointer (NULL).
 
@@ -5424,7 +5424,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L53602):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
+  document.hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
   ```
 
   <details>
@@ -5444,7 +5444,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L53812)
+- [`document.hdf5\H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L53812)
 
   H5Pget_all_coll_metadata_ops() извлекает настройку чтения коллективных метаданных из списка свойств доступа `plist_id` в `is_collective.`.
 
@@ -5453,7 +5453,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L53812):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
+  document.hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
   ```
 
   <details>
@@ -5475,7 +5475,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L53987)
+- [`document.hdf5\H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L53987)
 
   H5Pget_buffer() считывает значения, ранее установленные с помощью H5Pset_buffer().
 
@@ -5484,7 +5484,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L53987):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
+  document.hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
   ```
 
   <details>
@@ -5507,7 +5507,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L53642)
+- [`document.hdf5\H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L53642)
 
   H5Pget_cache() извлекает максимально возможное количество элементов в cache фрагментов необработанных данных, максимально возможное количество byte в cache фрагментов необработанных данных и значение политики вытеснения.
 
@@ -5516,7 +5516,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L53642):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+  document.hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
 
   <details>
@@ -5544,7 +5544,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L53822)
+- [`document.hdf5\H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L53822)
 
   {Режим по умолчанию:} Независимый (\TText{0}) H5Pget_coll_metadata_write() извлекает настройки записи коллективных метаданных из свойства доступа к файлу в `is_collective.`.
 
@@ -5553,7 +5553,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L53822):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
+  document.hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
   ```
 
   <details>
@@ -5575,7 +5575,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L54468)
+- [`document.hdf5\H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L54468)
 
   H5Pget_elink_file_cache_size() извлекает количество файлов, которые могут оставаться открытыми в cache открытых файлов по внешней ссылке.
 
@@ -5584,7 +5584,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L54468):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
+  document.hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
   ```
 
   <details>
@@ -5604,7 +5604,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L53485)
+- [`document.hdf5\H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L53485)
 
   H5Pget_file_space_page_size() извлекает размер страницы файлового пространства для постраничного агрегирования в parameter `fsp_size.`.
 
@@ -5613,7 +5613,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L53485):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
+  document.hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
   ```
 
   <details>
@@ -5635,7 +5635,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L53435)
+- [`document.hdf5\H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L53435)
 
   Возвращает текущий минимальный размер (в byte) новых выделенных блоков метаданных. Этот параметр извлекается из списка свойств доступа к файлам `fapl_id.`.
 
@@ -5644,7 +5644,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L53435):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
   ```
 
   <details>
@@ -5666,7 +5666,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L54402)
+- [`document.hdf5\H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L54402)
 
   H5Pget_metadata_read_attempts() извлекает количество попыток чтения, заданное в списке свойств доступа к файлу `plist_id.`.
 
@@ -5675,7 +5675,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L54402):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
+  document.hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
   ```
 
   <details>
@@ -5735,7 +5735,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L54326)
+- [`document.hdf5\H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L54326)
 
   H5Pget_page_buffer_size() извлекает `buf_size`, максимальный размер страничного buffer в byte, `min_meta_perc`, минимальный процент метаданных и `min_raw_perc`, минимальный процент необработанных данных.
 
@@ -5744,7 +5744,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L54326):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
+  document.hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
   ```
 
   <details>
@@ -5764,7 +5764,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54094)
+- [`document.hdf5\H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54094)
 
   H5Pget_sieve_buf_size() извлекает размер, текущий максимальный размер сеточного buffer данных.
 
@@ -5773,7 +5773,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54094):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
   ```
 
   <details>
@@ -5797,7 +5797,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L51412)
+- [`document.hdf5\H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L51412)
 
   H5Pset_alignment() устанавливает свойства alignment списка свойств доступа к файлу, так что любой файловый object, размер которого больше или равен `threshold` byte, будет выровнен по address, кратному `alignment.`. address относятся к концу пользовательского блока; alignment рассчитывается путем вычитания размера пользовательского блока из абсолютного address файла, а затем корректировки address, кратного `alignment.`.
 
@@ -5810,7 +5810,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L51412):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
+  document.hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
   ```
 
   <details>
@@ -5843,7 +5843,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L51726)
+- [`document.hdf5\H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L51726)
 
   H5Pset_all_coll_metadata_ops() устанавливает режим ввода-вывода метаданных для операций чтения в списке свойств доступа `plist_id.`
 
@@ -5856,7 +5856,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L51726):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
+  document.hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
   ```
 
   <details>
@@ -5905,7 +5905,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L55053)
+- [`document.hdf5\H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L55053)
 
   Учитывая список свойств передачи dataset, H5Pset_buffer() устанавливает максимальный размер для buffer преобразования type и фонового buffer и дополнительно предоставляет pointer на buffer, выделенные приложением. Если размер buffer меньше, чем весь объем данных, передаваемых между приложением и файлом, и требуется buffer преобразования type или фоновый buffer, то будет использоваться полосовой анализ.
 
@@ -5918,7 +5918,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L55053):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
+  document.hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
   ```
 
   <details>
@@ -5955,7 +5955,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L51594)
+- [`document.hdf5\H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L51594)
 
   H5Pset_cache() устанавливает количество элементов, общее количество byte и значение политики вытеснения для всех dataset в файле в списке свойств доступа к файлу.
 
@@ -5964,7 +5964,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L51594):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+  document.hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
 
   <details>
@@ -6002,7 +6002,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L51737)
+- [`document.hdf5\H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L51737)
 
   {Режим по умолчанию:} Независимый (\TText{0}) H5Pset_coll_metadata_write() сообщает библиотеке HDF5, следует ли выполнять запись метаданных коллективно (1) или независимо (0).
 
@@ -6015,7 +6015,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L51737):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
+  document.hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
   ```
 
   <details>
@@ -6046,7 +6046,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55529)
+- [`document.hdf5\H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55529)
 
   Мотивация
 
@@ -6065,7 +6065,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55529):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
+  document.hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
   ```
 
   <details>
@@ -6110,7 +6110,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L51261)
+- [`document.hdf5\H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L51261)
 
   H5Pset_file_space_page_size() устанавливает размер страницы файлового пространства fsp_size, используемый при страничной агрегации и страничной буферизации.
 
@@ -6123,7 +6123,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L51261):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
+  document.hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
   ```
 
   <details>
@@ -6152,7 +6152,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L51204)
+- [`document.hdf5\H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L51204)
 
   H5Pset_meta_block_size() устанавливает минимальный размер (в byte) выделяемых блоков метаданных, если #H5FD_FEAT_AGGREGATE_METADATA установлен драйвером VFL.
 
@@ -6165,7 +6165,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L51204):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
   ```
 
   <details>
@@ -6201,7 +6201,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L55460)
+- [`document.hdf5\H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L55460)
 
   H5Pset_metadata_read_attempts() устанавливает количество операций чтения, которые библиотека будет предпринимать при чтении метаданных с контрольной суммой в файле HDF5, открытом с доступом SWMR. При чтении таких метаданных библиотека сравнивает контрольную сумму, вычисленную для только что прочитанных метаданных, с контрольной суммой, хранящейся в фрагменте контрольной суммы. При выполнении операций SWMR над файлом проверка контрольной суммы может завершиться неудачно, если библиотека считывает данные в неатомарной системе.
 
@@ -6219,7 +6219,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L55460):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
+  document.hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
   ```
 
   <details>
@@ -6267,7 +6267,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55333)
+- [`document.hdf5\H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55333)
 
   H5Pset_page_buffer_size() устанавливает buf_size, максимальный размер страничного buffer в byte. Значение по умолчанию равно нулю, что означает, что буферизация страниц отключена. Когда установлен ненулевой размер buffer страницы, библиотека включит буферизацию страницы, если этот размер больше или равен размеру одной страницы, если стратегия выгружаемого файлового пространства включена с использованием function H5Pset_file_space_strategy() и H5Pset_file_space_page_size().
 
@@ -6280,7 +6280,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55333):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
+  document.hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
   ```
 
   <details>
@@ -6325,7 +6325,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54829)
+- [`document.hdf5\H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54829)
 
   H5Pset_sieve_buf_size() устанавливает `size`, максимальный размер в byte buffer фильтрации данных, который используется файловыми драйверами, способными использовать просеивание данных.
 
@@ -6338,7 +6338,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54829):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
   ```
 
   <a id="worked-capi_52d495e1e8af5945"></a>
@@ -6347,7 +6347,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pset_sieve_buf_size`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
   failed :int (status < 0)
   ```
 
@@ -6394,7 +6394,7 @@ Property list настраивает создание, доступ и пере�
 | `func`, `op_data`, `udata` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `crt_order_flags`, `max_compact`, `min_dense`, `prefix`, `encoding`, `copy_options`, `crt_intmd`, `nlinks` | Порядок создания, переход между компактным/плотным хранением, кодировка имён и правила разрешения ссылок/копирования. |
 
-- [`document\hdf5\H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54445)
+- [`document.hdf5\H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54445)
 
   H5Pget_attr_creation_order() извлекает настройки для отслеживания и индексации порядка создания атрибутов object.
 
@@ -6403,7 +6403,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54445):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
+  document.hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
   ```
 
   <details>
@@ -6441,7 +6441,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54693)
+- [`document.hdf5\H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54693)
 
   H5Pget_attr_phase_change() извлекает пороговые значения для хранения атрибутов object. Эти пороговые значения определяют точку, в которой storage атрибутов меняется с компактного (т. е. хранения в заголовке object) на плотное (т. е. storage в heap и индексируется с помощью B-дерева).
 
@@ -6450,7 +6450,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54693):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
+  document.hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
 
   <details>
@@ -6477,7 +6477,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L52679)
+- [`document.hdf5\H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L52679)
 
   H5Pget_char_encoding() извлекает кодировку символов, используемую для кодирования имен ссылок или атрибутов, созданных с помощью списка свойств `plist_id.`.
 
@@ -6486,7 +6486,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L52679):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
+  document.hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
   ```
 
   <a id="worked-capi_4479170c81290d30"></a>
@@ -6495,7 +6495,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pget_char_encoding`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
   failed :int (status < 0)
   ```
 
@@ -6522,7 +6522,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L54416)
+- [`document.hdf5\H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L54416)
 
   H5Pget_copy_object() извлекает свойства, указанные в настоящий момент в списке свойств копии object `plist_id`, который будет вызываться при создании новой копии существующего object.
 
@@ -6531,7 +6531,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L54416):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
+  document.hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
   ```
 
   <details>
@@ -6555,7 +6555,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L54431)
+- [`document.hdf5\H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L54431)
 
   H5Pget_create_intermediate_group() определяет, установлен ли список свойств создания ссылок `plist_id`, позволяющий function, создающим object в группах, отличных от текущей рабочей группы, создавать промежуточные группы, которые могут отсутствовать на пути нового или перемещаемого object.
 
@@ -6564,7 +6564,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L54431):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
+  document.hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
   ```
 
   <details>
@@ -6588,7 +6588,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53659)
+- [`document.hdf5\H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53659)
 
   H5Pget_dset_no_attrs_hint() извлекает параметр подсказки <i>no dataset Attributes</i> для списка свойств создания dataset. `dcpl_id.` Этот параметр используется для информирования библиотеки о необходимости создания минимизированных заголовков object dataset, если это значение истинно. Значение параметра возвращается в виде минимизации boolean pointer.
 
@@ -6597,7 +6597,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53659):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
+  document.hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
   ```
 
   <details>
@@ -6617,7 +6617,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L52920)
+- [`document.hdf5\H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L52920)
 
   H5Pget_efile_prefix() извлекает префикс пути к файловой системе для поиска внешних файлов, связанных с dataset, использующим внешнее storage. Это будет значение, установленное с помощью H5Pset_efile_prefix() или значение по умолчанию библиотеки HDF5.
 
@@ -6627,7 +6627,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L52920):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
+  document.hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
   ```
 
   <details>
@@ -6653,7 +6653,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L54388)
+- [`document.hdf5\H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L54388)
 
   H5Pget_elink_acc_flags() извлекает flag доступа к файлу, используемый для открытия целевого файла внешней ссылки, из указанного списка свойств доступа к ссылке.
 
@@ -6662,7 +6662,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L54388):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
+  document.hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
   ```
 
   <details>
@@ -6694,7 +6694,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L52536)
+- [`document.hdf5\H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L52536)
 
   H5Pget_elink_cb() извлекает определяемую пользователем callback обхода внешней ссылки, определенную в указанном списке свойств доступа к ссылке.
 
@@ -6703,7 +6703,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L52536):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
+  document.hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
   ```
 
   <details>
@@ -6735,7 +6735,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L53060)
+- [`document.hdf5\H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L53060)
 
   H5Pget_elink_prefix() извлекает префикс, примененный к пути любых пройденных внешних ссылок.
 
@@ -6744,7 +6744,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L53060):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
+  document.hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
   ```
 
   <details>
@@ -6768,7 +6768,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L54661)
+- [`document.hdf5\H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L54661)
 
   H5Pget_est_link_info() извлекает две настройки из списка свойств создания группы `plist_id`: предполагаемое количество ссылок, которые, как ожидается, будут вставлены в группу, созданную с помощью списка свойств, и предполагаемую среднюю длину этих имен ссылок.
 
@@ -6777,7 +6777,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L54661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
+  document.hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
   ```
 
   <details>
@@ -6803,7 +6803,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54454)
+- [`document.hdf5\H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54454)
 
   H5Pget_link_creation_order() запрашивает список свойств создания группы или файла, `plist_id`, и возвращает flag, указывающий, отслеживается и/или индексируется ли порядок создания ссылок в группе.
 
@@ -6812,7 +6812,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L54454):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
+  document.hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
   ```
 
   <details>
@@ -6834,7 +6834,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54703)
+- [`document.hdf5\H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54703)
 
   H5Pget_link_phase_change() запрашивает максимальное количество записей для компактной группы и минимальное количество ссылок, необходимое перед преобразованием группы в плотную форму.
 
@@ -6843,7 +6843,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54703):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
+  document.hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
 
   <details>
@@ -6873,7 +6873,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54122)
+- [`document.hdf5\H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54122)
 
   H5Pget_nlinks() извлекает максимальное разрешенное количество программных или пользовательских обходов ссылок, `nlinks`, прежде чем библиотека предположит, что она нашла цикл, и прервет обход. Это значение извлекается из списка свойств доступа к ссылке plist_id.
 
@@ -6882,7 +6882,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54122):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
+  document.hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
   ```
 
   <details>
@@ -6904,7 +6904,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L52420)
+- [`document.hdf5\H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L52420)
 
   H5Pget_object_flush_cb() получает определяемую пользователем callback, которая установлена в списке свойств доступа к файлу fapl_id и хранится в parameter `func.`. callback вызывается всякий раз, когда в файле происходит очистка object. Эта процедура также получает пользовательские входные данные, которые передаются в callback в parameter udata.
 
@@ -6913,7 +6913,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L52420):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
+  document.hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
   ```
 
   <details>
@@ -6939,7 +6939,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55505)
+- [`document.hdf5\H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55505)
 
   H5Pset_attr_creation_order() устанавливает flag для отслеживания и индексации порядка создания атрибутов object.
 
@@ -6952,7 +6952,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55505):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
+  document.hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
   ```
 
   <details>
@@ -6999,7 +6999,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56050)
+- [`document.hdf5\H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56050)
 
   H5Pset_attr_phase_change() устанавливает пороговые значения для хранения атрибутов object. Эти пороговые значения определяют точку, в которой storage атрибутов меняется с компактного (т. е. хранения в заголовке object) на плотное (т. е. storage в heap и индексируется с помощью B-дерева).
 
@@ -7012,7 +7012,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56050):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
+  document.hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
 
   <details>
@@ -7046,7 +7046,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L46249)
+- [`document.hdf5\H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L46249)
 
   H5Pset_char_encoding() устанавливает кодировку символов, используемую для имен ссылок (которые предоставляют имена, по которым ссылаются object) или атрибутов, созданных с помощью списка свойств plist_id.
 
@@ -7059,7 +7059,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L46249):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
+  document.hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
   ```
 
   <details>
@@ -7093,7 +7093,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L55475)
+- [`document.hdf5\H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L55475)
 
   H5Pset_copy_object() устанавливает свойства в списке свойств копии object. `plist_id.` При копировании существующего object этот список свойств будет определять способ создания новой копии.
 
@@ -7106,7 +7106,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L55475):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
+  document.hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
   ```
 
   <details>
@@ -7181,7 +7181,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55490)
+- [`document.hdf5\H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55490)
 
   H5Pset_create_intermediate_group()
 
@@ -7194,7 +7194,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55490):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
+  document.hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
   ```
 
   <details>
@@ -7222,7 +7222,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51612)
+- [`document.hdf5\H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51612)
 
   H5Pset_dset_no_attrs_hint() устанавливает настройку подсказки об отсутствии атрибутов dataset для списка свойств создания dataset. `dcpl_id.` Заголовки object, созданные с помощью списка свойств создания dataset dcpl_id, будут минимизированы, если для boolean flag `minimize` установлено значение true. Установив для `minimize` значение true, библиотека ожидает, что в dataset не будут добавлены никакие атрибуты. Атрибуты можно добавлять, но они добавляются с сообщением продолжения, что может снизить производительность.
 
@@ -7236,7 +7236,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51612):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
+  document.hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
   ```
 
   <details>
@@ -7265,7 +7265,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L46828)
+- [`document.hdf5\H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L46828)
 
   H5Pset_efile_prefix() устанавливает префикс, используемый для поиска файлов необработанных данных для dataset, использующего внешнее storage. Этот префикс может указывать либо абсолютный, либо относительный путь к внешним файлам.
 
@@ -7277,7 +7277,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L46828):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
+  document.hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
   ```
 
   <details>
@@ -7326,7 +7326,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L55426)
+- [`document.hdf5\H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L55426)
 
   H5Pset_elink_acc_flags() указывает flag доступа к файлу, который будет использоваться для открытия целевого файла по внешней ссылке. Это обеспечивает доступ read-only к файлам, доступ к которым осуществляется по внешней ссылке в файле, открытом с доступом для записи, или наоборот.
 
@@ -7339,7 +7339,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L55426):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
+  document.hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
   ```
 
   <details>
@@ -7379,7 +7379,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L45927)
+- [`document.hdf5\H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L45927)
 
   H5Pset_elink_cb() устанавливает пользовательскую callback обхода внешней ссылки в списке свойств доступа к ссылке. `lapl_id.` callback `func` должна соответствовать прототипу, указанному в #H5L_elink_traverse_t.
 
@@ -7392,7 +7392,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L45927):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
+  document.hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
   ```
 
   <details>
@@ -7444,7 +7444,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L47154)
+- [`document.hdf5\H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L47154)
 
   H5Pset_elink_prefix() устанавливает префикс, который будет применяться к пути любых пройденных внешних ссылок. Префикс добавляется к имени файла, хранящемуся во внешней ссылке.
 
@@ -7457,7 +7457,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L47154):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
+  document.hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
   ```
 
   <details>
@@ -7484,7 +7484,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L56017)
+- [`document.hdf5\H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L56017)
 
   H5Pset_est_link_info() вставляет два параметра в список свойств создания группы plist_id: предполагаемое количество ссылок, которые, как ожидается, будут вставлены в группу, созданную с помощью списка свойств, и предполагаемую среднюю длину этих имен ссылок.
 
@@ -7497,7 +7497,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L56017):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
+  document.hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
   ```
 
   <details>
@@ -7538,7 +7538,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55515)
+- [`document.hdf5\H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55515)
 
   H5Pset_link_creation_order() устанавливает flag для отслеживания и индексации ссылок в порядке создания в группах, созданных с помощью списка свойств создания группы (или файла) `plist_id.`
 
@@ -7551,7 +7551,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55515):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
+  document.hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
   ```
 
   <details>
@@ -7601,7 +7601,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56061)
+- [`document.hdf5\H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56061)
 
   H5Pset_link_phase_change() устанавливает максимальное количество записей для компактной группы и минимальное количество ссылок, которое можно разрешить перед преобразованием плотной группы обратно в компактный format.
 
@@ -7614,7 +7614,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56061):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
+  document.hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
 
   <details>
@@ -7647,7 +7647,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54845)
+- [`document.hdf5\H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54845)
 
   H5Pset_nlinks() устанавливает максимальное разрешенное количество программных или пользовательских обходов ссылок, `nlinks`, прежде чем библиотека предположит, что она нашла цикл, и прервет обход. Это значение установлено в списке свойств доступа по ссылке `plist_id.`.
 
@@ -7660,7 +7660,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54845):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
+  document.hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
   ```
 
   <details>
@@ -7691,7 +7691,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L45770)
+- [`document.hdf5\H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L45770)
 
   {функция} \op_data_in{udata}
 
@@ -7710,7 +7710,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L45770):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
+  document.hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
   ```
 
   <details>
@@ -7754,7 +7754,7 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `strategy`, `threshold`, `page_size`, `persist`, `offset`, `degree`, `low`, `high` | Стратегия свободного места, размеры страниц/адресов и границы версий формата; флаги file locking задают поведение блокировок файла. |
 
-- [`document\hdf5\H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L53328)
+- [`document.hdf5\H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L53328)
 
   H5Pget_btree_ratios() возвращает коэффициенты разделения B-дерева для списка свойств передачи dataset.
 
@@ -7763,7 +7763,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L53328):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
+  document.hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
   ```
 
   <details>
@@ -7785,7 +7785,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L53940)
+- [`document.hdf5\H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L53940)
 
   H5Pget_core_write_tracking() извлекает информацию о функции отслеживания записи, используемой ядром VFD.
 
@@ -7794,7 +7794,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L53940):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
+  document.hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
   ```
 
   <details>
@@ -7822,7 +7822,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L53421)
+- [`document.hdf5\H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L53421)
 
   H5Pget_family_offset() извлекает значение offset из списка свойств доступа к файлу `fapl_id`, чтобы пользовательское приложение могло получить file handle для низкоуровневого доступа к определенному member семейства файлов. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(), см. `VFLTN`).
 
@@ -7831,7 +7831,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L53421):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
+  document.hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
   ```
 
   <details>
@@ -7851,7 +7851,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L52386)
+- [`document.hdf5\H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L52386)
 
   H5Pget_fclose_degree() возвращает текущую настройку свойства степени закрытия файла `degree` в списке свойств доступа к файлу `fapl_id.` Значение `degree` определяет, насколько агрессивно H5Fclose() обрабатывает object внутри файла, которые остаются открытыми, когда H5Fclose() вызывается для закрытия этого файла.
 
@@ -7860,7 +7860,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L52386):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
+  document.hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
   ```
 
   <details>
@@ -7880,7 +7880,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L54011)
+- [`document.hdf5\H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L54011)
 
   NULL, \TText{*buf_ptr_ptr} будет содержать pointer на копию исходного изображения, предоставленного при последнем вызове H5Pset_file_image() для предоставленного `fapl_id.`. Если исходное изображение не было установлено, \TText{*buf_ptr_ptr} будет `NULL.` H5Pget_file_image()  позволяет приложению получить копия образа файла, предназначенная для VFD для использования в качестве исходного содержимого файла.
 
@@ -7889,7 +7889,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L54011):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
+  document.hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
   ```
 
   <details>
@@ -7918,7 +7918,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52149)
+- [`document.hdf5\H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52149)
 
   H5Pget_file_image_callbacks() извлекает набор подпрограмм callback для работы с изображениями файлов, открытыми со списком свойств доступа к файлам fapl_id.
 
@@ -7927,7 +7927,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52149):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
+  document.hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
   ```
 
   <details>
@@ -7956,7 +7956,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L53907)
+- [`document.hdf5\H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L53907)
 
   H5Pget_file_locking() извлекает значения свойств блокировки файлов для списка свойств доступа к файлам, указанного `fapl_id.`.
 
@@ -7965,7 +7965,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L53907):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
+  document.hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
   ```
 
   <details>
@@ -7985,7 +7985,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L52402)
+- [`document.hdf5\H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L52402)
 
   Сопоставляется с function H5Pget_file_space_strategy().
 
@@ -7994,7 +7994,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L52402):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
+  document.hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
   ```
 
   <details>
@@ -8016,7 +8016,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L52439)
+- [`document.hdf5\H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L52439)
 
   H5Pget_file_space_strategy() извлекает стратегию управления файловым пространством, состояние постоянного свободного пространства и пороговое значение в parameter `strategy`, `persist`  и порог соответственно.
 
@@ -8025,7 +8025,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L52439):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
+  document.hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
   ```
 
   <details>
@@ -8051,7 +8051,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L54482)
+- [`document.hdf5\H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L54482)
 
   H5Pget_istore_k() запрашивает 1/2 rank индексированного B-дерева storage.
 
@@ -8060,7 +8060,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L54482):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
+  document.hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
   ```
 
   <details>
@@ -8087,7 +8087,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L52487)
+- [`document.hdf5\H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L52487)
 
   H5Pget_libver_bounds() извлекает нижнюю и верхнюю границы версий выпуска библиотеки HDF5, которые косвенно определяют версии format object, используемые при создании object в файле.
 
@@ -8096,7 +8096,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L52487):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
+  document.hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
   ```
 
   <details>
@@ -8123,7 +8123,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54137)
+- [`document.hdf5\H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54137)
 
   H5Pget_local_heap_size_hint() запрашивает список свойств создания группы, `plist_id`, на предмет ожидаемого размера локальной heap, \p size_hint, для групп исходного стиля, т. е. для групп стиля, использовавшегося до версии HDF5 1.8.0. . См. H5Pset_local_heap_size_hint() для дальнейшего обсуждения.
 
@@ -8132,7 +8132,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54137):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
+  document.hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
   ```
 
   <details>
@@ -8152,7 +8152,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L52236)
+- [`document.hdf5\H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L52236)
 
   H5Pget_multi_type() извлекает type настройки данных из списка свойств доступа к файлу или передачи данных. `fapl_id.` Это позволяет пользовательскому приложению указывать type данных, к которым приложение желает получить доступ, чтобы приложение могло получить file handle для низкоуровневого доступа к конкретному member набора файлов MULTI, в которых хранится этот type данных. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); дополнительную информацию см. в документации по виртуальному файловому уровню.
 
@@ -8161,7 +8161,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L52236):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
+  document.hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
   ```
 
   <details>
@@ -8185,7 +8185,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L54623)
+- [`document.hdf5\H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L54623)
 
   H5Pget_relax_file_integrity_checks() извлекает значение ослабленной проверки целостности файла в `flags` для списка свойств доступа к файлу, указанного в `plist_id.`.
 
@@ -8194,7 +8194,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L54623):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
+  document.hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
   ```
 
   <details>
@@ -8214,7 +8214,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L55954)
+- [`document.hdf5\H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L55954)
 
   H5Pget_shared_mesg_index() извлекает type сообщения и настройки минимального размера сообщения из списка свойств создания файла `plist_id` для index сообщения заголовка общего object, указанного `index_num.`.
 
@@ -8223,7 +8223,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L55954):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
+  document.hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
   ```
 
   <details>
@@ -8250,7 +8250,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L54497)
+- [`document.hdf5\H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L54497)
 
   H5Pget_shared_mesg_nindexes() извлекает количество index сообщений заголовка общего object в указанном списке свойств создания файла `plist_id.`
 
@@ -8259,7 +8259,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L54497):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
+  document.hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
   ```
 
   <details>
@@ -8281,7 +8281,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54721)
+- [`document.hdf5\H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54721)
 
   H5Pget_shared_mesg_phase_change() извлекает пороговые значения для хранения index сообщений заголовка общего object в файле. Эти пороговые значения фазового изменения определяют точку, в которой механизм хранения index переходит от более компактного format списка к более ориентированному на производительность format B-дерева и наоборот.
 
@@ -8290,7 +8290,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L54721):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
+  document.hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
   ```
 
   <details>
@@ -8316,7 +8316,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L54201)
+- [`document.hdf5\H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L54201)
 
   H5Pget_sizes() извлекает размер offset и длин, используемых в файле HDF5. Эта function действительна только для списков свойств создания файлов.
 
@@ -8325,7 +8325,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L54201):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
+  document.hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
   ```
 
   <details>
@@ -8345,7 +8345,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L53443)
+- [`document.hdf5\H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L53443)
 
   H5Pget_small_data_block_size() извлекает текущие настройки размера небольшого блока данных.
 
@@ -8354,7 +8354,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L53443):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
   ```
 
   <a id="worked-capi_7fe56921787dc521"></a>
@@ -8363,7 +8363,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pget_small_data_block_size`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
   failed :int (status < 0)
   ```
 
@@ -8388,7 +8388,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L54677)
+- [`document.hdf5\H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L54677)
 
   H5Pget_sym_k() извлекает размер B-дерева таблицы символов 1/2 rank и конечного узла таблицы символов 1/2 size.
 
@@ -8397,7 +8397,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L54677):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
+  document.hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
   ```
 
   <details>
@@ -8425,7 +8425,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L53498)
+- [`document.hdf5\H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L53498)
 
   H5Pget_userblock() извлекает размер пользовательского блока в списке свойств создания файла.
 
@@ -8434,7 +8434,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L53498):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
+  document.hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
   ```
 
   <details>
@@ -8454,7 +8454,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L50415)
+- [`document.hdf5\H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L50415)
 
   H5Pset_btree_ratios() устанавливает коэффициенты разделения B-дерева для списка свойств передачи dataset. Коэффициенты разделения определяют, какой процент детей попадает в первый узел, когда узел разделяется.
 
@@ -8467,7 +8467,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L50415):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
+  document.hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
   ```
 
   <details>
@@ -8498,7 +8498,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L51840)
+- [`document.hdf5\H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L51840)
 
   Когда файл создается или открывается для записи с помощью основного драйвера виртуального файла (VFD) с включенной опцией резервного хранилища, основной драйвер можно настроить на отслеживание изменений в файле и запись только измененных byte.
 
@@ -8511,7 +8511,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L51840):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
+  document.hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
   ```
 
   <details>
@@ -8557,7 +8557,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L51189)
+- [`document.hdf5\H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L51189)
 
   H5Pset_family_offset() устанавливает свойство offset в списке свойств доступа к файлу `fapl_id`, чтобы пользовательское приложение могло получить file handle для низкоуровневого доступа к определенному member семейства файлов. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); см. `VFLTN`).
 
@@ -8571,7 +8571,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L51189):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
+  document.hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
   ```
 
   <details>
@@ -8601,7 +8601,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L45735)
+- [`document.hdf5\H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L45735)
 
   H5Pset_fclose_degree() устанавливает степень свойства степени закрытия файла в списке свойств доступа к файлу `fapl_id.`
 
@@ -8614,7 +8614,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L45735):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
+  document.hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
   ```
 
   <details>
@@ -8673,7 +8673,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L52840)
+- [`document.hdf5\H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L52840)
 
   H5Pset_file_image() позволяет приложению предоставить образ файла, который будет использоваться в качестве исходного содержимого файла. Вызов H5Pset_file_image() создает копию buffer, указанного в buf_ptr, размером `buf_len.`.
 
@@ -8686,7 +8686,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L52840):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
+  document.hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
   ```
 
   <details>
@@ -8731,7 +8731,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52161)
+- [`document.hdf5\H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52161)
 
   H5Pset_file_image_callbacks() устанавливает callback для работы с изображениями файлов в memory.
 
@@ -8746,7 +8746,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52161):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
+  document.hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
   ```
 
   <details>
@@ -8850,7 +8850,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L51820)
+- [`document.hdf5\H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L51820)
 
   H5Pset_file_locking() переопределяет настройку flag блокировки файла по умолчанию, которая была установлена при настройке библиотеки.
 
@@ -8863,7 +8863,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L51820):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
+  document.hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
   ```
 
   <details>
@@ -8898,7 +8898,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L45753)
+- [`document.hdf5\H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L45753)
 
   Сопоставляется с function H5Pset_file_space_strategy().
 
@@ -8911,7 +8911,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L45753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
+  document.hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
   ```
 
   <details>
@@ -8938,7 +8938,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L45791)
+- [`document.hdf5\H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L45791)
 
   H5Pset_file_space_strategy() устанавливает стратегию обработки файлового пространства, определяет наличие или отсутствие свободного пространства (`persist`) и устанавливает размер раздела свободного пространства `threshold` в списке свойств создания файла `plist_id.`.
 
@@ -8951,7 +8951,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L45791):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
+  document.hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
   ```
 
   <details>
@@ -8985,7 +8985,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55544)
+- [`document.hdf5\H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55544)
 
   H5Pset_istore_k() устанавливает размер parameter, используемого для управления B-деревьями для индексации фрагментированных dataset. Эта function действительна только для списков свойств создания файлов.
 
@@ -8998,7 +8998,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55544):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
+  document.hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
   ```
 
   <details>
@@ -9029,7 +9029,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45824)
+- [`document.hdf5\H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45824)
 
   H5Pset_libver_bounds() управляет диапазоном версий библиотеки, которые будут использоваться при создании object в файле. Версии format object определяются косвенно из версий выпуска библиотеки, указанных в вызове.
 
@@ -9042,7 +9042,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45824):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
+  document.hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
   ```
 
   <details>
@@ -9235,7 +9235,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54862)
+- [`document.hdf5\H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54862)
 
   H5Pset_local_heap_size_hint() используется с группами HDF5 оригинального стиля (см. «Мотивация» ниже) для указания ожидаемого максимального размера локальной heap size_hint для групп, созданных с помощью списка свойств создания группы `plist_id.`. Библиотека HDF5 затем использует \p size_hint для выделения непрерывное локальное пространство heap в файле для каждой группы, созданной с помощью `plist_id.`
 
@@ -9255,7 +9255,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54862):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
+  document.hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
   ```
 
   <details>
@@ -9297,7 +9297,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L45669)
+- [`document.hdf5\H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L45669)
 
   H5Pset_multi_type() устанавливает свойство \Emph{type данных} в списке свойств доступа к файлам. `fapl_id.` Этот параметр позволяет пользовательскому приложению указать type данных, к которым приложение желает получить доступ, чтобы приложение могло получить file handle для низкоуровневого доступа к конкретному member набора файлов \TText{MULTI}, в которых хранится этот type данных. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); см. `VFLTN`.
 
@@ -9311,7 +9311,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L45669):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
+  document.hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
   ```
 
   <details>
@@ -9361,7 +9361,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55675)
+- [`document.hdf5\H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55675)
 
   #H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS подавляет проверки целостности для обнаружения необычно высоких значений количества неиспользуемых bit в class числовых datatype (H5T_INTEGER, H5T_FLOAT,  и H5T_BITFIELD).
 
@@ -9374,7 +9374,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55675):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
+  document.hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
   ```
 
   <details>
@@ -9409,7 +9409,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56115)
+- [`document.hdf5\H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56115)
 
   H5Pset_shared_mesg_index() используется для настройки указанного index сообщения заголовка общего object, установки type сообщений, которые могут храниться в index, и минимального размера каждого сообщения.
 
@@ -9422,7 +9422,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56115):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
+  document.hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
   ```
 
   <details>
@@ -9492,7 +9492,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55575)
+- [`document.hdf5\H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55575)
 
   H5Pset_shared_mesg_nindexes() устанавливает количество index сообщений заголовка общего object в указанном списке свойств создания файла.
 
@@ -9505,7 +9505,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55575):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
+  document.hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
   ```
 
   <details>
@@ -9539,7 +9539,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56080)
+- [`document.hdf5\H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56080)
 
   H5Pset_shared_mesg_phase_change() устанавливает пороговые значения для хранения index сообщений заголовка общего object в файле. Эти пороговые значения фазового изменения определяют точку, в которой механизм хранения index переходит от более компактного format списка к более ориентированному на производительность format B-дерева и наоборот.
 
@@ -9552,7 +9552,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56080):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
+  document.hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
   ```
 
   <details>
@@ -9586,7 +9586,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L55171)
+- [`document.hdf5\H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L55171)
 
   H5Pset_sizes() устанавливает размер offset и длины в byte, используемых для адресации object в файле HDF5. Эта function действительна только для списков свойств создания файлов. При передаче значения 0 для одного из parameter сохраняется текущее значение. Значение по умолчанию для обоих значений такое же, как sizeof(hsize_t) в библиотеке (обычно 8 byte). В настоящее время допустимыми значениями являются 2, 4, 8  и 16.
 
@@ -9599,7 +9599,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L55171):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
+  document.hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
   ```
 
   <details>
@@ -9624,7 +9624,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L51215)
+- [`document.hdf5\H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L51215)
 
   H5Pset_small_data_block_size() резервирует блоки по byte `size` для непрерывного хранения части необработанных данных dataset \Emph{small}. Затем библиотека HDF5 записывает необработанные данные из небольших dataset в это зарезервированное пространство, тем самым уменьшая ненужные разрывы внутри блоков метаданных и улучшая производительность ввода-вывода.
 
@@ -9637,7 +9637,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L51215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
   ```
 
   <details>
@@ -9674,7 +9674,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L56032)
+- [`document.hdf5\H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L56032)
 
   H5Pset_sym_k() устанавливает размер parameter, используемых для управления узлами таблицы символов.
 
@@ -9687,7 +9687,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L56032):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
+  document.hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
   ```
 
   <details>
@@ -9727,7 +9727,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L51276)
+- [`document.hdf5\H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L51276)
 
   H5Pset_userblock() устанавливает размер пользовательского блока списка свойств создания файла. Размер пользовательского блока по умолчанию — 0; ему может быть присвоена любая степень 2, равная 512 или выше (512, 1024, 2048, etc.).
 
@@ -9740,7 +9740,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L51276):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
+  document.hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
   ```
 
   <details>
@@ -9774,7 +9774,7 @@ Property list настраивает создание, доступ и пере�
 | `func`, `udata` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `expression`, `boundary`, `alloc_func`, `alloc_info`, `free_func`, `free_info`, `selection_io_mode`, `dims` | Выражение преобразования данных, граница вызова append-callback и аллокаторы variable-length данных с их состоянием; selection_io_mode выбирает способ I/O выборки. |
 
-- [`document\hdf5\H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L54531)
+- [`document.hdf5\H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L54531)
 
   Мотивация: Пользователь может запросить выполнение выбора ввода-вывода через список свойств передачи данных (DXPL). Это можно использовать для включения коллективного ввода-вывода с преобразованием type или для пользовательских VFD, которые поддерживают векторный или выборочный ввод-вывод. Однако существуют условия, при которых HDF5 может отказаться от выбора или векторного ввода-вывода и вместо этого выполнить устаревший (скалярный) ввод-вывод. Эта function позволяет пользователю определить, какой type или type ввода-вывода были фактически выполнены.
 
@@ -9783,7 +9783,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L54531):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
+  document.hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
   ```
 
   <details>
@@ -9818,7 +9818,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55817)
+- [`document.hdf5\H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55817)
 
   H5Pget_append_flush() получает следующую информацию из списка свойств доступа к dataset, `dapl_id.`.
 
@@ -9827,7 +9827,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55817):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
+  document.hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
   ```
 
   <details>
@@ -9851,7 +9851,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L53044)
+- [`document.hdf5\H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L53044)
 
   H5Pget_data_transform() извлекает выражение преобразования данных, ранее установленное в списке свойств передачи dataset `plist_id` с помощью H5Pset_data_transform().
 
@@ -9860,7 +9860,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L53044):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
+  document.hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
   ```
 
   <details>
@@ -9888,7 +9888,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L42398)
+- [`document.hdf5\H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L42398)
 
   H5Pget_edc_check() запрашивает список свойств передачи dataset `plist`, чтобы определить, включено ли обнаружение ошибок для операций чтения данных.
 
@@ -9901,7 +9901,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L42398):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_edc_check(input_plist_id)
+  document.hdf5\hdf5\H5Pget_edc_check(input_plist_id)
   ```
 
   <details>
@@ -9926,7 +9926,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54086)
+- [`document.hdf5\H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54086)
 
   H5Pget_hyper_vector_size() извлекает количество векторов ввода-вывода, которые необходимо накопить в memory перед их передачей на нижние уровни библиотеки HDF5 для чтения или записи фактических данных.
 
@@ -9935,7 +9935,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54086):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
+  document.hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
   ```
 
   <details>
@@ -9957,7 +9957,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L53797)
+- [`document.hdf5\H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L53797)
 
   H5Pget_io_threads() получает свойство "I/O threads enabled" из списка свойств передачи dataset. `plist_id.` Это свойство определяет, разрешено ли библиотеке использовать внутреннюю многопоточность для ускорения ввода-вывода. Значение по умолчанию для io_threads_enabled — true. Однако внутренняя многопоточность должна быть включена с помощью H5TSset_internal_threads(), прежде чем библиотека сможет использовать thread для ускорения ввода-вывода.
 
@@ -9966,7 +9966,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L53797):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
+  document.hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
   ```
 
   <details>
@@ -9988,7 +9988,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L53837)
+- [`document.hdf5\H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L53837)
 
   H5Pget_modify_write_buf() получает свойство "modify write buffer" из списка свойств передачи dataset `plist_id.`. Это свойство определяет, разрешено ли библиотеке изменять содержимое buffer записи, передаваемых в программы HDF5 API , которым передается plist_id. Значение по умолчанию для modify_write_buf — false.
 
@@ -9997,7 +9997,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L53837):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
+  document.hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
   ```
 
   <details>
@@ -10017,7 +10017,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L54548)
+- [`document.hdf5\H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L54548)
 
   Мотивация: пользователь может запросить выполнение выбора ввода-вывода через список свойств передачи данных (DXPL). Это можно использовать для включения коллективного ввода-вывода с преобразованием type или для пользовательских VFD, которые поддерживают векторный или выборочный ввод-вывод. Однако существуют условия, при которых HDF5 может отказаться от выбора или векторного ввода-вывода и вместо этого выполнить устаревший (скалярный) ввод-вывод.
 
@@ -10026,7 +10026,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L54548):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
+  document.hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
   ```
 
   <details>
@@ -10064,7 +10064,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L42508)
+- [`document.hdf5\H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L42508)
 
   H5Pget_preserve() проверяет состояние списка свойств передачи dataset.
 
@@ -10079,7 +10079,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L42508):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_preserve(input_plist_id)
+  document.hdf5\hdf5\H5Pget_preserve(input_plist_id)
   ```
 
   <details>
@@ -10107,7 +10107,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L52063)
+- [`document.hdf5\H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L52063)
 
   H5Pget_selection_io() запрашивает выбранный режим ввода-вывода, установленный в списке свойств передачи dataset `plist_id.`
 
@@ -10116,7 +10116,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L52063):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
+  document.hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
   ```
 
   <details>
@@ -10141,7 +10141,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L52664)
+- [`document.hdf5\H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L52664)
 
   H5Pget_type_conv_cb() получает пользовательскую callback преобразования datatype `op` в списке свойств передачи dataset dxpl_id.
 
@@ -10150,7 +10150,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L52664):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
+  document.hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
   ```
 
   <details>
@@ -10176,7 +10176,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L52559)
+- [`document.hdf5\H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L52559)
 
   H5Pget_vlen_mem_manager() — это function-компаньон H5Pset_vlen_mem_manager(), возвращающая parameter, установленные этой function.
 
@@ -10185,7 +10185,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L52559):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
+  document.hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
   ```
 
   <details>
@@ -10205,7 +10205,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55797)
+- [`document.hdf5\H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55797)
 
   H5Pset_append_flush() устанавливает следующие два действия для dataset, связанного со списком свойств доступа к dataset `dapl_id`:
 
@@ -10214,7 +10214,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L55797):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
+  document.hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
   ```
 
   <details>
@@ -10260,7 +10260,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L47093)
+- [`document.hdf5\H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L47093)
 
   H5Pset_data_transform() устанавливает преобразование данных, которое будет использоваться для чтения и записи данных. Эта function работает со списком свойств передачи dataset `plist_id.`.
 
@@ -10273,7 +10273,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L47093):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
+  document.hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
   ```
 
   <details>
@@ -10303,7 +10303,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L46407)
+- [`document.hdf5\H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L46407)
 
   H5Pset_edc_check() устанавливает список свойств передачи dataset `plist`, чтобы включить или отключить обнаружение ошибок при чтении данных.
 
@@ -10316,7 +10316,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L46407):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
+  document.hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
   ```
 
   <details>
@@ -10352,7 +10352,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54878)
+- [`document.hdf5\H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54878)
 
   H5Pset_hyper_vector_size() устанавливает количество векторов ввода-вывода, которые должны накапливаться в memory перед их передачей на нижние уровни библиотеки HDF5 для чтения или записи фактических данных.
 
@@ -10365,7 +10365,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54878):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
+  document.hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
   ```
 
   <a id="worked-capi_cef8a020540d0c95"></a>
@@ -10374,7 +10374,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pset_hyper_vector_size`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
   failed :int (status < 0)
   ```
 
@@ -10411,7 +10411,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L51710)
+- [`document.hdf5\H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L51710)
 
   H5Pset_io_threads() устанавливает, разрешено ли библиотеке использовать внутреннюю многопоточность для ускорения ввода-вывода. По умолчанию для этого параметра установлено значение true. Однако внутренняя многопоточность должна быть включена с помощью H5TSset_internal_threads(), прежде чем библиотека сможет использовать thread для ускорения ввода-вывода. H5Pset_io_threads() можно использовать для отключения этого ускорения для конкретной операции, даже если внутренняя обработка thread включена глобально.
 
@@ -10425,7 +10425,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L51710):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
+  document.hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
   ```
 
   <details>
@@ -10452,7 +10452,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L51753)
+- [`document.hdf5\H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L51753)
 
   H5Pset_modify_write_buf() устанавливает, разрешено ли библиотеке изменять содержимое buffer записи, передаваемых в HDF5 API , которым передается список свойств передачи dataset `plist_id.`. Значение по умолчанию для modify_write_buf — false.
 
@@ -10466,7 +10466,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L51753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
+  document.hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
   ```
 
   <details>
@@ -10495,7 +10495,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L51767)
+- [`document.hdf5\H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L51767)
 
   H5Pset_preserve() устанавливает статус списка свойств передачи dataset на 1 или `0.`.
 
@@ -10508,7 +10508,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L51767):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
+  document.hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
   ```
 
   <details>
@@ -10539,7 +10539,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L45523)
+- [`document.hdf5\H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L45523)
 
   H5Pset_selection_io() устанавливает выбранный режим ввода-вывода selection_io_mode в списке свойств передачи dataset `plist_id.`
 
@@ -10553,7 +10553,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L45523):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
+  document.hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
   ```
 
   <details>
@@ -10591,7 +10591,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L46233)
+- [`document.hdf5\H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L46233)
 
   H5Pset_type_conv_cb() устанавливает определяемую пользователем callback преобразования datatype `op` в списке свойств передачи dataset \p dxpl_id
 
@@ -10604,7 +10604,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L46233):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
+  document.hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
   ```
 
   <details>
@@ -10636,7 +10636,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L45951)
+- [`document.hdf5\H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L45951)
 
   H5Pset_vlen_mem_manager() устанавливает диспетчер memory для выделения datatype переменной длины в H5Dread() и освобождает в H5Dvlen_reclaim().
 
@@ -10649,7 +10649,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L45951):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
+  document.hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
   ```
 
   <details>
@@ -10694,7 +10694,7 @@ Property list настраивает создание, доступ и пере�
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `vol_id`, `vol_info`, `new_vol_id`, `new_vol_info`, `cap_flags`, `path` | VOL-коннектор и его настройки; path задаёт путь поиска уже именованного типа, cap_flags получает доступные возможности. |
 
-- [`document\hdf5\H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L47139)
+- [`document.hdf5\H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L47139)
 
   H5Padd_merge_committed_dtype_path() добавляет путь `path`, который указывает на зафиксированный datatype, в текущий список предлагаемых путей, хранящихся в списке свойств копирования object plist_id. Поиск, описанный в следующем абзаце, эффективен только в том случае, если #H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG включен в списке свойств копирования object с помощью H5Pset_copy_object().
 
@@ -10707,7 +10707,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L47139):**
 
   ```lm2
-  document\hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
+  document.hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
   ```
 
   <details>
@@ -10781,7 +10781,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L42443)
+- [`document.hdf5\H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L42443)
 
   H5Pfree_merge_committed_dtype_paths() очищает предложенные пути, хранящиеся в списке свойств копирования object. `plist_id.` Это предложенные пути, ранее установленные с помощью H5Padd_merge_committed_dtype_path().
 
@@ -10794,7 +10794,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L42443):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
+  document.hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
   ```
 
   <details>
@@ -10848,7 +10848,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L52629)
+- [`document.hdf5\H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L52629)
 
   H5Pget_mcdt_search_cb() извлекает определяемую пользователем callback и пользовательские данные, которые установлены с помощью H5Pset_mcdt_search_cb() в списке свойств копирования object plist_id.
 
@@ -10857,7 +10857,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L52629):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
+  document.hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
   ```
 
   <details>
@@ -10891,7 +10891,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54609)
+- [`document.hdf5\H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54609)
 
   H5Pget_vol_cap_flags() запрашивает текущую информацию о соединителе VOL для FAPL, чтобы получить flag возможностей для stack соединителей VOL, которые будут использоваться в операции открытия или создания файла, использующей этот FAPL.
 
@@ -10905,7 +10905,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54609):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
+  document.hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
   ```
 
   <details>
@@ -10941,7 +10941,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L53373)
+- [`document.hdf5\H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L53373)
 
   H5Pget_vol_id() возвращает идентификатор соединителя VOL `vol_id` для списка свойств доступа к файлу `plist_id.`. Этот идентификатор следует закрыть с помощью H5VLclose().
 
@@ -10950,7 +10950,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L53373):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
+  document.hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
   ```
 
   <a id="worked-capi_ca5e3244b7a679da"></a>
@@ -10959,7 +10959,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pget_vol_id`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
   failed :int (status < 0)
   ```
 
@@ -10982,7 +10982,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L53955)
+- [`document.hdf5\H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L53955)
 
   H5Pget_vol_info() возвращает копию информации VOL `vol_info` для соединителя, указанного в списке свойств доступа к файлу plist_id.
 
@@ -10991,7 +10991,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L53955):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
+  document.hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
   ```
 
   <details>
@@ -11011,7 +11011,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L45970)
+- [`document.hdf5\H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L45970)
 
   H5Pset_mcdt_search_cb() позволяет приложению установить callback `func`, которая будет вызываться перед поиском в целевом файле соответствующего зафиксированного datatype. Процесс глобального поиска по умолчанию описан в H5Padd_merge_committed_dtype_path().
 
@@ -11024,7 +11024,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L45970):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
+  document.hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
   ```
 
   <details>
@@ -11093,7 +11093,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L50601)
+- [`document.hdf5\H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L50601)
 
   H5Pset_vol() устанавливает соединитель VOL `new_vol_id` для списка свойств доступа к файлу `plist_id`, используя информацию (optional) VOL  в new_vol_info.
 
@@ -11107,7 +11107,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L50601):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
+  document.hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
   ```
 
   <details>
@@ -11141,7 +11141,7 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `name`, `size`, `pclass_id`, `value`, `cls_id`, `copy`, `close`, `prp_del` | Класс property list, имя/размер/значение свойства и callbacks его жизненного цикла. Default value используется при создании свойства. |
 
-- [`document\hdf5\H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L42427)
+- [`document.hdf5\H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L42427)
 
   -------------------------------------------------------------------------- Имя H5Pclose
   Цель Процедура закрытия списка свойств. Использование herr_t H5Pclose(plist_id) hid_t plist_id; IN: Список свойств для закрытия Результат Возвращает неотрицательное значение в случае успеха, отрицательное в случае сбоя. описание Закрывает список свойств. Если для class списка свойств существует callback 'close', он вызывается перед уничтожением списка свойств. Если callback 'close' существуют для каких-либо отдельных свойств в списке свойств, они вызываются после callback class 'close'.
@@ -11149,7 +11149,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L42427):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pclose(input_plist_id)
+  document.hdf5\hdf5\H5Pclose(input_plist_id)
   ```
 
   <details>
@@ -11171,14 +11171,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L42434)
+- [`document.hdf5\H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L42434)
 
   -------------------------------------------------------------------------- NAME H5Pclose_class  Цель Закрыть class списка свойств. USAGE herr_t H5Pclose_class(cls_id) hid_t cls_id; IN: Список свойств class ID в class
 
   **Форма вызова [`H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L42434):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pclose_class(input_plist_id)
+  document.hdf5\hdf5\H5Pclose_class(input_plist_id)
   ```
 
   <details>
@@ -11202,14 +11202,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L42346)
+- [`document.hdf5\H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L42346)
 
   -------------------------------------------------------------------------- NAME Цель H5Pcopy Процедура копирования списка свойств или class USAGE hid_t H5Pcopy(id) hid_t id; IN: Список свойств или class ID для копирования RETURNS Успех: действительный список свойств ID в случае успеха (неотрицательный) Ошибка: H5I_INVALID_HID (отрицательное) описание Скопируйте список свойств или class и верните ID. Эта процедура вызывает callback class 'copy' после вызова любого callback свойства 'copy' (при условии, что все callback свойства 'copy' возвращаются успешно).
 
   **Форма вызова [`H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L42346):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pcopy(input_plist_id)
+  document.hdf5\hdf5\H5Pcopy(input_plist_id)
   ```
 
   <details>
@@ -11231,7 +11231,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L50505)
+- [`document.hdf5\H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L50505)
 
   H5Pcopy_prop() копирует свойство из одного списка свойств или class в другой.
 
@@ -11240,7 +11240,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L50505):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
+  document.hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
   ```
 
   <details>
@@ -11288,14 +11288,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L41528)
+- [`document.hdf5\H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L41528)
 
   1.12.0 Был добавлен class списка свойств #H5P_VOL_INITIALIZE. 1.8.15 Для каждого class было добавлено имя class, возвращаемое функцией H5Pget_class_name(). Обновлен список возможных значений Фортрана. 1.8.0 В этом выпуске были добавлены следующие class списка свойств: #H5P_DATASET_ACCESS, #H5P_GROUP_CREATE, #H5P_GROUP_ACCESS, #H5P_DATATYPE_CREATE, #H5P_DATATYPE_ACCESS, #H5P_ATTRIBUTE_CREATE.
 
   **Форма вызова [`H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L41528):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pcreate(input_cls_id)
+  document.hdf5\hdf5\H5Pcreate(input_cls_id)
   ```
 
   <details>
@@ -11326,7 +11326,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47259)
+- [`document.hdf5\H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47259)
 
   H5Pcreate_class() регистрирует новый class списка свойств в библиотеке.
 
@@ -11335,7 +11335,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47259):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
+  document.hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
   ```
 
   <details>
@@ -11379,7 +11379,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L41372)
+- [`document.hdf5\H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L41372)
 
   Учитывая описание двоичного списка свойств в buffer, H5Pdecode() реконструирует список свойств HDF5 и возвращает идентификатор нового списка свойств. Двоичное описание списка свойств кодируется с помощью H5Pencode().
 
@@ -11388,7 +11388,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L41372):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pdecode(input_buf)
+  document.hdf5\hdf5\H5Pdecode(input_buf)
   ```
 
   <details>
@@ -11426,7 +11426,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L52781)
+- [`document.hdf5\H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L52781)
 
   H5Pencode1() кодирует список свойств `plist_id` в двоичный buffer `buf.`.
 
@@ -11435,7 +11435,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L52781):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
+  document.hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
   ```
 
   <details>
@@ -11475,7 +11475,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L52822)
+- [`document.hdf5\H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L52822)
 
   H5Pencode2() кодирует список свойств `plist_id` в двоичный buffer `buf` в соответствии с настройкой format файла, указанной в списке свойств доступа к файлу `fapl_id.`.
 
@@ -11484,7 +11484,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L52822):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
+  document.hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
   ```
 
   <details>
@@ -11532,7 +11532,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L41994)
+- [`document.hdf5\H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L41994)
 
   H5Pequal() сравнивает два списка или class свойств, чтобы определить, равны ли они друг другу.
 
@@ -11541,7 +11541,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L41994):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pequal(input_id1 input_id2)
+  document.hdf5\hdf5\H5Pequal(input_id1 input_id2)
   ```
 
   <details>
@@ -11573,7 +11573,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L47122)
+- [`document.hdf5\H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L47122)
 
   H5Pexist() определяет, существует ли свойство в списке свойств или class.
 
@@ -11582,7 +11582,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L47122):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pexist(input_plist_id input_name)
+  document.hdf5\hdf5\H5Pexist(input_plist_id input_name)
   ```
 
   <details>
@@ -11613,7 +11613,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget`](../../docs/core_catalog/bindings/document.lm2#L49615)
+- [`document.hdf5\H5Pget`](../../docs/core_catalog/bindings/document.lm2#L49615)
 
   H5Pget() извлекает копию значения свойства в списке свойств. Если для этого свойства зарегистрирована подпрограмма callback `get`, копия значения свойства сначала будет передана в эту подпрограмму, и любые изменения в копии значения будут использоваться при возврате значения свойства из этой подпрограммы.
 
@@ -11622,7 +11622,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget`](../../docs/core_catalog/bindings/document.lm2#L49615):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
+  document.hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
   ```
 
   <details>
@@ -11648,7 +11648,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L42352)
+- [`document.hdf5\H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L42352)
 
   1.6.0 type возвращаемого значения изменен в этом выпуске.
 
@@ -11675,7 +11675,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L42352):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_class(input_plist_id)
+  document.hdf5\hdf5\H5Pget_class(input_plist_id)
   ```
 
   <details>
@@ -11707,14 +11707,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L42333)
+- [`document.hdf5\H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L42333)
 
   ------------------------------------------------------------------------- NAME H5Pget_class_name function Процедура для запроса имени class списка универсальных свойств USAGE char *H5Pget_class_name(pclass_id) hid_t pclass_id; IN: Property class для запроса RETURNS Успех: pointer на выделенную string, содержащую имя class. Ошибка: NULL описание Эта процедура извлекает имя class списка универсальных свойств. Для успешных вызовов pointer на имя должен быть освобожден пользователем.
 
   **Форма вызова [`H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L42333):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_class_name(input_pclass_id)
+  document.hdf5\hdf5\H5Pget_class_name(input_pclass_id)
   ```
 
   <details>
@@ -11736,14 +11736,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L42320)
+- [`document.hdf5\H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L42320)
 
   ------------------------------------------------------------------------- NAME H5Pget_class_parent function для запроса родительского class универсального class свойств USAGE hid_t H5Pget_class_parent(pclass_id) hid_t pclass_id; IN: Property class для запроса RETURNS Успех: ID object родительского class Ошибка: H5I_INVALID_HID (отрицательное) описание Эта процедура получает ID для родительский class class свойств.
 
   **Форма вызова [`H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L42320):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
+  document.hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
   ```
 
   <details>
@@ -11765,7 +11765,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L53705)
+- [`document.hdf5\H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L53705)
 
   cache метаданных библиотеки довольно консервативен в отношении хранения метаданных object HDF5 (заголовков object, structure index фрагментов и т. д.), что может привести к увеличению размера cache, что приведет к нехватке memory в приложении или системе. Если свойство "evict on close" включено, все метаданные object будут немедленно удалены из cache, если на него не ссылается какой-либо другой открытый object.
 
@@ -11774,7 +11774,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L53705):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
+  document.hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
   ```
 
   <details>
@@ -11796,7 +11796,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L54360)
+- [`document.hdf5\H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L54360)
 
   H5Pget_gc_references() возвращает текущее значение свойства ссылок на garbage collection из указанного списка свойств доступа к файлу. Свойство ссылок на garbage collection устанавливается с помощью H5Pset_gc_references().
 
@@ -11805,7 +11805,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L54360):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
+  document.hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
   ```
 
   <details>
@@ -11825,7 +11825,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L54186)
+- [`document.hdf5\H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L54186)
 
   H5Pget_map_iterate() возвращает подсказки по итерации карты, `key_prefetch_size` и `key_alloc_size`, как установлено H5Pset_map_iterate_hints().
 
@@ -11834,7 +11834,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L54186):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
+  document.hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
   ```
 
   <details>
@@ -11854,7 +11854,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51904)
+- [`document.hdf5\H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51904)
 
   field structure #H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -11863,7 +11863,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51904):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
+  document.hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
   ```
 
   <details>
@@ -11891,7 +11891,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51930)
+- [`document.hdf5\H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51930)
 
   H5Pget_mdc_image_config() извлекает значения изображений cache метаданных в `config_ptr` для списка свойств доступа к файлу, указанного в \p plist_id.
 
@@ -11900,7 +11900,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51930):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
+  document.hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
   ```
 
   <details>
@@ -11923,7 +11923,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L53891)
+- [`document.hdf5\H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L53891)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой происходит чтение и запись всех метаданных файла. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
@@ -11932,7 +11932,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L53891):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
+  document.hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
   ```
 
   <details>
@@ -11959,7 +11959,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L52733)
+- [`document.hdf5\H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L52733)
 
   H5Pget_mpi_params() получает коммуникатор MPI и информацию, хранящуюся в списке свойств доступа к файлу `fapl_id.`.
 
@@ -11968,7 +11968,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L52733):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
+  document.hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
   ```
 
   <details>
@@ -11988,7 +11988,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L54107)
+- [`document.hdf5\H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L54107)
 
   H5Pget_nprops() извлекает количество свойств в списке свойств или class списка свойств.
 
@@ -11997,7 +11997,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L54107):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
+  document.hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
   ```
 
   <details>
@@ -12021,7 +12021,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L53852)
+- [`document.hdf5\H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L53852)
 
   H5Pget_obj_track_times() запрашивает список свойств создания object `plist_id`, чтобы определить, записывается ли время object.
 
@@ -12030,7 +12030,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L53852):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
+  document.hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
   ```
 
   <details>
@@ -12058,7 +12058,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L50088)
+- [`document.hdf5\H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L50088)
 
   H5Pget_size() получает размер значения свойства в byte. Эта function работает как со списками свойств, так и с class свойств.
 
@@ -12067,7 +12067,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L50088):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
+  document.hdf5\hdf5\H5Pget_size(input_id input_name input_size)
   ```
 
   <a id="worked-capi_5ef8c4fc68de0889"></a>
@@ -12076,7 +12076,7 @@ Property list настраивает создание, доступ и пере�
   Проверим ответ HDF5 после `H5Pget_size`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_size(id name size)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_size(id name size)
   failed :int (status < 0)
   ```
 
@@ -12101,7 +12101,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L54739)
+- [`document.hdf5\H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L54739)
 
   H5Pget_version() извлекает информацию о версии различных object для списка свойств создания файла. Любые parameter pointer, передаваемые как NULL, не запрашиваются.
 
@@ -12110,7 +12110,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L54739):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
+  document.hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
   ```
 
   <details>
@@ -12134,7 +12134,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L50265)
+- [`document.hdf5\H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L50265)
 
   H5Pinsert1() создает новое свойство в списке свойств. Свойство будет существовать только в этом списке свойств и копиях, сделанных из него.
 
@@ -12143,7 +12143,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L50265):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
+  document.hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
   ```
 
   <details>
@@ -12297,7 +12297,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L50231)
+- [`document.hdf5\H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L50231)
 
   H5Pinsert2() создает новое свойство в списке свойств. Свойство будет существовать только в этом списке свойств и копиях, сделанных из него.
 
@@ -12306,7 +12306,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L50231):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
+  document.hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
   ```
 
   <details>
@@ -12582,14 +12582,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L42372)
+- [`document.hdf5\H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L42372)
 
   plist_id является member class списка свойств pclass_id.
 
   **Форма вызова [`H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L42372):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
+  document.hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
   ```
 
   <details>
@@ -12625,7 +12625,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L53622)
+- [`document.hdf5\H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L53622)
 
   H5Piterate() перебирает свойства object свойства, указанного в `id`, который может быть либо списком свойств, либо class свойств, по очереди выполняя указанную операцию над каждым свойством.
 
@@ -12635,7 +12635,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L53622):**
 
   ```lm2
-  document\hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
+  document.hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
   ```
 
   <details>
@@ -12697,14 +12697,14 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L50159)
+- [`document.hdf5\H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L50159)
 
   Прототипы function
 
   **Форма вызова [`H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L50159):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
+  document.hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
   ```
 
   <details>
@@ -12808,7 +12808,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L50197)
+- [`document.hdf5\H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L50197)
 
   H5Pregister2() регистрирует новое свойство в class списка свойств. Идентификатор `cls_id` можно получить, вызвав H5Pcreate_class(). Свойство будет существовать во всех object списка свойств `cl_id`, созданных после завершения этой процедуры. Имя свойства еще не должно существовать, иначе эта процедура завершится ошибкой. Необходимо указать значение свойства по умолчанию, и во всех новых списках свойств, созданных с использованием этого свойства, для свойства будет установлено значение по умолчанию. Для любой из процедур callback можно установить значение NULL, если они не нужны.
 
@@ -12817,7 +12817,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L50197):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
+  document.hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
   ```
 
   <details>
@@ -13129,7 +13129,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Premove`](../../docs/core_catalog/bindings/document.lm2#L47109)
+- [`document.hdf5\H5Premove`](../../docs/core_catalog/bindings/document.lm2#L47109)
 
   H5Premove() удаляет свойство из списка свойств. Как свойства, которые существовали на момент создания списка свойств (т. е. свойства, зарегистрированные с помощью H5Pregister()), так и свойства, добавленные в список после его создания (т. е. добавленные с помощью H5Pinsert1(), могут быть удалены из списка свойств. Свойства не нужно удалять из списка свойств до закрытия самого списка; они будут освобождены автоматически при вызове H5Pclose().
 
@@ -13138,7 +13138,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Premove`](../../docs/core_catalog/bindings/document.lm2#L47109):**
 
   ```lm2
-  document\hdf5\hdf5\H5Premove(input_plist_id input_name)
+  document.hdf5\hdf5\H5Premove(input_plist_id input_name)
   ```
 
   <details>
@@ -13172,7 +13172,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset`](../../docs/core_catalog/bindings/document.lm2#L48793)
+- [`document.hdf5\H5Pset`](../../docs/core_catalog/bindings/document.lm2#L48793)
 
   H5Pset() устанавливает новое значение свойства в списке свойств. Если для этого свойства зарегистрирована процедура callback `set`, `value` будет передана в эту процедуру, и любые изменения в `value` будут использоваться при установке значения свойства. Информация, на которую указывает pointer `value` (возможно, измененная callback `set`), копируется в значение списка свойств и может быть изменена приложением, выполняющим вызов H5Pset(), не затрагивая значение свойства.
 
@@ -13181,7 +13181,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset`](../../docs/core_catalog/bindings/document.lm2#L48793):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
+  document.hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
   ```
 
   <details>
@@ -13224,7 +13224,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L55717)
+- [`document.hdf5\H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L55717)
 
   H5Pset_dataset_io_hyperslab_selection() предназначен для использования вместе с #H5S_PLIST для файлового dataspace ID при вызове H5Dread() или H5Dwrite(). При использовании с #H5S_PLIST выбор, созданный одним или несколькими вызовами этой процедуры, используется для определения того, к каким элементам dataset необходимо получить доступ.
 
@@ -13237,7 +13237,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L55717):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -13272,7 +13272,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L51644)
+- [`document.hdf5\H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L51644)
 
   cache метаданных библиотеки довольно консервативен в отношении хранения метаданных object HDF5 (заголовки object, structure index фрагментов и т. д.), что может привести к увеличению размера cache, что приведет к нехватке memory в приложении или системе. Если свойство "evict on close" включено, оно приведет к удалению всех метаданных object из cache, если на метаданные не ссылается какой-либо другой открытый object.
 
@@ -13285,7 +13285,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L51644):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
+  document.hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
   ```
 
   <details>
@@ -13320,7 +13320,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55394)
+- [`document.hdf5\H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55394)
 
   H5Pset_gc_references() устанавливает flag ссылок на сбор мусора для файла.
 
@@ -13333,7 +13333,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55394):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
+  document.hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
   ```
 
   <details>
@@ -13367,7 +13367,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55153)
+- [`document.hdf5\H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55153)
 
   H5Pset_map_iterate_hints() настраивает поведение H5Miterate() при предварительной выборке ключей для итерации. parameter `key_prefetch_size` указывает количество ключей для предварительной выборки за раз во время итерации. parameter `key_alloc_size` указывает начальный размер buffer, выделенного для хранения этих предварительно выбранных ключей. Если этот buffer слишком мал, он будет перераспределен в больший размер, хотя это может привести к дополнительному вводу-выводу.
 
@@ -13379,7 +13379,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55153):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
+  document.hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
   ```
 
   <details>
@@ -13406,7 +13406,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51915)
+- [`document.hdf5\H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51915)
 
   field structure #H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -13419,7 +13419,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51915):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
+  document.hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
   ```
 
   <details>
@@ -13448,7 +13448,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51940)
+- [`document.hdf5\H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51940)
 
   H5Pset_mdc_image_config() устанавливает параметр изображения cache метаданных со значениями конфигурации, указанными `config_ptr`, для списка свойств доступа к файлам, указанного в `plist_id.`.
 
@@ -13461,7 +13461,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L51940):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
+  document.hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
   ```
 
   <details>
@@ -13492,7 +13492,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L51804)
+- [`document.hdf5\H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L51804)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой происходит чтение и запись всех метаданных файла. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
@@ -13505,7 +13505,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L51804):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
+  document.hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
   ```
 
   <details>
@@ -13538,7 +13538,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L46811)
+- [`document.hdf5\H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L46811)
 
   H5Pset_mpi_params() устанавливает коммуникатор MPI и информацию, хранящуюся в списке свойств доступа к файлу `fapl_id.`.
 
@@ -13551,7 +13551,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L46811):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
+  document.hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
   ```
 
   <details>
@@ -13576,7 +13576,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L42460)
+- [`document.hdf5\H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L42460)
 
   Подпрограмма 1.8.8 Fortran, представленная в этом выпуске.
 
@@ -13587,7 +13587,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L42460):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_nbit(input_plist_id)
+  document.hdf5\hdf5\H5Pset_nbit(input_plist_id)
   ```
 
   <details>
@@ -13612,7 +13612,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L51782)
+- [`document.hdf5\H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L51782)
 
   H5Pset_obj_track_times() устанавливает свойство в списке свойств создания object `plist_id`, которое управляет записью времени, связанного с object.
 
@@ -13625,7 +13625,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L51782):**
 
   ```lm2
-  document\hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
+  document.hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
   ```
 
   <details>
@@ -13663,7 +13663,7 @@ Property list настраивает создание, доступ и пере�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L47078)
+- [`document.hdf5\H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L47078)
 
   H5Punregister() удаляет свойство из class списка свойств. Будущие списки свойств, созданные на основе этого class, не будут содержать это свойство; существующие списки свойств, содержащие это свойство, не затрагиваются.
 
@@ -13672,7 +13672,7 @@ Property list настраивает создание, доступ и пере�
   **Форма вызова [`H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L47078):**
 
   ```lm2
-  document\hdf5\hdf5\H5Punregister(input_pclass_id input_name)
+  document.hdf5\hdf5\H5Punregister(input_pclass_id input_name)
   ```
 
   <details>

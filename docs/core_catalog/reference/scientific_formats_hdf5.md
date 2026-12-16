@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_hdf5.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\hdf5](../bindings/document.lm2#L39488) · [document\table](../bindings/document.lm2#L104075) · [image\hdf5](../bindings/image.lm2#L63828).
+Адаптеры: [document.hdf5](../bindings/document.lm2#L39488) · [document.table](../bindings/document.lm2#L104075) · [image.hdf5](../bindings/image.lm2#L63828).
 
 Версия: `2.3.0`.
 Записей: **1525**; кандидатов вызова: **1047**; scalar prototypes: **0**.
 
-Пакеты: `document\hdf5`, `document\table`, `image\hdf5`.
+Пакеты: `document.hdf5`, `document.table`, `image.hdf5`.
 CMake: `LMX::hdf5`, `LMX::hdf5_hl`, `LMX::scientific_hdf5`.
 
 | Категория | Записи |

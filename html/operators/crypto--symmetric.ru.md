@@ -37,7 +37,7 @@
 
 Для нового сообщения выбирают новый `nonce` при том же ключе. Monocypher продолжает поток с возвращённого `ctr`; для результата как у одного вызова все промежуточные части должны быть кратны 64 байтам. Эти stream-функции выполняют шифрование без MAC.
 
-- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011)
+- [`crypto.crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011)
 
   ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 8-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
 
@@ -46,7 +46,7 @@
   **Форма вызова [`crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -66,7 +66,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309)
+- [`crypto.crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309)
 
   HChaCha20 получает выходной byte 32 из байтового ключа 32 и входного byte 16. Реализация XChaCha20 использует его для получения подраздела перед вызовом ChaCha20.
 
@@ -75,7 +75,7 @@
   **Форма вызова [`crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
+  crypto.monocypher\crypto_chacha20_h(input_out input_key input_in)
   ```
 
   <details>
@@ -95,7 +95,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985)
+- [`crypto.crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985)
 
   ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 12-byte и счетчик блоков 32-bit. Нулевой plain_text запрашивает необработанный stream.
 
@@ -104,7 +104,7 @@
   **Форма вызова [`crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -124,7 +124,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037)
+- [`crypto.crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037)
 
   XChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 24-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
 
@@ -133,7 +133,7 @@
   **Форма вызова [`crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -153,12 +153,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875)
+- [`crypto.crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875)
 
   **Форма вызова [`crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
   ```
 
   **Реализация C:** [core_hchacha20.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-17)
@@ -171,12 +171,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
+- [`crypto.crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
 
   **Форма вызова [`crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_constbytes()
+  crypto.libsodium\crypto_core_hchacha20_constbytes()
   ```
 
   **Реализация C:** [core_hchacha20.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-90)
@@ -189,12 +189,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
+- [`crypto.crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
 
   **Форма вызова [`crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_inputbytes()
+  crypto.libsodium\crypto_core_hchacha20_inputbytes()
   ```
 
   **Реализация C:** [core_hchacha20.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-78)
@@ -207,12 +207,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
+- [`crypto.crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
 
   **Форма вызова [`crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_keybytes()
+  crypto.libsodium\crypto_core_hchacha20_keybytes()
   ```
 
   **Реализация C:** [core_hchacha20.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-84)
@@ -225,12 +225,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
+- [`crypto.crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
 
   **Форма вызова [`crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_outputbytes()
+  crypto.libsodium\crypto_core_hchacha20_outputbytes()
   ```
 
   **Реализация C:** [core_hchacha20.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-72)
@@ -243,14 +243,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659)
+- [`crypto.crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659)
 
   ChaCha20 с одноразовым номером 64 и счетчиком 64, как это было изначально задумано.
 
   **Форма вызова [`crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
@@ -263,12 +263,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669)
+- [`crypto.crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669)
 
   **Форма вызова [`crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
@@ -281,14 +281,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880)
+- [`crypto.crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880)
 
   ChaCha20 с одноразовым номером 96 и счетчиком 32 (IETF)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+  crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
   ```
 
   <a id="worked-capi_04fb3d65982a0ea6"></a>
@@ -298,7 +298,7 @@
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+      bytes := crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -314,12 +314,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636)
+- [`crypto.crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-160)
@@ -332,12 +332,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885)
+- [`crypto.crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
+  crypto.libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
   ```
 
   **Реализация C:** [stream_chacha20.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-54)
@@ -350,12 +350,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
+- [`crypto.crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
+  crypto.libsodium\crypto_stream_chacha20_ietf_noncebytes()
   ```
 
   **Реализация C:** [stream_chacha20.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-49)
@@ -368,12 +368,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382)
+- [`crypto.crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
@@ -386,12 +386,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
+- [`crypto.crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
 
   **Форма вызова [`crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
@@ -404,12 +404,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
+- [`crypto.crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
 
   **Форма вызова [`crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_keybytes()
+  crypto.libsodium\crypto_stream_chacha20_keybytes()
   ```
 
   **Реализация C:** [stream_chacha20.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-28)
@@ -422,12 +422,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626)
+- [`crypto.crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626)
 
   **Форма вызова [`crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
+  crypto.libsodium\crypto_stream_chacha20_keygen(input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-166)
@@ -440,12 +440,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
+- [`crypto.crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
 
   **Форма вызова [`crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
+  crypto.libsodium\crypto_stream_chacha20_messagebytes_max()
   ```
 
   **Реализация C:** [stream_chacha20.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-38)
@@ -458,12 +458,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905)
+- [`crypto.crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905)
 
   **Форма вызова [`crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_noncebytes()
+  crypto.libsodium\crypto_stream_chacha20_noncebytes()
   ```
 
   **Реализация C:** [stream_chacha20.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-33)
@@ -476,12 +476,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393)
+- [`crypto.crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393)
 
   **Форма вызова [`crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
@@ -494,12 +494,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623)
+- [`crypto.crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623)
 
   **Форма вызова [`crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **Реализация C:** [stream_chacha20.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
@@ -512,12 +512,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711)
+- [`crypto.crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711)
 
   **Форма вызова [`crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_xchacha20.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
@@ -530,12 +530,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971)
+- [`crypto.crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971)
 
   **Форма вызова [`crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_keybytes()
+  crypto.libsodium\crypto_stream_xchacha20_keybytes()
   ```
 
   **Реализация C:** [stream_xchacha20.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-11)
@@ -548,12 +548,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676)
+- [`crypto.crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676)
 
   **Форма вызова [`crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
+  crypto.libsodium\crypto_stream_xchacha20_keygen(input_k)
   ```
 
   **Реализация C:** [stream_xchacha20.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-65)
@@ -566,12 +566,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976)
+- [`crypto.crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976)
 
   **Форма вызова [`crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
+  crypto.libsodium\crypto_stream_xchacha20_messagebytes_max()
   ```
 
   **Реализация C:** [stream_xchacha20.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-23)
@@ -584,12 +584,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981)
+- [`crypto.crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981)
 
   **Форма вызова [`crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_noncebytes()
+  crypto.libsodium\crypto_stream_xchacha20_noncebytes()
   ```
 
   **Реализация C:** [stream_xchacha20.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-17)
@@ -602,12 +602,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437)
+- [`crypto.crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437)
 
   **Форма вызова [`crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_xchacha20.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
@@ -620,12 +620,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647)
+- [`crypto.crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647)
 
   **Форма вызова [`crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **Реализация C:** [stream_xchacha20.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
@@ -638,7 +638,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581)
+- [`crypto.mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581)
 
   Эта function шифрует или дешифрует данные с помощью ChaCha20, заданного ключа и одноразового номера.
 
@@ -649,7 +649,7 @@
   **Форма вызова [`mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
+  crypto.mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
   ```
 
   <details>
@@ -673,14 +673,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831)
+- [`crypto.mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831)
 
   Эта function освобождает и очищает указанный context ChaCha20.
 
   **Форма вызова [`mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
+  crypto.mbedtls\mbedtls_chacha20_free(input_ctx)
   ```
 
   <details>
@@ -700,14 +700,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837)
+- [`crypto.mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837)
 
   Эта function инициализирует указанный context ChaCha20.
 
   **Форма вызова [`mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
+  crypto.mbedtls\mbedtls_chacha20_init(input_ctx)
   ```
 
   <details>
@@ -729,7 +729,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078)
+- [`crypto.mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078)
 
   Процедура проверки ChaCha20.
 
@@ -739,7 +739,7 @@
   **Форма вызова [`mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_chacha20_self_test(input_verbose)
   ```
 
   **Реализация C:** [chacha20.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-526)
@@ -752,7 +752,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373)
+- [`crypto.mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373)
 
   Эта function устанавливает ключ шифрования/дешифрования.
 
@@ -762,7 +762,7 @@
   **Форма вызова [`mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
+  crypto.mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
   ```
 
   <details>
@@ -784,7 +784,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358)
+- [`crypto.mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358)
 
   Эта function устанавливает nonce и начальное значение счетчика.
 
@@ -794,7 +794,7 @@
   **Форма вызова [`mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
+  crypto.mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
   ```
 
   <details>
@@ -817,7 +817,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394)
+- [`crypto.mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394)
 
   Эта function шифрует или расшифровывает данные.
 
@@ -828,7 +828,7 @@
   **Форма вызова [`mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
+  crypto.mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
   ```
 
   <details>
@@ -865,14 +865,14 @@
 | `m`, `mlen`, `c`, `clen` | Xor читает `m` и пишет столько же байтов `c`; stream без xor записывает `clen` байтов ключевого потока. |
 | Core: `in`, `out`, `c` | Core получает `in`[16] и необязательную константу `c`[16]; `out` имеет 64 байта для Salsa20 и 32 для HSalsa20. NULL в `c` выбирает стандартную константу. |
 
-- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884)
+- [`crypto.crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884)
 
   версия 20080912 DJ Bernstein Общественное достояние.
 
   **Форма вызова [`crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
   ```
 
   **Реализация C:** [core_hsalsa20_ref2.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-17)
@@ -885,12 +885,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
+- [`crypto.crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
 
   **Форма вызова [`crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_constbytes()
+  crypto.libsodium\crypto_core_hsalsa20_constbytes()
   ```
 
   **Реализация C:** [core_hsalsa20.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-19)
@@ -903,12 +903,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
+- [`crypto.crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
 
   **Форма вызова [`crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_inputbytes()
+  crypto.libsodium\crypto_core_hsalsa20_inputbytes()
   ```
 
   **Реализация C:** [core_hsalsa20.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-9)
@@ -921,12 +921,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
+- [`crypto.crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
 
   **Форма вызова [`crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_keybytes()
+  crypto.libsodium\crypto_core_hsalsa20_keybytes()
   ```
 
   **Реализация C:** [core_hsalsa20.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-14)
@@ -939,12 +939,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
+- [`crypto.crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
 
   **Форма вызова [`crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_outputbytes()
+  crypto.libsodium\crypto_core_hsalsa20_outputbytes()
   ```
 
   **Реализация C:** [core_hsalsa20.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-4)
@@ -957,12 +957,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892)
+- [`crypto.crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892)
 
   **Форма вызова [`crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
   ```
 
   **Реализация C:** [core_salsa_ref.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-98)
@@ -975,14 +975,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901)
+- [`crypto.crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901)
 
   LCOV_EXCL_START
 
   **Форма вызова [`crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
   ```
 
   **Реализация C:** [core_salsa_ref.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-132)
@@ -995,12 +995,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
+- [`crypto.crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
 
   **Форма вызова [`crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_constbytes()
+  crypto.libsodium\crypto_core_salsa2012_constbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-158)
@@ -1013,12 +1013,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
+- [`crypto.crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
 
   **Форма вызова [`crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_inputbytes()
+  crypto.libsodium\crypto_core_salsa2012_inputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-146)
@@ -1031,12 +1031,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
+- [`crypto.crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
 
   **Форма вызова [`crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_keybytes()
+  crypto.libsodium\crypto_core_salsa2012_keybytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-152)
@@ -1049,12 +1049,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
+- [`crypto.crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
 
   **Форма вызова [`crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_outputbytes()
+  crypto.libsodium\crypto_core_salsa2012_outputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-140)
@@ -1067,12 +1067,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
+- [`crypto.crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
 
   **Форма вызова [`crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
   ```
 
   **Реализация C:** [core_salsa_ref.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-164)
@@ -1085,12 +1085,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
+- [`crypto.crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
 
   **Форма вызова [`crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_constbytes()
+  crypto.libsodium\crypto_core_salsa208_constbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-190)
@@ -1103,12 +1103,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
+- [`crypto.crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
 
   **Форма вызова [`crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_inputbytes()
+  crypto.libsodium\crypto_core_salsa208_inputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-178)
@@ -1121,12 +1121,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
+- [`crypto.crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
 
   **Форма вызова [`crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_keybytes()
+  crypto.libsodium\crypto_core_salsa208_keybytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-184)
@@ -1139,12 +1139,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
+- [`crypto.crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
 
   **Форма вызова [`crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_outputbytes()
+  crypto.libsodium\crypto_core_salsa208_outputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-172)
@@ -1157,12 +1157,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
+- [`crypto.crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
 
   **Форма вызова [`crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_constbytes()
+  crypto.libsodium\crypto_core_salsa20_constbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-124)
@@ -1175,12 +1175,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
+- [`crypto.crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
 
   **Форма вызова [`crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_inputbytes()
+  crypto.libsodium\crypto_core_salsa20_inputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-112)
@@ -1193,12 +1193,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
+- [`crypto.crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
 
   **Форма вызова [`crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_keybytes()
+  crypto.libsodium\crypto_core_salsa20_keybytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-118)
@@ -1211,12 +1211,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
+- [`crypto.crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
 
   **Форма вызова [`crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_outputbytes()
+  crypto.libsodium\crypto_core_salsa20_outputbytes()
   ```
 
   **Реализация C:** [core_salsa_ref.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-106)
@@ -1229,12 +1229,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679)
+- [`crypto.crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679)
 
   **Форма вызова [`crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa20.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
@@ -1247,14 +1247,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690)
+- [`crypto.crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690)
 
   версия 20140420 DJ Bernstein Общественное достояние.
 
   **Форма вызова [`crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa2012_ref.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
@@ -1267,12 +1267,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925)
+- [`crypto.crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925)
 
   **Форма вызова [`crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_keybytes()
+  crypto.libsodium\crypto_stream_salsa2012_keybytes()
   ```
 
   **Реализация C:** [stream_salsa2012.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-5)
@@ -1285,12 +1285,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646)
+- [`crypto.crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646)
 
   **Форма вызова [`crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa2012_keygen(input_k)
   ```
 
   **Реализация C:** [stream_salsa2012.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-23)
@@ -1303,12 +1303,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
+- [`crypto.crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
 
   **Форма вызова [`crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa2012_messagebytes_max()
   ```
 
   **Реализация C:** [stream_salsa2012.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-17)
@@ -1321,12 +1321,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935)
+- [`crypto.crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935)
 
   **Форма вызова [`crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_noncebytes()
+  crypto.libsodium\crypto_stream_salsa2012_noncebytes()
   ```
 
   **Реализация C:** [stream_salsa2012.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-11)
@@ -1339,12 +1339,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404)
+- [`crypto.crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404)
 
   **Форма вызова [`crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa2012_ref.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
@@ -1357,14 +1357,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701)
+- [`crypto.crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701)
 
   LCOV_EXCL_START
 
   **Форма вызова [`crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa208_ref.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
@@ -1377,14 +1377,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
+- [`crypto.crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
 
   LCOV_EXCL_START
 
   **Форма вызова [`crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_keybytes()
+  crypto.libsodium\crypto_stream_salsa208_keybytes()
   ```
 
   <a id="worked-capi_47edd2f31d67d4c3"></a>
@@ -1394,7 +1394,7 @@
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+      bytes := crypto.libsodium\crypto_stream_salsa208_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -1410,12 +1410,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656)
+- [`crypto.crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656)
 
   **Форма вызова [`crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa208_keygen(input_k)
   ```
 
   **Реализация C:** [stream_salsa208.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-25)
@@ -1428,12 +1428,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
+- [`crypto.crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
 
   **Форма вызова [`crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa208_messagebytes_max()
   ```
 
   **Реализация C:** [stream_salsa208.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-19)
@@ -1446,12 +1446,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
+- [`crypto.crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
 
   **Форма вызова [`crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_noncebytes()
+  crypto.libsodium\crypto_stream_salsa208_noncebytes()
   ```
 
   **Реализация C:** [stream_salsa208.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-13)
@@ -1464,12 +1464,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
+- [`crypto.crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
 
   **Форма вызова [`crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa208_ref.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
@@ -1482,12 +1482,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
+- [`crypto.crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
 
   **Форма вызова [`crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_keybytes()
+  crypto.libsodium\crypto_stream_salsa20_keybytes()
   ```
 
   **Реализация C:** [stream_salsa20.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-35)
@@ -1500,12 +1500,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666)
+- [`crypto.crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666)
 
   **Форма вызова [`crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa20_keygen(input_k)
   ```
 
   **Реализация C:** [stream_salsa20.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-77)
@@ -1518,12 +1518,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
+- [`crypto.crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
 
   **Форма вызова [`crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa20_messagebytes_max()
   ```
 
   **Реализация C:** [stream_salsa20.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-47)
@@ -1536,12 +1536,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
+- [`crypto.crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
 
   **Форма вызова [`crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_noncebytes()
+  crypto.libsodium\crypto_stream_salsa20_noncebytes()
   ```
 
   **Реализация C:** [stream_salsa20.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-41)
@@ -1554,12 +1554,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426)
+- [`crypto.crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426)
 
   **Форма вызова [`crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_salsa20.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
@@ -1572,12 +1572,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635)
+- [`crypto.crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635)
 
   **Форма вызова [`crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **Реализация C:** [stream_salsa20.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
@@ -1590,12 +1590,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721)
+- [`crypto.crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721)
 
   **Форма вызова [`crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [stream_xsalsa20.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
@@ -1608,12 +1608,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986)
+- [`crypto.crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986)
 
   **Форма вызова [`crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_keybytes()
+  crypto.libsodium\crypto_stream_xsalsa20_keybytes()
   ```
 
   **Реализация C:** [stream_xsalsa20.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-45)
@@ -1626,12 +1626,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686)
+- [`crypto.crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686)
 
   **Форма вызова [`crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_keygen(input_k)
   ```
 
   **Реализация C:** [stream_xsalsa20.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-63)
@@ -1644,12 +1644,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
+- [`crypto.crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
 
   **Форма вызова [`crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
+  crypto.libsodium\crypto_stream_xsalsa20_messagebytes_max()
   ```
 
   **Реализация C:** [stream_xsalsa20.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-57)
@@ -1662,12 +1662,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
+- [`crypto.crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
 
   **Форма вызова [`crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
+  crypto.libsodium\crypto_stream_xsalsa20_noncebytes()
   ```
 
   **Реализация C:** [stream_xsalsa20.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-51)
@@ -1680,12 +1680,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457)
+- [`crypto.crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457)
 
   **Форма вызова [`crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [stream_xsalsa20.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
@@ -1698,12 +1698,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659)
+- [`crypto.crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659)
 
   **Форма вызова [`crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **Реализация C:** [stream_xsalsa20.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
@@ -1725,12 +1725,12 @@
 | `in`, `out` | `in` содержит исходное двоичное представление IP-адреса или шифротекст; `out` получает преобразованное представление. Направление выбирается encrypt/decrypt. |
 | `k`, `t` | `k` — ключ выбранного варианта IPcrypt; ND/NDX encrypt дополнительно получает tweak `t`. Размеры key/input/output/tweak берутся у соответствующих size-функций. |
 
-- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
+- [`crypto.crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
 
   **Форма вызова [`crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_bytes()
+  crypto.libsodium\crypto_ipcrypt_bytes()
   ```
 
   <a id="worked-capi_b591a47b11475341"></a>
@@ -1739,7 +1739,7 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_ipcrypt_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1754,12 +1754,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866)
+- [`crypto.crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866)
 
   **Форма вызова [`crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-128)
@@ -1772,12 +1772,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874)
+- [`crypto.crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874)
 
   **Форма вызова [`crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-120)
@@ -1790,12 +1790,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
+- [`crypto.crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
 
   **Форма вызова [`crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_keybytes()
+  crypto.libsodium\crypto_ipcrypt_keybytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-30)
@@ -1808,12 +1808,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491)
+- [`crypto.crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491)
 
   **Форма вызова [`crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-96)
@@ -1826,12 +1826,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918)
+- [`crypto.crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918)
 
   **Форма вызова [`crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-145)
@@ -1844,12 +1844,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934)
+- [`crypto.crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934)
 
   **Форма вызова [`crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-136)
@@ -1862,12 +1862,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
+- [`crypto.crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
 
   **Форма вызова [`crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_inputbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-48)
@@ -1880,12 +1880,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
+- [`crypto.crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
 
   **Форма вызова [`crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_keybytes()
+  crypto.libsodium\crypto_ipcrypt_nd_keybytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-36)
@@ -1898,12 +1898,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509)
+- [`crypto.crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509)
 
   **Форма вызова [`crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-102)
@@ -1916,12 +1916,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
+- [`crypto.crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
 
   **Форма вызова [`crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_outputbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-54)
@@ -1934,12 +1934,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
+- [`crypto.crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
 
   **Форма вызова [`crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_tweakbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-42)
@@ -1952,12 +1952,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888)
+- [`crypto.crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888)
 
   **Форма вызова [`crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-162)
@@ -1970,12 +1970,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904)
+- [`crypto.crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904)
 
   **Форма вызова [`crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-153)
@@ -1988,12 +1988,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
+- [`crypto.crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
 
   **Форма вызова [`crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_inputbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-72)
@@ -2006,12 +2006,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
+- [`crypto.crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
 
   **Форма вызова [`crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_keybytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-60)
@@ -2024,12 +2024,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500)
+- [`crypto.crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500)
 
   **Форма вызова [`crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-108)
@@ -2042,12 +2042,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
+- [`crypto.crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
 
   **Форма вызова [`crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_outputbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-78)
@@ -2060,12 +2060,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
+- [`crypto.crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
 
   **Форма вызова [`crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_tweakbytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-66)
@@ -2078,12 +2078,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
+- [`crypto.crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
 
   **Форма вызова [`crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_bytes()
+  crypto.libsodium\crypto_ipcrypt_pfx_bytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-90)
@@ -2096,12 +2096,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948)
+- [`crypto.crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948)
 
   **Форма вызова [`crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-178)
@@ -2114,12 +2114,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957)
+- [`crypto.crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957)
 
   **Форма вызова [`crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-170)
@@ -2132,12 +2132,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
+- [`crypto.crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
 
   **Форма вызова [`crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
+  crypto.libsodium\crypto_ipcrypt_pfx_keybytes()
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-84)
@@ -2150,12 +2150,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518)
+- [`crypto.crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518)
 
   **Форма вызова [`crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_ipcrypt.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-114)
@@ -2177,12 +2177,12 @@
 | `k`, `n` | Ключ и nonce выбранного libsodium stream primitive; размеры возвращают keybytes и noncebytes. |
 | `c`, `clen`, `m`, `mlen` | `crypto_stream` записывает `clen` байтов ключевого потока в `c`; `crypto_stream_xor` читает `m` и записывает `mlen` преобразованных байтов в `c`. |
 
-- [`crypto\crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648)
+- [`crypto.crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648)
 
   **Форма вызова [`crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648):**
 
   ```lm2
-  crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream(input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [crypto_stream.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
@@ -2195,12 +2195,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
+- [`crypto.crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
 
   **Форма вызова [`crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_keybytes()
+  crypto.libsodium\crypto_stream_keybytes()
   ```
 
   <a id="worked-capi_f293857cdcc5cce1"></a>
@@ -2209,7 +2209,7 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2224,12 +2224,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616)
+- [`crypto.crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616)
 
   **Форма вызова [`crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_keygen(input_k)
+  crypto.libsodium\crypto_stream_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_stream.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-46)
@@ -2242,12 +2242,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915)
+- [`crypto.crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915)
 
   **Форма вызова [`crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_messagebytes_max()
+  crypto.libsodium\crypto_stream_messagebytes_max()
   ```
 
   **Реализация C:** [crypto_stream.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-18)
@@ -2260,12 +2260,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
+- [`crypto.crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
 
   **Форма вызова [`crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_noncebytes()
+  crypto.libsodium\crypto_stream_noncebytes()
   ```
 
   **Реализация C:** [crypto_stream.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-12)
@@ -2278,12 +2278,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393)
+- [`crypto.crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393)
 
   **Форма вызова [`crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_primitive()
+  crypto.libsodium\crypto_stream_primitive()
   ```
 
   **Реализация C:** [crypto_stream.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-24)
@@ -2296,12 +2296,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446)
+- [`crypto.crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446)
 
   **Форма вызова [`crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [crypto_stream.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
@@ -2327,7 +2327,7 @@
 | `data_unit` | XTS получает 16-байтовый номер единицы данных и обрабатывает `length` от 16 до 2²⁴ байтов. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636)
+- [`crypto.mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636)
 
   Эта function выполняет операцию AES-CBC шифрования или дешифрования полных блоков.
 
@@ -2337,7 +2337,7 @@
   **Форма вызова [`mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -2366,7 +2366,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610)
+- [`crypto.mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610)
 
   Эта function выполняет операцию шифрования или дешифрования AES-CFB128 .
 
@@ -2375,7 +2375,7 @@
   **Форма вызова [`mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -2402,7 +2402,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651)
+- [`crypto.mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651)
 
   Эта function выполняет операцию шифрования или дешифрования AES-CFB8 .
 
@@ -2411,7 +2411,7 @@
   **Форма вызова [`mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -2438,7 +2438,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679)
+- [`crypto.mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679)
 
   Эта function выполняет операцию шифрования или дешифрования AES-CTR .
 
@@ -2447,7 +2447,7 @@
   **Форма вызова [`mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -2491,7 +2491,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583)
+- [`crypto.mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583)
 
   Эта function выполняет операцию одноблочного шифрования или дешифрования AES.
 
@@ -2500,7 +2500,7 @@
   **Форма вызова [`mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   <details>
@@ -2524,7 +2524,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704)
+- [`crypto.mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704)
 
   Эта function выполняет операцию шифрования или дешифрования (AES-OFB (Output Feedback Mode).
 
@@ -2533,7 +2533,7 @@
   **Форма вызова [`mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -2565,7 +2565,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762)
+- [`crypto.mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762)
 
   Эта function выполняет операцию шифрования или дешифрования AES-XTS  для всего блока данных XTS.
 
@@ -2575,7 +2575,7 @@
   **Форма вызова [`mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
   ```
 
   <details>
@@ -2602,14 +2602,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712)
+- [`crypto.mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712)
 
   Эта function освобождает и очищает указанный context AES.
 
   **Форма вызова [`mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_free(input_ctx)
+  crypto.mbedtls\mbedtls_aes_free(input_ctx)
   ```
 
   **Реализация C:** [aes.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-497)
@@ -2622,14 +2622,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718)
+- [`crypto.mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718)
 
   Эта function инициализирует указанный context AES.
 
   **Форма вызова [`mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_init(input_ctx)
+  crypto.mbedtls\mbedtls_aes_init(input_ctx)
   ```
 
   <details>
@@ -2649,7 +2649,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243)
+- [`crypto.mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243)
 
   Процедура проверки.
 
@@ -2659,7 +2659,7 @@
   **Форма вызова [`mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_aes_self_test(input_verbose)
   ```
 
   <a id="worked-capi_6355911b98313bfc"></a>
@@ -2670,7 +2670,7 @@
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_aes_self_test(verbose)
       passed := status = 0
   ```
 
@@ -2693,7 +2693,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552)
+- [`crypto.mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552)
 
   Эта function устанавливает ключ дешифрования.
 
@@ -2703,7 +2703,7 @@
   **Форма вызова [`mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -2723,7 +2723,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562)
+- [`crypto.mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562)
 
   Эта function устанавливает cryptographic key.
 
@@ -2733,7 +2733,7 @@
   **Форма вызова [`mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -2753,14 +2753,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729)
+- [`crypto.mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729)
 
   Эта function освобождает и очищает указанный context AES XTS .
 
   **Форма вызова [`mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
+  crypto.mbedtls\mbedtls_aes_xts_free(input_ctx)
   ```
 
   **Реализация C:** [aes.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-513)
@@ -2773,14 +2773,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735)
+- [`crypto.mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735)
 
   Эта function инициализирует указанный context AES XTS .
 
   **Форма вызова [`mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
+  crypto.mbedtls\mbedtls_aes_xts_init(input_ctx)
   ```
 
   <details>
@@ -2800,7 +2800,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722)
+- [`crypto.mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722)
 
   Эта function подготавливает context XTS для расшифровки и устанавливает ключ расшифровки.
 
@@ -2810,7 +2810,7 @@
   **Форма вызова [`mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   **Реализация C:** [aes.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-806)
@@ -2823,7 +2823,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733)
+- [`crypto.mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733)
 
   Эта function подготавливает context XTS для шифрования и устанавливает cryptographic key.
 
@@ -2833,7 +2833,7 @@
   **Форма вызова [`mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   **Реализация C:** [aes.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-782)
@@ -2846,7 +2846,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525)
+- [`crypto.mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525)
 
   Внутренняя function расшифровки блока AES. Это доступно только для того, чтобы можно было переопределить его, используя MBEDTLS_AES_DECRYPT_ALT.
 
@@ -2855,7 +2855,7 @@
   **Форма вызова [`mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
   ```
 
   <details>
@@ -2875,7 +2875,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535)
+- [`crypto.mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535)
 
   Внутренняя function блочного шифрования AES. Это доступно только для возможности переопределить его с помощью MBEDTLS_AES_ENCRYPT_ALT.
 
@@ -2884,7 +2884,7 @@
   **Форма вызова [`mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
   ```
 
   <details>
@@ -2904,12 +2904,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245)
+- [`crypto.runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245)
 
   **Форма вызова [`sodium_runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245):**
 
   ```lm2
-  crypto\libsodium\runtime_has_aesni()
+  crypto.libsodium\runtime_has_aesni()
   ```
 
   **Реализация C:** [runtime.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-391)
@@ -2935,7 +2935,7 @@
 | `info` | Описание шифра для проверки, допускает ли он переменный размер IV или ключа. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862)
+- [`crypto.mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862)
 
   Эта function выполняет операцию ARIA-CBC шифрования или дешифрования полных блоков.
 
@@ -2945,7 +2945,7 @@
   **Форма вызова [`mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -2974,7 +2974,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835)
+- [`crypto.mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835)
 
   Эта function выполняет операцию шифрования или дешифрования ARIA-CFB128 .
 
@@ -2984,7 +2984,7 @@
   **Форма вызова [`mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -3011,7 +3011,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891)
+- [`crypto.mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891)
 
   Эта function выполняет операцию шифрования или дешифрования ARIA-CTR .
 
@@ -3021,7 +3021,7 @@
   **Форма вызова [`mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -3065,7 +3065,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806)
+- [`crypto.mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806)
 
   Эта function выполняет операцию одноблочного шифрования или дешифрования ARIA.
 
@@ -3075,7 +3075,7 @@
   **Форма вызова [`mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -3099,14 +3099,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746)
+- [`crypto.mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746)
 
   Эта function освобождает и очищает указанный context ARIA.
 
   **Форма вызова [`mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_free(input_ctx)
+  crypto.mbedtls\mbedtls_aria_free(input_ctx)
   ```
 
   <details>
@@ -3126,14 +3126,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752)
+- [`crypto.mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752)
 
   Эта function инициализирует указанный context ARIA.
 
   **Форма вызова [`mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_init(input_ctx)
+  crypto.mbedtls\mbedtls_aria_init(input_ctx)
   ```
 
   <details>
@@ -3155,7 +3155,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050)
+- [`crypto.mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050)
 
   Процедура проверки.
 
@@ -3164,7 +3164,7 @@
   **Форма вызова [`mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_aria_self_test(input_verbose)
   ```
 
   <details>
@@ -3184,7 +3184,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779)
+- [`crypto.mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779)
 
   Эта function устанавливает ключ дешифрования.
 
@@ -3194,7 +3194,7 @@
   **Форма вызова [`mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3214,7 +3214,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789)
+- [`crypto.mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789)
 
   Эта function устанавливает cryptographic key.
 
@@ -3224,7 +3224,7 @@
   **Форма вызова [`mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3244,7 +3244,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174)
+- [`crypto.mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174)
 
   Эта function возвращает ненулевое значение, если размер IV для данного шифра является переменным.
 
@@ -3254,7 +3254,7 @@
   **Форма вызова [`mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
   ```
 
   <a id="worked-capi_e628d2c2d29ecf36"></a>
@@ -3264,7 +3264,7 @@
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+      observed := crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
       matches := observed = expected
   ```
 
@@ -3280,7 +3280,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
+- [`crypto.mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
 
   Эта function возвращает ненулевое значение, если длина ключа для данного шифра является переменной.
 
@@ -3290,7 +3290,7 @@
   **Форма вызова [`mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-564) · [LMX adapter: crypto.lm2:21167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
@@ -3315,7 +3315,7 @@
 | `nonce_counter`, `stream_block`, `nc_off` | CTR использует два 16-байтовых рабочих буфера и offset 0…15. Первый вызов начинает с `nc_off` = 0; продолжение сохраняет все три значения. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071)
+- [`crypto.mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071)
 
   Выполните операцию шифрования/дешифрования buffer CAMELLIA-CBC .
 
@@ -3325,7 +3325,7 @@
   **Форма вызова [`mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -3348,7 +3348,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046)
+- [`crypto.mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046)
 
   Выполните операцию шифрования/дешифрования buffer CAMELLIA-CFB128 .
 
@@ -3358,7 +3358,7 @@
   **Форма вызова [`mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -3383,7 +3383,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097)
+- [`crypto.mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097)
 
   Выполните операцию шифрования/дешифрования buffer CAMELLIA-CTR .
 
@@ -3393,7 +3393,7 @@
   **Форма вызова [`mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -3437,7 +3437,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018)
+- [`crypto.mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018)
 
   Выполните операцию шифрования/дешифрования блока CAMELLIA-ECB .
 
@@ -3447,7 +3447,7 @@
   **Форма вызова [`mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   <details>
@@ -3467,14 +3467,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796)
+- [`crypto.mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796)
 
   Очистите context CAMELLIA.
 
   **Форма вызова [`mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_free(input_ctx)
+  crypto.mbedtls\mbedtls_camellia_free(input_ctx)
   ```
 
   <details>
@@ -3494,14 +3494,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802)
+- [`crypto.mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802)
 
   Инициализируйте context CAMELLIA.
 
   **Форма вызова [`mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_init(input_ctx)
+  crypto.mbedtls\mbedtls_camellia_init(input_ctx)
   ```
 
   **Реализация C:** [camellia.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-274)
@@ -3514,7 +3514,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064)
+- [`crypto.mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064)
 
   План осмотра
 
@@ -3523,7 +3523,7 @@
   **Форма вызова [`mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_camellia_self_test(input_verbose)
   ```
 
   <a id="worked-capi_e27e9e53b0f35970"></a>
@@ -3534,7 +3534,7 @@
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_camellia_self_test(verbose)
       passed := status = 0
   ```
 
@@ -3550,7 +3550,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991)
+- [`crypto.mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991)
 
   Выполните операцию расписания ключей CAMELLIA для расшифровки.
 
@@ -3560,7 +3560,7 @@
   **Форма вызова [`mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3582,7 +3582,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000)
+- [`crypto.mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000)
 
   Выполните операцию расписания ключей CAMELLIA для шифрования.
 
@@ -3592,7 +3592,7 @@
   **Форма вызова [`mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3628,7 +3628,7 @@
 | `ad`, `ad_len`, `tag`, `tag_len`, `taglen` | Дополнительные аутентифицируемые данные и тег, длины — в байтах. Шифрование создаёт тег, расшифрование проверяет переданный тег. |
 | `invalid_padding` | Выход `finish_padded`: 0 при корректном padding, все биты единичные при ошибке. |
 
-- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654)
+- [`crypto.mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654)
 
   Эта function проверяет тег на наличие шифров AEAD. В настоящее время поддерживается GCM и ChaCha20+Poly1305. Его необходимо вызывать после mbedtls_cipher_finish() или mbedtls_cipher_finish_padded().
 
@@ -3638,7 +3638,7 @@
   **Форма вызова [`mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
   ```
 
   **Реализация C:** [cipher.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1254)
@@ -3651,7 +3651,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757)
+- [`crypto.mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757)
 
   Общая универсальная function шифрования/дешифрования для всех шифров, кроме конструкций AEAD.
 
@@ -3664,7 +3664,7 @@
   **Форма вызова [`mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
   ```
 
   <details>
@@ -3688,7 +3688,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873)
+- [`crypto.mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873)
 
   Общая function завершения шифрования. Если данные все еще необходимо удалить из неполного блока, содержащиеся в нем данные дополняются до размера последнего блока и записываются в buffer `output`.
 
@@ -3721,7 +3721,7 @@
   **Форма вызова [`mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
   ```
 
   <details>
@@ -3742,7 +3742,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897)
+- [`crypto.mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897)
 
   Общая function завершения шифрования. Если данные все еще необходимо удалить из неполного блока, содержащиеся в нем данные дополняются до размера последнего блока и записываются в buffer `output`.
 
@@ -3755,7 +3755,7 @@
   **Форма вызова [`mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
+  crypto.mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
   ```
 
   <details>
@@ -3781,7 +3781,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884)
+- [`crypto.mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884)
 
   Эта function освобождает и очищает специфичный для шифра context `ctx.`. За освобождение самого `ctx` остается ответственность вызывающей стороны.
 
@@ -3808,7 +3808,7 @@
   **Форма вызова [`mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_free(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_free(input_ctx)
   ```
 
   **Реализация C:** [cipher.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-207)
@@ -3821,7 +3821,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150)
+- [`crypto.mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150)
 
   Эта function возвращает размер блока данного шифра в byte.
 
@@ -3832,7 +3832,7 @@
   **Форма вызова [`mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_block_size(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-685) · [LMX adapter: crypto.lm2:21142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21142)
@@ -3845,7 +3845,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115)
+- [`crypto.mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115)
 
   Эта function возвращает режим работы шифра. Например, MBEDTLS_MODE_CBC.
 
@@ -3875,7 +3875,7 @@
   **Форма вызова [`mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-704) · [LMX adapter: crypto.lm2:21108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21108)
@@ -3888,7 +3888,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097)
+- [`crypto.mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097)
 
   Эта function возвращает размер IV или nonce шифра в byte.
 
@@ -3899,7 +3899,7 @@
   **Форма вызова [`mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
   ```
 
   <a id="worked-capi_3aa2417f793de706"></a>
@@ -3909,7 +3909,7 @@
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+      observed := crypto.mbedtls\mbedtls_cipher_get_iv_size(ctx)
       matches := observed = expected
   ```
 
@@ -3925,7 +3925,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104)
+- [`crypto.mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104)
 
   Эта function возвращает длину ключа шифра.
 
@@ -3955,7 +3955,7 @@
   **Форма вызова [`mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-785) · [LMX adapter: crypto.lm2:21089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
@@ -3968,7 +3968,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085)
+- [`crypto.mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085)
 
   Эта function возвращает имя данного шифра в виде string.
 
@@ -3978,7 +3978,7 @@
   **Форма вызова [`mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_name(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-766) · [LMX adapter: crypto.lm2:21078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21078)
@@ -3991,7 +3991,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138)
+- [`crypto.mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138)
 
   Эта function возвращает работу данного шифра.
 
@@ -4001,7 +4001,7 @@
   **Форма вызова [`mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_operation(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-804) · [LMX adapter: crypto.lm2:21130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21130)
@@ -4014,7 +4014,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126)
+- [`crypto.mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126)
 
   Эта function возвращает type данного шифра.
 
@@ -4044,7 +4044,7 @@
   **Форма вызова [`mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_type(input_ctx)
   ```
 
   **Реализация в заголовке:** [cipher.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-747) · [LMX adapter: crypto.lm2:21119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21119)
@@ -4057,7 +4057,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916)
+- [`crypto.mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916)
 
   Эта function извлекает structure информации о шифре, связанную с данным именем шифра.
 
@@ -4067,7 +4067,7 @@
   **Форма вызова [`mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
+  crypto.mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
   ```
 
   <details>
@@ -4087,7 +4087,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965)
+- [`crypto.mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965)
 
   Эта function извлекает structure информации о шифре, связанную с данным type шифра.
 
@@ -4117,7 +4117,7 @@
   **Форма вызова [`mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
+  crypto.mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
   ```
 
   **Реализация C:** [cipher.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-86)
@@ -4130,7 +4130,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558)
+- [`crypto.mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558)
 
   Эта function извлекает structure информации о шифре, связанную с данным шифром ID, размером ключа и режимом.
 
@@ -4140,7 +4140,7 @@
   **Форма вызова [`mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
+  crypto.mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
   ```
 
   **Реализация C:** [cipher.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-118)
@@ -4153,7 +4153,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214)
+- [`crypto.mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214)
 
   Эта function возвращает размер блока данной информационной structure шифра в byte.
 
@@ -4164,7 +4164,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_block_size(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-545) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
@@ -4177,7 +4177,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
+- [`crypto.mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
 
   Эта function возвращает размер IV или nonce для информационной structure шифрования в byte.
 
@@ -4188,7 +4188,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-525) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
@@ -4201,7 +4201,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229)
+- [`crypto.mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229)
 
   Получите размер ключа для информационной structure шифрования.
 
@@ -4213,7 +4213,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-484) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
@@ -4226,7 +4226,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192)
+- [`crypto.mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192)
 
   Получите режим работы для информационной structure шифрования.
 
@@ -4236,7 +4236,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_mode(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-463) · [LMX adapter: crypto.lm2:21185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21185)
@@ -4249,7 +4249,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163)
+- [`crypto.mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163)
 
   Получите удобочитаемое имя для информационной structure шифра.
 
@@ -4279,7 +4279,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_name(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-505) · [LMX adapter: crypto.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21155)
@@ -4292,7 +4292,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203)
+- [`crypto.mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203)
 
   Получите идентификатор информационной structure шифра.
 
@@ -4302,7 +4302,7 @@
   **Форма вызова [`mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_type(input_info)
   ```
 
   **Реализация в заголовке:** [cipher.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-444) · [LMX adapter: crypto.lm2:21196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21196)
@@ -4315,7 +4315,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890)
+- [`crypto.mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890)
 
   Эта function инициализирует `ctx` как NONE.
 
@@ -4342,7 +4342,7 @@
   **Форма вызова [`mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_init(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_init(input_ctx)
   ```
 
   **Реализация C:** [cipher.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-202)
@@ -4355,7 +4355,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742)
+- [`crypto.mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742)
 
   Эта function получает список шифров, поддерживаемых модулем общего шифрования.
 
@@ -4364,7 +4364,7 @@
   **Форма вызова [`mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_list()
+  crypto.mbedtls\mbedtls_cipher_list()
   ```
 
   <details>
@@ -4384,7 +4384,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873)
+- [`crypto.mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873)
 
   Эта function сбрасывает состояние шифрования.
 
@@ -4414,7 +4414,7 @@
   **Форма вызова [`mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_reset(input_ctx)
   ```
 
   <details>
@@ -4446,7 +4446,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619)
+- [`crypto.mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619)
 
   Эта function устанавливает вектор инициализации (IV) или nonce.
 
@@ -4476,7 +4476,7 @@
   **Форма вызова [`mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
   ```
 
   <details>
@@ -4500,7 +4500,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801)
+- [`crypto.mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801)
 
   Эта function устанавливает режим заполнения для режимов шифрования, использующих дополнение.
 
@@ -4511,7 +4511,7 @@
   **Форма вызова [`mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
+  crypto.mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
   ```
 
   **Реализация C:** [cipher.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1148)
@@ -4524,7 +4524,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569)
+- [`crypto.mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569)
 
   Эта function устанавливает ключ, который будет использоваться в данном context.
 
@@ -4555,7 +4555,7 @@
   **Форма вызова [`mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
+  crypto.mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
   ```
 
   **Реализация C:** [cipher.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-303)
@@ -4568,7 +4568,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817)
+- [`crypto.mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817)
 
   Эта function подготавливает context шифрования для использования с данным примитивом шифрования.
 
@@ -4599,7 +4599,7 @@
   **Форма вызова [`mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
+  crypto.mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
   ```
 
   <details>
@@ -4622,7 +4622,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836)
+- [`crypto.mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836)
 
   Эта function инициализирует context шифрования для использования на основе PSA с заданным примитивом шифрования.
 
@@ -4633,7 +4633,7 @@
   **Форма вызова [`mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
+  crypto.mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
   ```
 
   <details>
@@ -4656,7 +4656,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785)
+- [`crypto.mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785)
 
   Общая function обновления шифра. Он шифрует или дешифрует, используя заданный context шифрования. Записывает на вывод как можно больше блоков данных размером с блок. Любые данные, которые не могут быть записаны немедленно, либо добавляются в следующий блок, либо сбрасываются при вызове mbedtls_cipher_finish() или mbedtls_cipher_finish_padded(). Исключение: для MBEDTLS_MODE_ECB ожидается размер одного блока. Например, 16 byte для AES.
 
@@ -4688,7 +4688,7 @@
   **Форма вызова [`mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
   ```
 
   <details>
@@ -4708,7 +4708,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586)
+- [`crypto.mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586)
 
   Эта function добавляет дополнительные данные для шифров AEAD. В настоящее время поддерживается GCM и ChaCha20+Poly1305.
 
@@ -4738,7 +4738,7 @@
   **Форма вызова [`mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
+  crypto.mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
   ```
 
   **Реализация C:** [cipher.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-532)
@@ -4751,7 +4751,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916)
+- [`crypto.mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916)
 
   Эта function записывает тег для шифров AEAD. В настоящее время поддерживается GCM и ChaCha20+Poly1305. Его необходимо вызывать после mbedtls_cipher_finish() или mbedtls_cipher_finish_padded().
 
@@ -4781,7 +4781,7 @@
   **Форма вызова [`mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
   ```
 
   **Реализация C:** [cipher.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1208)
@@ -4794,7 +4794,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
+- [`crypto.psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
 
   Сообщите, готов ли PSA к этому шифру.
 
@@ -4803,7 +4803,7 @@
   **Форма вызова [`psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822):**
 
   ```lm2
-  crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
+  crypto.mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
   ```
 
   <details>
@@ -4825,7 +4825,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581)
+- [`crypto.psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581)
 
   Прервать операцию шифрования.
 
@@ -4839,7 +4839,7 @@
   **Форма вызова [`psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_abort(input_operation)
+  crypto.mbedtls\psa_cipher_abort(input_operation)
   ```
 
   <details>
@@ -4863,7 +4863,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422)
+- [`crypto.psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422)
 
   Расшифруйте сообщение, используя симметричный шифр.
 
@@ -4884,7 +4884,7 @@
   **Форма вызова [`psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -4906,7 +4906,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007)
+- [`crypto.psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007)
 
   Установите ключ для операции составного симметричного дешифрования.
 
@@ -4926,7 +4926,7 @@
   **Форма вызова [`psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -4962,7 +4962,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444)
+- [`crypto.psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444)
 
   Зашифруйте сообщение, используя симметричный шифр.
 
@@ -4983,7 +4983,7 @@
   **Форма вызова [`psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5006,7 +5006,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025)
+- [`crypto.psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025)
 
   Установите ключ для операции многочастного симметричного шифрования.
 
@@ -5026,7 +5026,7 @@
   **Форма вызова [`psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -5062,7 +5062,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074)
+- [`crypto.psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074)
 
   Завершите шифрование или расшифровку сообщения в операции шифрования.
 
@@ -5081,7 +5081,7 @@
   **Форма вызова [`psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5106,7 +5106,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048)
+- [`crypto.psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048)
 
   Создайте IV для операции симметричного шифрования.
 
@@ -5123,7 +5123,7 @@
   **Форма вызова [`psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
+  crypto.mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
   ```
 
   <details>
@@ -5147,14 +5147,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796)
+- [`crypto.psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796)
 
   Возвращает начальное значение для object операции шифрования.
 
   **Форма вызова [`psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_operation_init()
+  crypto.mbedtls\psa_cipher_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:20790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20790)
@@ -5167,7 +5167,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955)
+- [`crypto.psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955)
 
   Установите IV для операции симметричного шифрования или дешифрования.
 
@@ -5184,7 +5184,7 @@
   **Форма вызова [`psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
+  crypto.mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
   ```
 
   <details>
@@ -5210,7 +5210,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982)
+- [`crypto.psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982)
 
   Зашифруйте или дешифруйте фрагмент сообщения в ходе активной операции шифрования.
 
@@ -5227,7 +5227,7 @@
   **Форма вызова [`psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5252,7 +5252,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433)
+- [`crypto.crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433)
 
   Очистите context шифрования/дешифрования.
 
@@ -5261,7 +5261,7 @@
   **Форма вызова [`apr_crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433):**
 
   ```lm2
-  crypto\apr_util\crypto_block_cleanup(input_ctx)
+  crypto.apr_util\crypto_block_cleanup(input_ctx)
   ```
 
   <details>
@@ -5281,7 +5281,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381)
+- [`crypto.crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381)
 
   Расшифруйте данные, предоставленные входом, и запишите их на выход.
 
@@ -5290,7 +5290,7 @@
   **Форма вызова [`apr_crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
+  crypto.apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   <details>
@@ -5310,7 +5310,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410)
+- [`crypto.crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410)
 
   Расшифруйте окончательный блок данных, запишите его.
 
@@ -5321,7 +5321,7 @@
   **Форма вызова [`apr_crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
+  crypto.apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
   ```
 
   <details>
@@ -5341,7 +5341,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214)
+- [`crypto.crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214)
 
   Инициализируйте context для расшифровки произвольных данных с использованием заданного ключа.
 
@@ -5351,7 +5351,7 @@
   **Форма вызова [`apr_crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
+  crypto.apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
   ```
 
   <details>
@@ -5372,7 +5372,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392)
+- [`crypto.crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392)
 
   Зашифруйте данные, предоставленные на входе, и запишите их на выход.
 
@@ -5381,7 +5381,7 @@
   **Форма вызова [`apr_crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
+  crypto.apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   <details>
@@ -5401,7 +5401,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421)
+- [`crypto.crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421)
 
   Зашифровать окончательный блок данных и записать его.
 
@@ -5412,7 +5412,7 @@
   **Форма вызова [`apr_crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
+  crypto.apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
   ```
 
   <details>
@@ -5432,7 +5432,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193)
+- [`crypto.crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193)
 
   Инициализируйте context для шифрования произвольных данных с использованием заданного ключа.
 
@@ -5442,7 +5442,7 @@
   **Форма вызова [`apr_crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
+  crypto.apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
   ```
 
   <details>
@@ -5473,7 +5473,7 @@
 | `input`, `output`, `mode`, `length`, `iv` | ECB обрабатывает 8 байтов; CBC получает `length`, кратную 8, и изменяемый `iv`[8]. `mode` выбирает направление. |
 | `SK`, `verbose` | Низкоуровневый setkey записывает schedule в `SK`; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135)
+- [`crypto.mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135)
 
   3DES-CBC буферное шифрование/дешифрование
 
@@ -5482,7 +5482,7 @@
   **Форма вызова [`mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -5505,7 +5505,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069)
+- [`crypto.mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069)
 
   3DES-ECB блочное шифрование/дешифрование
 
@@ -5514,7 +5514,7 @@
   **Форма вызова [`mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -5534,14 +5534,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917)
+- [`crypto.mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917)
 
   Очистить context Triple-DES
 
   **Форма вызова [`mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_free(input_ctx)
+  crypto.mbedtls\mbedtls_des3_free(input_ctx)
   ```
 
   <details>
@@ -5561,14 +5561,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923)
+- [`crypto.mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923)
 
   Инициализировать context Triple-DES
 
   **Форма вызова [`mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_init(input_ctx)
+  crypto.mbedtls\mbedtls_des3_init(input_ctx)
   ```
 
   <details>
@@ -5588,7 +5588,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083)
+- [`crypto.mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083)
 
   Расписание ключей Triple-DES (bit 112, расшифровка)
 
@@ -5597,7 +5597,7 @@
   **Форма вызова [`mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
   ```
 
   <details>
@@ -5617,7 +5617,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091)
+- [`crypto.mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091)
 
   Расписание ключей Triple-DES (bit 112, шифрование)
 
@@ -5626,7 +5626,7 @@
   **Форма вызова [`mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
   ```
 
   <details>
@@ -5646,7 +5646,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105)
+- [`crypto.mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105)
 
   Расписание ключей Triple-DES (bit 168, расшифровка)
 
@@ -5655,7 +5655,7 @@
   **Форма вызова [`mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
   ```
 
   <details>
@@ -5675,7 +5675,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113)
+- [`crypto.mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113)
 
   Расписание ключей Triple-DES (bit 168, шифрование)
 
@@ -5684,7 +5684,7 @@
   **Форма вызова [`mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
   ```
 
   <details>
@@ -5704,14 +5704,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194)
+- [`crypto.mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194)
 
   DES-CBC буферное шифрование/дешифрование
 
   **Форма вызова [`mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -5734,7 +5734,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151)
+- [`crypto.mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151)
 
   DES-ECB блочное шифрование/дешифрование
 
@@ -5743,7 +5743,7 @@
   **Форма вызова [`mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -5763,14 +5763,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
+- [`crypto.mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
 
   Очистить context DES
 
   **Форма вызова [`mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_free(input_ctx)
+  crypto.mbedtls\mbedtls_des_free(input_ctx)
   ```
 
   <details>
@@ -5790,14 +5790,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939)
+- [`crypto.mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939)
 
   Инициализировать context DES
 
   **Форма вызова [`mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_init(input_ctx)
+  crypto.mbedtls\mbedtls_des_init(input_ctx)
   ```
 
   <details>
@@ -5817,7 +5817,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002)
+- [`crypto.mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002)
 
   Убедитесь, что четность ключа для данного ключа нечетна.
 
@@ -5826,7 +5826,7 @@
   **Форма вызова [`mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
+  crypto.mbedtls\mbedtls_des_key_check_key_parity(input_key)
   ```
 
   <details>
@@ -5850,7 +5850,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009)
+- [`crypto.mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009)
 
   Убедитесь, что ключ не является слабым или полуслабым ключом DES.
 
@@ -5859,7 +5859,7 @@
   **Форма вызова [`mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
+  crypto.mbedtls\mbedtls_des_key_check_weak(input_key)
   ```
 
   <details>
@@ -5879,14 +5879,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
+- [`crypto.mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
 
   Установите четность ключа для данного ключа на нечетную.
 
   **Форма вызова [`mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
+  crypto.mbedtls\mbedtls_des_key_set_parity(input_key)
   ```
 
   <details>
@@ -5908,7 +5908,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250)
+- [`crypto.mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250)
 
   План осмотра
 
@@ -5917,7 +5917,7 @@
   **Форма вызова [`mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_des_self_test(input_verbose)
   ```
 
   <a id="worked-capi_7e7511bfd0c09f6e"></a>
@@ -5928,7 +5928,7 @@
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_des_self_test(verbose)
       passed := status = 0
   ```
 
@@ -5944,14 +5944,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718)
+- [`crypto.mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718)
 
   Внутренняя function key expansion. Доступ к ней открыт только для возможности переопределения; см. MBEDTLS_DES_SETKEY_ALT.
 
   **Форма вызова [`mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
+  crypto.mbedtls\mbedtls_des_setkey(input_SK input_key)
   ```
 
   <details>
@@ -5971,7 +5971,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165)
+- [`crypto.mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165)
 
   Расписание ключей DES (bit 56, расшифровка)
 
@@ -5980,7 +5980,7 @@
   **Форма вызова [`mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
   ```
 
   <details>
@@ -6000,7 +6000,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173)
+- [`crypto.mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173)
 
   Расписание ключей DES (bit 56, шифрование)
 
@@ -6009,7 +6009,7 @@
   **Форма вызова [`mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
   ```
 
   <details>
@@ -6035,7 +6035,7 @@
 
 `oid` — ASN.1 object identifier; `cipher_alg` принимает соответствующий mbedtls_cipher_type_t.
 
-- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114)
+- [`crypto.mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114)
 
   Перевести алгоритм шифрования OID в cipher_type
 
@@ -6044,7 +6044,7 @@
   **Форма вызова [`mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
+  crypto.mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
   ```
 
   <a id="worked-capi_13cf316e51bfea61"></a>
@@ -6054,7 +6054,7 @@
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+      status := crypto.mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
       succeeded := status = 0
   ```
 

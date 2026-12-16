@@ -37,7 +37,7 @@
 | `dest`, `stride`, `width`, `height` | Буфер пикселей, шаг строки в байтах и размеры изображения в пикселях в функциях преобразования pl_mpeg. |
 | `picId`, `isIdrPic`, `numErrMbs` | Идентификатор картинки, признак IDR и число macroblock с ошибками. |
 
-- [`video\h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
+- [`video.h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
 
   **Форма вызова `h264bsdAlloc`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -51,7 +51,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
+- [`video.h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
 
   ------------------------------------------------------------------------------
 
@@ -62,7 +62,7 @@
   **Форма вызова [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452):**
 
   ```lm2
-  video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
+  video.h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
   <details>
@@ -85,7 +85,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
+- [`video.h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
 
   ------------------------------------------------------------------------------
 
@@ -96,7 +96,7 @@
   **Форма вызова [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
+  video.h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
 
   <details>
@@ -125,7 +125,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
+- [`video.h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
 
   ------------------------------------------------------------------------------
 
@@ -136,7 +136,7 @@
   **Форма вызова [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
+  video.h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
   <details>
@@ -165,7 +165,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
+- [`video.h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
 
   ------------------------------------------------------------------------------
 
@@ -176,7 +176,7 @@
   **Форма вызова [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
+  video.h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
 
   <details>
@@ -202,7 +202,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
+- [`video.h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
   ------------------------------------------------------------------------------
 
@@ -213,7 +213,7 @@
   **Форма вызова [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -247,7 +247,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
+- [`video.h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
 
   ------------------------------------------------------------------------------
 
@@ -258,7 +258,7 @@
   **Форма вызова [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -292,7 +292,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
+- [`video.h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
 
   ------------------------------------------------------------------------------
 
@@ -303,7 +303,7 @@
   **Форма вызова [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
+  video.h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
   <details>
@@ -336,7 +336,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
+- [`video.h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
 
   ------------------------------------------------------------------------------
 
@@ -347,7 +347,7 @@
   **Форма вызова [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602):**
 
   ```lm2
-  video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
+  video.h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
 
   <details>
@@ -376,7 +376,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
+- [`video.h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
 
   ------------------------------------------------------------------------------
 
@@ -387,7 +387,7 @@
   **Форма вызова [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624):**
 
   ```lm2
-  video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
+  video.h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
   <details>
@@ -418,7 +418,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
+- [`video.h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
 
   ------------------------------------------------------------------------------
 
@@ -429,7 +429,7 @@
   **Форма вызова [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
+  video.h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
 
   <details>
@@ -458,7 +458,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
+- [`video.h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
 
   ------------------------------------------------------------------------------
 
@@ -469,7 +469,7 @@
   **Форма вызова [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
+  video.h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
   <details>
@@ -502,7 +502,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
+- [`video.h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
 
   ------------------------------------------------------------------------------
 
@@ -513,7 +513,7 @@
   **Форма вызова [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
+  video.h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
 
   <details>
@@ -548,7 +548,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
+- [`video.h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
 
   ------------------------------------------------------------------------------
 
@@ -559,7 +559,7 @@
   **Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
+  video.h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
   <details>
@@ -609,7 +609,7 @@
       return: int
       run:
           bytes :[]uchar [0xa6]
-          stream :video\h264bsd\strmData_t
+          stream :video.h264bsd\strmData_t
           stream\pStrmBuffStart := @bytes[0]
           stream\pStrmCurrPos := @bytes[0]
           stream\bitPosInWord := 0
@@ -619,11 +619,11 @@
               value := 99
               expected := 0
           while: expected < 3
-              Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+              Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
               Standard\assert(value = expected)
               expected += 1
           Standard\assert(stream\strmBuffReadBits = 7)
-          Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+          Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
           Standard\assert(stream\strmBuffReadBits = 8)
           Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
           return: 0
@@ -633,7 +633,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=ru&ref=main#line-1)
 
-- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350)
+- [`video.h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350)
 
   ------------------------------------------------------------------------------
 
@@ -644,7 +644,7 @@
   **Форма вызова [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L350):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
+  video.h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
 
   <details>
@@ -674,7 +674,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
+- [`video.h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
 
   ------------------------------------------------------------------------------
 
@@ -685,7 +685,7 @@
   **Форма вызова [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
+  video.h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
   <details>
@@ -714,7 +714,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
+- [`video.h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
 
   ------------------------------------------------------------------------------
 
@@ -725,7 +725,7 @@
   **Форма вызова [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
+  video.h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
 
   <details>
@@ -754,7 +754,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
+- [`video.h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
 
   ------------------------------------------------------------------------------
 
@@ -765,7 +765,7 @@
   **Форма вызова [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
+  video.h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
 
   <details>
@@ -796,7 +796,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
+- [`video.h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
 
   ------------------------------------------------------------------------------
 
@@ -807,7 +807,7 @@
   **Форма вызова [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
+  video.h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
 
   <details>
@@ -843,7 +843,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
+- [`video.h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
 
   ------------------------------------------------------------------------------
 
@@ -855,7 +855,7 @@
   **Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
+  video.h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
   <details>
@@ -884,14 +884,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
+- [`video.h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
+  video.h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
 
   <details>
@@ -920,7 +920,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
+- [`video.h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
 
   ------------------------------------------------------------------------------
 
@@ -931,7 +931,7 @@
   **Форма вызова [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
+  video.h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
   <details>
@@ -962,7 +962,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
+- [`video.h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
 
   ------------------------------------------------------------------------------
 
@@ -973,7 +973,7 @@
   **Форма вызова [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
+  video.h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
 
   <details>
@@ -1004,7 +1004,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
+- [`video.h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
 
   ------------------------------------------------------------------------------
 
@@ -1015,7 +1015,7 @@
   **Форма вызова [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
+  video.h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
 
   <details>
@@ -1045,7 +1045,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
+- [`video.h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
 
   ------------------------------------------------------------------------------
 
@@ -1056,7 +1056,7 @@
   **Форма вызова [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
+  video.h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
 
   <details>
@@ -1085,7 +1085,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
+- [`video.h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
 
   ------------------------------------------------------------------------------
 
@@ -1096,7 +1096,7 @@
   **Форма вызова [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
+  video.h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
   <details>
@@ -1125,7 +1125,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
+- [`video.h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
 
   ------------------------------------------------------------------------------
 
@@ -1136,7 +1136,7 @@
   **Форма вызова [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440):**
 
   ```lm2
-  video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
+  video.h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
 
   <details>
@@ -1159,12 +1159,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
+- [`video.h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
 
   **Форма вызова [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213):**
 
   ```lm2
-  video\h264bsd\h264bsdFilterPicture(input_image input_mb)
+  video.h264bsd\h264bsdFilterPicture(input_image input_mb)
   ```
 
   **Реализация C — варианты исходников:** [h264bsd_deblocking.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-575) · [h264bsd_deblocking.c:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-1775)
@@ -1177,14 +1177,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
+- [`video.h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBuffer(input_pStorage)
+  video.h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
   <details>
@@ -1212,7 +1212,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
+- [`video.h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
 
   ------------------------------------------------------------------------------
 
@@ -1223,7 +1223,7 @@
   **Форма вызова [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587):**
 
   ```lm2
-  video\h264bsd\h264bsdFree(input_pStorage)
+  video.h264bsd\h264bsdFree(input_pStorage)
   ```
 
   <details>
@@ -1252,7 +1252,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
+- [`video.h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
 
   ------------------------------------------------------------------------------
 
@@ -1263,7 +1263,7 @@
   **Форма вызова [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650):**
 
   ```lm2
-  video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
+  video.h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
 
   <details>
@@ -1292,7 +1292,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
+- [`video.h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
 
   ------------------------------------------------------------------------------
 
@@ -1303,7 +1303,7 @@
   **Форма вызова [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521):**
 
   ```lm2
-  video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
+  video.h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
 
   <details>
@@ -1334,7 +1334,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
+- [`video.h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
 
   ------------------------------------------------------------------------------
 
@@ -1345,7 +1345,7 @@
   **Форма вызова [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529):**
 
   ```lm2
-  video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
+  video.h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
   <details>
@@ -1374,14 +1374,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
+- [`video.h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535):**
 
   ```lm2
-  video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
+  video.h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
 
   <details>
@@ -1412,7 +1412,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
+- [`video.h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
 
   ------------------------------------------------------------------------------
 
@@ -1423,7 +1423,7 @@
   **Форма вызова [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1452,7 +1452,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
+- [`video.h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
 
   ------------------------------------------------------------------------------
 
@@ -1463,7 +1463,7 @@
   **Форма вызова [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1493,7 +1493,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
+- [`video.h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
 
   ------------------------------------------------------------------------------
 
@@ -1504,7 +1504,7 @@
   **Форма вызова [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1534,7 +1534,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
+- [`video.h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
 
   ------------------------------------------------------------------------------
 
@@ -1545,7 +1545,7 @@
   **Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+  video.h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   <details>
@@ -1575,7 +1575,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
+- [`video.h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
   ------------------------------------------------------------------------------
 
@@ -1586,7 +1586,7 @@
   **Форма вызова [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543):**
 
   ```lm2
-  video\h264bsd\h264bsdPicHeight(input_pStorage)
+  video.h264bsd\h264bsdPicHeight(input_pStorage)
   ```
 
   <details>
@@ -1615,7 +1615,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
+- [`video.h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
 
   ------------------------------------------------------------------------------
 
@@ -1626,7 +1626,7 @@
   **Форма вызова [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551):**
 
   ```lm2
-  video\h264bsd\h264bsdPicWidth(input_pStorage)
+  video.h264bsd\h264bsdPicWidth(input_pStorage)
   ```
 
   <a id="worked-capi_6d5be7998ad2af01"></a>
@@ -1636,10 +1636,10 @@
 
   ```lm2
   ReadH264bsdPicWidth:
-      pStorage :@video\h264bsd\storage_t
-      return: video\h264bsd\u32
+      pStorage :@video.h264bsd\storage_t
+      return: video.h264bsd\u32
       run:
-          return: video\h264bsd\h264bsdPicWidth(pStorage)
+          return: video.h264bsd\h264bsdPicWidth(pStorage)
   ```
 
   При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
@@ -1670,14 +1670,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
+- [`video.h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557):**
 
   ```lm2
-  video\h264bsd\h264bsdProfile(input_pStorage)
+  video.h264bsd\h264bsdProfile(input_pStorage)
   ```
 
   <details>
@@ -1708,14 +1708,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
+- [`video.h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530):**
 
   ```lm2
-  video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
+  video.h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
 
   <details>
@@ -1746,7 +1746,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
+- [`video.h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
 
   ------------------------------------------------------------------------------
 
@@ -1756,7 +1756,7 @@
   **Форма вызова [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254):**
 
   ```lm2
-  video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
+  video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
   <details>
@@ -1785,7 +1785,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
+- [`video.h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
 
   ------------------------------------------------------------------------------
 
@@ -1796,7 +1796,7 @@
   **Форма вызова [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608):**
 
   ```lm2
-  video\h264bsd\h264bsdShutdown(input_pStorage)
+  video.h264bsd\h264bsdShutdown(input_pStorage)
   ```
 
   <details>
@@ -1822,7 +1822,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
+- [`video.h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
 
   ------------------------------------------------------------------------------
 
@@ -1834,7 +1834,7 @@
   **Форма вызова [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571):**
 
   ```lm2
-  video\h264bsd\h264bsdVideoRange(input_pStorage)
+  video.h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
   <details>
@@ -1860,7 +1860,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
+- [`video.h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
 
   ------------------------------------------------------------------------------
 
@@ -1871,7 +1871,7 @@
   **Форма вызова [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
+  video.h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
   <details>
@@ -1900,7 +1900,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
+- [`video.h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
 
   ------------------------------------------------------------------------------
 
@@ -1911,7 +1911,7 @@
   **Форма вызова [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
+  video.h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
 
   <details>
@@ -1940,7 +1940,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
+- [`video.nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
 
   Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
 
@@ -1950,7 +1950,7 @@
   **Форма вызова [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665):**
 
   ```lm2
-  video\nestegg\nestegg_offset_seek(input_context input_offset)
+  video.nestegg\nestegg_offset_seek(input_context input_offset)
   ```
 
   **Реализация C:** [nestegg.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2869)
@@ -1963,7 +1963,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
+- [`video.nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
 
   Запросить статус ключевого кадра для данного packet.
 
@@ -1975,7 +1975,7 @@
   **Форма вызова [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894):**
 
   ```lm2
-  video\nestegg\nestegg_packet_has_keyframe(input_packet)
+  video.nestegg\nestegg_packet_has_keyframe(input_packet)
   ```
 
   **Реализация C:** [nestegg.c:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3775)
@@ -1988,7 +1988,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
+- [`video.nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
 
   Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
 
@@ -1998,7 +1998,7 @@
   **Форма вызова [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603):**
 
   ```lm2
-  video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
+  video.nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
   ```
 
   **Реализация C:** [nestegg.c:4235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-4235)
@@ -2011,7 +2011,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
+- [`video.nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
 
   Поиск от `track` до `tstamp.` Поиск в stream завершится в самой ранней ключевой точке stream, в момент `tstamp.` или раньше. Другие дорожки в stream будут выводить packet с неуказанными, но близкими timestamp.
 
@@ -2021,7 +2021,7 @@
   **Форма вызова [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804):**
 
   ```lm2
-  video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
+  video.nestegg\nestegg_track_seek(input_context input_track input_tstamp)
   ```
 
   **Реализация C:** [nestegg.c:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2888)
@@ -2034,14 +2034,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
+- [`video.plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
 
   Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
   **Форма вызова [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_decode(input_self)
+  video.pl_mpeg\plm_audio_decode(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3954) · [LMX adapter: video.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3552)
@@ -2054,14 +2054,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
+- [`video.plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
 
   Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
 
   **Форма вызова [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341):**
 
   ```lm2
-  video\pl_mpeg\plm_decode(input_self input_seconds)
+  video.pl_mpeg\plm_decode(input_self input_seconds)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1132) · [LMX adapter: video.lm2:3332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3332)
@@ -2074,14 +2074,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
+- [`video.plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
 
   Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
 
   **Форма вызова [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_audio(input_self)
+  video.pl_mpeg\plm_decode_audio(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1210) · [LMX adapter: video.lm2:3809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3809)
@@ -2094,14 +2094,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
+- [`video.plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
 
   Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
 
   **Форма вызова [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_video(input_self)
+  video.pl_mpeg\plm_decode_video(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1191) · [LMX adapter: video.lm2:3797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3797)
@@ -2114,14 +2114,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
+- [`video.plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
 
   Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
 
   **Форма вызова [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_decode(input_self)
+  video.pl_mpeg\plm_demux_decode(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2175) · [LMX adapter: video.lm2:3667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3667)
@@ -2134,14 +2134,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
+- [`video.plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
 
   Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
 
   **Форма вызова [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
+  video.pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2032) · [LMX adapter: video.lm2:3211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3211)
@@ -2154,12 +2154,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
+- [`video.plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
 
   **Форма вызова [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3646 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3646) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2172,12 +2172,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
+- [`video.plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
 
   **Форма вызова [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3645 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3645) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2190,12 +2190,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
+- [`video.plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
 
   **Форма вызова [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3642 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3642) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2208,12 +2208,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
+- [`video.plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
 
   **Форма вызова [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3644 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3644) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2226,14 +2226,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
+- [`video.plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
 
   Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
 
   **Форма вызова [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3641 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3641) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2263,7 +2263,7 @@
               cb := [128]
               cr := [128]
           rgb :[12]uchar
-          frame :video\pl_mpeg\plm_frame_t
+          frame :video.pl_mpeg\plm_frame_t
           Standard\memset(@frame 0 sizeof(frame))
           frame\width := 2
           frame\height := 2
@@ -2276,7 +2276,7 @@
           frame\cr\width := 1
           frame\cr\height := 1
           frame\cr\data := @cr[0]
-          video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+          video.pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
           i :int 0
           while: i < 4
               expected :int 0
@@ -2295,12 +2295,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=ru&ref=main#line-1)
 
-- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317)
+- [`video.plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317)
 
   **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3317):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
+  video.pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3643 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3643) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [тело макроса: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3613) · [LMX adapter: video.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
@@ -2313,14 +2313,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
+- [`video.plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
 
   Получите частоту frame видеопотока в frame в секунду.
 
   **Форма вызова [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717):**
 
   ```lm2
-  video\pl_mpeg\plm_get_framerate(input_self)
+  video.pl_mpeg\plm_get_framerate(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1058) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
@@ -2333,14 +2333,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
+- [`video.plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
 
   Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем.
 
   **Форма вызова [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359):**
 
   ```lm2
-  video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
+  video.pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
 
   <details>
@@ -2364,14 +2364,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
+- [`video.plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
 
   Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
   **Форма вызова [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374):**
 
   ```lm2
-  video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
+  video.pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1275) · [LMX adapter: video.lm2:3363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3363)
@@ -2384,14 +2384,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
+- [`video.plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
 
   Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
   **Форма вызова [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1127) · [LMX adapter: video.lm2:3417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3417)
@@ -2404,14 +2404,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
+- [`video.plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
 
   Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
   **Форма вызова [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1122) · [LMX adapter: video.lm2:3432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3432)
@@ -2424,14 +2424,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
+- [`video.plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
   Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
   **Форма вызова [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892):**
 
   ```lm2
-  video\pl_mpeg\plm_video_decode(input_self)
+  video.pl_mpeg\plm_video_decode(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2855) · [LMX adapter: video.lm2:3885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3885)
@@ -2444,14 +2444,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
+- [`video.plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
 
   Получите частоту frame в frame в секунду.
 
   **Форма вызова [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_framerate(input_self)
+  video.pl_mpeg\plm_video_get_framerate(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2806) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
@@ -2475,7 +2475,7 @@
 | `frame` | Входной кадр с указателями на YUV-плоскости и их шагами строк. |
 | `coded_data`, `sizeof_coded_data` | Место для адреса закодированных данных и их размера в байтах. |
 
-- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312)
+- [`video.H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312)
 
   Кодирование одного видеокадра
 
@@ -2485,7 +2485,7 @@
   **Форма вызова [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2312):**
 
   ```lm2
-  video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
+  video.minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
   ```
 
   <a id="worked-capi_dc0749b163baf200"></a>
@@ -2495,7 +2495,7 @@
 
   ```lm2
   int:
-      observed := video\minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
+      observed := video.minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
       matches := observed = expected
   ```
 
@@ -2530,7 +2530,7 @@
 | `fp`, `fh`, `close_when_done`, `destroy_when_done` | Открытый файл/буфер и флаги передачи его освобождения объекту потока. |
 | `numBits`, `pStrmData` | Битовый поток H.264 и число читаемых/пропускаемых битов. |
 
-- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391)
+- [`video.h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391)
 
   ------------------------------------------------------------------------------
 
@@ -2541,7 +2541,7 @@
   **Форма вызова [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1391):**
 
   ```lm2
-  video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
+  video.h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
   <details>
@@ -2572,7 +2572,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
+- [`video.h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
 
   ------------------------------------------------------------------------------
 
@@ -2583,7 +2583,7 @@
   **Форма вызова [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
+  video.h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
 
   <details>
@@ -2612,7 +2612,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
+- [`video.h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
 
   ------------------------------------------------------------------------------
 
@@ -2623,7 +2623,7 @@
   **Форма вызова [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043):**
 
   ```lm2
-  video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
+  video.h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
   <details>
@@ -2652,7 +2652,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
+- [`video.h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
 
   ------------------------------------------------------------------------------
 
@@ -2663,7 +2663,7 @@
   **Форма вызова [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621):**
 
   ```lm2
-  video\h264bsd\h264bsdIsByteAligned(input_arg1)
+  video.h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
   <details>
@@ -2692,14 +2692,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
+- [`video.h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153):**
 
   ```lm2
-  video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
+  video.h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
 
   <details>
@@ -2729,7 +2729,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
+- [`video.h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
 
   ------------------------------------------------------------------------------
 
@@ -2740,7 +2740,7 @@
   **Форма вызова [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632):**
 
   ```lm2
-  video\h264bsd\h264bsdShowBits32(input_pStrmData)
+  video.h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
   <details>
@@ -2770,14 +2770,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
+- [`video.jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
 
   Чтобы получить для этого файл заголовка, либо вырежьте и вставьте заголовок, либо создайте jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, а затем включите в него jo_mpeg.c.
 
   **Форма вызова [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221):**
 
   ```lm2
-  video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
+  video.jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
 
   <details>
@@ -2820,28 +2820,28 @@
           Standard\assert(file != 0)
           n :int 0
           while: n < 4
-              video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
+              video.jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
               n += 1
           Standard\assert(Standard\fflush(file) = 0)
           Standard\rewind(file)
-          buffer :@video\pl_mpeg\plm_buffer_t video\pl_mpeg\plm_buffer_create_with_file(file 0)
+          buffer :@video.pl_mpeg\plm_buffer_t video.pl_mpeg\plm_buffer_create_with_file(file 0)
           Standard\assert(buffer != 0)
-          decoder :@video\pl_mpeg\plm_video_t video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+          decoder :@video.pl_mpeg\plm_video_t video.pl_mpeg\plm_video_create_with_buffer(buffer 1)
           Standard\assert(decoder != 0)
-          video\pl_mpeg\plm_video_set_no_delay(decoder 1)
+          video.pl_mpeg\plm_video_set_no_delay(decoder 1)
           n := 0
           while: n < 4
-              frame :@video\pl_mpeg\plm_frame_t video\pl_mpeg\plm_video_decode(decoder)
+              frame :@video.pl_mpeg\plm_frame_t video.pl_mpeg\plm_video_decode(decoder)
               Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
-              Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
-              video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
+              Standard\assert(video.pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
+              video.pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
               i := 0
               while: i < 768
                   Standard\assert(rgb[i] >= 126 && rgb[i] <= 130)
                   i += 1
               n += 1
-          Standard\assert(video\pl_mpeg\plm_video_decode(decoder) = 0)
-          video\pl_mpeg\plm_video_destroy(decoder)
+          Standard\assert(video.pl_mpeg\plm_video_decode(decoder) = 0)
+          video.pl_mpeg\plm_video_destroy(decoder)
           Standard\assert(Standard\fclose(file) = 0)
           Standard\puts("MPEG-1: 4 grey 16x16 frames at 25 fps")
           return: 0
@@ -2851,14 +2851,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.lm3&lang=ru&ref=main#line-1)
 
-- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903)
+- [`video.nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903)
 
   Уничтожьте nestegg_packet и освободите связанную memory.
 
   **Форма вызова [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2903):**
 
   ```lm2
-  video\nestegg\nestegg_free_packet(input_packet)
+  video.nestegg\nestegg_free_packet(input_packet)
   ```
 
   **Реализация C:** [nestegg.c:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3761)
@@ -2871,7 +2871,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
+- [`video.nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
 
   Получите pointer на дополнительные данные с идентификатором `id` дополнительных пакетных данных. Если `id` отсутствует в packet, возвращается -1.
 
@@ -2881,7 +2881,7 @@
   **Форма вызова [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527):**
 
   ```lm2
-  video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
+  video.nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
   ```
 
   **Реализация C:** [nestegg.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3854)
@@ -2894,7 +2894,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
+- [`video.nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
 
   Запрос количества фрагментов данных, содержащихся в `packet.`.
 
@@ -2904,7 +2904,7 @@
   **Форма вызова [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466):**
 
   ```lm2
-  video\nestegg\nestegg_packet_count(input_packet input_count)
+  video.nestegg\nestegg_packet_count(input_packet input_count)
   ```
 
   **Реализация C:** [nestegg.c:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3829)
@@ -2917,7 +2917,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
+- [`video.nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
 
   Получите pointer на номер фрагмента `item` пакетных данных.
 
@@ -2927,7 +2927,7 @@
   **Форма вызова [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545):**
 
   ```lm2
-  video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
+  video.nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
   ```
 
   **Реализация C:** [nestegg.c:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3836)
@@ -2940,7 +2940,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
+- [`video.nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
 
   Возвращает discard_padding для данного packet.
 
@@ -2950,7 +2950,7 @@
   **Форма вызова [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424):**
 
   ```lm2
-  video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
+  video.nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
   ```
 
   **Реализация C:** [nestegg.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3804)
@@ -2963,7 +2963,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
+- [`video.nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
 
   Запрос продолжительности в наносекундах `packet.`
 
@@ -2973,7 +2973,7 @@
   **Форма вызова [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493):**
 
   ```lm2
-  video\nestegg\nestegg_packet_duration(input_packet input_duration)
+  video.nestegg\nestegg_packet_duration(input_packet input_duration)
   ```
 
   **Реализация C:** [nestegg.c:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3795)
@@ -2986,7 +2986,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
+- [`video.nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
   Запрос, зашифрован ли packet.
 
@@ -2999,7 +2999,7 @@
   **Форма вызова [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886):**
 
   ```lm2
-  video\nestegg\nestegg_packet_encryption(input_packet)
+  video.nestegg\nestegg_packet_encryption(input_packet)
   ```
 
   **Реализация C:** [nestegg.c:3875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3875)
@@ -3012,7 +3012,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
+- [`video.nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
 
   Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
 
@@ -3022,7 +3022,7 @@
   **Форма вызова [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439):**
 
   ```lm2
-  video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
+  video.nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
   ```
 
   **Реализация C:** [nestegg.c:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3822)
@@ -3035,7 +3035,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
+- [`video.nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
 
   Запросите IV для получения зашифрованного packet. Ожидает packet от зашифрованной дорожки и возвращает ошибку, если получен packet, не имеющий сигнала.
 
@@ -3045,7 +3045,7 @@
   **Форма вызова [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393):**
 
   ```lm2
-  video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
+  video.nestegg\nestegg_packet_iv(input_packet input_iv input_length)
   ```
 
   **Реализация C:** [nestegg.c:3900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3900)
@@ -3058,7 +3058,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
+- [`video.nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
 
   Запросите packet на наличие offset.
 
@@ -3068,7 +3068,7 @@
   **Форма вызова [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410):**
 
   ```lm2
-  video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
+  video.nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
   ```
 
   **Реализация C:** [nestegg.c:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3924)
@@ -3081,7 +3081,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
+- [`video.nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
 
   Возвращает reference_block заданный packet.
 
@@ -3091,7 +3091,7 @@
   **Форма вызова [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452):**
 
   ```lm2
-  video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
+  video.nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
   ```
 
   **Реализация C:** [nestegg.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3813)
@@ -3104,7 +3104,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
+- [`video.nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
 
   Запросить трек-номер `packet.`
 
@@ -3114,7 +3114,7 @@
   **Форма вызова [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479):**
 
   ```lm2
-  video\nestegg\nestegg_packet_track(input_packet input_track)
+  video.nestegg\nestegg_packet_track(input_packet input_track)
   ```
 
   **Реализация C:** [nestegg.c:3781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3781)
@@ -3127,7 +3127,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
+- [`video.nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
 
   Запросите метку времени в наносекундах для `packet.`.
 
@@ -3137,7 +3137,7 @@
   **Форма вызова [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506):**
 
   ```lm2
-  video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
+  video.nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
   ```
 
   **Реализация C:** [nestegg.c:3788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3788)
@@ -3150,7 +3150,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
+- [`video.nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
 
   Прочитайте последний packet трека, не затрагивая текущее состояние parser.
 
@@ -3160,7 +3160,7 @@
   **Форма вызова [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753):**
 
   ```lm2
-  video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
+  video.nestegg\nestegg_read_last_packet(input_context input_track input_packet)
   ```
 
   **Реализация C:** [nestegg.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3684)
@@ -3173,7 +3173,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
+- [`video.nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
 
   Прочитайте packet медиаданных. packet состоит из одного или нескольких фрагментов данных, связанных с одной дорожкой. nestegg_read_packet следует вызывать в цикле, пока return value — 1, чтобы запустить анализатор stream вперед. @см. nestegg_free_packet
 
@@ -3184,7 +3184,7 @@
   **Форма вызова [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561):**
 
   ```lm2
-  video\nestegg\nestegg_read_packet(input_context input_packet)
+  video.nestegg\nestegg_read_packet(input_context input_packet)
   ```
 
   **Реализация C:** [nestegg.c:3444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3444)
@@ -3197,7 +3197,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
+- [`video.nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
 
   Запросите parameter звука, указанные в `track.`.
 
@@ -3207,7 +3207,7 @@
   **Форма вызова [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721):**
 
   ```lm2
-  video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
+  video.nestegg\nestegg_track_audio_params(input_context input_track input_params)
   ```
 
   **Реализация C:** [nestegg.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3280)
@@ -3220,7 +3220,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
+- [`video.nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
 
   Получите pointer на номер фрагмента `item` данных инициализации кодека для дорожки.
 
@@ -3230,7 +3230,7 @@
   **Форма вызова [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
+  video.nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
   ```
 
   **Реализация C:** [nestegg.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3065)
@@ -3243,7 +3243,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
+- [`video.nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
 
   Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
 
@@ -3253,7 +3253,7 @@
   **Форма вызова [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
+  video.nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
   ```
 
   **Реализация C:** [nestegg.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3013)
@@ -3266,7 +3266,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
+- [`video.nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
 
   Запросите кодек ID, указанный в `track.`.
 
@@ -3281,7 +3281,7 @@
   **Форма вызова [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_id(input_context input_track)
+  video.nestegg\nestegg_track_codec_id(input_context input_track)
   ```
 
   **Реализация C:** [nestegg.c:2956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2956)
@@ -3294,7 +3294,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
+- [`video.nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
 
   Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
 
@@ -3304,7 +3304,7 @@
   **Форма вызова [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684):**
 
   ```lm2
-  video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
+  video.nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
   ```
 
   **Реализация C:** [nestegg.c:3347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3347)
@@ -3317,7 +3317,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
+- [`video.nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
 
   Запросите количество дорожек в медиапотоке.
 
@@ -3327,7 +3327,7 @@
   **Форма вызова [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575):**
 
   ```lm2
-  video\nestegg\nestegg_track_count(input_context input_tracks)
+  video.nestegg\nestegg_track_count(input_context input_tracks)
   ```
 
   **Реализация C:** [nestegg.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2796)
@@ -3340,7 +3340,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
+- [`video.nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
 
   Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
 
@@ -3350,7 +3350,7 @@
   **Форма вызова [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787):**
 
   ```lm2
-  video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
+  video.nestegg\nestegg_track_default_duration(input_context input_track input_duration)
   ```
 
   **Реализация C:** [nestegg.c:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3419)
@@ -3363,7 +3363,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
+- [`video.nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
 
   Запросить статус кодировки для `track.`. Если трек имеет несколько кодировок, будет возвращена первая.
 
@@ -3374,7 +3374,7 @@
   **Форма вызова [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641):**
 
   ```lm2
-  video\nestegg\nestegg_track_encoding(input_context input_track)
+  video.nestegg\nestegg_track_encoding(input_context input_track)
   ```
 
   **Реализация C:** [nestegg.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3317)
@@ -3387,7 +3387,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
+- [`video.nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
 
   Запросите type, указанный в `track.`.
 
@@ -3399,7 +3399,7 @@
   **Форма вызова [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650):**
 
   ```lm2
-  video\nestegg\nestegg_track_type(input_context input_track)
+  video.nestegg\nestegg_track_type(input_context input_track)
   ```
 
   **Реализация C:** [nestegg.c:2934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2934)
@@ -3412,7 +3412,7 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
+- [`video.nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
 
   Запросите parameter видео, указанные `track.`.
 
@@ -3422,7 +3422,7 @@
   **Форма вызова [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737):**
 
   ```lm2
-  video\nestegg\nestegg_track_video_params(input_context input_track input_params)
+  video.nestegg\nestegg_track_video_params(input_context input_track input_params)
   ```
 
   **Реализация C:** [nestegg.c:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3146)
@@ -3435,14 +3435,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
+- [`video.plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
 
   ---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
 
   **Форма вызова [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   <details>
@@ -3462,14 +3462,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
+- [`video.plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
 
   Уничтожьте аудиодекодер и освободите все данные.
 
   **Форма вызова [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_destroy(input_self)
+  video.pl_mpeg\plm_audio_destroy(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3911) · [LMX adapter: video.lm2:3564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564)
@@ -3482,14 +3482,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
+- [`video.plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
 
   Получите частоту дискретизации в выборках в секунду.
 
   **Форма вызова [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_samplerate(input_self)
+  video.pl_mpeg\plm_audio_get_samplerate(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3927) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
@@ -3502,14 +3502,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
+- [`video.plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
 
   Получите текущее внутреннее время в секундах.
 
   **Форма вызова [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_time(input_self)
+  video.pl_mpeg\plm_audio_get_time(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3933) · [LMX adapter: video.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3520)
@@ -3522,14 +3522,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
+- [`video.plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
   **Форма вызова [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_ended(input_self)
+  video.pl_mpeg\plm_audio_has_ended(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3950) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
@@ -3542,14 +3542,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
+- [`video.plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
 
   Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
 
   **Форма вызова [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_header(input_self)
+  video.pl_mpeg\plm_audio_has_header(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3918) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
@@ -3562,14 +3562,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
+- [`video.plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
   **Форма вызова [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_rewind(input_self)
+  video.pl_mpeg\plm_audio_rewind(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3943) · [LMX adapter: video.lm2:3564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564)
@@ -3582,14 +3582,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
+- [`video.plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
   **Форма вызова [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_set_time(input_self input_time)
+  video.pl_mpeg\plm_audio_set_time(input_self input_time)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:3937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3937) · [LMX adapter: video.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3110)
@@ -3602,14 +3602,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
+- [`video.plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
 
   **Форма вызова [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
+  video.pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1506) · [LMX adapter: video.lm2:3923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3923)
@@ -3622,12 +3622,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
+- [`video.plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
 
   **Форма вызова [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
+  video.pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1465) · [LMX adapter: video.lm2:3062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3062)
@@ -3640,14 +3640,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
+- [`video.plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
 
   **Форма вызова [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
+  video.pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1495) · [LMX adapter: video.lm2:3912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3912)
@@ -3660,14 +3660,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
+- [`video.plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
 
   Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
   **Форма вызова [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
+  video.pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1446) · [LMX adapter: video.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3083)
@@ -3680,14 +3680,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
+- [`video.plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
   Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
 
   **Форма вызова [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
+  video.pl_mpeg\plm_buffer_create_with_filename(input_filename)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1438) · [LMX adapter: video.lm2:3041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3041)
@@ -3700,14 +3700,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
+- [`video.plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
 
   Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
 
   **Форма вызова [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
+  video.pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1482) · [LMX adapter: video.lm2:3489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3489)
@@ -3720,14 +3720,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
+- [`video.plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
 
   Уничтожить instance buffer и освободить все данные
 
   **Форма вызова [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_destroy(input_self)
+  video.pl_mpeg\plm_buffer_destroy(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1513) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
@@ -3740,14 +3740,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
+- [`video.plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
 
   Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
 
   **Форма вызова [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_remaining(input_self)
+  video.pl_mpeg\plm_buffer_get_remaining(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1531) · [LMX adapter: video.lm2:3590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590)
@@ -3760,14 +3760,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
+- [`video.plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
 
   Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
 
   **Форма вызова [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_size(input_self)
+  video.pl_mpeg\plm_buffer_get_size(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1525) · [LMX adapter: video.lm2:3590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590)
@@ -3780,14 +3780,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
+- [`video.plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
 
   Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
 
   **Форма вызова [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_has_ended(input_self)
+  video.pl_mpeg\plm_buffer_has_ended(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1652) · [LMX adapter: video.lm2:3580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3580)
@@ -3800,14 +3800,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
+- [`video.plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
 
   Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
 
   **Форма вызова [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_rewind(input_self)
+  video.pl_mpeg\plm_buffer_rewind(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1577) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
@@ -3820,14 +3820,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
+- [`video.plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
 
   Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
 
   **Форма вызова [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
+  video.pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1572) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3180)
@@ -3840,14 +3840,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
+- [`video.plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
 
   Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
 
   **Форма вызова [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_signal_end(input_self)
+  video.pl_mpeg\plm_buffer_signal_end(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1568) · [LMX adapter: video.lm2:3607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
@@ -3860,14 +3860,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
+- [`video.plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
 
   Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
 
   **Форма вызова [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
+  video.pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1535) · [LMX adapter: video.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3194)
@@ -3880,14 +3880,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
+- [`video.plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
 
   Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
 
   **Форма вызова [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-907) · [LMX adapter: video.lm2:3151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3151)
@@ -3900,14 +3900,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
+- [`video.plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
 
   Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
   **Форма вызова [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
+  video.pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-895) · [LMX adapter: video.lm2:3096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3096)
@@ -3920,14 +3920,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
+- [`video.plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
 
   Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
 
   **Форма вызова [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_filename(input_filename)
+  video.pl_mpeg\plm_create_with_filename(input_filename)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-887) · [LMX adapter: video.lm2:3051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3051)
@@ -3940,12 +3940,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
+- [`video.plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
 
   **Форма вызова [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
+  video.pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-902) · [LMX adapter: video.lm2:3505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3505)
@@ -3958,14 +3958,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
+- [`video.plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
 
   Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
 
   **Форма вызова [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1817) · [LMX adapter: video.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3137)
@@ -3978,14 +3978,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
+- [`video.plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
 
   Уничтожьте демультиплексор и освободите все данные.
 
   **Форма вызова [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_destroy(input_self)
+  video.pl_mpeg\plm_demux_destroy(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1832) · [LMX adapter: video.lm2:3679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679)
@@ -3998,14 +3998,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
+- [`video.plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
 
   Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
 
   **Форма вызова [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_duration(input_self input_type)
+  video.pl_mpeg\plm_demux_get_duration(input_self input_type)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1987) · [LMX adapter: video.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232)
@@ -4018,14 +4018,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
+- [`video.plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
 
   Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
   **Форма вызова [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
+  video.pl_mpeg\plm_demux_get_num_audio_streams(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1938) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
@@ -4038,14 +4038,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
+- [`video.plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
 
   Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
   **Форма вызова [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
+  video.pl_mpeg\plm_demux_get_num_video_streams(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1932) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
@@ -4058,14 +4058,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
+- [`video.plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
 
   Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
 
   **Форма вызова [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
+  video.pl_mpeg\plm_demux_get_start_time(input_self input_type)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1962) · [LMX adapter: video.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232)
@@ -4078,14 +4078,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
+- [`video.plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
 
   Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
 
   **Форма вызова [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_ended(input_self)
+  video.pl_mpeg\plm_demux_has_ended(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1951) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
@@ -4098,14 +4098,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
+- [`video.plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
 
   Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
 
   **Форма вызова [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_headers(input_self)
+  video.pl_mpeg\plm_demux_has_headers(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1839) · [LMX adapter: video.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
@@ -4118,14 +4118,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
+- [`video.plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
 
   Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
 
   **Форма вызова [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_probe(input_self input_probesize)
+  video.pl_mpeg\plm_demux_probe(input_self input_probesize)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1899) · [LMX adapter: video.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3256)
@@ -4138,14 +4138,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
+- [`video.plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
   **Форма вызова [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_rewind(input_self)
+  video.pl_mpeg\plm_demux_rewind(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1944) · [LMX adapter: video.lm2:3679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679)
@@ -4158,14 +4158,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
+- [`video.plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
 
   Уничтожьте instance plmpeg и освободите все данные.
 
   **Форма вызова [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826):**
 
   ```lm2
-  video\pl_mpeg\plm_destroy(input_self)
+  video.pl_mpeg\plm_destroy(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-954) · [LMX adapter: video.lm2:3821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821)
@@ -4178,14 +4178,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
+- [`video.plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
 
   Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
 
   **Форма вызова [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_enabled(input_self)
+  video.pl_mpeg\plm_get_audio_enabled(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-966) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4198,14 +4198,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
+- [`video.plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
 
   Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
 
   **Форма вызова [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_lead_time(input_self)
+  video.pl_mpeg\plm_get_audio_lead_time(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1080) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
@@ -4218,14 +4218,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
+- [`video.plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
 
   Получите продолжительность видео основного источника в секундах.
 
   **Форма вызова [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711):**
 
   ```lm2
-  video\pl_mpeg\plm_get_duration(input_self)
+  video.pl_mpeg\plm_get_duration(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1092) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
@@ -4238,12 +4238,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
+- [`video.plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
 
   **Форма вызова [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743):**
 
   ```lm2
-  video\pl_mpeg\plm_get_height(input_self)
+  video.pl_mpeg\plm_get_height(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1052) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4256,14 +4256,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
+- [`video.plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
 
   Получить или установить цикл. По умолчанию FALSE.
 
   **Форма вызова [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749):**
 
   ```lm2
-  video\pl_mpeg\plm_get_loop(input_self)
+  video.pl_mpeg\plm_get_loop(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1110) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4276,14 +4276,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
+- [`video.plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
 
   Получите количество audio stream (0--4)  указано в шапке системы.
 
   **Форма вызова [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_audio_streams(input_self)
+  video.pl_mpeg\plm_get_num_audio_streams(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1070) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4296,14 +4296,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
+- [`video.plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
 
   Получите количество видеопотоков (0--1)  указано в шапке системы.
 
   **Форма вызова [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_video_streams(input_self)
+  video.pl_mpeg\plm_get_num_video_streams(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1042) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4316,12 +4316,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
+- [`video.plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
 
   **Форма вызова [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722):**
 
   ```lm2
-  video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
+  video.pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1064) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
@@ -4334,14 +4334,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
+- [`video.plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
 
   Получите частоту дискретизации audio stream в сэмплах в секунду.
 
   **Форма вызова [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767):**
 
   ```lm2
-  video\pl_mpeg\plm_get_samplerate(input_self)
+  video.pl_mpeg\plm_get_samplerate(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1074) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4354,14 +4354,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
+- [`video.plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
 
   Получите текущее внутреннее время в секундах.
 
   **Форма вызова [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728):**
 
   ```lm2
-  video\pl_mpeg\plm_get_time(input_self)
+  video.pl_mpeg\plm_get_time(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1088) · [LMX adapter: video.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
@@ -4374,14 +4374,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
+- [`video.plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
 
   Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
 
   **Форма вызова [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773):**
 
   ```lm2
-  video\pl_mpeg\plm_get_video_enabled(input_self)
+  video.pl_mpeg\plm_get_video_enabled(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1025) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4394,14 +4394,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
+- [`video.plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
 
   Получите ширину/высоту отображения видеопотока.
 
   **Форма вызова [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779):**
 
   ```lm2
-  video\pl_mpeg\plm_get_width(input_self)
+  video.pl_mpeg\plm_get_width(input_self)
   ```
 
   <a id="worked-capi_8f743c3fad5bb492"></a>
@@ -4410,7 +4410,7 @@
   Сравним результат `plm_get_width` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := video\pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+  int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4425,14 +4425,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
+- [`video.plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
 
   Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
 
   **Форма вызова [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785):**
 
   ```lm2
-  video\pl_mpeg\plm_has_ended(input_self)
+  video.pl_mpeg\plm_has_ended(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1118) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4445,14 +4445,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
+- [`video.plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
   Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
 
   **Форма вызова [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793):**
 
   ```lm2
-  video\pl_mpeg\plm_has_headers(input_self)
+  video.pl_mpeg\plm_has_headers(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-970) · [LMX adapter: video.lm2:3732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
@@ -4465,14 +4465,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
+- [`video.plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
 
   Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending.
 
   **Форма вызова [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458):**
 
   ```lm2
-  video\pl_mpeg\plm_probe(input_self input_probesize)
+  video.pl_mpeg\plm_probe(input_self input_probesize)
   ```
 
   <details>
@@ -4496,14 +4496,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
+- [`video.plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
 
   Перемотать все buffer обратно в начало.
 
   **Форма вызова [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832):**
 
   ```lm2
-  video\pl_mpeg\plm_rewind(input_self)
+  video.pl_mpeg\plm_rewind(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1096) · [LMX adapter: video.lm2:3821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821)
@@ -4516,12 +4516,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
+- [`video.plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
 
   **Форма вызова [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
+  video.pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1002) · [LMX adapter: video.lm2:3379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3379)
@@ -4534,12 +4534,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
+- [`video.plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
 
   **Форма вызова [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
+  video.pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1084) · [LMX adapter: video.lm2:3322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3322)
@@ -4552,14 +4552,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
+- [`video.plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
 
   Установите желаемый audio stream (0--3). Default 0.
 
   **Форма вызова [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
+  video.pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1015) · [LMX adapter: video.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3405)
@@ -4572,12 +4572,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
+- [`video.plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
 
   **Форма вызова [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401):**
 
   ```lm2
-  video\pl_mpeg\plm_set_loop(input_self input_loop)
+  video.pl_mpeg\plm_set_loop(input_self input_loop)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1114) · [LMX adapter: video.lm2:3395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3395)
@@ -4590,12 +4590,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
+- [`video.plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
 
   **Форма вызова [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
+  video.pl_mpeg\plm_set_video_enabled(input_self input_enabled)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1029) · [LMX adapter: video.lm2:3379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3379)
@@ -4608,14 +4608,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
+- [`video.plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
 
   ---------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
 
   **Форма вызова [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175):**
 
   ```lm2
-  video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
+  video.pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   <details>
@@ -4635,14 +4635,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
+- [`video.plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
 
   Уничтожьте видеодекодер и освободите все данные.
 
   **Форма вызова [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901):**
 
   ```lm2
-  video\pl_mpeg\plm_video_destroy(input_self)
+  video.pl_mpeg\plm_video_destroy(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2794) · [LMX adapter: video.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896)
@@ -4655,12 +4655,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
+- [`video.plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
 
   **Форма вызова [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_height(input_self)
+  video.pl_mpeg\plm_video_get_height(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2824) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
@@ -4673,12 +4673,12 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
+- [`video.plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
 
   **Форма вызова [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
+  video.pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2812) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
@@ -4691,14 +4691,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
+- [`video.plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
 
   Получите текущее внутреннее время в секундах.
 
   **Форма вызова [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_time(input_self)
+  video.pl_mpeg\plm_video_get_time(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2834) · [LMX adapter: video.lm2:3837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
@@ -4711,14 +4711,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
+- [`video.plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
 
   Получите ширину/высоту дисплея.
 
   **Форма вызова [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_width(input_self)
+  video.pl_mpeg\plm_video_get_width(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2818) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
@@ -4731,14 +4731,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
+- [`video.plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
   **Форма вызова [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_ended(input_self)
+  video.pl_mpeg\plm_video_has_ended(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2851) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
@@ -4751,14 +4751,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
+- [`video.plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
 
   Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
 
   **Форма вызова [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_header(input_self)
+  video.pl_mpeg\plm_video_has_header(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2921) · [LMX adapter: video.lm2:3858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
@@ -4771,14 +4771,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
+- [`video.plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
   **Форма вызова [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907):**
 
   ```lm2
-  video\pl_mpeg\plm_video_rewind(input_self)
+  video.pl_mpeg\plm_video_rewind(input_self)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2843) · [LMX adapter: video.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896)
@@ -4791,14 +4791,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
+- [`video.plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
 
   Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
 
   **Форма вызова [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
+  video.pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2830) · [LMX adapter: video.lm2:3476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3476)
@@ -4811,14 +4811,14 @@
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
+- [`video.plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
   **Форма вызова [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_time(input_self input_time)
+  video.pl_mpeg\plm_video_set_time(input_self input_time)
   ```
 
   **Реализация в заголовке:** [pl_mpeg.h:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2838) · [LMX adapter: video.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3463)
@@ -4845,7 +4845,7 @@ BlackVideoFrame:
             width := 16
             height := 16
             fps := 30
-        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
+        video.jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
 В файл попадает кадр MPEG. У функции нет возвращаемого значения, поэтому ошибки записи нужно проверять у самого потока.
@@ -4863,10 +4863,10 @@ BlackVideoFrame:
 
 ```lm2
 CanReadStartCode:
-    buffer :@video\pl_mpeg\plm_buffer_t
+    buffer :@video.pl_mpeg\plm_buffer_t
     return: int
     run:
-        remaining :size_t video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        remaining :size_t video.pl_mpeg\plm_buffer_get_remaining(buffer)
         return: remaining >= 4
 ```
 
@@ -4885,7 +4885,7 @@ CanReadStartCode:
 
 **Аргументы:** `context` — Контекст nestegg: `read_reset` возвращает парсер к последнему корректному состоянию перед ошибкой `read_packet`.
 
-- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861)
+- [`video.nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861)
 
   Сбросьте состояние синтаксического анализатора до последнего допустимого состояния перед сбоем nestegg_read_packet.
 
@@ -4895,7 +4895,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2861):**
 
   ```lm2
-  video\nestegg\nestegg_read_reset(input_context)
+  video.nestegg\nestegg_read_reset(input_context)
   ```
 
   <a id="worked-capi_e6da36f56a9a2c5a"></a>
@@ -4904,7 +4904,7 @@ CanReadStartCode:
   Сверим ответ `nestegg_read_reset` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := video\nestegg\nestegg_read_reset(context), matches := observed = expected
+  int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4933,7 +4933,7 @@ CanReadStartCode:
 | `context`, `io`, `callback`, `max_offset`, `duration`, `scale` | Контейнер nestegg, callback ввода/журнала, граница чтения в байтах и места для длительности/временного масштаба в наносекундах. |
 | `buffer`, `length`, `start_pos`, `end_pos`, `tstamp` | Байты для определения контейнера и выходные позиции cue в байтах/временная метка в наносекундах. |
 
-- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326)
+- [`video.H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326)
 
   Инициализировать сеанс кодирования
 
@@ -4943,7 +4943,7 @@ CanReadStartCode:
   **Форма вызова [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2326):**
 
   ```lm2
-  video\minih264\H264E_init(input_enc input_param)
+  video.minih264\H264E_init(input_enc input_param)
   ```
 
   **Реализация в заголовке:** [minih264e.h:11182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11182) · [LMX adapter: video.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317)
@@ -4956,14 +4956,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
+- [`video.H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
 
   Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
 
   **Форма вызова [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290):**
 
   ```lm2
-  video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
+  video.minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
   <details>
@@ -4983,7 +4983,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
+- [`video.H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
 
   Возвращает требования к постоянной и рабочей memory для заданных параметров кодирования.
 
@@ -5007,7 +5007,7 @@ CanReadStartCode:
   **Форма вызова [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344):**
 
   ```lm2
-  video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
+  video.minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
   ```
 
   **Реализация в заголовке:** [minih264e.h:11678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11678) · [LMX adapter: video.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331)
@@ -5043,14 +5043,14 @@ CanReadStartCode:
           int:
               persistentSize := 0
               scratchSize := 0
-          Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-          encoder :@video\minih264\H264E_persist_t Standard\malloc(persistentSize)
-          scratch :@video\minih264\H264E_scratch_t Standard\malloc(scratchSize)
+          Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+          encoder :@video.minih264\H264E_persist_t Standard\malloc(persistentSize)
+          scratch :@video.minih264\H264E_scratch_t Standard\malloc(scratchSize)
           pixels :@uchar Standard\malloc(384)
           Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
           Standard\memset(pixels 128 384)
-          Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
-          frame :video\minih264\H264E_io_yuv_t
+          Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+          frame :video.minih264\H264E_io_yuv_t
           frame\yuv[0] := pixels
           frame\yuv[1] := @pixels[256]
           frame\yuv[2] := @pixels[320]
@@ -5070,7 +5070,7 @@ CanReadStartCode:
               sps := 0
               pps := 0
               idr := 0
-          Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
           Standard\assert(encoded != 0 && size > 8)
           i :int 0
           while: i + 3 < size
@@ -5096,12 +5096,12 @@ CanReadStartCode:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=ru&ref=main#line-1)
 
-- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L17)
+- [`video.abs`](../../docs/core_catalog/bindings/video.lm2#L17)
 
   **Форма вызова [`abs`](../../docs/core_catalog/bindings/video.lm2#L17):**
 
   ```lm2
-  video\h264bsd\abs(input_a)
+  video.h264bsd\abs(input_a)
   ```
 
   Источник: [h264bsd_util.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:12](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
@@ -5112,12 +5112,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L28)
+- [`video.clip`](../../docs/core_catalog/bindings/video.lm2#L28)
 
   **Форма вызова [`clip`](../../docs/core_catalog/bindings/video.lm2#L28):**
 
   ```lm2
-  video\h264bsd\clip(input_x input_y input_z)
+  video.h264bsd\clip(input_x input_y input_z)
   ```
 
   Источник: [h264bsd_util.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:21](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
@@ -5128,7 +5128,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
+- [`video.h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
 
   ------------------------------------------------------------------------------
 
@@ -5139,7 +5139,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680):**
 
   ```lm2
-  video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
+  video.h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
   <details>
@@ -5171,7 +5171,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
+- [`video.h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
 
   ------------------------------------------------------------------------------
 
@@ -5182,7 +5182,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
+  video.h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
 
   <details>
@@ -5221,7 +5221,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
+- [`video.h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
 
   ------------------------------------------------------------------------------
 
@@ -5232,7 +5232,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
+  video.h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
 
   <details>
@@ -5264,7 +5264,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
+- [`video.h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
 
   ------------------------------------------------------------------------------
 
@@ -5275,7 +5275,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
+  video.h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
 
   <details>
@@ -5306,7 +5306,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
+- [`video.h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
 
   ------------------------------------------------------------------------------
 
@@ -5317,7 +5317,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
+  video.h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
 
   <details>
@@ -5347,7 +5347,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
+- [`video.h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
 
   ------------------------------------------------------------------------------
 
@@ -5358,7 +5358,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
+  video.h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
   <details>
@@ -5388,7 +5388,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
+- [`video.h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
 
   ------------------------------------------------------------------------------
 
@@ -5399,7 +5399,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
+  video.h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
 
   <details>
@@ -5428,14 +5428,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
+- [`video.h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
 
   lint -e715 отключить информацию о lint nalUnitType не упоминается
 
   **Форма вызова [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
+  video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
   ```
 
   **Реализация C:** [h264bsd_slice_header.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1400)
@@ -5448,7 +5448,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
+- [`video.h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
 
   ------------------------------------------------------------------------------
 
@@ -5459,7 +5459,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
+  video.h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
   <details>
@@ -5491,12 +5491,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
+- [`video.h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
 
   **Форма вызова [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283):**
 
   ```lm2
-  video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
+  video.h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
   ```
 
   Источник: [h264bsd_macroblock_layer.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
@@ -5507,14 +5507,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
+- [`video.h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500):**
 
   ```lm2
-  video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
+  video.h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
   <details>
@@ -5545,7 +5545,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
+- [`video.h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
 
   ------------------------------------------------------------------------------
 
@@ -5556,7 +5556,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662):**
 
   ```lm2
-  video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
+  video.h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
 
   <details>
@@ -5585,7 +5585,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
+- [`video.h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
 
   ------------------------------------------------------------------------------
 
@@ -5596,7 +5596,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487):**
 
   ```lm2
-  video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
+  video.h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
   <details>
@@ -5644,7 +5644,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
+- [`video.h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
 
   ------------------------------------------------------------------------------
 
@@ -5655,7 +5655,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723):**
 
   ```lm2
-  video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
+  video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
   <details>
@@ -5684,14 +5684,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
+- [`video.h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271):**
 
   ```lm2
-  video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
+  video.h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
 
   <details>
@@ -5720,14 +5720,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
+- [`video.h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168):**
 
   ```lm2
-  video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
+  video.h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
   <details>
@@ -5756,14 +5756,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
+- [`video.h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushDpb(input_dpb)
+  video.h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
   <details>
@@ -5788,14 +5788,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
+- [`video.h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467):**
 
   ```lm2
-  video\h264bsd\h264bsdFreeDpb(input_dpb)
+  video.h264bsd\h264bsdFreeDpb(input_dpb)
   ```
 
   <details>
@@ -5820,7 +5820,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
+- [`video.h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
 
   ------------------------------------------------------------------------------
 
@@ -5831,7 +5831,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
+  video.h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
   <details>
@@ -5860,14 +5860,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
+- [`video.h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
+  video.h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
 
   <details>
@@ -5892,7 +5892,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
+- [`video.h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
 
   ------------------------------------------------------------------------------
 
@@ -5903,7 +5903,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116):**
 
   ```lm2
-  video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
+  video.h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
   <details>
@@ -5926,7 +5926,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
+- [`video.h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
 
   ------------------------------------------------------------------------------
 
@@ -5937,7 +5937,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153):**
 
   ```lm2
-  video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+  video.h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   <details>
@@ -5968,7 +5968,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
+- [`video.h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
 
   ------------------------------------------------------------------------------
 
@@ -5979,7 +5979,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453):**
 
   ```lm2
-  video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
+  video.h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
 
   <details>
@@ -6009,7 +6009,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
+- [`video.h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
 
   ------------------------------------------------------------------------------
 
@@ -6020,7 +6020,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474):**
 
   ```lm2
-  video\h264bsd\h264bsdInitRefPicList(input_dpb)
+  video.h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
 
   <details>
@@ -6050,7 +6050,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
+- [`video.h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
 
   ------------------------------------------------------------------------------
 
@@ -6061,7 +6061,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594):**
 
   ```lm2
-  video\h264bsd\h264bsdInitStorage(input_pStorage)
+  video.h264bsd\h264bsdInitStorage(input_pStorage)
   ```
 
   <details>
@@ -6089,7 +6089,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
+- [`video.h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
 
   ------------------------------------------------------------------------------
 
@@ -6100,7 +6100,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322):**
 
   ```lm2
-  video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
+  video.h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
   <details>
@@ -6130,14 +6130,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
+- [`video.h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6167,14 +6167,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
+- [`video.h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6199,14 +6199,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
+- [`video.h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
+  video.h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   <details>
@@ -6232,14 +6232,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
+- [`video.h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6264,12 +6264,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
+- [`video.h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
 
   **Форма вызова [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+  video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   **Реализация C:** [h264bsd_reconstruct.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-865)
@@ -6282,12 +6282,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
+- [`video.h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
 
   **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
+  video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
   ```
 
   **Реализация C:** [h264bsd_reconstruct.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1003)
@@ -6300,14 +6300,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
+- [`video.h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6333,12 +6333,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
+- [`video.h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
 
   **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+  video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   **Реализация C:** [h264bsd_reconstruct.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1599)
@@ -6351,12 +6351,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
+- [`video.h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
 
   **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+  video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   **Реализация C:** [h264bsd_reconstruct.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1395)
@@ -6369,14 +6369,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
+- [`video.h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+  video.h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   <details>
@@ -6401,12 +6401,12 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
+- [`video.h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
 
   **Форма вызова [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+  video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   **Реализация C:** [h264bsd_reconstruct.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-608)
@@ -6419,14 +6419,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
+- [`video.h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
   <details>
@@ -6451,14 +6451,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
+- [`video.h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
   <details>
@@ -6483,14 +6483,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
+- [`video.h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
+  video.h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
 
   <details>
@@ -6515,7 +6515,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
+- [`video.h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
 
   ------------------------------------------------------------------------------
 
@@ -6526,7 +6526,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
+  video.h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
   <details>
@@ -6555,7 +6555,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
+- [`video.h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
 
   ------------------------------------------------------------------------------
 
@@ -6566,7 +6566,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488):**
 
   ```lm2
-  video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
+  video.h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
 
   <details>
@@ -6595,7 +6595,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
+- [`video.h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
 
   ------------------------------------------------------------------------------
 
@@ -6606,7 +6606,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
+  video.h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
   <details>
@@ -6635,7 +6635,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
+- [`video.h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
 
   ------------------------------------------------------------------------------
 
@@ -6646,7 +6646,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
+  video.h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
   <details>
@@ -6675,14 +6675,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
+- [`video.h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39):**
 
   ```lm2
-  video\h264bsd\h264bsdMbPartPredMode(input_mbType)
+  video.h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
 
   <details>
@@ -6707,7 +6707,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
+- [`video.h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
 
   ------------------------------------------------------------------------------
 
@@ -6718,7 +6718,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644):**
 
   ```lm2
-  video\h264bsd\h264bsdMoreRbspData(input_strmData)
+  video.h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
   <details>
@@ -6749,7 +6749,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
+- [`video.h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
 
   ------------------------------------------------------------------------------
 
@@ -6760,7 +6760,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
 
   <details>
@@ -6788,7 +6788,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
+- [`video.h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
 
   ------------------------------------------------------------------------------
 
@@ -6799,7 +6799,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
   <details>
@@ -6827,7 +6827,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
+- [`video.h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
 
   ------------------------------------------------------------------------------
 
@@ -6838,7 +6838,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
 
   <details>
@@ -6866,7 +6866,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
+- [`video.h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
 
   ------------------------------------------------------------------------------
 
@@ -6877,7 +6877,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
+  video.h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
 
   <details>
@@ -6905,7 +6905,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
+- [`video.h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
 
   ------------------------------------------------------------------------------
 
@@ -6916,7 +6916,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132):**
 
   ```lm2
-  video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
+  video.h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
 
   <details>
@@ -6945,14 +6945,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
+- [`video.h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49):**
 
   ```lm2
-  video\h264bsd\h264bsdNumMbPart(input_mbType)
+  video.h264bsd\h264bsdNumMbPart(input_mbType)
   ```
 
   <a id="worked-capi_8c122af9a1d95035"></a>
@@ -6962,10 +6962,10 @@ CanReadStartCode:
 
   ```lm2
   ReadH264bsdNumMbPart:
-      mbType :video\h264bsd\mbType_e
-      return: video\h264bsd\u32
+      mbType :video.h264bsd\mbType_e
+      return: video.h264bsd\u32
       run:
-          return: video\h264bsd\h264bsdNumMbPart(mbType)
+          return: video.h264bsd\h264bsdNumMbPart(mbType)
   ```
 
   При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
@@ -6992,14 +6992,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
+- [`video.h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673):**
 
   ```lm2
-  video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
+  video.h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
   <details>
@@ -7024,14 +7024,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
+- [`video.h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55):**
 
   ```lm2
-  video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
+  video.h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
 
   <details>
@@ -7056,7 +7056,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
+- [`video.h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
 
   ------------------------------------------------------------------------------
 
@@ -7067,7 +7067,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
+  video.h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
   <details>
@@ -7096,7 +7096,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
+- [`video.h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
 
   ------------------------------------------------------------------------------
 
@@ -7107,7 +7107,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
+  video.h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
 
   <details>
@@ -7136,7 +7136,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
+- [`video.h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
 
   ------------------------------------------------------------------------------
 
@@ -7147,7 +7147,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
+  video.h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
   <details>
@@ -7176,7 +7176,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
+- [`video.h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
 
   ------------------------------------------------------------------------------
 
@@ -7187,7 +7187,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652):**
 
   ```lm2
-  video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
+  video.h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
 
   <details>
@@ -7217,7 +7217,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
+- [`video.h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
 
   ------------------------------------------------------------------------------
 
@@ -7228,7 +7228,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101):**
 
   ```lm2
-  video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
+  video.h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
   <details>
@@ -7257,14 +7257,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
+- [`video.h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164):**
 
   ```lm2
-  video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+  video.h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   <details>
@@ -7290,7 +7290,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
+- [`video.h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
 
   ------------------------------------------------------------------------------
 
@@ -7301,7 +7301,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601):**
 
   ```lm2
-  video\h264bsd\h264bsdResetStorage(input_pStorage)
+  video.h264bsd\h264bsdResetStorage(input_pStorage)
   ```
 
   <details>
@@ -7330,7 +7330,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
+- [`video.h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
 
   ------------------------------------------------------------------------------
 
@@ -7341,7 +7341,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502):**
 
   ```lm2
-  video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
+  video.h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
 
   <details>
@@ -7370,7 +7370,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
+- [`video.h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
 
   ------------------------------------------------------------------------------
 
@@ -7381,7 +7381,7 @@ CanReadStartCode:
   **Форма вызова [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517):**
 
   ```lm2
-  video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
+  video.h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
   <details>
@@ -7410,14 +7410,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
+- [`video.h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663):**
 
   ```lm2
-  video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
+  video.h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
   <details>
@@ -7442,14 +7442,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
+- [`video.h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563):**
 
   ```lm2
-  video\h264bsd\h264bsdValidParamSets(input_pStorage)
+  video.h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
 
   <details>
@@ -7481,14 +7481,14 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
+- [`video.nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
 
   Уничтожьте context гнезда и освободите связанную memory.
 
   **Форма вызова [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870):**
 
   ```lm2
-  video\nestegg\nestegg_destroy(input_context)
+  video.nestegg\nestegg_destroy(input_context)
   ```
 
   **Реализация C:** [nestegg.c:2755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2755)
@@ -7501,7 +7501,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
+- [`video.nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
 
   Запросите продолжительность медиапотока в наносекундах.
 
@@ -7511,7 +7511,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589):**
 
   ```lm2
-  video\nestegg\nestegg_duration(input_context input_duration)
+  video.nestegg\nestegg_duration(input_context input_duration)
   ```
 
   **Реализация C:** [nestegg.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2765)
@@ -7524,7 +7524,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
+- [`video.nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
 
   Запросите начальное и конечное offset для определенного кластера.
 
@@ -7534,7 +7534,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705):**
 
   ```lm2
-  video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
+  video.nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
   ```
 
   **Реализация C:** [nestegg.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2803)
@@ -7547,7 +7547,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
+- [`video.nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
 
   Запросите наличие подсказок.
 
@@ -7557,7 +7557,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854):**
 
   ```lm2
-  video\nestegg\nestegg_has_cues(input_context)
+  video.nestegg\nestegg_has_cues(input_context)
   ```
 
   **Реализация C:** [nestegg.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3953)
@@ -7570,7 +7570,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
+- [`video.nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
 
   Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
 
@@ -7580,7 +7580,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842):**
 
   ```lm2
-  video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
+  video.nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
   ```
 
   **Реализация C:** [nestegg.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2675)
@@ -7593,7 +7593,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
+- [`video.nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
 
   Попробуйте определить, похож ли buffer на начало файла Mkv.
 
@@ -7603,7 +7603,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
+  video.nestegg\nestegg_sniff_mkv(input_buffer input_length)
   ```
 
   **Реализация C:** [nestegg.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3981)
@@ -7616,7 +7616,7 @@ CanReadStartCode:
 
   [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
-- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
+- [`video.nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
 
   Попробуйте определить, похож ли buffer на начало файла WebM.
 
@@ -7626,7 +7626,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_webm(input_buffer input_length)
+  video.nestegg\nestegg_sniff_webm(input_buffer input_length)
   ```
 
   **Реализация C:** [nestegg.c:3976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3976)
@@ -7652,9 +7652,9 @@ CanReadStartCode:
       return: int
       run:
           header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
-          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
-          Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
-          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+          Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+          Standard\assert(video.nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+          Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
           Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
           return: 0
   ```
@@ -7663,7 +7663,7 @@ CanReadStartCode:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=ru&ref=main#line-1)
 
-- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616)
+- [`video.nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616)
 
   Запросите масштаб tstamp медиапотока в наносекундах.
 
@@ -7673,7 +7673,7 @@ CanReadStartCode:
   **Форма вызова [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2616):**
 
   ```lm2
-  video\nestegg\nestegg_tstamp_scale(input_context input_scale)
+  video.nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
 
   <details>
@@ -7700,11 +7700,11 @@ CanReadStartCode:
 
 ```lm2
 OddFrameWidth:
-    const: options :@video\minih264\H264E_create_param_t
+    const: options :@video.minih264\H264E_create_param_t
     @int: stateSize scratchSize
     return: int
     run:
-        return: video\minih264\H264E_sizeof(options stateSize scratchSize)
+        return: video.minih264\H264E_sizeof(options stateSize scratchSize)
 ```
 
 Код 5 указывает на нечётную ширину. Размеры ещё не рассчитаны. Повторим запрос с чётной шириной до выделения памяти.
@@ -7722,11 +7722,11 @@ OddFrameWidth:
 
 ```lm2
 LeadingZeros:
-    return: video\h264bsd\u32
+    return: video.h264bsd\u32
     run:
-        word :video\h264bsd\u32 1
-        bitCount :video\h264bsd\u32 8
-        return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)
+        word :video.h264bsd\u32 1
+        bitCount :video.h264bsd\u32 8
+        return: video.h264bsd\h264bsdCountLeadingZeros(word bitCount)
 ```
 
 До первой единицы расположены семь нулей. Та же единица в четырёхбитном слове дала бы три нуля.
@@ -7748,7 +7748,7 @@ DetectWebm:
     return: int
     run:
         length :size_t 4
-        return: video\nestegg\nestegg_sniff_webm(header length)
+        return: video.nestegg\nestegg_sniff_webm(header length)
 ```
 
 Результат 0 означает отсутствие обязательного заголовка EBML, с которого начинается файл WebM.

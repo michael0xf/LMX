@@ -1,47 +1,6 @@
 <details>
-<summary>Связанные материалы (145)</summary>
+<summary>Связанные материалы (104)</summary>
 
-- [LMX adapter: net.lm2:20095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20095)
-- [LMX adapter: net.lm2:4324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4324)
-- [LMX adapter: net.lm2:4334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4334)
-- [LMX adapter: net.lm2:4344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4344)
-- [LMX adapter: net.lm2:4355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4355)
-- [LMX adapter: net.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4365)
-- [LMX adapter: net.lm2:4382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4382)
-- [LMX adapter: net.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4398)
-- [LMX adapter: net.lm2:4421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4421)
-- [LMX adapter: net.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4442)
-- [LMX adapter: net.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4456)
-- [LMX adapter: net.lm2:4476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4476)
-- [LMX adapter: net.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4497)
-- [LMX adapter: net.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4519)
-- [LMX adapter: net.lm2:4538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4538)
-- [LMX adapter: net.lm2:4557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4557)
-- [LMX adapter: net.lm2:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4572)
-- [LMX adapter: net.lm2:4591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4591)
-- [LMX adapter: net.lm2:4632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4632)
-- [LMX adapter: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
-- [LMX adapter: net.lm2:4696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4696)
-- [LMX adapter: net.lm2:4722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4722)
-- [LMX adapter: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
-- [LMX adapter: net.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4811)
-- [LMX adapter: net.lm2:4836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
-- [LMX adapter: net.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4853)
-- [LMX adapter: net.lm2:4870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4870)
-- [LMX adapter: net.lm2:4904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4904)
-- [LMX adapter: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
-- [LMX adapter: net.lm2:4957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4957)
-- [LMX adapter: net.lm2:4981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4981)
-- [LMX adapter: net.lm2:5007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5007)
-- [LMX adapter: net.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5020)
-- [LMX adapter: net.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5032)
-- [LMX adapter: net.lm2:5044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
-- [LMX adapter: net.lm2:5056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5056)
-- [LMX adapter: net.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5069)
-- [LMX adapter: net.lm2:5091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5091)
-- [LMX adapter: net.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5104)
-- [LMX adapter: net.lm2:5116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5116)
-- [LMX adapter: net.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5131)
 - [Исходник C: altcp.h:129 (lwip: altcp\_get\_tcp\_addrinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129)
 - [Исходник C: mdns.h:1195 (mdns: mdns\_answer\_add\_question\_unicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195)
 - [Исходник C: mdns.h:1212 (mdns: mdns\_answer\_add\_record\_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212)
@@ -225,12 +184,10 @@ URI, Uniform Resource Identifier, отделяет scheme, authority, path, quer
 family — AF_INET6 выбранной native platform; text — C string ::1; address — writable buffer для 16-byte IPv6 address.
 
 ```lmx
-net\dns\cares\ares_inet_pton(family text address)
+net.dns\cares\ares_inet_pton(family text address)
 ```
 
 Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
-
-Пример и операции: [net\\dns\\cares\\ares\_inet\_pton](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5960).
 
 <a id="reading-figure-4"></a>
 
@@ -245,12 +202,10 @@ IPv6 address имеет фиксированный binary size, хотя дли�
 address содержит корректный IPv6 address; text — writable buffer на 64 bytes; family — AF_INET6.
 
 ```lmx
-net\dns\cares\ares_inet_ntop(family address text 64)
+net.dns\cares\ares_inet_ntop(family address text 64)
 ```
 
 Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
-
-Пример и операции: [net\\dns\\cares\\ares\_inet\_ntop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5978).
 
 <a id="reading-figure-5"></a>
 
@@ -269,12 +224,10 @@ DNS распределяет name space по hierarchy и возвращает r
 channel — инициализированный c-ares channel; node — example.org; service — 443. hints, callback и context готовы и живут до completion.
 
 ```lmx
-net\dns\cares\ares_getaddrinfo(channel node service hints callback context)
+net.dns\cares\ares_getaddrinfo(channel node service hints callback context)
 ```
 
 Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.
-
-Пример и операции: [net\\dns\\cares\\ares\_getaddrinfo](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6132).
 
 <a id="reading-figure-6"></a>
 
@@ -924,49 +877,8 @@ Context готов до вызова: completion может произойти �
 3. RFC 1034 — Name space specifications and terminology — перевод [Domain name space имеет структуру дерева…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
 
 <details>
-<summary>Связанные материалы (145)</summary>
+<summary>Связанные материалы (104)</summary>
 
-- [LMX adapter: net.lm2:20095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20095)
-- [LMX adapter: net.lm2:4324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4324)
-- [LMX adapter: net.lm2:4334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4334)
-- [LMX adapter: net.lm2:4344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4344)
-- [LMX adapter: net.lm2:4355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4355)
-- [LMX adapter: net.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4365)
-- [LMX adapter: net.lm2:4382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4382)
-- [LMX adapter: net.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4398)
-- [LMX adapter: net.lm2:4421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4421)
-- [LMX adapter: net.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4442)
-- [LMX adapter: net.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4456)
-- [LMX adapter: net.lm2:4476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4476)
-- [LMX adapter: net.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4497)
-- [LMX adapter: net.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4519)
-- [LMX adapter: net.lm2:4538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4538)
-- [LMX adapter: net.lm2:4557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4557)
-- [LMX adapter: net.lm2:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4572)
-- [LMX adapter: net.lm2:4591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4591)
-- [LMX adapter: net.lm2:4632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4632)
-- [LMX adapter: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
-- [LMX adapter: net.lm2:4696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4696)
-- [LMX adapter: net.lm2:4722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4722)
-- [LMX adapter: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
-- [LMX adapter: net.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4811)
-- [LMX adapter: net.lm2:4836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
-- [LMX adapter: net.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4853)
-- [LMX adapter: net.lm2:4870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4870)
-- [LMX adapter: net.lm2:4904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4904)
-- [LMX adapter: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
-- [LMX adapter: net.lm2:4957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4957)
-- [LMX adapter: net.lm2:4981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4981)
-- [LMX adapter: net.lm2:5007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5007)
-- [LMX adapter: net.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5020)
-- [LMX adapter: net.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5032)
-- [LMX adapter: net.lm2:5044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
-- [LMX adapter: net.lm2:5056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5056)
-- [LMX adapter: net.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5069)
-- [LMX adapter: net.lm2:5091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5091)
-- [LMX adapter: net.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5104)
-- [LMX adapter: net.lm2:5116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5116)
-- [LMX adapter: net.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5131)
 - [Исходник C: altcp.h:129 (lwip: altcp\_get\_tcp\_addrinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129)
 - [Исходник C: mdns.h:1195 (mdns: mdns\_answer\_add\_question\_unicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195)
 - [Исходник C: mdns.h:1212 (mdns: mdns\_answer\_add\_record\_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212)

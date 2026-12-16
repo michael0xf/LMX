@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 CRC добавляет проверку целостности, FEC — избыточность для исправления ошибок, а interleaving переставляет данные перед передачей. Размеры закодированного и исходного блоков определяются выбранной схемой.
 
@@ -30,14 +30,14 @@ CRC добавляет проверку целостности, FEC — избы
 | `_sym_in_bps`, `_sym_out_bps`, `_bps`, `_num_written` | Разрядность символов до/после преобразования и место для фактически записанного числа символов. |
 | `_soft_bits`, `_k` | Мягкие решения по отдельным битам и их количество. |
 
-- [`audio\dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219)
+- [`audio.dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219)
 
   полезные function
 
   **Форма вызова [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
+  audio.dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
   <details>
@@ -59,14 +59,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792)
+- [`audio.dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792)
 
   подсчитывает количество разных bit между двумя array символов
 
   **Форма вызова [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
+  audio.dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
 
   <details>
@@ -86,14 +86,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346)
+- [`audio.dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346)
 
   преобразует символ, закодированный серым, в двоично-десятичный (BCD)
 
   **Форма вызова [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
+  audio.dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
   <details>
@@ -113,14 +113,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352)
+- [`audio.dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352)
 
   преобразует двоично-десятичный код (BCD) в серый, гарантируя, что последовательные значения отличаются ровно на один bit
 
   **Форма вызова [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
+  audio.dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
   <details>
@@ -140,14 +140,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261)
+- [`audio.dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261)
 
   Подсчет ведущих нулей в integer
 
   **Форма вызова [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
+  audio.dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
 
   <details>
@@ -167,14 +167,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267)
+- [`audio.dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267)
 
   Подсчитайте количество единиц в integer (собственная длина)
 
   **Форма вызова [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones(input__x)
   ```
 
   <a id="worked-capi_cbdf6e17c21cdbbc"></a>
@@ -183,7 +183,7 @@ CRC добавляет проверку целостности, FEC — избы
   Посчитаем активные флаги в байте 0x35.
 
   ```lm2
-  uint: mask := 0x35, active := audio\dsp\liquid_dsp\liquid_count_ones(mask)
+  uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   В двоичной записи 00110101 четыре единицы.
@@ -205,14 +205,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273)
+- [`audio.dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273)
 
   Подсчитать количество единиц в integer (собственная длина) по модулю 2
 
   **Форма вызова [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
 
   <details>
@@ -232,14 +232,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374)
+- [`audio.dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374)
 
   Подсчитайте количество единиц в 16-битном integer по модулю 2.
 
   **Форма вызова [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-71)
@@ -252,14 +252,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402)
+- [`audio.dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402)
 
   Подсчитайте количество единиц в 32-битном integer по модулю 2.
 
   **Форма вызова [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-77)
@@ -272,14 +272,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380)
+- [`audio.dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380)
 
   Подсчитайте количество единиц в 16-битном integer.
 
   **Форма вызова [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-35)
@@ -292,14 +292,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408)
+- [`audio.dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408)
 
   Подсчитайте количество единиц в 32-битном integer.
 
   **Форма вызова [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-42)
@@ -312,14 +312,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604)
+- [`audio.dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604)
 
   Окно Хэмминга
 
   **Форма вызова [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
   <details>
@@ -339,14 +339,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934)
+- [`audio.dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934)
 
   array кругового сдвига влево на _b bit
 
   **Форма вызова [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -366,14 +366,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942)
+- [`audio.dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942)
 
   сдвиг array влево на _b bit, заполнение нулями
 
   **Форма вызова [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
   <details>
@@ -393,14 +393,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950)
+- [`audio.dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950)
 
   array кругового сдвига влево на _b byte
 
   **Форма вызова [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -420,14 +420,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958)
+- [`audio.dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958)
 
   сдвиг array влево на _b byte, заполнение нулями
 
   **Форма вызова [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
   <details>
@@ -447,14 +447,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279)
+- [`audio.dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279)
 
   Самый старший битовый index
 
   **Форма вызова [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_msb_index(input__x)
+  audio.dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
 
   <details>
@@ -494,14 +494,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098)
+- [`audio.dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098)
 
   упаковать двоичный array с символом(ами)
 
   **Форма вызова [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
+  audio.dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
   <details>
@@ -521,14 +521,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878)
+- [`audio.dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878)
 
   упаковывать однобитовые символы в byte (8-битовые символы)
 
   **Форма вызова [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -548,14 +548,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903)
+- [`audio.dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903)
 
   упаковать мягкие bit в символ
 
   **Форма вызова [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
+  audio.dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
   <details>
@@ -575,14 +575,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966)
+- [`audio.dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966)
 
   array кругового сдвига вправо на _b bit
 
   **Форма вызова [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -602,14 +602,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974)
+- [`audio.dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974)
 
   сдвиг array вправо на _b bit, заполнение нулями
 
   **Форма вызова [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
   <details>
@@ -629,14 +629,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982)
+- [`audio.dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982)
 
   array кругового сдвига вправо на _b byte
 
   **Форма вызова [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -656,14 +656,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047)
+- [`audio.dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047)
 
   переупаковать byte с произвольными размерами символов
 
   **Форма вызова [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -683,14 +683,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352)
+- [`audio.dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352)
 
   обратный byte, слово и т. д.
 
   **Форма вызова [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
 
   <details>
@@ -712,14 +712,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292)
+- [`audio.dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292)
 
   обратное integer с bit данных 16
 
   **Форма вызова [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint16(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-225)
@@ -732,14 +732,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298)
+- [`audio.dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298)
 
   обратное integer с bit данных 24
 
   **Форма вызова [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint24(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-232)
@@ -752,14 +752,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304)
+- [`audio.dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304)
 
   обратное integer с bit данных 32
 
   **Форма вызова [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint32(input__x)
   ```
 
   **Реализация C:** [byte_utilities.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-240)
@@ -772,14 +772,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990)
+- [`audio.dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990)
 
   сдвиг array вправо на _b byte, заполнение нулями
 
   **Форма вызова [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
   <details>
@@ -799,14 +799,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401)
+- [`audio.dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401)
 
   распечатать битовую строку в array char
 
   **Форма вызова [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
+  audio.dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
   ```
 
   **Реализация C:** [byte_utilities.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-161)
@@ -819,14 +819,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081)
+- [`audio.dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081)
 
   распаковать символы из двоичного array
 
   **Форма вызова [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
+  audio.dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
   <details>
@@ -846,14 +846,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888)
+- [`audio.dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888)
 
   распаковать 8-битовые символы (полные byte) в однобитовые символы
 
   **Форма вызова [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -873,14 +873,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233)
+- [`audio.dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233)
 
   распаковать мягкие bit в символ
 
   **Форма вызова [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
+  audio.dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
 
   <details>
@@ -909,14 +909,14 @@ CRC добавляет проверку целостности, FEC — избы
 | `_msg`, `_n` | Буфер сообщения и длина полезной части в байтах. Для append буфер также вмещает CRC. |
 | `_key` | Вычисленное значение CRC для отдельной проверки. |
 
-- [`audio\dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836)
+- [`audio.dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836)
 
   сгенерировать ключ обнаружения ошибок и добавить в конец сообщения
 
   **Форма вызова [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
   ```
 
   **Реализация C:** [crc.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-142)
@@ -929,14 +929,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844)
+- [`audio.dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844)
 
   проверить сообщение с ключом, добавленным в конец array
 
   **Форма вызова [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
   ```
 
   **Реализация C:** [crc.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-183)
@@ -949,14 +949,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858)
+- [`audio.dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858)
 
   генерировать ключ обнаружения ошибок
 
   **Форма вызова [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
   ```
 
   **Реализация C:** [crc.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-117)
@@ -969,14 +969,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066)
+- [`audio.dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066)
 
   получить длину CRC (byte)
 
   **Форма вызова [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_get_length(input__scheme)
+  audio.dsp\liquid_dsp\crc_get_length(input__scheme)
   ```
 
   <a id="worked-capi_54d00b8371389dc9"></a>
@@ -985,7 +985,7 @@ CRC добавляет проверку целостности, FEC — избы
   Сравним результат `crc_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\crc_get_length(_scheme)
+  measured :uint audio.dsp\liquid_dsp\crc_get_length(_scheme)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1001,14 +1001,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072)
+- [`audio.dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072)
 
   получить размер ключа (byte)
 
   **Форма вызова [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_sizeof_key(input__scheme)
+  audio.dsp\liquid_dsp\crc_sizeof_key(input__scheme)
   ```
 
   **Реализация C:** [crc.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-203)
@@ -1021,14 +1021,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874)
+- [`audio.dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874)
 
   проверить сообщение, используя ключ обнаружения ошибок
 
   **Форма вызова [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
+  audio.dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
   ```
 
   **Реализация C:** [crc.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-164)
@@ -1051,14 +1051,14 @@ CRC добавляет проверку целостности, FEC — избы
 | `_msg_dec`, `_dec_msg_len`, `_msg_enc` | Исходные/декодированные байты, их длина и кодированный буфер. Размер кодированного буфера получают через `fec_get_enc_msg_length`. |
 | `_msg_len` | Длина сообщения для расчёта параметров выбранной схемы. |
 
-- [`audio\dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805)
+- [`audio.dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_copy(input__q)
+  audio.dsp\liquid_dsp\fec_copy(input__q)
   ```
 
   <details>
@@ -1078,14 +1078,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108)
+- [`audio.dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108)
 
   Создать object fec определенной схемы
 
   **Форма вызова [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
+  audio.dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
 
   <details>
@@ -1105,14 +1105,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152)
+- [`audio.dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152)
 
   Декодируйте блок данных, используя схему fec
 
   **Форма вызова [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1132,14 +1132,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161)
+- [`audio.dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161)
 
   Декодирование блока данных с использованием схемы fec (мягкое решение)
 
   **Форма вызова [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1159,14 +1159,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815)
+- [`audio.dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815)
 
   Уничтожить object fec, освободив всю внутреннюю memory
 
   **Форма вызова [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_destroy(input__q)
+  audio.dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
   <details>
@@ -1186,14 +1186,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137)
+- [`audio.dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137)
 
   Закодируйте блок данных, используя схему fec
 
   **Форма вызова [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1213,14 +1213,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121)
+- [`audio.dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121)
 
   Возвращает длину закодированного сообщения, используя определенную схему исправления ошибок (объектно-независимый method).
 
   **Форма вызова [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
+  audio.dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
 
   <details>
@@ -1240,14 +1240,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832)
+- [`audio.dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832)
 
   Получить теоретическую скорость конкретной схемы прямого исправления ошибок (объектно-независимый method).
 
   **Форма вызова [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
+  audio.dsp\liquid_dsp\fec_get_rate(input__scheme)
   ```
 
   <a id="worked-capi_2291a0af825c61a3"></a>
@@ -1257,7 +1257,7 @@ CRC добавляет проверку целостности, FEC — избы
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+      observed := audio.dsp\liquid_dsp\fec_get_rate(_scheme)
       difference := observed - reference
   ```
 
@@ -1280,14 +1280,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821)
+- [`audio.dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821)
 
   Распечатать внутренние данные object fec на стандартный вывод
 
   **Форма вызова [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_print(input__q)
+  audio.dsp\liquid_dsp\fec_print(input__q)
   ```
 
   <details>
@@ -1307,14 +1307,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095)
+- [`audio.dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095)
 
   Воссоздать object fec с новой схемой, соответствующим образом обрабатывая распределение и перераспределение внутренней memory.
 
   **Форма вызова [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
+  audio.dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
 
   <details>
@@ -1334,12 +1334,12 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570)
+- [`audio.dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570)
 
   **Форма вызова [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hamming(input__i input__wlen)
+  audio.dsp\liquid_dsp\hamming(input__i input__wlen)
   ```
 
   **Реализация C:** [windows.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-377)
@@ -1361,14 +1361,14 @@ CRC добавляет проверку целостности, FEC — избы
 | `_n`, `_depth` | Длина сообщения в байтах и глубина interleaver. |
 | `_msg_dec`, `_msg_enc` | Исходная и переставленная последовательности; decode восстанавливает исходный порядок. |
 
-- [`audio\dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487)
+- [`audio.dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_copy(input__q)
+  audio.dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
   <details>
@@ -1388,14 +1388,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961)
+- [`audio.dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961)
 
   Создайте перемежитель для заданного количества входных byte.
 
   **Форма вызова [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_create(input__n)
+  audio.dsp\liquid_dsp\interleaver_create(input__n)
   ```
 
   <details>
@@ -1415,14 +1415,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288)
+- [`audio.dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288)
 
   Выполнить обратный перемежитель (декодер)
 
   **Форма вызова [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1442,14 +1442,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296)
+- [`audio.dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296)
 
   Выполнить обратный перемежитель (декодер) для мягких bit.
 
   **Форма вызова [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1469,14 +1469,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497)
+- [`audio.dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497)
 
   Уничтожить object перемежителя
 
   **Форма вызова [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_destroy(input__q)
+  audio.dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
   <details>
@@ -1496,14 +1496,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267)
+- [`audio.dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267)
 
   Выполнить прямой перемежитель (кодер)
 
   **Форма вызова [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1523,14 +1523,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275)
+- [`audio.dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275)
 
   Выполнить прямой перемежитель (кодер) для мягких bit.
 
   **Форма вызова [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1550,14 +1550,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503)
+- [`audio.dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503)
 
   Распечатать внутренние данные object перемежителя
 
   **Форма вызова [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_print(input__q)
+  audio.dsp\liquid_dsp\interleaver_print(input__q)
   ```
 
   <details>
@@ -1577,14 +1577,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309)
+- [`audio.dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309)
 
   Установить глубину (количество внутренних итераций)
 
   **Форма вызова [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
+  audio.dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
   ```
 
   <a id="worked-capi_cbd8aa831ae1f199"></a>
@@ -1594,7 +1594,7 @@ CRC добавляет проверку целостности, FEC — избы
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
+      observed := audio.dsp\liquid_dsp\interleaver_set_depth(_q _depth)
       matches := observed = expected
   ```
 
@@ -1622,14 +1622,14 @@ CRC добавляет проверку целостности, FEC — избы
 
 **Аргументы:** `_x`, `_len` — Массив и его длина в байтах; scramble/unscramble меняют его на месте. Для soft-формы массив содержит по восемь мягких битов на байт.
 
-- [`audio\dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816)
+- [`audio.dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816)
 
   Скремблер данных: отбеливание последовательности данных
 
   **Форма вызова [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816):**
 
   ```lm2
-  audio\dsp\liquid_dsp\scramble_data(input__x input__len)
+  audio.dsp\liquid_dsp\scramble_data(input__x input__len)
   ```
 
   <a id="worked-capi_f1e6a776d07fe440"></a>
@@ -1639,7 +1639,7 @@ CRC добавляет проверку целостности, FEC — избы
 
   ```lm2
   if: hasItem
-      audio\dsp\liquid_dsp\scramble_data(_x _len)
+      audio.dsp\liquid_dsp\scramble_data(_x _len)
       calls += 1
   ```
 
@@ -1662,12 +1662,12 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822)
+- [`audio.dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822)
 
   **Форма вызова [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
+  audio.dsp\liquid_dsp\unscramble_data(input__x input__len)
   ```
 
   **Реализация C:** [scramble.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=ru#line-53)
@@ -1680,14 +1680,14 @@ CRC добавляет проверку целостности, FEC — избы
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829)
+- [`audio.dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829)
 
   расшифровать программные bit _n : исходная длина сообщения (в byte)
 
   **Форма вызова [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
+  audio.dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
   ```
 
   **Реализация C:** [scramble.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=ru#line-63)

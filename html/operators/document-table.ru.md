@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\table`.
+Группа: `document.table`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_offset`, `dst_size`, `field_sizes`, `field_offsets`, `field_type` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `dst_buf`, `fill_data` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L104306)
+- [`document.table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L104306)
 
   ---------------------------------------------------------- H5TBget_fill() считывает значения заполнения атрибутов таблицы в buffer `dst_buf` для таблицы, указанной `dset_id` и `dset_name`, расположенной в `loc_id.`
 
@@ -47,7 +47,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L104306):**
 
   ```lm2
-  document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
+  document.table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
   ```
 
   <details>
@@ -72,7 +72,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L104580)
+- [`document.table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L104580)
 
   ------------------------------------------------------------------------- H5TBget_title() возвращает заголовок таблицы, идентифицированной `loc_id`, в buffer `table_title.`
 
@@ -87,7 +87,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L104580):**
 
   ```lm2
-  document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
+  document.table\hdf5\H5TBAget_title(input_loc_id input_table_title)
   ```
 
   <a id="worked-capi_922e0df6f22b67f8"></a>
@@ -96,7 +96,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBAget_title`.
 
   ```lm2
-  status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBAget_title(loc_id table_title)
+  status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBAget_title(loc_id table_title)
   failed :int (status < 0)
   ```
 
@@ -122,7 +122,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L104178)
+- [`document.table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L104178)
 
   ------------------------------------------------------------------------- H5TBdelete_field() удаляет field с именем `field_name` из таблицы `dset_name.`
 
@@ -137,7 +137,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L104178):**
 
   ```lm2
-  document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
+  document.table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
   ```
 
   <details>
@@ -164,7 +164,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L104159)
+- [`document.table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L104159)
 
   ---------------------------------------------------------- H5TBget_field_info() получает информацию о dataset с именем `dset_name`, прикрепленном к object, указанному идентификатором `loc_id.`.
 
@@ -179,7 +179,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L104159):**
 
   ```lm2
-  document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
+  document.table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
   ```
 
   <details>
@@ -202,7 +202,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L104539)
+- [`document.table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L104539)
 
   ---------------------------------------------------------- H5TBget_table_info() извлекает измерения таблицы из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -217,7 +217,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L104539):**
 
   ```lm2
-  document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
+  document.table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
   ```
 
   <details>
@@ -240,7 +240,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L104204)
+- [`document.table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L104204)
 
   ------------------------------------------------------------------------- H5TBinsert_field() вставляет новое field с именем `field_name` в таблицу `dset_name.`
 
@@ -255,7 +255,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L104204):**
 
   ```lm2
-  document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
+  document.table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
   ```
 
   <details>
@@ -282,7 +282,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104337)
+- [`document.table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104337)
 
   ------------------------------------------------------------------------- array field_index.) field для чтения H5TBread_fields_index() считывает field, идентифицированные `field_index`, из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -297,7 +297,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104337):**
 
   ```lm2
-  document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -322,7 +322,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104232)
+- [`document.table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104232)
 
   ------------------------------------------------------------------------- H5TBread_fields_name() считывает field, идентифицированные `field_names`, из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -337,7 +337,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104232):**
 
   ```lm2
-  document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -362,7 +362,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L104493)
+- [`document.table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L104493)
 
   ------------------------------------------------------------------------- H5TBread_records() считывает некоторые record, идентифицированные из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -377,7 +377,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L104493):**
 
   ```lm2
-  document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -402,7 +402,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L104564)
+- [`document.table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L104564)
 
   ------------------------------------------------------------------------- H5TBread_table() считывает таблицу с именем dset_name, прикрепленную к object, указанному идентификатором `loc_id.`.
 
@@ -417,7 +417,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L104564):**
 
   ```lm2
-  document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
+  document.table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
   ```
 
   <details>
@@ -454,7 +454,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L104441)
+- [`document.table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L104441)
 
   ------------------------------------------------------------------------- H5TBwrite_records() перезаписывает record, начиная с нулевой позиции index таблицы с именем `dset_name`, прикрепленной к object, указанному идентификатором `loc_id.`
 
@@ -469,7 +469,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L104441):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <a id="worked-capi_9075c7fb5f39c955"></a>
@@ -478,7 +478,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBwrite_records`.
 
   ```lm2
-  status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+  status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
   failed :int (status < 0)
   ```
 
@@ -506,7 +506,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104369)
+- [`document.table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104369)
 
   -------------------------------------------------------------------------- array field_index. H5TBwrite_fields_index() перезаписывает одно или несколько field, указанных `field_index`, buffer `buf` из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -521,7 +521,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L104369):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -546,7 +546,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104261)
+- [`document.table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104261)
 
   ---------------------------------------------------------- H5TBwrite_fields_name() перезаписывает одно или несколько field, указанных в `field_names`, данными в `buf` из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -561,7 +561,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L104261):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -598,7 +598,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_size`, `dst_offset`, `field_types` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `fill_data`, `chunk_size`, `compress` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L104413)
+- [`document.table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L104413)
 
   ------------------------------------------------------------------------- H5TBadd_records_from() добавляет record из dataset с именем dset_name1 в dataset с именем `dset_name2.`. Обе таблицы прикреплены к object, указанному идентификатором loc_id.
 
@@ -613,7 +613,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L104413):**
 
   ```lm2
-  document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
+  document.table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
   ```
 
   <details>
@@ -636,7 +636,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L104520)
+- [`document.table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L104520)
 
   ------------------------------------------------------------------------- H5TBappend_records() добавляет record в конец таблицы с именем `dset_name`, прикрепленной к object, указанному идентификатором `loc_id.`. dataset расширяется для хранения новых record.
 
@@ -651,7 +651,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L104520):**
 
   ```lm2
-  document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -676,7 +676,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L104284)
+- [`document.table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L104284)
 
   ------------------------------------------------------------------------- H5TBcombine_tables() объединяет записи из двух dataset с именами dset_name1 и `dset_name2` в новую таблицу с именем dset_name3. Эти таблицы могут находиться в разных файлах, идентифицируемых `loc_id1` и `loc_id2` (идентификаторы получены с помощью H5Fcreate()). Они также могут находиться в одном файле. В этом случае для обоих parameter используется один и тот же идентификатор loc_id1 и `loc_id2.`. Если используются два файла, третья таблица записывается в первый файл.
 
@@ -691,7 +691,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L104284):**
 
   ```lm2
-  document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
+  document.table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
   ```
 
   <details>
@@ -714,7 +714,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L104389)
+- [`document.table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L104389)
 
   ------------------------------------------------------------------------- H5TBdelete_record() удаляет nrecords количество record, начиная с `start`, из середины таблицы `dset_name` ("pulling up"  все record после него).
 
@@ -727,7 +727,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L104389):**
 
   ```lm2
-  document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
+  document.table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
   ```
 
   <a id="worked-capi_14386abbf30561c6"></a>
@@ -736,7 +736,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBdelete_record`.
 
   ```lm2
-  status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+  status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
   failed :int (status < 0)
   ```
 
@@ -762,7 +762,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L104467)
+- [`document.table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L104467)
 
   -------------------------------------------------------------------------- H5TBinsert_record() вставляет record в середину таблицы ("pushing down" все record после нее)
 
@@ -777,7 +777,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L104467):**
 
   ```lm2
-  document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
+  document.table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
   ```
 
   <details>
@@ -802,7 +802,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L104132)
+- [`document.table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L104132)
 
   ------------------------------------------------------------------------- H5TBmake_table() создает и записывает dataset с именем dset_name, прикрепленный к object, указанному идентификатором loc_id.
 
@@ -814,7 +814,7 @@ H5TB представляет таблицу HDF5 как записи с име�
   **Форма вызова [`H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L104132):**
 
   ```lm2
-  document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
+  document.table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
   ```
 
   <details>

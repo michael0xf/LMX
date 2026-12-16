@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_qcbor.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L8508).
+Адаптеры: [document.binary](../bindings/document.lm2#L8508).
 
 Версия: `1.7.0 header/CMake version at pinned snapshot`.
 Записей: **450**; кандидатов вызова: **437**; scalar prototypes: **0**.
 
-Пакеты: `document\binary`.
+Пакеты: `document.binary`.
 CMake: `LMX::qcbor`.
 
 | Категория | Записи |

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_nanomodbus.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\modbus](../bindings/net.lm2#L26439).
+Адаптеры: [net.modbus](../bindings/net.lm2#L26439).
 
 Версия: `snapshot 91d6782930ee`.
 Записей: **51**; кандидатов вызова: **29**; scalar prototypes: **0**.
 
-Пакеты: `net\modbus`.
+Пакеты: `net.modbus`.
 CMake: `LMX::nanomodbus`.
 
 | Категория | Записи |

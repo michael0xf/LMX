@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_c2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\collision](../bindings/geo.lm2#L12).
+Адаптеры: [geo.collision](../bindings/geo.lm2#L12).
 
 Версия: `1.10`.
 Записей: **116**; кандидатов вызова: **81**; scalar prototypes: **0**.
 
-Пакеты: `geo\collision`.
+Пакеты: `geo.collision`.
 CMake: `LMX::cute_c2`.
 
 | Категория | Записи |

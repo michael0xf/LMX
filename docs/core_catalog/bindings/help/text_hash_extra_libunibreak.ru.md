@@ -12,9 +12,9 @@ BetweenLetters:
     const: language :@char
     return: int
     run:
-        left :text\unicode\libunibreak\utf32_t 97
-        right :text\unicode\libunibreak\utf32_t 98
-        return: text\unicode\libunibreak\is_line_breakable(left right language)
+        left :text.unicode\libunibreak\utf32_t 97
+        right :text.unicode\libunibreak\utf32_t 98
+        return: text.unicode\libunibreak\is_line_breakable(left right language)
 ```
 
 Код 2 запрещает перенос. При обычной вёрстке эти буквы останутся на одной строке.
@@ -51,7 +51,7 @@ void init_graphemebreak ( void )
 **Форма вызова [`init_graphemebreak`](../text.lm2#L10962):**
 
 ```lm2
-text\unicode\libunibreak\init_graphemebreak()
+text.unicode\libunibreak\init_graphemebreak()
 ```
 
 **Реализация C:** [graphemebreak.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-77)
@@ -79,7 +79,7 @@ void init_linebreak ( void )
 **Форма вызова [`init_linebreak`](../text.lm2#L10968):**
 
 ```lm2
-text\unicode\libunibreak\init_linebreak()
+text.unicode\libunibreak\init_linebreak()
 ```
 
 **Реализация C:** [linebreak.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-548)
@@ -107,7 +107,7 @@ void init_wordbreak ( void )
 **Форма вызова [`init_wordbreak`](../text.lm2#L10974):**
 
 ```lm2
-text\unicode\libunibreak\init_wordbreak()
+text.unicode\libunibreak\init_wordbreak()
 ```
 
 **Реализация C:** [wordbreak.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-63)
@@ -142,7 +142,7 @@ int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 **Форма вызова [`is_line_breakable`](../text.lm2#L10953):**
 
 ```lm2
-text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
+text.unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 ```
 
 **Реализация C:** [linebreak.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1656)
@@ -175,7 +175,7 @@ void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * la
 **Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L10807):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [graphemebreak.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-348)
@@ -208,7 +208,7 @@ void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * la
 **Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L10845):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [graphemebreak.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-369)
@@ -241,7 +241,7 @@ void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang
 **Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L10901):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [graphemebreak.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-327)
@@ -265,8 +265,8 @@ UnibreakGraphemes:
     run:
         characters :[4]uint8_t ['a', 0xcc, 0x81, 'b']
         marks :[4]char
-        text\unicode\init_graphemebreak()
-        text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+        text.unicode\init_graphemebreak()
+        text.unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
         Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
         Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
         Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
@@ -301,7 +301,7 @@ void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 **Форма вызова [`set_linebreaks_utf16`](../text.lm2#L10817):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 <details>
@@ -343,7 +343,7 @@ size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , co
 **Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L10790):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 <details>
@@ -383,7 +383,7 @@ void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 **Форма вызова [`set_linebreaks_utf32`](../text.lm2#L10855):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 <details>
@@ -423,7 +423,7 @@ void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 **Форма вызова [`set_linebreaks_utf8`](../text.lm2#L10911):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 <details>
@@ -465,7 +465,7 @@ size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , cons
 **Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L10884):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 <details>
@@ -505,7 +505,7 @@ void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 **Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L10827):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [wordbreak.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-497)
@@ -538,7 +538,7 @@ void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 **Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L10865):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [wordbreak.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-517)
@@ -571,7 +571,7 @@ void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 **Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L10921):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
+text.unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 **Реализация C:** [wordbreak.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-477)
@@ -604,10 +604,10 @@ inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , 
 **Форма вызова [`ub_bsearch`](../text.lm2#L10936):**
 
 ```lm2
-text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
+text.unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```
 
-**Реализация в заголовке:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
+**Реализация в заголовке:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [LMX adapter: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
 
 Источник: [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [LMX adapter: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
 
@@ -639,7 +639,7 @@ utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 **Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L10753):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
+text.unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 ```
 
 **Реализация C:** [unibreakdef.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-119)
@@ -674,7 +674,7 @@ utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 **Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L10762):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
+text.unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 ```
 
 **Реализация C:** [unibreakdef.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-161)
@@ -709,7 +709,7 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 **Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L10771):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
+text.unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 ```
 
 <details>

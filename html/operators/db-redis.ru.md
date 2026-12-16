@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\redis`.
+Группа: `db.redis`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@
 | `tv`, `timeout`, `usec`, `options`, `revents` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `privdata`, `fn`, `userdata` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17242)
+- [`db.redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17242)
 
   **Фрагмент исходного примера:**
 
@@ -61,7 +61,7 @@
   **Форма вызова [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17242):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnect(input_ip input_port)
+  db.redis\hiredis\redisAsyncConnect(input_ip input_port)
   ```
 
   **Реализация C:** [async.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-201)
@@ -74,12 +74,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275)
+- [`db.redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275)
 
   **Форма вызова [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
+  db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
   ```
 
   **Реализация C:** [async.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-207)
@@ -92,12 +92,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282)
+- [`db.redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282)
 
   **Форма вызова [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
+  db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
   ```
 
   **Реализация C:** [async.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-215)
@@ -110,12 +110,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849)
+- [`db.redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
   **Форма вызова [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectUnix(input_path)
+  db.redis\hiredis\redisAsyncConnectUnix(input_path)
   ```
 
   **Реализация C:** [async.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-224)
@@ -128,14 +128,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255)
+- [`db.redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255)
 
   function, прокси-сервер для Hiredis
 
   **Форма вызова [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
+  db.redis\hiredis\redisAsyncConnectWithOptions(input_options)
   ```
 
   <a id="worked-capi_6ec48896532c5ceb"></a>
@@ -144,7 +144,7 @@
   Сохраним адрес, возвращённый `redisAsyncConnectWithOptions`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\redis\hiredis\redisAsyncContext db\redis\hiredis\redisAsyncConnectWithOptions(options)
+  address :@db.redis\hiredis\redisAsyncContext db.redis\hiredis\redisAsyncConnectWithOptions(options)
   hasAddress :int (address != 0)
   ```
 
@@ -160,7 +160,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350)
+- [`db.redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350)
 
   Пытается полностью отключиться от Redis, то есть останавливает выдачу новых команд, но пытается очистить output buffer и выполнить callback для всех оставшихся ответов. Когда эта function вызывается из callback, ответов может быть больше, и мы можем безопасно отложить отключение до redisProcessCallbacks(). В противном случае мы сможем немедленно отключиться только тогда, когда нет ожидающих callback.
 
@@ -187,7 +187,7 @@
   **Форма вызова [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncDisconnect(input_ac)
+  db.redis\hiredis\redisAsyncDisconnect(input_ac)
   ```
 
   **Реализация C:** [async.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-460)
@@ -200,12 +200,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369)
+- [`db.redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369)
 
   **Форма вызова [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
+  db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
   ```
 
   **Реализация C:** [async.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-776)
@@ -218,7 +218,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852)
+- [`db.redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852)
 
   **Фрагмент исходного примера:**
 
@@ -243,7 +243,7 @@
   **Форма вызова [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
+  db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
   ```
 
   **Реализация C:** [async.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-252)
@@ -256,12 +256,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864)
+- [`db.redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864)
 
   **Форма вызова [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
+  db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
   ```
 
   **Реализация C:** [async.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-256)
@@ -274,7 +274,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876)
+- [`db.redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876)
 
   **Фрагмент исходного примера:**
 
@@ -299,7 +299,7 @@
   **Форма вызова [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
+  db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
   ```
 
   **Реализация C:** [async.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-260)
@@ -312,12 +312,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925)
+- [`db.redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925)
 
   **Форма вызова [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
+  db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
   ```
 
   **Реализация C:** [async.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1017)
@@ -330,7 +330,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230)
+- [`db.redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230)
 
   **Фрагмент исходного примера:**
 
@@ -355,7 +355,7 @@
   **Форма вызова [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
+  db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
   ```
 
   **Реализация C:** [hiredis.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-929)
@@ -368,7 +368,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337)
+- [`db.redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337)
 
   **Фрагмент исходного примера:**
 
@@ -393,7 +393,7 @@
   **Форма вызова [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337):**
 
   ```lm2
-  db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
+  db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
   ```
 
   **Реализация C:** [hiredis.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-891)
@@ -406,12 +406,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
+- [`db.redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
   **Форма вызова [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
+  db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
   ```
 
   **Реализация C:** [net.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-265)
@@ -424,12 +424,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034)
+- [`db.redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034)
 
   **Форма вызова [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
+  db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
   ```
 
   **Реализация C:** [net.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-455)
@@ -442,12 +442,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544)
+- [`db.redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544)
 
   **Форма вызова [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544):**
 
   ```lm2
-  db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
+  db.redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
   ```
 
   **Реализация в заголовке:** [libev.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-136) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
@@ -460,12 +460,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450)
+- [`db.redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450)
 
   **Форма вызова [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450):**
 
   ```lm2
-  db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
+  db.redis\hiredis\redisLibevTimeout(input_timer input_revents)
   ```
 
   **Реализация в заголовке:** [libev.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-127) · [LMX adapter: db.lm2:17444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17444)
@@ -478,12 +478,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551)
+- [`db.redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551)
 
   **Форма вызова [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
+  db.redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
   ```
 
   **Реализация в заголовке:** [libevent.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-138) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
@@ -496,12 +496,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558)
+- [`db.redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558)
 
   **Форма вызова [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
+  db.redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
   ```
 
   **Реализация в заголовке:** [libhv.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-62) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
@@ -514,12 +514,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314)
+- [`db.redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314)
 
   **Форма вызова [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvTimeout(input_timer)
+  db.redis\hiredis\redisLibhvTimeout(input_timer)
   ```
 
   **Реализация в заголовке:** [libhv.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-57) · [LMX adapter: db.lm2:19310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19310)
@@ -532,12 +532,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583)
+- [`db.redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583)
 
   **Форма вызова [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
+  db.redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-136) · [LMX adapter: db.lm2:17576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17576)
@@ -550,12 +550,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330)
+- [`db.redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330)
 
   **Форма вызова [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
+  db.redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-31) · [LMX adapter: db.lm2:18321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18321)
@@ -568,12 +568,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565)
+- [`db.redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565)
 
   **Форма вызова [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
+  db.redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
   ```
 
   **Реализация в заголовке:** [libuv.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-114) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
@@ -586,12 +586,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415)
+- [`db.redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415)
 
   **Форма вызова [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
+  db.redis\hiredis\redisLibuvTimeout(input_timer input_status)
   ```
 
   **Реализация в заголовке:** [libuv.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-105) · [LMX adapter: db.lm2:18409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18409)
@@ -604,12 +604,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572)
+- [`db.redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572)
 
   **Форма вызова [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572):**
 
   ```lm2
-  db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
+  db.redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-92) · [LMX adapter: db.lm2:17537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
@@ -622,12 +622,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490)
+- [`db.redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490)
 
   **Форма вызова [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490):**
 
   ```lm2
-  db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
+  db.redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-84) · [LMX adapter: db.lm2:17484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17484)
@@ -640,14 +640,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210)
+- [`db.redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210)
 
   Установите опцию socket TCP_USER_TIMEOUT.
 
   **Форма вызова [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
+  db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
   ```
 
   **Реализация C:** [hiredis.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-967)
@@ -660,14 +660,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042)
+- [`db.redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042)
 
   Установите timeout чтения/записи для блокирующего socket.
 
   **Форма вызова [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042):**
 
   ```lm2
-  db\redis\hiredis\redisSetTimeout(input_c input_tv)
+  db.redis\hiredis\redisSetTimeout(input_c input_tv)
   ```
 
   **Реализация C:** [hiredis.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-951)
@@ -688,12 +688,12 @@
 | `ip`, `port`, `source_addr`, `path`, `fd` | Адрес сервера, локальный адрес или путь Unix-сокета. fd/sockfd передают уже открытый сокет; addrlen задаёт размер структуры адреса. |
 | `options` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 
-- [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18117)
+- [`db.redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18117)
 
   **Форма вызова [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18117):**
 
   ```lm2
-  db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
+  db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
   ```
 
   **Реализация C:** [net.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-375)
@@ -706,14 +706,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255)
+- [`db.redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255)
 
   Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
 
   **Форма вызова [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255):**
 
   ```lm2
-  db\redis\hiredis\redisConnect(input_ip input_port)
+  db.redis\hiredis\redisConnect(input_ip input_port)
   ```
 
   **Реализация C:** [hiredis.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-885)
@@ -726,12 +726,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295)
+- [`db.redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295)
 
   **Форма вызова [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
+  db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
   ```
 
   **Реализация C:** [hiredis.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-905)
@@ -744,12 +744,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302)
+- [`db.redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302)
 
   **Форма вызова [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
+  db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
   ```
 
   **Реализация C:** [hiredis.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-914)
@@ -762,12 +762,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877)
+- [`db.redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877)
 
   **Форма вызова [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877):**
 
   ```lm2
-  db\redis\hiredis\redisConnectFd(input_fd)
+  db.redis\hiredis\redisConnectFd(input_fd)
   ```
 
   **Реализация C:** [hiredis.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-943)
@@ -780,12 +780,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261)
+- [`db.redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261)
 
   **Форма вызова [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261):**
 
   ```lm2
-  db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
+  db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
   ```
 
   **Реализация C:** [hiredis.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-898)
@@ -798,12 +798,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858)
+- [`db.redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858)
 
   **Форма вызова [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnix(input_path)
+  db.redis\hiredis\redisConnectUnix(input_path)
   ```
 
   **Реализация C:** [hiredis.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-923)
@@ -816,12 +816,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863)
+- [`db.redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863)
 
   **Форма вызова [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnixNonBlock(input_path)
+  db.redis\hiredis\redisConnectUnixNonBlock(input_path)
   ```
 
   **Реализация C:** [hiredis.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-936)
@@ -834,7 +834,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265)
+- [`db.redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265)
 
   **Фрагмент исходного примера:**
 
@@ -859,7 +859,7 @@
   **Форма вызова [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265):**
 
   ```lm2
-  db\redis\hiredis\redisConnectWithOptions(input_options)
+  db.redis\hiredis\redisConnectWithOptions(input_options)
   ```
 
   **Реализация C:** [hiredis.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-815)
@@ -872,14 +872,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191)
+- [`db.redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
   Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
   **Форма вызова [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
+  db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
   ```
 
   **Реализация C:** [ssl.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-499)
@@ -892,14 +892,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156)
+- [`db.redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156)
 
   Запустите SSL на существующем redisContext.
 
   **Форма вызова [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
+  db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
   ```
 
   <details>
@@ -921,14 +921,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413)
+- [`db.redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
   Восстановите данный context, используя сохраненную информацию.
 
   **Форма вызова [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413):**
 
   ```lm2
-  db\redis\hiredis\redisReconnect(input_c)
+  db.redis\hiredis\redisReconnect(input_c)
   ```
 
   <a id="worked-capi_44152a5735857fa5"></a>
@@ -937,7 +937,7 @@
   Сверим ответ `redisReconnect` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db\redis\hiredis\redisReconnect(c), matches := observed = expected
+  int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -971,12 +971,12 @@
 | `timeout`, `options` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `error`, `cacert_filename`, `capath`, `cert_filename`, `private_key_filename`, `server_name` | Файлы доверенных сертификатов, сертификат и ключ клиента, проверяемое имя сервера; error принимает диагностический код настройки TLS. |
 
-- [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17959)
+- [`db.redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17959)
 
   **Форма вызова [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L17959):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
+  db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
   ```
 
   **Реализация C:** [net.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-701)
@@ -989,12 +989,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941)
+- [`db.redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941)
 
   **Форма вызова [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
+  db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
   ```
 
   **Реализация C:** [net.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-696)
@@ -1007,12 +1007,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973)
+- [`db.redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973)
 
   **Форма вызова [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
+  db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
   ```
 
   **Реализация C:** [net.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-707)
@@ -1025,14 +1025,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129)
+- [`db.redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129)
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL.
 
   **Форма вызова [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
+  db.redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
   ```
 
   <details>
@@ -1062,14 +1062,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251)
+- [`db.redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251)
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
 
   **Форма вызова [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
+  db.redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
   ```
 
   <details>
@@ -1091,14 +1091,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500)
+- [`db.redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500)
 
   Освободите ранее созданный context OpenSSL.
 
   **Форма вызова [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
+  db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
   ```
 
   **Реализация C:** [ssl.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-228)
@@ -1111,14 +1111,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836)
+- [`db.redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836)
 
   Вспомогательная function для инициализации библиотеки OpenSSL.
 
   **Форма вызова [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836):**
 
   ```lm2
-  db\redis\hiredis\redisInitOpenSSL()
+  db.redis\hiredis\redisInitOpenSSL()
   ```
 
   <details>
@@ -1138,14 +1138,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888)
+- [`db.redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888)
 
   Возвращает сообщение об ошибке, соответствующее указанному error code.
 
   **Форма вызова [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888):**
 
   ```lm2
-  db\redis\hiredis\redisSSLContextGetError(input_error)
+  db.redis\hiredis\redisSSLContextGetError(input_error)
   ```
 
   <a id="worked-capi_568167b3f322b8d6"></a>
@@ -1154,7 +1154,7 @@
   Сохраним адрес, возвращённый `redisSSLContextGetError`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char db\redis\hiredis\redisSSLContextGetError(givenError)
+  const: address :@char db.redis\hiredis\redisSSLContextGetError(givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -1177,12 +1177,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091)
+- [`db.redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091)
 
   **Форма вызова [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091):**
 
   ```lm2
-  db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
+  db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
   ```
 
   **Реализация C:** [sockcompat.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-171)
@@ -1195,12 +1195,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098)
+- [`db.redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098)
 
   **Форма вызова [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098):**
 
   ```lm2
-  db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
+  db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
   ```
 
   **Реализация C:** [sockcompat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-177)
@@ -1225,7 +1225,7 @@
 | `argc`, `argv`, `argvlen` | argc — число аргументов команды, argv — их байты, argvlen — длина каждого аргумента. Явные длины позволяют передавать двоичные значения. |
 | `format`, `varargs`, `ap`, `cmd`, `target`, `len` | Форматируемая команда и её значения либо уже собранная команда с длиной. В функциях format target получает выделенную строку команды. |
 
-- [`db\redis\redisAppendCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a)
+- [`db.redis\redisAppendCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a)
 
   **Форма вызова `redisAppendCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1239,12 +1239,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076)
+- [`db.redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076)
 
   **Форма вызова [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076):**
 
   ```lm2
-  db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
+  db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
 
   **Реализация C:** [hiredis.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1170)
@@ -1257,14 +1257,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989)
+- [`db.redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989)
 
   Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
   **Форма вызова [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989):**
 
   ```lm2
-  db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
+  db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
   ```
 
   **Реализация C:** [hiredis.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1129)
@@ -1277,7 +1277,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
+- [`db.redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
   **Форма вызова `redisAsyncCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1311,12 +1311,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840)
+- [`db.redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840)
 
   **Форма вызова [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
+  db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
   ```
 
   **Реализация C:** [async.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-994)
@@ -1329,12 +1329,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800)
+- [`db.redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800)
 
   **Форма вызова [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
+  db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
   ```
 
   **Реализация C:** [async.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1006)
@@ -1347,7 +1347,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
+- [`db.redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
   **Форма вызова `redisCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1381,7 +1381,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091)
+- [`db.redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091)
 
   **Фрагмент исходного примера:**
 
@@ -1406,7 +1406,7 @@
   **Форма вызова [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091):**
 
   ```lm2
-  db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
+  db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
 
   **Реализация C:** [hiredis.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1225)
@@ -1419,7 +1419,7 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
+- [`db.redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
   **Форма вызова `redisFormatCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1433,14 +1433,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285)
+- [`db.redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285)
 
   Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
   **Форма вызова [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285):**
 
   ```lm2
-  db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
+  db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   **Реализация C:** [hiredis.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-649)
@@ -1453,14 +1453,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361)
+- [`db.redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361)
 
   Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
   **Форма вызова [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361):**
 
   ```lm2
-  db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
+  db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   **Реализация C:** [hiredis.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-593)
@@ -1473,12 +1473,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243)
+- [`db.redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243)
 
   **Форма вызова [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243):**
 
   ```lm2
-  db\redis\hiredis\redisFreeCommand(input_cmd)
+  db.redis\hiredis\redisFreeCommand(input_cmd)
   ```
 
   **Реализация C:** [hiredis.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-687)
@@ -1491,12 +1491,12 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543)
+- [`db.redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543)
 
   **Форма вызова [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSdsCommand(input_cmd)
+  db.redis\hiredis\redisFreeSdsCommand(input_cmd)
   ```
 
   <a id="worked-capi_4b805eb7ae50ca2a"></a>
@@ -1506,7 +1506,7 @@
 
   ```lm2
   if: releasePending
-      db\redis\hiredis\redisFreeSdsCommand(cmd)
+      db.redis\hiredis\redisFreeSdsCommand(cmd)
       releasePending := 0
   ```
 
@@ -1522,14 +1522,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004)
+- [`db.redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004)
 
   Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
   **Форма вызова [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004):**
 
   ```lm2
-  db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
+  db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
   ```
 
   **Реализация C:** [hiredis.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1138)
@@ -1542,14 +1542,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820)
+- [`db.redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820)
 
   Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
 
   **Форма вызова [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820):**
 
   ```lm2
-  db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
+  db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
   ```
 
   **Реализация C:** [async.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-970)
@@ -1562,14 +1562,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021)
+- [`db.redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021)
 
   Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
 
   **Форма вызова [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021):**
 
   ```lm2
-  db\redis\hiredis\redisvCommand(input_c input_format input_ap)
+  db.redis\hiredis\redisvCommand(input_c input_format input_ap)
   ```
 
   **Реализация C:** [hiredis.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1211)
@@ -1582,14 +1582,14 @@
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266)
+- [`db.redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266)
 
   function форматирования команды согласно протоколу.
 
   **Форма вызова [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266):**
 
   ```lm2
-  db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
+  db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
   ```
 
   **Реализация C:** [hiredis.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-323)
@@ -1609,13 +1609,13 @@
 
 ```lm2
 PingLength:
-    command :@db\redis\hiredis\sds
+    command :@db.redis\hiredis\sds
     const: words :@@char
     const: lengths :@size_t
     return: longlong
     run:
         count :int 1
-        return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
+        return: db.redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
 ```
 
 Команда с полями длины и переносами строк занимает 14 байтов. После использования освободите строку через `redisFreeSdsCommand`.
@@ -1637,12 +1637,12 @@ RESP-парсер принимает порции байтов и собирае
 | --- | --- |
 | `len`, `input`, `base`, `out`, `outcome`, `s`, `start`, `end` | Разбираемый диапазон текста, основание счисления и место результата. out/outcome возвращают значение и сведения о ходе преобразования; start/end задают границы диапазона. |
 
-- [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18764)
+- [`db.redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18764)
 
   **Форма вызова [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L18764):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
+  db.redis\hiredis\ffc_parse_double(input_len input_input input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3265) · [LMX adapter: db.lm2:18755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18755)
@@ -1655,14 +1655,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780)
+- [`db.redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780)
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
   **Форма вызова [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
+  db.redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3269) · [LMX adapter: db.lm2:18769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18769)
@@ -1675,12 +1675,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809)
+- [`db.redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
   **Форма вызова [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
+  db.redis\hiredis\ffc_parse_float(input_len input_s input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3288) · [LMX adapter: db.lm2:18800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18800)
@@ -1693,14 +1693,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795)
+- [`db.redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795)
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
   **Форма вызова [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
+  db.redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3292) · [LMX adapter: db.lm2:18784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18784)
@@ -1713,12 +1713,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702)
+- [`db.redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702)
 
   **Форма вызова [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
+  db.redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3315) · [LMX adapter: db.lm2:18691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18691)
@@ -1731,12 +1731,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639)
+- [`db.redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639)
 
   **Форма вызова [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
+  db.redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3346) · [LMX adapter: db.lm2:18628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18628)
@@ -1749,12 +1749,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718)
+- [`db.redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718)
 
   **Форма вызова [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
+  db.redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3301) · [LMX adapter: db.lm2:18707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18707)
@@ -1767,14 +1767,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656)
+- [`db.redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656)
 
   Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
   **Форма вызова [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
+  db.redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3330) · [LMX adapter: db.lm2:18643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18643)
@@ -1787,12 +1787,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189)
+- [`db.redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189)
 
   **Форма вызова [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
+  db.redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
   ```
 
   <a id="worked-capi_2ad69eaf16e0f6e6"></a>
@@ -1804,10 +1804,10 @@ RESP-парсер принимает порции байтов и собирае
   ReadFfcParseJsonNumber:
       const: start :@char
       const: end :@char
-      givenOut :@db\redis\hiredis\ffc_json_number
-      return: db\redis\hiredis\ffc_result
+      givenOut :@db.redis\hiredis\ffc_json_number
+      return: db.redis\hiredis\ffc_result
       run:
-          return: db\redis\hiredis\ffc_parse_json_number(start end givenOut)
+          return: db.redis\hiredis\ffc_parse_json_number(start end givenOut)
   ```
 
   При вызове `run` получим значение типа `ffc_result`. Его можно передать следующему методу с таким же типом входа.
@@ -1822,14 +1822,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827)
+- [`db.redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827)
 
   раздел: разбор
 
   **Форма вызова [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_options_default()
+  db.redis\hiredis\ffc_parse_options_default()
   ```
 
   **Реализация в заголовке:** [ffc.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-1226) · [LMX adapter: db.lm2:18821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18821)
@@ -1842,12 +1842,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734)
+- [`db.redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734)
 
   **Форма вызова [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
+  db.redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3322) · [LMX adapter: db.lm2:18723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18723)
@@ -1860,12 +1860,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671)
+- [`db.redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671)
 
   **Форма вызова [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
+  db.redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3354) · [LMX adapter: db.lm2:18660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18660)
@@ -1878,12 +1878,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750)
+- [`db.redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750)
 
   **Форма вызова [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
+  db.redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
   ```
 
   **Реализация в заголовке:** [ffc.h:3308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3308) · [LMX adapter: db.lm2:18739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18739)
@@ -1896,12 +1896,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686)
+- [`db.redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
   **Форма вызова [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
+  db.redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
   ```
 
   **Реализация в заголовке:** [ffc.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3338) · [LMX adapter: db.lm2:18675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18675)
@@ -1921,12 +1921,12 @@ RESP-парсер принимает порции байтов и собирае
 | `r` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `buf`, `len`, `reply`, `fn` | Порция входных байтов с длиной; reply принимает сформированный ответ. fn задаёт фабрику объектов ответа, bufcap ограничивает доступный буфер. |
 
-- [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18850)
+- [`db.redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18850)
 
   **Форма вызова [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L18850):**
 
   ```lm2
-  db\redis\hiredis\redisReaderCreate()
+  db.redis\hiredis\redisReaderCreate()
   ```
 
   **Реализация C:** [hiredis.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-707)
@@ -1939,14 +1939,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489)
+- [`db.redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489)
 
   Публичный API для анализатора протокола.
 
   **Форма вызова [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489):**
 
   ```lm2
-  db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
+  db.redis\hiredis\redisReaderCreateWithFunctions(input_fn)
   ```
 
   <a id="worked-capi_b43120338b695dd9"></a>
@@ -1955,7 +1955,7 @@ RESP-парсер принимает порции байтов и собирае
   Сохраним адрес, возвращённый `redisReaderCreateWithFunctions`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\redis\hiredis\redisReader db\redis\hiredis\redisReaderCreateWithFunctions(fn)
+  address :@db.redis\hiredis\redisReader db.redis\hiredis\redisReaderCreateWithFunctions(fn)
   hasAddress :int (address != 0)
   ```
 
@@ -1971,12 +1971,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224)
+- [`db.redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224)
 
   **Форма вызова [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
+  db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
   ```
 
   **Реализация C:** [read.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-789)
@@ -2002,19 +2002,19 @@ RESP-парсер принимает порции байтов и собирае
   HiredisResp:
       return: int
       run:
-          reader :@db\redis\hiredis\redisReader db\redis\redisReaderCreate()
+          reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
           decoded :@ 0
           Standard\assert(reader != 0)
-          Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
-          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
-          Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
-          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+          Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
+          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+          Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
           reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
           Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
           Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
           Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
-          db\redis\freeReplyObject(reply)
-          db\redis\redisReaderFree(reader)
+          db.redis\freeReplyObject(reply)
+          db.redis\redisReaderFree(reader)
           Standard\puts("RESP reply: name, 42")
           return: 0
   ```
@@ -2023,12 +2023,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.lm3&lang=ru&ref=main#line-1)
 
-- [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19478)
+- [`db.redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19478)
 
   **Форма вызова [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L19478):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFree(input_r)
+  db.redis\hiredis\redisReaderFree(input_r)
   ```
 
   **Реализация C:** [read.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-769)
@@ -2041,12 +2041,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236)
+- [`db.redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236)
 
   **Форма вызова [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236):**
 
   ```lm2
-  db\redis\hiredis\redisReaderGetReply(input_r input_reply)
+  db.redis\hiredis\redisReaderGetReply(input_r input_reply)
   ```
 
   **Реализация C:** [read.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-820)
@@ -2067,7 +2067,7 @@ RESP-парсер принимает порции байтов и собирае
 | `privdata`, `data`, `userdata`, `arg`, `watcher`, `el` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 | `reply`, `buf`, `bufcap` | Порция входных байтов с длиной; reply принимает сформированный ответ. fn задаёт фабрику объектов ответа, bufcap ограничивает доступный буфер. |
 
-- [`db\redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19165)
+- [`db.redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19165)
 
   function освобождения object ответа Hiredis возвращается по умолчанию.
 
@@ -2094,7 +2094,7 @@ RESP-парсер принимает порции байтов и собирае
   **Форма вызова [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19165):**
 
   ```lm2
-  db\redis\hiredis\freeReplyObject(input_reply)
+  db.redis\hiredis\freeReplyObject(input_reply)
   ```
 
   <details>
@@ -2114,12 +2114,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938)
+- [`db.redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938)
 
   **Форма вызова [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddRead(input_privdata)
+  db.redis\hiredis\redisAeAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [ae.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-59) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2132,12 +2132,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953)
+- [`db.redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953)
 
   **Форма вызова [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelRead(input_privdata)
+  db.redis\hiredis\redisAeDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [ae.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2150,12 +2150,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598)
+- [`db.redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598)
 
   **Форма вызова [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598):**
 
   ```lm2
-  db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
+  db.redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
   ```
 
   **Реализация в заголовке:** [ae.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-45) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
@@ -2168,14 +2168,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364)
+- [`db.redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364)
 
   Обрабатывать события чтения/записи.
 
   **Форма вызова [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleRead(input_ac)
+  db.redis\hiredis\redisAsyncHandleRead(input_ac)
   ```
 
   <details>
@@ -2196,12 +2196,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379)
+- [`db.redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379)
 
   **Форма вызова [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncRead(input_ac)
+  db.redis\hiredis\redisAsyncRead(input_ac)
   ```
 
   **Реализация C:** [async.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-709)
@@ -2214,14 +2214,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396)
+- [`db.redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396)
 
   Используйте эту function для обработки события чтения дескриптора. Он попытается прочитать несколько byte из socket и передать их анализатору ответа.
 
   **Форма вызова [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396):**
 
   ```lm2
-  db\redis\hiredis\redisBufferRead(input_c)
+  db.redis\hiredis\redisBufferRead(input_c)
   ```
 
   <a id="worked-capi_0105c75108213bcd"></a>
@@ -2230,7 +2230,7 @@ RESP-парсер принимает порции байтов и собирае
   Сверим ответ `redisBufferRead` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db\redis\hiredis\redisBufferRead(c), matches := observed = expected
+  int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2252,14 +2252,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171)
+- [`db.redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171)
 
   В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
 
   **Форма вызова [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171):**
 
   ```lm2
-  db\redis\hiredis\redisGetReply(input_c input_reply)
+  db.redis\hiredis\redisGetReply(input_c input_reply)
   ```
 
   **Реализация C:** [hiredis.c:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1073)
@@ -2272,14 +2272,14 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178)
+- [`db.redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178)
 
   Получите ответ от нашего читателя или укажите ошибку в context.
 
   **Форма вызова [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178):**
 
   ```lm2
-  db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
+  db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
   ```
 
   **Реализация C:** [hiredis.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1052)
@@ -2292,12 +2292,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963)
+- [`db.redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963)
 
   **Форма вызова [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddRead(input_privdata)
+  db.redis\hiredis\redisIvykisAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [ivykis.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-22) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2310,12 +2310,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978)
+- [`db.redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978)
 
   **Форма вызова [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelRead(input_privdata)
+  db.redis\hiredis\redisIvykisDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [ivykis.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-27) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2328,12 +2328,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897)
+- [`db.redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897)
 
   **Форма вызова [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisReadEvent(input_arg)
+  db.redis\hiredis\redisIvykisReadEvent(input_arg)
   ```
 
   **Реализация в заголовке:** [ivykis.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-12) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
@@ -2346,12 +2346,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988)
+- [`db.redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988)
 
   **Форма вызова [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddRead(input_privdata)
+  db.redis\hiredis\redisLibevAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-67) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2364,12 +2364,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003)
+- [`db.redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003)
 
   **Форма вызова [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelRead(input_privdata)
+  db.redis\hiredis\redisLibevDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2382,12 +2382,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433)
+- [`db.redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433)
 
   **Форма вызова [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433):**
 
   ```lm2
-  db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
+  db.redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
   ```
 
   **Реализация в заголовке:** [libev.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-47) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
@@ -2400,12 +2400,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018)
+- [`db.redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018)
 
   **Форма вызова [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddRead(input_privdata)
+  db.redis\hiredis\redisLibeventAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libevent.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-106) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2418,12 +2418,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033)
+- [`db.redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033)
 
   **Форма вызова [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelRead(input_privdata)
+  db.redis\hiredis\redisLibeventDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2436,12 +2436,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043)
+- [`db.redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043)
 
   **Форма вызова [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddRead(input_privdata)
+  db.redis\hiredis\redisLibhvAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libhv.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-25) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2454,12 +2454,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058)
+- [`db.redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058)
 
   **Форма вызова [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelRead(input_privdata)
+  db.redis\hiredis\redisLibhvDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libhv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2472,12 +2472,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173)
+- [`db.redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
   **Форма вызова [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
+  db.redis\hiredis\redisLibsdeventAddRead(input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-66) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
@@ -2490,12 +2490,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188)
+- [`db.redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188)
 
   **Форма вызова [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
+  db.redis\hiredis\redisLibsdeventDelRead(input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
@@ -2508,12 +2508,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068)
+- [`db.redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068)
 
   **Форма вызова [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddRead(input_privdata)
+  db.redis\hiredis\redisLibuvAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libuv.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2526,12 +2526,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083)
+- [`db.redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083)
 
   **Форма вызова [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelRead(input_privdata)
+  db.redis\hiredis\redisLibuvDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [libuv.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-43) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2544,12 +2544,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093)
+- [`db.redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093)
 
   **Форма вызова [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddRead(input_privdata)
+  db.redis\hiredis\redisMacOSAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [macosx.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-63) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2562,12 +2562,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108)
+- [`db.redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108)
 
   **Форма вызова [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelRead(input_privdata)
+  db.redis\hiredis\redisMacOSDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [macosx.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2580,12 +2580,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118)
+- [`db.redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118)
 
   **Форма вызова [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddRead(input_privdata)
+  db.redis\hiredis\redisModuleAddRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-36) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2598,12 +2598,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133)
+- [`db.redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133)
 
   **Форма вызова [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelRead(input_privdata)
+  db.redis\hiredis\redisModuleDelRead(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-44) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2616,12 +2616,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415)
+- [`db.redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415)
 
   **Форма вызова [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415):**
 
   ```lm2
-  db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
+  db.redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-20) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
@@ -2634,12 +2634,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105)
+- [`db.redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105)
 
   **Форма вызова [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105):**
 
   ```lm2
-  db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
+  db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
   ```
 
   **Реализация C:** [net.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-83)
@@ -2652,12 +2652,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910)
+- [`db.redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910)
 
   **Форма вызова [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddRead(input_data)
+  db.redis\hiredis\redisPollAddRead(input_data)
   ```
 
   **Реализация в заголовке:** [poll.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-129) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
@@ -2670,12 +2670,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925)
+- [`db.redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925)
 
   **Форма вызова [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelRead(input_data)
+  db.redis\hiredis\redisPollDelRead(input_data)
   ```
 
   **Реализация в заголовке:** [poll.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-134) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
@@ -2688,12 +2688,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926)
+- [`db.redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926)
 
   **Форма вызова [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_read(input_data)
+  db.redis\hiredis\redis_source_add_read(input_data)
   ```
 
   **Реализация в заголовке:** [glib.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-17) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
@@ -2706,12 +2706,12 @@ RESP-парсер принимает порции байтов и собирае
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941)
+- [`db.redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941)
 
   **Форма вызова [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_read(input_data)
+  db.redis\hiredis\redis_source_del_read(input_data)
   ```
 
   **Реализация в заголовке:** [glib.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-26) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
@@ -2735,12 +2735,12 @@ Adapter цикла событий регистрирует чтение, зап�
 | `timeout`, `tv`, `events`, `revents` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `privdata`, `data`, `userdata`, `fn`, `arg`, `watcher`, `el`, `base` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19529)
+- [`db.redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19529)
 
   **Форма вызова [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L19529):**
 
   ```lm2
-  db\redis\hiredis\on_handle_close(input_handle)
+  db.redis\hiredis\on_handle_close(input_handle)
   ```
 
   **Реализация в заголовке:** [libuv.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-91) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
@@ -2753,12 +2753,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606)
+- [`db.redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606)
 
   **Форма вызова [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606):**
 
   ```lm2
-  db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
+  db.redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
   ```
 
   **Реализация в заголовке:** [ae.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-52) · [LMX adapter: db.lm2:17588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
@@ -2771,14 +2771,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358)
+- [`db.redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358)
 
   Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
 
   **Форма вызова [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFree(input_ac)
+  db.redis\hiredis\redisAsyncFree(input_ac)
   ```
 
   **Реализация C:** [async.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-415)
@@ -2791,12 +2791,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374)
+- [`db.redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374)
 
   **Форма вызова [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleWrite(input_ac)
+  db.redis\hiredis\redisAsyncHandleWrite(input_ac)
   ```
 
   **Реализация C:** [async.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-759)
@@ -2809,12 +2809,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782)
+- [`db.redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782)
 
   **Форма вызова [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
+  db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
   ```
 
   **Реализация C:** [async.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1011)
@@ -2827,12 +2827,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384)
+- [`db.redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384)
 
   **Форма вызова [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncWrite(input_ac)
+  db.redis\hiredis\redisAsyncWrite(input_ac)
   ```
 
   **Реализация C:** [async.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-741)
@@ -2845,12 +2845,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902)
+- [`db.redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902)
 
   **Форма вызова [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisWriteEvent(input_arg)
+  db.redis\hiredis\redisIvykisWriteEvent(input_arg)
   ```
 
   **Реализация в заголовке:** [ivykis.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-17) · [LMX adapter: db.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
@@ -2863,12 +2863,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439)
+- [`db.redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439)
 
   **Форма вызова [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439):**
 
   ```lm2
-  db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
+  db.redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
   ```
 
   **Реализация в заголовке:** [libev.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-57) · [LMX adapter: db.lm2:17427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
@@ -2881,12 +2881,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023)
+- [`db.redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023)
 
   **Форма вызова [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddWrite(input_privdata)
+  db.redis\hiredis\redisLibeventAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libevent.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-114) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2899,12 +2899,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888)
+- [`db.redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888)
 
   **Форма вызова [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAttach(input_ac input_base)
+  db.redis\hiredis\redisLibeventAttach(input_ac input_base)
   ```
 
   **Реализация в заголовке:** [libevent.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-146) · [LMX adapter: db.lm2:17881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17881)
@@ -2917,12 +2917,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028)
+- [`db.redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028)
 
   **Форма вызова [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventCleanup(input_privdata)
+  db.redis\hiredis\redisLibeventCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [libevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2935,12 +2935,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038)
+- [`db.redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038)
 
   **Форма вызова [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelWrite(input_privdata)
+  db.redis\hiredis\redisLibeventDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libevent.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-118) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -2953,12 +2953,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459)
+- [`db.redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459)
 
   **Форма вызова [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDestroy(input_e)
+  db.redis\hiredis\redisLibeventDestroy(input_e)
   ```
 
   **Реализация в заголовке:** [libevent.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-49) · [LMX adapter: db.lm2:19454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19454)
@@ -2971,12 +2971,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390)
+- [`db.redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390)
 
   **Форма вызова [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
+  db.redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
   ```
 
   **Реализация в заголовке:** [libevent.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-53) · [LMX adapter: db.lm2:17382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17382)
@@ -2989,12 +2989,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503)
+- [`db.redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503)
 
   **Форма вызова [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
+  db.redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
   ```
 
   **Реализация в заголовке:** [libevent.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:17495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17495)
@@ -3007,12 +3007,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294)
+- [`db.redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294)
 
   **Форма вызова [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvHandleEvents(input_io)
+  db.redis\hiredis\redisLibhvHandleEvents(input_io)
   ```
 
   **Реализация в заголовке:** [libhv.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-13) · [LMX adapter: db.lm2:19290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19290)
@@ -3025,12 +3025,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178)
+- [`db.redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178)
 
   **Форма вызова [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
+  db.redis\hiredis\redisLibsdeventAddWrite(input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-94) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
@@ -3043,12 +3043,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900)
+- [`db.redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900)
 
   **Форма вызова [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
+  db.redis\hiredis\redisLibsdeventAttach(input_ac input_event)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-147) · [LMX adapter: db.lm2:17893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17893)
@@ -3061,12 +3061,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183)
+- [`db.redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183)
 
   **Форма вызова [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
+  db.redis\hiredis\redisLibsdeventCleanup(input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
@@ -3079,12 +3079,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193)
+- [`db.redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193)
 
   **Форма вызова [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
+  db.redis\hiredis\redisLibsdeventDelWrite(input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:19169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
@@ -3097,12 +3097,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469)
+- [`db.redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469)
 
   **Форма вызова [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDestroy(input_e)
+  db.redis\hiredis\redisLibsdeventDestroy(input_e)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-20) · [LMX adapter: db.lm2:19464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19464)
@@ -3115,12 +3115,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316)
+- [`db.redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316)
 
   **Форма вызова [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
+  db.redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
   ```
 
   **Реализация в заголовке:** [libsdevent.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-39) · [LMX adapter: db.lm2:18305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18305)
@@ -3133,12 +3133,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404)
+- [`db.redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404)
 
   **Форма вызова [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
+  db.redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
   ```
 
   **Реализация в заголовке:** [libuv.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-17) · [LMX adapter: db.lm2:18397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18397)
@@ -3151,12 +3151,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995)
+- [`db.redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995)
 
   **Форма вызова [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
+  db.redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
   ```
 
   **Реализация в заголовке:** [macosx.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-88) · [LMX adapter: db.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16983)
@@ -3169,12 +3169,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422)
+- [`db.redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422)
 
   **Форма вызова [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422):**
 
   ```lm2
-  db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
+  db.redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-28) · [LMX adapter: db.lm2:17407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
@@ -3187,12 +3187,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915)
+- [`db.redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
   **Форма вызова [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddWrite(input_data)
+  db.redis\hiredis\redisPollAddWrite(input_data)
   ```
 
   **Реализация в заголовке:** [poll.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-139) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
@@ -3205,7 +3205,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329)
+- [`db.redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329)
 
   **Фрагмент исходного примера:**
 
@@ -3230,7 +3230,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329):**
 
   ```lm2
-  db\redis\hiredis\redisPollAttach(input_ac)
+  db.redis\hiredis\redisPollAttach(input_ac)
   ```
 
   **Реализация в заголовке:** [poll.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-166) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319)
@@ -3243,12 +3243,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920)
+- [`db.redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920)
 
   **Форма вызова [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920):**
 
   ```lm2
-  db\redis\hiredis\redisPollCleanup(input_data)
+  db.redis\hiredis\redisPollCleanup(input_data)
   ```
 
   **Реализация в заголовке:** [poll.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-149) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
@@ -3261,12 +3261,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930)
+- [`db.redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
   **Форма вызова [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelWrite(input_data)
+  db.redis\hiredis\redisPollDelWrite(input_data)
   ```
 
   **Реализация в заголовке:** [poll.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-144) · [LMX adapter: db.lm2:18906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
@@ -3279,12 +3279,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818)
+- [`db.redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818)
 
   **Форма вызова [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818):**
 
   ```lm2
-  db\redis\hiredis\redisPollGetNow()
+  db.redis\hiredis\redisPollGetNow()
   ```
 
   <a id="worked-capi_747b5fe698787578"></a>
@@ -3293,7 +3293,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Измерим отклонение результата `redisPollGetNow` от опорного значения `reference`.
 
   ```lm2
-  double: observed := db\redis\hiredis\redisPollGetNow(), difference := observed - reference
+  double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3308,12 +3308,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533)
+- [`db.redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533)
 
   **Форма вызова [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533):**
 
   ```lm2
-  db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
+  db.redis\hiredis\redisPollScheduleTimer(input_data input_tv)
   ```
 
   **Реализация в заголовке:** [poll.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-159) · [LMX adapter: db.lm2:17526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17526)
@@ -3326,7 +3326,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745)
+- [`db.redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745)
 
   Опрос io, обработка любых ожидающих callback. argument timeout может быть положительным для ожидания максимального заданного времени для IO, нулевым для опроса или отрицательным для бесконечного ожидания.
 
@@ -3349,7 +3349,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745):**
 
   ```lm2
-  db\redis\hiredis\redisPollTick(input_ac input_timeout)
+  db.redis\hiredis\redisPollTick(input_ac input_timeout)
   ```
 
   **Реализация в заголовке:** [poll.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-52) · [LMX adapter: db.lm2:17736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17736)
@@ -3362,12 +3362,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520)
+- [`db.redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520)
 
   **Форма вызова [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520):**
 
   ```lm2
-  db\redis\hiredis\redisPollTimevalToDouble(input_tv)
+  db.redis\hiredis\redisPollTimevalToDouble(input_tv)
   ```
 
   **Реализация в заголовке:** [poll.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-28) · [LMX adapter: db.lm2:19514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19514)
@@ -3380,14 +3380,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142)
+- [`db.redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142)
 
   Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
   **Форма вызова [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142):**
 
   ```lm2
-  db\redis\hiredis\redisSetPushCallback(input_c input_fn)
+  db.redis\hiredis\redisSetPushCallback(input_c input_fn)
   ```
 
   **Реализация C:** [hiredis.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-972)
@@ -3400,12 +3400,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392)
+- [`db.redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392)
 
   **Форма вызова [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392):**
 
   ```lm2
-  db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
+  db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
   ```
 
   **Реализация C:** [sockcompat.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-258)
@@ -3431,14 +3431,14 @@ Adapter цикла событий регистрирует чтение, зап�
 | `argc`, `argv`, `sep`, `seplen`, `count`, `tokens`, `start`, `end` | Аргументы объединения и разделитель с длиной; split возвращает tokens/count. start/end выбирают диапазон, from/to задают таблицу замены символов. |
 | `fmt`, `varargs`, `ap`, `value` | Формат и значения для добавления форматированного текста либо число для преобразования в SDS. |
 
-- [`db\redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19565)
+- [`db.redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19565)
 
   Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
 
   **Форма вызова [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L19565):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocPtr(input_s)
+  db.redis\hiredis\sdsAllocPtr(input_s)
   ```
 
   **Реализация C:** [sds.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-290)
@@ -3451,14 +3451,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576)
+- [`db.redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576)
 
   Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
 
   **Форма вызова [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocSize(input_s)
+  db.redis\hiredis\sdsAllocSize(input_s)
   ```
 
   <a id="worked-capi_c372b436a49df255"></a>
@@ -3467,7 +3467,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Сравним результат `sdsAllocSize` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t db\redis\hiredis\sdsAllocSize(s)
+  measured :size_t db.redis\hiredis\sdsAllocSize(s)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3483,14 +3483,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554)
+- [`db.redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554)
 
   Увеличьте длину sds и уменьшите левое свободное пространство в конце string в соответствии с 'incr'. Также установите нулевой термин в новом конце string.
 
   **Форма вызова [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554):**
 
   ```lm2
-  db\redis\hiredis\sdsIncrLen(input_s input_incr)
+  db.redis\hiredis\sdsIncrLen(input_s input_incr)
   ```
 
   <details>
@@ -3519,14 +3519,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584)
+- [`db.redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584)
 
   function низкого уровня, доступные пользователю API
 
   **Форма вызова [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584):**
 
   ```lm2
-  db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
+  db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
   ```
 
   <details>
@@ -3548,14 +3548,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554)
+- [`db.redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554)
 
   Перераспределите string sds, чтобы в конце не было свободного места. Содержащаяся string остается неизменной, но следующие операции конкатенации потребуют перераспределения.
 
   **Форма вызова [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554):**
 
   ```lm2
-  db\redis\hiredis\sdsRemoveFreeSpace(input_s)
+  db.redis\hiredis\sdsRemoveFreeSpace(input_s)
   ```
 
   <details>
@@ -3575,12 +3575,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402)
+- [`db.redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402)
 
   **Форма вызова [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402):**
 
   ```lm2
-  db\redis\hiredis\sdsTest(input_argc input_argv)
+  db.redis\hiredis\sdsTest(input_argc input_argv)
   ```
 
   Источник: [sds.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-281) · [LMX adapter: db.lm2:17395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17395)
@@ -3591,12 +3591,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156)
+- [`db.redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156)
 
   **Форма вызова [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156):**
 
   ```lm2
-  db\redis\hiredis\sds_free(input_ptr)
+  db.redis\hiredis\sds_free(input_ptr)
   ```
 
   **Реализация C:** [sds.c:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1116)
@@ -3609,14 +3609,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640)
+- [`db.redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640)
 
   Экспортируйте allocator, используемый SDS, в программу, используя SDS. Иногда программа SDS, с которой связана ссылка, может использовать другой набор allocator, но может захотеть выделить или освободить вещи, которые SDS соответственно освободит или выделит.
 
   **Форма вызова [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640):**
 
   ```lm2
-  db\redis\hiredis\sds_malloc(input_size)
+  db.redis\hiredis\sds_malloc(input_size)
   ```
 
   <details>
@@ -3636,12 +3636,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521)
+- [`db.redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521)
 
   **Форма вызова [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521):**
 
   ```lm2
-  db\redis\hiredis\sds_realloc(input_ptr input_size)
+  db.redis\hiredis\sds_realloc(input_ptr input_size)
   ```
 
   **Реализация C:** [sds.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1115)
@@ -3654,14 +3654,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907)
+- [`db.redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907)
 
   sdsalloc() = sdsavail() + sdslen()
 
   **Форма вызова [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907):**
 
   ```lm2
-  db\redis\hiredis\sdsalloc(input_s)
+  db.redis\hiredis\sdsalloc(input_s)
   ```
 
   **Реализация в заголовке:** [sds.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
@@ -3674,12 +3674,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912)
+- [`db.redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912)
 
   **Форма вызова [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912):**
 
   ```lm2
-  db\redis\hiredis\sdsavail(input_s)
+  db.redis\hiredis\sdsavail(input_s)
   ```
 
   **Реализация в заголовке:** [sds.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
@@ -3692,14 +3692,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441)
+- [`db.redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441)
 
   Добавьте указанную string C с нулевым термином к string sds 's'.
 
   **Форма вызова [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441):**
 
   ```lm2
-  db\redis\hiredis\sdscat(input_s input_t)
+  db.redis\hiredis\sdscat(input_s input_t)
   ```
 
   <details>
@@ -3719,7 +3719,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
+- [`db.redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
   **Форма вызова `sdscatfmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3733,14 +3733,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541)
+- [`db.redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541)
 
   Добавьте указанную двоичную string, на которую указывает 't' byte 'len', в конец указанной string SDS 's'.
 
   **Форма вызова [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541):**
 
   ```lm2
-  db\redis\hiredis\sdscatlen(input_s input_t input_len)
+  db.redis\hiredis\sdscatlen(input_s input_t input_len)
   ```
 
   <details>
@@ -3760,7 +3760,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
+- [`db.redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
   **Форма вызова `sdscatprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3774,14 +3774,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482)
+- [`db.redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482)
 
   Добавьте к string sds "s" экранированное строковое представление, в котором все непечатаемые символы (проверенные с помощью isprint()) преобразуются в escape-символы в форме "\n\r\a...." или "\x<hex-number>".
 
   **Форма вызова [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482):**
 
   ```lm2
-  db\redis\hiredis\sdscatrepr(input_s input_p input_len)
+  db.redis\hiredis\sdscatrepr(input_s input_p input_len)
   ```
 
   <details>
@@ -3801,14 +3801,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525)
+- [`db.redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525)
 
   Добавьте указанный SDS 't' к существующему SDS 's'.
 
   **Форма вызова [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525):**
 
   ```lm2
-  db\redis\hiredis\sdscatsds(input_s input_t)
+  db.redis\hiredis\sdscatsds(input_s input_t)
   ```
 
   <details>
@@ -3828,14 +3828,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512)
+- [`db.redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512)
 
   Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
   **Форма вызова [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512):**
 
   ```lm2
-  db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
+  db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
   ```
 
   **Реализация C:** [sds.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-506)
@@ -3848,14 +3848,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587)
+- [`db.redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587)
 
   Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
 
   **Форма вызова [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587):**
 
   ```lm2
-  db\redis\hiredis\sdsclear(input_s)
+  db.redis\hiredis\sdsclear(input_s)
   ```
 
   **Реализация C:** [sds.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-186)
@@ -3868,7 +3868,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887)
+- [`db.redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887)
 
   Сравните две string SDS s1 и s2 с помощью memcmp().
 
@@ -3881,7 +3881,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887):**
 
   ```lm2
-  db\redis\hiredis\sdscmp(input_s1 input_s2)
+  db.redis\hiredis\sdscmp(input_s1 input_s2)
   ```
 
   **Реализация C:** [sds.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-784)
@@ -3894,14 +3894,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449)
+- [`db.redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449)
 
   Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
 
   **Форма вызова [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449):**
 
   ```lm2
-  db\redis\hiredis\sdscpy(input_s input_t)
+  db.redis\hiredis\sdscpy(input_s input_t)
   ```
 
   **Реализация C:** [sds.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-423)
@@ -3914,14 +3914,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497)
+- [`db.redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497)
 
   Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
 
   **Форма вызова [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497):**
 
   ```lm2
-  db\redis\hiredis\sdscpylen(input_s input_t input_len)
+  db.redis\hiredis\sdscpylen(input_s input_t input_len)
   ```
 
   **Реализация C:** [sds.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-410)
@@ -3934,14 +3934,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897)
+- [`db.redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
   Дублируйте string SDS.
 
   **Форма вызова [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897):**
 
   ```lm2
-  db\redis\hiredis\sdsdup(input_s)
+  db.redis\hiredis\sdsdup(input_s)
   ```
 
   **Реализация C:** [sds.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-153)
@@ -3954,14 +3954,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859)
+- [`db.redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859)
 
   Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
 
   **Форма вызова [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859):**
 
   ```lm2
-  db\redis\hiredis\sdsempty()
+  db.redis\hiredis\sdsempty()
   ```
 
   **Реализация C:** [sds.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-142)
@@ -3974,14 +3974,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593)
+- [`db.redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593)
 
   Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
 
   **Форма вызова [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593):**
 
   ```lm2
-  db\redis\hiredis\sdsfree(input_s)
+  db.redis\hiredis\sdsfree(input_s)
   ```
 
   **Реализация C:** [sds.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-158)
@@ -3994,14 +3994,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342)
+- [`db.redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
   Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
 
   **Форма вызова [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342):**
 
   ```lm2
-  db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
+  db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
   ```
 
   **Реализация C:** [sds.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-862)
@@ -4014,14 +4014,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978)
+- [`db.redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978)
 
   Создайте string sds из длинного значения. Это намного быстрее, чем:
 
   **Форма вызова [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978):**
 
   ```lm2
-  db\redis\hiredis\sdsfromlonglong(input_value)
+  db.redis\hiredis\sdsfromlonglong(input_value)
   ```
 
   <details>
@@ -4041,14 +4041,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607)
+- [`db.redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
   Увеличьте sds до указанной длины. byte, которые не были частью исходной длины SD, будут установлены в ноль.
 
   **Форма вызова [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607):**
 
   ```lm2
-  db\redis\hiredis\sdsgrowzero(input_s input_len)
+  db.redis\hiredis\sdsgrowzero(input_s input_len)
   ```
 
   <details>
@@ -4068,12 +4068,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594)
+- [`db.redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594)
 
   **Форма вызова [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594):**
 
   ```lm2
-  db\redis\hiredis\sdsinclen(input_s input_inc)
+  db.redis\hiredis\sdsinclen(input_s input_inc)
   ```
 
   **Реализация в заголовке:** [sds.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [LMX adapter: db.lm2:18588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18588)
@@ -4086,14 +4086,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300)
+- [`db.redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300)
 
   Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
 
   **Форма вызова [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300):**
 
   ```lm2
-  db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
+  db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
   ```
 
   **Реализация C:** [sds.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1086)
@@ -4106,14 +4106,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378)
+- [`db.redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378)
 
   Аналогично sdsjoin, но объединяет array string SDS.
 
   **Форма вызова [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378):**
 
   ```lm2
-  db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
+  db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
   ```
 
   **Реализация C:** [sds.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1098)
@@ -4126,12 +4126,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917)
+- [`db.redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917)
 
   **Форма вызова [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917):**
 
   ```lm2
-  db\redis\hiredis\sdslen(input_s)
+  db.redis\hiredis\sdslen(input_s)
   ```
 
   **Реализация в заголовке:** [sds.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
@@ -4144,14 +4144,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466)
+- [`db.redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466)
 
   Измените string, заменив все вхождения набора символов, указанного в string 'from', на соответствующий символ в array 'to'.
 
   **Форма вызова [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466):**
 
   ```lm2
-  db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
+  db.redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
   ```
 
   <details>
@@ -4174,14 +4174,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840)
+- [`db.redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840)
 
   Создайте новую string sds, начиная с string C с нулевым завершением.
 
   **Форма вызова [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840):**
 
   ```lm2
-  db\redis\hiredis\sdsnew(input_init)
+  db.redis\hiredis\sdsnew(input_init)
   ```
 
   **Реализация C:** [sds.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-147)
@@ -4194,14 +4194,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377)
+- [`db.redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377)
 
   Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
 
   **Форма вызова [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377):**
 
   ```lm2
-  db\redis\hiredis\sdsnewlen(input_init input_initlen)
+  db.redis\hiredis\sdsnewlen(input_init input_initlen)
   ```
 
   <details>
@@ -4225,7 +4225,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571)
+- [`db.redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571)
 
   Превратите string в меньшую (или равную) string, содержащую только подстроку, указанную index 'start' и 'end'.
 
@@ -4239,7 +4239,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571):**
 
   ```lm2
-  db\redis\hiredis\sdsrange(input_s input_start input_end)
+  db.redis\hiredis\sdsrange(input_s input_start input_end)
   ```
 
   <details>
@@ -4263,12 +4263,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617)
+- [`db.redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617)
 
   **Форма вызова [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617):**
 
   ```lm2
-  db\redis\hiredis\sdssetalloc(input_s input_newlen)
+  db.redis\hiredis\sdssetalloc(input_s input_newlen)
   ```
 
   **Реализация в заголовке:** [sds.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
@@ -4281,12 +4281,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623)
+- [`db.redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
   **Форма вызова [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623):**
 
   ```lm2
-  db\redis\hiredis\sdssetlen(input_s input_newlen)
+  db.redis\hiredis\sdssetlen(input_s input_newlen)
   ```
 
   **Реализация в заголовке:** [sds.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
@@ -4299,14 +4299,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350)
+- [`db.redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350)
 
   Разделите строку на argument, где каждый argument может быть в следующей форме, подобной языку программирования REPL:
 
   **Форма вызова [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350):**
 
   ```lm2
-  db\redis\hiredis\sdssplitargs(input_line input_argc)
+  db.redis\hiredis\sdssplitargs(input_line input_argc)
   ```
 
   <details>
@@ -4334,14 +4334,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322)
+- [`db.redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322)
 
   Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
 
   **Форма вызова [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322):**
 
   ```lm2
-  db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
+  db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
   ```
 
   <details>
@@ -4365,14 +4365,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599)
+- [`db.redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599)
 
   Примените tolower() к каждому символу string SDS 's'.
 
   **Форма вызова [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599):**
 
   ```lm2
-  db\redis\hiredis\sdstolower(input_s)
+  db.redis\hiredis\sdstolower(input_s)
   ```
 
   **Реализация C:** [sds.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-760)
@@ -4385,14 +4385,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605)
+- [`db.redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605)
 
   Примените toupper() к каждому символу string SDS 's'.
 
   **Форма вызова [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605):**
 
   ```lm2
-  db\redis\hiredis\sdstoupper(input_s)
+  db.redis\hiredis\sdstoupper(input_s)
   ```
 
   **Реализация C:** [sds.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-767)
@@ -4405,14 +4405,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429)
+- [`db.redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429)
 
   Удалите часть string слева и справа, состоящую только из смежных символов, найденных в 'cset', то есть string C с нулевым завершением.
 
   **Форма вызова [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429):**
 
   ```lm2
-  db\redis\hiredis\sdstrim(input_s input_cset)
+  db.redis\hiredis\sdstrim(input_s input_cset)
   ```
 
   <details>
@@ -4438,14 +4438,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612)
+- [`db.redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612)
 
   Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
 
   **Форма вызова [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612):**
 
   ```lm2
-  db\redis\hiredis\sdsupdatelen(input_s)
+  db.redis\hiredis\sdsupdatelen(input_s)
   ```
 
   <details>
@@ -4477,12 +4477,12 @@ Adapter цикла событий регистрирует чтение, зап�
 | `c` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `size`, `ptr`, `nmemb`, `str`, `ha`, `res` | Освобождаемая/изменяемая область, размер выделения или число элементов. ha задаёт набор согласованных аллокаторов hiredis. |
 
-- [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19234)
+- [`db.redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19234)
 
   **Форма вызова [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L19234):**
 
   ```lm2
-  db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
+  db.redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
   ```
 
   **Реализация в заголовке:** [macosx.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-48) · [LMX adapter: db.lm2:19229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19229)
@@ -4495,12 +4495,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623)
+- [`db.redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623)
 
   **Форма вызова [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623):**
 
   ```lm2
-  db\redis\hiredis\hi_calloc(input_nmemb input_size)
+  db.redis\hiredis\hi_calloc(input_nmemb input_size)
   ```
 
   **Реализация C:** [alloc.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-70)
@@ -4515,12 +4515,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151)
+- [`db.redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151)
 
   **Форма вызова [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151):**
 
   ```lm2
-  db\redis\hiredis\hi_free(input_ptr)
+  db.redis\hiredis\hi_free(input_ptr)
   ```
 
   **Реализация C:** [alloc.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-86)
@@ -4535,12 +4535,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632)
+- [`db.redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632)
 
   **Форма вызова [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632):**
 
   ```lm2
-  db\redis\hiredis\hi_malloc(input_size)
+  db.redis\hiredis\hi_malloc(input_size)
   ```
 
   **Реализация C:** [alloc.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-66)
@@ -4555,12 +4555,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515)
+- [`db.redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515)
 
   **Форма вызова [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515):**
 
   ```lm2
-  db\redis\hiredis\hi_realloc(input_ptr input_size)
+  db.redis\hiredis\hi_realloc(input_ptr input_size)
   ```
 
   **Реализация C:** [alloc.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-78)
@@ -4575,12 +4575,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872)
+- [`db.redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872)
 
   **Форма вызова [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872):**
 
   ```lm2
-  db\redis\hiredis\hi_strdup(input_str)
+  db.redis\hiredis\hi_strdup(input_str)
   ```
 
   **Реализация C:** [alloc.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-82)
@@ -4595,14 +4595,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867)
+- [`db.redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
   Сбросить allocator для использования значений по умолчанию в libc
 
   **Форма вызова [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867):**
 
   ```lm2
-  db\redis\hiredis\hiredisResetAllocators()
+  db.redis\hiredis\hiredisResetAllocators()
   ```
 
   **Реализация C:** [alloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-54)
@@ -4615,14 +4615,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305)
+- [`db.redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305)
 
   Переопределить allocator Hiredis теми, которые предоставлены пользователем.
 
   **Форма вызова [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305):**
 
   ```lm2
-  db\redis\hiredis\hiredisSetAllocators(input_ha)
+  db.redis\hiredis\hiredisSetAllocators(input_ha)
   ```
 
   <a id="worked-capi_1deb0c51eaec7ca4"></a>
@@ -4632,10 +4632,10 @@ Adapter цикла событий регистрирует чтение, зап�
 
   ```lm2
   ReadHiredisSetAllocators:
-      ha :@db\redis\hiredis\hiredisAllocFuncs
-      return: db\redis\hiredis\hiredisAllocFuncs
+      ha :@db.redis\hiredis\hiredisAllocFuncs
+      return: db.redis\hiredis\hiredisAllocFuncs
       run:
-          return: db\redis\hiredis\hiredisSetAllocators(ha)
+          return: db.redis\hiredis\hiredisSetAllocators(ha)
   ```
 
   При вызове `run` получим значение типа `hiredisAllocFuncs`. Его можно передать следующему методу с таким же типом входа.
@@ -4650,7 +4650,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444)
+- [`db.redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444)
 
   **Фрагмент исходного примера:**
 
@@ -4675,7 +4675,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444):**
 
   ```lm2
-  db\redis\hiredis\redisFree(input_c)
+  db.redis\hiredis\redisFree(input_c)
   ```
 
   **Реализация C:** [hiredis.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-737)
@@ -4688,12 +4688,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436)
+- [`db.redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436)
 
   **Форма вызова [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436):**
 
   ```lm2
-  db\redis\hiredis\redisFreeKeepFd(input_c)
+  db.redis\hiredis\redisFreeKeepFd(input_c)
   ```
 
   **Реализация C:** [hiredis.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-764)
@@ -4706,12 +4706,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509)
+- [`db.redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509)
 
   **Форма вызова [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509):**
 
   ```lm2
-  db\redis\hiredis\win32_freeaddrinfo(input_res)
+  db.redis\hiredis\win32_freeaddrinfo(input_res)
   ```
 
   **Реализация C:** [sockcompat.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-149)
@@ -4731,14 +4731,14 @@ Adapter цикла событий регистрирует чтение, зап�
 | `c` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `done` | Место для признака завершения redisBufferWrite: после вызова показывает, полностью ли отправлен выходной буфер. |
 
-- [`db\redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18129)
+- [`db.redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18129)
 
   Запишите output buffer в socket.
 
   **Форма вызова [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18129):**
 
   ```lm2
-  db\redis\hiredis\redisBufferWrite(input_c input_done)
+  db.redis\hiredis\redisBufferWrite(input_c input_done)
   ```
 
   <a id="worked-capi_a52bcefafbc2c14e"></a>
@@ -4747,7 +4747,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Сверим ответ `redisBufferWrite` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db\redis\hiredis\redisBufferWrite(c done), matches := observed = expected
+  int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4786,14 +4786,14 @@ Adapter цикла событий регистрирует чтение, зап�
 | `key`, `data`, `data_len`, `data_size`, `inc`, `new_value`, `values`, `stats` | Ключ, данные и их длина; inc изменяет численный счётчик, new_value получает обновлённое значение. values/stats принимают набор ответов или статистику. |
 | `baton`, `p`, `data_pool`, `temp_pool`, `min`, `smax`, `max`, `ttl` | Пулы памяти и пользовательское состояние; min/smax/max и ttl ограничивают пул соединений, rwto задаёт таймаут чтения/записи. |
 
-- [`db\redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16636)
+- [`db.redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16636)
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
   **Форма вызова [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L16636):**
 
   ```lm2
-  db\redis\apr_util\redis_add_server(input_rc input_server)
+  db.redis\apr_util\redis_add_server(input_rc input_server)
   ```
 
   <details>
@@ -4813,14 +4813,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378)
+- [`db.redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378)
 
   Создает новый клиентский object redisd.
 
   **Форма вызова [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378):**
 
   ```lm2
-  db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
+  db.redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
   ```
 
   **Реализация C:** [apr_redis.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-483)
@@ -4833,14 +4833,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470)
+- [`db.redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470)
 
   Уменьшает значение
 
   **Форма вызова [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470):**
 
   ```lm2
-  db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
+  db.redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
   ```
 
   **Реализация C:** [apr_redis.c:1403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1403)
@@ -4853,14 +4853,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510)
+- [`db.redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510)
 
   Удаляет ключ с сервера
 
   **Форма вызова [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510):**
 
   ```lm2
-  db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
+  db.redis\apr_util\redis_delete(input_rc input_key input_timeout)
   ```
 
   **Реализация C:** [apr_redis.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1030)
@@ -4873,14 +4873,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617)
+- [`db.redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617)
 
   Отключить сервер
 
   **Форма вызова [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617):**
 
   ```lm2
-  db\redis\apr_util\redis_disable_server(input_rc input_rs)
+  db.redis\apr_util\redis_disable_server(input_rc input_rs)
   ```
 
   **Реализация C:** [apr_redis.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-297)
@@ -4893,14 +4893,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624)
+- [`db.redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624)
 
   Позволяет снова использовать сервер
 
   **Форма вызова [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624):**
 
   ```lm2
-  db\redis\apr_util\redis_enable_server(input_rc input_rs)
+  db.redis\apr_util\redis_enable_server(input_rc input_rs)
   ```
 
   **Реализация C:** [apr_redis.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-285)
@@ -4913,7 +4913,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495)
+- [`db.redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495)
 
   Находит object сервера на основе пары имя хоста/порт.
 
@@ -4922,7 +4922,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server(input_rc input_host input_port)
+  db.redis\apr_util\redis_find_server(input_rc input_host input_port)
   ```
 
   **Реализация C:** [apr_redis.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-219)
@@ -4935,7 +4935,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453)
+- [`db.redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453)
 
   Выбирает сервер на основе хеша
 
@@ -4944,7 +4944,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
+  db.redis\apr_util\redis_find_server_hash(input_rc input_hash)
   ```
 
   <a id="worked-capi_0ea96f1bf90f2e84"></a>
@@ -4953,7 +4953,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Сохраним адрес, возвращённый `redis_find_server_hash`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\redis\apr_util\apr_redis_server_t db\redis\apr_util\redis_find_server_hash(rc hash)
+  address :@db.redis\apr_util\apr_redis_server_t db.redis\apr_util\redis_find_server_hash(rc hash)
   hasAddress :int (address != 0)
   ```
 
@@ -4976,14 +4976,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361)
+- [`db.redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361)
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
   **Форма вызова [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
+  db.redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
   ```
 
   **Реализация C:** [apr_redis.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-169)
@@ -4996,14 +4996,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588)
+- [`db.redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588)
 
   Получает значение с сервера, распределяя значение из p
 
   **Форма вызова [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588):**
 
   ```lm2
-  db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
+  db.redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
   ```
 
   **Реализация C:** [apr_redis.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-938)
@@ -5016,7 +5016,7 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527)
+- [`db.redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527)
 
   Создает хеш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами Redisd.
 
@@ -5025,7 +5025,7 @@ Adapter цикла событий регистрирует чтение, зап�
   **Форма вызова [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527):**
 
   ```lm2
-  db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
+  db.redis\apr_util\redis_hash(input_rc input_data input_data_len)
   ```
 
   **Реализация C:** [apr_redis.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-603)
@@ -5038,14 +5038,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336)
+- [`db.redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336)
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
   **Форма вызова [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
+  db.redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
   ```
 
   **Реализация C:** [apr_redis.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-579)
@@ -5058,14 +5058,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345)
+- [`db.redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345)
 
   хэш, совместимый со стандартным клиентом Perl.
 
   **Форма вызова [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
+  db.redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
   ```
 
   **Реализация C:** [apr_redis.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-593)
@@ -5078,14 +5078,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479)
+- [`db.redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479)
 
   Увеличивает значение
 
   **Форма вызова [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479):**
 
   ```lm2
-  db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
+  db.redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
   ```
 
   **Реализация C:** [apr_redis.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1397)
@@ -5098,14 +5098,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431)
+- [`db.redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431)
 
   Запросить INFO сервера
 
   **Форма вызова [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431):**
 
   ```lm2
-  db\redis\apr_util\redis_info(input_rs input_p input_baton)
+  db.redis\apr_util\redis_info(input_rs input_p input_baton)
   ```
 
   **Реализация C:** [apr_redis.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1159)
@@ -5118,14 +5118,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604)
+- [`db.redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604)
 
   Получает несколько значений с сервера, распределяя значения из p
 
   **Форма вызова [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604):**
 
   ```lm2
-  db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
+  db.redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
   ```
 
   **Реализация C:** [apr_redis.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1409)
@@ -5138,14 +5138,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647)
+- [`db.redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647)
 
   Пингует сервер
 
   **Форма вызова [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647):**
 
   ```lm2
-  db\redis\apr_util\redis_ping(input_rs)
+  db.redis\apr_util\redis_ping(input_rs)
   ```
 
   **Реализация C:** [apr_redis.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1112)
@@ -5158,14 +5158,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401)
+- [`db.redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401)
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
   **Форма вызова [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401):**
 
   ```lm2
-  db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
+  db.redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
   ```
 
   <details>
@@ -5185,14 +5185,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546)
+- [`db.redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546)
 
   Устанавливает значение по ключу на сервере
 
   **Форма вызова [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546):**
 
   ```lm2
-  db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
+  db.redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
   ```
 
   **Реализация C:** [apr_redis.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-639)
@@ -5205,14 +5205,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567)
+- [`db.redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567)
 
   Устанавливает значение по ключу на сервере
 
   **Форма вызова [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567):**
 
   ```lm2
-  db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
+  db.redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **Реализация C:** [apr_redis.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-740)
@@ -5225,14 +5225,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416)
+- [`db.redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416)
 
   Запросить сервер для получения статистики
 
   **Форма вызова [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416):**
 
   ```lm2
-  db\redis\apr_util\redis_stats(input_rs input_p input_stats)
+  db.redis\apr_util\redis_stats(input_rs input_p input_stats)
   ```
 
   **Реализация C:** [apr_redis.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1520)
@@ -5245,14 +5245,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439)
+- [`db.redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439)
 
   Запросить версию сервера
 
   **Форма вызова [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439):**
 
   ```lm2
-  db\redis\apr_util\redis_version(input_rs input_p input_baton)
+  db.redis\apr_util\redis_version(input_rs input_p input_baton)
   ```
 
   **Реализация C:** [apr_redis.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1221)
@@ -5271,14 +5271,14 @@ Adapter цикла событий регистрирует чтение, зап�
 | --- | --- |
 | `start`, `end`, `out`, `options` | Start/end ограничивают читаемый диапазон символов, out получает разобранное число float/double. Options задаёт правила распознавания численной записи. |
 
-- [`db\redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17161)
+- [`db.redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17161)
 
   При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
 
   **Форма вызова [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17161):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
+  db.redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
   ```
 
   Источник: [ffc.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-239) · [LMX adapter: db.lm2:17151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17151) · [ffc.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-254) · [LMX adapter: db.lm2:17151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17151)
@@ -5289,12 +5289,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176)
+- [`db.redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176)
 
   **Форма вызова [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
+  db.redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
   ```
 
   **Реализация в заголовке:** [ffc.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3252) · [LMX adapter: db.lm2:17166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17166)
@@ -5307,12 +5307,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202)
+- [`db.redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202)
 
   **Форма вызова [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
+  db.redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
   ```
 
   <a id="worked-capi_84adb41ef766db8e"></a>
@@ -5325,9 +5325,9 @@ Adapter цикла событий регистрирует чтение, зап�
       const: start :@char
       const: end :@char
       givenOut :@float
-      return: db\redis\hiredis\ffc_result
+      return: db.redis\hiredis\ffc_result
       run:
-          return: db\redis\hiredis\ffc_from_chars_float(start end givenOut)
+          return: db.redis\hiredis\ffc_from_chars_float(start end givenOut)
   ```
 
   При вызове `run` получим значение типа `ffc_result`. Его можно передать следующему методу с таким же типом входа.
@@ -5340,12 +5340,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217)
+- [`db.redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217)
 
   **Форма вызова [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
+  db.redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
   ```
 
   **Реализация в заголовке:** [ffc.h:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3278) · [LMX adapter: db.lm2:17207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17207)
@@ -5365,12 +5365,12 @@ Adapter цикла событий регистрирует чтение, зап�
 | `ac` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `privdata`, `loop` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18943)
+- [`db.redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18943)
 
   **Форма вызова [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18943):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddWrite(input_privdata)
+  db.redis\hiredis\redisAeAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [ae.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-77) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5383,12 +5383,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618)
+- [`db.redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618)
 
   **Форма вызова [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618):**
 
   ```lm2
-  db\redis\hiredis\redisAeAttach(input_loop input_ac)
+  db.redis\hiredis\redisAeAttach(input_loop input_ac)
   ```
 
   **Реализация в заголовке:** [ae.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-102) · [LMX adapter: db.lm2:17611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17611)
@@ -5401,12 +5401,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948)
+- [`db.redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948)
 
   **Форма вызова [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948):**
 
   ```lm2
-  db\redis\hiredis\redisAeCleanup(input_privdata)
+  db.redis\hiredis\redisAeCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [ae.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-95) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5419,12 +5419,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958)
+- [`db.redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958)
 
   **Форма вызова [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelWrite(input_privdata)
+  db.redis\hiredis\redisAeDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [ae.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-86) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5437,12 +5437,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968)
+- [`db.redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968)
 
   **Форма вызова [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddWrite(input_privdata)
+  db.redis\hiredis\redisIvykisAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [ivykis.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-32) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5455,12 +5455,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324)
+- [`db.redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324)
 
   **Форма вызова [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAttach(input_ac)
+  db.redis\hiredis\redisIvykisAttach(input_ac)
   ```
 
   **Реализация в заголовке:** [ivykis.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-49) · [LMX adapter: db.lm2:19319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319)
@@ -5473,12 +5473,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973)
+- [`db.redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973)
 
   **Форма вызова [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisCleanup(input_privdata)
+  db.redis\hiredis\redisIvykisCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [ivykis.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-42) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5491,12 +5491,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983)
+- [`db.redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983)
 
   **Форма вызова [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelWrite(input_privdata)
+  db.redis\hiredis\redisIvykisDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [ivykis.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-37) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5509,12 +5509,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993)
+- [`db.redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993)
 
   **Форма вызова [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddWrite(input_privdata)
+  db.redis\hiredis\redisLibevAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-89) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5527,12 +5527,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204)
+- [`db.redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
   **Форма вызова [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAttach(input_ac)
+  db.redis\hiredis\redisLibevAttach(input_ac)
   ```
 
   <a id="worked-capi_d697c81ed25abb1d"></a>
@@ -5541,7 +5541,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Сверим ответ `redisLibevAttach` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db\redis\hiredis\redisLibevAttach(ac), matches := observed = expected
+  int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5556,12 +5556,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998)
+- [`db.redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998)
 
   **Форма вызова [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998):**
 
   ```lm2
-  db\redis\hiredis\redisLibevCleanup(input_privdata)
+  db.redis\hiredis\redisLibevCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-119) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5574,12 +5574,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008)
+- [`db.redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
   **Форма вызова [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelWrite(input_privdata)
+  db.redis\hiredis\redisLibevDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-100) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5592,12 +5592,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013)
+- [`db.redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013)
 
   **Форма вызова [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013):**
 
   ```lm2
-  db\redis\hiredis\redisLibevStopTimer(input_privdata)
+  db.redis\hiredis\redisLibevStopTimer(input_privdata)
   ```
 
   **Реализация в заголовке:** [libev.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-111) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5610,12 +5610,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048)
+- [`db.redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048)
 
   **Форма вызова [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddWrite(input_privdata)
+  db.redis\hiredis\redisLibhvAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libhv.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-35) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5628,12 +5628,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770)
+- [`db.redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770)
 
   **Форма вызова [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
+  db.redis\hiredis\redisLibhvAttach(input_ac input_loop)
   ```
 
   **Реализация в заголовке:** [libhv.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-87) · [LMX adapter: db.lm2:17763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17763)
@@ -5646,12 +5646,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053)
+- [`db.redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053)
 
   **Форма вызова [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvCleanup(input_privdata)
+  db.redis\hiredis\redisLibhvCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [libhv.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-45) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5664,12 +5664,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063)
+- [`db.redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063)
 
   **Форма вызова [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelWrite(input_privdata)
+  db.redis\hiredis\redisLibhvDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libhv.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-40) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5682,12 +5682,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073)
+- [`db.redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073)
 
   **Форма вызова [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddWrite(input_privdata)
+  db.redis\hiredis\redisLibuvAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libuv.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-56) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5700,12 +5700,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912)
+- [`db.redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912)
 
   **Форма вызова [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
+  db.redis\hiredis\redisLibuvAttach(input_ac input_loop)
   ```
 
   **Реализация в заголовке:** [libuv.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-141) · [LMX adapter: db.lm2:17905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17905)
@@ -5718,12 +5718,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078)
+- [`db.redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078)
 
   **Форма вызова [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvCleanup(input_privdata)
+  db.redis\hiredis\redisLibuvCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [libuv.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-130) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5736,12 +5736,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088)
+- [`db.redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088)
 
   **Форма вызова [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelWrite(input_privdata)
+  db.redis\hiredis\redisLibuvDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [libuv.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-69) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -5764,7 +5764,7 @@ Adapter цикла событий регистрирует чтение, зап�
 | `privdata`, `data`, `callback`, `privDataPtr`, `user_data`, `runLoop` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 | `key`, `source`, `buf`, `size`, `len`, `str`, `val`, `type` | Ключ/значение таблицы, байтовый диапазон либо параметр сокета. Настройку сокета задают уровнем, именем, значением и размером значения. |
 
-- [`db\redis\c99_snprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff)
+- [`db.redis\c99_snprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff)
 
   **Форма вызова `c99_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5778,12 +5778,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634)
+- [`db.redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634)
 
   **Форма вызова [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634):**
 
   ```lm2
-  db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
+  db.redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   **Реализация в заголовке:** [win32.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=ru#line-26) · [LMX adapter: db.lm2:17623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17623)
@@ -5796,14 +5796,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697)
+- [`db.redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697)
 
   Добавить элемент в целевую hash table
 
   **Форма вызова [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697):**
 
   ```lm2
-  db\redis\hiredis\dictAdd(input_ht input_key input_val)
+  db.redis\hiredis\dictAdd(input_ht input_key input_val)
   ```
 
   **Реализация C:** [dict.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-141)
@@ -5816,14 +5816,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659)
+- [`db.redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659)
 
   Создайте новую hash table
 
   **Форма вызова [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659):**
 
   ```lm2
-  db\redis\hiredis\dictCreate(input_type input_privDataPtr)
+  db.redis\hiredis\dictCreate(input_type input_privDataPtr)
   ```
 
   **Реализация C:** [dict.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-74)
@@ -5836,14 +5836,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672)
+- [`db.redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672)
 
   Найти и удалить элемент
 
   **Форма вызова [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672):**
 
   ```lm2
-  db\redis\hiredis\dictDelete(input_ht input_key)
+  db.redis\hiredis\dictDelete(input_ht input_key)
   ```
 
   **Реализация C:** [dict.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-194)
@@ -5856,14 +5856,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719)
+- [`db.redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719)
 
   Разверните или создайте хеш-таблицу
 
   **Форма вызова [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719):**
 
   ```lm2
-  db\redis\hiredis\dictExpand(input_ht input_size)
+  db.redis\hiredis\dictExpand(input_ht input_size)
   ```
 
   **Реализация C:** [dict.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-92)
@@ -5876,12 +5876,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683)
+- [`db.redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683)
 
   **Форма вызова [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683):**
 
   ```lm2
-  db\redis\hiredis\dictFind(input_ht input_key)
+  db.redis\hiredis\dictFind(input_ht input_key)
   ```
 
   **Реализация C:** [dict.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-255)
@@ -5894,14 +5894,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363)
+- [`db.redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363)
 
   API
 
   **Форма вызова [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363):**
 
   ```lm2
-  db\redis\hiredis\dictGenHashFunction(input_buf input_len)
+  db.redis\hiredis\dictGenHashFunction(input_buf input_len)
   ```
 
   <a id="worked-capi_b61fc4bffd70b419"></a>
@@ -5910,7 +5910,7 @@ Adapter цикла событий регистрирует чтение, зап�
   Сверим ответ `dictGenHashFunction` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint db\redis\hiredis\dictGenHashFunction(buf len)
+  observed :uint db.redis\hiredis\dictGenHashFunction(buf len)
   matches :int (observed = expected)
   ```
 
@@ -5934,12 +5934,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645)
+- [`db.redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645)
 
   **Форма вызова [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645):**
 
   ```lm2
-  db\redis\hiredis\dictInitIterator(input_iter input_ht)
+  db.redis\hiredis\dictInitIterator(input_iter input_ht)
   ```
 
   **Реализация C:** [dict.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-270)
@@ -5952,12 +5952,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285)
+- [`db.redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285)
 
   **Форма вызова [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285):**
 
   ```lm2
-  db\redis\hiredis\dictNext(input_iter)
+  db.redis\hiredis\dictNext(input_iter)
   ```
 
   **Реализация C:** [dict.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-277)
@@ -5970,14 +5970,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275)
+- [`db.redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275)
 
   Очистить и освободить hash table
 
   **Форма вызова [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275):**
 
   ```lm2
-  db\redis\hiredis\dictRelease(input_ht)
+  db.redis\hiredis\dictRelease(input_ht)
   ```
 
   **Реализация C:** [dict.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-250)
@@ -5990,14 +5990,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706)
+- [`db.redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706)
 
   Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
 
   **Форма вызова [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706):**
 
   ```lm2
-  db\redis\hiredis\dictReplace(input_ht input_key input_val)
+  db.redis\hiredis\dictReplace(input_ht input_key input_val)
   ```
 
   **Реализация C:** [dict.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-169)
@@ -6010,12 +6010,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534)
+- [`db.redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534)
 
   **Форма вызова [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534):**
 
   ```lm2
-  db\redis\hiredis\on_timer_close(input_handle)
+  db.redis\hiredis\on_timer_close(input_handle)
   ```
 
   **Реализация в заголовке:** [libuv.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-81) · [LMX adapter: db.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
@@ -6028,12 +6028,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401)
+- [`db.redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401)
 
   **Форма вызова [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401):**
 
   ```lm2
-  db\redis\hiredis\redisCheckSocketError(input_c)
+  db.redis\hiredis\redisCheckSocketError(input_c)
   ```
 
   **Реализация C:** [net.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-433)
@@ -6046,14 +6046,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407)
+- [`db.redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407)
 
   Включите соединение KeepAlive.
 
   **Форма вызова [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAlive(input_c)
+  db.redis\hiredis\redisEnableKeepAlive(input_c)
   ```
 
   **Реализация C:** [hiredis.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-962)
@@ -6066,12 +6066,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054)
+- [`db.redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054)
 
   **Форма вызова [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
+  db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
   ```
 
   **Реализация C:** [hiredis.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-957)
@@ -6084,12 +6084,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060)
+- [`db.redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060)
 
   **Форма вызова [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060):**
 
   ```lm2
-  db\redis\hiredis\redisKeepAlive(input_c input_interval)
+  db.redis\hiredis\redisKeepAlive(input_c input_interval)
   ```
 
   **Реализация C:** [net.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-201)
@@ -6102,12 +6102,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098)
+- [`db.redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
   **Форма вызова [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddWrite(input_privdata)
+  db.redis\hiredis\redisMacOSAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [macosx.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-73) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6120,12 +6120,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731)
+- [`db.redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731)
 
   **Форма вызова [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
+  db.redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
   ```
 
   **Реализация в заголовке:** [macosx.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-105) · [LMX adapter: db.lm2:17724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17724)
@@ -6138,12 +6138,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103)
+- [`db.redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103)
 
   **Форма вызова [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSCleanup(input_privdata)
+  db.redis\hiredis\redisMacOSCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [macosx.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-83) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6156,12 +6156,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113)
+- [`db.redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113)
 
   **Форма вызова [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelWrite(input_privdata)
+  db.redis\hiredis\redisMacOSDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [macosx.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6174,12 +6174,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123)
+- [`db.redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123)
 
   **Форма вызова [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddWrite(input_privdata)
+  db.redis\hiredis\redisModuleAddWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-52) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6192,12 +6192,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758)
+- [`db.redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758)
 
   **Форма вызова [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
+  db.redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-113) · [LMX adapter: db.lm2:17750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17750)
@@ -6210,12 +6210,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128)
+- [`db.redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128)
 
   **Форма вызова [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128):**
 
   ```lm2
-  db\redis\hiredis\redisModuleCleanup(input_privdata)
+  db.redis\hiredis\redisModuleCleanup(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-76) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6228,14 +6228,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842)
+- [`db.redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842)
 
   Проверьте, совместима ли версия Redis с adapter.
 
   **Форма вызова [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842):**
 
   ```lm2
-  db\redis\hiredis\redisModuleCompatibilityCheck()
+  db.redis\hiredis\redisModuleCompatibilityCheck()
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-103) · [LMX adapter: db.lm2:18830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830)
@@ -6248,12 +6248,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138)
+- [`db.redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138)
 
   **Форма вызова [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelWrite(input_privdata)
+  db.redis\hiredis\redisModuleDelWrite(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-60) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6266,12 +6266,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143)
+- [`db.redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143)
 
   **Форма вызова [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143):**
 
   ```lm2
-  db\redis\hiredis\redisModuleStopTimer(input_privdata)
+  db.redis\hiredis\redisModuleStopTimer(input_privdata)
   ```
 
   **Реализация в заголовке:** [redismoduleapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
@@ -6284,12 +6284,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449)
+- [`db.redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449)
 
   **Форма вызова [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449):**
 
   ```lm2
-  db\redis\hiredis\redisNetClose(input_c)
+  db.redis\hiredis\redisNetClose(input_c)
   ```
 
   **Реализация C:** [net.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-76)
@@ -6302,12 +6302,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427)
+- [`db.redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427)
 
   **Форма вызова [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427):**
 
   ```lm2
-  db\redis\hiredis\redisNetWrite(input_c)
+  db.redis\hiredis\redisNetWrite(input_c)
   ```
 
   **Реализация C:** [net.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-105)
@@ -6320,12 +6320,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418)
+- [`db.redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418)
 
   **Форма вызова [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpNoDelay(input_c)
+  db.redis\hiredis\redisSetTcpNoDelay(input_c)
   ```
 
   **Реализация C:** [net.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-255)
@@ -6338,12 +6338,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931)
+- [`db.redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931)
 
   **Форма вызова [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_write(input_data)
+  db.redis\hiredis\redis_source_add_write(input_data)
   ```
 
   **Реализация в заголовке:** [glib.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-35) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
@@ -6356,12 +6356,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215)
+- [`db.redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215)
 
   **Форма вызова [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215):**
 
   ```lm2
-  db\redis\hiredis\redis_source_check(input_source)
+  db.redis\hiredis\redis_source_check(input_source)
   ```
 
   **Реализация в заголовке:** [glib.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-81) · [LMX adapter: db.lm2:19209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19209)
@@ -6374,12 +6374,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936)
+- [`db.redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936)
 
   **Форма вызова [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936):**
 
   ```lm2
-  db\redis\hiredis\redis_source_cleanup(input_data)
+  db.redis\hiredis\redis_source_cleanup(input_data)
   ```
 
   **Реализация в заголовке:** [glib.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-53) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
@@ -6392,12 +6392,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946)
+- [`db.redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946)
 
   **Форма вызова [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_write(input_data)
+  db.redis\hiredis\redis_source_del_write(input_data)
   ```
 
   **Реализация в заголовке:** [glib.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-44) · [LMX adapter: db.lm2:16922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
@@ -6410,12 +6410,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466)
+- [`db.redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466)
 
   **Форма вызова [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466):**
 
   ```lm2
-  db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
+  db.redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
   ```
 
   **Реализация в заголовке:** [glib.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-88) · [LMX adapter: db.lm2:17455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17455)
@@ -6428,12 +6428,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224)
+- [`db.redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224)
 
   **Форма вызова [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224):**
 
   ```lm2
-  db\redis\hiredis\redis_source_finalize(input_source)
+  db.redis\hiredis\redis_source_finalize(input_source)
   ```
 
   **Реализация в заголовке:** [glib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-112) · [LMX adapter: db.lm2:19219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19219)
@@ -6446,12 +6446,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338)
+- [`db.redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338)
 
   **Форма вызова [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338):**
 
   ```lm2
-  db\redis\hiredis\redis_source_new(input_ac)
+  db.redis\hiredis\redis_source_new(input_ac)
   ```
 
   **Реализация в заголовке:** [glib.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-123) · [LMX adapter: db.lm2:19333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19333)
@@ -6464,12 +6464,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479)
+- [`db.redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479)
 
   **Форма вызова [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479):**
 
   ```lm2
-  db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
+  db.redis\hiredis\redis_source_prepare(input_source input_timeout_)
   ```
 
   **Реализация в заголовке:** [glib.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-72) · [LMX adapter: db.lm2:17471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17471)
@@ -6482,12 +6482,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829)
+- [`db.redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829)
 
   **Форма вызова [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829):**
 
   ```lm2
-  db\redis\hiredis\win32_close(input_fd)
+  db.redis\hiredis\win32_close(input_fd)
   ```
 
   **Реализация C:** [sockcompat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-240)
@@ -6500,12 +6500,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967)
+- [`db.redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967)
 
   **Форма вызова [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967):**
 
   ```lm2
-  db\redis\hiredis\win32_gai_strerror(input_errcode)
+  db.redis\hiredis\win32_gai_strerror(input_errcode)
   ```
 
   **Реализация C:** [sockcompat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-134)
@@ -6518,14 +6518,14 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146)
+- [`db.redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146)
 
   Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
 
   **Форма вызова [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146):**
 
   ```lm2
-  db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
+  db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
   ```
 
   **Реализация C:** [sockcompat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-115)
@@ -6538,12 +6538,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059)
+- [`db.redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059)
 
   **Форма вызова [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059):**
 
   ```lm2
-  db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
+  db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   **Реализация C:** [sockcompat.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-198)
@@ -6556,12 +6556,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112)
+- [`db.redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112)
 
   **Форма вызова [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112):**
 
   ```lm2
-  db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
+  db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
   ```
 
   **Реализация C:** [sockcompat.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-165)
@@ -6574,12 +6574,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077)
+- [`db.redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077)
 
   **Форма вызова [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077):**
 
   ```lm2
-  db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
+  db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
   ```
 
   **Реализация C:** [sockcompat.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-246)
@@ -6592,12 +6592,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025)
+- [`db.redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025)
 
   **Форма вызова [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025):**
 
   ```lm2
-  db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
+  db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
   ```
 
   **Реализация C:** [sockcompat.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-264)
@@ -6610,12 +6610,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012)
+- [`db.redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012)
 
   **Форма вызова [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012):**
 
   ```lm2
-  db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
+  db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
   ```
 
   **Реализация C:** [sockcompat.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-252)
@@ -6628,12 +6628,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042)
+- [`db.redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042)
 
   **Форма вызова [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042):**
 
   ```lm2
-  db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
+  db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   **Реализация C:** [sockcompat.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-227)
@@ -6646,12 +6646,12 @@ Adapter цикла событий регистрирует чтение, зап�
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958)
+- [`db.redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958)
 
   **Форма вызова [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958):**
 
   ```lm2
-  db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
+  db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
   ```
 
   **Реализация C:** [sockcompat.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-153)

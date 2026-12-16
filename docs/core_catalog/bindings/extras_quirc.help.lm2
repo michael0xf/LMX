@@ -33,8 +33,8 @@ C99Help_extras_quirc:
     ---
     Fixture:
         entry :[]char "capi_ec93b02db9ed6c17"
-        adapter :[]char "image\\code\\quirc_count"
-        call :[]char "image\\code\\quirc_count"
+        adapter :[]char "image.code\\quirc_count"
+        call :[]char "image.code\\quirc_count"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "q"
@@ -42,10 +42,10 @@ C99Help_extras_quirc:
     ---
     Examples:
         usage:
-            const: q :@image\code\quirc\struct_quirc
+            const: q :@image.code\quirc\struct_quirc
             return: int
             run:
-                return: image\code\quirc_count(q)
+                return: image.code\quirc_count(q)
     ---
     Tests:
         file :[]char "extras_quirc.help.lm2"
@@ -55,10 +55,10 @@ C99Help_extras_quirc:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Detect no QR grids in a uniform white 32 by 32 image."
         behavior:
-            const: q :@image\code\quirc\struct_quirc
+            const: q :@image.code\quirc\struct_quirc
             return: int
             check:
-                const: input00_00 :@image\code\quirc\struct_quirc q
+                const: input00_00 :@image.code\quirc\struct_quirc q
                 actual00 :int C99Help_extras_quirc\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

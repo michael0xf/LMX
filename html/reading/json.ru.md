@@ -1,64 +1,6 @@
 <details>
-<summary>Связанные материалы (227)</summary>
+<summary>Связанные материалы (169)</summary>
 
-- [LMX adapter: document.lm2:63119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63119)
-- [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
-- [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
-- [LMX adapter: document.lm2:63229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63229)
-- [LMX adapter: document.lm2:63238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63238)
-- [LMX adapter: document.lm2:63260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63260)
-- [LMX adapter: document.lm2:63270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63270)
-- [LMX adapter: document.lm2:63296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63296)
-- [LMX adapter: document.lm2:63306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63306)
-- [LMX adapter: document.lm2:63319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63319)
-- [LMX adapter: document.lm2:63337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63337)
-- [LMX adapter: document.lm2:63462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63462)
-- [LMX adapter: document.lm2:63594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63594)
-- [LMX adapter: document.lm2:63607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63607)
-- [LMX adapter: document.lm2:63659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63659)
-- [LMX adapter: document.lm2:63723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63723)
-- [LMX adapter: document.lm2:63798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63798)
-- [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851)
-- [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867)
-- [LMX adapter: document.lm2:63898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63898)
-- [LMX adapter: document.lm2:63926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63926)
-- [LMX adapter: document.lm2:63936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63936)
-- [LMX adapter: document.lm2:63946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63946)
-- [LMX adapter: document.lm2:64000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64000)
-- [LMX adapter: document.lm2:64170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64170)
-- [LMX adapter: document.lm2:64185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64185)
-- [LMX adapter: document.lm2:64196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64196)
-- [LMX adapter: document.lm2:64208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64208)
-- [LMX adapter: document.lm2:64219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64219)
-- [LMX adapter: document.lm2:64327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64327)
-- [LMX adapter: document.lm2:64338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64338)
-- [LMX adapter: document.lm2:64488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64488)
-- [LMX adapter: document.lm2:64506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64506)
-- [LMX adapter: document.lm2:64517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64517)
-- [LMX adapter: document.lm2:64552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64552)
-- [LMX adapter: document.lm2:64618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64618)
-- [LMX adapter: document.lm2:64679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64679)
-- [LMX adapter: document.lm2:64691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64691)
-- [LMX adapter: document.lm2:64736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64736)
-- [LMX adapter: document.lm2:64806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64806)
-- [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
-- [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64876)
-- [LMX adapter: document.lm2:64895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64895)
-- [LMX adapter: document.lm2:64904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64904)
-- [LMX adapter: document.lm2:64923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64923)
-- [LMX adapter: document.lm2:64932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64932)
-- [LMX adapter: document.lm2:64941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64941)
-- [LMX adapter: document.lm2:64950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64950)
-- [LMX adapter: document.lm2:64961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64961)
-- [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65006)
-- [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
-- [LMX adapter: document.lm2:65093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65093)
-- [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65104)
-- [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
-- [Описание LMX: acoustic\_jansson.lmx:148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-148)
-- [Описание LMX: acoustic\_jansson.lmx:149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-149)
-- [Описание LMX: acoustic\_jansson.lmx:169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-169)
-- [Описание LMX: acoustic\_jansson.lmx:170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-170)
 - [Исходник C: cJSON.h:147 (cjson: cJSON\_Version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147)
 - [Исходник C: cJSON.h:150 (cjson: cJSON\_InitHooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150)
 - [Исходник C: cJSON.h:171 (cjson: cJSON\_Delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171)
@@ -316,15 +258,15 @@ Schema — договор о допустимых полях и types. В JSON o
 
 ### Разобрать объект с явной длиной
 
-input содержит bytes JSON {"moons":2}; input_size — доступная длина buffer.
+input содержит JSON bytes {"moons":2}; input_size — доступная длина buffer. Фрагмент находится в операции с результатом int, где 1 сообщает об ошибке.
 
 ```lmx
-document\json\cjson\ParseWithLength(input input_size)
+root :@document.json\cjson\cJSON document.json\cjson\ParseWithLength(input input_size)
+if: root = 0
+    return: 1
 ```
 
-Сначала проверяют полученный root. Успешный parse строит дерево JSON; правила приложения, например допустимый диапазон moons, проверяются отдельно.
-
-Пример и операции: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63533).
+Успешный разбор сохраняет корень JSON tree в root. Отказ завершает операцию до обращения к дереву; допустимый диапазон moons проверяется отдельно.
 
 <a id="reading-figure-4"></a>
 
@@ -336,16 +278,16 @@ document\json\cjson\ParseWithLength(input input_size)
 
 ### Найти поле и проверить type
 
-root — успешно разобранный object; name — C string moons. Объявление item сохраняет результат lookup для следующей проверки.
+root — успешно разобранный object; name — C string moons. Продолжается операция с результатом int из предыдущего фрагмента: item хранит найденный элемент, а отказ освобождает принадлежащее операции дерево.
 
 ```lmx
-item :@document\json\cjson\cJSON document\json\cjson\GetObjectItemCaseSensitive(root name)
-document\json\cjson\IsNumber(item)
+item :@document.json\cjson\cJSON document.json\cjson\GetObjectItemCaseSensitive(root name)
+if: document.json\cjson\IsNumber(item) = 0
+    document.json\cjson\Delete(root)
+    return: 1
 ```
 
-Case-sensitive lookup различает moons и Moons. Найденное поле ещё надо проверить: строка "2", число 2 и отсутствие поля — три разных состояния.
-
-Пример и операции: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63491) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63205) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63086).
+Поиск различает moons и Moons. Строка "2" и отсутствующее поле не проходят IsNumber; число 2 проходит. Следующий фрагмент освобождает root после успешного чтения.
 
 <a id="reading-figure-5"></a>
 
@@ -364,12 +306,10 @@ Parse tree — дерево, построенное parser. Lookup возвра�
 Все чтения закончены; root — исходный owning root, а item лишь заимствован из его дерева.
 
 ```lmx
-document\json\cjson\Delete(root)
+document.json\cjson\Delete(root)
 ```
 
 Удаление root освобождает принадлежащие ему children. Item после этого недействителен; удалять его отдельно как второй owner нельзя.
-
-Пример и операции: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63931).
 
 <a id="reading-figure-6"></a>
 
@@ -579,66 +519,8 @@ Lookup не создаёт второго независимого owner.
 3. cJSON — Working with the data structure — перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 <details>
-<summary>Связанные материалы (227)</summary>
+<summary>Связанные материалы (169)</summary>
 
-- [LMX adapter: document.lm2:63119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63119)
-- [LMX adapter: document.lm2:63129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63129)
-- [LMX adapter: document.lm2:63174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63174)
-- [LMX adapter: document.lm2:63229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63229)
-- [LMX adapter: document.lm2:63238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63238)
-- [LMX adapter: document.lm2:63260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63260)
-- [LMX adapter: document.lm2:63270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63270)
-- [LMX adapter: document.lm2:63296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63296)
-- [LMX adapter: document.lm2:63306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63306)
-- [LMX adapter: document.lm2:63319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63319)
-- [LMX adapter: document.lm2:63337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63337)
-- [LMX adapter: document.lm2:63462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63462)
-- [LMX adapter: document.lm2:63594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63594)
-- [LMX adapter: document.lm2:63607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63607)
-- [LMX adapter: document.lm2:63659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63659)
-- [LMX adapter: document.lm2:63723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63723)
-- [LMX adapter: document.lm2:63798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63798)
-- [LMX adapter: document.lm2:63851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63851)
-- [LMX adapter: document.lm2:63867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63867)
-- [LMX adapter: document.lm2:63898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63898)
-- [LMX adapter: document.lm2:63926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63926)
-- [LMX adapter: document.lm2:63936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63936)
-- [LMX adapter: document.lm2:63946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63946)
-- [LMX adapter: document.lm2:64000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64000)
-- [LMX adapter: document.lm2:64170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64170)
-- [LMX adapter: document.lm2:64185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64185)
-- [LMX adapter: document.lm2:64196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64196)
-- [LMX adapter: document.lm2:64208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64208)
-- [LMX adapter: document.lm2:64219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64219)
-- [LMX adapter: document.lm2:64327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64327)
-- [LMX adapter: document.lm2:64338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64338)
-- [LMX adapter: document.lm2:64488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64488)
-- [LMX adapter: document.lm2:64506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64506)
-- [LMX adapter: document.lm2:64517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64517)
-- [LMX adapter: document.lm2:64552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64552)
-- [LMX adapter: document.lm2:64618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64618)
-- [LMX adapter: document.lm2:64679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64679)
-- [LMX adapter: document.lm2:64691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64691)
-- [LMX adapter: document.lm2:64736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64736)
-- [LMX adapter: document.lm2:64806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64806)
-- [LMX adapter: document.lm2:64815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64815)
-- [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64876)
-- [LMX adapter: document.lm2:64895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64895)
-- [LMX adapter: document.lm2:64904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64904)
-- [LMX adapter: document.lm2:64923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64923)
-- [LMX adapter: document.lm2:64932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64932)
-- [LMX adapter: document.lm2:64941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64941)
-- [LMX adapter: document.lm2:64950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64950)
-- [LMX adapter: document.lm2:64961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64961)
-- [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65006)
-- [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
-- [LMX adapter: document.lm2:65093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65093)
-- [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65104)
-- [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
-- [Описание LMX: acoustic\_jansson.lmx:148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-148)
-- [Описание LMX: acoustic\_jansson.lmx:149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-149)
-- [Описание LMX: acoustic\_jansson.lmx:169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-169)
-- [Описание LMX: acoustic\_jansson.lmx:170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_jansson.lmx&lang=ru#line-170)
 - [Исходник C: cJSON.h:147 (cjson: cJSON\_Version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147)
 - [Исходник C: cJSON.h:150 (cjson: cJSON\_InitHooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150)
 - [Исходник C: cJSON.h:171 (cjson: cJSON\_Delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171)

@@ -36,8 +36,8 @@ C99Help_systems_lz4:
     ---
     Fixture:
         entry :[]char "capi_0ee85d15bc2c0093"
-        adapter :[]char "archive\\compressBound"
-        call :[]char "archive\\compressBound"
+        adapter :[]char "archive.compressBound"
+        call :[]char "archive.compressBound"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -45,7 +45,7 @@ C99Help_systems_lz4:
             inputSize :int 10
             return: int
             run:
-                return: archive\compressBound(inputSize)
+                return: archive.compressBound(inputSize)
     ---
     Tests:
         file :[]char "systems_lz4.help.lm2"

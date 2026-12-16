@@ -39,7 +39,7 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pdrv`, `config`, `buff`, `sector`, `count`, `work`, `cfg`, `block_count` | Конфигурация устройства и рабочие буферы файловой системы. Sector/count задают участок физического носителя; cache и таблица дескрипторов имеют отдельные размеры. |
 
-- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682)
+- [`fs.GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682)
 
   Запрашивает оставшееся пространство в контейнере хранения.
 
@@ -48,7 +48,7 @@
   **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682):**
 
   ```lm2
-  fs\sdl\GetStorageSpaceRemaining(input_storage)
+  fs.sdl\GetStorageSpaceRemaining(input_storage)
   ```
 
   <a id="worked-capi_d9830a7767881e7f"></a>
@@ -58,10 +58,10 @@
 
   ```lm2
   ReadGetStorageSpaceRemaining:
-      storage :@fs\sdl\SDL_Storage
-      return: fs\sdl\Uint64
+      storage :@fs.sdl\SDL_Storage
+      return: fs.sdl\Uint64
       run:
-          return: fs\sdl\GetStorageSpaceRemaining(storage)
+          return: fs.sdl\GetStorageSpaceRemaining(storage)
   ```
 
   При вызове `run` получим значение типа `Uint64`. Его можно передать следующему методу с таким же типом входа.
@@ -86,14 +86,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256)
+- [`fs.SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256)
 
   Запускает проверку целостности данной файловой системы.
 
   **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256):**
 
   ```lm2
-  fs\spiffs\SPIFFS_check(input_fs)
+  fs.spiffs\SPIFFS_check(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1147)
@@ -106,14 +106,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268)
+- [`fs.SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268)
 
   Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
 
   **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268):**
 
   ```lm2
-  fs\spiffs\SPIFFS_format(input_fs)
+  fs.spiffs\SPIFFS_format(input_fs)
   ```
 
   <details>
@@ -135,14 +135,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245)
+- [`fs.SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245)
 
   Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
 
   **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc(input_fs input_size)
+  fs.spiffs\SPIFFS_gc(input_fs input_size)
   ```
 
   <details>
@@ -164,14 +164,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176)
+- [`fs.SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176)
 
   Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
 
   **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
+  fs.spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
   ```
 
   <details>
@@ -197,14 +197,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903)
+- [`fs.SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903)
 
   Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
   **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
+  fs.spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-71)
@@ -217,14 +217,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284)
+- [`fs.SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284)
 
   Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
   **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mounted(input_fs)
+  fs.spiffs\SPIFFS_mounted(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-26)
@@ -237,14 +237,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322)
+- [`fs.SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322)
 
   Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
 
   **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322):**
 
   ```lm2
-  fs\spiffs\SPIFFS_probe_fs(input_config)
+  fs.spiffs\SPIFFS_probe_fs(input_config)
   ```
 
   <details>
@@ -274,14 +274,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299)
+- [`fs.SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299)
 
   Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
   **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299):**
 
   ```lm2
-  fs\spiffs\SPIFFS_unmount(input_fs)
+  fs.spiffs\SPIFFS_unmount(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-155)
@@ -294,14 +294,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274)
+- [`fs.SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274)
 
   Распечатывает визуализацию файловой системы.
 
   **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274):**
 
   ```lm2
-  fs\spiffs\SPIFFS_vis(input_fs)
+  fs.spiffs\SPIFFS_vis(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1430)
@@ -314,7 +314,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\disk_initialize`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd)
+- [`fs.disk_initialize`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd)
 
   Прототипы function управления дисками
 
@@ -330,7 +330,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
+- [`fs.disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
 
   **Форма вызова `disk_ioctl`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -344,7 +344,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
+- [`fs.disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
 
   **Форма вызова `disk_read`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -358,7 +358,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
+- [`fs.disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
 
   **Форма вызова `disk_status`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -372,7 +372,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
+- [`fs.disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
 
   **Форма вызова `disk_write`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -386,14 +386,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727)
+- [`fs.f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727)
 
   Получить количество свободных кластеров на диске
 
   **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727):**
 
   ```lm2
-  fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
+  fs.fatfs\f_getfree(input_path input_nclst input_fatfs)
   ```
 
   **Реализация C:** [ff.c:4944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4944)
@@ -406,14 +406,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768)
+- [`fs.f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768)
 
   Получить метку тома
 
   **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768):**
 
   ```lm2
-  fs\fatfs\f_getlabel(input_path input_label input_vsn)
+  fs.fatfs\f_getlabel(input_path input_label input_vsn)
   ```
 
   **Реализация C:** [ff.c:5507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5507)
@@ -426,14 +426,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798)
+- [`fs.f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798)
 
   Создайте том FAT.
 
   **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798):**
 
   ```lm2
-  fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
+  fs.fatfs\f_mkfs(input_path input_opt input_work input_len)
   ```
 
   **Реализация C:** [ff.c:6048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6048)
@@ -446,14 +446,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576)
+- [`fs.f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576)
 
   Подключить/отключить логический диск
 
   **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576):**
 
   ```lm2
-  fs\fatfs\f_mount(input_fs input_path input_opt)
+  fs.fatfs\f_mount(input_fs input_path input_opt)
   ```
 
   **Реализация C:** [ff.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3744)
@@ -466,14 +466,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863)
+- [`fs.f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863)
 
   Установить метку тома
 
   **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863):**
 
   ```lm2
-  fs\fatfs\f_setlabel(input_label)
+  fs.fatfs\f_setlabel(input_label)
   ```
 
   **Реализация C:** [ff.c:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5608)
@@ -486,14 +486,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632)
+- [`fs.lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632)
 
   Отформатируйте блочное устройство с помощью Littlefs.
 
   **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632):**
 
   ```lm2
-  fs\littlefs\lfs_format(input_lfs input_config)
+  fs.littlefs\lfs_format(input_lfs input_config)
   ```
 
   <details>
@@ -517,14 +517,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915)
+- [`fs.lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915)
 
   Попробуйте любую работу по уборке
 
   **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915):**
 
   ```lm2
-  fs\littlefs\lfs_fs_gc(input_lfs)
+  fs.littlefs\lfs_fs_gc(input_lfs)
   ```
 
   <details>
@@ -552,14 +552,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605)
+- [`fs.lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605)
 
   Увеличивает файловую систему до нового размера, обновляя суперблок новым количеством блоков.
 
   **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605):**
 
   ```lm2
-  fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
+  fs.littlefs\lfs_fs_grow(input_lfs input_block_count)
   ```
 
   <details>
@@ -582,14 +582,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921)
+- [`fs.lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921)
 
   Попытайтесь сделать файловую систему согласованной и готовой к записи.
 
   **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921):**
 
   ```lm2
-  fs\littlefs\lfs_fs_mkconsistent(input_lfs)
+  fs.littlefs\lfs_fs_mkconsistent(input_lfs)
   ```
 
   <details>
@@ -611,14 +611,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592)
+- [`fs.lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592)
 
   Пройти через все блоки, используемые файловой системой.
 
   **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592):**
 
   ```lm2
-  fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
+  fs.littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
   ```
 
   <details>
@@ -640,14 +640,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619)
+- [`fs.lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619)
 
   Попытки перенести предыдущую версию Littlefs
 
   **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619):**
 
   ```lm2
-  fs\littlefs\lfs_migrate(input_lfs input_cfg)
+  fs.littlefs\lfs_migrate(input_lfs input_cfg)
   ```
 
   <details>
@@ -671,14 +671,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640)
+- [`fs.lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640)
 
   Крепится немного
 
   **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640):**
 
   ```lm2
-  fs\littlefs\lfs_mount(input_lfs input_config)
+  fs.littlefs\lfs_mount(input_lfs input_config)
   ```
 
   <details>
@@ -700,14 +700,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927)
+- [`fs.lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927)
 
   Размонтирует немногоfs
 
   **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927):**
 
   ```lm2
-  fs\littlefs\lfs_unmount(input_lfs)
+  fs.littlefs\lfs_unmount(input_lfs)
   ```
 
   <details>
@@ -739,7 +739,7 @@
 | `path`, `newpath`, `oldpath`, `filepath` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `p`, `flags`, `liststr`, `pathelts`, `rootpath`, `addpath`, `org`, `app` | Части пути, корень и добавляемый участок либо организация/приложение для системного каталога. Flags/style задают правила нормализации и синтаксис пути. |
 
-- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659)
+- [`fs.GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659)
 
   Получите каталог, из которого было запущено приложение.
 
@@ -748,7 +748,7 @@
   **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659):**
 
   ```lm2
-  fs\sdl\GetBasePath()
+  fs.sdl\GetBasePath()
   ```
 
   <details>
@@ -792,7 +792,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477)
+- [`fs.GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477)
 
   Получить информацию о пути к файловой системе.
 
@@ -801,7 +801,7 @@
   **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477):**
 
   ```lm2
-  fs\sdl\GetPathInfo(input_path input_info)
+  fs.sdl\GetPathInfo(input_path input_info)
   ```
 
   <details>
@@ -825,7 +825,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369)
+- [`fs.GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369)
 
   Получите путь для пользователя и приложения, по которому можно записывать файлы.
 
@@ -834,7 +834,7 @@
   **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369):**
 
   ```lm2
-  fs\sdl\GetPrefPath(input_org input_app)
+  fs.sdl\GetPrefPath(input_org input_app)
   ```
 
   <details>
@@ -887,7 +887,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598)
+- [`fs.GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598)
 
   Получите информацию о пути к файловой системе в контейнере хранения.
 
@@ -896,7 +896,7 @@
   **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598):**
 
   ```lm2
-  fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
+  fs.sdl\GetStoragePathInfo(input_storage input_path input_info)
   ```
 
   <details>
@@ -918,7 +918,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387)
+- [`fs.RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387)
 
   Удалить файл или пустой каталог.
 
@@ -927,7 +927,7 @@
   **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387):**
 
   ```lm2
-  fs\sdl\RemovePath(input_path)
+  fs.sdl\RemovePath(input_path)
   ```
 
   <a id="worked-capi_c7b76c5154df8fd7"></a>
@@ -937,7 +937,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool fs\sdl\RemovePath(path)
+  flag :native_bool fs.sdl\RemovePath(path)
   if: flag
       matches += 1
   ```
@@ -965,7 +965,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499)
+- [`fs.RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499)
 
   Удалите файл или пустой каталог в записываемом контейнере хранения.
 
@@ -974,7 +974,7 @@
   **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
 
   ```lm2
-  fs\sdl\RemoveStoragePath(input_storage input_path)
+  fs.sdl\RemoveStoragePath(input_storage input_path)
   ```
 
   <details>
@@ -996,7 +996,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356)
+- [`fs.RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356)
 
   Переименуйте файл или каталог.
 
@@ -1005,7 +1005,7 @@
   **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356):**
 
   ```lm2
-  fs\sdl\RenamePath(input_oldpath input_newpath)
+  fs.sdl\RenamePath(input_oldpath input_newpath)
   ```
 
   <details>
@@ -1033,7 +1033,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541)
+- [`fs.RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541)
 
   Переименуйте файл или каталог в записываемом контейнере хранения.
 
@@ -1042,7 +1042,7 @@
   **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
 
   ```lm2
-  fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
+  fs.sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
   ```
 
   <details>
@@ -1064,14 +1064,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729)
+- [`fs.filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729)
 
   Определите кодировку, используемую внутри function FilePath. Используйте apr_os_locale_encoding() и/или apr_os_default_encoding(), чтобы получить имя кодировки пути, если оно не UTF-8..
 
   **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729):**
 
   ```lm2
-  fs\apr\filepath_encoding(input_style input_p)
+  fs.apr\filepath_encoding(input_style input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/filepath.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-306) · [win32/filepath.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-993)
@@ -1084,14 +1084,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974)
+- [`fs.filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974)
 
   Вернуть путь к файлу по умолчанию (для относительных имен файлов)
 
   **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974):**
 
   ```lm2
-  fs\apr\filepath_get(input_path input_flags input_p)
+  fs.apr\filepath_get(input_path input_flags input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/filesys.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=ru#line-67) · [os2/filesys.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=ru#line-109) · [filepath.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-37) · [win32/filesys.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=ru#line-173)
@@ -1104,14 +1104,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011)
+- [`fs.filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011)
 
   Объединить список компонентов пути поиска в один путь поиска. string emtpy в исходном array игнорируются. разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
   **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011):**
 
   ```lm2
-  fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
+  fs.apr\filepath_list_merge(input_liststr input_pathelts input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/filepath.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-299) · [win32/filepath.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-985)
@@ -1124,14 +1124,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760)
+- [`fs.filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760)
 
   Разделение пути поиска на отдельные компоненты. Пустые компоненты пути не становятся частью `pathelts.`. Разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
   **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760):**
 
   ```lm2
-  fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
+  fs.apr\filepath_list_split(input_pathelts input_liststr input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/filepath.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-292) · [win32/filepath.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-978)
@@ -1144,14 +1144,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995)
+- [`fs.filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995)
 
   Объедините дополнительный путь к файлу с ранее обработанным корневым путем, если задан flag APR_FILEPATH_TRUENAME, а путь добавления содержит подстановочные знаки ('*', '?') на платформах, которые не поддерживают такие символы в именах файлов, пути будут объединены, но код результата будет APR_EPATHWILD, и все последующие сегменты не будут отражать истинные имена файлов, включая подстановочные знаки и последующие сегменты.
 
   **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995):**
 
   ```lm2
-  fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
+  fs.apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/filepath.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-81) · [win32/filepath.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-352)
@@ -1164,14 +1164,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340)
+- [`fs.filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340)
 
   Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo".
 
   **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340):**
 
   ```lm2
-  fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
+  fs.apr\filepath_root(input_rootpath input_filepath input_flags input_p)
   ```
 
   <details>
@@ -1195,14 +1195,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392)
+- [`fs.filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392)
 
   Установите путь к файлу по умолчанию (для относительных имен файлов)
 
   **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392):**
 
   ```lm2
-  fs\apr\filepath_set(input_path input_p)
+  fs.apr\filepath_set(input_path input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/filesys.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=ru#line-98) · [os2/filesys.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=ru#line-137) · [filepath.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-56) · [win32/filesys.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=ru#line-206)
@@ -1226,7 +1226,7 @@
 | `path`, `dirname` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pattern`, `callback`, `userdata`, `fno`, `count`, `perm`, `e`, `info` | Шаблон отбора, callback обхода и сведения о записи. Wanted выбирает поля метаданных; off задаёт позицию обхода, perm/mode — права создаваемого каталога. |
 
-- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380)
+- [`fs.CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380)
 
   Создайте каталог и все отсутствующие родительские каталоги.
 
@@ -1235,7 +1235,7 @@
   **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
 
   ```lm2
-  fs\sdl\CreateDirectory(input_path)
+  fs.sdl\CreateDirectory(input_path)
   ```
 
   <a id="worked-capi_d6836e2b5b1f093f"></a>
@@ -1245,7 +1245,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool fs\sdl\CreateDirectory(path)
+  flag :native_bool fs.sdl\CreateDirectory(path)
   if: flag
       matches += 1
   ```
@@ -1275,7 +1275,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491)
+- [`fs.CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491)
 
   Создайте каталог в записываемом контейнере хранения.
 
@@ -1284,7 +1284,7 @@
   **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491):**
 
   ```lm2
-  fs\sdl\CreateStorageDirectory(input_storage input_path)
+  fs.sdl\CreateStorageDirectory(input_storage input_path)
   ```
 
   <details>
@@ -1306,7 +1306,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414)
+- [`fs.EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414)
 
   Перечислите каталог с помощью callback.
 
@@ -1315,7 +1315,7 @@
   **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
 
   ```lm2
-  fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
+  fs.sdl\EnumerateDirectory(input_path input_callback input_userdata)
   ```
 
   <details>
@@ -1341,7 +1341,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
+- [`fs.EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
 
   Перечислите каталог в контейнере хранения с помощью callback.
 
@@ -1350,7 +1350,7 @@
   **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517):**
 
   ```lm2
-  fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
+  fs.sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
   ```
 
   <details>
@@ -1378,7 +1378,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670)
+- [`fs.GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670)
 
   Получите то, что система считает "current working directory.".
 
@@ -1387,7 +1387,7 @@
   **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670):**
 
   ```lm2
-  fs\sdl\GetCurrentDirectory()
+  fs.sdl\GetCurrentDirectory()
   ```
 
   <details>
@@ -1415,7 +1415,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446)
+- [`fs.GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
@@ -1424,7 +1424,7 @@
   **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446):**
 
   ```lm2
-  fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
+  fs.sdl\GlobDirectory(input_path input_pattern input_flags input_count)
   ```
 
   <details>
@@ -1452,7 +1452,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562)
+- [`fs.GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
@@ -1461,7 +1461,7 @@
   **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562):**
 
   ```lm2
-  fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
+  fs.sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
   ```
 
   <details>
@@ -1491,14 +1491,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924)
+- [`fs.SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924)
 
   Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
   **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
+  fs.spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-290)
@@ -1511,14 +1511,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022)
+- [`fs.dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022)
 
   закрыть указанный каталог.
 
   **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022):**
 
   ```lm2
-  fs\apr\dir_close(input_thedir)
+  fs.apr\dir_close(input_thedir)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-54) · [unix/dir.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-109) · [win32/dir.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-106)
@@ -1531,14 +1531,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251)
+- [`fs.dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251)
 
   Создайте новый каталог в файловой системе.
 
   **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251):**
 
   ```lm2
-  fs\apr\dir_make(input_path input_perm input_pool)
+  fs.apr\dir_make(input_path input_perm input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-133) · [unix/dir.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-297) · [win32/dir.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-289)
@@ -1551,14 +1551,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260)
+- [`fs.dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260)
 
   Создает новый каталог в файловой системе, но ведет себя как «mkdir -p». Создает промежуточные каталоги по мере необходимости. Об ошибке не будет сообщено, если PATH уже существует.
 
   **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260):**
 
   ```lm2
-  fs\apr\dir_make_recursive(input_path input_perm input_pool)
+  fs.apr\dir_make_recursive(input_path input_perm input_pool)
   ```
 
   **Реализация C — варианты исходников:** [dir_make_recurse.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir_make_recurse.c&lang=ru#line-63) · [unix/dir.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-310) · [win32/dir.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-342)
@@ -1571,14 +1571,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775)
+- [`fs.dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775)
 
   Откройте указанный каталог.
 
   **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775):**
 
   ```lm2
-  fs\apr\dir_open(input_new_dir input_dirname input_pool)
+  fs.apr\dir_open(input_new_dir input_dirname input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-32) · [unix/dir.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-75) · [win32/dir.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-48)
@@ -1591,14 +1591,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653)
+- [`fs.dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653)
 
   Прочитайте следующую запись из указанного каталога. Никакой порядок прочитанных записей не гарантируется.
 
   **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653):**
 
   ```lm2
-  fs\apr\dir_read(input_finfo input_wanted input_thedir)
+  fs.apr\dir_read(input_finfo input_wanted input_thedir)
   ```
 
   <details>
@@ -1618,14 +1618,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405)
+- [`fs.dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405)
 
   Удалить каталог из файловой системы. Удаление используемого каталога (например, текущего рабочего каталога, или во время apr_dir_read, или с открытым файлом) не является переносимым.
 
   **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405):**
 
   ```lm2
-  fs\apr\dir_remove(input_path input_pool)
+  fs.apr\dir_remove(input_path input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-140) · [unix/dir.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-343) · [win32/dir.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-381)
@@ -1638,14 +1638,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028)
+- [`fs.dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028)
 
   Перемотка каталога к первой записи.
 
   **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028):**
 
   ```lm2
-  fs\apr\dir_rewind(input_thedir)
+  fs.apr\dir_rewind(input_thedir)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-126) · [unix/dir.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-291) · [win32/dir.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-274)
@@ -1658,14 +1658,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366)
+- [`fs.temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366)
 
   Найдите существующий каталог, подходящий в качестве места временного хранения.
 
   **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366):**
 
   ```lm2
-  fs\apr\temp_dir_get(input_temp_dir input_p)
+  fs.apr\temp_dir_get(input_temp_dir input_p)
   ```
 
   <details>
@@ -1685,14 +1685,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884)
+- [`fs.f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884)
 
   Изменить текущий каталог
 
   **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884):**
 
   ```lm2
-  fs\fatfs\f_chdir(input_path)
+  fs.fatfs\f_chdir(input_path)
   ```
 
   **Реализация C:** [ff.c:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4362)
@@ -1705,14 +1705,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890)
+- [`fs.f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890)
 
   Изменить текущий диск
 
   **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890):**
 
   ```lm2
-  fs\fatfs\f_chdrive(input_path)
+  fs.fatfs\f_chdrive(input_path)
   ```
 
   **Реализация C:** [ff.c:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4340)
@@ -1725,14 +1725,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548)
+- [`fs.f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548)
 
   Найти первый файл
 
   **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548):**
 
   ```lm2
-  fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
+  fs.fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
   ```
 
   **Реализация C:** [ff.c:4880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4880)
@@ -1745,14 +1745,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525)
+- [`fs.f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525)
 
   Найти следующий файл
 
   **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525):**
 
   ```lm2
-  fs\fatfs\f_findnext(input_dp input_fno)
+  fs.fatfs\f_findnext(input_dp input_fno)
   ```
 
   **Реализация C:** [ff.c:4855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4855)
@@ -1765,14 +1765,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896)
+- [`fs.f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896)
 
   Создать подкаталог
 
   **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896):**
 
   ```lm2
-  fs\fatfs\f_mkdir(input_path)
+  fs.fatfs\f_mkdir(input_path)
   ```
 
   **Реализация C:** [ff.c:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5181)
@@ -1785,14 +1785,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653)
+- [`fs.lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653)
 
   Закрыть каталог
 
   **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653):**
 
   ```lm2
-  fs\littlefs\lfs_dir_close(input_lfs input_dir)
+  fs.littlefs\lfs_dir_close(input_lfs input_dir)
   ```
 
   <details>
@@ -1813,14 +1813,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687)
+- [`fs.lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687)
 
   Открыть каталог
 
   **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687):**
 
   ```lm2
-  fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
+  fs.littlefs\lfs_dir_open(input_lfs input_dir input_path)
   ```
 
   <details>
@@ -1841,14 +1841,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717)
+- [`fs.lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717)
 
   Прочитать запись в каталоге
 
   **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
 
   ```lm2
-  fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
+  fs.littlefs\lfs_dir_read(input_lfs input_dir input_info)
   ```
 
   <details>
@@ -1869,14 +1869,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660)
+- [`fs.lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660)
 
   Измените положение каталога на начало каталога
 
   **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660):**
 
   ```lm2
-  fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
+  fs.littlefs\lfs_dir_rewind(input_lfs input_dir)
   ```
 
   <details>
@@ -1896,14 +1896,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702)
+- [`fs.lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702)
 
   Изменить положение каталога
 
   **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702):**
 
   ```lm2
-  fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
+  fs.littlefs\lfs_dir_seek(input_lfs input_dir input_off)
   ```
 
   <details>
@@ -1925,14 +1925,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672)
+- [`fs.lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672)
 
   Вернуть позицию каталога
 
   **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672):**
 
   ```lm2
-  fs\littlefs\lfs_dir_tell(input_lfs input_dir)
+  fs.littlefs\lfs_dir_tell(input_lfs input_dir)
   ```
 
   <details>
@@ -1954,14 +1954,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488)
+- [`fs.lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488)
 
   Создать каталог
 
   **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488):**
 
   ```lm2
-  fs\littlefs\lfs_mkdir(input_lfs input_path)
+  fs.littlefs\lfs_mkdir(input_lfs input_path)
   ```
 
   <details>
@@ -1994,14 +1994,14 @@
 | `filename` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pool`, `in`, `out`, `flags`, `blocking`, `std`, `pool_in`, `pool_out` | Концы pipe, режим ожидания и выбранный стандартный поток. Пулы памяти задают время жизни дескрипторов APR. |
 
-- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237)
+- [`fs.file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237)
 
   Создайте именованный канал.
 
   **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237):**
 
   ```lm2
-  fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
+  fs.apr\file_namedpipe_create(input_filename input_perm input_pool)
   ```
 
   **Реализация C — варианты исходников:** [netware/pipe.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-232) · [os2/pipe.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-166) · [unix/pipe.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-280) · [win32/pipe.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-228)
@@ -2014,14 +2014,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791)
+- [`fs.file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791)
 
   открыть стандартную ошибку в виде pointer файла APR с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
   **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791):**
 
   ```lm2
-  fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
+  fs.apr\file_open_flags_stderr(input_thefile input_flags input_pool)
   ```
 
   <details>
@@ -2042,14 +2042,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800)
+- [`fs.file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800)
 
   откройте стандартный ввод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
   **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800):**
 
   ```lm2
-  fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
+  fs.apr\file_open_flags_stdin(input_thefile input_flags input_pool)
   ```
 
   <details>
@@ -2070,14 +2070,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809)
+- [`fs.file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809)
 
   откройте стандартный вывод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
   **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809):**
 
   ```lm2
-  fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
+  fs.apr\file_open_flags_stdout(input_thefile input_flags input_pool)
   ```
 
   <details>
@@ -2098,14 +2098,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871)
+- [`fs.file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871)
 
   Открыть стандартную ошибку как pointer файла apr. Единственная причина существования function apr_file_open_std* заключается в том, что в Windows не всегда есть stderr/out/in. Обычно это проблема новых версий Windows и служб.
 
   **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871):**
 
   ```lm2
-  fs\apr\file_open_stderr(input_thefile input_pool)
+  fs.apr\file_open_stderr(input_thefile input_pool)
   ```
 
   <details>
@@ -2125,14 +2125,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878)
+- [`fs.file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878)
 
   откройте стандартный ввод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
   **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878):**
 
   ```lm2
-  fs\apr\file_open_stdin(input_thefile input_pool)
+  fs.apr\file_open_stdin(input_thefile input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-267) · [unix/open.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-372) · [win32/open.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-746)
@@ -2145,14 +2145,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885)
+- [`fs.file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885)
 
   откройте стандартный вывод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
   **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885):**
 
   ```lm2
-  fs\apr\file_open_stdout(input_thefile input_pool)
+  fs.apr\file_open_stdout(input_thefile input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-261) · [unix/open.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-366) · [win32/open.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-741)
@@ -2165,14 +2165,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959)
+- [`fs.file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959)
 
   Создайте анонимный канал. По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
   **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959):**
 
   ```lm2
-  fs\apr\file_pipe_create(input_in input_out input_pool)
+  fs.apr\file_pipe_create(input_in input_out input_pool)
   ```
 
   <details>
@@ -2192,14 +2192,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922)
+- [`fs.file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
   **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922):**
 
   ```lm2
-  fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
+  fs.apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
   ```
 
   <details>
@@ -2223,14 +2223,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942)
+- [`fs.file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset().
 
   **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942):**
 
   ```lm2
-  fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
+  fs.apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
   ```
 
   <details>
@@ -2252,12 +2252,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051)
+- [`fs.file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051)
 
   **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051):**
 
   ```lm2
-  fs\gb\file_get_standard(input_std)
+  fs.gb\file_get_standard(input_std)
   ```
 
   <a id="worked-capi_a8680cfcf445858e"></a>
@@ -2267,10 +2267,10 @@
 
   ```lm2
   ReadFileGetStandard:
-      std :fs\gb\gbFileStandardType
-      return: const: @(fs\gb\gbFile)
+      std :fs.gb\gbFileStandardType
+      return: const: @(fs.gb\gbFile)
       run:
-          return: fs\gb\file_get_standard(std)
+          return: fs.gb\file_get_standard(std)
   ```
 
   При вызове `run` получим значение типа `gbFile_ptr_const`. Его можно передать следующему методу с таким же типом входа.
@@ -2293,7 +2293,7 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `props`, `iface`, `userdata`, `override`, `org`, `app`, `folder` | Параметры SDL storage, реализация интерфейса и её userdata. Org/app выбирают пользовательский каталог, folder — один из системных каталогов. |
 
-- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695)
+- [`fs.CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695)
 
   Закрывает и освобождает контейнер для хранения.
 
@@ -2302,7 +2302,7 @@
   **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695):**
 
   ```lm2
-  fs\sdl\CloseStorage(input_storage)
+  fs.sdl\CloseStorage(input_storage)
   ```
 
   <a id="worked-capi_f851946feb817339"></a>
@@ -2312,7 +2312,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool fs\sdl\CloseStorage(storage)
+  flag :native_bool fs.sdl\CloseStorage(storage)
   if: flag
       matches += 1
   ```
@@ -2341,7 +2341,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
+- [`fs.GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
 
   Находит наиболее подходящую папку пользователя для конкретной цели.
 
@@ -2350,7 +2350,7 @@
   **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335):**
 
   ```lm2
-  fs\sdl\GetUserFolder(input_folder)
+  fs.sdl\GetUserFolder(input_folder)
   ```
 
   <details>
@@ -2380,7 +2380,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398)
+- [`fs.OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398)
 
   Открывает контейнер для хранения локальной файловой системы.
 
@@ -2389,7 +2389,7 @@
   **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398):**
 
   ```lm2
-  fs\sdl\OpenFileStorage(input_path)
+  fs.sdl\OpenFileStorage(input_path)
   ```
 
   <details>
@@ -2419,7 +2419,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647)
+- [`fs.OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647)
 
   Открывает контейнер, используя интерфейс storage, предоставленный клиентом.
 
@@ -2428,7 +2428,7 @@
   **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647):**
 
   ```lm2
-  fs\sdl\OpenStorage(input_iface input_userdata)
+  fs.sdl\OpenStorage(input_iface input_userdata)
   ```
 
   <details>
@@ -2460,7 +2460,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428)
+- [`fs.OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428)
 
   Открывает контейнер файловой системы приложения, доступный read-only.
 
@@ -2469,7 +2469,7 @@
   **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428):**
 
   ```lm2
-  fs\sdl\OpenTitleStorage(input_override input_props)
+  fs.sdl\OpenTitleStorage(input_override input_props)
   ```
 
   <details>
@@ -2497,7 +2497,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461)
+- [`fs.OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461)
 
   Открывает контейнер для уникальной файловой системы пользователя для чтения/записи.
 
@@ -2506,7 +2506,7 @@
   **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461):**
 
   ```lm2
-  fs\sdl\OpenUserStorage(input_org input_app input_props)
+  fs.sdl\OpenUserStorage(input_org input_app input_props)
   ```
 
   <details>
@@ -2545,14 +2545,14 @@
 | `path`, `filename`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `mode`, `flags`, `new_file`, `old_file`, `flag`, `perm`, `newf`, `templ` | Режим открытия/права, исходный и новый дескриптор при dup, шаблон временного имени и конфигурация файлового буфера. |
 
-- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954)
+- [`fs.SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954)
 
   Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
   **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954):**
 
   ```lm2
-  fs\spiffs\SPIFFS_close(input_fs input_fh)
+  fs.spiffs\SPIFFS_close(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-894)
@@ -2565,14 +2565,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310)
+- [`fs.SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310)
 
   Закрывает stream каталога
 
   **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310):**
 
   ```lm2
-  fs\spiffs\SPIFFS_closedir(input_d)
+  fs.spiffs\SPIFFS_closedir(input_d)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1140)
@@ -2585,14 +2585,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876)
+- [`fs.SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876)
 
   Создает новый файл.
 
   **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876):**
 
   ```lm2
-  fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
+  fs.spiffs\SPIFFS_creat(input_fs input_path input_mode)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-184)
@@ -2605,14 +2605,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861)
+- [`fs.SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861)
 
   Открывает/создает файл.
 
   **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
+  fs.spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-209)
@@ -2625,14 +2625,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161)
+- [`fs.SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161)
 
   Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
   **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
+  fs.spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-323)
@@ -2645,14 +2645,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828)
+- [`fs.SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828)
 
   Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
   **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828):**
 
   ```lm2
-  fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
+  fs.spiffs\SPIFFS_opendir(input_fs input_name input_d)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1045)
@@ -2665,14 +2665,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
+- [`fs.file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
 
   Закройте указанный файл.
 
   **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051):**
 
   ```lm2
-  fs\apr\file_close(input_file)
+  fs.apr\file_close(input_file)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-122) · [unix/open.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-253) · [win32/open.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-493)
@@ -2685,14 +2685,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846)
+- [`fs.file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
   Дублируйте указанный file descriptor. *new_file должен указывать на действительный apr_file_t или указывать на NULL.
 
   **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846):**
 
   ```lm2
-  fs\apr\file_dup(input_new_file input_old_file input_p)
+  fs.apr\file_dup(input_new_file input_old_file input_p)
   ```
 
   **Реализация C — варианты исходников:** [os2/filedup.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-66) · [unix/filedup.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-128) · [win32/filedup.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-26)
@@ -2705,14 +2705,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578)
+- [`fs.file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578)
 
   Дублируйте указанный file descriptor и закройте исходный new_file, который должен указывать на действительный apr_file_t. Это не может быть NULL.
 
   **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578):**
 
   ```lm2
-  fs\apr\file_dup2(input_new_file input_old_file input_p)
+  fs.apr\file_dup2(input_new_file input_old_file input_p)
   ```
 
   **Реализация C — варианты исходников:** [os2/filedup.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-78) · [unix/filedup.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-134) · [win32/filedup.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-69)
@@ -2725,14 +2725,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903)
+- [`fs.file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903)
 
   Открыть временный файл
 
   **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903):**
 
   ```lm2
-  fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
+  fs.apr\file_mktemp(input_fp input_templ input_flags input_p)
   ```
 
   <details>
@@ -2753,14 +2753,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L831)
+- [`fs.file_open`](../../docs/core_catalog/bindings/fs.lm2#L831)
 
   Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные.
 
   **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L831):**
 
   ```lm2
-  fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
+  fs.apr\file_open(input_newf input_fname input_flag input_perm input_pool)
   ```
 
   <details>
@@ -2786,14 +2786,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840)
+- [`fs.f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840)
 
   Закрыть открытый файловый object
 
   **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840):**
 
   ```lm2
-  fs\fatfs\f_close(input_fp)
+  fs.fatfs\f_close(input_fp)
   ```
 
   <a id="worked-capi_40d9de916f340e83"></a>
@@ -2803,10 +2803,10 @@
 
   ```lm2
   ReadFClose:
-      fp :@fs\fatfs\FIL
-      return: fs\fatfs\FRESULT
+      fp :@fs.fatfs\FIL
+      return: fs.fatfs\FRESULT
       run:
-          return: fs\fatfs\f_close(fp)
+          return: fs.fatfs\f_close(fp)
   ```
 
   При вызове `run` получим значение типа `FRESULT`. Его можно передать следующему методу с таким же типом входа.
@@ -2821,14 +2821,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829)
+- [`fs.f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829)
 
   Закрыть открытый каталог
 
   **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829):**
 
   ```lm2
-  fs\fatfs\f_closedir(input_dp)
+  fs.fatfs\f_closedir(input_dp)
   ```
 
   **Реализация C:** [ff.c:4786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4786)
@@ -2841,14 +2841,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670)
+- [`fs.f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670)
 
   Открыть или создать файл
 
   **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670):**
 
   ```lm2
-  fs\fatfs\f_open(input_fp input_path input_mode)
+  fs.fatfs\f_open(input_fp input_path input_mode)
   ```
 
   **Реализация C:** [ff.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3804)
@@ -2861,14 +2861,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561)
+- [`fs.f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561)
 
   Открыть каталог
 
   **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561):**
 
   ```lm2
-  fs\fatfs\f_opendir(input_dp input_path)
+  fs.fatfs\f_opendir(input_dp input_path)
   ```
 
   **Реализация C:** [ff.c:4724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4724)
@@ -2881,12 +2881,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284)
+- [`fs.gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284)
 
   **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284):**
 
   ```lm2
-  fs\gb\file_close(input_file)
+  fs.gb\file_close(input_file)
   ```
 
   **Реализация в заголовке:** [gb.h:7714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7714) · [LMX adapter: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2279)
@@ -2899,12 +2899,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090)
+- [`fs.file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090)
 
   **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090):**
 
   ```lm2
-  fs\gb\file_create(input_file input_filename)
+  fs.gb\file_create(input_file input_filename)
   ```
 
   **Реализация в заголовке:** [gb.h:7794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7794) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
@@ -2917,12 +2917,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096)
+- [`fs.gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096)
 
   **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096):**
 
   ```lm2
-  fs\gb\file_open(input_file input_filename)
+  fs.gb\file_open(input_file input_filename)
   ```
 
   **Реализация в заголовке:** [gb.h:7799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7799) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
@@ -2935,12 +2935,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174)
+- [`fs.file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174)
 
   **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174):**
 
   ```lm2
-  fs\gb\file_open_mode(input_file input_mode input_filename)
+  fs.gb\file_open_mode(input_file input_mode input_filename)
   ```
 
   **Реализация в заголовке:** [gb.h:7701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7701) · [LMX adapter: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2165)
@@ -2953,14 +2953,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730)
+- [`fs.lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730)
 
   Закрыть файл
 
   **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730):**
 
   ```lm2
-  fs\littlefs\lfs_file_close(input_lfs input_file)
+  fs.littlefs\lfs_file_close(input_lfs input_file)
   ```
 
   <details>
@@ -2982,14 +2982,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780)
+- [`fs.lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780)
 
   Открыть файл
 
   **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780):**
 
   ```lm2
-  fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
+  fs.littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
   ```
 
   <details>
@@ -3011,14 +3011,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800)
+- [`fs.lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800)
 
   Открыть файл с дополнительной конфигурацией
 
   **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800):**
 
   ```lm2
-  fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
+  fs.littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
   ```
 
   <details>
@@ -3050,14 +3050,14 @@
 | `fname`, `filename`, `from_path`, `to_path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `data`, `key`, `perms`, `buffer`, `bufsize`, `cleanup`, `attributes`, `attr_mask` | Буферизация и пользовательские данные файла, callback очистки/события, права и маска изменяемых атрибутов. Offset/bytes задают перемещение позиции. |
 
-- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008)
+- [`fs.SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008)
 
   Регистрирует callback, которая отслеживает операции с заголовками файлов.
 
   **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008):**
 
   ```lm2
-  fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
+  fs.spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
   ```
 
   <details>
@@ -3077,14 +3077,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L295)
+- [`fs.file_append`](../../docs/core_catalog/bindings/fs.lm2#L295)
 
   Добавить указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости. Обратите внимание, что расширенные разрешения файловой системы, такие как списки ACL, не дублируются этим API. Целевые разрешения (включая дублирование разрешений исходного файла) назначаются только в том случае, если целевой файл еще не существует.
 
   **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L295):**
 
   ```lm2
-  fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
+  fs.apr\file_append(input_from_path input_to_path input_perms input_pool)
   ```
 
   **Реализация C:** [copy.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=ru#line-110)
@@ -3097,14 +3097,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209)
+- [`fs.file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209)
 
   Установить атрибуты указанного файла. #APR_FILE_ATTR_READONLY — сделать файл доступным только для чтения. #APR_FILE_ATTR_EXECUTABLE — сделать файл исполняемым. #APR_FILE_ATTR_HIDDEN — сделать файл скрытым. Эту function следует использовать вместо явного манипулирования разрешениями файла, поскольку операции по предоставлению этих атрибутов зависят от платформы и могут включать в себя нечто большее, чем просто установку bit разрешений.
 
   **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209):**
 
   ```lm2
-  fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
+  fs.apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
   ```
 
   <details>
@@ -3125,14 +3125,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608)
+- [`fs.file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608)
 
   Дать указанному file handle apr новый buffer. Можно добавить buffer к ранее небуферизованным file handle, flag #APR_FOPEN_BUFFERED будет добавлен к flag file handle. Аналогично, с argument buffer=NULL и bufsize=0 можно сделать ранее буферизованный file handle небуферизованным.
 
   **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608):**
 
   ```lm2
-  fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
+  fs.apr\file_buffer_set(input_thefile input_buffer input_bufsize)
   ```
 
   **Реализация C — варианты исходников:** [os2/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=ru#line-20) · [unix/buffer.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=ru#line-21) · [win32/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=ru#line-20)
@@ -3145,14 +3145,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744)
+- [`fs.file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744)
 
   Возвращает данные, связанные с текущим файлом.
 
   **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744):**
 
   ```lm2
-  fs\apr\file_data_get(input_data input_key input_file)
+  fs.apr\file_data_get(input_data input_key input_file)
   ```
 
   **Реализация C:** [fileacc.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-108)
@@ -3165,14 +3165,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545)
+- [`fs.file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545)
 
   Установите данные, связанные с текущим файлом.
 
   **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545):**
 
   ```lm2
-  fs\apr\file_data_set(input_file input_data input_key input_cleanup)
+  fs.apr\file_data_set(input_file input_data input_key input_cleanup)
   ```
 
   **Реализация C:** [fileacc.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-114)
@@ -3185,7 +3185,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041)
+- [`fs.file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041)
 
   Получите flag, которые были переданы в apr_file_open() при открытии файла.
 
@@ -3194,7 +3194,7 @@
   **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041):**
 
   ```lm2
-  fs\apr\file_flags_get(input_f)
+  fs.apr\file_flags_get(input_f)
   ```
 
   <a id="worked-capi_1046752e221e8a0b"></a>
@@ -3204,10 +3204,10 @@
 
   ```lm2
   ReadFileFlagsGet:
-      f :@fs\apr\apr_file_t
-      return: fs\apr\apr_int32_t
+      f :@fs.apr\apr_file_t
+      return: fs.apr\apr_int32_t
       run:
-          return: fs\apr\file_flags_get(f)
+          return: fs.apr\file_flags_get(f)
   ```
 
   При вызове `run` получим значение типа `apr_int32_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3222,14 +3222,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353)
+- [`fs.file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353)
 
   вернуть имя текущего файла.
 
   **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353):**
 
   ```lm2
-  fs\apr\file_name_get(input_new_path input_thefile)
+  fs.apr\file_name_get(input_new_path input_thefile)
   ```
 
   **Реализация C:** [fileacc.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-22)
@@ -3242,14 +3242,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222)
+- [`fs.file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222)
 
   установить bit разрешения указанного файла.
 
   **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222):**
 
   ```lm2
-  fs\apr\file_perms_set(input_fname input_perms)
+  fs.apr\file_perms_set(input_fname input_perms)
   ```
 
   <details>
@@ -3272,14 +3272,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856)
+- [`fs.file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856)
 
   Переместить указанный file descriptor в новый пул. В отличие от apr_file_dup2(), эта function не выполняет операцию OS dup() над базовым descriptor; он просто перемещает оболочку descriptor apr_file_t в новый пул. Новый пул не обязательно должен быть предком пула old_file. После вызова этой function old_file использовать нельзя.
 
   **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856):**
 
   ```lm2
-  fs\apr\file_setaside(input_new_file input_old_file input_p)
+  fs.apr\file_setaside(input_new_file input_old_file input_p)
   ```
 
   **Реализация C — варианты исходников:** [os2/filedup.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-85) · [unix/filedup.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-140) · [win32/filedup.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-189)
@@ -3292,14 +3292,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439)
+- [`fs.file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439)
 
   Усечь длину файла до указанного offset. offset файла для чтения/записи изменяется на offset.
 
   **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439):**
 
   ```lm2
-  fs\apr\file_trunc(input_fp input_offset)
+  fs.apr\file_trunc(input_fp input_offset)
   ```
 
   **Реализация C — варианты исходников:** [os2/seek.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=ru#line-107) · [unix/seek.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=ru#line-99) · [win32/seek.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=ru#line-157)
@@ -3312,14 +3312,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473)
+- [`fs.f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473)
 
   Разделите физический диск на несколько разделов
 
   **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473):**
 
   ```lm2
-  fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
+  fs.fatfs\f_fdisk(input_pdrv input_ptbl input_work)
   ```
 
   **Реализация C:** [ff.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6554)
@@ -3332,14 +3332,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426)
+- [`fs.f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426)
 
   Установить текущую кодовую страницу
 
   **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426):**
 
   ```lm2
-  fs\fatfs\f_setcp(input_cp)
+  fs.fatfs\f_setcp(input_cp)
   ```
 
   **Реализация C:** [ff.c:7232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-7232)
@@ -3352,12 +3352,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312)
+- [`fs.file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312)
 
   **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312):**
 
   ```lm2
-  fs\gb\file_free_contents(input_fc)
+  fs.gb\file_free_contents(input_fc)
   ```
 
   **Реализация в заголовке:** [gb.h:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8063) · [LMX adapter: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2308)
@@ -3370,12 +3370,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266)
+- [`fs.file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266)
 
   **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266):**
 
   ```lm2
-  fs\gb\file_has_changed(input_file)
+  fs.gb\file_has_changed(input_file)
   ```
 
   **Реализация в заголовке:** [gb.h:7806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7806) · [LMX adapter: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2261)
@@ -3388,12 +3388,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013)
+- [`fs.file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013)
 
   **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013):**
 
   ```lm2
-  fs\gb\file_move(input_existing_filename input_new_filename)
+  fs.gb\file_move(input_existing_filename input_new_filename)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7950) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007) · [gb.h:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8018) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007)
@@ -3406,12 +3406,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275)
+- [`fs.file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275)
 
   **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275):**
 
   ```lm2
-  fs\gb\file_name(input_file)
+  fs.gb\file_name(input_file)
   ```
 
   **Реализация в заголовке:** [gb.h:7804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7804) · [LMX adapter: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2270)
@@ -3424,12 +3424,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160)
+- [`fs.file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160)
 
   **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160):**
 
   ```lm2
-  fs\gb\file_new(input_file input_fd input_ops input_filename)
+  fs.gb\file_new(input_file input_fd input_ops input_filename)
   ```
 
   **Реализация в заголовке:** [gb.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7684) · [LMX adapter: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2149)
@@ -3442,12 +3442,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186)
+- [`fs.file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186)
 
   **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
 
   ```lm2
-  fs\gb\file_skip(input_file input_bytes)
+  fs.gb\file_skip(input_file input_bytes)
   ```
 
   **Реализация в заголовке:** [gb.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7777) · [LMX adapter: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2179)
@@ -3472,7 +3472,7 @@
 | `buffer`, `size`, `len`, `buf`, `buff`, `nbytes`, `bytes_read`, `destination` | Буфер назначения и запрошенное число байтов. Bytes_read/br или счётчик API принимает фактически прочитанный объём, который может быть меньше запроса. |
 | `offset`, `whence`, `ch`, `offs`, `off`, `ofs`, `fptr`, `where` | Смещение и основание seek, либо место для одного символа. Zero_terminate выбирает добавление NUL в соответствующем варианте чтения строки. |
 
-- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632)
+- [`fs.ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632)
 
   Синхронно прочитать файл из контейнера хранения в buffer, предоставленный клиентом.
 
@@ -3481,7 +3481,7 @@
   **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632):**
 
   ```lm2
-  fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
+  fs.sdl\ReadStorageFile(input_storage input_path input_destination input_length)
   ```
 
   <details>
@@ -3507,7 +3507,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702)
+- [`fs.StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702)
 
   Проверяет, готов ли контейнер для хранения к использованию.
 
@@ -3516,7 +3516,7 @@
   **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702):**
 
   ```lm2
-  fs\sdl\StorageReady(input_storage)
+  fs.sdl\StorageReady(input_storage)
   ```
 
   <a id="worked-capi_6408e5f648424621"></a>
@@ -3526,7 +3526,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool fs\sdl\StorageReady(storage)
+  flag :native_bool fs.sdl\StorageReady(storage)
   if: flag
       matches += 1
   ```
@@ -3552,14 +3552,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961)
+- [`fs.SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961)
 
   Проверьте, достиг ли EOF.
 
   **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961):**
 
   ```lm2
-  fs\spiffs\SPIFFS_eof(input_fs input_fh)
+  fs.spiffs\SPIFFS_eof(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1238)
@@ -3572,14 +3572,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110)
+- [`fs.SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110)
 
   Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
   **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110):**
 
   ```lm2
-  fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
+  fs.spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-599)
@@ -3592,7 +3592,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041)
+- [`fs.SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041)
 
   Читает из заданного дескриптора файла.
 
@@ -3601,7 +3601,7 @@
   **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041):**
 
   ```lm2
-  fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
+  fs.spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-424)
@@ -3614,7 +3614,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769)
+- [`fs.SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769)
 
   Считывает каталог в заданную структуру spifs_dirent.
 
@@ -3623,7 +3623,7 @@
   **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769):**
 
   ```lm2
-  fs\spiffs\SPIFFS_readdir(input_d input_e)
+  fs.spiffs\SPIFFS_readdir(input_d input_e)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1103)
@@ -3636,14 +3636,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992)
+- [`fs.SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992)
 
   Получить позицию в файле.
 
   **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992):**
 
   ```lm2
-  fs\spiffs\SPIFFS_tell(input_fs input_fh)
+  fs.spiffs\SPIFFS_tell(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1262)
@@ -3656,14 +3656,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061)
+- [`fs.file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061)
 
   Мы находимся в конце файла. Возвращает #APR_EOF, если мы находимся в конце файла, в противном случае — #APR_SUCCESS.
 
   **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061):**
 
   ```lm2
-  fs\apr\file_eof(input_fptr)
+  fs.apr\file_eof(input_fptr)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-216) · [unix/open.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-325) · [win32/open.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-671)
@@ -3676,14 +3676,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715)
+- [`fs.file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715)
 
   Прочитать символ из указанного файла.
 
   **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715):**
 
   ```lm2
-  fs\apr\file_getc(input_ch input_thefile)
+  fs.apr\file_getc(input_ch input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-249) · [unix/readwrite.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-301) · [win32/readwrite.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-557)
@@ -3696,14 +3696,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702)
+- [`fs.file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702)
 
   Прочитать строку из указанного файла. buffer будет завершен NUL, если в нем сохранены какие-либо символы. Новая строка в конце строки не будет удалена.
 
   **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702):**
 
   ```lm2
-  fs\apr\file_gets(input_str input_len input_thefile)
+  fs.apr\file_gets(input_str input_len input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-317) · [unix/readwrite.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-413) · [win32/readwrite.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-583)
@@ -3716,14 +3716,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L563)
+- [`fs.file_read`](../../docs/core_catalog/bindings/fs.lm2#L563)
 
   Считать данные из указанного файла. apr_file_read() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, считываются все доступные данные. Третий argument изменен, чтобы отразить количество прочитанных byte. Если char был возвращен в stream через ungetc, это будет первый возвращенный символ.
 
   **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L563):**
 
   ```lm2
-  fs\apr\file_read(input_thefile input_buf input_nbytes)
+  fs.apr\file_read(input_thefile input_buf input_nbytes)
   ```
 
   <details>
@@ -3743,14 +3743,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528)
+- [`fs.file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528)
 
   Считайте данные из указанного файла, гарантируя, что buffer заполнен перед возвратом. apr_file_read_full() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, процесс/поток будет заблокирован до тех пор, пока они не станут доступны или не будет достигнут EOF. Если char был возвращен в поток через ungetc, это будет первый возвращенный символ.
 
   **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528):**
 
   ```lm2
-  fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
+  fs.apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
   ```
 
   <details>
@@ -3772,14 +3772,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456)
+- [`fs.file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456)
 
   Переместить offset файла чтения/записи на указанный byte внутри файла. #APR_SET — установить offset на offset #APR_CUR — добавить offset к текущей позиции #APR_END — добавить offset к текущему размеру файла Третий argument изменяется и становится offset, на которое фактически переместился pointer.
 
   **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456):**
 
   ```lm2
-  fs\apr\file_seek(input_thefile input_where input_offset)
+  fs.apr\file_seek(input_thefile input_where input_offset)
   ```
 
   **Реализация C — варианты исходников:** [os2/seek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=ru#line-56) · [unix/seek.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=ru#line-52) · [win32/seek.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=ru#line-72)
@@ -3792,14 +3792,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190)
+- [`fs.file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190)
 
   Поместите символ обратно в указанный stream.
 
   **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190):**
 
   ```lm2
-  fs\apr\file_ungetc(input_ch input_thefile)
+  fs.apr\file_ungetc(input_ch input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-242) · [unix/readwrite.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-295) · [win32/readwrite.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-551)
@@ -3812,14 +3812,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683)
+- [`fs.f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683)
 
   Получить текущий каталог
 
   **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683):**
 
   ```lm2
-  fs\fatfs\f_getcwd(input_buff input_len)
+  fs.fatfs\f_getcwd(input_buff input_len)
   ```
 
   **Реализация C:** [ff.c:4424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4424)
@@ -3832,14 +3832,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698)
+- [`fs.f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698)
 
   Получить string из файла
 
   **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698):**
 
   ```lm2
-  fs\fatfs\f_gets(input_buff input_len input_fp)
+  fs.fatfs\f_gets(input_buff input_len input_fp)
   ```
 
   **Реализация C:** [ff.c:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6594)
@@ -3852,14 +3852,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589)
+- [`fs.f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589)
 
   Переместить pointer файла файлового object
 
   **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589):**
 
   ```lm2
-  fs\fatfs\f_lseek(input_fp input_ofs)
+  fs.fatfs\f_lseek(input_fp input_ofs)
   ```
 
   **Реализация C:** [ff.c:4560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4560)
@@ -3872,14 +3872,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655)
+- [`fs.f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655)
 
   Чтение данных из файла
 
   **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655):**
 
   ```lm2
-  fs\fatfs\f_read(input_fp input_buff input_btr input_br)
+  fs.fatfs\f_read(input_fp input_buff input_btr input_br)
   ```
 
   **Реализация C:** [ff.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4001)
@@ -3892,14 +3892,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532)
+- [`fs.f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532)
 
   Чтение элемента каталога
 
   **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532):**
 
   ```lm2
-  fs\fatfs\f_readdir(input_dp input_fno)
+  fs.fatfs\f_readdir(input_dp input_fno)
   ```
 
   **Реализация C:** [ff.c:4816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4816)
@@ -3912,12 +3912,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222)
+- [`fs.gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222)
 
   **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222):**
 
   ```lm2
-  fs\gb\file_read(input_file input_buffer input_size)
+  fs.gb\file_read(input_file input_buffer input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7790) · [LMX adapter: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2213)
@@ -3930,12 +3930,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238)
+- [`fs.file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238)
 
   **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
 
   ```lm2
-  fs\gb\file_read_at(input_file input_buffer input_size input_offset)
+  fs.gb\file_read_at(input_file input_buffer input_size input_offset)
   ```
 
   **Реализация в заголовке:** [gb.h:7754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7754) · [LMX adapter: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2227)
@@ -3948,12 +3948,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256)
+- [`fs.file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256)
 
   **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256):**
 
   ```lm2
-  fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
+  fs.gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
   ```
 
   **Реализация в заголовке:** [gb.h:7743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7743) · [LMX adapter: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2243)
@@ -3966,12 +3966,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078)
+- [`fs.file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078)
 
   **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078):**
 
   ```lm2
-  fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
+  fs.gb\file_read_contents(input_a input_zero_terminate input_filepath)
   ```
 
   **Реализация в заголовке:** [gb.h:8040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8040) · [LMX adapter: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2069)
@@ -3984,12 +3984,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197)
+- [`fs.gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197)
 
   **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197):**
 
   ```lm2
-  fs\gb\file_seek(input_file input_offset)
+  fs.gb\file_seek(input_file input_offset)
   ```
 
   **Реализация в заголовке:** [gb.h:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7762) · [LMX adapter: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2190)
@@ -4002,12 +4002,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293)
+- [`fs.file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293)
 
   **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293):**
 
   ```lm2
-  fs\gb\file_seek_to_end(input_file)
+  fs.gb\file_seek_to_end(input_file)
   ```
 
   **Реализация в заголовке:** [gb.h:7769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7769) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
@@ -4020,12 +4020,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303)
+- [`fs.file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303)
 
   **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303):**
 
   ```lm2
-  fs\gb\file_tell(input_file)
+  fs.gb\file_tell(input_file)
   ```
 
   **Реализация в заголовке:** [gb.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7784) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
@@ -4038,14 +4038,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866)
+- [`fs.lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866)
 
   Чтение данных из файла
 
   **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866):**
 
   ```lm2
-  fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
+  fs.littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
   ```
 
   <details>
@@ -4066,14 +4066,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737)
+- [`fs.lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737)
 
   Измените положение файла на начало файла
 
   **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737):**
 
   ```lm2
-  fs\littlefs\lfs_file_rewind(input_lfs input_file)
+  fs.littlefs\lfs_file_rewind(input_lfs input_file)
   ```
 
   <details>
@@ -4094,14 +4094,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849)
+- [`fs.lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849)
 
   Изменить положение файла
 
   **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849):**
 
   ```lm2
-  fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
+  fs.littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
   ```
 
   <details>
@@ -4122,14 +4122,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763)
+- [`fs.lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763)
 
   Вернуть позицию файла
 
   **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763):**
 
   ```lm2
-  fs\littlefs\lfs_file_tell(input_lfs input_file)
+  fs.littlefs\lfs_file_tell(input_lfs input_file)
   ```
 
   <details>
@@ -4157,13 +4157,13 @@
 
 ```lm2
 ReadThreeBytes:
-    filesystem :@fs\spiffs\spiffs
-    file :fs\spiffs\spiffs_file
+    filesystem :@fs.spiffs\spiffs
+    file :fs.spiffs\spiffs_file
     buffer :@
-    return: fs\spiffs\s32_t
+    return: fs.spiffs\s32_t
     run:
-        count :fs\spiffs\s32_t 3
-        return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
+        count :fs.spiffs\s32_t 3
+        return: fs.spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
 Функция возвращает 3, то есть фактически прочитанную длину. Буфер содержит буквы L, M и X.
@@ -4181,13 +4181,13 @@ ReadThreeBytes:
 
 ```lm2
 ReadShortFile:
-    file :@fs\fatfs\FIL
+    file :@fs.fatfs\FIL
     buffer :@
-    bytesRead :@fs\fatfs\UINT
-    return: fs\fatfs\FRESULT
+    bytesRead :@fs.fatfs\UINT
+    return: fs.fatfs\FRESULT
     run:
-        capacity :fs\fatfs\UINT 4
-        return: fs\fatfs\f_read(file buffer capacity bytesRead)
+        capacity :fs.fatfs\UINT 4
+        return: fs.fatfs\f_read(file buffer capacity bytesRead)
 ```
 
 Код `FR_OK` (0) подтверждает успех. В `bytesRead` записано 3, потому что достигнут конец файла. Обрабатывать следует только эти три байта.
@@ -4210,7 +4210,7 @@ ReadShortFile:
 | `size`, `buffer`, `nbytes`, `buf`, `bytes_written`, `vec`, `nvec`, `source` | Исходные байты и их число; bytes_written/bf принимает реально записанный объём. Vec/nvec задаёт массив буферов для writev. |
 | `str`, `offset`, `varargs`, `fsz`, `new_size`, `format`, `ch` | Позиция записи или новый размер файла; format/varargs и str/ch задают форматируемый текст, строку или символ. |
 
-- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348)
+- [`fs.CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348)
 
   Скопируйте файл.
 
@@ -4219,7 +4219,7 @@ ReadShortFile:
   **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348):**
 
   ```lm2
-  fs\sdl\CopyFile(input_oldpath input_newpath)
+  fs.sdl\CopyFile(input_oldpath input_newpath)
   ```
 
   <a id="worked-capi_488ec7a9ef294808"></a>
@@ -4229,7 +4229,7 @@ ReadShortFile:
 
   ```lm2
   matches :int 0
-  flag :native_bool fs\sdl\CopyFile(oldpath newpath)
+  flag :native_bool fs.sdl\CopyFile(oldpath newpath)
   if: flag
       matches += 1
   ```
@@ -4265,7 +4265,7 @@ ReadShortFile:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532)
+- [`fs.CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532)
 
   Скопируйте файл в записываемый контейнер для хранения.
 
@@ -4274,7 +4274,7 @@ ReadShortFile:
   **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532):**
 
   ```lm2
-  fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
+  fs.sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
   ```
 
   <details>
@@ -4296,7 +4296,7 @@ ReadShortFile:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580)
+- [`fs.WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580)
 
   Синхронно записать файл из memory клиента в контейнер хранения.
 
@@ -4305,7 +4305,7 @@ ReadShortFile:
   **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580):**
 
   ```lm2
-  fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
+  fs.sdl\WriteStorageFile(input_storage input_path input_source input_length)
   ```
 
   <details>
@@ -4329,14 +4329,14 @@ ReadShortFile:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968)
+- [`fs.SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968)
 
   Сбрасывает все ожидающие операции записи из cache для данного файла.
 
   **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fflush(input_fs input_fh)
+  fs.spiffs\SPIFFS_fflush(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-877)
@@ -4349,14 +4349,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975)
+- [`fs.SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975)
 
   Удаляет файл по дескриптору файла
 
   **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fremove(input_fs input_fh)
+  fs.spiffs\SPIFFS_fremove(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-694)
@@ -4369,7 +4369,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126)
+- [`fs.SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126)
 
   Усекает файл до заданного размера
 
@@ -4378,7 +4378,7 @@ ReadShortFile:
   **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
+  fs.spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-729)
@@ -4391,14 +4391,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782)
+- [`fs.SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782)
 
   Удаляет файл по пути
 
   **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782):**
 
   ```lm2
-  fs\spiffs\SPIFFS_remove(input_fs input_path)
+  fs.spiffs\SPIFFS_remove(input_fs input_path)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-651)
@@ -4411,14 +4411,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796)
+- [`fs.SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796)
 
   Переименовывает файл
 
   **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796):**
 
   ```lm2
-  fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
+  fs.spiffs\SPIFFS_rename(input_fs input_old input_newPath)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-915)
@@ -4431,7 +4431,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051)
+- [`fs.SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051)
 
   Записывает в заданный дескриптор файла.
 
@@ -4440,7 +4440,7 @@ ReadShortFile:
   **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051):**
 
   ```lm2
-  fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
+  fs.spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-458)
@@ -4466,9 +4466,9 @@ ReadShortFile:
   SpiffsRemount:
       return: int
       run:
-          filesystem :fs\spiffs\spiffs
-          options :fs\spiffs\spiffs_config
-          file :fs\spiffs\spiffs_file
+          filesystem :fs.spiffs\spiffs
+          options :fs.spiffs\spiffs_config
+          file :fs.spiffs\spiffs_file
           work :[512]uint8_t
           output :[6]char
           Standard\memset(@output[0], 0, 6)
@@ -4486,20 +4486,20 @@ ReadShortFile:
           options\hal_read_f := SpiffsNative\readCallback()
           options\hal_write_f := SpiffsNative\writeCallback()
           options\hal_erase_f := SpiffsNative\eraseCallback()
-          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
-          Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
-          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
-          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+          Standard\assert(fs.SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
           Standard\assert(file >= 0)
-          Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
-          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
-          fs\SPIFFS_unmount(@filesystem)
-          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
-          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+          Standard\assert(fs.SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+          Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs.SPIFFS_unmount(@filesystem)
+          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
           Standard\assert(file >= 0)
-          Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
-          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
-          fs\SPIFFS_unmount(@filesystem)
+          Standard\assert(fs.SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+          Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs.SPIFFS_unmount(@filesystem)
           Standard\free(cache)
           Standard\free(descriptors)
           Standard\puts("SPIFFS after remount: flash")
@@ -4510,14 +4510,14 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306)
+- [`fs.file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306)
 
   Скопируйте указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости.
 
   **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306):**
 
   ```lm2
-  fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
+  fs.apr\file_copy(input_from_path input_to_path input_perms input_pool)
   ```
 
   <details>
@@ -4537,14 +4537,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081)
+- [`fs.file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081)
 
   Перенесите все измененные данные файла на диск.
 
   **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081):**
 
   ```lm2
-  fs\apr\file_datasync(input_thefile)
+  fs.apr\file_datasync(input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-312) · [unix/readwrite.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-377) · [win32/readwrite.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-729)
@@ -4557,14 +4557,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087)
+- [`fs.file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087)
 
   Очистите buffer файла.
 
   **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087):**
 
   ```lm2
-  fs\apr\file_flush(input_thefile)
+  fs.apr\file_flush(input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-284) · [unix/readwrite.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-338) · [win32/readwrite.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-689)
@@ -4577,14 +4577,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
+- [`fs.file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
 
   Создайте жесткую ссылку на указанный файл. Оба файла должны находиться на одном устройстве.
 
   **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L170):**
 
   ```lm2
-  fs\apr\file_link(input_from_path input_to_path)
+  fs.apr\file_link(input_from_path input_to_path)
   ```
 
   **Реализация C — варианты исходников:** [unix/open.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-409) · [win32/open.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-588)
@@ -4597,7 +4597,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7)
+- [`fs.file_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7)
 
   Запишите string в файл, используя format printf. ... Значения, подставляемые в string format
 
@@ -4615,14 +4615,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183)
+- [`fs.file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183)
 
   Записать символ в указанный файл.
 
   **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183):**
 
   ```lm2
-  fs\apr\file_putc(input_ch input_thefile)
+  fs.apr\file_putc(input_ch input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-222) · [unix/readwrite.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-288) · [win32/readwrite.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-544)
@@ -4635,14 +4635,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379)
+- [`fs.file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379)
 
   Запишите string в указанный файл.
 
   **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379):**
 
   ```lm2
-  fs\apr\file_puts(input_str input_thefile)
+  fs.apr\file_puts(input_str input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-275) · [unix/readwrite.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-308) · [win32/readwrite.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-576)
@@ -4655,14 +4655,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412)
+- [`fs.file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412)
 
   Удалить указанный файл. Если файл открыт, он не будет удален, пока не будут закрыты все instance.
 
   **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412):**
 
   ```lm2
-  fs\apr\file_remove(input_path input_pool)
+  fs.apr\file_remove(input_path input_pool)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-154) · [unix/open.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-258) · [win32/open.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-508)
@@ -4675,14 +4675,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320)
+- [`fs.file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320)
 
   Переименуйте указанный файл.
 
   **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320):**
 
   ```lm2
-  fs\apr\file_rename(input_from_path input_to_path input_pool)
+  fs.apr\file_rename(input_from_path input_to_path input_pool)
   ```
 
   <details>
@@ -4702,14 +4702,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093)
+- [`fs.file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093)
 
   Перенесите все измененные данные и метаданные файла на диск.
 
   **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093):**
 
   ```lm2
-  fs\apr\file_sync(input_thefile)
+  fs.apr\file_sync(input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-307) · [unix/readwrite.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-353) · [win32/readwrite.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-714)
@@ -4722,14 +4722,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L493)
+- [`fs.file_write`](../../docs/core_catalog/bindings/fs.lm2#L493)
 
   Записать данные в указанный файл. apr_file_write() будет записывать указанное количество byte, но не больше. Если OS не может записать столько byte, он запишет столько, сколько сможет. Третий argument изменен, чтобы отразить * количество записанных byte.
 
   **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L493):**
 
   ```lm2
-  fs\apr\file_write(input_thefile input_buf input_nbytes)
+  fs.apr\file_write(input_thefile input_buf input_nbytes)
   ```
 
   <details>
@@ -4749,14 +4749,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476)
+- [`fs.file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476)
 
   Запишите данные в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_write_full() будет записывать указанное количество byte, но не больше. Если OS не может записать такое количество byte, процесс/thread будет заблокирован до тех пор, пока они не смогут быть записаны. Исключительная ошибка, такая как "out of space" или "pipe closed", завершится ошибкой.
 
   **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476):**
 
   ```lm2
-  fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
+  fs.apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
   ```
 
   <details>
@@ -4778,14 +4778,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627)
+- [`fs.file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627)
 
   Записать данные из array iovec в указанный файл. Возможна запись как byte, так и возврат ошибки. #APR_EINTR никогда не возвращается.
 
   **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627):**
 
   ```lm2
-  fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
+  fs.apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   <details>
@@ -4805,14 +4805,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638)
+- [`fs.file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638)
 
   Запишите данные из array iovec в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_writev_full() доступен, даже если базовая операционная система не поддерживает writev().
 
   **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638):**
 
   ```lm2
-  fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
+  fs.apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   **Реализация C:** [fullrw.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-65)
@@ -4825,14 +4825,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604)
+- [`fs.f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604)
 
   Выделить файлу непрерывный блок
 
   **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604):**
 
   ```lm2
-  fs\fatfs\f_expand(input_fp input_fsz input_opt)
+  fs.fatfs\f_expand(input_fp input_fsz input_opt)
   ```
 
   **Реализация C:** [ff.c:5731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5731)
@@ -4845,14 +4845,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638)
+- [`fs.f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638)
 
   Пересылать данные в stream
 
   **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638):**
 
   ```lm2
-  fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
+  fs.fatfs\f_forward(input_fp input_func input_btf input_bf)
   ```
 
   **Реализация C:** [ff.c:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5827)
@@ -4865,7 +4865,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_printf`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba)
+- [`fs.f_printf`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba)
 
   Поместите форматированную string в файл
 
@@ -4881,14 +4881,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499)
+- [`fs.f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499)
 
   Поместить символ в файл
 
   **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499):**
 
   ```lm2
-  fs\fatfs\f_putc(input_c input_fp)
+  fs.fatfs\f_putc(input_c input_fp)
   ```
 
   **Реализация C:** [ff.c:6900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6900)
@@ -4901,14 +4901,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740)
+- [`fs.f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740)
 
   Поместите string в файл
 
   **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740):**
 
   ```lm2
-  fs\fatfs\f_puts(input_str input_cp)
+  fs.fatfs\f_puts(input_str input_cp)
   ```
 
   **Реализация C:** [ff.c:6920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6920)
@@ -4921,14 +4921,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874)
+- [`fs.f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874)
 
   Переименовать/переместить файл или каталог
 
   **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874):**
 
   ```lm2
-  fs\fatfs\f_rename(input_path_old input_path_new)
+  fs.fatfs\f_rename(input_path_old input_path_new)
   ```
 
   **Реализация C:** [ff.c:5266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5266)
@@ -4941,14 +4941,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846)
+- [`fs.f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846)
 
   Очистить кэшированные данные записывающего файла
 
   **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846):**
 
   ```lm2
-  fs\fatfs\f_sync(input_fp)
+  fs.fatfs\f_sync(input_fp)
   ```
 
   **Реализация C:** [ff.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4223)
@@ -4961,14 +4961,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852)
+- [`fs.f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852)
 
   Обрезать файл
 
   **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852):**
 
   ```lm2
-  fs\fatfs\f_truncate(input_fp)
+  fs.fatfs\f_truncate(input_fp)
   ```
 
   **Реализация C:** [ff.c:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5041)
@@ -4981,14 +4981,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902)
+- [`fs.f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902)
 
   Удалить существующий файл или каталог
 
   **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902):**
 
   ```lm2
-  fs\fatfs\f_unlink(input_path)
+  fs.fatfs\f_unlink(input_path)
   ```
 
   **Реализация C:** [ff.c:5092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5092)
@@ -5001,14 +5001,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621)
+- [`fs.f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621)
 
   Записать данные в файл
 
   **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621):**
 
   ```lm2
-  fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
+  fs.fatfs\f_write(input_fp input_buff input_btw input_bw)
   ```
 
   **Реализация C:** [ff.c:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4102)
@@ -5034,8 +5034,8 @@ ReadShortFile:
   FatfsMemoryDisk:
       return: int
       run:
-          filesystem :fs\fatfs\FATFS
-          file :fs\fatfs\FIL
+          filesystem :fs.fatfs\FATFS
+          file :fs.fatfs\FIL
           FatfsNative\FormatOptions: options
           Standard\memset(@options, 0, sizeof(options))
           work :[4096]uint8_t
@@ -5044,16 +5044,16 @@ ReadShortFile:
           transferred :uint 0
           options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
           FatfsNative\resetMemoryDisk()
-          Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
-          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
-          Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(fs.f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(fs.f_close(@file) = FatfsNative\FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
           Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
-          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\assert(fs.f_close(@file) = FatfsNative\FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative\FR_OK())
           Standard\puts("FAT memory disk VALUE.TXT: hello")
           return: 0
   ```
@@ -5062,12 +5062,12 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064)
+- [`fs.gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064)
 
   **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064):**
 
   ```lm2
-  fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
+  fs.gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7931) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056) · [gb.h:7998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7998) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056)
@@ -5080,12 +5080,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022)
+- [`fs.gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022)
 
   **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022):**
 
   ```lm2
-  fs\gb\file_remove(input_filename)
+  fs.gb\file_remove(input_filename)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7969) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017) · [gb.h:8025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8025) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017)
@@ -5098,12 +5098,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208)
+- [`fs.file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208)
 
   **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
 
   ```lm2
-  fs\gb\file_truncate(input_file input_size)
+  fs.gb\file_truncate(input_file input_size)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7841) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201) · [gb.h:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7894) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201)
@@ -5116,12 +5116,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110)
+- [`fs.gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110)
 
   **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110):**
 
   ```lm2
-  fs\gb\file_write(input_file input_buffer input_size)
+  fs.gb\file_write(input_file input_buffer input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7791) · [LMX adapter: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2101)
@@ -5134,12 +5134,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126)
+- [`fs.file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126)
 
   **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126):**
 
   ```lm2
-  fs\gb\file_write_at(input_file input_buffer input_size input_offset)
+  fs.gb\file_write_at(input_file input_buffer input_size input_offset)
   ```
 
   **Реализация в заголовке:** [gb.h:7758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7758) · [LMX adapter: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2115)
@@ -5152,12 +5152,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144)
+- [`fs.file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144)
 
   **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144):**
 
   ```lm2
-  fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
+  fs.gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
   ```
 
   **Реализация в заголовке:** [gb.h:7748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7748) · [LMX adapter: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2131)
@@ -5170,14 +5170,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744)
+- [`fs.lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744)
 
   Синхронизировать файл в storage
 
   **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744):**
 
   ```lm2
-  fs\littlefs\lfs_file_sync(input_lfs input_file)
+  fs.littlefs\lfs_file_sync(input_lfs input_file)
   ```
 
   <details>
@@ -5198,14 +5198,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832)
+- [`fs.lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832)
 
   Усекает размер файла до указанного размера
 
   **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832):**
 
   ```lm2
-  fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
+  fs.littlefs\lfs_file_truncate(input_lfs input_file input_size)
   ```
 
   <details>
@@ -5225,14 +5225,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817)
+- [`fs.lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817)
 
   Записать данные в файл
 
   **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817):**
 
   ```lm2
-  fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
+  fs.littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
   ```
 
   <details>
@@ -5267,20 +5267,20 @@ ReadShortFile:
   LittlefsRemount:
       return: int
       run:
-          filesystem :fs\littlefs\lfs_t
-          file :fs\littlefs\lfs_file_t
+          filesystem :fs.littlefs\lfs_t
+          file :fs.littlefs\lfs_file_t
           output :[7]char
           Standard\memset(@output[0], 0, 7)
           LittlefsNative\resetMemoryDevice()
-          Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
-          Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
-          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
-          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
-          Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
-          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+          Standard\assert(fs.lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+          Standard\assert(fs.lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+          Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
+          Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+          Standard\assert(fs.lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+          Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
           Standard\puts("littlefs after remount: abc123")
           return: 0
   ```
@@ -5289,14 +5289,14 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495)
+- [`fs.lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495)
 
   Удаляет файл или каталог
 
   **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495):**
 
   ```lm2
-  fs\littlefs\lfs_remove(input_lfs input_path)
+  fs.littlefs\lfs_remove(input_lfs input_path)
   ```
 
   <details>
@@ -5317,14 +5317,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539)
+- [`fs.lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539)
 
   Удаляет пользовательский атрибут
 
   **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539):**
 
   ```lm2
-  fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
+  fs.littlefs\lfs_removeattr(input_lfs input_path input_type)
   ```
 
   <details>
@@ -5346,14 +5346,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509)
+- [`fs.lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509)
 
   Переименуйте или переместите файл или каталог
 
   **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509):**
 
   ```lm2
-  fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
+  fs.littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
   ```
 
   <details>
@@ -5387,7 +5387,7 @@ ReadShortFile:
 | `path`, `filepath`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `finfo`, `fno`, `meta`, `wanted`, `timeout`, `buffer`, `size`, `info` | Метаданные/атрибуты файла и маска запрашиваемых полей; mtime задаёт время изменения, total/used получают ёмкость и занятый объём хранилища. |
 
-- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614)
+- [`fs.GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614)
 
   Запрос размера файла в контейнере хранения.
 
@@ -5396,7 +5396,7 @@ ReadShortFile:
   **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
 
   ```lm2
-  fs\sdl\GetStorageFileSize(input_storage input_path input_length)
+  fs.sdl\GetStorageFileSize(input_storage input_path input_length)
   ```
 
   <details>
@@ -5419,14 +5419,14 @@ ReadShortFile:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090)
+- [`fs.SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090)
 
   Получает статус файла по дескриптору файла
 
   **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
+  fs.spiffs\SPIFFS_fstat(input_fs input_fh input_s)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-817)
@@ -5439,14 +5439,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023)
+- [`fs.SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023)
 
   Обновляет метаданные файла
 
   **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
+  fs.spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1011)
@@ -5459,14 +5459,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941)
+- [`fs.SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941)
 
   Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
   **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941):**
 
   ```lm2
-  fs\spiffs\SPIFFS_info(input_fs input_total input_used)
+  fs.spiffs\SPIFFS_info(input_fs input_total input_used)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1174)
@@ -5479,14 +5479,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843)
+- [`fs.SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843)
 
   Получает статус файла по пути
 
   **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843):**
 
   ```lm2
-  fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
+  fs.spiffs\SPIFFS_stat(input_fs input_path input_s)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-795)
@@ -5499,14 +5499,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811)
+- [`fs.SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811)
 
   Обновляет метаданные файла
 
   **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811):**
 
   ```lm2
-  fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
+  fs.spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-971)
@@ -5519,14 +5519,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071)
+- [`fs.file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071)
 
   Получить размер любого buffer для указанного file handle apr.
 
   **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071):**
 
   ```lm2
-  fs\apr\file_buffer_size_get(input_thefile)
+  fs.apr\file_buffer_size_get(input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [os2/buffer.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=ru#line-56) · [unix/buffer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=ru#line-57) · [win32/buffer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=ru#line-62)
@@ -5539,14 +5539,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668)
+- [`fs.file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668)
 
   получить статистику указанного файла.
 
   **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668):**
 
   ```lm2
-  fs\apr\file_info_get(input_finfo input_wanted input_thefile)
+  fs.apr\file_info_get(input_finfo input_wanted input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [netware/filestat.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-107) · [os2/filestat.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-89) · [unix/filestat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-151) · [win32/filestat.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-486)
@@ -5559,14 +5559,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508)
+- [`fs.file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508)
 
   Установить lock указанного открытого файла. lock может быть рекомендательной или принудительной, по усмотрению платформы. lock применяется к файлу в целом, а не к определенному диапазону. lock устанавливаются для каждого thread/процесса; вторая lock того же thread не будет блокироваться.
 
   **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508):**
 
   ```lm2
-  fs\apr\file_lock(input_thefile input_type)
+  fs.apr\file_lock(input_thefile input_type)
   ```
 
   **Реализация C — варианты исходников:** [netware/flock.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=ru#line-21) · [os2/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=ru#line-19) · [unix/flock.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=ru#line-26) · [win32/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=ru#line-19)
@@ -5579,14 +5579,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275)
+- [`fs.file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275)
 
   Установите время указанного файла.
 
   **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275):**
 
   ```lm2
-  fs\apr\file_mtime_set(input_fname input_mtime input_pool)
+  fs.apr\file_mtime_set(input_fname input_mtime input_pool)
   ```
 
   <details>
@@ -5607,14 +5607,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591)
+- [`fs.file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591)
 
   Получите значение timeout для канала или управляйте состоянием блокировки.
 
   **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
+  fs.apr\file_pipe_timeout_get(input_thepipe input_timeout)
   ```
 
   **Реализация C — варианты исходников:** [netware/pipe.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-90) · [os2/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-197) · [unix/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-127) · [win32/pipe.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-58)
@@ -5627,14 +5627,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426)
+- [`fs.file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426)
 
   Установите значение timeout для канала или управляйте состоянием блокировки.
 
   **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
+  fs.apr\file_pipe_timeout_set(input_thepipe input_timeout)
   ```
 
   **Реализация C — варианты исходников:** [netware/pipe.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-71) · [os2/pipe.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-174) · [unix/pipe.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-108) · [win32/pipe.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-38)
@@ -5647,14 +5647,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099)
+- [`fs.file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099)
 
   Удалите все недействующие lock файла.
 
   **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099):**
 
   ```lm2
-  fs\apr\file_unlock(input_thefile)
+  fs.apr\file_unlock(input_thefile)
   ```
 
   **Реализация C — варианты исходников:** [netware/flock.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=ru#line-33) · [os2/flock.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=ru#line-30) · [unix/flock.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=ru#line-85) · [win32/flock.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=ru#line-65)
@@ -5667,14 +5667,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L686)
+- [`fs.stat`](../../docs/core_catalog/bindings/fs.lm2#L686)
 
   получить статистику указанного файла. Файл указывается по имени вместо использования предварительно открытого файла.
 
   **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L686):**
 
   ```lm2
-  fs\apr\stat(input_finfo input_fname input_wanted input_pool)
+  fs.apr\stat(input_finfo input_fname input_wanted input_pool)
   ```
 
   <details>
@@ -5694,14 +5694,14 @@ ReadShortFile:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712)
+- [`fs.f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712)
 
   Изменить атрибут файла/каталога
 
   **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712):**
 
   ```lm2
-  fs\fatfs\f_chmod(input_path input_attr input_mask)
+  fs.fatfs\f_chmod(input_path input_attr input_mask)
   ```
 
   **Реализация C:** [ff.c:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5390)
@@ -5714,14 +5714,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753)
+- [`fs.f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753)
 
   Получить статус файла
 
   **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753):**
 
   ```lm2
-  fs\fatfs\f_stat(input_path input_fno)
+  fs.fatfs\f_stat(input_path input_fno)
   ```
 
   **Реализация C:** [ff.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4907)
@@ -5734,14 +5734,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781)
+- [`fs.f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781)
 
   Изменить timestamp файла/каталога
 
   **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781):**
 
   ```lm2
-  fs\fatfs\f_utime(input_path input_fno)
+  fs.fatfs\f_utime(input_path input_fno)
   ```
 
   **Реализация C:** [ff.c:5439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5439)
@@ -5754,14 +5754,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032)
+- [`fs.file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032)
 
   Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
   **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032):**
 
   ```lm2
-  fs\gb\file_exists(input_filepath)
+  fs.gb\file_exists(input_filepath)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7853) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026) · [gb.h:7901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7901) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026)
@@ -5774,12 +5774,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041)
+- [`fs.file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041)
 
   **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041):**
 
   ```lm2
-  fs\gb\file_last_write_time(input_filepath)
+  fs.gb\file_last_write_time(input_filepath)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7909) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036) · [gb.h:7986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7986) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036)
@@ -5792,12 +5792,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298)
+- [`fs.file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298)
 
   **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298):**
 
   ```lm2
-  fs\gb\file_size(input_file)
+  fs.gb\file_size(input_file)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7835) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288) · [gb.h:7885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7885) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
@@ -5810,14 +5810,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808)
+- [`fs.get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808)
 
   function RTC (предоставляется пользователем)
 
   **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808):**
 
   ```lm2
-  fs\fatfs\get_fattime()
+  fs.fatfs\get_fattime()
   ```
 
   Источник: [ff.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-376) · [LMX adapter: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1802) · [ff.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-378) · [LMX adapter: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1802)
@@ -5828,14 +5828,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756)
+- [`fs.lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756)
 
   Вернуть размер файла
 
   **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756):**
 
   ```lm2
-  fs\littlefs\lfs_file_size(input_lfs input_file)
+  fs.littlefs\lfs_file_size(input_lfs input_file)
   ```
 
   <details>
@@ -5856,14 +5856,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937)
+- [`fs.lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937)
 
   Находит текущий размер файловой системы
 
   **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937):**
 
   ```lm2
-  fs\littlefs\lfs_fs_size(input_lfs)
+  fs.littlefs\lfs_fs_size(input_lfs)
   ```
 
   <a id="worked-capi_2b2c64b0a60be730"></a>
@@ -5873,10 +5873,10 @@ ReadShortFile:
 
   ```lm2
   ReadLfsFsSize:
-      lfs :@fs\littlefs\lfs_t
-      return: fs\littlefs\lfs_ssize_t
+      lfs :@fs.littlefs\lfs_t
+      return: fs.littlefs\lfs_ssize_t
       run:
-          return: fs\littlefs\lfs_fs_size(lfs)
+          return: fs.littlefs\lfs_fs_size(lfs)
   ```
 
   При вызове `run` получим значение типа `lfs_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -5900,14 +5900,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879)
+- [`fs.lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879)
 
   Операции файловой системы на уровне файловой системы
 
   **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879):**
 
   ```lm2
-  fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
+  fs.littlefs\lfs_fs_stat(input_lfs input_fsinfo)
   ```
 
   <details>
@@ -5930,14 +5930,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577)
+- [`fs.lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577)
 
   Получить пользовательский атрибут
 
   **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
 
   ```lm2
-  fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
+  fs.littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   <details>
@@ -5960,14 +5960,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558)
+- [`fs.lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558)
 
   Установить пользовательские атрибуты
 
   **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558):**
 
   ```lm2
-  fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
+  fs.littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   <details>
@@ -5989,14 +5989,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524)
+- [`fs.lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524)
 
   Найти информацию о файле или каталоге
 
   **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524):**
 
   ```lm2
-  fs\littlefs\lfs_stat(input_lfs input_path input_info)
+  fs.littlefs\lfs_stat(input_lfs input_path input_info)
   ```
 
   <details>
@@ -6027,14 +6027,14 @@ ReadShortFile:
 | `fs`, `fh` | Файловая система, storage или открытый файл/каталог. Дескриптор продолжают использовать с тем API, которое его открыло. |
 | `a`, `b`, `cp`, `uni`, `alignment`, `size`, `oem`, `num_pages` | Размеры/выравнивание служебных областей, карта страниц и диапазон байтов либо преобразуемый символ кодовой страницы. CRC получает байты и предыдущее состояние суммы. |
 
-- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230)
+- [`fs.SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230)
 
   Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
   **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
+  fs.spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-20)
@@ -6047,14 +6047,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218)
+- [`fs.SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218)
 
   Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
   **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
+  fs.spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-16)
@@ -6067,7 +6067,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191)
+- [`fs.SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191)
 
   Служебная function для получения количества записей spiffs_page_ix, которые должен содержать buffer карты, чтобы сопоставить заданный объем данных файла в byte. См. function SPIFFS_ix_map и SPIFFS_ix_map_entries_to_bytes.
 
@@ -6076,7 +6076,7 @@ ReadShortFile:
   **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191):**
 
   ```lm2
-  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
+  fs.spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
   ```
 
   <a id="worked-capi_faad740fc7c28d8f"></a>
@@ -6085,8 +6085,8 @@ ReadShortFile:
   Для участка файла длиной 4096 байт подготовлена таблица из 32 номеров страниц. Проверим её размер до заполнения.
 
   ```lm2
-  byteCount :fs\spiffs\u32_t 4096
-  entries :fs\spiffs\s32_t fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+  byteCount :fs.spiffs\u32_t 4096
+  entries :fs.spiffs\s32_t fs.spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
   fits :int (entries > 0 && entries <= 32)
   ```
 
@@ -6102,14 +6102,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293)
+- [`fs.SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293)
 
   Удаляет последнюю ошибку.
 
   **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293):**
 
   ```lm2
-  fs\spiffs\SPIFFS_clearerr(input_fs)
+  fs.spiffs\SPIFFS_clearerr(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-179)
@@ -6122,14 +6122,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262)
+- [`fs.SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262)
 
   Возвращает последнюю ошибку последней операции с файлом.
 
   **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262):**
 
   ```lm2
-  fs\spiffs\SPIFFS_errno(input_fs)
+  fs.spiffs\SPIFFS_errno(input_fs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-175)
@@ -6142,14 +6142,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075)
+- [`fs.SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075)
 
   Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
 
   **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
+  fs.spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
   ```
 
   <details>
@@ -6175,7 +6175,7 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206)
+- [`fs.SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206)
 
   Служебная function для количества byte данных файла, которые могут быть сопоставлены при сопоставлении файла с buffer, имеющим заданное количество записей spiffs_page_ix. См. function SPIFFS_ix_map и SPIFFS_bytes_to_ix_map_entries.
 
@@ -6184,7 +6184,7 @@ ReadShortFile:
   **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
+  fs.spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1422)
@@ -6197,14 +6197,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141)
+- [`fs.SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141)
 
   Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
   **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
+  fs.spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1353)
@@ -6217,14 +6217,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985)
+- [`fs.SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985)
 
   Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
   **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
+  fs.spiffs\SPIFFS_ix_unmap(input_fs input_fh)
   ```
 
   **Реализация C:** [spiffs_hydrogen.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1330)
@@ -6237,14 +6237,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415)
+- [`fs.ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415)
 
   Выделить блок memory
 
   **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415):**
 
   ```lm2
-  fs\fatfs\ff_memalloc(input_msize)
+  fs.fatfs\ff_memalloc(input_msize)
   ```
 
   **Реализация C:** [ffsystem.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-17)
@@ -6257,14 +6257,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818)
+- [`fs.ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818)
 
   Свободный блок memory
 
   **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818):**
 
   ```lm2
-  fs\fatfs\ff_memfree(input_mblock)
+  fs.fatfs\ff_memfree(input_mblock)
   ```
 
   **Реализация C:** [ffsystem.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-25)
@@ -6277,14 +6277,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437)
+- [`fs.ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437)
 
   Создать object синхронизации
 
   **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437):**
 
   ```lm2
-  fs\fatfs\ff_mutex_create(input_vol)
+  fs.fatfs\ff_mutex_create(input_vol)
   ```
 
   **Реализация C:** [ffsystem.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-79)
@@ -6297,14 +6297,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452)
+- [`fs.ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452)
 
   Удаление object синхронизации
 
   **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452):**
 
   ```lm2
-  fs\fatfs\ff_mutex_delete(input_vol)
+  fs.fatfs\ff_mutex_delete(input_vol)
   ```
 
   **Реализация C:** [ffsystem.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-120)
@@ -6317,14 +6317,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458)
+- [`fs.ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458)
 
   Разблокировать object синхронизации
 
   **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458):**
 
   ```lm2
-  fs\fatfs\ff_mutex_give(input_vol)
+  fs.fatfs\ff_mutex_give(input_vol)
   ```
 
   **Реализация C:** [ffsystem.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-185)
@@ -6337,14 +6337,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443)
+- [`fs.ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443)
 
   Заблокировать object синхронизации
 
   **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443):**
 
   ```lm2
-  fs\fatfs\ff_mutex_take(input_vol)
+  fs.fatfs\ff_mutex_take(input_vol)
   ```
 
   **Реализация C:** [ffsystem.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-152)
@@ -6357,14 +6357,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512)
+- [`fs.ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512)
 
   function поддержки LFN (определены в ffunicode.c)
 
   **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512):**
 
   ```lm2
-  fs\fatfs\ff_oem2uni(input_oem input_cp)
+  fs.fatfs\ff_oem2uni(input_oem input_cp)
   ```
 
   **Реализация C:** [ffunicode.c:10758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10758)
@@ -6377,14 +6377,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486)
+- [`fs.ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486)
 
   Преобразование кода Unicode в OEM
 
   **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486):**
 
   ```lm2
-  fs\fatfs\ff_uni2oem(input_uni input_cp)
+  fs.fatfs\ff_uni2oem(input_uni input_cp)
   ```
 
   **Реализация C:** [ffunicode.c:10735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10735)
@@ -6397,14 +6397,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404)
+- [`fs.ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404)
 
   Преобразование верхнего регистра Юникода
 
   **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404):**
 
   ```lm2
-  fs\fatfs\ff_wtoupper(input_uni)
+  fs.fatfs\ff_wtoupper(input_uni)
   ```
 
   **Реализация C:** [ffunicode.c:10780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10780)
@@ -6417,14 +6417,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004)
+- [`fs.lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004)
 
   Выровнять по ближайшему размеру, кратному размеру
 
   **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004):**
 
   ```lm2
-  fs\littlefs\lfs_aligndown(input_a input_alignment)
+  fs.littlefs\lfs_aligndown(input_a input_alignment)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
@@ -6437,12 +6437,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010)
+- [`fs.lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010)
 
   **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010):**
 
   ```lm2
-  fs\littlefs\lfs_alignup(input_a input_alignment)
+  fs.littlefs\lfs_alignup(input_a input_alignment)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
@@ -6455,14 +6455,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894)
+- [`fs.lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894)
 
   Программная реализация CRC с небольшой справочной таблицей
 
   **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894):**
 
   ```lm2
-  fs\littlefs\lfs_crc(input_crc input_buffer input_size)
+  fs.littlefs\lfs_crc(input_crc input_buffer input_size)
   ```
 
   **Реализация C:** [lfs_util.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-17)
@@ -6477,14 +6477,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959)
+- [`fs.lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959)
 
   Подсчитайте количество конечных двоичных нулей в lfs_ctz(0) , может быть неопределенным.
 
   **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959):**
 
   ```lm2
-  fs\littlefs\lfs_ctz(input_a)
+  fs.littlefs\lfs_ctz(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6497,14 +6497,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904)
+- [`fs.lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904)
 
   Освободить memory, используется только в том случае, если buffer не предоставлены Littlefs.
 
   **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904):**
 
   ```lm2
-  fs\littlefs\lfs_free(input_p)
+  fs.littlefs\lfs_free(input_p)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [LMX adapter: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
@@ -6517,14 +6517,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965)
+- [`fs.lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
   **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965):**
 
   ```lm2
-  fs\littlefs\lfs_frombe32(input_a)
+  fs.littlefs\lfs_frombe32(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6537,14 +6537,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971)
+- [`fs.lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
   **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
 
   ```lm2
-  fs\littlefs\lfs_fromle32(input_a)
+  fs.littlefs\lfs_fromle32(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6557,14 +6557,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948)
+- [`fs.lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948)
 
   Выделить memory, используется только в том случае, если для Littlefs не предоставлены buffer.
 
   **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
 
   ```lm2
-  fs\littlefs\lfs_malloc(input_size)
+  fs.littlefs\lfs_malloc(input_size)
   ```
 
   <details>
@@ -6584,14 +6584,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022)
+- [`fs.lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022)
 
   Встроенные function могут быть заменены более эффективными реализациями, специфичными для конкретной цепочки инструментов. LFS_NO_INTRINSICS возвращается к более дорогой базовой реализации C для целей отладки.
 
   **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022):**
 
   ```lm2
-  fs\littlefs\lfs_max(input_a input_b)
+  fs.littlefs\lfs_max(input_a input_b)
   ```
 
   <details>
@@ -6611,12 +6611,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028)
+- [`fs.lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028)
 
   **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028):**
 
   ```lm2
-  fs\littlefs\lfs_min(input_a input_b)
+  fs.littlefs\lfs_min(input_a input_b)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
@@ -6629,14 +6629,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977)
+- [`fs.lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977)
 
   Найдите наименьшую степень 2, большую или равную
 
   **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977):**
 
   ```lm2
-  fs\littlefs\lfs_npw2(input_a)
+  fs.littlefs\lfs_npw2(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6649,14 +6649,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983)
+- [`fs.lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983)
 
   Посчитайте количество двоичных единиц в
 
   **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983):**
 
   ```lm2
-  fs\littlefs\lfs_popc(input_a)
+  fs.littlefs\lfs_popc(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6669,14 +6669,14 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039)
+- [`fs.lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039)
 
   Найдите сравнение последовательностей a и b, это расстояние между a и b, игнорируя переполнение.
 
   **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039):**
 
   ```lm2
-  fs\littlefs\lfs_scmp(input_a input_b)
+  fs.littlefs\lfs_scmp(input_a input_b)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [LMX adapter: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
@@ -6689,12 +6689,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988)
+- [`fs.lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988)
 
   **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988):**
 
   ```lm2
-  fs\littlefs\lfs_tobe32(input_a)
+  fs.littlefs\lfs_tobe32(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6707,12 +6707,12 @@ ReadShortFile:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993)
+- [`fs.lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993)
 
   **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993):**
 
   ```lm2
-  fs\littlefs\lfs_tole32(input_a)
+  fs.littlefs\lfs_tole32(input_a)
   ```
 
   **Реализация в заголовке:** [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
@@ -6737,7 +6737,7 @@ CrcState:
     run:
         initial :uint32_t 0xFFFFFFFF
         count :size_t 9
-        return: fs\littlefs\lfs_crc(initial bytes count)
+        return: fs.littlefs\lfs_crc(initial bytes count)
 ```
 
 Состояние расчёта равно 873187033. Функция оставляет его без завершающей инверсии, поэтому можно продолжить вычисление на следующей порции.

@@ -36,8 +36,8 @@ C99Help_genann_genann:
     ---
     Fixture:
         entry :[]char "capi_44616543c9845426"
-        adapter :[]char "ml\\genann_act_linear"
-        call :[]char "ml\\genann_act_linear"
+        adapter :[]char "ml.genann_act_linear"
+        call :[]char "ml.genann_act_linear"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ann"
@@ -49,11 +49,11 @@ C99Help_genann_genann:
     ---
     Examples:
         usage:
-            const: ann :@ml\genann\genann
+            const: ann :@ml.genann\genann
             a :double
             return: double
             run:
-                return: ml\genann_act_linear(ann a)
+                return: ml.genann_act_linear(ann a)
     ---
     Tests:
         file :[]char "genann_genann.help.lm2"
@@ -63,11 +63,11 @@ C99Help_genann_genann:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "The linear activation preserves 3.25 exactly."
         behavior:
-            const: ann :@ml\genann\genann
+            const: ann :@ml.genann\genann
             a :double
             return: int
             check:
-                const: input00_00 :@ml\genann\genann ann
+                const: input00_00 :@ml.genann\genann ann
                 double:
                     input00_01 := a
                     actual00 := C99Help_genann_genann\Examples\usage\run(input00_00 input00_01)

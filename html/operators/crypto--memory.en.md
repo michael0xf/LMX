@@ -33,7 +33,7 @@ Functions take an input length or define one in their contract; comparisons conc
 | `alloc_count`, `free_count`, `cur_blocks`, `max_blocks`, `cur_used`, `max_used` | Output statistics: allocation/free and block counts, current/peak used bytes. |
 | `verify`, `verbose` | `verify` selects allocator verification mode; `verbose` enables self-test result output. |
 
-- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142)
+- [`crypto.crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142)
 
   Timing attacks safe buffers comparison, where the executing time does not depend on the bytes compared but solely on the number of bytes.
 
@@ -42,7 +42,7 @@ Functions take an input length or define one in their contract; comparisons conc
   **Call shape [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142):**
 
   ```lm2
-  crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
+  crypto.apr_util\crypto_equals(input_buf1 input_buf2 input_size)
   ```
 
   **C implementation:** [apr_crypto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-219)
@@ -55,12 +55,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615)
+- [`crypto.crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615)
 
   **Call shape [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615):**
 
   ```lm2
-  crypto\monocypher\crypto_verify16(input_a input_b)
+  crypto.monocypher\crypto_verify16(input_a input_b)
   ```
 
   **C implementation:** [monocypher.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-160)
@@ -73,12 +73,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626)
+- [`crypto.crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626)
 
   **Call shape [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626):**
 
   ```lm2
-  crypto\monocypher\crypto_verify32(input_a input_b)
+  crypto.monocypher\crypto_verify32(input_a input_b)
   ```
 
   **C implementation:** [monocypher.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-161)
@@ -91,12 +91,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637)
+- [`crypto.crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637)
 
   **Call shape [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637):**
 
   ```lm2
-  crypto\monocypher\crypto_verify64(input_a input_b)
+  crypto.monocypher\crypto_verify64(input_a input_b)
   ```
 
   **C implementation:** [monocypher.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-162)
@@ -109,12 +109,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182)
+- [`crypto.crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182)
 
   **Call shape [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16(input_x input_y)
+  crypto.libsodium\crypto_verify_16(input_x input_y)
   ```
 
   **C implementation:** [verify.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-88)
@@ -127,12 +127,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
+- [`crypto.crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
 
   **Call shape [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16_bytes()
+  crypto.libsodium\crypto_verify_16_bytes()
   ```
 
   **C implementation:** [verify.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-10)
@@ -145,12 +145,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188)
+- [`crypto.crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188)
 
   **Call shape [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32(input_x input_y)
+  crypto.libsodium\crypto_verify_32(input_x input_y)
   ```
 
   **C implementation:** [verify.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-94)
@@ -163,12 +163,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
+- [`crypto.crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
 
   **Call shape [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32_bytes()
+  crypto.libsodium\crypto_verify_32_bytes()
   ```
 
   **C implementation:** [verify.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-16)
@@ -181,12 +181,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194)
+- [`crypto.crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194)
 
   **Call shape [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64(input_x input_y)
+  crypto.libsodium\crypto_verify_64(input_x input_y)
   ```
 
   **C implementation:** [verify.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-100)
@@ -199,12 +199,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
+- [`crypto.crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
 
   **Call shape [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64_bytes()
+  crypto.libsodium\crypto_verify_64_bytes()
   ```
 
   **C implementation:** [verify.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=en#line-22)
@@ -217,12 +217,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697)
+- [`crypto.crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697)
 
   **Call shape [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697):**
 
   ```lm2
-  crypto\monocypher\crypto_wipe(input_secret input_size)
+  crypto.monocypher\crypto_wipe(input_secret input_size)
   ```
 
   **C implementation:** [monocypher.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-164)
@@ -235,14 +235,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772)
+- [`crypto.mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772)
 
   For size_t
 
   **Call shape [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_calloc(input_n input_size)
+  crypto.mbedtls\mbedtls_calloc(input_n input_size)
   ```
 
   **C implementation:** [platform.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-47)
@@ -255,7 +255,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757)
+- [`crypto.mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757)
 
   Constant-time buffer comparison without branches.
 
@@ -265,7 +265,7 @@ Functions take an input length or define one in their contract; comparisons conc
   **Call shape [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
+  crypto.mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
   <details>
@@ -292,14 +292,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738)
+- [`crypto.mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738)
 
   Get the number of alloc/free so far.
 
   **Call shape [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
   ```
 
   **C implementation:** [memory_buffer_alloc.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-515)
@@ -312,14 +312,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
+- [`crypto.mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
 
   Get the current heap usage
 
   **Call shape [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
   ```
 
   **C implementation:** [memory_buffer_alloc.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-533)
@@ -332,14 +332,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568)
+- [`crypto.mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568)
 
   Initialize use of stack-based memory allocator. The stack-based allocator does memory management inside the presented buffer and does not call calloc() and free(). It sets the global mbedtls_calloc() and mbedtls_free() pointers to its own functions. (Provided mbedtls_calloc() and mbedtls_free() are thread-safe if MBEDTLS_THREADING_C is defined)
 
   **Call shape [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
 
   <details>
@@ -360,14 +360,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760)
+- [`crypto.mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760)
 
   Get the peak heap usage so far
 
   **Call shape [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
   ```
 
   **C implementation:** [memory_buffer_alloc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-521)
@@ -380,14 +380,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954)
+- [`crypto.mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954)
 
   Reset peak statistics
 
   **Call shape [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_max_reset()
   ```
 
   **C implementation:** [memory_buffer_alloc.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-527)
@@ -400,7 +400,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148)
+- [`crypto.mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148)
 
   Checkup routine
 
@@ -409,7 +409,7 @@ Functions take an input length or define one in their contract; comparisons conc
   **Call shape [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
   ```
 
   <a id="worked-capi_d2a1a37b5c874c7e"></a>
@@ -420,7 +420,7 @@ Functions take an input length or define one in their contract; comparisons conc
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
       passed := status = 0
   ```
 
@@ -436,14 +436,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962)
+- [`crypto.mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962)
 
   Print out the status of the allocated memory (primarily for use after a program should have de-allocated all memory) Prints out a list of 'still allocated' blocks and their stack trace if MBEDTLS_MEMORY_BACKTRACE is defined.
 
   **Call shape [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_status()
   ```
 
   **C implementation:** [memory_buffer_alloc.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-496)
@@ -456,7 +456,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768)
+- [`crypto.mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768)
 
   Verifies that all headers in the memory buffer are correct and contain sane values. Helps debug buffer-overflow errors.
 
@@ -465,7 +465,7 @@ Functions take an input length or define one in their contract; comparisons conc
   **Call shape [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_verify()
   ```
 
   <details>
@@ -488,14 +488,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261)
+- [`crypto.mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261)
 
   Determine when the allocator should automatically verify the state of the entire chain of headers / meta-data. (Default: MBEDTLS_MEMORY_VERIFY_NONE)
 
   **Call shape [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
+  crypto.mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
   ```
 
   **C implementation:** [memory_buffer_alloc.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-485)
@@ -508,7 +508,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940)
+- [`crypto.mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940)
 
   Securely zeroize a buffer
 
@@ -535,7 +535,7 @@ Functions take an input length or define one in their contract; comparisons conc
   **Call shape [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
+  crypto.mbedtls\mbedtls_platform_zeroize(input_buf input_len)
   ```
 
   <details>
@@ -568,12 +568,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3681)
+- [`crypto.add`](../../docs/core_catalog/bindings/crypto.lm2#L3681)
 
   **Call shape [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L3681):**
 
   ```lm2
-  crypto\libsodium\add(input_a input_b input_len)
+  crypto.libsodium\add(input_a input_b input_len)
   ```
 
   **C implementation:** [utils.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-324)
@@ -586,14 +586,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432)
+- [`crypto.compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432)
 
   sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
 
   **Call shape [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432):**
 
   ```lm2
-  crypto\libsodium\compare(input_b1_ input_b2_ input_len)
+  crypto.libsodium\compare(input_b1_ input_b2_ input_len)
   ```
 
   **C implementation:** [utils.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-229)
@@ -606,12 +606,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490)
+- [`crypto.increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490)
 
   **Call shape [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490):**
 
   ```lm2
-  crypto\libsodium\increment(input_n input_nlen)
+  crypto.libsodium\increment(input_n input_nlen)
   ```
 
   **C implementation:** [utils.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-277)
@@ -624,12 +624,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416)
+- [`crypto.is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416)
 
   **Call shape [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416):**
 
   ```lm2
-  crypto\libsodium\is_zero(input_n input_nlen)
+  crypto.libsodium\is_zero(input_n input_nlen)
   ```
 
   **C implementation:** [utils.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-260)
@@ -642,14 +642,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560)
+- [`crypto.memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560)
 
   WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
 
   **Call shape [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560):**
 
   ```lm2
-  crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
+  crypto.libsodium\memcmp(input_b1_ input_b2_ input_len)
   ```
 
   **C implementation:** [utils.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-184)
@@ -662,12 +662,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479)
+- [`crypto.pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479)
 
   **Call shape [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479):**
 
   ```lm2
-  crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
+  crypto.libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
   ```
 
   **C implementation:** [utils.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-752)
@@ -680,12 +680,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688)
+- [`crypto.sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688)
 
   **Call shape [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688):**
 
   ```lm2
-  crypto\libsodium\sub(input_a input_b input_len)
+  crypto.libsodium\sub(input_a input_b input_len)
   ```
 
   **C implementation:** [utils.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-373)
@@ -698,12 +698,12 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463)
+- [`crypto.unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463)
 
   **Call shape [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463):**
 
   ```lm2
-  crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
+  crypto.libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
   ```
 
   **C implementation:** [utils.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-795)
@@ -727,7 +727,7 @@ SameBlock:
     const: second :@[]uint8_t
     return: int
     run:
-        status :int crypto\monocypher\crypto_verify16(first second)
+        status :int crypto.monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -748,14 +748,14 @@ Clearing removes a value from the specified buffer before reuse or release.
 
 `buffer`/`pnt` is the span to clear, and `size`/`len` is its byte length. Sodium_stackzero takes only the number of stack bytes to clear.
 
-- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155)
+- [`crypto.crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155)
 
   Always zero out the buffer provided, without being optimized out by the compiler.
 
   **Call shape [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155):**
 
   ```lm2
-  crypto\apr_util\crypto_memzero(input_buffer input_size)
+  crypto.apr_util\crypto_memzero(input_buffer input_size)
   ```
 
   **C implementation:** [apr_crypto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-155)
@@ -768,14 +768,14 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
+- [`crypto.memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
 
   LCOV_EXCL_STOP
 
   **Call shape [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236):**
 
   ```lm2
-  crypto\libsodium\memzero(input_pnt input_len)
+  crypto.libsodium\memzero(input_pnt input_len)
   ```
 
   <a id="worked-capi_389c19e5a11ae6ca"></a>
@@ -785,7 +785,7 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   ```lm2
   if: hasItem
-      crypto\libsodium\memzero(pnt len)
+      crypto.libsodium\memzero(pnt len)
       calls += 1
   ```
 
@@ -801,12 +801,12 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147)
+- [`crypto.stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147)
 
   **Call shape [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147):**
 
   ```lm2
-  crypto\libsodium\stackzero(input_len)
+  crypto.libsodium\stackzero(input_len)
   ```
 
   **C implementation:** [utils.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-157)
@@ -829,12 +829,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 | `size`, `count` | `malloc` takes bytes; `allocarray` takes `count` elements of `size` bytes each. |
 | `calloc_func`, `free_func` | Paired zero-initializing allocation and release functions for Mbed TLS. |
 
-- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056)
+- [`crypto.mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056)
 
   **Call shape [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_free(input_ptr)
+  crypto.mbedtls\mbedtls_free(input_ptr)
   ```
 
   **C implementation:** [platform.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-52)
@@ -847,14 +847,14 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
+- [`crypto.mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
 
   Free the mutex for thread-safety and clear remaining memory
 
   **Call shape [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_free()
   ```
 
   **C implementation:** [memory_buffer_alloc.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-602)
@@ -867,7 +867,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041)
+- [`crypto.mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041)
 
   This function dynamically sets the memory-management functions used by the library, during runtime.
 
@@ -876,7 +876,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
   **Call shape [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
+  crypto.mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
   ```
 
   <a id="worked-capi_249e120be9073bff"></a>
@@ -886,7 +886,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+      observed := crypto.mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
       matches := observed = expected
   ```
 
@@ -902,7 +902,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968)
+- [`crypto.mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968)
 
   Library deinitialization.
 
@@ -928,7 +928,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
   **Call shape [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_crypto_free()
+  crypto.mbedtls\mbedtls_psa_crypto_free()
   ```
 
   <details>
@@ -953,14 +953,14 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974)
+- [`crypto.mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974)
 
   Free global mutexes.
 
   **Call shape [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_threading_free_alt()
+  crypto.mbedtls\mbedtls_threading_free_alt()
   ```
 
   <details>
@@ -980,12 +980,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352)
+- [`crypto.allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352)
 
   **Call shape [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352):**
 
   ```lm2
-  crypto\libsodium\allocarray(input_count input_size)
+  crypto.libsodium\allocarray(input_count input_size)
   ```
 
   **C implementation:** [utils.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-660)
@@ -998,12 +998,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L8129)
+- [`crypto.free`](../../docs/core_catalog/bindings/crypto.lm2#L8129)
 
   **Call shape [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L8129):**
 
   ```lm2
-  crypto\libsodium\free(input_ptr)
+  crypto.libsodium\free(input_ptr)
   ```
 
   **C implementation — source variants:** [utils.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-671) · [utils.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-677)
@@ -1016,14 +1016,14 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157)
+- [`crypto.malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157)
 
   WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
 
   **Call shape [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157):**
 
   ```lm2
-  crypto\libsodium\malloc(input_size)
+  crypto.libsodium\malloc(input_size)
   ```
 
   <details>
@@ -1071,12 +1071,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219)
+- [`crypto.mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219)
 
   **Call shape [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219):**
 
   ```lm2
-  crypto\libsodium\mlock(input_addr input_len)
+  crypto.libsodium\mlock(input_addr input_len)
   ```
 
   **C implementation:** [utils.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-440)
@@ -1089,12 +1089,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
+- [`crypto.mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
   **Call shape [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111):**
 
   ```lm2
-  crypto\libsodium\mprotect_noaccess(input_ptr)
+  crypto.libsodium\mprotect_noaccess(input_ptr)
   ```
 
   **C implementation:** [utils.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-734)
@@ -1107,12 +1107,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
+- [`crypto.mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
   **Call shape [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116):**
 
   ```lm2
-  crypto\libsodium\mprotect_readonly(input_ptr)
+  crypto.libsodium\mprotect_readonly(input_ptr)
   ```
 
   **C implementation:** [utils.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-740)
@@ -1125,12 +1125,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
+- [`crypto.mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
   **Call shape [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121):**
 
   ```lm2
-  crypto\libsodium\mprotect_readwrite(input_ptr)
+  crypto.libsodium\mprotect_readwrite(input_ptr)
   ```
 
   **C implementation:** [utils.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-746)
@@ -1143,12 +1143,12 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225)
+- [`crypto.munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225)
 
   **Call shape [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225):**
 
   ```lm2
-  crypto\libsodium\munlock(input_addr input_len)
+  crypto.libsodium\munlock(input_addr input_len)
   ```
 
   **C implementation:** [utils.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-456)

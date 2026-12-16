@@ -101,12 +101,10 @@ Shape — размеры и порядок dimensions. Шесть чисел м�
 file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.
 
 ```lmx
-document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+document.netcdf\netcdf\nc_inq_varid(file_id name variable_out)
 ```
 
 При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.
-
-Пример и операции: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70887).
 
 <a id="reading-figure-4"></a>
 
@@ -121,12 +119,10 @@ document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
 Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.
 
 ```lmx
-document\netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+document.netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
 ```
 
 Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values.
-
-Пример и операции: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74020).
 
 <a id="reading-figure-5"></a>
 
@@ -145,12 +141,10 @@ Metadata описывает units, axes, время измерения, type и 
 Все reads закончены; file_id больше не понадобится.
 
 ```lmx
-document\netcdf\netcdf\nc_close(file_id)
+document.netcdf\netcdf\nc_close(file_id)
 ```
 
 После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.
-
-Пример и операции: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69762).
 
 <a id="reading-figure-6"></a>
 

@@ -1,8 +1,6 @@
 <details>
-<summary>Связанные материалы (16)</summary>
+<summary>Связанные материалы (14)</summary>
 
-- [LMX adapter: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26058)
-- [LMX adapter: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26100)
 - [Исходник C: monocypher-ed25519.h:106 (monocypher: crypto\_sha512\_hkdf\_expand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106)
 - [Исходник C: monocypher-ed25519.h:109 (monocypher: crypto\_sha512\_hkdf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109)
 - [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array)
@@ -100,12 +98,10 @@ Uniform distribution даёт одинаковую вероятность каж
 После успешной sodium initialization key — writable native buffer на 32 bytes.
 
 ```lmx
-random\libsodium\randombytes_buf(key 32)
+random.libsodium\randombytes_buf(key 32)
 ```
 
 Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.
-
-Пример и операции: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-496).
 
 <a id="reading-figure-4"></a>
 
@@ -120,12 +116,11 @@ Binary key хранится с явной длиной и может содер�
 Нужен равновероятный index для array из шести элементов.
 
 ```lmx
-random\libsodium\randombytes_uniform(6)
+index :uint32_t random.libsodium\randombytes_uniform(6)
+face :uint32_t (index + 1)
 ```
 
-Возможны 0, 1, 2, 3, 4, 5; граница 6 исключена. Для привычной игральной кости application затем прибавляет 1.
-
-Пример и операции: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-473).
+index принимает 0, 1, 2, 3, 4 или 5; 6 исключено. Прибавление единицы даёт face от 1 до 6 для обычного игрального кубика.
 
 <a id="reading-figure-5"></a>
 
@@ -144,12 +139,10 @@ HKDF получает keys из уже достаточно сильного key
 key — тот же writable buffer на 32 bytes; эта copy больше не нужна.
 
 ```lmx
-crypto\libsodium\memzero(key 32)
+crypto.libsodium\memzero(key 32)
 ```
 
 Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.
-
-Пример и операции: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6236).
 
 <a id="reading-figure-6"></a>
 
@@ -290,10 +283,8 @@ crypto\libsodium\memzero(key 32)
 3. libsodium — Generating random data — перевод [randombytes\_uniform() возвращает непредсказуемое значение от 0 до upper\_bound…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
 <details>
-<summary>Связанные материалы (16)</summary>
+<summary>Связанные материалы (14)</summary>
 
-- [LMX adapter: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26058)
-- [LMX adapter: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26100)
 - [Исходник C: monocypher-ed25519.h:106 (monocypher: crypto\_sha512\_hkdf\_expand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106)
 - [Исходник C: monocypher-ed25519.h:109 (monocypher: crypto\_sha512\_hkdf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109)
 - [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array)

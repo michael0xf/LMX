@@ -6,7 +6,7 @@ Nodes, attributes and tree structure — the Apache APR-util and libxml2 librari
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xml`.
+Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `ns`, `value`, `len`, `parent`, `target`, `prefix` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `recursive` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072)
+- [`document.xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072)
 
   Copy a document. If recursive, the content tree will be copied too as well as DTD, namespaces and entities.
 
@@ -36,7 +36,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
+  document.xml\libxml2\xmlCopyDoc(input_doc input_recursive)
   ```
 
   **C implementation:** [tree.c:4318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4318)
@@ -49,7 +49,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402)
+- [`document.xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402)
 
   Copy a namespace.
 
@@ -59,7 +59,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespace(input_cur)
+  document.xml\libxml2\xmlCopyNamespace(input_cur)
   ```
 
   **C implementation:** [tree.c:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3616)
@@ -72,7 +72,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409)
+- [`document.xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409)
 
   Copy a namespace list.
 
@@ -82,7 +82,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespaceList(input_cur)
+  document.xml\libxml2\xmlCopyNamespaceList(input_cur)
   ```
 
   **C implementation:** [tree.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3638)
@@ -95,7 +95,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565)
+- [`document.xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565)
 
   Copy a node.
 
@@ -104,7 +104,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNode(input_node input_recursive)
+  document.xml\libxml2\xmlCopyNode(input_node input_recursive)
   ```
 
   <details>
@@ -132,7 +132,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281)
+- [`document.xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281)
 
   Copy a node list and all children.
 
@@ -142,7 +142,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNodeList(input_node)
+  document.xml\libxml2\xmlCopyNodeList(input_node)
   ```
 
   <details>
@@ -162,7 +162,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763)
+- [`document.xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763)
 
   Create a copy of the attribute. This function sets the parent pointer of the copy to `target` but doesn't set the attribute on the target element. Users should consider to set the attribute by calling #xmlAddChild afterwards or reset the parent pointer to NULL.
 
@@ -172,7 +172,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyProp(input_target input_cur)
+  document.xml\libxml2\xmlCopyProp(input_target input_cur)
   ```
 
   **C implementation:** [tree.c:3792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3792)
@@ -185,7 +185,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772)
+- [`document.xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772)
 
   Create a copy of an attribute list. This function sets the parent pointers of the copied attributes to `target` but doesn't set the attributes on the target element.
 
@@ -195,7 +195,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyPropList(input_target input_cur)
+  document.xml\libxml2\xmlCopyPropList(input_target input_cur)
   ```
 
   **C implementation:** [tree.c:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3807)
@@ -208,14 +208,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846)
+- [`document.xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846)
 
   Free a document including all children and associated DTDs.
 
   **Call shape [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDoc(input_cur)
+  document.xml\libxml2\xmlFreeDoc(input_cur)
   ```
 
   **C implementation:** [tree.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-923)
@@ -228,14 +228,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245)
+- [`document.xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245)
 
   Free a node including all the children.
 
   **Call shape [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNode(input_cur)
+  document.xml\libxml2\xmlFreeNode(input_cur)
   ```
 
   <details>
@@ -256,14 +256,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251)
+- [`document.xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251)
 
   Free a node list including all children.
 
   **Call shape [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNodeList(input_cur)
+  document.xml\libxml2\xmlFreeNodeList(input_cur)
   ```
 
   **C implementation:** [tree.c:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3328)
@@ -276,14 +276,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418)
+- [`document.xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418)
 
   Free an xmlNs object.
 
   **Call shape [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNs(input_cur)
+  document.xml\libxml2\xmlFreeNs(input_cur)
   ```
 
   **C implementation:** [tree.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-595)
@@ -296,14 +296,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424)
+- [`document.xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424)
 
   Free a list of xmlNs objects.
 
   **Call shape [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNsList(input_cur)
+  document.xml\libxml2\xmlFreeNsList(input_cur)
   ```
 
   **C implementation:** [tree.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-610)
@@ -316,14 +316,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584)
+- [`document.xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584)
 
   Free an attribute including all children.
 
   **Call shape [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeProp(input_cur)
+  document.xml\libxml2\xmlFreeProp(input_cur)
   ```
 
   **C implementation:** [tree.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1684)
@@ -336,14 +336,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590)
+- [`document.xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590)
 
   Free an attribute list including all children.
 
   **Call shape [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePropList(input_cur)
+  document.xml\libxml2\xmlFreePropList(input_cur)
   ```
 
   **C implementation:** [tree.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1668)
@@ -356,7 +356,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230)
+- [`document.xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230)
 
   Create a CDATA section node.
 
@@ -366,7 +366,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
+  document.xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
   ```
 
   **C implementation:** [tree.c:2380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2380)
@@ -379,7 +379,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214)
+- [`document.xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214)
 
   Create an empty entity reference node.
 
@@ -389,7 +389,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCharRef(input_doc input_name)
+  document.xml\libxml2\xmlNewCharRef(input_doc input_name)
   ```
 
   <details>
@@ -414,7 +414,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906)
+- [`document.xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906)
 
   Create a new child element and append it to a parent element.
 
@@ -424,7 +424,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906):**
 
   ```lm2
-  document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
+  document.xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
   ```
 
   <details>
@@ -450,7 +450,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999)
+- [`document.xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999)
 
   Use of this function is DISCOURAGED in favor of #xmlNewDocComment.
 
@@ -460,7 +460,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999):**
 
   ```lm2
-  document\xml\libxml2\xmlNewComment(input_content)
+  document.xml\libxml2\xmlNewComment(input_content)
   ```
 
   <details>
@@ -480,7 +480,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419)
+- [`document.xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419)
 
   Creates a new XML document. If version is NULL, `"1.0"` is used.
 
@@ -489,7 +489,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDoc(input_version)
+  document.xml\libxml2\xmlNewDoc(input_version)
   ```
 
   **C implementation:** [tree.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-880)
@@ -502,7 +502,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153)
+- [`document.xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153)
 
   Create a comment node.
 
@@ -512,7 +512,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocComment(input_doc input_content)
+  document.xml\libxml2\xmlNewDocComment(input_doc input_content)
   ```
 
   **C implementation:** [tree.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2415)
@@ -525,7 +525,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868)
+- [`document.xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868)
 
   Create a document fragment node.
 
@@ -535,7 +535,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocFragment(input_doc)
+  document.xml\libxml2\xmlNewDocFragment(input_doc)
   ```
 
   **C implementation:** [tree.c:2008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2008)
@@ -548,7 +548,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749)
+- [`document.xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749)
 
   Creating new nodes.
 
@@ -558,7 +558,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -592,7 +592,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777)
+- [`document.xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777)
 
   Create an element node.
 
@@ -602,7 +602,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -624,7 +624,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298)
+- [`document.xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298)
 
   Create a processing instruction object.
 
@@ -634,7 +634,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
+  document.xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
   ```
 
   **C implementation:** [tree.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1753)
@@ -647,7 +647,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312)
+- [`document.xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312)
 
   Create an attribute node.
 
@@ -657,7 +657,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
+  document.xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
   ```
 
   <details>
@@ -680,7 +680,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759)
+- [`document.xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759)
 
   Create an element node.
 
@@ -690,7 +690,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -710,7 +710,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763)
+- [`document.xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763)
 
   Create a new text node.
 
@@ -720,7 +720,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocText(input_doc input_content)
+  document.xml\libxml2\xmlNewDocText(input_doc input_content)
   ```
 
   **C implementation:** [tree.c:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2269)
@@ -733,7 +733,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239)
+- [`document.xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239)
 
   Create a new text node.
 
@@ -743,7 +743,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
+  document.xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
   ```
 
   **C implementation:** [tree.c:2324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2324)
@@ -756,7 +756,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948)
+- [`document.xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948)
 
   Create an element node.
 
@@ -766,7 +766,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNode(input_ns input_name)
+  document.xml\libxml2\xmlNewNode(input_ns input_name)
   ```
 
   <details>
@@ -786,7 +786,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962)
+- [`document.xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962)
 
   Create an element node.
 
@@ -796,7 +796,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
+  document.xml\libxml2\xmlNewNodeEatName(input_ns input_name)
   ```
 
   <details>
@@ -820,7 +820,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724)
+- [`document.xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724)
 
   Create a new namespace. For a default namespace, `prefix` should be NULL. The namespace URI in `href` is not checked. You should make sure to pass a valid URI.
 
@@ -830,7 +830,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
+  document.xml\libxml2\xmlNewNs(input_node input_href input_prefix)
   ```
 
   <details>
@@ -853,7 +853,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880)
+- [`document.xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880)
 
   Create an attribute node.
 
@@ -863,7 +863,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -887,7 +887,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934)
+- [`document.xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934)
 
   Create an attribute node.
 
@@ -897,7 +897,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -919,7 +919,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073)
+- [`document.xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073)
 
   Create a processing instruction node.
 
@@ -929,7 +929,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073):**
 
   ```lm2
-  document\xml\libxml2\xmlNewPI(input_name input_content)
+  document.xml\libxml2\xmlNewPI(input_name input_content)
   ```
 
   <details>
@@ -949,7 +949,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738)
+- [`document.xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738)
 
   Create an attribute node.
 
@@ -959,7 +959,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738):**
 
   ```lm2
-  document\xml\libxml2\xmlNewProp(input_node input_name input_value)
+  document.xml\libxml2\xmlNewProp(input_node input_name input_value)
   ```
 
   <details>
@@ -983,7 +983,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800)
+- [`document.xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800)
 
   Create a new entity reference node, linking the result with the entity in `doc` if found.
 
@@ -993,7 +993,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800):**
 
   ```lm2
-  document\xml\libxml2\xmlNewReference(input_doc input_name)
+  document.xml\libxml2\xmlNewReference(input_doc input_name)
   ```
 
   <details>
@@ -1013,7 +1013,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006)
+- [`document.xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006)
 
   Create a text node.
 
@@ -1023,7 +1023,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006):**
 
   ```lm2
-  document\xml\libxml2\xmlNewText(input_content)
+  document.xml\libxml2\xmlNewText(input_content)
   ```
 
   <details>
@@ -1043,7 +1043,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916)
+- [`document.xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916)
 
   Create a new child element and append it to a parent element.
 
@@ -1053,7 +1053,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
+  document.xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
   ```
 
   <details>
@@ -1077,7 +1077,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438)
+- [`document.xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438)
 
   Create a new text node.
 
@@ -1087,7 +1087,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextLen(input_content input_len)
+  document.xml\libxml2\xmlNewTextLen(input_content input_len)
   ```
 
   <a id="worked-capi_9ca2a367d122b4fb"></a>
@@ -1096,7 +1096,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlNewTextLen` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlNewTextLen(content len)
+  address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlNewTextLen(content len)
   hasAddress :int (address != 0)
   ```
 
@@ -1127,7 +1127,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `parent` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `options`, `sourceDoc`, `destDoc`, `destParent`, `tree`, `clonedNode`, `deep`, `old` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338)
+- [`document.xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338)
 
   Unlink `cur` and append it to the children of `parent`.
 
@@ -1137,7 +1137,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChild(input_parent input_cur)
+  document.xml\libxml2\xmlAddChild(input_parent input_cur)
   ```
 
   <a id="worked-capi_e810c89c2d8f8eed"></a>
@@ -1146,7 +1146,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlAddChild` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlAddChild(parent cur)
+  address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlAddChild(parent cur)
   hasAddress :int (address != 0)
   ```
 
@@ -1204,7 +1204,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346)
+- [`document.xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346)
 
   Append a node list to another node.
 
@@ -1213,7 +1213,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChildList(input_parent input_cur)
+  document.xml\libxml2\xmlAddChildList(input_parent input_cur)
   ```
 
   <details>
@@ -1233,7 +1233,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218)
+- [`document.xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218)
 
   Unlinks `cur` and inserts it as next sibling after `prev`.
 
@@ -1243,7 +1243,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddNextSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1269,7 +1269,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227)
+- [`document.xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227)
 
   Unlinks `cur` and inserts it as previous sibling before `next`.
 
@@ -1279,7 +1279,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227):**
 
   ```lm2
-  document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1305,7 +1305,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236)
+- [`document.xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236)
 
   Unlinks `cur` and inserts it as last sibling of `node`.
 
@@ -1315,7 +1315,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236):**
 
   ```lm2
-  document\xml\libxml2\xmlAddSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1343,7 +1343,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951)
+- [`document.xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951)
 
   Fix up namespaces before moving a node.
 
@@ -1355,7 +1355,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
+  document.xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
   ```
 
   <details>
@@ -1387,12 +1387,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928)
+- [`document.xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928)
 
   **Call shape [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
+  document.xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
   ```
 
   **C implementation:** [tree.c:8154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8154)
@@ -1405,12 +1405,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966)
+- [`document.xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966)
 
   **Call shape [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
+  document.xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
   ```
 
   **C implementation:** [tree.c:7609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-7609)
@@ -1423,12 +1423,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903)
+- [`document.xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903)
 
   **Call shape [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
+  document.xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
   ```
 
   **C implementation:** [tree.c:7095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-7095)
@@ -1441,7 +1441,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542)
+- [`document.xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542)
 
   Namespace handling.
 
@@ -1450,7 +1450,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542):**
 
   ```lm2
-  document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
+  document.xml\libxml2\xmlReconciliateNs(input_doc input_tree)
   ```
 
   <details>
@@ -1476,7 +1476,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307)
+- [`document.xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307)
 
   Unlink the old node. If `cur` is provided, it is unlinked and inserted in place of `old`.
 
@@ -1486,7 +1486,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307):**
 
   ```lm2
-  document\xml\libxml2\xmlReplaceNode(input_old input_cur)
+  document.xml\libxml2\xmlReplaceNode(input_old input_cur)
   ```
 
   <details>
@@ -1511,7 +1511,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787)
+- [`document.xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787)
 
   Associate all subtrees in `list` with a new document.
 
@@ -1522,7 +1522,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787):**
 
   ```lm2
-  document\xml\libxml2\xmlSetListDoc(input_list input_doc)
+  document.xml\libxml2\xmlSetListDoc(input_list input_doc)
   ```
 
   <details>
@@ -1542,7 +1542,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801)
+- [`document.xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801)
 
   Associate all nodes in a tree with a new document.
 
@@ -1553,7 +1553,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801):**
 
   ```lm2
-  document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
+  document.xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
   ```
 
   <details>
@@ -1579,14 +1579,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257)
+- [`document.xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257)
 
   Unlink a node from its tree.
 
   **Call shape [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257):**
 
   ```lm2
-  document\xml\libxml2\xmlUnlinkNode(input_cur)
+  document.xml\libxml2\xmlUnlinkNode(input_cur)
   ```
 
   <details>
@@ -1615,12 +1615,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `len`, `ns`, `nameSpace`, `value`, `prefix`, `href` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `buf`, `buffer`, `data`, `string`, `l` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544)
+- [`document.xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544)
 
   **Call shape [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544):**
 
   ```lm2
-  document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
+  document.xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
   ```
 
   **C implementation:** [xmlsave.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2159)
@@ -1633,7 +1633,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918)
+- [`document.xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918)
 
   A few public routines for xmlBuf. As those are expected to be used mostly internally the bulk of the routines are internal in buf.h
 
@@ -1642,7 +1642,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918):**
 
   ```lm2
-  document\xml\libxml2\xmlBufContent(input_buf)
+  document.xml\libxml2\xmlBufContent(input_buf)
   ```
 
   <details>
@@ -1662,7 +1662,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331)
+- [`document.xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331)
 
   Append the string value of a node to `buf`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
@@ -1671,7 +1671,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331):**
 
   ```lm2
-  document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
+  document.xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
   ```
 
   <details>
@@ -1691,7 +1691,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941)
+- [`document.xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941)
 
   Get pointer into buffer content.
 
@@ -1700,7 +1700,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferContent(input_buf)
+  document.xml\libxml2\xmlBufferContent(input_buf)
   ```
 
   **C implementation:** [buf.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-938)
@@ -1713,12 +1713,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686)
+- [`document.xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686)
 
   **Call shape [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
+  document.xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
   ```
 
   **C implementation:** [buf.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-780)
@@ -1731,7 +1731,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639)
+- [`document.xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639)
 
   Build a QName from prefix and local name.
 
@@ -1741,7 +1741,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
+  document.xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
   ```
 
   <details>
@@ -1763,7 +1763,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429)
+- [`document.xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429)
 
   Get the buffer allocation scheme.
 
@@ -1772,7 +1772,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429):**
 
   ```lm2
-  document\xml\libxml2\xmlGetBufferAllocationScheme()
+  document.xml\libxml2\xmlGetBufferAllocationScheme()
   ```
 
   <details>
@@ -1792,7 +1792,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964)
+- [`document.xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964)
 
   Look up the value of an element's attribute.
 
@@ -1802,7 +1802,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
+  document.xml\libxml2\xmlGetNoNsProp(input_node input_name)
   ```
 
   <details>
@@ -1832,7 +1832,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525)
+- [`document.xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525)
 
   Build a structure based Path for the given node
 
@@ -1842,7 +1842,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNodePath(input_node)
+  document.xml\libxml2\xmlGetNodePath(input_node)
   ```
 
   **C implementation:** [tree.c:4458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4458)
@@ -1855,7 +1855,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859)
+- [`document.xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859)
 
   Find all in-scope namespaces of a node.
 
@@ -1866,7 +1866,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsList(input_doc input_node)
+  document.xml\libxml2\xmlGetNsList(input_doc input_node)
   ```
 
   <details>
@@ -1886,12 +1886,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889)
+- [`document.xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889)
 
   **Call shape [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
+  document.xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
   ```
 
   **C implementation:** [tree.c:5516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5516)
@@ -1904,7 +1904,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002)
+- [`document.xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002)
 
   Look up the value of an element's attribute.
 
@@ -1914,7 +1914,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
+  document.xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
   ```
 
   <details>
@@ -1944,7 +1944,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972)
+- [`document.xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972)
 
   Look up the value of an element's attribute.
 
@@ -1954,7 +1954,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972):**
 
   ```lm2
-  document\xml\libxml2\xmlGetProp(input_node input_name)
+  document.xml\libxml2\xmlGetProp(input_node input_name)
   ```
 
   <details>
@@ -1984,7 +1984,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988)
+- [`document.xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988)
 
   Search for an attribute of an element.
 
@@ -1995,7 +1995,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988):**
 
   ```lm2
-  document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
+  document.xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
   ```
 
   <details>
@@ -2019,7 +2019,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951)
+- [`document.xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951)
 
   Search for an attribute of an element.
 
@@ -2030,7 +2030,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951):**
 
   ```lm2
-  document\xml\libxml2\xmlHasProp(input_node input_name)
+  document.xml\libxml2\xmlHasProp(input_node input_name)
   ```
 
   <details>
@@ -2051,7 +2051,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420)
+- [`document.xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420)
 
   Insert data in the ordered list at the beginning for this value
 
@@ -2060,7 +2060,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420):**
 
   ```lm2
-  document\xml\libxml2\xmlListInsert(input_l input_data)
+  document.xml\libxml2\xmlListInsert(input_l input_data)
   ```
 
   **C implementation:** [list.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-251)
@@ -2073,7 +2073,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609)
+- [`document.xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609)
 
   Append the extra substring to the node content.
 
@@ -2082,7 +2082,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
+  document.xml\libxml2\xmlNodeAddContent(input_cur input_content)
   ```
 
   <details>
@@ -2106,7 +2106,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683)
+- [`document.xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683)
 
   Append the extra substring to the node content.
 
@@ -2115,7 +2115,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
+  document.xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
   ```
 
   <a id="worked-capi_c1a29d6c5171b1e0"></a>
@@ -2125,7 +2125,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   ```lm2
   int:
-      status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+      status := document.xml\libxml2\xmlNodeAddContentLen(cur content len)
       succeeded := status = 0
   ```
 
@@ -2152,7 +2152,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489)
+- [`document.xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489)
 
   Append the string value of a node to `buffer`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
@@ -2161,7 +2161,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
+  document.xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
   ```
 
   <details>
@@ -2181,7 +2181,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845)
+- [`document.xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845)
 
   See #xmlNodeGetBaseSafe. This function doesn't allow to distinguish memory allocation failures from a non-existing base.
 
@@ -2191,7 +2191,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
+  document.xml\libxml2\xmlNodeGetBase(input_doc input_cur)
   ```
 
   **C implementation:** [tree.c:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5091)
@@ -2204,7 +2204,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908)
+- [`document.xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908)
 
   Searches for the base URI. The code should work on both XML and HTML document even if base mechanisms are completely different. It returns the base as defined in RFC 2396 sections "5.1.1. Base URI within Document Content" and "5.1.2. Base URI from the Encapsulating Entity". However it does not return the document base (5.1.3), use `doc->URL` in this case.
 
@@ -2214,7 +2214,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
+  document.xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
   ```
 
   <details>
@@ -2234,7 +2234,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477)
+- [`document.xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477)
 
   Returns the string value of a node. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
@@ -2244,7 +2244,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetContent(input_cur)
+  document.xml\libxml2\xmlNodeGetContent(input_cur)
   ```
 
   <details>
@@ -2266,7 +2266,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485)
+- [`document.xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485)
 
   Find the `xml:lang` of a node.
 
@@ -2276,7 +2276,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetLang(input_cur)
+  document.xml\libxml2\xmlNodeGetLang(input_cur)
   ```
 
   <details>
@@ -2297,7 +2297,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465)
+- [`document.xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465)
 
   Find the `xml:space` of a node.
 
@@ -2306,7 +2306,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
+  document.xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
   ```
 
   <details>
@@ -2327,7 +2327,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503)
+- [`document.xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503)
 
   Check whether the node is a text node.
 
@@ -2336,7 +2336,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeIsText(input_node)
+  document.xml\libxml2\xmlNodeIsText(input_node)
   ```
 
   **C implementation:** [tree.c:6620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6620)
@@ -2349,7 +2349,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654)
+- [`document.xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654)
 
   Set (or reset) the base URI of a node, i.e. the value of the `xml:base` attribute.
 
@@ -2358,7 +2358,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
+  document.xml\libxml2\xmlNodeSetBase(input_cur input_uri)
   ```
 
   **C implementation:** [tree.c:4921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4921)
@@ -2371,7 +2371,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617)
+- [`document.xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617)
 
   Replace the text content of a node.
 
@@ -2380,7 +2380,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
+  document.xml\libxml2\xmlNodeSetContent(input_cur input_content)
   ```
 
   <details>
@@ -2412,7 +2412,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692)
+- [`document.xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692)
 
   See #xmlNodeSetContent.
 
@@ -2421,7 +2421,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
+  document.xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
   ```
 
   **C implementation:** [tree.c:5400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5400)
@@ -2434,7 +2434,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630)
+- [`document.xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630)
 
   Set the `xml:lang` attribute of a node.
 
@@ -2444,7 +2444,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
+  document.xml\libxml2\xmlNodeSetLang(input_cur input_lang)
   ```
 
   **C implementation:** [tree.c:4742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4742)
@@ -2457,14 +2457,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641)
+- [`document.xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641)
 
   Set (or reset) the name of a node.
 
   **Call shape [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetName(input_cur input_name)
+  document.xml\libxml2\xmlNodeSetName(input_cur input_name)
   ```
 
   **C implementation:** [tree.c:4874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4874)
@@ -2477,7 +2477,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552)
+- [`document.xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552)
 
   Set the `xml:space` attribute of a node.
 
@@ -2487,7 +2487,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
+  document.xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
   ```
 
   **C implementation:** [tree.c:4802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4802)
@@ -2500,14 +2500,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105)
+- [`document.xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105)
 
   **Result:** a copy of path.
 
   **Call shape [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105):**
 
   ```lm2
-  document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
+  document.xml\libxml2\xmlNormalizeWindowsPath(input_path)
   ```
 
   <details>
@@ -2527,7 +2527,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575)
+- [`document.xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575)
 
   Removing content.
 
@@ -2537,7 +2537,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveProp(input_cur)
+  document.xml\libxml2\xmlRemoveProp(input_cur)
   ```
 
   <details>
@@ -2561,14 +2561,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666)
+- [`document.xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666)
 
   Namespaces.
 
   **Call shape [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
+  document.xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
   ```
 
   **C implementation:** [tree.c:5743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5743)
@@ -2581,12 +2581,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652)
+- [`document.xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652)
 
   **Call shape [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
+  document.xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
   ```
 
   **C implementation:** [tree.c:5892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5892)
@@ -2599,14 +2599,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888)
+- [`document.xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888)
 
   Handling Buffers, the old ones see `xmlBuf` for the new ones.
 
   **Call shape [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888):**
 
   ```lm2
-  document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
+  document.xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
   ```
 
   **C implementation:** [buf.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-631)
@@ -2619,14 +2619,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847)
+- [`document.xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847)
 
   Set the namespace of an element or attribute node. Passing a NULL namespace unsets the namespace.
 
   **Call shape [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNs(input_node input_ns)
+  document.xml\libxml2\xmlSetNs(input_node input_ns)
   ```
 
   **C implementation:** [tree.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-580)
@@ -2639,7 +2639,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890)
+- [`document.xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890)
 
   Set (or reset) an element's attribute.
 
@@ -2648,7 +2648,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -2668,7 +2668,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747)
+- [`document.xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747)
 
   Changing the content.
 
@@ -2677,7 +2677,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747):**
 
   ```lm2
-  document\xml\libxml2\xmlSetProp(input_node input_name input_value)
+  document.xml\libxml2\xmlSetProp(input_node input_name input_value)
   ```
 
   <details>
@@ -2699,7 +2699,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669)
+- [`document.xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669)
 
   Parse an XML qualified name.
 
@@ -2710,7 +2710,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
+  document.xml\libxml2\xmlSplitQName2(input_name input_prefix)
   ```
 
   <details>
@@ -2736,7 +2736,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654)
+- [`document.xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654)
 
   Parse an XML qualified name.
 
@@ -2747,7 +2747,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName3(input_name input_len)
+  document.xml\libxml2\xmlSplitQName3(input_name input_len)
   ```
 
   **C implementation:** [tree.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-268)
@@ -2760,7 +2760,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707)
+- [`document.xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707)
 
   Concat the given string at the end of the existing node content.
 
@@ -2769,7 +2769,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707):**
 
   ```lm2
-  document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
+  document.xml\libxml2\xmlTextConcat(input_node input_content input_len)
   ```
 
   <details>
@@ -2789,7 +2789,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270)
+- [`document.xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270)
 
   Merge the second text node into the first. If `first` is NULL, `second` is returned. Otherwise, the second node is unlinked and freed.
 
@@ -2798,7 +2798,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270):**
 
   ```lm2
-  document\xml\libxml2\xmlTextMerge(input_first input_second)
+  document.xml\libxml2\xmlTextMerge(input_first input_second)
   ```
 
   **C implementation:** [tree.c:5482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5482)
@@ -2811,7 +2811,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863)
+- [`document.xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863)
 
   Remove an attribute of an element.
 
@@ -2820,7 +2820,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
+  document.xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
   ```
 
   **C implementation:** [tree.c:6493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6493)
@@ -2833,7 +2833,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667)
+- [`document.xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667)
 
   Remove an attribute of an element. This handles only attributes in no namespace.
 
@@ -2842,7 +2842,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetProp(input_node input_name)
+  document.xml\libxml2\xmlUnsetProp(input_node input_name)
   ```
 
   **C implementation:** [tree.c:6473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6473)
@@ -2863,7 +2863,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `len`, `parent`, `name` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `l`, `buf`, `data`, `str`, `func`, `size`, `string`, `list` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846)
+- [`document.xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846)
 
   empty XML element
 
@@ -2872,7 +2872,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846):**
 
   ```lm2
-  document\xml\apr_util\xml_empty_elem(input_p input_elem)
+  document.xml\apr_util\xml_empty_elem(input_p input_elem)
   ```
 
   **C implementation:** [apr_xml.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-976)
@@ -2885,7 +2885,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675)
+- [`document.xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675)
 
   Return a pointer to the end of the buffer content.
 
@@ -2894,7 +2894,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675):**
 
   ```lm2
-  document\xml\libxml2\xmlBufEnd(input_buf)
+  document.xml\libxml2\xmlBufEnd(input_buf)
   ```
 
   **C implementation:** [buf.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-377)
@@ -2907,7 +2907,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364)
+- [`document.xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364)
 
   Discard bytes at the start of a buffer.
 
@@ -2916,7 +2916,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364):**
 
   ```lm2
-  document\xml\libxml2\xmlBufShrink(input_buf input_len)
+  document.xml\libxml2\xmlBufShrink(input_buf input_len)
   ```
 
   <details>
@@ -2940,7 +2940,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686)
+- [`document.xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686)
 
   Return the size of the buffer content.
 
@@ -2949,7 +2949,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686):**
 
   ```lm2
-  document\xml\libxml2\xmlBufUse(input_buf)
+  document.xml\libxml2\xmlBufUse(input_buf)
   ```
 
   **C implementation:** [buf.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-413)
@@ -2962,7 +2962,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465)
+- [`document.xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465)
 
   Append bytes to a buffer.
 
@@ -2971,7 +2971,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
+  document.xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
   ```
 
   <details>
@@ -2991,7 +2991,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474)
+- [`document.xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474)
 
   Prepend bytes to a buffer.
 
@@ -3000,7 +3000,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
+  document.xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
   ```
 
   <details>
@@ -3020,7 +3020,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378)
+- [`document.xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378)
 
   Append a zero-terminated C string to a buffer.
 
@@ -3029,7 +3029,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCCat(input_buf input_str)
+  document.xml\libxml2\xmlBufferCCat(input_buf input_str)
   ```
 
   **C implementation:** [buf.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1090)
@@ -3042,7 +3042,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431)
+- [`document.xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431)
 
   Append a zero-terminated string to a buffer.
 
@@ -3051,7 +3051,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCat(input_buf input_str)
+  document.xml\libxml2\xmlBufferCat(input_buf input_str)
   ```
 
   **C implementation:** [buf.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1078)
@@ -3064,7 +3064,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518)
+- [`document.xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518)
 
   Create a buffer.
 
@@ -3073,7 +3073,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreate()
+  document.xml\libxml2\xmlBufferCreate()
   ```
 
   <details>
@@ -3093,7 +3093,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813)
+- [`document.xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813)
 
   Create a buffer with an initial size.
 
@@ -3102,7 +3102,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateSize(input_size)
+  document.xml\libxml2\xmlBufferCreateSize(input_size)
   ```
 
   <a id="worked-capi_35caf0a3dea541df"></a>
@@ -3111,7 +3111,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlBufferCreateSize` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlBuffer document\xml\libxml2\xmlBufferCreateSize(size)
+  address :@document.xml\libxml2\xmlBuffer document.xml\libxml2\xmlBufferCreateSize(size)
   hasAddress :int (address != 0)
   ```
 
@@ -3127,7 +3127,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265)
+- [`document.xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265)
 
   Create a static buffer.
 
@@ -3136,7 +3136,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
+  document.xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
   ```
 
   <details>
@@ -3158,7 +3158,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698)
+- [`document.xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698)
 
   Extract buffer content.
 
@@ -3167,7 +3167,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDetach(input_buf)
+  document.xml\libxml2\xmlBufferDetach(input_buf)
   ```
 
   <details>
@@ -3190,14 +3190,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707)
+- [`document.xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707)
 
   Empty a buffer.
 
   **Call shape [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferEmpty(input_buf)
+  document.xml\libxml2\xmlBufferEmpty(input_buf)
   ```
 
   **C implementation:** [buf.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-808)
@@ -3210,14 +3210,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713)
+- [`document.xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713)
 
   Free a buffer.
 
   **Call shape [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferFree(input_buf)
+  document.xml\libxml2\xmlBufferFree(input_buf)
   ```
 
   **C implementation:** [buf.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-790)
@@ -3230,7 +3230,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654)
+- [`document.xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654)
 
   Grow a buffer.
 
@@ -3239,7 +3239,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferGrow(input_buf input_len)
+  document.xml\libxml2\xmlBufferGrow(input_buf input_len)
   ```
 
   <details>
@@ -3259,7 +3259,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930)
+- [`document.xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930)
 
   Get the size of the buffer content.
 
@@ -3268,7 +3268,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferLength(input_buf)
+  document.xml\libxml2\xmlBufferLength(input_buf)
   ```
 
   **C implementation:** [buf.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-953)
@@ -3281,7 +3281,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675)
+- [`document.xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675)
 
   Resize a buffer to a minimum size.
 
@@ -3290,7 +3290,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferResize(input_buf input_size)
+  document.xml\libxml2\xmlBufferResize(input_buf input_size)
   ```
 
   <details>
@@ -3310,7 +3310,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662)
+- [`document.xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662)
 
   Discard bytes at the start of a buffer.
 
@@ -3319,7 +3319,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferShrink(input_buf input_len)
+  document.xml\libxml2\xmlBufferShrink(input_buf input_len)
   ```
 
   <details>
@@ -3339,14 +3339,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442)
+- [`document.xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442)
 
   Append a zero-terminated `xmlChar` string to a buffer.
 
   **Call shape [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
   ```
 
   **C implementation:** [buf.c:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1101)
@@ -3359,14 +3359,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389)
+- [`document.xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389)
 
   Append a zero-terminated C string to a buffer.
 
   **Call shape [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteChar(input_buf input_string)
   ```
 
   <details>
@@ -3386,14 +3386,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449)
+- [`document.xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449)
 
   Append a quoted string to a buffer.
 
   **Call shape [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
   ```
 
   <details>
@@ -3415,7 +3415,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357)
+- [`document.xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357)
 
   5 interfaces from DOM ElementTraversal, but different in entities traversal.
 
@@ -3425,7 +3425,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357):**
 
   ```lm2
-  document\xml\libxml2\xmlChildElementCount(input_parent)
+  document.xml\libxml2\xmlChildElementCount(input_parent)
   ```
 
   <details>
@@ -3447,7 +3447,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329)
+- [`document.xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329)
 
   Creating/freeing new structures.
 
@@ -3457,7 +3457,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -3482,7 +3482,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733)
+- [`document.xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733)
 
   ************************************************************* * Checking routines * * **************************************************************
 
@@ -3491,7 +3491,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
+  document.xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
   ```
 
   <details>
@@ -3512,7 +3512,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957)
+- [`document.xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957)
 
   Registers a callback for node destruction
 
@@ -3521,7 +3521,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957):**
 
   ```lm2
-  document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
+  document.xml\libxml2\xmlDeregisterNodeDefault(input_func)
   ```
 
   <details>
@@ -3541,7 +3541,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817)
+- [`document.xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817)
 
   Copy a node into another document.
 
@@ -3550,7 +3550,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
+  document.xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
   ```
 
   <details>
@@ -3576,7 +3576,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515)
+- [`document.xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515)
 
   Copy a node list and all children into a new document.
 
@@ -3586,7 +3586,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
+  document.xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
   ```
 
   **C implementation:** [tree.c:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4185)
@@ -3599,7 +3599,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453)
+- [`document.xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453)
 
   Get the root element of the document.
 
@@ -3608,7 +3608,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453):**
 
   ```lm2
-  document\xml\libxml2\xmlDocGetRootElement(input_doc)
+  document.xml\libxml2\xmlDocGetRootElement(input_doc)
   ```
 
   <details>
@@ -3630,7 +3630,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529)
+- [`document.xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529)
 
   Changing the structure.
 
@@ -3640,7 +3640,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529):**
 
   ```lm2
-  document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
+  document.xml\libxml2\xmlDocSetRootElement(input_doc input_root)
   ```
 
   <details>
@@ -3666,7 +3666,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318)
+- [`document.xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318)
 
   Find the first child node which is an element.
 
@@ -3675,7 +3675,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318):**
 
   ```lm2
-  document\xml\libxml2\xmlFirstElementChild(input_parent)
+  document.xml\libxml2\xmlFirstElementChild(input_parent)
   ```
 
   <details>
@@ -3695,7 +3695,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314)
+- [`document.xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314)
 
   Get the global compression level, ZLIB based.
 
@@ -3704,7 +3704,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCompressMode()
+  document.xml\libxml2\xmlGetCompressMode()
   ```
 
   <details>
@@ -3724,7 +3724,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431)
+- [`document.xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431)
 
   Compression.
 
@@ -3733,7 +3733,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDocCompressMode(input_doc)
+  document.xml\libxml2\xmlGetDocCompressMode(input_doc)
   ```
 
   <details>
@@ -3753,7 +3753,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442)
+- [`document.xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442)
 
   Get the internal subset of a document.
 
@@ -3762,7 +3762,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442):**
 
   ```lm2
-  document\xml\libxml2\xmlGetIntSubset(input_doc)
+  document.xml\libxml2\xmlGetIntSubset(input_doc)
   ```
 
   **C implementation:** [tree.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-691)
@@ -3775,7 +3775,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536)
+- [`document.xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536)
 
   Find the last child of a node.
 
@@ -3784,7 +3784,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLastChild(input_parent)
+  document.xml\libxml2\xmlGetLastChild(input_parent)
   ```
 
   **C implementation:** [tree.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3141)
@@ -3797,7 +3797,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514)
+- [`document.xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514)
 
   Navigating.
 
@@ -3806,7 +3806,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLineNo(input_node)
+  document.xml\libxml2\xmlGetLineNo(input_node)
   ```
 
   <details>
@@ -3828,7 +3828,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496)
+- [`document.xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496)
 
   Checks whether this node is an empty or whitespace-only text node.
 
@@ -3837,7 +3837,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlankNode(input_node)
+  document.xml\libxml2\xmlIsBlankNode(input_node)
   ```
 
   **C implementation:** [tree.c:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6635)
@@ -3850,7 +3850,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313)
+- [`document.xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313)
 
   XHTML
 
@@ -3859,7 +3859,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313):**
 
   ```lm2
-  document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
+  document.xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
   ```
 
   <details>
@@ -3879,7 +3879,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325)
+- [`document.xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325)
 
   Find the last child node which is an element.
 
@@ -3888,7 +3888,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325):**
 
   ```lm2
-  document\xml\libxml2\xmlLastElementChild(input_parent)
+  document.xml\libxml2\xmlLastElementChild(input_parent)
   ```
 
   <details>
@@ -3908,7 +3908,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053)
+- [`document.xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053)
 
   Link operators
 
@@ -3917,7 +3917,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053):**
 
   ```lm2
-  document\xml\libxml2\xmlLinkGetData(input_lk)
+  document.xml\libxml2\xmlLinkGetData(input_lk)
   ```
 
   <details>
@@ -3937,7 +3937,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412)
+- [`document.xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412)
 
   Insert data in the ordered list at the end for this value
 
@@ -3946,7 +3946,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412):**
 
   ```lm2
-  document\xml\libxml2\xmlListAppend(input_l input_data)
+  document.xml\libxml2\xmlListAppend(input_l input_data)
   ```
 
   **C implementation:** [list.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-278)
@@ -3959,14 +3959,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121)
+- [`document.xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121)
 
   Remove the all data in the list
 
   **Call shape [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121):**
 
   ```lm2
-  document\xml\libxml2\xmlListClear(input_l)
+  document.xml\libxml2\xmlListClear(input_l)
   ```
 
   **C implementation:** [list.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-384)
@@ -3979,7 +3979,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066)
+- [`document.xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066)
 
   Move all the element from the old list in the new list
 
@@ -3988,7 +3988,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066):**
 
   ```lm2
-  document\xml\libxml2\xmlListCopy(input_cur input_old)
+  document.xml\libxml2\xmlListCopy(input_cur input_old)
   ```
 
   **C implementation:** [list.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-694)
@@ -4001,7 +4001,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240)
+- [`document.xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240)
 
   Creation/Deletion
 
@@ -4010,7 +4010,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240):**
 
   ```lm2
-  document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
+  document.xml\libxml2\xmlListCreate(input_deallocator input_compare)
   ```
 
   <details>
@@ -4030,14 +4030,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127)
+- [`document.xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127)
 
   Deletes the list and its associated data
 
   **Call shape [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127):**
 
   ```lm2
-  document\xml\libxml2\xmlListDelete(input_l)
+  document.xml\libxml2\xmlListDelete(input_l)
   ```
 
   **C implementation:** [list.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-302)
@@ -4050,7 +4050,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162)
+- [`document.xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162)
 
   Duplicate the list
 
@@ -4059,7 +4059,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162):**
 
   ```lm2
-  document\xml\libxml2\xmlListDup(input_old)
+  document.xml\libxml2\xmlListDup(input_old)
   ```
 
   **C implementation:** [list.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-666)
@@ -4072,7 +4072,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087)
+- [`document.xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087)
 
   Is the list empty ?
 
@@ -4081,7 +4081,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087):**
 
   ```lm2
-  document\xml\libxml2\xmlListEmpty(input_l)
+  document.xml\libxml2\xmlListEmpty(input_l)
   ```
 
   **C implementation:** [list.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-406)
@@ -4094,7 +4094,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105)
+- [`document.xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105)
 
   Get the last element in the list
 
@@ -4103,7 +4103,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105):**
 
   ```lm2
-  document\xml\libxml2\xmlListEnd(input_l)
+  document.xml\libxml2\xmlListEnd(input_l)
   ```
 
   **C implementation:** [list.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-434)
@@ -4116,7 +4116,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112)
+- [`document.xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112)
 
   Get the first element in the list
 
@@ -4125,7 +4125,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112):**
 
   ```lm2
-  document\xml\libxml2\xmlListFront(input_l)
+  document.xml\libxml2\xmlListFront(input_l)
   ```
 
   **C implementation:** [list.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-420)
@@ -4138,14 +4138,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076)
+- [`document.xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076)
 
   include all the elements of the second list in the first one and clear the second list
 
   **Call shape [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076):**
 
   ```lm2
-  document\xml\libxml2\xmlListMerge(input_l1 input_l2)
+  document.xml\libxml2\xmlListMerge(input_l1 input_l2)
   ```
 
   **C implementation:** [list.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-653)
@@ -4158,14 +4158,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133)
+- [`document.xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133)
 
   Removes the last element in the list
 
   **Call shape [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopBack(input_l)
+  document.xml\libxml2\xmlListPopBack(input_l)
   ```
 
   **C implementation:** [list.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-478)
@@ -4178,14 +4178,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139)
+- [`document.xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139)
 
   Removes the first element in the list
 
   **Call shape [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopFront(input_l)
+  document.xml\libxml2\xmlListPopFront(input_l)
   ```
 
   **C implementation:** [list.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-466)
@@ -4198,7 +4198,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428)
+- [`document.xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428)
 
   add the new data at the end of the list
 
@@ -4207,7 +4207,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushBack(input_l input_data)
+  document.xml\libxml2\xmlListPushBack(input_l input_data)
   ```
 
   **C implementation:** [list.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-519)
@@ -4220,7 +4220,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436)
+- [`document.xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436)
 
   add the new data at the beginning of the list
 
@@ -4229,7 +4229,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushFront(input_l input_data)
+  document.xml\libxml2\xmlListPushFront(input_l input_data)
   ```
 
   **C implementation:** [list.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-492)
@@ -4242,7 +4242,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444)
+- [`document.xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444)
 
   Remove the all instance associated to data in the list
 
@@ -4251,7 +4251,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveAll(input_l input_data)
+  document.xml\libxml2\xmlListRemoveAll(input_l input_data)
   ```
 
   **C implementation:** [list.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-366)
@@ -4264,7 +4264,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452)
+- [`document.xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452)
 
   Remove the first instance associated to data in the list
 
@@ -4273,7 +4273,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
+  document.xml\libxml2\xmlListRemoveFirst(input_l input_data)
   ```
 
   **C implementation:** [list.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-320)
@@ -4286,7 +4286,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460)
+- [`document.xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460)
 
   Remove the last instance associated to data in the list
 
@@ -4295,7 +4295,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveLast(input_l input_data)
+  document.xml\libxml2\xmlListRemoveLast(input_l input_data)
   ```
 
   **C implementation:** [list.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-343)
@@ -4308,14 +4308,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145)
+- [`document.xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145)
 
   Advanced Operators
 
   **Call shape [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverse(input_l)
+  document.xml\libxml2\xmlListReverse(input_l)
   ```
 
   <details>
@@ -4335,7 +4335,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473)
+- [`document.xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473)
 
   Search the list in reverse order for an existing value of `data`
 
@@ -4344,7 +4344,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseSearch(input_l input_data)
+  document.xml\libxml2\xmlListReverseSearch(input_l input_data)
   ```
 
   **C implementation:** [list.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-232)
@@ -4357,14 +4357,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495)
+- [`document.xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495)
 
   Walk all the element of the list in reverse order and apply the walker function to it
 
   **Call shape [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
+  document.xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
   ```
 
   **C implementation:** [list.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-634)
@@ -4377,7 +4377,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481)
+- [`document.xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481)
 
   Basic Operators
 
@@ -4386,7 +4386,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481):**
 
   ```lm2
-  document\xml\libxml2\xmlListSearch(input_l input_data)
+  document.xml\libxml2\xmlListSearch(input_l input_data)
   ```
 
   <details>
@@ -4406,7 +4406,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094)
+- [`document.xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094)
 
   Get the number of elements in the list
 
@@ -4415,7 +4415,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094):**
 
   ```lm2
-  document\xml\libxml2\xmlListSize(input_l)
+  document.xml\libxml2\xmlListSize(input_l)
   ```
 
   **C implementation:** [list.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-448)
@@ -4428,14 +4428,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151)
+- [`document.xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151)
 
   Sort all the elements in the list
 
   **Call shape [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151):**
 
   ```lm2
-  document\xml\libxml2\xmlListSort(input_l)
+  document.xml\libxml2\xmlListSort(input_l)
   ```
 
   **C implementation:** [list.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-582)
@@ -4448,14 +4448,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503)
+- [`document.xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503)
 
   Walk all the element of the first from first to last and apply the walker function to it
 
   **Call shape [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503):**
 
   ```lm2
-  document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
+  document.xml\libxml2\xmlListWalk(input_l input_walker input_user)
   ```
 
   **C implementation:** [list.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-614)
@@ -4468,7 +4468,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288)
+- [`document.xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288)
 
   Find the closest following sibling which is a element.
 
@@ -4477,7 +4477,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288):**
 
   ```lm2
-  document\xml\libxml2\xmlNextElementSibling(input_node)
+  document.xml\libxml2\xmlNextElementSibling(input_node)
   ```
 
   <details>
@@ -4497,7 +4497,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019)
+- [`document.xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019)
 
   Look up the value of an element's attribute.
 
@@ -4507,7 +4507,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
+  document.xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
   ```
 
   <details>
@@ -4533,12 +4533,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874)
+- [`document.xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874)
 
   **Call shape [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
+  document.xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
   ```
 
   **C implementation:** [tree.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1413)
@@ -4551,7 +4551,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371)
+- [`document.xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371)
 
   Serializes attribute children (text and entity reference nodes) into a string.
 
@@ -4560,7 +4560,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
+  document.xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
   ```
 
   <details>
@@ -4586,7 +4586,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295)
+- [`document.xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295)
 
   Find the closest preceding sibling which is a element.
 
@@ -4595,7 +4595,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295):**
 
   ```lm2
-  document\xml\libxml2\xmlPreviousElementSibling(input_node)
+  document.xml\libxml2\xmlPreviousElementSibling(input_node)
   ```
 
   <details>
@@ -4615,7 +4615,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044)
+- [`document.xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044)
 
   Registers a callback for node creation
 
@@ -4624,7 +4624,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterNodeDefault(input_func)
+  document.xml\libxml2\xmlRegisterNodeDefault(input_func)
   ```
 
   <details>
@@ -4644,14 +4644,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692)
+- [`document.xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692)
 
   Set the global compression level, ZLIB based.
 
   **Call shape [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692):**
 
   ```lm2
-  document\xml\libxml2\xmlSetCompressMode(input_mode)
+  document.xml\libxml2\xmlSetCompressMode(input_mode)
   ```
 
   <details>
@@ -4673,14 +4673,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059)
+- [`document.xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059)
 
   Set the compression level of a document, ZLIB based.
 
   **Call shape [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059):**
 
   ```lm2
-  document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
+  document.xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
   ```
 
   <details>
@@ -4700,7 +4700,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964)
+- [`document.xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964)
 
   Set per-thread default value.
 
@@ -4709,7 +4709,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
+  document.xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
   ```
 
   <details>
@@ -4729,7 +4729,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051)
+- [`document.xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051)
 
   Set per-thread default value.
 
@@ -4738,7 +4738,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   **Call shape [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
+  document.xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
   ```
 
   <details>

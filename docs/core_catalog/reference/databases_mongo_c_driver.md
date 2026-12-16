@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/databases_mongo_c_driver.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\document](../bindings/db.lm2#L923) · [document\bson](../bindings/document.lm2#L17683).
+Адаптеры: [db.document](../bindings/db.lm2#L923) · [document.bson](../bindings/document.lm2#L17683).
 
 Версия: `2.5.9`.
 Записей: **2466**; кандидатов вызова: **1258**; scalar prototypes: **2**.
 
-Пакеты: `db\document`, `document\bson`.
+Пакеты: `db.document`, `document.bson`.
 CMake: `LMX::bson`, `LMX::mongoc`.
 
 | Категория | Записи |

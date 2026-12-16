@@ -40,7 +40,7 @@ MatrixProduct:
 
 For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix. The common dimension `inner` is 3. Reserve room for eight numbers in `z`. The method returns a status code.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
+[`audio.dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 ## Matrix methods
 
@@ -104,14 +104,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 **Arguments:** `rgb` — Three RGB components; the function returns scalar luminance.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L25941)
+- [`math.linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L25941)
 
   averages the color channels into one value
 
   **Call shape [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L25941):**
 
   ```lm2
-  math\linear\cglm\luminance(input_rgb)
+  math.linear\cglm\luminance(input_rgb)
   ```
 
   <a id="worked-capi_16b5adbc4650f446"></a>
@@ -120,7 +120,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Compare pure green with half the luminance of white. Use rgb components 0, 1 and 0.
 
   ```lm2
-  brightness :float math\linear\cglm\luminance(rgb)
+  brightness :float math.linear\cglm\luminance(rgb)
   bright :int (brightness > 0.5)
   ```
 
@@ -136,14 +136,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903)
+- [`math.linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903)
 
   averages the color channels into one value
 
   **Call shape [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903):**
 
   ```lm2
-  math\linear\cglm\glms_luminance(input_rgb)
+  math.linear\cglm\glms_luminance(input_rgb)
   ```
 
   **Implementation in header:** [color.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcolor.h&lang=en#line-23) · [LMX adapter: math.lm2:26897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26897)
@@ -166,14 +166,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Interval bounds, the current value or the operation’s threshold. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Object and output stream; for Q16.16, `width` sets field width and `decimals` the decimal places. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606)
+- [`math.linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606)
 
   prints current SIMD path in general
 
   **Call shape [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606):**
 
   ```lm2
-  math\linear\cglm\arch_print(input_ostream)
+  math.linear\cglm\arch_print(input_ostream)
   ```
 
   **Implementation in header:** [io.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-82) · [LMX adapter: math.lm2:8601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8601)
@@ -186,14 +186,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612)
+- [`math.linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612)
 
   prints current SIMD path in general
 
   **Call shape [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612):**
 
   ```lm2
-  math\linear\cglm\arch_print_name(input_ostream)
+  math.linear\cglm\arch_print_name(input_ostream)
   ```
 
   **Implementation in header:** [io.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-112) · [LMX adapter: math.lm2:8601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8601)
@@ -206,14 +206,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9726)
+- [`math.linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9726)
 
   clamp a number between min and max
 
   **Call shape [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L9726):**
 
   ```lm2
-  math\linear\cglm\clamp(input_val input_minVal input_maxVal)
+  math.linear\cglm\clamp(input_val input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [util.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-191) · [LMX adapter: math.lm2:9718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9718)
@@ -226,14 +226,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708)
+- [`math.linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708)
 
   clamp a number to zero and one
 
   **Call shape [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708):**
 
   ```lm2
-  math\linear\cglm\clamp_zo(input_val)
+  math.linear\cglm\clamp_zo(input_val)
   ```
 
   **Implementation in header:** [util.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-202) · [LMX adapter: math.lm2:9702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9702)
@@ -246,14 +246,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9284)
+- [`math.linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9284)
 
   convert radians to degree
 
   **Call shape [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L9284):**
 
   ```lm2
-  math\linear\cglm\deg(input_rad)
+  math.linear\cglm\deg(input_rad)
   ```
 
   **Implementation in header:** [util.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-85) · [LMX adapter: math.lm2:9278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9278)
@@ -266,14 +266,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8831)
+- [`math.linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8831)
 
   check if two float equal with using EPSILON
 
   **Call shape [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L8831):**
 
   ```lm2
-  math\linear\cglm\eq(input_a input_b)
+  math.linear\cglm\eq(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-323) · [LMX adapter: math.lm2:8824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8824)
@@ -286,7 +286,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L9826)
+- [`math.linear\imax`](../../docs/core_catalog/bindings/math.lm2#L9826)
 
   find maximum of given two values
 
@@ -295,7 +295,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L9826):**
 
   ```lm2
-  math\linear\cglm\imax(input_a input_b)
+  math.linear\cglm\imax(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-176) · [LMX adapter: math.lm2:9818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9818)
@@ -308,7 +308,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L9834)
+- [`math.linear\imin`](../../docs/core_catalog/bindings/math.lm2#L9834)
 
   find minimum of given two values
 
@@ -317,7 +317,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L9834):**
 
   ```lm2
-  math\linear\cglm\imin(input_a input_b)
+  math.linear\cglm\imin(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-160) · [LMX adapter: math.lm2:9818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9818)
@@ -330,14 +330,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999)
+- [`math.linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999)
 
   convert existing radians to degree. this will override radians value
 
   **Call shape [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999):**
 
   ```lm2
-  math\linear\cglm\make_deg(input_rad)
+  math.linear\cglm\make_deg(input_rad)
   ```
 
   **Implementation in header:** [util.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-107) · [LMX adapter: math.lm2:23994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23994)
@@ -350,14 +350,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990)
+- [`math.linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990)
 
   convert existing degree to radians. this will override degrees value
 
   **Call shape [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990):**
 
   ```lm2
-  math\linear\cglm\make_rad(input_deg)
+  math.linear\cglm\make_rad(input_deg)
   ```
 
   **Implementation in header:** [util.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-96) · [LMX adapter: math.lm2:23985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23985)
@@ -370,14 +370,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8813)
+- [`math.linear\max`](../../docs/core_catalog/bindings/math.lm2#L8813)
 
   find maximum of given two values
 
   **Call shape [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L8813):**
 
   ```lm2
-  math\linear\cglm\max(input_a input_b)
+  math.linear\cglm\max(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-144) · [LMX adapter: math.lm2:8806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8806)
@@ -390,14 +390,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8820)
+- [`math.linear\min`](../../docs/core_catalog/bindings/math.lm2#L8820)
 
   find minimum of given two values
 
   **Call shape [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L8820):**
 
   ```lm2
-  math\linear\cglm\min(input_a input_b)
+  math.linear\cglm\min(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-130) · [LMX adapter: math.lm2:8806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8806)
@@ -410,14 +410,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9082)
+- [`math.linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9082)
 
   percentage of current value between start and end value
 
   **Call shape [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L9082):**
 
   ```lm2
-  math\linear\cglm\percent(input_from input_to input_current)
+  math.linear\cglm\percent(input_from input_to input_current)
   ```
 
   <details>
@@ -437,14 +437,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9090)
+- [`math.linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9090)
 
   clamped percentage of current value between start and end value
 
   **Call shape [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L9090):**
 
   ```lm2
-  math\linear\cglm\percentc(input_from input_to input_current)
+  math.linear\cglm\percentc(input_from input_to input_current)
   ```
 
   **Implementation in header:** [util.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-356) · [LMX adapter: math.lm2:9074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9074)
@@ -475,8 +475,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
           i :int 0
           while: i < 3
               float:
-                  fraction := math\linear\percentc(20.0 80.0 readings[i])
-                  pixels := math\linear\lerpc(0.0 200.0 fraction)
+                  fraction := math.linear\percentc(20.0 80.0 readings[i])
+                  pixels := math.linear\lerpc(0.0 200.0 fraction)
               Standard\assert(pixels = expected[i])
               i := i + 1
           Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -487,14 +487,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=en&ref=main#line-1)
 
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L9773)
+- [`math.linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L9773)
 
   multiplies given parameter with itself = x * x or powf(x, 2)
 
   **Call shape [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L9773):**
 
   ```lm2
-  math\linear\cglm\pow2(input_x)
+  math.linear\cglm\pow2(input_x)
   ```
 
   **Implementation in header:** [util.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-118) · [LMX adapter: math.lm2:9767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9767)
@@ -507,14 +507,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8992)
+- [`math.linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8992)
 
   convert degree to radians
 
   **Call shape [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L8992):**
 
   ```lm2
-  math\linear\cglm\rad(input_deg)
+  math.linear\cglm\rad(input_deg)
   ```
 
   **Implementation in header:** [util.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-74) · [LMX adapter: math.lm2:8986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8986)
@@ -527,14 +527,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L9844)
+- [`math.linear\sign`](../../docs/core_catalog/bindings/math.lm2#L9844)
 
   get sign of 32 bit integer as +1, -1, 0
 
   **Call shape [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L9844):**
 
   ```lm2
-  math\linear\cglm\sign(input_val)
+  math.linear\cglm\sign(input_val)
   ```
 
   <details>
@@ -554,14 +554,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9714)
+- [`math.linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9714)
 
   get sign of 32 bit float as +1, -1, 0
 
   **Call shape [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L9714):**
 
   ```lm2
-  math\linear\cglm\signf(input_val)
+  math.linear\cglm\signf(input_val)
   ```
 
   <details>
@@ -581,7 +581,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9016)
+- [`math.linear\step`](../../docs/core_catalog/bindings/math.lm2#L9016)
 
   threshold function
 
@@ -590,7 +590,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L9016):**
 
   ```lm2
-  math\linear\cglm\step(input_edge input_x)
+  math.linear\cglm\step(input_edge input_x)
   ```
 
   <a id="worked-capi_6e36f5d7584ee4b2"></a>
@@ -602,7 +602,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   float:
       threshold := 0.6
       level := 0.8
-      high := math\linear\cglm\step(threshold level)
+      high := math.linear\cglm\step(threshold level)
   ```
 
   The signal exceeds the threshold, so `high` is 1.
@@ -617,14 +617,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9800)
+- [`math.linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9800)
 
   swap two float values
 
   **Call shape [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L9800):**
 
   ```lm2
-  math\linear\cglm\swapf(input_a input_b)
+  math.linear\cglm\swapf(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-368) · [LMX adapter: math.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9794)
@@ -637,14 +637,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334)
+- [`math.linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334)
 
   All print_*() functions have interface similar to fprintf().
 
   **Call shape [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334):**
 
   ```lm2
-  math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
+  math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
   ```
 
   **C implementation:** [fixstring.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-4)
@@ -657,12 +657,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345)
+- [`math.linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345)
 
   **Call shape [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345):**
 
   ```lm2
-  math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
+  math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
   ```
 
   **C implementation:** [fixstring.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-20)
@@ -675,12 +675,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356)
+- [`math.linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356)
 
   **Call shape [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356):**
 
   ```lm2
-  math\linear\libfixmatrix\print_qf16(input_stream input_quat)
+  math.linear\libfixmatrix\print_qf16(input_stream input_quat)
   ```
 
   **C implementation:** [fixstring.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-40)
@@ -693,12 +693,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367)
+- [`math.linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367)
 
   **Call shape [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v2d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v2d(input_stream input_vector)
   ```
 
   **C implementation:** [fixstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-63)
@@ -711,12 +711,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378)
+- [`math.linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378)
 
   **Call shape [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v3d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v3d(input_stream input_vector)
   ```
 
   **C implementation:** [fixstring.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-52)

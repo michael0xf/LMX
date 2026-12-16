@@ -9,10 +9,10 @@ Store values under `alpha` and `beta` in an APR hash table. Use non-null values 
 
 ```lm2
 DictionarySize:
-    dictionary :@seq\apr\apr_hash_t
+    dictionary :@seq.apr\apr_hash_t
     return: uint
     run:
-        return: seq\apr\hash_count(dictionary)
+        return: seq.apr\hash_count(dictionary)
 ```
 
 Two distinct keys give two entries. Replacing a value at an existing key will leave the count unchanged.
@@ -68,7 +68,7 @@ APR_DECLARE ( apr_size_t ) apr_allocator_align ( apr_allocator_t * allocator , a
 **Call shape [`apr_allocator_align`](../os.lm2#L3444):**
 
 ```lm2
-os\memory\apr\allocator_align(input_allocator input_size)
+os.memory\apr\allocator_align(input_allocator input_size)
 ```
 
 **C implementation:** [apr_pools.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-281)
@@ -101,7 +101,7 @@ APR_DECLARE ( apr_memnode_t * ) apr_allocator_alloc ( apr_allocator_t * allocato
 **Call shape [`apr_allocator_alloc`](../os.lm2#L3456):**
 
 ```lm2
-os\memory\apr\allocator_alloc(input_allocator input_size)
+os.memory\apr\allocator_alloc(input_allocator input_size)
 ```
 
 **C implementation:** [apr_pools.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-497)
@@ -133,7 +133,7 @@ APR_DECLARE ( apr_status_t ) apr_allocator_create ( apr_allocator_t * * allocato
 **Call shape [`apr_allocator_create`](../os.lm2#L4161):**
 
 ```lm2
-os\memory\apr\allocator_create(input_allocator)
+os.memory\apr\allocator_create(input_allocator)
 ```
 
 **C implementation:** [apr_pools.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-181)
@@ -163,7 +163,7 @@ APR_DECLARE ( void ) apr_allocator_destroy ( apr_allocator_t * allocator ) __att
 **Call shape [`apr_allocator_destroy`](../os.lm2#L4015):**
 
 ```lm2
-os\memory\apr\allocator_destroy(input_allocator)
+os.memory\apr\allocator_destroy(input_allocator)
 ```
 
 **C implementation:** [apr_pools.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-198)
@@ -194,7 +194,7 @@ APR_DECLARE ( void ) apr_allocator_free ( apr_allocator_t * allocator , apr_memn
 **Call shape [`apr_allocator_free`](../os.lm2#L3480):**
 
 ```lm2
-os\memory\apr\allocator_free(input_allocator input_memnode)
+os.memory\apr\allocator_free(input_allocator input_memnode)
 ```
 
 **C implementation:** [apr_pools.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-503)
@@ -225,7 +225,7 @@ APR_DECLARE ( void ) apr_allocator_max_free_set ( apr_allocator_t * allocator , 
 **Call shape [`apr_allocator_max_free_set`](../os.lm2#L3467):**
 
 ```lm2
-os\memory\apr\allocator_max_free_set(input_allocator input_size)
+os.memory\apr\allocator_max_free_set(input_allocator input_size)
 ```
 
 **C implementation:** [apr_pools.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-244)
@@ -257,7 +257,7 @@ APR_DECLARE ( apr_thread_mutex_t * ) apr_allocator_mutex_get ( apr_allocator_t *
 **Call shape [`apr_allocator_mutex_get`](../os.lm2#L4006):**
 
 ```lm2
-os\memory\apr\allocator_mutex_get(input_allocator)
+os.memory\apr\allocator_mutex_get(input_allocator)
 ```
 
 **C implementation:** [apr_pools.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-226)
@@ -288,7 +288,7 @@ APR_DECLARE ( void ) apr_allocator_mutex_set ( apr_allocator_t * allocator , apr
 **Call shape [`apr_allocator_mutex_set`](../os.lm2#L3505):**
 
 ```lm2
-os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
+os.memory\apr\allocator_mutex_set(input_allocator input_mutex)
 ```
 
 **C implementation:** [apr_pools.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-220)
@@ -320,7 +320,7 @@ APR_DECLARE ( apr_pool_t * ) apr_allocator_owner_get ( apr_allocator_t * allocat
 **Call shape [`apr_allocator_owner_get`](../os.lm2#L3996):**
 
 ```lm2
-os\memory\apr\allocator_owner_get(input_allocator)
+os.memory\apr\allocator_owner_get(input_allocator)
 ```
 
 **C implementation:** [apr_pools.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-239)
@@ -351,7 +351,7 @@ APR_DECLARE ( void ) apr_allocator_owner_set ( apr_allocator_t * allocator , apr
 **Call shape [`apr_allocator_owner_set`](../os.lm2#L3493):**
 
 ```lm2
-os\memory\apr\allocator_owner_set(input_allocator input_pool)
+os.memory\apr\allocator_owner_set(input_allocator input_pool)
 ```
 
 **C implementation:** [apr_pools.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-233)
@@ -385,7 +385,7 @@ APR_DECLARE ( apr_status_t ) apr_app_initialize ( int * argc , char const * cons
 **Call shape [`apr_app_initialize`](../os.lm2#L1035):**
 
 ```lm2
-os\apr\app_initialize(input_argc input_argv input_env)
+os.apr\app_initialize(input_argc input_argv input_env)
 ```
 
 Source: [apr_general.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-186) · [LMX adapter: os.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024) · [apr_general.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-198) · [LMX adapter: os.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024)
@@ -417,7 +417,7 @@ APR_DECLARE ( apr_array_header_t * ) apr_array_append ( apr_pool_t * p , const a
 **Call shape [`apr_array_append`](../seq.lm2#L321):**
 
 ```lm2
-seq\apr\array_append(input_p input_first input_second)
+seq.apr\array_append(input_p input_first input_second)
 ```
 
 **C implementation:** [apr_tables.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-213)
@@ -448,7 +448,7 @@ APR_DECLARE ( void ) apr_array_cat ( apr_array_header_t * dst , const apr_array_
 **Call shape [`apr_array_cat`](../seq.lm2#L137):**
 
 ```lm2
-seq\apr\array_cat(input_dst input_src)
+seq.apr\array_cat(input_dst input_src)
 ```
 
 **C implementation:** [apr_tables.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-143)
@@ -478,7 +478,7 @@ APR_DECLARE ( void ) apr_array_clear ( apr_array_header_t * arr )
 **Call shape [`apr_array_clear`](../seq.lm2#L597):**
 
 ```lm2
-seq\apr\array_clear(input_arr)
+seq.apr\array_clear(input_arr)
 ```
 
 **C implementation:** [apr_tables.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-93)
@@ -511,7 +511,7 @@ APR_DECLARE ( apr_array_header_t * ) apr_array_copy ( apr_pool_t * p , const apr
 **Call shape [`apr_array_copy`](../seq.lm2#L279):**
 
 ```lm2
-seq\apr\array_copy(input_p input_arr)
+seq.apr\array_copy(input_p input_arr)
 ```
 
 **C implementation:** [apr_tables.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-168)
@@ -544,7 +544,7 @@ APR_DECLARE ( apr_array_header_t * ) apr_array_copy_hdr ( apr_pool_t * p , const
 **Call shape [`apr_array_copy_hdr`](../seq.lm2#L288):**
 
 ```lm2
-seq\apr\array_copy_hdr(input_p input_arr)
+seq.apr\array_copy_hdr(input_p input_arr)
 ```
 
 **C implementation:** [apr_tables.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-199)
@@ -578,7 +578,7 @@ APR_DECLARE ( apr_array_header_t * ) apr_array_make ( apr_pool_t * p , int nelts
 **Call shape [`apr_array_make`](../seq.lm2#L247):**
 
 ```lm2
-seq\apr\array_make(input_p input_nelts input_elt_size)
+seq.apr\array_make(input_p input_nelts input_elt_size)
 ```
 
 **C implementation:** [apr_tables.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-83)
@@ -610,7 +610,7 @@ APR_DECLARE ( void * ) apr_array_pop ( apr_array_header_t * arr )
 **Call shape [`apr_array_pop`](../seq.lm2#L579):**
 
 ```lm2
-seq\apr\array_pop(input_arr)
+seq.apr\array_pop(input_arr)
 ```
 
 **C implementation:** [apr_tables.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-98)
@@ -644,7 +644,7 @@ APR_DECLARE ( char * ) apr_array_pstrcat ( apr_pool_t * p , const apr_array_head
 **Call shape [`apr_array_pstrcat`](../seq.lm2#L306):**
 
 ```lm2
-seq\apr\array_pstrcat(input_p input_arr input_sep)
+seq.apr\array_pstrcat(input_p input_arr input_sep)
 ```
 
 **C implementation:** [apr_tables.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-229)
@@ -676,7 +676,7 @@ APR_DECLARE ( void * ) apr_array_push ( apr_array_header_t * arr )
 **Call shape [`apr_array_push`](../seq.lm2#L587):**
 
 ```lm2
-seq\apr\array_push(input_arr)
+seq.apr\array_push(input_arr)
 ```
 
 **C implementation:** [apr_tables.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-107)
@@ -709,7 +709,7 @@ to ERANGE.  On success, errno is set to 0.
 **Call shape [`apr_atoi64`](../text.lm2#L170):**
 
 ```lm2
-text\apr\atoi64(input_buf)
+text.apr\atoi64(input_buf)
 ```
 
 **C implementation:** [apr_strings.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-355)
@@ -742,7 +742,7 @@ APR_DECLARE ( apr_uint32_t ) apr_atomic_add32 ( volatile apr_uint32_t * mem , ap
 **Call shape [`apr_atomic_add32`](../os.lm2#L9432):**
 
 ```lm2
-os\thread\apr\atomic_add32(input_mem input_val)
+os.thread\apr\atomic_add32(input_mem input_val)
 ```
 
 <details>
@@ -788,7 +788,7 @@ APR_DECLARE ( apr_uint64_t ) apr_atomic_add64 ( volatile apr_uint64_t * mem , ap
 **Call shape [`apr_atomic_add64`](../os.lm2#L9487):**
 
 ```lm2
-os\thread\apr\atomic_add64(input_mem input_val)
+os.thread\apr\atomic_add64(input_mem input_val)
 ```
 
 **C implementation — source variants:** [builtins64.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-53) · [mutex64.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-118) · [apr_atomic64.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-26)
@@ -822,7 +822,7 @@ APR_DECLARE ( apr_uint32_t ) apr_atomic_cas32 ( volatile apr_uint32_t * mem , ap
 **Call shape [`apr_atomic_cas32`](../os.lm2#L9473):**
 
 ```lm2
-os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
+os.thread\apr\atomic_cas32(input_mem input_with input_cmp)
 ```
 
 <details>
@@ -869,7 +869,7 @@ APR_DECLARE ( apr_uint64_t ) apr_atomic_cas64 ( volatile apr_uint64_t * mem , ap
 **Call shape [`apr_atomic_cas64`](../os.lm2#L9528):**
 
 ```lm2
-os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
+os.thread\apr\atomic_cas64(input_mem input_with input_cmp)
 ```
 
 **C implementation — source variants:** [builtins64.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-89) · [mutex64.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-156) · [apr_atomic64.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-73)
@@ -903,7 +903,7 @@ APR_DECLARE ( void * ) apr_atomic_casptr ( volatile void * * mem , void * with ,
 **Call shape [`apr_atomic_casptr`](../os.lm2#L9558):**
 
 ```lm2
-os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
+os.thread\apr\atomic_casptr(input_mem input_with input_cmp)
 ```
 
 <details>
@@ -949,7 +949,7 @@ APR_DECLARE ( int ) apr_atomic_dec32 ( volatile apr_uint32_t * mem )
 **Call shape [`apr_atomic_dec32`](../os.lm2#L9920):**
 
 ```lm2
-os\thread\apr\atomic_dec32(input_mem)
+os.thread\apr\atomic_dec32(input_mem)
 ```
 
 <details>
@@ -994,7 +994,7 @@ APR_DECLARE ( int ) apr_atomic_dec64 ( volatile apr_uint64_t * mem )
 **Call shape [`apr_atomic_dec64`](../os.lm2#L9949):**
 
 ```lm2
-os\thread\apr\atomic_dec64(input_mem)
+os.thread\apr\atomic_dec64(input_mem)
 ```
 
 **C implementation — source variants:** [builtins64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-80) · [mutex64.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-143) · [apr_atomic64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-42)
@@ -1026,7 +1026,7 @@ APR_DECLARE ( apr_uint32_t ) apr_atomic_inc32 ( volatile apr_uint32_t * mem )
 **Call shape [`apr_atomic_inc32`](../os.lm2#L9903):**
 
 ```lm2
-os\thread\apr\atomic_inc32(input_mem)
+os.thread\apr\atomic_inc32(input_mem)
 ```
 
 <details>
@@ -1071,7 +1071,7 @@ APR_DECLARE ( apr_uint64_t ) apr_atomic_inc64 ( volatile apr_uint64_t * mem )
 **Call shape [`apr_atomic_inc64`](../os.lm2#L9932):**
 
 ```lm2
-os\thread\apr\atomic_inc64(input_mem)
+os.thread\apr\atomic_inc64(input_mem)
 ```
 
 **C implementation — source variants:** [builtins64.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-71) · [mutex64.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-138) · [apr_atomic64.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-36)
@@ -1103,7 +1103,7 @@ APR_DECLARE ( apr_status_t ) apr_atomic_init ( apr_pool_t * p )
 **Call shape [`apr_atomic_init`](../os.lm2#L9678):**
 
 ```lm2
-os\thread\apr\atomic_init(input_p)
+os.thread\apr\atomic_init(input_p)
 ```
 
 <details>
@@ -1149,7 +1149,7 @@ APR_DECLARE ( apr_uint32_t ) apr_atomic_read32 ( volatile apr_uint32_t * mem )
 **Call shape [`apr_atomic_read32`](../os.lm2#L9909):**
 
 ```lm2
-os\thread\apr\atomic_read32(input_mem)
+os.thread\apr\atomic_read32(input_mem)
 ```
 
 <details>
@@ -1194,7 +1194,7 @@ APR_DECLARE ( apr_uint64_t ) apr_atomic_read64 ( volatile apr_uint64_t * mem )
 **Call shape [`apr_atomic_read64`](../os.lm2#L9938):**
 
 ```lm2
-os\thread\apr\atomic_read64(input_mem)
+os.thread\apr\atomic_read64(input_mem)
 ```
 
 **C implementation — source variants:** [builtins64.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-28) · [mutex64.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-97) · [apr_atomic64.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-59)
@@ -1225,7 +1225,7 @@ APR_DECLARE ( void ) apr_atomic_set32 ( volatile apr_uint32_t * mem , apr_uint32
 **Call shape [`apr_atomic_set32`](../os.lm2#L9451):**
 
 ```lm2
-os\thread\apr\atomic_set32(input_mem input_val)
+os.thread\apr\atomic_set32(input_mem input_val)
 ```
 
 <details>
@@ -1269,7 +1269,7 @@ APR_DECLARE ( void ) apr_atomic_set64 ( volatile apr_uint64_t * mem , apr_uint64
 **Call shape [`apr_atomic_set64`](../os.lm2#L9506):**
 
 ```lm2
-os\thread\apr\atomic_set64(input_mem input_val)
+os.thread\apr\atomic_set64(input_mem input_val)
 ```
 
 **C implementation — source variants:** [builtins64.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-40) · [mutex64.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-109) · [apr_atomic64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-47)
@@ -1300,7 +1300,7 @@ APR_DECLARE ( void ) apr_atomic_sub32 ( volatile apr_uint32_t * mem , apr_uint32
 **Call shape [`apr_atomic_sub32`](../os.lm2#L9458):**
 
 ```lm2
-os\thread\apr\atomic_sub32(input_mem input_val)
+os.thread\apr\atomic_sub32(input_mem input_val)
 ```
 
 <details>
@@ -1344,7 +1344,7 @@ APR_DECLARE ( void ) apr_atomic_sub64 ( volatile apr_uint64_t * mem , apr_uint64
 **Call shape [`apr_atomic_sub64`](../os.lm2#L9513):**
 
 ```lm2
-os\thread\apr\atomic_sub64(input_mem input_val)
+os.thread\apr\atomic_sub64(input_mem input_val)
 ```
 
 **C implementation — source variants:** [builtins64.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-62) · [mutex64.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-131) · [apr_atomic64.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-31)
@@ -1377,7 +1377,7 @@ APR_DECLARE ( apr_uint32_t ) apr_atomic_xchg32 ( volatile apr_uint32_t * mem , a
 **Call shape [`apr_atomic_xchg32`](../os.lm2#L9440):**
 
 ```lm2
-os\thread\apr\atomic_xchg32(input_mem input_val)
+os.thread\apr\atomic_xchg32(input_mem input_val)
 ```
 
 <details>
@@ -1423,7 +1423,7 @@ APR_DECLARE ( apr_uint64_t ) apr_atomic_xchg64 ( volatile apr_uint64_t * mem , a
 **Call shape [`apr_atomic_xchg64`](../os.lm2#L9495):**
 
 ```lm2
-os\thread\apr\atomic_xchg64(input_mem input_val)
+os.thread\apr\atomic_xchg64(input_mem input_val)
 ```
 
 **C implementation — source variants:** [builtins64.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=en#line-100) · [mutex64.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=en#line-172) · [apr_atomic64.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=en#line-79)
@@ -1456,7 +1456,7 @@ APR_DECLARE ( void * ) apr_atomic_xchgptr ( volatile void * * mem , void * with 
 **Call shape [`apr_atomic_xchgptr`](../os.lm2#L9542):**
 
 ```lm2
-os\thread\apr\atomic_xchgptr(input_mem input_with)
+os.thread\apr\atomic_xchgptr(input_mem input_with)
 ```
 
 <details>
@@ -1502,7 +1502,7 @@ APR_DECLARE ( char * ) apr_collapse_spaces ( char * dest , const char * src )
 **Call shape [`apr_collapse_spaces`](../text.lm2#L934):**
 
 ```lm2
-text\apr\collapse_spaces(input_dest input_src)
+text.apr\collapse_spaces(input_dest input_src)
 ```
 
 **C implementation:** [apr_cpystrn.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-220)
@@ -1536,7 +1536,7 @@ APR_DECLARE ( char * ) apr_cpystrn ( char * dst , const char * src , apr_size_t 
 **Call shape [`apr_cpystrn`](../text.lm2#L952):**
 
 ```lm2
-text\apr\cpystrn(input_dst input_src input_dst_size)
+text.apr\cpystrn(input_dst input_src input_dst_size)
 ```
 
 <details>
@@ -1581,7 +1581,7 @@ APR_DECLARE ( apr_crypto_hash_t * ) apr_crypto_sha256_new ( apr_pool_t * p )
 **Call shape [`apr_crypto_sha256_new`](../random.lm2#L136):**
 
 ```lm2
-random\apr\crypto_sha256_new(input_p)
+random.apr\crypto_sha256_new(input_p)
 ```
 
 **C implementation:** [sha2_glue.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fsha2_glue.c&lang=en#line-38)
@@ -1614,7 +1614,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_atoi ( int * n , const char * str )
 **Call shape [`apr_cstr_atoi`](../text.lm2#L1170):**
 
 ```lm2
-text\apr\cstr_atoi(input_n input_str)
+text.apr\cstr_atoi(input_n input_str)
 ```
 
 <details>
@@ -1656,7 +1656,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_atoi64 ( apr_int64_t * n , const char * st
 **Call shape [`apr_cstr_atoi64`](../text.lm2#L518):**
 
 ```lm2
-text\apr\cstr_atoi64(input_n input_str)
+text.apr\cstr_atoi64(input_n input_str)
 ```
 
 <details>
@@ -1698,7 +1698,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_atoui ( unsigned int * n , const char * st
 **Call shape [`apr_cstr_atoui`](../text.lm2#L1202):**
 
 ```lm2
-text\apr\cstr_atoui(input_n input_str)
+text.apr\cstr_atoui(input_n input_str)
 ```
 
 <details>
@@ -1741,7 +1741,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_atoui64 ( apr_uint64_t * n , const char * 
 **Call shape [`apr_cstr_atoui64`](../text.lm2#L883):**
 
 ```lm2
-text\apr\cstr_atoui64(input_n input_str)
+text.apr\cstr_atoui64(input_n input_str)
 ```
 
 <details>
@@ -1784,7 +1784,7 @@ APR_DECLARE ( int ) apr_cstr_casecmp ( const char * str1 , const char * str2 )
 **Call shape [`apr_cstr_casecmp`](../text.lm2#L216):**
 
 ```lm2
-text\apr\cstr_casecmp(input_str1 input_str2)
+text.apr\cstr_casecmp(input_str1 input_str2)
 ```
 
 <details>
@@ -1829,7 +1829,7 @@ APR_DECLARE ( int ) apr_cstr_casecmpn ( const char * str1 , const char * str2 , 
 **Call shape [`apr_cstr_casecmpn`](../text.lm2#L277):**
 
 ```lm2
-text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
+text.apr\cstr_casecmpn(input_str1 input_str2 input_n)
 ```
 
 <details>
@@ -1872,7 +1872,7 @@ APR_DECLARE ( int ) apr_cstr_count_newlines ( const char * msg )
 **Call shape [`apr_cstr_count_newlines`](../text.lm2#L181):**
 
 ```lm2
-text\apr\cstr_count_newlines(input_msg)
+text.apr\cstr_count_newlines(input_msg)
 ```
 
 <details>
@@ -1912,7 +1912,7 @@ APR_DECLARE ( int ) apr_cstr_match_glob_list ( const char * str , const apr_arra
 **Call shape [`apr_cstr_match_glob_list`](../text.lm2#L341):**
 
 ```lm2
-text\apr\cstr_match_glob_list(input_str input_list)
+text.apr\cstr_match_glob_list(input_str input_list)
 ```
 
 <details>
@@ -1952,7 +1952,7 @@ APR_DECLARE ( int ) apr_cstr_match_list ( const char * str , const apr_array_hea
 **Call shape [`apr_cstr_match_list`](../text.lm2#L349):**
 
 ```lm2
-text\apr\cstr_match_list(input_str input_list)
+text.apr\cstr_match_list(input_str input_list)
 ```
 
 <details>
@@ -1992,7 +1992,7 @@ APR_DECLARE ( const char * ) apr_cstr_skip_prefix ( const char * str , const cha
 **Call shape [`apr_cstr_skip_prefix`](../text.lm2#L228):**
 
 ```lm2
-text\apr\cstr_skip_prefix(input_str input_prefix)
+text.apr\cstr_skip_prefix(input_str input_prefix)
 ```
 
 <details>
@@ -2034,7 +2034,7 @@ APR_DECLARE ( apr_array_header_t * ) apr_cstr_split ( const char * input , const
 **Call shape [`apr_cstr_split`](../text.lm2#L310):**
 
 ```lm2
-text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
+text.apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
 ```
 
 <details>
@@ -2086,7 +2086,7 @@ APR_DECLARE ( void ) apr_cstr_split_append ( apr_array_header_t * array , const 
 **Call shape [`apr_cstr_split_append`](../text.lm2#L456):**
 
 ```lm2
-text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
+text.apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
 ```
 
 <details>
@@ -2129,7 +2129,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_strtoi64 ( apr_int64_t * n , const char * 
 **Call shape [`apr_cstr_strtoi64`](../text.lm2#L538):**
 
 ```lm2
-text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
+text.apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
 ```
 
 <details>
@@ -2183,7 +2183,7 @@ APR_DECLARE ( apr_status_t ) apr_cstr_strtoui64 ( apr_uint64_t * n , const char 
 **Call shape [`apr_cstr_strtoui64`](../text.lm2#L903):**
 
 ```lm2
-text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
+text.apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
 ```
 
 <details>
@@ -2237,7 +2237,7 @@ APR_DECLARE ( char * ) apr_cstr_tokenize ( const char * sep , char * * str )
 **Call shape [`apr_cstr_tokenize`](../text.lm2#L383):**
 
 ```lm2
-text\apr\cstr_tokenize(input_sep input_str)
+text.apr\cstr_tokenize(input_sep input_str)
 ```
 
 <details>
@@ -2279,7 +2279,7 @@ APR_DECLARE ( apr_status_t ) apr_ctime ( char * date_str , apr_time_t t )
 **Call shape [`apr_ctime`](../os.lm2#L13773):**
 
 ```lm2
-os\time\apr\ctime(input_date_str input_t)
+os.time\apr\ctime(input_date_str input_t)
 ```
 
 **C implementation — source variants:** [unix/timestr.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-90) · [win32/timestr.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-82)
@@ -2321,7 +2321,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base16`](../document.lm2#L298):**
 
 ```lm2
-document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1373)
@@ -2363,7 +2363,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base16_binary`](../document.lm2#L475):**
 
 ```lm2
-document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1451)
@@ -2405,7 +2405,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base32`](../document.lm2#L317):**
 
 ```lm2
-document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-899)
@@ -2447,7 +2447,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base32_binary`](../document.lm2#L495):**
 
 ```lm2
-document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1031)
@@ -2489,7 +2489,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base64`](../document.lm2#L336):**
 
 ```lm2
-document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-396)
@@ -2531,7 +2531,7 @@ APR_ENCODE_RELAXED is not specified.
 **Call shape [`apr_decode_base64_binary`](../document.lm2#L515):**
 
 ```lm2
-document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-488)
@@ -2563,7 +2563,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_close ( apr_dir_t * thedir )
 **Call shape [`apr_dir_close`](../fs.lm2#L1022):**
 
 ```lm2
-fs\apr\dir_close(input_thedir)
+fs.apr\dir_close(input_thedir)
 ```
 
 **C implementation — source variants:** [os2/dir.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-54) · [unix/dir.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-109) · [win32/dir.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-106)
@@ -2597,7 +2597,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_make ( const char * path , apr_fileperms_t 
 **Call shape [`apr_dir_make`](../fs.lm2#L251):**
 
 ```lm2
-fs\apr\dir_make(input_path input_perm input_pool)
+fs.apr\dir_make(input_path input_perm input_pool)
 ```
 
 **C implementation — source variants:** [os2/dir.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-133) · [unix/dir.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-297) · [win32/dir.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-289)
@@ -2631,7 +2631,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_make_recursive ( const char * path , apr_fi
 **Call shape [`apr_dir_make_recursive`](../fs.lm2#L260):**
 
 ```lm2
-fs\apr\dir_make_recursive(input_path input_perm input_pool)
+fs.apr\dir_make_recursive(input_path input_perm input_pool)
 ```
 
 **C implementation — source variants:** [dir_make_recurse.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir_make_recurse.c&lang=en#line-63) · [unix/dir.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-310) · [win32/dir.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-342)
@@ -2665,7 +2665,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_open ( apr_dir_t * * new_dir , const char *
 **Call shape [`apr_dir_open`](../fs.lm2#L775):**
 
 ```lm2
-fs\apr\dir_open(input_new_dir input_dirname input_pool)
+fs.apr\dir_open(input_new_dir input_dirname input_pool)
 ```
 
 **C implementation — source variants:** [os2/dir.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-32) · [unix/dir.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-75) · [win32/dir.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-48)
@@ -2699,7 +2699,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_read ( apr_finfo_t * finfo , apr_int32_t wa
 **Call shape [`apr_dir_read`](../fs.lm2#L653):**
 
 ```lm2
-fs\apr\dir_read(input_finfo input_wanted input_thedir)
+fs.apr\dir_read(input_finfo input_wanted input_thedir)
 ```
 
 <details>
@@ -2742,7 +2742,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_remove ( const char * path , apr_pool_t * p
 **Call shape [`apr_dir_remove`](../fs.lm2#L405):**
 
 ```lm2
-fs\apr\dir_remove(input_path input_pool)
+fs.apr\dir_remove(input_path input_pool)
 ```
 
 **C implementation — source variants:** [os2/dir.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-140) · [unix/dir.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-343) · [win32/dir.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-381)
@@ -2774,7 +2774,7 @@ APR_DECLARE ( apr_status_t ) apr_dir_rewind ( apr_dir_t * thedir )
 **Call shape [`apr_dir_rewind`](../fs.lm2#L1028):**
 
 ```lm2
-fs\apr\dir_rewind(input_thedir)
+fs.apr\dir_rewind(input_thedir)
 ```
 
 **C implementation — source variants:** [os2/dir.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-126) · [unix/dir.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-291) · [win32/dir.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-274)
@@ -2808,7 +2808,7 @@ APR_DECLARE ( const char * ) apr_dso_error ( apr_dso_handle_t * dso , char * buf
 **Call shape [`apr_dso_error`](../os.lm2#L526):**
 
 ```lm2
-os\apr\dso_error(input_dso input_buf input_bufsize)
+os.apr\dso_error(input_dso input_buf input_bufsize)
 ```
 
 <details>
@@ -2853,7 +2853,7 @@ APR_DECLARE ( apr_status_t ) apr_dso_load ( apr_dso_handle_t * * res_handle , co
 **Call shape [`apr_dso_load`](../os.lm2#L1081):**
 
 ```lm2
-os\apr\dso_load(input_res_handle input_path input_ctx)
+os.apr\dso_load(input_res_handle input_path input_ctx)
 ```
 
 <details>
@@ -2898,7 +2898,7 @@ APR_DECLARE ( apr_status_t ) apr_dso_sym ( apr_dso_handle_sym_t * ressym , apr_d
 **Call shape [`apr_dso_sym`](../os.lm2#L511):**
 
 ```lm2
-os\apr\dso_sym(input_ressym input_handle input_symname)
+os.apr\dso_sym(input_ressym input_handle input_symname)
 ```
 
 <details>
@@ -2941,7 +2941,7 @@ APR_DECLARE ( apr_status_t ) apr_dso_unload ( apr_dso_handle_t * handle )
 **Call shape [`apr_dso_unload`](../os.lm2#L1450):**
 
 ```lm2
-os\apr\dso_unload(input_handle)
+os.apr\dso_unload(input_handle)
 ```
 
 <details>
@@ -2991,7 +2991,7 @@ APR_ENCODE_STRING) is too big to encode.
 **Call shape [`apr_encode_base16`](../document.lm2#L353):**
 
 ```lm2
-document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1213)
@@ -3030,7 +3030,7 @@ encode.
 **Call shape [`apr_encode_base16_binary`](../document.lm2#L413):**
 
 ```lm2
-document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1269)
@@ -3069,7 +3069,7 @@ APR_ENCODE_STRING) is too big to encode.
 **Call shape [`apr_encode_base32`](../document.lm2#L370):**
 
 ```lm2
-document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-630)
@@ -3108,7 +3108,7 @@ encode.
 **Call shape [`apr_encode_base32_binary`](../document.lm2#L429):**
 
 ```lm2
-document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-741)
@@ -3147,7 +3147,7 @@ APR_ENCODE_STRING) is too big to encode.
 **Call shape [`apr_encode_base64`](../document.lm2#L388):**
 
 ```lm2
-document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-211)
@@ -3186,7 +3186,7 @@ encode.
 **Call shape [`apr_encode_base64_binary`](../document.lm2#L446):**
 
 ```lm2
-document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
+document.binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-280)
@@ -3219,7 +3219,7 @@ APR_DECLARE ( apr_status_t ) apr_env_delete ( const char * envvar , apr_pool_t *
 **Call shape [`apr_env_delete`](../os.lm2#L481):**
 
 ```lm2
-os\apr\env_delete(input_envvar input_pool)
+os.apr\env_delete(input_envvar input_pool)
 ```
 
 **C implementation — source variants:** [unix/env.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-71) · [win32/env.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-163)
@@ -3253,7 +3253,7 @@ APR_DECLARE ( apr_status_t ) apr_env_get ( char * * value , const char * envvar 
 **Call shape [`apr_env_get`](../os.lm2#L1376):**
 
 ```lm2
-os\apr\env_get(input_value input_envvar input_pool)
+os.apr\env_get(input_value input_envvar input_pool)
 ```
 
 **C implementation — source variants:** [unix/env.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-31) · [win32/env.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-45)
@@ -3287,7 +3287,7 @@ APR_DECLARE ( apr_status_t ) apr_env_set ( const char * envvar , const char * va
 **Call shape [`apr_env_set`](../os.lm2#L455):**
 
 ```lm2
-os\apr\env_set(input_envvar input_value input_pool)
+os.apr\env_set(input_envvar input_value input_pool)
 ```
 
 **C implementation — source variants:** [unix/env.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-49) · [win32/env.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-121)
@@ -3324,7 +3324,7 @@ detected or the string was NULL
 **Call shape [`apr_escape_echo`](../text.lm2#L1020):**
 
 ```lm2
-text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
+text.apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
 ```
 
 <details>
@@ -3371,7 +3371,7 @@ detected or the string was NULL
 **Call shape [`apr_escape_entity`](../text.lm2#L1040):**
 
 ```lm2
-text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
+text.apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
 ```
 
 <details>
@@ -3415,7 +3415,7 @@ APR_DECLARE ( apr_status_t ) apr_escape_hex ( char * dest , const void * src , a
 **Call shape [`apr_escape_hex`](../text.lm2#L1136):**
 
 ```lm2
-text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
+text.apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
 ```
 
 **C implementation:** [apr_escape.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-980)
@@ -3451,7 +3451,7 @@ APR_DECLARE ( apr_status_t ) apr_escape_ldap ( char * dest , const void * src , 
 **Call shape [`apr_escape_ldap`](../text.lm2#L1156):**
 
 ```lm2
-text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
+text.apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
 ```
 
 **C implementation:** [apr_escape.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1144)
@@ -3488,7 +3488,7 @@ detected or if the string was NULL
 **Call shape [`apr_escape_path`](../text.lm2#L999):**
 
 ```lm2
-text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
+text.apr\escape_path(input_escaped input_path input_slen input_partial input_len)
 ```
 
 <details>
@@ -3532,7 +3532,7 @@ detected or the string was NULL
 **Call shape [`apr_escape_path_segment`](../text.lm2#L1058):**
 
 ```lm2
-text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
+text.apr\escape_path_segment(input_escaped input_str input_slen input_len)
 ```
 
 **C implementation:** [apr_escape.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-301)
@@ -3568,7 +3568,7 @@ detected or the string was NULL
 **Call shape [`apr_escape_shell`](../text.lm2#L1068):**
 
 ```lm2
-text\apr\escape_shell(input_escaped input_str input_slen input_len)
+text.apr\escape_shell(input_escaped input_str input_slen input_len)
 ```
 
 <details>
@@ -3611,7 +3611,7 @@ detected or if the stirng was NULL
 **Call shape [`apr_escape_urlencoded`](../text.lm2#L1078):**
 
 ```lm2
-text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
+text.apr\escape_urlencoded(input_escaped input_str input_slen input_len)
 ```
 
 **C implementation:** [apr_escape.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-452)
@@ -3646,7 +3646,7 @@ APR_DECLARE ( apr_status_t ) apr_file_append ( const char * from_path , const ch
 **Call shape [`apr_file_append`](../fs.lm2#L295):**
 
 ```lm2
-fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
+fs.apr\file_append(input_from_path input_to_path input_perms input_pool)
 ```
 
 **C implementation:** [copy.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=en#line-110)
@@ -3681,7 +3681,7 @@ APR_DECLARE ( apr_status_t ) apr_file_attrs_set ( const char * fname , apr_filea
 **Call shape [`apr_file_attrs_set`](../fs.lm2#L209):**
 
 ```lm2
-fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
+fs.apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
 ```
 
 <details>
@@ -3723,7 +3723,7 @@ APR_DECLARE ( apr_status_t ) apr_file_buffer_set ( apr_file_t * thefile , char *
 **Call shape [`apr_file_buffer_set`](../fs.lm2#L608):**
 
 ```lm2
-fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
+fs.apr\file_buffer_set(input_thefile input_buffer input_bufsize)
 ```
 
 **C implementation — source variants:** [os2/buffer.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=en#line-20) · [unix/buffer.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=en#line-21) · [win32/buffer.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=en#line-20)
@@ -3755,7 +3755,7 @@ APR_DECLARE ( apr_size_t ) apr_file_buffer_size_get ( apr_file_t * thefile )
 **Call shape [`apr_file_buffer_size_get`](../fs.lm2#L1071):**
 
 ```lm2
-fs\apr\file_buffer_size_get(input_thefile)
+fs.apr\file_buffer_size_get(input_thefile)
 ```
 
 **C implementation — source variants:** [os2/buffer.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=en#line-56) · [unix/buffer.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=en#line-57) · [win32/buffer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=en#line-62)
@@ -3787,7 +3787,7 @@ APR_DECLARE ( apr_status_t ) apr_file_close ( apr_file_t * file )
 **Call shape [`apr_file_close`](../fs.lm2#L1051):**
 
 ```lm2
-fs\apr\file_close(input_file)
+fs.apr\file_close(input_file)
 ```
 
 **C implementation — source variants:** [os2/open.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-122) · [unix/open.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-253) · [win32/open.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-493)
@@ -3822,7 +3822,7 @@ APR_DECLARE ( apr_status_t ) apr_file_copy ( const char * from_path , const char
 **Call shape [`apr_file_copy`](../fs.lm2#L306):**
 
 ```lm2
-fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
+fs.apr\file_copy(input_from_path input_to_path input_perms input_pool)
 ```
 
 <details>
@@ -3863,7 +3863,7 @@ APR_DECLARE ( apr_status_t ) apr_file_data_get ( void * * data , const char * ke
 **Call shape [`apr_file_data_get`](../fs.lm2#L744):**
 
 ```lm2
-fs\apr\file_data_get(input_data input_key input_file)
+fs.apr\file_data_get(input_data input_key input_file)
 ```
 
 **C implementation:** [fileacc.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-108)
@@ -3898,7 +3898,7 @@ APR_DECLARE ( apr_status_t ) apr_file_data_set ( apr_file_t * file , void * data
 **Call shape [`apr_file_data_set`](../fs.lm2#L545):**
 
 ```lm2
-fs\apr\file_data_set(input_file input_data input_key input_cleanup)
+fs.apr\file_data_set(input_file input_data input_key input_cleanup)
 ```
 
 **C implementation:** [fileacc.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-114)
@@ -3930,7 +3930,7 @@ APR_DECLARE ( apr_status_t ) apr_file_datasync ( apr_file_t * thefile )
 **Call shape [`apr_file_datasync`](../fs.lm2#L1081):**
 
 ```lm2
-fs\apr\file_datasync(input_thefile)
+fs.apr\file_datasync(input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-312) · [unix/readwrite.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-377) · [win32/readwrite.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-729)
@@ -3964,7 +3964,7 @@ APR_DECLARE ( apr_status_t ) apr_file_dup ( apr_file_t * * new_file , apr_file_t
 **Call shape [`apr_file_dup`](../fs.lm2#L846):**
 
 ```lm2
-fs\apr\file_dup(input_new_file input_old_file input_p)
+fs.apr\file_dup(input_new_file input_old_file input_p)
 ```
 
 **C implementation — source variants:** [os2/filedup.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-66) · [unix/filedup.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-128) · [win32/filedup.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-26)
@@ -3998,7 +3998,7 @@ APR_DECLARE ( apr_status_t ) apr_file_dup2 ( apr_file_t * new_file , apr_file_t 
 **Call shape [`apr_file_dup2`](../fs.lm2#L578):**
 
 ```lm2
-fs\apr\file_dup2(input_new_file input_old_file input_p)
+fs.apr\file_dup2(input_new_file input_old_file input_p)
 ```
 
 **C implementation — source variants:** [os2/filedup.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-78) · [unix/filedup.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-134) · [win32/filedup.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-69)
@@ -4030,7 +4030,7 @@ APR_DECLARE ( apr_status_t ) apr_file_eof ( apr_file_t * fptr )
 **Call shape [`apr_file_eof`](../fs.lm2#L1061):**
 
 ```lm2
-fs\apr\file_eof(input_fptr)
+fs.apr\file_eof(input_fptr)
 ```
 
 **C implementation — source variants:** [os2/open.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-216) · [unix/open.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-325) · [win32/open.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-671)
@@ -4062,7 +4062,7 @@ APR_DECLARE ( apr_int32_t ) apr_file_flags_get ( apr_file_t * f )
 **Call shape [`apr_file_flags_get`](../fs.lm2#L1041):**
 
 ```lm2
-fs\apr\file_flags_get(input_f)
+fs.apr\file_flags_get(input_f)
 ```
 
 <a id="worked-capi_1046752e221e8a0b"></a>
@@ -4072,10 +4072,10 @@ Collect the inputs of `file_flags_get` in one method description.
 
 ```lm2
 ReadFileFlagsGet:
-    f :@fs\apr\apr_file_t
-    return: fs\apr\apr_int32_t
+    f :@fs.apr\apr_file_t
+    return: fs.apr\apr_int32_t
     run:
-        return: fs\apr\file_flags_get(f)
+        return: fs.apr\file_flags_get(f)
 ```
 
 Calling `run` yields a `apr_int32_t` value that another method of the same input type can receive.
@@ -4109,7 +4109,7 @@ APR_DECLARE ( apr_status_t ) apr_file_flush ( apr_file_t * thefile )
 **Call shape [`apr_file_flush`](../fs.lm2#L1087):**
 
 ```lm2
-fs\apr\file_flush(input_thefile)
+fs.apr\file_flush(input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-284) · [unix/readwrite.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-338) · [win32/readwrite.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-689)
@@ -4142,7 +4142,7 @@ APR_DECLARE ( apr_status_t ) apr_file_getc ( char * ch , apr_file_t * thefile )
 **Call shape [`apr_file_getc`](../fs.lm2#L715):**
 
 ```lm2
-fs\apr\file_getc(input_ch input_thefile)
+fs.apr\file_getc(input_ch input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-249) · [unix/readwrite.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-301) · [win32/readwrite.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-557)
@@ -4176,7 +4176,7 @@ APR_DECLARE ( apr_status_t ) apr_file_gets ( char * str , int len , apr_file_t *
 **Call shape [`apr_file_gets`](../fs.lm2#L702):**
 
 ```lm2
-fs\apr\file_gets(input_str input_len input_thefile)
+fs.apr\file_gets(input_str input_len input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-317) · [unix/readwrite.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-413) · [win32/readwrite.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-583)
@@ -4210,7 +4210,7 @@ APR_DECLARE ( apr_status_t ) apr_file_info_get ( apr_finfo_t * finfo , apr_int32
 **Call shape [`apr_file_info_get`](../fs.lm2#L668):**
 
 ```lm2
-fs\apr\file_info_get(input_finfo input_wanted input_thefile)
+fs.apr\file_info_get(input_finfo input_wanted input_thefile)
 ```
 
 **C implementation — source variants:** [netware/filestat.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-107) · [os2/filestat.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-89) · [unix/filestat.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-151) · [win32/filestat.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-486)
@@ -4243,7 +4243,7 @@ APR_DECLARE ( apr_status_t ) apr_file_link ( const char * from_path , const char
 **Call shape [`apr_file_link`](../fs.lm2#L170):**
 
 ```lm2
-fs\apr\file_link(input_from_path input_to_path)
+fs.apr\file_link(input_from_path input_to_path)
 ```
 
 **C implementation — source variants:** [unix/open.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-409) · [win32/open.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-588)
@@ -4276,7 +4276,7 @@ APR_DECLARE ( apr_status_t ) apr_file_lock ( apr_file_t * thefile , int type )
 **Call shape [`apr_file_lock`](../fs.lm2#L508):**
 
 ```lm2
-fs\apr\file_lock(input_thefile input_type)
+fs.apr\file_lock(input_thefile input_type)
 ```
 
 **C implementation — source variants:** [netware/flock.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=en#line-21) · [os2/flock.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=en#line-19) · [unix/flock.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=en#line-26) · [win32/flock.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=en#line-19)
@@ -4311,7 +4311,7 @@ APR_DECLARE ( apr_status_t ) apr_file_mktemp ( apr_file_t * * fp , char * templ 
 **Call shape [`apr_file_mktemp`](../fs.lm2#L903):**
 
 ```lm2
-fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
+fs.apr\file_mktemp(input_fp input_templ input_flags input_p)
 ```
 
 <details>
@@ -4356,7 +4356,7 @@ APR_DECLARE ( apr_status_t ) apr_file_mtime_set ( const char * fname , apr_time_
 **Call shape [`apr_file_mtime_set`](../fs.lm2#L275):**
 
 ```lm2
-fs\apr\file_mtime_set(input_fname input_mtime input_pool)
+fs.apr\file_mtime_set(input_fname input_mtime input_pool)
 ```
 
 <details>
@@ -4397,7 +4397,7 @@ APR_DECLARE ( apr_status_t ) apr_file_name_get ( const char * * new_path , apr_f
 **Call shape [`apr_file_name_get`](../fs.lm2#L353):**
 
 ```lm2
-fs\apr\file_name_get(input_new_path input_thefile)
+fs.apr\file_name_get(input_new_path input_thefile)
 ```
 
 **C implementation:** [fileacc.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-22)
@@ -4431,7 +4431,7 @@ APR_DECLARE ( apr_status_t ) apr_file_namedpipe_create ( const char * filename ,
 **Call shape [`apr_file_namedpipe_create`](../fs.lm2#L237):**
 
 ```lm2
-fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
+fs.apr\file_namedpipe_create(input_filename input_perm input_pool)
 ```
 
 **C implementation — source variants:** [netware/pipe.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-232) · [os2/pipe.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-166) · [unix/pipe.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-280) · [win32/pipe.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-228)
@@ -4467,7 +4467,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open ( apr_file_t * * newf , const char * 
 **Call shape [`apr_file_open`](../fs.lm2#L831):**
 
 ```lm2
-fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
+fs.apr\file_open(input_newf input_fname input_flag input_perm input_pool)
 ```
 
 <details>
@@ -4512,7 +4512,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_flags_stderr ( apr_file_t * * thefile
 **Call shape [`apr_file_open_flags_stderr`](../fs.lm2#L791):**
 
 ```lm2
-fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
+fs.apr\file_open_flags_stderr(input_thefile input_flags input_pool)
 ```
 
 <details>
@@ -4555,7 +4555,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_flags_stdin ( apr_file_t * * thefile 
 **Call shape [`apr_file_open_flags_stdin`](../fs.lm2#L800):**
 
 ```lm2
-fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
+fs.apr\file_open_flags_stdin(input_thefile input_flags input_pool)
 ```
 
 <details>
@@ -4598,7 +4598,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_flags_stdout ( apr_file_t * * thefile
 **Call shape [`apr_file_open_flags_stdout`](../fs.lm2#L809):**
 
 ```lm2
-fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
+fs.apr\file_open_flags_stdout(input_thefile input_flags input_pool)
 ```
 
 <details>
@@ -4640,7 +4640,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_stderr ( apr_file_t * * thefile , apr
 **Call shape [`apr_file_open_stderr`](../fs.lm2#L871):**
 
 ```lm2
-fs\apr\file_open_stderr(input_thefile input_pool)
+fs.apr\file_open_stderr(input_thefile input_pool)
 ```
 
 <details>
@@ -4684,7 +4684,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_stdin ( apr_file_t * * thefile , apr_
 **Call shape [`apr_file_open_stdin`](../fs.lm2#L878):**
 
 ```lm2
-fs\apr\file_open_stdin(input_thefile input_pool)
+fs.apr\file_open_stdin(input_thefile input_pool)
 ```
 
 **C implementation — source variants:** [os2/open.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-267) · [unix/open.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-372) · [win32/open.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-746)
@@ -4717,7 +4717,7 @@ APR_DECLARE ( apr_status_t ) apr_file_open_stdout ( apr_file_t * * thefile , apr
 **Call shape [`apr_file_open_stdout`](../fs.lm2#L885):**
 
 ```lm2
-fs\apr\file_open_stdout(input_thefile input_pool)
+fs.apr\file_open_stdout(input_thefile input_pool)
 ```
 
 **C implementation — source variants:** [os2/open.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-261) · [unix/open.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-366) · [win32/open.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-741)
@@ -4750,7 +4750,7 @@ APR_DECLARE ( apr_status_t ) apr_file_perms_set ( const char * fname , apr_filep
 **Call shape [`apr_file_perms_set`](../fs.lm2#L222):**
 
 ```lm2
-fs\apr\file_perms_set(input_fname input_perms)
+fs.apr\file_perms_set(input_fname input_perms)
 ```
 
 <details>
@@ -4796,7 +4796,7 @@ APR_DECLARE ( apr_status_t ) apr_file_pipe_create ( apr_file_t * * in , apr_file
 **Call shape [`apr_file_pipe_create`](../fs.lm2#L959):**
 
 ```lm2
-fs\apr\file_pipe_create(input_in input_out input_pool)
+fs.apr\file_pipe_create(input_in input_out input_pool)
 ```
 
 <details>
@@ -4838,7 +4838,7 @@ APR_DECLARE ( apr_status_t ) apr_file_pipe_create_ex ( apr_file_t * * in , apr_f
 **Call shape [`apr_file_pipe_create_ex`](../fs.lm2#L922):**
 
 ```lm2
-fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
+fs.apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
 ```
 
 <details>
@@ -4883,7 +4883,7 @@ APR_DECLARE ( apr_status_t ) apr_file_pipe_create_pools ( apr_file_t * * in , ap
 **Call shape [`apr_file_pipe_create_pools`](../fs.lm2#L942):**
 
 ```lm2
-fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
+fs.apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
 ```
 
 <details>
@@ -4923,7 +4923,7 @@ APR_DECLARE ( apr_status_t ) apr_file_pipe_timeout_get ( apr_file_t * thepipe , 
 **Call shape [`apr_file_pipe_timeout_get`](../fs.lm2#L591):**
 
 ```lm2
-fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
+fs.apr\file_pipe_timeout_get(input_thepipe input_timeout)
 ```
 
 **C implementation — source variants:** [netware/pipe.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-90) · [os2/pipe.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-197) · [unix/pipe.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-127) · [win32/pipe.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-58)
@@ -4956,7 +4956,7 @@ APR_DECLARE ( apr_status_t ) apr_file_pipe_timeout_set ( apr_file_t * thepipe , 
 **Call shape [`apr_file_pipe_timeout_set`](../fs.lm2#L426):**
 
 ```lm2
-fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
+fs.apr\file_pipe_timeout_set(input_thepipe input_timeout)
 ```
 
 **C implementation — source variants:** [netware/pipe.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-71) · [os2/pipe.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-174) · [unix/pipe.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-108) · [win32/pipe.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-38)
@@ -5021,7 +5021,7 @@ APR_DECLARE ( apr_status_t ) apr_file_putc ( char ch , apr_file_t * thefile )
 **Call shape [`apr_file_putc`](../fs.lm2#L183):**
 
 ```lm2
-fs\apr\file_putc(input_ch input_thefile)
+fs.apr\file_putc(input_ch input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-222) · [unix/readwrite.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-288) · [win32/readwrite.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-544)
@@ -5054,7 +5054,7 @@ APR_DECLARE ( apr_status_t ) apr_file_puts ( const char * str , apr_file_t * the
 **Call shape [`apr_file_puts`](../fs.lm2#L379):**
 
 ```lm2
-fs\apr\file_puts(input_str input_thefile)
+fs.apr\file_puts(input_str input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-275) · [unix/readwrite.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-308) · [win32/readwrite.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-576)
@@ -5088,7 +5088,7 @@ APR_DECLARE ( apr_status_t ) apr_file_read ( apr_file_t * thefile , void * buf ,
 **Call shape [`apr_file_read`](../fs.lm2#L563):**
 
 ```lm2
-fs\apr\file_read(input_thefile input_buf input_nbytes)
+fs.apr\file_read(input_thefile input_buf input_nbytes)
 ```
 
 <details>
@@ -5131,7 +5131,7 @@ APR_DECLARE ( apr_status_t ) apr_file_read_full ( apr_file_t * thefile , void * 
 **Call shape [`apr_file_read_full`](../fs.lm2#L528):**
 
 ```lm2
-fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
+fs.apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
 ```
 
 <details>
@@ -5175,7 +5175,7 @@ APR_DECLARE ( apr_status_t ) apr_file_remove ( const char * path , apr_pool_t * 
 **Call shape [`apr_file_remove`](../fs.lm2#L412):**
 
 ```lm2
-fs\apr\file_remove(input_path input_pool)
+fs.apr\file_remove(input_path input_pool)
 ```
 
 **C implementation — source variants:** [os2/open.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-154) · [unix/open.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-258) · [win32/open.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-508)
@@ -5209,7 +5209,7 @@ APR_DECLARE ( apr_status_t ) apr_file_rename ( const char * from_path , const ch
 **Call shape [`apr_file_rename`](../fs.lm2#L320):**
 
 ```lm2
-fs\apr\file_rename(input_from_path input_to_path input_pool)
+fs.apr\file_rename(input_from_path input_to_path input_pool)
 ```
 
 <details>
@@ -5252,7 +5252,7 @@ APR_DECLARE ( apr_status_t ) apr_file_seek ( apr_file_t * thefile , apr_seek_whe
 **Call shape [`apr_file_seek`](../fs.lm2#L456):**
 
 ```lm2
-fs\apr\file_seek(input_thefile input_where input_offset)
+fs.apr\file_seek(input_thefile input_where input_offset)
 ```
 
 **C implementation — source variants:** [os2/seek.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=en#line-56) · [unix/seek.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=en#line-52) · [win32/seek.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=en#line-72)
@@ -5286,7 +5286,7 @@ APR_DECLARE ( apr_status_t ) apr_file_setaside ( apr_file_t * * new_file , apr_f
 **Call shape [`apr_file_setaside`](../fs.lm2#L856):**
 
 ```lm2
-fs\apr\file_setaside(input_new_file input_old_file input_p)
+fs.apr\file_setaside(input_new_file input_old_file input_p)
 ```
 
 **C implementation — source variants:** [os2/filedup.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-85) · [unix/filedup.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-140) · [win32/filedup.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-189)
@@ -5318,7 +5318,7 @@ APR_DECLARE ( apr_status_t ) apr_file_sync ( apr_file_t * thefile )
 **Call shape [`apr_file_sync`](../fs.lm2#L1093):**
 
 ```lm2
-fs\apr\file_sync(input_thefile)
+fs.apr\file_sync(input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-307) · [unix/readwrite.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-353) · [win32/readwrite.c:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-714)
@@ -5351,7 +5351,7 @@ APR_DECLARE ( apr_status_t ) apr_file_trunc ( apr_file_t * fp , apr_off_t offset
 **Call shape [`apr_file_trunc`](../fs.lm2#L439):**
 
 ```lm2
-fs\apr\file_trunc(input_fp input_offset)
+fs.apr\file_trunc(input_fp input_offset)
 ```
 
 **C implementation — source variants:** [os2/seek.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=en#line-107) · [unix/seek.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=en#line-99) · [win32/seek.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=en#line-157)
@@ -5384,7 +5384,7 @@ APR_DECLARE ( apr_status_t ) apr_file_ungetc ( char ch , apr_file_t * thefile )
 **Call shape [`apr_file_ungetc`](../fs.lm2#L190):**
 
 ```lm2
-fs\apr\file_ungetc(input_ch input_thefile)
+fs.apr\file_ungetc(input_ch input_thefile)
 ```
 
 **C implementation — source variants:** [os2/readwrite.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-242) · [unix/readwrite.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-295) · [win32/readwrite.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-551)
@@ -5416,7 +5416,7 @@ APR_DECLARE ( apr_status_t ) apr_file_unlock ( apr_file_t * thefile )
 **Call shape [`apr_file_unlock`](../fs.lm2#L1099):**
 
 ```lm2
-fs\apr\file_unlock(input_thefile)
+fs.apr\file_unlock(input_thefile)
 ```
 
 **C implementation — source variants:** [netware/flock.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=en#line-33) · [os2/flock.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=en#line-30) · [unix/flock.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=en#line-85) · [win32/flock.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=en#line-65)
@@ -5450,7 +5450,7 @@ APR_DECLARE ( apr_status_t ) apr_file_write ( apr_file_t * thefile , const void 
 **Call shape [`apr_file_write`](../fs.lm2#L493):**
 
 ```lm2
-fs\apr\file_write(input_thefile input_buf input_nbytes)
+fs.apr\file_write(input_thefile input_buf input_nbytes)
 ```
 
 <details>
@@ -5493,7 +5493,7 @@ APR_DECLARE ( apr_status_t ) apr_file_write_full ( apr_file_t * thefile , const 
 **Call shape [`apr_file_write_full`](../fs.lm2#L476):**
 
 ```lm2
-fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
+fs.apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
 ```
 
 <details>
@@ -5539,7 +5539,7 @@ APR_DECLARE ( apr_status_t ) apr_file_writev ( apr_file_t * thefile , const stru
 **Call shape [`apr_file_writev`](../fs.lm2#L627):**
 
 ```lm2
-fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
+fs.apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
 ```
 
 <details>
@@ -5582,7 +5582,7 @@ APR_DECLARE ( apr_status_t ) apr_file_writev_full ( apr_file_t * thefile , const
 **Call shape [`apr_file_writev_full`](../fs.lm2#L638):**
 
 ```lm2
-fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
+fs.apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
 ```
 
 **C implementation:** [fullrw.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-65)
@@ -5615,7 +5615,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_encoding ( int * style , apr_pool_t * 
 **Call shape [`apr_filepath_encoding`](../fs.lm2#L729):**
 
 ```lm2
-fs\apr\filepath_encoding(input_style input_p)
+fs.apr\filepath_encoding(input_style input_p)
 ```
 
 **C implementation — source variants:** [unix/filepath.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-306) · [win32/filepath.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-993)
@@ -5649,7 +5649,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_get ( char * * path , apr_int32_t flag
 **Call shape [`apr_filepath_get`](../fs.lm2#L974):**
 
 ```lm2
-fs\apr\filepath_get(input_path input_flags input_p)
+fs.apr\filepath_get(input_path input_flags input_p)
 ```
 
 **C implementation — source variants:** [netware/filesys.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=en#line-67) · [os2/filesys.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=en#line-109) · [filepath.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-37) · [win32/filesys.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=en#line-173)
@@ -5683,7 +5683,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_list_merge ( char * * liststr , apr_ar
 **Call shape [`apr_filepath_list_merge`](../fs.lm2#L1011):**
 
 ```lm2
-fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
+fs.apr\filepath_list_merge(input_liststr input_pathelts input_p)
 ```
 
 **C implementation — source variants:** [unix/filepath.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-299) · [win32/filepath.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-985)
@@ -5717,7 +5717,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_list_split ( apr_array_header_t * * pa
 **Call shape [`apr_filepath_list_split`](../fs.lm2#L760):**
 
 ```lm2
-fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
+fs.apr\filepath_list_split(input_pathelts input_liststr input_p)
 ```
 
 **C implementation — source variants:** [unix/filepath.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-292) · [win32/filepath.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-978)
@@ -5753,7 +5753,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_merge ( char * * newpath , const char 
 **Call shape [`apr_filepath_merge`](../fs.lm2#L995):**
 
 ```lm2
-fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
+fs.apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
 ```
 
 **C implementation — source variants:** [unix/filepath.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-81) · [win32/filepath.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-352)
@@ -5785,7 +5785,7 @@ APR_DECLARE ( const char * ) apr_filepath_name_get ( const char * pathname )
 **Call shape [`apr_filepath_name_get`](../text.lm2#L192):**
 
 ```lm2
-text\apr\filepath_name_get(input_pathname)
+text.apr\filepath_name_get(input_pathname)
 ```
 
 <details>
@@ -5831,7 +5831,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_root ( const char * * rootpath , const
 **Call shape [`apr_filepath_root`](../fs.lm2#L340):**
 
 ```lm2
-fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
+fs.apr\filepath_root(input_rootpath input_filepath input_flags input_p)
 ```
 
 <details>
@@ -5873,7 +5873,7 @@ APR_DECLARE ( apr_status_t ) apr_filepath_set ( const char * path , apr_pool_t *
 **Call shape [`apr_filepath_set`](../fs.lm2#L392):**
 
 ```lm2
-fs\apr\filepath_set(input_path input_p)
+fs.apr\filepath_set(input_path input_p)
 ```
 
 **C implementation — source variants:** [netware/filesys.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=en#line-98) · [os2/filesys.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=en#line-137) · [filepath.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-56) · [win32/filesys.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=en#line-206)
@@ -5907,7 +5907,7 @@ APR_DECLARE ( apr_status_t ) apr_fnmatch ( const char * pattern , const char * s
 **Call shape [`apr_fnmatch`](../text.lm2#L294):**
 
 ```lm2
-text\apr\fnmatch(input_pattern input_strings input_flags)
+text.apr\fnmatch(input_pattern input_strings input_flags)
 ```
 
 <details>
@@ -5982,7 +5982,7 @@ APR_DECLARE ( int ) apr_fnmatch_test ( const char * pattern )
 **Call shape [`apr_fnmatch_test`](../text.lm2#L203):**
 
 ```lm2
-text\apr\fnmatch_test(input_pattern)
+text.apr\fnmatch_test(input_pattern)
 ```
 
 <a id="worked-capi_02268407ea42fabc"></a>
@@ -5991,7 +5991,7 @@ text\apr\fnmatch_test(input_pattern)
 Compare the result of `fnmatch_test` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := text\apr\fnmatch_test(pattern), matches := observed = expected
+int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6026,7 +6026,7 @@ APR_DECLARE ( apr_status_t ) apr_generate_random_bytes ( unsigned char * buf , a
 **Call shape [`apr_generate_random_bytes`](../os.lm2#L1389):**
 
 ```lm2
-os\apr\generate_random_bytes(input_buf input_length)
+os.apr\generate_random_bytes(input_buf input_length)
 ```
 
 <a id="worked-capi_83f41cb3509e3af4"></a>
@@ -6035,7 +6035,7 @@ os\apr\generate_random_bytes(input_buf input_length)
 Call `generate_random_bytes` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\apr\apr_status_t os\apr\generate_random_bytes(buf length)
+observed :os.apr\apr_status_t os.apr\generate_random_bytes(buf length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -6072,7 +6072,7 @@ APR_DECLARE ( apr_status_t ) apr_gethostname ( char * buf , int len , apr_pool_t
 **Call shape [`apr_gethostname`](../net.lm2#L645):**
 
 ```lm2
-net\apr\gethostname(input_buf input_len input_cont)
+net.apr\gethostname(input_buf input_len input_cont)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-132) · [unix/sockopt.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-389) · [win32/sockopt.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-289)
@@ -6106,7 +6106,7 @@ APR_DECLARE ( apr_status_t ) apr_getnameinfo ( char * * hostname , apr_sockaddr_
 **Call shape [`apr_getnameinfo`](../net.lm2#L816):**
 
 ```lm2
-net\apr\getnameinfo(input_hostname input_sa input_flags)
+net.apr\getnameinfo(input_hostname input_sa input_flags)
 ```
 
 **C implementation:** [sockaddr.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-741)
@@ -6146,7 +6146,7 @@ APR_SUCCESS  --  The next option was found.
 **Call shape [`apr_getopt`](../text.lm2#L477):**
 
 ```lm2
-text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
+text.apr\getopt(input_os input_opts input_option_ch input_option_arg)
 ```
 
 **C implementation:** [getopt.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-71)
@@ -6181,7 +6181,7 @@ APR_DECLARE ( apr_status_t ) apr_getopt_init ( apr_getopt_t * * os , apr_pool_t 
 **Call shape [`apr_getopt_init`](../text.lm2#L1188):**
 
 ```lm2
-text\apr\getopt_init(input_os input_cont input_argc input_argv)
+text.apr\getopt_init(input_os input_cont input_argc input_argv)
 ```
 
 **C implementation:** [getopt.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-40)
@@ -6227,7 +6227,7 @@ at the end (the original argv is unaffected).
 **Call shape [`apr_getopt_long`](../text.lm2#L504):**
 
 ```lm2
-text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
+text.apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
 ```
 
 **C implementation:** [getopt.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-200)
@@ -6260,7 +6260,7 @@ APR_DECLARE ( apr_status_t ) apr_getservbyname ( apr_sockaddr_t * sockaddr , con
 **Call shape [`apr_getservbyname`](../net.lm2#L228):**
 
 ```lm2
-net\apr\getservbyname(input_sockaddr input_servname)
+net.apr\getservbyname(input_sockaddr input_servname)
 ```
 
 **C implementation:** [sockaddr.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-871)
@@ -6294,7 +6294,7 @@ APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
 **Call shape [`apr_gid_compare`](../os.lm2#L387):**
 
 ```lm2
-os\apr\gid_compare(input_left input_right)
+os.apr\gid_compare(input_left input_right)
 ```
 
 <a id="worked-capi_af828884b3263df4"></a>
@@ -6303,7 +6303,7 @@ os\apr\gid_compare(input_left input_right)
 Call `gid_compare` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\apr\apr_status_t os\apr\gid_compare(left right)
+observed :os.apr\apr_status_t os.apr\gid_compare(left right)
 matched :int (observed = expectedStatus)
 ```
 
@@ -6340,7 +6340,7 @@ APR_DECLARE ( apr_status_t ) apr_gid_get ( apr_gid_t * groupid , const char * gr
 **Call shape [`apr_gid_get`](../os.lm2#L541):**
 
 ```lm2
-os\apr\gid_get(input_groupid input_groupname input_p)
+os.apr\gid_get(input_groupid input_groupname input_p)
 ```
 
 **C implementation — source variants:** [netware/groupinfo.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-37) · [unix/groupinfo.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-61) · [win32/groupinfo.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-25)
@@ -6374,7 +6374,7 @@ APR_DECLARE ( apr_status_t ) apr_gid_name_get ( char * * groupname , apr_gid_t g
 **Call shape [`apr_gid_name_get`](../os.lm2#L1332):**
 
 ```lm2
-os\apr\gid_name_get(input_groupname input_groupid input_p)
+os.apr\gid_name_get(input_groupname input_groupid input_p)
 ```
 
 **C implementation — source variants:** [netware/groupinfo.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-31) · [unix/groupinfo.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-33) · [win32/groupinfo.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-69)
@@ -6408,7 +6408,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_child_init ( apr_global_mutex_t * 
 **Call shape [`apr_global_mutex_child_init`](../os.lm2#L9215):**
 
 ```lm2
-os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
+os.thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
 ```
 
 **C implementation:** [global_mutex.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-82)
@@ -6443,7 +6443,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_create ( apr_global_mutex_t * * mu
 **Call shape [`apr_global_mutex_create`](../os.lm2#L9197):**
 
 ```lm2
-os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
+os.thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
 ```
 
 <details>
@@ -6487,7 +6487,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_destroy ( apr_global_mutex_t * mut
 **Call shape [`apr_global_mutex_destroy`](../os.lm2#L9626):**
 
 ```lm2
-os\thread\apr\global_mutex_destroy(input_mutex)
+os.thread\apr\global_mutex_destroy(input_mutex)
 ```
 
 <a id="worked-capi_adc78b75b2e28bfe"></a>
@@ -6496,7 +6496,7 @@ os\thread\apr\global_mutex_destroy(input_mutex)
 Call `global_mutex_destroy` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\thread\apr\apr_status_t os\thread\apr\global_mutex_destroy(mutex)
+observed :os.thread\apr\apr_status_t os.thread\apr\global_mutex_destroy(mutex)
 matched :int (observed = expectedStatus)
 ```
 
@@ -6531,7 +6531,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_lock ( apr_global_mutex_t * mutex 
 **Call shape [`apr_global_mutex_lock`](../os.lm2#L9633):**
 
 ```lm2
-os\thread\apr\global_mutex_lock(input_mutex)
+os.thread\apr\global_mutex_lock(input_mutex)
 ```
 
 **C implementation:** [global_mutex.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-93)
@@ -6563,7 +6563,7 @@ APR_DECLARE ( const char * ) apr_global_mutex_lockfile ( apr_global_mutex_t * mu
 **Call shape [`apr_global_mutex_lockfile`](../os.lm2#L9658):**
 
 ```lm2
-os\thread\apr\global_mutex_lockfile(input_mutex)
+os.thread\apr\global_mutex_lockfile(input_mutex)
 ```
 
 **C implementation:** [global_mutex.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-220)
@@ -6595,7 +6595,7 @@ APR_DECLARE ( apr_lockmech_e ) apr_global_mutex_mech ( apr_global_mutex_t * mute
 **Call shape [`apr_global_mutex_mech`](../os.lm2#L9616):**
 
 ```lm2
-os\thread\apr\global_mutex_mech(input_mutex)
+os.thread\apr\global_mutex_mech(input_mutex)
 ```
 
 **C implementation:** [global_mutex.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-225)
@@ -6627,7 +6627,7 @@ APR_DECLARE ( const char * ) apr_global_mutex_name ( apr_global_mutex_t * mutex 
 **Call shape [`apr_global_mutex_name`](../os.lm2#L9665):**
 
 ```lm2
-os\thread\apr\global_mutex_name(input_mutex)
+os.thread\apr\global_mutex_name(input_mutex)
 ```
 
 <a id="worked-capi_e700231df22454ca"></a>
@@ -6636,7 +6636,7 @@ os\thread\apr\global_mutex_name(input_mutex)
 Save the address returned by `global_mutex_name` and check it before accessing the data.
 
 ```lm2
-const: address :@char os\thread\apr\global_mutex_name(mutex)
+const: address :@char os.thread\apr\global_mutex_name(mutex)
 hasAddress :int (address != 0)
 ```
 
@@ -6672,7 +6672,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_timedlock ( apr_global_mutex_t * m
 **Call shape [`apr_global_mutex_timedlock`](../os.lm2#L8662):**
 
 ```lm2
-os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
+os.thread\apr\global_mutex_timedlock(input_mutex input_timeout)
 ```
 
 <details>
@@ -6712,7 +6712,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_trylock ( apr_global_mutex_t * mut
 **Call shape [`apr_global_mutex_trylock`](../os.lm2#L9641):**
 
 ```lm2
-os\thread\apr\global_mutex_trylock(input_mutex)
+os.thread\apr\global_mutex_trylock(input_mutex)
 ```
 
 <details>
@@ -6753,7 +6753,7 @@ APR_DECLARE ( apr_status_t ) apr_global_mutex_unlock ( apr_global_mutex_t * mute
 **Call shape [`apr_global_mutex_unlock`](../os.lm2#L9647):**
 
 ```lm2
-os\thread\apr\global_mutex_unlock(input_mutex)
+os.thread\apr\global_mutex_unlock(input_mutex)
 ```
 
 **C implementation:** [global_mutex.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-186)
@@ -6783,7 +6783,7 @@ APR_DECLARE ( void ) apr_hash_clear ( apr_hash_t * ht )
 **Call shape [`apr_hash_clear`](../seq.lm2#L663):**
 
 ```lm2
-seq\apr\hash_clear(input_ht)
+seq.apr\hash_clear(input_ht)
 ```
 
 **C implementation:** [apr_hash.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-407)
@@ -6816,7 +6816,7 @@ APR_DECLARE ( apr_hash_t * ) apr_hash_copy ( apr_pool_t * pool , const apr_hash_
 **Call shape [`apr_hash_copy`](../seq.lm2#L335):**
 
 ```lm2
-seq\apr\hash_copy(input_pool input_h)
+seq.apr\hash_copy(input_pool input_h)
 ```
 
 **C implementation:** [apr_hash.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-324)
@@ -6848,7 +6848,7 @@ APR_DECLARE ( unsigned int ) apr_hash_count ( apr_hash_t * ht )
 **Call shape [`apr_hash_count`](../seq.lm2#L654):**
 
 ```lm2
-seq\apr\hash_count(input_ht)
+seq.apr\hash_count(input_ht)
 ```
 
 **C implementation:** [apr_hash.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-402)
@@ -6883,7 +6883,7 @@ iterations returned non-zero
 **Call shape [`apr_hash_do`](../seq.lm2#L154):**
 
 ```lm2
-seq\apr\hash_do(input_comp input_rec input_ht)
+seq.apr\hash_do(input_comp input_rec input_ht)
 ```
 
 <details>
@@ -6939,7 +6939,7 @@ int sum_values(apr_pool_t *p, apr_hash_t *ht)
 **Call shape [`apr_hash_first`](../seq.lm2#L264):**
 
 ```lm2
-seq\apr\hash_first(input_p input_ht)
+seq.apr\hash_first(input_p input_ht)
 ```
 
 <details>
@@ -6980,7 +6980,7 @@ APR_DECLARE ( void * ) apr_hash_get ( apr_hash_t * ht , const void * key , apr_s
 **Call shape [`apr_hash_get`](../seq.lm2#L187):**
 
 ```lm2
-seq\apr\hash_get(input_ht input_key input_klen)
+seq.apr\hash_get(input_ht input_key input_klen)
 ```
 
 **C implementation:** [apr_hash.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-362)
@@ -7012,7 +7012,7 @@ APR_DECLARE ( apr_hash_t * ) apr_hash_make ( apr_pool_t * pool )
 **Call shape [`apr_hash_make`](../seq.lm2#L675):**
 
 ```lm2
-seq\apr\hash_make(input_pool)
+seq.apr\hash_make(input_pool)
 ```
 
 **C implementation:** [apr_hash.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-96)
@@ -7045,7 +7045,7 @@ APR_DECLARE ( apr_hash_t * ) apr_hash_make_custom ( apr_pool_t * pool , apr_hash
 **Call shape [`apr_hash_make_custom`](../seq.lm2#L218):**
 
 ```lm2
-seq\apr\hash_make_custom(input_pool input_hash_func)
+seq.apr\hash_make_custom(input_pool input_hash_func)
 ```
 
 **C implementation:** [apr_hash.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-114)
@@ -7081,7 +7081,7 @@ APR_DECLARE ( apr_hash_t * ) apr_hash_merge ( apr_pool_t * p , const apr_hash_t 
 **Call shape [`apr_hash_merge`](../seq.lm2#L374):**
 
 ```lm2
-seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
+seq.apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
 ```
 
 **C implementation:** [apr_hash.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-421)
@@ -7114,7 +7114,7 @@ entries.
 **Call shape [`apr_hash_next`](../seq.lm2#L609):**
 
 ```lm2
-seq\apr\hash_next(input_hi)
+seq.apr\hash_next(input_hi)
 ```
 
 **C implementation:** [apr_hash.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-127)
@@ -7148,7 +7148,7 @@ APR_DECLARE ( apr_hash_t * ) apr_hash_overlay ( apr_pool_t * p , const apr_hash_
 **Call shape [`apr_hash_overlay`](../seq.lm2#L351):**
 
 ```lm2
-seq\apr\hash_overlay(input_p input_overlay input_base)
+seq.apr\hash_overlay(input_p input_overlay input_base)
 ```
 
 **C implementation:** [apr_hash.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-414)
@@ -7181,7 +7181,7 @@ APR_DECLARE ( void ) apr_hash_set ( apr_hash_t * ht , const void * key , apr_ssi
 **Call shape [`apr_hash_set`](../seq.lm2#L204):**
 
 ```lm2
-seq\apr\hash_set(input_ht input_key input_klen input_val)
+seq.apr\hash_set(input_ht input_key input_klen input_val)
 ```
 
 **C implementation:** [apr_hash.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-374)
@@ -7214,7 +7214,7 @@ APR_DECLARE ( void ) apr_hash_this ( apr_hash_index_t * hi , const void * * key 
 **Call shape [`apr_hash_this`](../seq.lm2#L171):**
 
 ```lm2
-seq\apr\hash_this(input_hi input_key input_klen input_val)
+seq.apr\hash_this(input_hi input_key input_klen input_val)
 ```
 
 **C implementation:** [apr_hash.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-155)
@@ -7246,7 +7246,7 @@ APR_DECLARE ( const void * ) apr_hash_this_key ( apr_hash_index_t * hi )
 **Call shape [`apr_hash_this_key`](../seq.lm2#L631):**
 
 ```lm2
-seq\apr\hash_this_key(input_hi)
+seq.apr\hash_this_key(input_hi)
 ```
 
 **C implementation:** [apr_hash.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-165)
@@ -7278,7 +7278,7 @@ APR_DECLARE ( apr_ssize_t ) apr_hash_this_key_len ( apr_hash_index_t * hi )
 **Call shape [`apr_hash_this_key_len`](../seq.lm2#L620):**
 
 ```lm2
-seq\apr\hash_this_key_len(input_hi)
+seq.apr\hash_this_key_len(input_hi)
 ```
 
 <a id="worked-capi_7c0ae68a74e0cf63"></a>
@@ -7288,10 +7288,10 @@ Collect the inputs of `hash_this_key_len` in one method description.
 
 ```lm2
 ReadHashThisKeyLen:
-    hi :@seq\apr\apr_hash_index_t
-    return: seq\apr\apr_ssize_t
+    hi :@seq.apr\apr_hash_index_t
+    return: seq.apr\apr_ssize_t
     run:
-        return: seq\apr\hash_this_key_len(hi)
+        return: seq.apr\hash_this_key_len(hi)
 ```
 
 Calling `run` yields a `apr_ssize_t` value that another method of the same input type can receive.
@@ -7325,7 +7325,7 @@ APR_DECLARE ( void * ) apr_hash_this_val ( apr_hash_index_t * hi )
 **Call shape [`apr_hash_this_val`](../seq.lm2#L642):**
 
 ```lm2
-seq\apr\hash_this_val(input_hi)
+seq.apr\hash_this_val(input_hi)
 ```
 
 **C implementation:** [apr_hash.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-181)
@@ -7358,7 +7358,7 @@ APR_DECLARE_NONSTD ( unsigned int ) apr_hashfunc_default ( const char * key , ap
 **Call shape [`apr_hashfunc_default`](../seq.lm2#L125):**
 
 ```lm2
-seq\apr\hashfunc_default(input_key input_klen)
+seq.apr\hashfunc_default(input_key input_klen)
 ```
 
 **C implementation:** [apr_hash.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-270)
@@ -7388,7 +7388,7 @@ APR_DECLARE ( apr_status_t ) apr_initialize ( void )
 **Call shape [`apr_initialize`](../os.lm2#L1410):**
 
 ```lm2
-os\apr\initialize()
+os.apr\initialize()
 ```
 
 **C implementation — source variants:** [netware/start.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-135) · [unix/start.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-41) · [win32/start.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-170)
@@ -7411,20 +7411,20 @@ include: "../bindings/extensions/platform_extra_apr.lm2"
 MoreSystemsAprHashPool:
     return: int
     run:
-        Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-        pool :@os\memory\apr\apr_pool_t 0
-        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-        settings :@seq\apr\apr_hash_t seq\apr\hash_make(pool)
+        Standard\assert(os.apr\initialize() = AprNative\APR_SUCCESS())
+        pool :@os.memory\apr\apr_pool_t 0
+        Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+        settings :@seq.apr\apr_hash_t seq.apr\hash_make(pool)
         Standard\assert(settings != 0)
-        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
-        seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
-        Standard\assert(seq\apr\hash_count(settings) = 2)
-        port :@char seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+        seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+        seq.apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+        Standard\assert(seq.apr\hash_count(settings) = 2)
+        port :@char seq.apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
         Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
-        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
-        Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
-        os\memory\apr\pool_destroy(pool)
-        os\apr\terminate()
+        seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+        Standard\assert(seq.apr\hash_count(settings) = 1 && seq.apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+        os.memory\apr\pool_destroy(pool)
+        os.apr\terminate()
         Standard\puts("APR settings: port=8080; host removed")
         return: 0
 ```
@@ -7459,7 +7459,7 @@ APR_DECLARE ( apr_status_t ) apr_ipsubnet_create ( apr_ipsubnet_t * * ipsub , co
 **Call shape [`apr_ipsubnet_create`](../net.lm2#L696):**
 
 ```lm2
-net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
+net.apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
 ```
 
 **C implementation:** [sockaddr.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1132)
@@ -7492,7 +7492,7 @@ APR_DECLARE ( int ) apr_ipsubnet_test ( apr_ipsubnet_t * ipsub , apr_sockaddr_t 
 **Call shape [`apr_ipsubnet_test`](../net.lm2#L202):**
 
 ```lm2
-net\apr\ipsubnet_test(input_ipsub input_sa)
+net.apr\ipsubnet_test(input_ipsub input_sa)
 ```
 
 **C implementation:** [sockaddr.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1198)
@@ -7524,7 +7524,7 @@ APR_DECLARE ( int ) apr_is_empty_array ( const apr_array_header_t * a )
 **Call shape [`apr_is_empty_array`](../seq.lm2#L697):**
 
 ```lm2
-seq\apr\is_empty_array(input_a)
+seq.apr\is_empty_array(input_a)
 ```
 
 **C implementation:** [apr_tables.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-78)
@@ -7556,7 +7556,7 @@ APR_DECLARE ( int ) apr_is_empty_table ( const apr_table_t * t )
 **Call shape [`apr_is_empty_table`](../seq.lm2#L709):**
 
 ```lm2
-seq\apr\is_empty_table(input_t)
+seq.apr\is_empty_table(input_t)
 ```
 
 **C implementation:** [apr_tables.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-395)
@@ -7589,7 +7589,7 @@ APR_DECLARE ( char * ) apr_itoa ( apr_pool_t * p , int n )
 **Call shape [`apr_itoa`](../text.lm2#L837):**
 
 ```lm2
-text\apr\itoa(input_p input_n)
+text.apr\itoa(input_p input_n)
 ```
 
 <a id="worked-capi_169b2b30c2c15c0e"></a>
@@ -7598,7 +7598,7 @@ text\apr\itoa(input_p input_n)
 Save the address returned by `itoa` and check it before accessing the data.
 
 ```lm2
-address :@char text\apr\itoa(p n)
+address :@char text.apr\itoa(p n)
 hasAddress :int (address != 0)
 ```
 
@@ -7634,7 +7634,7 @@ APR_DECLARE ( char * ) apr_ltoa ( apr_pool_t * p , long n )
 **Call shape [`apr_ltoa`](../text.lm2#L851):**
 
 ```lm2
-text\apr\ltoa(input_p input_n)
+text.apr\ltoa(input_p input_n)
 ```
 
 **C implementation:** [apr_strings.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-384)
@@ -7669,7 +7669,7 @@ code otherwise
 **Call shape [`apr_match_glob`](../text.lm2#L368):**
 
 ```lm2
-text\apr\match_glob(input_dir_pattern input_result input_p)
+text.apr\match_glob(input_dir_pattern input_result input_p)
 ```
 
 **C implementation:** [apr_fnmatch.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=en#line-438)
@@ -7702,7 +7702,7 @@ APR_DECLARE ( apr_status_t ) apr_mcast_hops ( apr_socket_t * sock , apr_byte_t t
 **Call shape [`apr_mcast_hops`](../net.lm2#L274):**
 
 ```lm2
-net\apr\mcast_hops(input_sock input_ttl)
+net.apr\mcast_hops(input_sock input_ttl)
 ```
 
 **C implementation:** [multicast.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-265)
@@ -7735,7 +7735,7 @@ APR_DECLARE ( apr_status_t ) apr_mcast_interface ( apr_socket_t * sock , apr_soc
 **Call shape [`apr_mcast_interface`](../net.lm2#L442):**
 
 ```lm2
-net\apr\mcast_interface(input_sock input_iface)
+net.apr\mcast_interface(input_sock input_iface)
 ```
 
 **C implementation:** [multicast.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-284)
@@ -7770,7 +7770,7 @@ APR_DECLARE ( apr_status_t ) apr_mcast_join ( apr_socket_t * sock , apr_sockaddr
 **Call shape [`apr_mcast_join`](../net.lm2#L513):**
 
 ```lm2
-net\apr\mcast_join(input_sock input_join input_iface input_source)
+net.apr\mcast_join(input_sock input_join input_iface input_source)
 ```
 
 **C implementation:** [multicast.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-241)
@@ -7805,7 +7805,7 @@ APR_DECLARE ( apr_status_t ) apr_mcast_leave ( apr_socket_t * sock , apr_sockadd
 **Call shape [`apr_mcast_leave`](../net.lm2#L497):**
 
 ```lm2
-net\apr\mcast_leave(input_sock input_addr input_iface input_source)
+net.apr\mcast_leave(input_sock input_addr input_iface input_source)
 ```
 
 **C implementation:** [multicast.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-253)
@@ -7838,7 +7838,7 @@ APR_DECLARE ( apr_status_t ) apr_mcast_loopback ( apr_socket_t * sock , apr_byte
 **Call shape [`apr_mcast_loopback`](../net.lm2#L261):**
 
 ```lm2
-net\apr\mcast_loopback(input_sock input_opt)
+net.apr\mcast_loopback(input_sock input_opt)
 ```
 
 <a id="worked-capi_ba2ca022e9b87077"></a>
@@ -7847,7 +7847,7 @@ net\apr\mcast_loopback(input_sock input_opt)
 Call `mcast_loopback` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\apr\apr_status_t net\apr\mcast_loopback(sock opt)
+observed :net.apr\apr_status_t net.apr\mcast_loopback(sock opt)
 matched :int (observed = expectedStatus)
 ```
 
@@ -7887,7 +7887,7 @@ APR_DECLARE ( apr_status_t ) apr_mmap_create ( apr_mmap_t * * newmmap , apr_file
 **Call shape [`apr_mmap_create`](../os.lm2#L3741):**
 
 ```lm2
-os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
+os.memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
 ```
 
 **C implementation — source variants:** [unix/mmap.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=en#line-74) · [win32/mmap.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=en#line-68)
@@ -7919,7 +7919,7 @@ APR_DECLARE ( apr_status_t ) apr_mmap_delete ( apr_mmap_t * mm )
 **Call shape [`apr_mmap_delete`](../os.lm2#L4026):**
 
 ```lm2
-os\memory\apr\mmap_delete(input_mm)
+os.memory\apr\mmap_delete(input_mm)
 ```
 
 **C implementation — source variants:** [unix/mmap.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=en#line-167) · [win32/mmap.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=en#line-156)
@@ -7953,7 +7953,7 @@ APR_DECLARE ( apr_status_t ) apr_mmap_dup ( apr_mmap_t * * new_mmap , apr_mmap_t
 **Call shape [`apr_mmap_dup`](../os.lm2#L3756):**
 
 ```lm2
-os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
+os.memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
 ```
 
 **C implementation — source variants:** [unix/mmap.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=en#line-153) · [win32/mmap.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=en#line-142)
@@ -7987,7 +7987,7 @@ APR_DECLARE ( apr_status_t ) apr_mmap_offset ( void * * addr , apr_mmap_t * mm ,
 **Call shape [`apr_mmap_offset`](../os.lm2#L3719):**
 
 ```lm2
-os\memory\apr\mmap_offset(input_addr input_mm input_offset)
+os.memory\apr\mmap_offset(input_addr input_mm input_offset)
 ```
 
 **C implementation:** [common.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fcommon.c&lang=en#line-33)
@@ -8020,7 +8020,7 @@ APR_DECLARE ( char * ) apr_off_t_toa ( apr_pool_t * p , apr_off_t n )
 **Call shape [`apr_off_t_toa`](../text.lm2#L574):**
 
 ```lm2
-text\apr\off_t_toa(input_p input_n)
+text.apr\off_t_toa(input_p input_n)
 ```
 
 **C implementation:** [apr_strings.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-408)
@@ -8052,7 +8052,7 @@ APR_DECLARE ( const char * ) apr_os_default_encoding ( apr_pool_t * pool )
 **Call shape [`apr_os_default_encoding`](../os.lm2#L1461):**
 
 ```lm2
-os\apr\os_default_encoding(input_pool)
+os.apr\os_default_encoding(input_pool)
 ```
 
 **C implementation — source variants:** [netware/charset.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-25) · [unix/charset.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-36) · [win32/charset.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-22)
@@ -8085,7 +8085,7 @@ APR_DECLARE ( apr_status_t ) apr_os_dir_get ( apr_os_dir_t * * thedir , apr_dir_
 **Call shape [`apr_os_dir_get`](../os.lm2#L1146):**
 
 ```lm2
-os\apr\os_dir_get(input_thedir input_dir)
+os.apr\os_dir_get(input_thedir input_dir)
 ```
 
 **C implementation — source variants:** [os2/dir.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-147) · [unix/dir.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-353) · [win32/dir.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-407)
@@ -8119,7 +8119,7 @@ APR_DECLARE ( apr_status_t ) apr_os_dir_put ( apr_dir_t * * dir , apr_os_dir_t *
 **Call shape [`apr_os_dir_put`](../os.lm2#L1050):**
 
 ```lm2
-os\apr\os_dir_put(input_dir input_thedir input_cont)
+os.apr\os_dir_put(input_dir input_thedir input_cont)
 ```
 
 **C implementation — source variants:** [os2/dir.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-158) · [unix/dir.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-362) · [win32/dir.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-417)
@@ -8152,7 +8152,7 @@ APR_DECLARE ( apr_status_t ) apr_os_dso_handle_get ( apr_os_dso_handle_t * dso ,
 **Call shape [`apr_os_dso_handle_get`](../os.lm2#L554):**
 
 ```lm2
-os\apr\os_dso_handle_get(input_dso input_aprdso)
+os.apr\os_dso_handle_get(input_dso input_aprdso)
 ```
 
 <details>
@@ -8197,7 +8197,7 @@ APR_DECLARE ( apr_status_t ) apr_os_dso_handle_put ( apr_dso_handle_t * * dso , 
 **Call shape [`apr_os_dso_handle_put`](../os.lm2#L1065):**
 
 ```lm2
-os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
+os.apr\os_dso_handle_put(input_dso input_thedso input_pool)
 ```
 
 <details>
@@ -8241,7 +8241,7 @@ APR_DECLARE ( apr_status_t ) apr_os_exp_time_get ( apr_os_exp_time_t * * ostime 
 **Call shape [`apr_os_exp_time_get`](../os.lm2#L1159):**
 
 ```lm2
-os\apr\os_exp_time_get(input_ostime input_aprtime)
+os.apr\os_exp_time_get(input_ostime input_aprtime)
 ```
 
 **C implementation — source variants:** [unix/time.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-184) · [win32/time.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-274)
@@ -8275,7 +8275,7 @@ APR_DECLARE ( apr_status_t ) apr_os_exp_time_put ( apr_time_exp_t * aprtime , ap
 **Call shape [`apr_os_exp_time_put`](../os.lm2#L971):**
 
 ```lm2
-os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
+os.apr\os_exp_time_put(input_aprtime input_ostime input_cont)
 ```
 
 **C implementation — source variants:** [unix/time.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-214) · [win32/time.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-298)
@@ -8308,7 +8308,7 @@ APR_DECLARE ( apr_status_t ) apr_os_file_get ( apr_os_file_t * thefile , apr_fil
 **Call shape [`apr_os_file_get`](../os.lm2#L568):**
 
 ```lm2
-os\apr\os_file_get(input_thefile input_file)
+os.apr\os_file_get(input_thefile input_file)
 ```
 
 **C implementation — source variants:** [os2/open.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-180) · [unix/open.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-278) · [win32/open.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-621)
@@ -8343,7 +8343,7 @@ APR_DECLARE ( apr_status_t ) apr_os_file_put ( apr_file_t * * file , apr_os_file
 **Call shape [`apr_os_file_put`](../os.lm2#L1099):**
 
 ```lm2
-os\apr\os_file_put(input_file input_thefile input_flags input_cont)
+os.apr\os_file_put(input_file input_thefile input_flags input_cont)
 ```
 
 **C implementation — source variants:** [os2/open.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-188) · [unix/open.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-285) · [win32/open.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-628)
@@ -8374,7 +8374,7 @@ APR_DECLARE ( apr_status_t ) apr_os_global_mutex_get ( apr_os_global_mutex_t * o
 **Call shape [`apr_os_global_mutex_get`](../os.lm2#L581):**
 
 ```lm2
-os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
+os.apr\os_global_mutex_get(input_ospmutex input_pmutex)
 ```
 
 **C implementation:** [global_mutex.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-204)
@@ -8407,7 +8407,7 @@ APR_DECLARE ( apr_status_t ) apr_os_imp_time_get ( apr_os_imp_time_t * * ostime 
 **Call shape [`apr_os_imp_time_get`](../os.lm2#L1172):**
 
 ```lm2
-os\apr\os_imp_time_get(input_ostime input_aprtime)
+os.apr\os_imp_time_get(input_ostime input_aprtime)
 ```
 
 **C implementation — source variants:** [unix/time.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-176) · [win32/time.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-266)
@@ -8441,7 +8441,7 @@ APR_DECLARE ( apr_status_t ) apr_os_imp_time_put ( apr_time_t * aprtime , apr_os
 **Call shape [`apr_os_imp_time_put`](../os.lm2#L986):**
 
 ```lm2
-os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
+os.apr\os_imp_time_put(input_aprtime input_ostime input_cont)
 ```
 
 **C implementation — source variants:** [unix/time.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-206) · [win32/time.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-288)
@@ -8473,7 +8473,7 @@ APR_DECLARE ( const char * ) apr_os_locale_encoding ( apr_pool_t * pool )
 **Call shape [`apr_os_locale_encoding`](../os.lm2#L1468):**
 
 ```lm2
-os\apr\os_locale_encoding(input_pool)
+os.apr\os_locale_encoding(input_pool)
 ```
 
 **C implementation — source variants:** [netware/charset.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-31) · [unix/charset.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-66) · [win32/charset.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-28)
@@ -8507,7 +8507,7 @@ APR_DECLARE ( apr_status_t ) apr_os_pipe_put ( apr_file_t * * file , apr_os_file
 **Call shape [`apr_os_pipe_put`](../os.lm2#L1133):**
 
 ```lm2
-os\apr\os_pipe_put(input_file input_thefile input_cont)
+os.apr\os_pipe_put(input_file input_thefile input_cont)
 ```
 
 **C implementation — source variants:** [netware/pipe.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-129) · [os2/pipe.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-231) · [unix/pipe.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-172) · [win32/pipe.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-269)
@@ -8542,7 +8542,7 @@ APR_DECLARE ( apr_status_t ) apr_os_pipe_put_ex ( apr_file_t * * file , apr_os_f
 **Call shape [`apr_os_pipe_put_ex`](../os.lm2#L1117):**
 
 ```lm2
-os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
+os.apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
 ```
 
 **C implementation — source variants:** [netware/pipe.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-99) · [os2/pipe.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-208) · [unix/pipe.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-136) · [win32/pipe.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-246)
@@ -8575,7 +8575,7 @@ APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_get ( apr_os_proc_mutex_t * ospmu
 **Call shape [`apr_os_proc_mutex_get`](../os.lm2#L594):**
 
 ```lm2
-os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
+os.apr\os_proc_mutex_get(input_ospmutex input_pmutex)
 ```
 
 <a id="worked-capi_f73beff92e8eee36"></a>
@@ -8584,7 +8584,7 @@ os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
 Call `os_proc_mutex_get` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\apr\apr_status_t os\apr\os_proc_mutex_get(ospmutex pmutex)
+observed :os.apr\apr_status_t os.apr\os_proc_mutex_get(ospmutex pmutex)
 matched :int (observed = expectedStatus)
 ```
 
@@ -8630,7 +8630,7 @@ APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_get_ex ( apr_os_proc_mutex_t * os
 **Call shape [`apr_os_proc_mutex_get_ex`](../os.lm2#L610):**
 
 ```lm2
-os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
+os.apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
 ```
 
 <details>
@@ -8673,7 +8673,7 @@ APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_put ( apr_proc_mutex_t * * pmutex
 **Call shape [`apr_os_proc_mutex_put`](../os.lm2#L1221):**
 
 ```lm2
-os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
+os.apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
 ```
 
 <details>
@@ -8718,7 +8718,7 @@ APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_put_ex ( apr_proc_mutex_t * * pmu
 **Call shape [`apr_os_proc_mutex_put_ex`](../os.lm2#L1206):**
 
 ```lm2
-os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
+os.apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
 ```
 
 <details>
@@ -8760,7 +8760,7 @@ APR_DECLARE ( apr_status_t ) apr_os_shm_get ( apr_os_shm_t * osshm , apr_shm_t *
 **Call shape [`apr_os_shm_get`](../os.lm2#L623):**
 
 ```lm2
-os\apr\os_shm_get(input_osshm input_shm)
+os.apr\os_shm_get(input_osshm input_shm)
 ```
 
 **C implementation — source variants:** [beos/shm.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-183) · [os2/shm.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-142) · [unix/shm.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-758) · [win32/shm.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-421)
@@ -8794,7 +8794,7 @@ APR_DECLARE ( apr_status_t ) apr_os_shm_put ( apr_shm_t * * shm , apr_os_shm_t *
 **Call shape [`apr_os_shm_put`](../os.lm2#L1238):**
 
 ```lm2
-os\apr\os_shm_put(input_shm input_osshm input_cont)
+os.apr\os_shm_put(input_shm input_osshm input_cont)
 ```
 
 **C implementation — source variants:** [beos/shm.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-189) · [os2/shm.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-149) · [unix/shm.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-764) · [win32/shm.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-428)
@@ -8827,7 +8827,7 @@ APR_DECLARE ( apr_status_t ) apr_os_sock_get ( apr_os_sock_t * thesock , apr_soc
 **Call shape [`apr_os_sock_get`](../os.lm2#L636):**
 
 ```lm2
-os\apr\os_sock_get(input_thesock input_sock)
+os.apr\os_sock_get(input_thesock input_sock)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-254) · [unix/sockets.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-506) · [win32/sockets.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-485)
@@ -8861,7 +8861,7 @@ APR_DECLARE ( apr_status_t ) apr_os_sock_make ( apr_socket_t * * apr_sock , apr_
 **Call shape [`apr_os_sock_make`](../os.lm2#L1269):**
 
 ```lm2
-os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
+os.apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-260) · [unix/sockets.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-512) · [win32/sockets.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-492)
@@ -8895,7 +8895,7 @@ APR_DECLARE ( apr_status_t ) apr_os_sock_put ( apr_socket_t * * sock , apr_os_so
 **Call shape [`apr_os_sock_put`](../os.lm2#L1287):**
 
 ```lm2
-os\apr\os_sock_put(input_sock input_thesock input_cont)
+os.apr\os_sock_put(input_sock input_thesock input_cont)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-295) · [unix/sockets.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-550) · [win32/sockets.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-528)
@@ -8925,7 +8925,7 @@ APR_DECLARE ( apr_os_thread_t ) apr_os_thread_current ( void )
 **Call shape [`apr_os_thread_current`](../os.lm2#L1399):**
 
 ```lm2
-os\apr\os_thread_current()
+os.apr\os_thread_current()
 ```
 
 <details>
@@ -8967,7 +8967,7 @@ APR_DECLARE ( int ) apr_os_thread_equal ( apr_os_thread_t tid1 , apr_os_thread_t
 **Call shape [`apr_os_thread_equal`](../os.lm2#L400):**
 
 ```lm2
-os\apr\os_thread_equal(input_tid1 input_tid2)
+os.apr\os_thread_equal(input_tid1 input_tid2)
 ```
 
 <a id="worked-capi_fe3003a3f58e26b1"></a>
@@ -8976,7 +8976,7 @@ os\apr\os_thread_equal(input_tid1 input_tid2)
 Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := os\apr\os_thread_equal(tid1 tid2), matches := observed = expected
+int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -9020,7 +9020,7 @@ APR_DECLARE ( apr_status_t ) apr_os_thread_get ( apr_os_thread_t * * thethd , ap
 **Call shape [`apr_os_thread_get`](../os.lm2#L1185):**
 
 ```lm2
-os\apr\os_thread_get(input_thethd input_thd)
+os.apr\os_thread_get(input_thethd input_thd)
 ```
 
 <details>
@@ -9063,7 +9063,7 @@ APR_DECLARE ( apr_status_t ) apr_os_thread_put ( apr_thread_t * * thd , apr_os_t
 **Call shape [`apr_os_thread_put`](../os.lm2#L1302):**
 
 ```lm2
-os\apr\os_thread_put(input_thd input_thethd input_cont)
+os.apr\os_thread_put(input_thd input_thethd input_cont)
 ```
 
 <details>
@@ -9105,7 +9105,7 @@ APR_DECLARE ( apr_status_t ) apr_os_threadkey_get ( apr_os_threadkey_t * thekey 
 **Call shape [`apr_os_threadkey_get`](../os.lm2#L649):**
 
 ```lm2
-os\apr\os_threadkey_get(input_thekey input_key)
+os.apr\os_threadkey_get(input_thekey input_key)
 ```
 
 <details>
@@ -9148,7 +9148,7 @@ APR_DECLARE ( apr_status_t ) apr_os_threadkey_put ( apr_threadkey_t * * key , ap
 **Call shape [`apr_os_threadkey_put`](../os.lm2#L1317):**
 
 ```lm2
-os\apr\os_threadkey_put(input_key input_thekey input_cont)
+os.apr\os_threadkey_put(input_key input_thekey input_cont)
 ```
 
 <details>
@@ -9189,7 +9189,7 @@ APR_DECLARE ( apr_status_t ) apr_os_uuid_get ( unsigned char * uuid_data )
 **Call shape [`apr_os_uuid_get`](../os.lm2#L1560):**
 
 ```lm2
-os\apr\os_uuid_get(input_uuid_data)
+os.apr\os_uuid_get(input_uuid_data)
 ```
 
 **C implementation — source variants:** [unix/rand.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-79) · [unix/rand.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-96) · [win32/rand.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=en#line-53)
@@ -9222,7 +9222,7 @@ APR_DECLARE ( void * ) apr_palloc ( apr_pool_t * p , apr_size_t size ) __attribu
 **Call shape [`apr_palloc`](../os.lm2#L3519):**
 
 ```lm2
-os\memory\apr\palloc(input_p input_size)
+os.memory\apr\palloc(input_p input_size)
 ```
 
 **C implementation — source variants:** [apr_pools.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-810) · [apr_pools.c:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2898)
@@ -9256,7 +9256,7 @@ APR_DECLARE ( void * ) apr_palloc_debug ( apr_pool_t * p , apr_size_t size , con
 **Call shape [`apr_palloc_debug`](../os.lm2#L3543):**
 
 ```lm2
-os\memory\apr\palloc_debug(input_p input_size input_file_line)
+os.memory\apr\palloc_debug(input_p input_size input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1793) · [apr_pools.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2844)
@@ -9292,7 +9292,7 @@ APR_DECLARE ( apr_status_t ) apr_parse_addr_port ( char * * addr , char * * scop
 **Call shape [`apr_parse_addr_port`](../net.lm2#L837):**
 
 ```lm2
-net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
+net.apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
 ```
 
 <details>
@@ -9348,7 +9348,7 @@ APR_DECLARE ( apr_status_t ) apr_password_get ( const char * prompt , char * pwb
 **Call shape [`apr_password_get`](../text.lm2#L327):**
 
 ```lm2
-text\apr\password_get(input_prompt input_pwbuf input_bufsize)
+text.apr\password_get(input_prompt input_pwbuf input_bufsize)
 ```
 
 **C implementation:** [apr_getpass.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpasswd%2Fapr_getpass.c&lang=en#line-232)
@@ -9381,7 +9381,7 @@ APR_DECLARE ( void * ) apr_pcalloc ( apr_pool_t * p , apr_size_t size )
 **Call shape [`apr_pcalloc`](../os.lm2#L3527):**
 
 ```lm2
-os\memory\apr\pcalloc(input_p input_size)
+os.memory\apr\pcalloc(input_p input_size)
 ```
 
 **C implementation — source variants:** [apr_pools.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-904) · [apr_pools.c:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2906)
@@ -9415,7 +9415,7 @@ APR_DECLARE ( void * ) apr_pcalloc_debug ( apr_pool_t * p , apr_size_t size , co
 **Call shape [`apr_pcalloc_debug`](../os.lm2#L3552):**
 
 ```lm2
-os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
+os.memory\apr\pcalloc_debug(input_p input_size input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1809) · [apr_pools.c:2850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2850)
@@ -9453,7 +9453,7 @@ possible (see apr_decode_base16 errors).
 **Call shape [`apr_pdecode_base16`](../document.lm2#L100):**
 
 ```lm2
-document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1528)
@@ -9491,7 +9491,7 @@ possible (see apr_decode_base16_binary errors).
 **Call shape [`apr_pdecode_base16_binary`](../document.lm2#L193):**
 
 ```lm2
-document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1553)
@@ -9529,7 +9529,7 @@ possible (see apr_decode_base32 errors).
 **Call shape [`apr_pdecode_base32`](../document.lm2#L114):**
 
 ```lm2
-document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1162)
@@ -9567,7 +9567,7 @@ possible (see apr_decode_base32_binary errors).
 **Call shape [`apr_pdecode_base32_binary`](../document.lm2#L207):**
 
 ```lm2
-document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1187)
@@ -9605,7 +9605,7 @@ possible (see apr_decode_base64_binary errors).
 **Call shape [`apr_pdecode_base64`](../document.lm2#L128):**
 
 ```lm2
-document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-579)
@@ -9643,7 +9643,7 @@ possible (see apr_decode_base64_binary errors).
 **Call shape [`apr_pdecode_base64_binary`](../document.lm2#L221):**
 
 ```lm2
-document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-604)
@@ -9681,7 +9681,7 @@ possible (see apr_encode_base16 errors).
 **Call shape [`apr_pencode_base16`](../document.lm2#L142):**
 
 ```lm2
-document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1322)
@@ -9719,7 +9719,7 @@ possible (see apr_encode_base16_binary errors).
 **Call shape [`apr_pencode_base16_binary`](../document.lm2#L243):**
 
 ```lm2
-document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1347)
@@ -9757,7 +9757,7 @@ possible (see apr_encode_base32 errors).
 **Call shape [`apr_pencode_base32`](../document.lm2#L156):**
 
 ```lm2
-document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-849)
@@ -9795,7 +9795,7 @@ possible (see apr_encode_base32_binary errors).
 **Call shape [`apr_pencode_base32_binary`](../document.lm2#L256):**
 
 ```lm2
-document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-874)
@@ -9833,7 +9833,7 @@ possible (see apr_encode_base64 errors).
 **Call shape [`apr_pencode_base64`](../document.lm2#L171):**
 
 ```lm2
-document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-346)
@@ -9871,7 +9871,7 @@ possible (see apr_encode_base64_binary errors).
 **Call shape [`apr_pencode_base64_binary`](../document.lm2#L270):**
 
 ```lm2
-document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
+document.binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
 ```
 
 **C implementation:** [apr_encode.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-371)
@@ -9906,7 +9906,7 @@ if no characters are encoded or the string is NULL.
 **Call shape [`apr_pescape_echo`](../text.lm2#L717):**
 
 ```lm2
-text\apr\pescape_echo(input_p input_str input_quote)
+text.apr\pescape_echo(input_p input_str input_quote)
 ```
 
 <details>
@@ -9951,7 +9951,7 @@ if no characters are encoded or the string is NULL.
 **Call shape [`apr_pescape_entity`](../text.lm2#L735):**
 
 ```lm2
-text\apr\pescape_entity(input_p input_str input_toasc)
+text.apr\pescape_entity(input_p input_str input_toasc)
 ```
 
 **C implementation:** [apr_escape.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-638)
@@ -9987,7 +9987,7 @@ NULL if src was NULL.
 **Call shape [`apr_pescape_hex`](../text.lm2#L804):**
 
 ```lm2
-text\apr\pescape_hex(input_p input_src input_slen input_colon)
+text.apr\pescape_hex(input_p input_src input_slen input_colon)
 ```
 
 **C implementation:** [apr_escape.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1013)
@@ -10023,7 +10023,7 @@ NULL if src was NULL.
 **Call shape [`apr_pescape_ldap`](../text.lm2#L823):**
 
 ```lm2
-text\apr\pescape_ldap(input_p input_src input_slen input_flags)
+text.apr\pescape_ldap(input_p input_src input_slen input_flags)
 ```
 
 **C implementation:** [apr_escape.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1195)
@@ -10058,7 +10058,7 @@ if no characters are encoded or if the string was NULL.
 **Call shape [`apr_pescape_path`](../text.lm2#L699):**
 
 ```lm2
-text\apr\pescape_path(input_p input_str input_partial)
+text.apr\pescape_path(input_p input_str input_partial)
 ```
 
 <details>
@@ -10106,7 +10106,7 @@ if no characters are encoded or the string is NULL.
 **Call shape [`apr_pescape_path_segment`](../text.lm2#L589):**
 
 ```lm2
-text\apr\pescape_path_segment(input_p input_str)
+text.apr\pescape_path_segment(input_p input_str)
 ```
 
 **C implementation:** [apr_escape.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-350)
@@ -10140,7 +10140,7 @@ string if no escaping took place or the string was NULL.
 **Call shape [`apr_pescape_shell`](../text.lm2#L598):**
 
 ```lm2
-text\apr\pescape_shell(input_p input_str)
+text.apr\pescape_shell(input_p input_str)
 ```
 
 <details>
@@ -10183,7 +10183,7 @@ if no characters are encoded or if the string was NULL.
 **Call shape [`apr_pescape_urlencoded`](../text.lm2#L608):**
 
 ```lm2
-text\apr\pescape_urlencoded(input_p input_str)
+text.apr\pescape_urlencoded(input_p input_str)
 ```
 
 <a id="worked-capi_2f4f6874bb5ca484"></a>
@@ -10192,7 +10192,7 @@ text\apr\pescape_urlencoded(input_p input_str)
 Save the address returned by `pescape_urlencoded` and check it before accessing the data.
 
 ```lm2
-const: address :@char text\apr\pescape_urlencoded(p str)
+const: address :@char text.apr\pescape_urlencoded(p str)
 hasAddress :int (address != 0)
 ```
 
@@ -10229,7 +10229,7 @@ APR_DECLARE ( void * ) apr_pmemdup ( apr_pool_t * p , const void * m , apr_size_
 **Call shape [`apr_pmemdup`](../text.lm2#L786):**
 
 ```lm2
-text\apr\pmemdup(input_p input_m input_n)
+text.apr\pmemdup(input_p input_m input_n)
 ```
 
 **C implementation:** [apr_strings.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-112)
@@ -10264,7 +10264,7 @@ APR_DECLARE ( apr_status_t ) apr_poll ( apr_pollfd_t * aprset , apr_int32_t nums
 **Call shape [`apr_poll`](../net.lm2#L9664):**
 
 ```lm2
-net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
+net.event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
 ```
 
 **C implementation — source variants:** [os2/poll.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpoll.c&lang=en#line-21) · [unix/poll.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpoll.c&lang=en#line-71) · [select.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fselect.c&lang=en#line-32)
@@ -10294,7 +10294,7 @@ APR_DECLARE ( const char * ) apr_poll_method_defname ( void )
 **Call shape [`apr_poll_method_defname`](../net.lm2#L9807):**
 
 ```lm2
-net\event\apr\poll_method_defname()
+net.event\apr\poll_method_defname()
 ```
 
 **C implementation — source variants:** [os2/pollset.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-311) · [unix/pollset.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-191)
@@ -10327,7 +10327,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_add ( apr_pollcb_t * pollcb , apr_pollfd
 **Call shape [`apr_pollcb_add`](../net.lm2#L9633):**
 
 ```lm2
-net\event\apr\pollcb_add(input_pollcb input_descriptor)
+net.event\apr\pollcb_add(input_pollcb input_descriptor)
 ```
 
 <details>
@@ -10371,7 +10371,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_create ( apr_pollcb_t * * pollcb , apr_u
 **Call shape [`apr_pollcb_create`](../net.lm2#L9732):**
 
 ```lm2
-net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
+net.event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
 ```
 
 **C implementation:** [pollcb.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-183)
@@ -10407,7 +10407,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_create_ex ( apr_pollcb_t * * pollcb , ap
 **Call shape [`apr_pollcb_create_ex`](../net.lm2#L9754):**
 
 ```lm2
-net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
+net.event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
 ```
 
 **C implementation:** [pollcb.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-90)
@@ -10439,7 +10439,7 @@ APR_DECLARE ( const char * ) apr_pollcb_method_name ( apr_pollcb_t * pollcb )
 **Call shape [`apr_pollcb_method_name`](../net.lm2#L9829):**
 
 ```lm2
-net\event\apr\pollcb_method_name(input_pollcb)
+net.event\apr\pollcb_method_name(input_pollcb)
 ```
 
 **C implementation:** [pollcb.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-221)
@@ -10474,7 +10474,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_poll ( apr_pollcb_t * pollcb , apr_inter
 **Call shape [`apr_pollcb_poll`](../net.lm2#L9617):**
 
 ```lm2
-net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
+net.event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
 ```
 
 **C implementation:** [pollcb.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-205)
@@ -10507,7 +10507,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_remove ( apr_pollcb_t * pollcb , apr_pol
 **Call shape [`apr_pollcb_remove`](../net.lm2#L9642):**
 
 ```lm2
-net\event\apr\pollcb_remove(input_pollcb input_descriptor)
+net.event\apr\pollcb_remove(input_pollcb input_descriptor)
 ```
 
 **C implementation:** [pollcb.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-198)
@@ -10539,7 +10539,7 @@ APR_DECLARE ( apr_status_t ) apr_pollcb_wakeup ( apr_pollcb_t * pollcb )
 **Call shape [`apr_pollcb_wakeup`](../net.lm2#L9819):**
 
 ```lm2
-net\event\apr\pollcb_wakeup(input_pollcb)
+net.event\apr\pollcb_wakeup(input_pollcb)
 ```
 
 <a id="worked-capi_8693b60fab130aa4"></a>
@@ -10548,7 +10548,7 @@ net\event\apr\pollcb_wakeup(input_pollcb)
 Call `pollcb_wakeup` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\event\apr\apr_status_t net\event\apr\pollcb_wakeup(pollcb)
+observed :net.event\apr\apr_status_t net.event\apr\pollcb_wakeup(pollcb)
 matched :int (observed = expectedStatus)
 ```
 
@@ -10584,7 +10584,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_add ( apr_pollset_t * pollset , const a
 **Call shape [`apr_pollset_add`](../net.lm2#L9702):**
 
 ```lm2
-net\event\apr\pollset_add(input_pollset input_descriptor)
+net.event\apr\pollset_add(input_pollset input_descriptor)
 ```
 
 <details>
@@ -10630,7 +10630,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_create ( apr_pollset_t * * pollset , ap
 **Call shape [`apr_pollset_create`](../net.lm2#L9774):**
 
 ```lm2
-net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
+net.event\apr\pollset_create(input_pollset input_size input_p input_flags)
 ```
 
 <details>
@@ -10677,7 +10677,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_create_ex ( apr_pollset_t * * pollset ,
 **Call shape [`apr_pollset_create_ex`](../net.lm2#L9797):**
 
 ```lm2
-net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
+net.event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
 ```
 
 <details>
@@ -10720,7 +10720,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_destroy ( apr_pollset_t * pollset )
 **Call shape [`apr_pollset_destroy`](../net.lm2#L9840):**
 
 ```lm2
-net\event\apr\pollset_destroy(input_pollset)
+net.event\apr\pollset_destroy(input_pollset)
 ```
 
 **C implementation — source variants:** [os2/pollset.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-108) · [unix/pollset.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-211)
@@ -10752,7 +10752,7 @@ APR_DECLARE ( const char * ) apr_pollset_method_name ( apr_pollset_t * pollset )
 **Call shape [`apr_pollset_method_name`](../net.lm2#L9857):**
 
 ```lm2
-net\event\apr\pollset_method_name(input_pollset)
+net.event\apr\pollset_method_name(input_pollset)
 ```
 
 **C implementation — source variants:** [os2/pollset.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-318) · [unix/pollset.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-186)
@@ -10787,7 +10787,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_poll ( apr_pollset_t * pollset , apr_in
 **Call shape [`apr_pollset_poll`](../net.lm2#L9686):**
 
 ```lm2
-net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
+net.event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
 ```
 
 **C implementation — source variants:** [os2/pollset.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-206) · [unix/pollset.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-241)
@@ -10820,7 +10820,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_remove ( apr_pollset_t * pollset , cons
 **Call shape [`apr_pollset_remove`](../net.lm2#L9712):**
 
 ```lm2
-net\event\apr\pollset_remove(input_pollset input_descriptor)
+net.event\apr\pollset_remove(input_pollset input_descriptor)
 ```
 
 <details>
@@ -10861,7 +10861,7 @@ APR_DECLARE ( apr_status_t ) apr_pollset_wakeup ( apr_pollset_t * pollset )
 **Call shape [`apr_pollset_wakeup`](../net.lm2#L9847):**
 
 ```lm2
-net\event\apr\pollset_wakeup(input_pollset)
+net.event\apr\pollset_wakeup(input_pollset)
 ```
 
 **C implementation — source variants:** [os2/pollset.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-299) · [unix/pollset.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-221)
@@ -10893,7 +10893,7 @@ APR_DECLARE ( apr_abortfunc_t ) apr_pool_abort_get ( apr_pool_t * pool ) __attri
 **Call shape [`apr_pool_abort_get`](../os.lm2#L4090):**
 
 ```lm2
-os\memory\apr\pool_abort_get(input_pool)
+os.memory\apr\pool_abort_get(input_pool)
 ```
 
 **C implementation:** [apr_pools.c:2372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2372)
@@ -10924,7 +10924,7 @@ APR_DECLARE ( void ) apr_pool_abort_set ( apr_abortfunc_t abortfunc , apr_pool_t
 **Call shape [`apr_pool_abort_set`](../os.lm2#L3381):**
 
 ```lm2
-os\memory\apr\pool_abort_set(input_abortfunc input_pool)
+os.memory\apr\pool_abort_set(input_abortfunc input_pool)
 ```
 
 **C implementation:** [apr_pools.c:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2366)
@@ -10956,7 +10956,7 @@ APR_DECLARE ( apr_allocator_t * ) apr_pool_allocator_get ( apr_pool_t * pool ) _
 **Call shape [`apr_pool_allocator_get`](../os.lm2#L4100):**
 
 ```lm2
-os\memory\apr\pool_allocator_get(input_pool)
+os.memory\apr\pool_allocator_get(input_pool)
 ```
 
 **C implementation:** [apr_pools.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2389)
@@ -10989,7 +10989,7 @@ APR_DECLARE ( void ) apr_pool_child_cleanup_set ( apr_pool_t * p , const void * 
 **Call shape [`apr_pool_child_cleanup_set`](../os.lm2#L3604):**
 
 ```lm2
-os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
+os.memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
 ```
 
 <details>
@@ -11026,7 +11026,7 @@ APR_DECLARE ( void ) apr_pool_cleanup_for_exec ( void )
 **Call shape [`apr_pool_cleanup_for_exec`](../os.lm2#L3967):**
 
 ```lm2
-os\memory\apr\pool_cleanup_for_exec()
+os.memory\apr\pool_cleanup_for_exec()
 ```
 
 **C implementation — source variants:** [apr_pools.c:2692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2692) · [apr_pools.c:2699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2699)
@@ -11058,7 +11058,7 @@ APR_DECLARE ( void ) apr_pool_cleanup_kill ( apr_pool_t * p , const void * data 
 **Call shape [`apr_pool_cleanup_kill`](../os.lm2#L3618):**
 
 ```lm2
-os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
+os.memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
 ```
 
 <details>
@@ -11101,7 +11101,7 @@ APR_DECLARE_NONSTD ( apr_status_t ) apr_pool_cleanup_null ( void * data )
 **Call shape [`apr_pool_cleanup_null`](../os.lm2#L3985):**
 
 ```lm2
-os\memory\apr\pool_cleanup_null(input_data)
+os.memory\apr\pool_cleanup_null(input_data)
 ```
 
 <details>
@@ -11141,7 +11141,7 @@ APR_DECLARE ( void ) apr_pool_cleanup_register ( apr_pool_t * p , const void * d
 **Call shape [`apr_pool_cleanup_register`](../os.lm2#L3635):**
 
 ```lm2
-os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
+os.memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
 ```
 
 **C implementation:** [apr_pools.c:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2504)
@@ -11175,7 +11175,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_cleanup_run ( apr_pool_t * p , void * data
 **Call shape [`apr_pool_cleanup_run`](../os.lm2#L3689):**
 
 ```lm2
-os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
+os.memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
 ```
 
 <details>
@@ -11214,7 +11214,7 @@ APR_DECLARE ( void ) apr_pool_clear ( apr_pool_t * p ) __attribute__ ( ( nonnull
 **Call shape [`apr_pool_clear`](../os.lm2#L4061):**
 
 ```lm2
-os\memory\apr\pool_clear(input_p)
+os.memory\apr\pool_clear(input_p)
 ```
 
 <details>
@@ -11252,7 +11252,7 @@ APR_DECLARE ( void ) apr_pool_clear_debug ( apr_pool_t * p , const char * file_l
 **Call shape [`apr_pool_clear_debug`](../os.lm2#L3567):**
 
 ```lm2
-os\memory\apr\pool_clear_debug(input_p input_file_line)
+os.memory\apr\pool_clear_debug(input_p input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1893) · [apr_pools.c:2856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2856)
@@ -11285,7 +11285,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create ( apr_pool_t * * newpool , apr_pool
 **Call shape [`apr_pool_create`](../os.lm2#L3828):**
 
 ```lm2
-os\memory\apr\pool_create(input_newpool input_parent)
+os.memory\apr\pool_create(input_newpool input_parent)
 ```
 
 Source: [apr_pools.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-301) · [LMX adapter: os.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3817) · [apr_pools.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-314) · [LMX adapter: os.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3817)
@@ -11315,7 +11315,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_core ( apr_pool_t * * newpool )
 **Call shape [`apr_pool_create_core`](../os.lm2#L4172):**
 
 ```lm2
-os\memory\apr\pool_create_core(input_newpool)
+os.memory\apr\pool_create_core(input_newpool)
 ```
 
 Source: [apr_pools.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-327) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166) · [apr_pools.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-332) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166)
@@ -11347,7 +11347,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex ( apr_pool_t * * newpool , 
 **Call shape [`apr_pool_create_core_ex`](../os.lm2#L3772):**
 
 ```lm2
-os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
+os.memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
 ```
 
 <details>
@@ -11389,7 +11389,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex_debug ( apr_pool_t * * newp
 **Call shape [`apr_pool_create_core_ex_debug`](../os.lm2#L3800):**
 
 ```lm2
-os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
+os.memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
 ```
 
 <details>
@@ -11431,7 +11431,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_ex ( apr_pool_t * * newpool , apr_p
 **Call shape [`apr_pool_create_ex`](../os.lm2#L3871):**
 
 ```lm2
-os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
+os.memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1039) · [apr_pools.c:2933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2933)
@@ -11467,7 +11467,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_ex_debug ( apr_pool_t * * newpool ,
 **Call shape [`apr_pool_create_ex_debug`](../os.lm2#L3850):**
 
 ```lm2
-os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
+os.memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1994) · [apr_pools.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2868)
@@ -11497,7 +11497,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged ( apr_pool_t * * newpool 
 **Call shape [`apr_pool_create_unmanaged`](../os.lm2#L4177):**
 
 ```lm2
-os\memory\apr\pool_create_unmanaged(input_newpool)
+os.memory\apr\pool_create_unmanaged(input_newpool)
 ```
 
 Source: [apr_pools.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-333) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166)
@@ -11529,7 +11529,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex ( apr_pool_t * * newpo
 **Call shape [`apr_pool_create_unmanaged_ex`](../os.lm2#L3783):**
 
 ```lm2
-os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
+os.memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
 ```
 
 <details>
@@ -11574,7 +11574,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex_debug ( apr_pool_t * *
 **Call shape [`apr_pool_create_unmanaged_ex_debug`](../os.lm2#L3812):**
 
 ```lm2
-os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
+os.memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:2095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2095) · [apr_pools.c:2885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2885)
@@ -11604,7 +11604,7 @@ APR_DECLARE ( void ) apr_pool_destroy ( apr_pool_t * p ) __attribute__ ( ( nonnu
 **Call shape [`apr_pool_destroy`](../os.lm2#L4068):**
 
 ```lm2
-os\memory\apr\pool_destroy(input_p)
+os.memory\apr\pool_destroy(input_p)
 ```
 
 **C implementation — source variants:** [apr_pools.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-972) · [apr_pools.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2922)
@@ -11635,7 +11635,7 @@ APR_DECLARE ( void ) apr_pool_destroy_debug ( apr_pool_t * p , const char * file
 **Call shape [`apr_pool_destroy_debug`](../os.lm2#L3577):**
 
 ```lm2
-os\memory\apr\pool_destroy_debug(input_p input_file_line)
+os.memory\apr\pool_destroy_debug(input_p input_file_line)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1955) · [apr_pools.c:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2862)
@@ -11667,7 +11667,7 @@ APR_DECLARE ( apr_pool_t * ) apr_pool_find ( const void * mem )
 **Call shape [`apr_pool_find`](../os.lm2#L3366):**
 
 ```lm2
-os\memory\apr\pool_find(input_mem)
+os.memory\apr\pool_find(input_mem)
 ```
 
 **C implementation:** [apr_pools.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2277)
@@ -11697,7 +11697,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_initialize ( void )
 **Call shape [`apr_pool_initialize`](../os.lm2#L3958):**
 
 ```lm2
-os\memory\apr\pool_initialize()
+os.memory\apr\pool_initialize()
 ```
 
 **C implementation — source variants:** [apr_pools.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-648) · [apr_pools.c:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1652)
@@ -11731,7 +11731,7 @@ of all pools.
 **Call shape [`apr_pool_is_ancestor`](../os.lm2#L4041):**
 
 ```lm2
-os\memory\apr\pool_is_ancestor(input_a input_b)
+os.memory\apr\pool_is_ancestor(input_a input_b)
 ```
 
 **C implementation:** [apr_pools.c:2397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2397)
@@ -11762,7 +11762,7 @@ APR_DECLARE ( void ) apr_pool_join ( apr_pool_t * p , apr_pool_t * sub ) __attri
 **Call shape [`apr_pool_join`](../os.lm2#L4051):**
 
 ```lm2
-os\memory\apr\pool_join(input_p input_sub)
+os.memory\apr\pool_join(input_p input_sub)
 ```
 
 **C implementation:** [apr_pools.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2244)
@@ -11793,7 +11793,7 @@ APR_DECLARE ( void ) apr_pool_lock ( apr_pool_t * pool , int flag )
 **Call shape [`apr_pool_lock`](../os.lm2#L3674):**
 
 ```lm2
-os\memory\apr\pool_lock(input_pool input_flag)
+os.memory\apr\pool_lock(input_pool input_flag)
 ```
 
 **C implementation:** [apr_pools.c:2321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2321)
@@ -11825,7 +11825,7 @@ APR_DECLARE ( void ) apr_pool_note_subprocess ( apr_pool_t * a , apr_proc_t * pr
 **Call shape [`apr_pool_note_subprocess`](../os.lm2#L8692):**
 
 ```lm2
-os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
+os.thread\apr\pool_note_subprocess(input_a input_proc input_how)
 ```
 
 **C implementation:** [apr_pools.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2729)
@@ -11858,7 +11858,7 @@ APR_DECLARE ( apr_size_t ) apr_pool_num_bytes ( apr_pool_t * p , int recurse ) _
 **Call shape [`apr_pool_num_bytes`](../os.lm2#L3663):**
 
 ```lm2
-os\memory\apr\pool_num_bytes(input_p input_recurse)
+os.memory\apr\pool_num_bytes(input_p input_recurse)
 ```
 
 <a id="worked-capi_75531af439b99605"></a>
@@ -11868,11 +11868,11 @@ Collect the inputs of `pool_num_bytes` in one method description.
 
 ```lm2
 ReadPoolNumBytes:
-    p :@os\memory\apr\apr_pool_t
+    p :@os.memory\apr\apr_pool_t
     recurse :int
-    return: os\memory\apr\apr_size_t
+    return: os.memory\apr\apr_size_t
     run:
-        return: os\memory\apr\pool_num_bytes(p recurse)
+        return: os.memory\apr\pool_num_bytes(p recurse)
 ```
 
 Calling `run` yields a `apr_size_t` value that another method of the same input type can receive.
@@ -11906,7 +11906,7 @@ APR_DECLARE ( apr_pool_t * ) apr_pool_parent_get ( apr_pool_t * pool ) __attribu
 **Call shape [`apr_pool_parent_get`](../os.lm2#L4079):**
 
 ```lm2
-os\memory\apr\pool_parent_get(input_pool)
+os.memory\apr\pool_parent_get(input_pool)
 ```
 
 **C implementation:** [apr_pools.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2377)
@@ -11938,7 +11938,7 @@ APR_DECLARE ( void ) apr_pool_pre_cleanup_register ( apr_pool_t * p , const void
 **Call shape [`apr_pool_pre_cleanup_register`](../os.lm2#L3649):**
 
 ```lm2
-os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
+os.memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
 ```
 
 <details>
@@ -11978,7 +11978,7 @@ APR_DECLARE ( void ) apr_pool_tag ( apr_pool_t * pool , const char * tag ) __att
 **Call shape [`apr_pool_tag`](../os.lm2#L3588):**
 
 ```lm2
-os\memory\apr\pool_tag(input_pool input_tag)
+os.memory\apr\pool_tag(input_pool input_tag)
 ```
 
 **C implementation:** [apr_pools.c:2420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2420)
@@ -12006,7 +12006,7 @@ APR_DECLARE ( void ) apr_pool_terminate ( void )
 **Call shape [`apr_pool_terminate`](../os.lm2#L3974):**
 
 ```lm2
-os\memory\apr\pool_terminate()
+os.memory\apr\pool_terminate()
 ```
 
 **C implementation — source variants:** [apr_pools.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-711) · [apr_pools.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1733)
@@ -12040,7 +12040,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_userdata_get ( void * * data , const char 
 **Call shape [`apr_pool_userdata_get`](../os.lm2#L3704):**
 
 ```lm2
-os\memory\apr\pool_userdata_get(input_data input_key input_pool)
+os.memory\apr\pool_userdata_get(input_data input_key input_pool)
 ```
 
 **C implementation:** [apr_pools.c:2475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2475)
@@ -12075,7 +12075,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_userdata_set ( const void * data , const c
 **Call shape [`apr_pool_userdata_set`](../os.lm2#L3413):**
 
 ```lm2
-os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
+os.memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
 ```
 
 <details>
@@ -12127,7 +12127,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_userdata_setn ( const void * data , const 
 **Call shape [`apr_pool_userdata_setn`](../os.lm2#L3430):**
 
 ```lm2
-os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
+os.memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
 ```
 
 <details>
@@ -12181,7 +12181,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_create ( apr_proc_t * new_proc , const cha
 **Call shape [`apr_proc_create`](../os.lm2#L8752):**
 
 ```lm2
-os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
+os.thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
 ```
 
 <details>
@@ -12230,7 +12230,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_detach ( int daemonize )
 **Call shape [`apr_proc_detach`](../os.lm2#L8549):**
 
 ```lm2
-os\thread\apr\proc_detach(input_daemonize)
+os.thread\apr\proc_detach(input_daemonize)
 ```
 
 **C implementation — source variants:** [netware/procsup.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fprocsup.c&lang=en#line-19) · [os2/proc.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=en#line-648) · [unix/procsup.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fprocsup.c&lang=en#line-19) · [win32/proc.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fproc.c&lang=en#line-1147)
@@ -12263,7 +12263,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_fork ( apr_proc_t * proc , apr_pool_t * co
 **Call shape [`apr_proc_fork`](../os.lm2#L8794):**
 
 ```lm2
-os\thread\apr\proc_fork(input_proc input_cont)
+os.thread\apr\proc_fork(input_proc input_cont)
 ```
 
 **C implementation — source variants:** [beos/proc.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=en#line-133) · [netware/proc.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=en#line-221) · [os2/proc.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=en#line-222) · [unix/proc.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=en#line-219)
@@ -12296,7 +12296,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_kill ( apr_proc_t * proc , int sig )
 **Call shape [`apr_proc_kill`](../os.lm2#L8765):**
 
 ```lm2
-os\thread\apr\proc_kill(input_proc input_sig)
+os.thread\apr\proc_kill(input_proc input_sig)
 ```
 
 **C implementation — source variants:** [netware/signals.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=en#line-28) · [unix/signals.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=en#line-35) · [win32/signals.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=en#line-36)
@@ -12330,7 +12330,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_child_init ( apr_proc_mutex_t * * mu
 **Call shape [`apr_proc_mutex_child_init`](../os.lm2#L9253):**
 
 ```lm2
-os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
+os.thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
 ```
 
 <details>
@@ -12371,7 +12371,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_cleanup ( void * mutex )
 **Call shape [`apr_proc_mutex_cleanup`](../os.lm2#L9605):**
 
 ```lm2
-os\thread\apr\proc_mutex_cleanup(input_mutex)
+os.thread\apr\proc_mutex_cleanup(input_mutex)
 ```
 
 <details>
@@ -12423,7 +12423,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_create ( apr_proc_mutex_t * * mutex 
 **Call shape [`apr_proc_mutex_create`](../os.lm2#L9235):**
 
 ```lm2
-os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
+os.thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
 ```
 
 <details>
@@ -12471,7 +12471,7 @@ APR_DECLARE ( const char * ) apr_proc_mutex_defname ( void )
 **Call shape [`apr_proc_mutex_defname`](../os.lm2#L9577):**
 
 ```lm2
-os\thread\apr\proc_mutex_defname()
+os.thread\apr\proc_mutex_defname()
 ```
 
 <details>
@@ -12512,7 +12512,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_destroy ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_destroy`](../os.lm2#L9708):**
 
 ```lm2
-os\thread\apr\proc_mutex_destroy(input_mutex)
+os.thread\apr\proc_mutex_destroy(input_mutex)
 ```
 
 <details>
@@ -12553,7 +12553,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_lock ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_lock`](../os.lm2#L9715):**
 
 ```lm2
-os\thread\apr\proc_mutex_lock(input_mutex)
+os.thread\apr\proc_mutex_lock(input_mutex)
 ```
 
 <details>
@@ -12594,7 +12594,7 @@ APR_DECLARE ( const char * ) apr_proc_mutex_lockfile ( apr_proc_mutex_t * mutex 
 **Call shape [`apr_proc_mutex_lockfile`](../os.lm2#L9740):**
 
 ```lm2
-os\thread\apr\proc_mutex_lockfile(input_mutex)
+os.thread\apr\proc_mutex_lockfile(input_mutex)
 ```
 
 <details>
@@ -12635,7 +12635,7 @@ APR_DECLARE ( apr_lockmech_e ) apr_proc_mutex_mech ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_mech`](../os.lm2#L9698):**
 
 ```lm2
-os\thread\apr\proc_mutex_mech(input_mutex)
+os.thread\apr\proc_mutex_mech(input_mutex)
 ```
 
 <details>
@@ -12676,7 +12676,7 @@ APR_DECLARE ( const char * ) apr_proc_mutex_name ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_name`](../os.lm2#L9747):**
 
 ```lm2
-os\thread\apr\proc_mutex_name(input_mutex)
+os.thread\apr\proc_mutex_name(input_mutex)
 ```
 
 <details>
@@ -12718,7 +12718,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_timedlock ( apr_proc_mutex_t * mutex
 **Call shape [`apr_proc_mutex_timedlock`](../os.lm2#L8706):**
 
 ```lm2
-os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
+os.thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
 ```
 
 <details>
@@ -12767,7 +12767,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_trylock ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_trylock`](../os.lm2#L9723):**
 
 ```lm2
-os\thread\apr\proc_mutex_trylock(input_mutex)
+os.thread\apr\proc_mutex_trylock(input_mutex)
 ```
 
 <details>
@@ -12817,7 +12817,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_mutex_unlock ( apr_proc_mutex_t * mutex )
 **Call shape [`apr_proc_mutex_unlock`](../os.lm2#L9729):**
 
 ```lm2
-os\thread\apr\proc_mutex_unlock(input_mutex)
+os.thread\apr\proc_mutex_unlock(input_mutex)
 ```
 
 <details>
@@ -12860,7 +12860,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_other_child_alert ( apr_proc_t * proc , in
 **Call shape [`apr_proc_other_child_alert`](../os.lm2#L8780):**
 
 ```lm2
-os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
+os.thread\apr\proc_other_child_alert(input_proc input_reason input_status)
 ```
 
 <details>
@@ -12907,7 +12907,7 @@ APR_DECLARE ( void ) apr_proc_other_child_refresh ( apr_other_child_rec_t * ocr 
 **Call shape [`apr_proc_other_child_refresh`](../os.lm2#L8675):**
 
 ```lm2
-os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
+os.thread\apr\proc_other_child_refresh(input_ocr input_reason)
 ```
 
 **C implementation — source variants:** [otherchild.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-121) · [otherchild.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-210)
@@ -12937,7 +12937,7 @@ APR_DECLARE ( void ) apr_proc_other_child_refresh_all ( int reason )
 **Call shape [`apr_proc_other_child_refresh_all`](../os.lm2#L8559):**
 
 ```lm2
-os\thread\apr\proc_other_child_refresh_all(input_reason)
+os.thread\apr\proc_other_child_refresh_all(input_reason)
 ```
 
 **C implementation — source variants:** [otherchild.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-179) · [otherchild.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-216)
@@ -12971,7 +12971,7 @@ APR_DECLARE ( void ) apr_proc_other_child_register ( apr_proc_t * proc , void ( 
 **Call shape [`apr_proc_other_child_register`](../os.lm2#L8729):**
 
 ```lm2
-os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
+os.thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
 ```
 
 **C implementation — source variants:** [otherchild.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-55) · [otherchild.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=en#line-191)
@@ -13001,7 +13001,7 @@ APR_DECLARE ( void ) apr_proc_other_child_unregister ( void * data )
 **Call shape [`apr_proc_other_child_unregister`](../os.lm2#L9595):**
 
 ```lm2
-os\thread\apr\proc_other_child_unregister(input_data)
+os.thread\apr\proc_other_child_unregister(input_data)
 ```
 
 <details>
@@ -13046,7 +13046,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_wait ( apr_proc_t * proc , int * exitcode 
 **Call shape [`apr_proc_wait`](../os.lm2#L8816):**
 
 ```lm2
-os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
+os.thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
 ```
 
 <details>
@@ -13099,7 +13099,7 @@ APR_DECLARE ( apr_status_t ) apr_proc_wait_all_procs ( apr_proc_t * proc , int *
 **Call shape [`apr_proc_wait_all_procs`](../os.lm2#L8841):**
 
 ```lm2
-os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
+os.thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
 ```
 
 <details>
@@ -13141,7 +13141,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_addrspace_set ( apr_procattr_t * attr 
 **Call shape [`apr_procattr_addrspace_set`](../os.lm2#L8870):**
 
 ```lm2
-os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
+os.thread\apr\procattr_addrspace_set(input_attr input_addrspace)
 ```
 
 <details>
@@ -13184,7 +13184,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_child_err_set ( struct apr_procattr_t 
 **Call shape [`apr_procattr_child_err_set`](../os.lm2#L9386):**
 
 ```lm2
-os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
+os.thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
 ```
 
 <details>
@@ -13226,7 +13226,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_child_errfn_set ( apr_procattr_t * att
 **Call shape [`apr_procattr_child_errfn_set`](../os.lm2#L8985):**
 
 ```lm2
-os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
+os.thread\apr\procattr_child_errfn_set(input_attr input_errfn)
 ```
 
 <details>
@@ -13269,7 +13269,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_child_in_set ( struct apr_procattr_t *
 **Call shape [`apr_procattr_child_in_set`](../os.lm2#L9402):**
 
 ```lm2
-os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
+os.thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
 ```
 
 <details>
@@ -13319,7 +13319,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_child_out_set ( struct apr_procattr_t 
 **Call shape [`apr_procattr_child_out_set`](../os.lm2#L9418):**
 
 ```lm2
-os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
+os.thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
 ```
 
 <details>
@@ -13361,7 +13361,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_cmdtype_set ( apr_procattr_t * attr , 
 **Call shape [`apr_procattr_cmdtype_set`](../os.lm2#L8856):**
 
 ```lm2
-os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
+os.thread\apr\procattr_cmdtype_set(input_attr input_cmd)
 ```
 
 <details>
@@ -13403,7 +13403,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_create ( apr_procattr_t * * new_attr ,
 **Call shape [`apr_procattr_create`](../os.lm2#L9266):**
 
 ```lm2
-os\thread\apr\procattr_create(input_new_attr input_cont)
+os.thread\apr\procattr_create(input_new_attr input_cont)
 ```
 
 <details>
@@ -13445,7 +13445,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_detach_set ( apr_procattr_t * attr , a
 **Call shape [`apr_procattr_detach_set`](../os.lm2#L8898):**
 
 ```lm2
-os\thread\apr\procattr_detach_set(input_attr input_detach)
+os.thread\apr\procattr_detach_set(input_attr input_detach)
 ```
 
 <details>
@@ -13487,7 +13487,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_dir_set ( apr_procattr_t * attr , cons
 **Call shape [`apr_procattr_dir_set`](../os.lm2#L8942):**
 
 ```lm2
-os\thread\apr\procattr_dir_set(input_attr input_dir)
+os.thread\apr\procattr_dir_set(input_attr input_dir)
 ```
 
 <details>
@@ -13529,7 +13529,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_error_check_set ( apr_procattr_t * att
 **Call shape [`apr_procattr_error_check_set`](../os.lm2#L8886):**
 
 ```lm2
-os\thread\apr\procattr_error_check_set(input_attr input_chk)
+os.thread\apr\procattr_error_check_set(input_attr input_chk)
 ```
 
 <details>
@@ -13571,7 +13571,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_group_set ( apr_procattr_t * attr , co
 **Call shape [`apr_procattr_group_set`](../os.lm2#L8954):**
 
 ```lm2
-os\thread\apr\procattr_group_set(input_attr input_groupname)
+os.thread\apr\procattr_group_set(input_attr input_groupname)
 ```
 
 <details>
@@ -13615,7 +13615,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_io_set ( apr_procattr_t * attr , apr_i
 **Call shape [`apr_procattr_io_set`](../os.lm2#L8913):**
 
 ```lm2
-os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
+os.thread\apr\procattr_io_set(input_attr input_in input_out input_err)
 ```
 
 <details>
@@ -13670,7 +13670,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_limit_set ( apr_procattr_t * attr , ap
 **Call shape [`apr_procattr_limit_set`](../os.lm2#L8928):**
 
 ```lm2
-os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
+os.thread\apr\procattr_limit_set(input_attr input_what input_limit)
 ```
 
 **C implementation — source variants:** [beos/proc.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=en#line-429) · [netware/proc.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=en#line-452) · [unix/proc.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=en#line-681)
@@ -13705,7 +13705,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_perms_set_register ( apr_procattr_t * 
 **Call shape [`apr_procattr_perms_set_register`](../os.lm2#L9002):**
 
 ```lm2
-os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
+os.thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
 ```
 
 <details>
@@ -13748,7 +13748,7 @@ APR_DECLARE ( apr_status_t ) apr_procattr_user_set ( apr_procattr_t * attr , con
 **Call shape [`apr_procattr_user_set`](../os.lm2#L8969):**
 
 ```lm2
-os\thread\apr\procattr_user_set(input_attr input_username input_password)
+os.thread\apr\procattr_user_set(input_attr input_username input_password)
 ```
 
 <details>
@@ -13855,7 +13855,7 @@ APR_DECLARE ( char * ) apr_pstrcatv ( apr_pool_t * p , const struct iovec * vec 
 **Call shape [`apr_pstrcatv`](../text.lm2#L869):**
 
 ```lm2
-text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
+text.apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
 ```
 
 **C implementation:** [apr_strings.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-177)
@@ -13888,7 +13888,7 @@ APR_DECLARE ( char * ) apr_pstrdup ( apr_pool_t * p , const char * s )
 **Call shape [`apr_pstrdup`](../text.lm2#L633):**
 
 ```lm2
-text\apr\pstrdup(input_p input_s)
+text.apr\pstrdup(input_p input_s)
 ```
 
 **C implementation:** [apr_strings.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-69)
@@ -13922,7 +13922,7 @@ APR_DECLARE ( char * ) apr_pstrmemdup ( apr_pool_t * p , const char * s , apr_si
 **Call shape [`apr_pstrmemdup`](../text.lm2#L651):**
 
 ```lm2
-text\apr\pstrmemdup(input_p input_s input_n)
+text.apr\pstrmemdup(input_p input_s input_n)
 ```
 
 **C implementation:** [apr_strings.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-99)
@@ -13956,7 +13956,7 @@ APR_DECLARE ( char * ) apr_pstrndup ( apr_pool_t * p , const char * s , apr_size
 **Call shape [`apr_pstrndup`](../text.lm2#L662):**
 
 ```lm2
-text\apr\pstrndup(input_p input_s input_n)
+text.apr\pstrndup(input_p input_s input_n)
 ```
 
 **C implementation:** [apr_strings.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-82)
@@ -13990,7 +13990,7 @@ if no characters are encoded or the string is NULL.
 **Call shape [`apr_punescape_entity`](../text.lm2#L620):**
 
 ```lm2
-text\apr\punescape_entity(input_p input_str)
+text.apr\punescape_entity(input_p input_str)
 ```
 
 **C implementation:** [apr_escape.c:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-813)
@@ -14026,7 +14026,7 @@ NULL, or a bad character was present.
 **Call shape [`apr_punescape_hex`](../text.lm2#L754):**
 
 ```lm2
-text\apr\punescape_hex(input_p input_str input_colon input_len)
+text.apr\punescape_hex(input_p input_str input_colon input_len)
 ```
 
 **C implementation:** [apr_escape.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1124)
@@ -14065,7 +14065,7 @@ was NULL.
 **Call shape [`apr_punescape_url`](../text.lm2#L682):**
 
 ```lm2
-text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
+text.apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
 ```
 
 **C implementation:** [apr_escape.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-252)
@@ -14099,7 +14099,7 @@ APR_DECLARE ( char * ) apr_pvsprintf ( apr_pool_t * p , const char * fmt , va_li
 **Call shape [`apr_pvsprintf`](../text.lm2#L770):**
 
 ```lm2
-text\apr\pvsprintf(input_p input_fmt input_ap)
+text.apr\pvsprintf(input_p input_fmt input_ap)
 ```
 
 **C implementation — source variants:** [apr_pools.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1332) · [apr_pools.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2192)
@@ -14131,7 +14131,7 @@ APR_DECLARE ( void ) apr_random_add_entropy ( apr_random_t * g , const void * en
 **Call shape [`apr_random_add_entropy`](../random.lm2#L86):**
 
 ```lm2
-random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
+random.apr\random_add_entropy(input_g input_entropy_ input_bytes)
 ```
 
 **C implementation:** [apr_random.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-226)
@@ -14161,7 +14161,7 @@ APR_DECLARE ( void ) apr_random_after_fork ( apr_proc_t * proc )
 **Call shape [`apr_random_after_fork`](../random.lm2#L159):**
 
 ```lm2
-random\apr\random_after_fork(input_proc)
+random.apr\random_after_fork(input_proc)
 ```
 
 **C implementation:** [apr_random.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-175)
@@ -14191,7 +14191,7 @@ APR_DECLARE ( void ) apr_random_barrier ( apr_random_t * g )
 **Call shape [`apr_random_barrier`](../random.lm2#L169):**
 
 ```lm2
-random\apr\random_barrier(input_g)
+random.apr\random_barrier(input_g)
 ```
 
 **C implementation:** [apr_random.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-308)
@@ -14225,7 +14225,7 @@ APR_DECLARE ( void ) apr_random_init ( apr_random_t * g , apr_pool_t * p , apr_c
 **Call shape [`apr_random_init`](../random.lm2#L125):**
 
 ```lm2
-random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
+random.apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
 ```
 
 **C implementation:** [apr_random.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-106)
@@ -14259,7 +14259,7 @@ APR_DECLARE ( apr_status_t ) apr_random_insecure_bytes ( apr_random_t * g , void
 **Call shape [`apr_random_insecure_bytes`](../random.lm2#L101):**
 
 ```lm2
-random\apr\random_insecure_bytes(input_g input_random input_bytes)
+random.apr\random_insecure_bytes(input_g input_random input_bytes)
 ```
 
 **C implementation:** [apr_random.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-298)
@@ -14291,7 +14291,7 @@ APR_DECLARE ( apr_status_t ) apr_random_insecure_ready ( apr_random_t * r )
 **Call shape [`apr_random_insecure_ready`](../random.lm2#L179):**
 
 ```lm2
-random\apr\random_insecure_ready(input_r)
+random.apr\random_insecure_ready(input_r)
 ```
 
 **C implementation:** [apr_random.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-321)
@@ -14325,7 +14325,7 @@ APR_DECLARE ( apr_status_t ) apr_random_secure_bytes ( apr_random_t * g , void *
 **Call shape [`apr_random_secure_bytes`](../random.lm2#L109):**
 
 ```lm2
-random\apr\random_secure_bytes(input_g input_random input_bytes)
+random.apr\random_secure_bytes(input_g input_random input_bytes)
 ```
 
 **C implementation:** [apr_random.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-288)
@@ -14357,7 +14357,7 @@ APR_DECLARE ( apr_status_t ) apr_random_secure_ready ( apr_random_t * r )
 **Call shape [`apr_random_secure_ready`](../random.lm2#L185):**
 
 ```lm2
-random\apr\random_secure_ready(input_r)
+random.apr\random_secure_ready(input_r)
 ```
 
 **C implementation:** [apr_random.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-314)
@@ -14389,7 +14389,7 @@ APR_DECLARE ( apr_random_t * ) apr_random_standard_new ( apr_pool_t * p )
 **Call shape [`apr_random_standard_new`](../random.lm2#L146):**
 
 ```lm2
-random\apr\random_standard_new(input_p)
+random.apr\random_standard_new(input_p)
 ```
 
 **C implementation:** [apr_random.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=en#line-188)
@@ -14422,7 +14422,7 @@ APR_DECLARE ( apr_status_t ) apr_rfc822_date ( char * date_str , apr_time_t t )
 **Call shape [`apr_rfc822_date`](../os.lm2#L13781):**
 
 ```lm2
-os\time\apr\rfc822_date(input_date_str input_t)
+os.time\apr\rfc822_date(input_date_str input_t)
 ```
 
 **C implementation — source variants:** [unix/timestr.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-42) · [win32/timestr.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-34)
@@ -14452,7 +14452,7 @@ APR_DECLARE ( apr_status_t ) apr_setup_signal_thread ( void )
 **Call shape [`apr_setup_signal_thread`](../os.lm2#L9568):**
 
 ```lm2
-os\thread\apr\setup_signal_thread()
+os.thread\apr\setup_signal_thread()
 ```
 
 <a id="worked-capi_b3b9b225b1d9f692"></a>
@@ -14461,7 +14461,7 @@ os\thread\apr\setup_signal_thread()
 Call `setup_signal_thread` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\thread\apr\apr_status_t os\thread\apr\setup_signal_thread()
+observed :os.thread\apr\apr_status_t os.thread\apr\setup_signal_thread()
 matched :int (observed = expectedStatus)
 ```
 
@@ -14505,7 +14505,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_attach ( apr_shm_t * * m , const char * fil
 **Call shape [`apr_shm_attach`](../os.lm2#L3929):**
 
 ```lm2
-os\memory\apr\shm_attach(input_m input_filename input_pool)
+os.memory\apr\shm_attach(input_m input_filename input_pool)
 ```
 
 **C implementation — source variants:** [beos/shm.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-113) · [os2/shm.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-85) · [unix/shm.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-532) · [win32/shm.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-393)
@@ -14540,7 +14540,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_attach_ex ( apr_shm_t * * m , const char * 
 **Call shape [`apr_shm_attach_ex`](../os.lm2#L3947):**
 
 ```lm2
-os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
+os.memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
 ```
 
 **C implementation — source variants:** [beos/shm.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-155) · [os2/shm.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-107) · [unix/shm.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-666) · [win32/shm.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-351)
@@ -14572,7 +14572,7 @@ APR_DECLARE ( void * ) apr_shm_baseaddr_get ( const apr_shm_t * m )
 **Call shape [`apr_shm_baseaddr_get`](../os.lm2#L4150):**
 
 ```lm2
-os\memory\apr\shm_baseaddr_get(input_m)
+os.memory\apr\shm_baseaddr_get(input_m)
 ```
 
 **C implementation — source variants:** [beos/shm.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-169) · [os2/shm.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-126) · [unix/shm.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-681) · [win32/shm.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-407)
@@ -14607,7 +14607,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_create ( apr_shm_t * * m , apr_size_t reqsi
 **Call shape [`apr_shm_create`](../os.lm2#L3891):**
 
 ```lm2
-os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
+os.memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
 ```
 
 <details>
@@ -14654,7 +14654,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_create_ex ( apr_shm_t * * m , apr_size_t re
 **Call shape [`apr_shm_create_ex`](../os.lm2#L3913):**
 
 ```lm2
-os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
+os.memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
 ```
 
 <details>
@@ -14697,7 +14697,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_delete ( apr_shm_t * m )
 **Call shape [`apr_shm_delete`](../os.lm2#L4114):**
 
 ```lm2
-os\memory\apr\shm_delete(input_m)
+os.memory\apr\shm_delete(input_m)
 ```
 
 **C implementation — source variants:** [beos/shm.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-103) · [os2/shm.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-80) · [unix/shm.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-492) · [win32/shm.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-264)
@@ -14729,7 +14729,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_destroy ( apr_shm_t * m )
 **Call shape [`apr_shm_destroy`](../os.lm2#L4120):**
 
 ```lm2
-os\memory\apr\shm_destroy(input_m)
+os.memory\apr\shm_destroy(input_m)
 ```
 
 **C implementation — source variants:** [beos/shm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-83) · [os2/shm.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-68) · [unix/shm.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-502) · [win32/shm.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-251)
@@ -14761,7 +14761,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_detach ( apr_shm_t * m )
 **Call shape [`apr_shm_detach`](../os.lm2#L4126):**
 
 ```lm2
-os\memory\apr\shm_detach(input_m)
+os.memory\apr\shm_detach(input_m)
 ```
 
 **C implementation — source variants:** [beos/shm.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-163) · [os2/shm.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-115) · [unix/shm.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-674) · [win32/shm.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-400)
@@ -14794,7 +14794,7 @@ APR_DECLARE ( apr_status_t ) apr_shm_remove ( const char * filename , apr_pool_t
 **Call shape [`apr_shm_remove`](../os.lm2#L3396):**
 
 ```lm2
-os\memory\apr\shm_remove(input_filename input_pool)
+os.memory\apr\shm_remove(input_filename input_pool)
 ```
 
 <details>
@@ -14833,7 +14833,7 @@ APR_DECLARE ( apr_size_t ) apr_shm_size_get ( const apr_shm_t * m )
 **Call shape [`apr_shm_size_get`](../os.lm2#L4137):**
 
 ```lm2
-os\memory\apr\shm_size_get(input_m)
+os.memory\apr\shm_size_get(input_m)
 ```
 
 <a id="worked-capi_09b93b9ae4b68927"></a>
@@ -14843,10 +14843,10 @@ Collect the inputs of `shm_size_get` in one method description.
 
 ```lm2
 ReadShmSizeGet:
-    const: m :@os\memory\apr\apr_shm_t
-    return: os\memory\apr\apr_size_t
+    const: m :@os.memory\apr\apr_shm_t
+    return: os.memory\apr\apr_size_t
     run:
-        return: os\memory\apr\shm_size_get(m)
+        return: os.memory\apr\shm_size_get(m)
 ```
 
 Calling `run` yields a `apr_size_t` value that another method of the same input type can receive.
@@ -14881,7 +14881,7 @@ APR_DECLARE ( apr_sigfunc_t * ) apr_signal ( int signo , apr_sigfunc_t * func )
 **Call shape [`apr_signal`](../os.lm2#L8601):**
 
 ```lm2
-os\thread\apr\signal(input_signo input_func)
+os.thread\apr\signal(input_signo input_func)
 ```
 
 **C implementation:** [signals.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=en#line-74)
@@ -14913,7 +14913,7 @@ APR_DECLARE ( apr_status_t ) apr_signal_block ( int signum )
 **Call shape [`apr_signal_block`](../os.lm2#L8570):**
 
 ```lm2
-os\thread\apr\signal_block(input_signum)
+os.thread\apr\signal_block(input_signum)
 ```
 
 **C implementation — source variants:** [netware/signals.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=en#line-73) · [unix/signals.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=en#line-429) · [win32/signals.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=en#line-59)
@@ -14945,7 +14945,7 @@ APR_DECLARE ( const char * ) apr_signal_description_get ( int signum )
 **Call shape [`apr_signal_description_get`](../os.lm2#L8588):**
 
 ```lm2
-os\thread\apr\signal_description_get(input_signum)
+os.thread\apr\signal_description_get(input_signum)
 ```
 
 <a id="worked-capi_d40215d10b5e8da7"></a>
@@ -14954,7 +14954,7 @@ os\thread\apr\signal_description_get(input_signum)
 Save the address returned by `signal_description_get` and check it before accessing the data.
 
 ```lm2
-const: address :@char os\thread\apr\signal_description_get(signum)
+const: address :@char os.thread\apr\signal_description_get(signum)
 hasAddress :int (address != 0)
 ```
 
@@ -14987,7 +14987,7 @@ void apr_signal_init ( apr_pool_t * pglobal )
 **Call shape [`apr_signal_init`](../os.lm2#L9687):**
 
 ```lm2
-os\thread\apr\signal_init(input_pglobal)
+os.thread\apr\signal_init(input_pglobal)
 ```
 
 <details>
@@ -15027,7 +15027,7 @@ APR_DECLARE ( apr_status_t ) apr_signal_thread ( int ( * signal_handler ) ( int 
 **Call shape [`apr_signal_thread`](../os.lm2#L8537):**
 
 ```lm2
-os\thread\apr\signal_thread(input_signal_handler)
+os.thread\apr\signal_thread(input_signal_handler)
 ```
 
 <details>
@@ -15068,7 +15068,7 @@ APR_DECLARE ( apr_status_t ) apr_signal_unblock ( int signum )
 **Call shape [`apr_signal_unblock`](../os.lm2#L8577):**
 
 ```lm2
-os\thread\apr\signal_unblock(input_signum)
+os.thread\apr\signal_unblock(input_signum)
 ```
 
 **C implementation — source variants:** [netware/signals.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=en#line-78) · [unix/signals.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=en#line-456) · [win32/signals.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=en#line-64)
@@ -15101,7 +15101,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_add ( apr_skiplist * sl , void *
 **Call shape [`apr_skiplist_add`](../os.lm2#L732):**
 
 ```lm2
-os\apr\skiplist_add(input_sl input_data)
+os.apr\skiplist_add(input_sl input_data)
 ```
 
 **C implementation:** [apr_skiplist.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-615)
@@ -15135,7 +15135,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_add_compare ( apr_skiplist * sl 
 **Call shape [`apr_skiplist_add_compare`](../os.lm2#L769):**
 
 ```lm2
-os\apr\skiplist_add_compare(input_sl input_data input_comp)
+os.apr\skiplist_add_compare(input_sl input_data input_comp)
 ```
 
 **C implementation:** [apr_skiplist.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-606)
@@ -15167,7 +15167,7 @@ APR_DECLARE ( void ) apr_skiplist_add_index ( apr_skiplist * sl , apr_skiplist_c
 **Call shape [`apr_skiplist_add_index`](../os.lm2#L663):**
 
 ```lm2
-os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
+os.apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
 ```
 
 **C implementation:** [apr_skiplist.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-271)
@@ -15200,7 +15200,7 @@ APR_DECLARE ( void * ) apr_skiplist_alloc ( apr_skiplist * sl , size_t size )
 **Call shape [`apr_skiplist_alloc`](../os.lm2#L956):**
 
 ```lm2
-os\apr\skiplist_alloc(input_sl input_size)
+os.apr\skiplist_alloc(input_sl input_size)
 ```
 
 **C implementation:** [apr_skiplist.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-84)
@@ -15231,7 +15231,7 @@ APR_DECLARE ( void ) apr_skiplist_destroy ( apr_skiplist * sl , apr_skiplist_fre
 **Call shape [`apr_skiplist_destroy`](../os.lm2#L697):**
 
 ```lm2
-os\apr\skiplist_destroy(input_sl input_myfree)
+os.apr\skiplist_destroy(input_sl input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-825)
@@ -15263,7 +15263,7 @@ APR_DECLARE ( void * ) apr_skiplist_element ( apr_skiplistnode * iter )
 **Call shape [`apr_skiplist_element`](../os.lm2#L1512):**
 
 ```lm2
-os\apr\skiplist_element(input_iter)
+os.apr\skiplist_element(input_iter)
 ```
 
 **C implementation:** [apr_skiplist.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-433)
@@ -15297,7 +15297,7 @@ APR_DECLARE ( void * ) apr_skiplist_find ( apr_skiplist * sl , void * data , apr
 **Call shape [`apr_skiplist_find`](../os.lm2#L863):**
 
 ```lm2
-os\apr\skiplist_find(input_sl input_data input_iter)
+os.apr\skiplist_find(input_sl input_data input_iter)
 ```
 
 **C implementation:** [apr_skiplist.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-388)
@@ -15332,7 +15332,7 @@ APR_DECLARE ( void * ) apr_skiplist_find_compare ( apr_skiplist * sl , void * da
 **Call shape [`apr_skiplist_find_compare`](../os.lm2#L904):**
 
 ```lm2
-os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
+os.apr\skiplist_find_compare(input_sl input_data input_iter input_func)
 ```
 
 **C implementation:** [apr_skiplist.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-381)
@@ -15363,7 +15363,7 @@ APR_DECLARE ( void ) apr_skiplist_free ( apr_skiplist * sl , void * mem )
 **Call shape [`apr_skiplist_free`](../os.lm2#L754):**
 
 ```lm2
-os\apr\skiplist_free(input_sl input_mem)
+os.apr\skiplist_free(input_sl input_mem)
 ```
 
 **C implementation:** [apr_skiplist.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-132)
@@ -15395,7 +15395,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_getlist ( apr_skiplist * sl )
 **Call shape [`apr_skiplist_getlist`](../os.lm2#L1501):**
 
 ```lm2
-os\apr\skiplist_getlist(input_sl)
+os.apr\skiplist_getlist(input_sl)
 ```
 
 **C implementation:** [apr_skiplist.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-407)
@@ -15427,7 +15427,7 @@ APR_DECLARE ( int ) apr_skiplist_height ( const apr_skiplist * sl )
 **Call shape [`apr_skiplist_height`](../os.lm2#L1533):**
 
 ```lm2
-os\apr\skiplist_height(input_sl)
+os.apr\skiplist_height(input_sl)
 ```
 
 **C implementation:** [apr_skiplist.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-805)
@@ -15460,7 +15460,7 @@ APR_DECLARE ( apr_status_t ) apr_skiplist_init ( apr_skiplist * * sl , apr_pool_
 **Call shape [`apr_skiplist_init`](../os.lm2#L1252):**
 
 ```lm2
-os\apr\skiplist_init(input_sl input_p)
+os.apr\skiplist_init(input_sl input_p)
 ```
 
 **C implementation:** [apr_skiplist.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-239)
@@ -15493,7 +15493,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_insert ( apr_skiplist * sl , voi
 **Call shape [`apr_skiplist_insert`](../os.lm2#L740):**
 
 ```lm2
-os\apr\skiplist_insert(input_sl input_data)
+os.apr\skiplist_insert(input_sl input_data)
 ```
 
 **C implementation:** [apr_skiplist.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-601)
@@ -15527,7 +15527,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_insert_compare ( apr_skiplist * 
 **Call shape [`apr_skiplist_insert_compare`](../os.lm2#L777):**
 
 ```lm2
-os\apr\skiplist_insert_compare(input_sl input_data input_comp)
+os.apr\skiplist_insert_compare(input_sl input_data input_comp)
 ```
 
 **C implementation:** [apr_skiplist.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-592)
@@ -15561,7 +15561,7 @@ APR_DECLARE ( void * ) apr_skiplist_last ( apr_skiplist * sl , void * data , apr
 **Call shape [`apr_skiplist_last`](../os.lm2#L871):**
 
 ```lm2
-os\apr\skiplist_last(input_sl input_data input_iter)
+os.apr\skiplist_last(input_sl input_data input_iter)
 ```
 
 **C implementation:** [apr_skiplist.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-400)
@@ -15596,7 +15596,7 @@ APR_DECLARE ( void * ) apr_skiplist_last_compare ( apr_skiplist * sl , void * da
 **Call shape [`apr_skiplist_last_compare`](../os.lm2#L888):**
 
 ```lm2
-os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
+os.apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
 ```
 
 **C implementation:** [apr_skiplist.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-393)
@@ -15629,7 +15629,7 @@ APR_DECLARE ( apr_skiplist * ) apr_skiplist_merge ( apr_skiplist * sl1 , apr_ski
 **Call shape [`apr_skiplist_merge`](../os.lm2#L1480):**
 
 ```lm2
-os\apr\skiplist_merge(input_sl1 input_sl2)
+os.apr\skiplist_merge(input_sl1 input_sl2)
 ```
 
 **C implementation:** [apr_skiplist.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-839)
@@ -15662,7 +15662,7 @@ APR_DECLARE ( void * ) apr_skiplist_next ( apr_skiplist * sl , apr_skiplistnode 
 **Call shape [`apr_skiplist_next`](../os.lm2#L933):**
 
 ```lm2
-os\apr\skiplist_next(input_sl input_iter)
+os.apr\skiplist_next(input_sl input_iter)
 ```
 
 **C implementation:** [apr_skiplist.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-415)
@@ -15694,7 +15694,7 @@ APR_DECLARE ( void * ) apr_skiplist_peek ( apr_skiplist * sl )
 **Call shape [`apr_skiplist_peek`](../os.lm2#L1491):**
 
 ```lm2
-os\apr\skiplist_peek(input_sl)
+os.apr\skiplist_peek(input_sl)
 ```
 
 **C implementation:** [apr_skiplist.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-790)
@@ -15727,7 +15727,7 @@ APR_DECLARE ( void * ) apr_skiplist_pop ( apr_skiplist * sl , apr_skiplist_freef
 **Call shape [`apr_skiplist_pop`](../os.lm2#L686):**
 
 ```lm2
-os\apr\skiplist_pop(input_sl input_myfree)
+os.apr\skiplist_pop(input_sl input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-778)
@@ -15759,7 +15759,7 @@ APR_DECLARE ( int ) apr_skiplist_preheight ( const apr_skiplist * sl )
 **Call shape [`apr_skiplist_preheight`](../os.lm2#L1539):**
 
 ```lm2
-os\apr\skiplist_preheight(input_sl)
+os.apr\skiplist_preheight(input_sl)
 ```
 
 **C implementation:** [apr_skiplist.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-810)
@@ -15792,7 +15792,7 @@ APR_DECLARE ( void * ) apr_skiplist_previous ( apr_skiplist * sl , apr_skiplistn
 **Call shape [`apr_skiplist_previous`](../os.lm2#L941):**
 
 ```lm2
-os\apr\skiplist_previous(input_sl input_iter)
+os.apr\skiplist_previous(input_sl input_iter)
 ```
 
 **C implementation:** [apr_skiplist.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-424)
@@ -15826,7 +15826,7 @@ APR_DECLARE ( int ) apr_skiplist_remove ( apr_skiplist * sl , void * data , apr_
 **Call shape [`apr_skiplist_remove`](../os.lm2#L795):**
 
 ```lm2
-os\apr\skiplist_remove(input_sl input_data input_myfree)
+os.apr\skiplist_remove(input_sl input_data input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-746)
@@ -15857,7 +15857,7 @@ APR_DECLARE ( void ) apr_skiplist_remove_all ( apr_skiplist * sl , apr_skiplist_
 **Call shape [`apr_skiplist_remove_all`](../os.lm2#L704):**
 
 ```lm2
-os\apr\skiplist_remove_all(input_sl input_myfree)
+os.apr\skiplist_remove_all(input_sl input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-751)
@@ -15892,7 +15892,7 @@ APR_DECLARE ( int ) apr_skiplist_remove_compare ( apr_skiplist * sl , void * dat
 **Call shape [`apr_skiplist_remove_compare`](../os.lm2#L830):**
 
 ```lm2
-os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
+os.apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
 ```
 
 **C implementation:** [apr_skiplist.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-717)
@@ -15926,7 +15926,7 @@ APR_DECLARE ( int ) apr_skiplist_remove_node ( apr_skiplist * sl , apr_skiplistn
 **Call shape [`apr_skiplist_remove_node`](../os.lm2#L919):**
 
 ```lm2
-os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
+os.apr\skiplist_remove_node(input_sl input_iter input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-700)
@@ -15960,7 +15960,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_replace ( apr_skiplist * sl , vo
 **Call shape [`apr_skiplist_replace`](../os.lm2#L811):**
 
 ```lm2
-os\apr\skiplist_replace(input_sl input_data input_myfree)
+os.apr\skiplist_replace(input_sl input_data input_myfree)
 ```
 
 **C implementation:** [apr_skiplist.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-630)
@@ -15995,7 +15995,7 @@ APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_replace_compare ( apr_skiplist *
 **Call shape [`apr_skiplist_replace_compare`](../os.lm2#L848):**
 
 ```lm2
-os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
+os.apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
 ```
 
 **C implementation:** [apr_skiplist.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-620)
@@ -16027,7 +16027,7 @@ APR_DECLARE ( void ) apr_skiplist_set_compare ( apr_skiplist * sl , apr_skiplist
 **Call shape [`apr_skiplist_set_compare`](../os.lm2#L672):**
 
 ```lm2
-os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
+os.apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
 ```
 
 **C implementation:** [apr_skiplist.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-258)
@@ -16058,7 +16058,7 @@ APR_DECLARE ( void ) apr_skiplist_set_preheight ( apr_skiplist * sl , int to )
 **Call shape [`apr_skiplist_set_preheight`](../os.lm2#L718):**
 
 ```lm2
-os\apr\skiplist_set_preheight(input_sl input_to)
+os.apr\skiplist_set_preheight(input_sl input_to)
 ```
 
 <a id="worked-capi_b22f932a198d4d51"></a>
@@ -16068,7 +16068,7 @@ Call `skiplist_set_preheight` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    os\apr\skiplist_set_preheight(sl to)
+    os.apr\skiplist_set_preheight(sl to)
     settingsChanged := 0
 ```
 
@@ -16112,7 +16112,7 @@ APR_DECLARE ( size_t ) apr_skiplist_size ( const apr_skiplist * sl )
 **Call shape [`apr_skiplist_size`](../os.lm2#L1549):**
 
 ```lm2
-os\apr\skiplist_size(input_sl)
+os.apr\skiplist_size(input_sl)
 ```
 
 <a id="worked-capi_22aaadfb0d4800eb"></a>
@@ -16121,7 +16121,7 @@ os\apr\skiplist_size(input_sl)
 Compare the result of `skiplist_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t os\apr\skiplist_size(sl)
+measured :size_t os.apr\skiplist_size(sl)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -16154,7 +16154,7 @@ APR_DECLARE ( void ) apr_sleep ( apr_interval_time_t t )
 **Call shape [`apr_sleep`](../os.lm2#L13690):**
 
 ```lm2
-os\time\apr\sleep(input_t)
+os.time\apr\sleep(input_t)
 ```
 
 <details>
@@ -16227,7 +16227,7 @@ APR_DECLARE ( int ) apr_sockaddr_equal ( const apr_sockaddr_t * addr1 , const ap
 **Call shape [`apr_sockaddr_equal`](../net.lm2#L861):**
 
 ```lm2
-net\apr\sockaddr_equal(input_addr1 input_addr2)
+net.apr\sockaddr_equal(input_addr1 input_addr2)
 ```
 
 <details>
@@ -16269,7 +16269,7 @@ APR_DECLARE ( apr_status_t ) apr_sockaddr_info_copy ( apr_sockaddr_t * * dst , c
 **Call shape [`apr_sockaddr_info_copy`](../net.lm2#L753):**
 
 ```lm2
-net\apr\sockaddr_info_copy(input_dst input_src input_p)
+net.apr\sockaddr_info_copy(input_dst input_src input_p)
 ```
 
 **C implementation:** [sockaddr.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-705)
@@ -16306,7 +16306,7 @@ APR_DECLARE ( apr_status_t ) apr_sockaddr_info_get ( apr_sockaddr_t * * sa , con
 **Call shape [`apr_sockaddr_info_get`](../net.lm2#L738):**
 
 ```lm2
-net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
+net.apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
 ```
 
 **C implementation:** [sockaddr.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-644)
@@ -16339,7 +16339,7 @@ APR_DECLARE ( apr_status_t ) apr_sockaddr_ip_get ( char * * addr , apr_sockaddr_
 **Call shape [`apr_sockaddr_ip_get`](../net.lm2#L800):**
 
 ```lm2
-net\apr\sockaddr_ip_get(input_addr input_sockaddr)
+net.apr\sockaddr_ip_get(input_addr input_sockaddr)
 ```
 
 **C implementation:** [sockaddr.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-173)
@@ -16373,7 +16373,7 @@ APR_DECLARE ( apr_status_t ) apr_sockaddr_ip_getbuf ( char * buf , apr_size_t bu
 **Call shape [`apr_sockaddr_ip_getbuf`](../net.lm2#L629):**
 
 ```lm2
-net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
+net.apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
 ```
 
 **C implementation:** [sockaddr.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-118)
@@ -16405,7 +16405,7 @@ APR_DECLARE ( int ) apr_sockaddr_is_wildcard ( const apr_sockaddr_t * addr )
 **Call shape [`apr_sockaddr_is_wildcard`](../net.lm2#L872):**
 
 ```lm2
-net\apr\sockaddr_is_wildcard(input_addr)
+net.apr\sockaddr_is_wildcard(input_addr)
 ```
 
 <a id="worked-capi_97abe7954c805e0b"></a>
@@ -16414,7 +16414,7 @@ net\apr\sockaddr_is_wildcard(input_addr)
 Record the answer from `sockaddr_is_wildcard` and count true results.
 
 ```lm2
-int: matches := 0, flag := net\apr\sockaddr_is_wildcard(addr)
+int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
 if: flag
     matches += 1
 ```
@@ -16462,7 +16462,7 @@ set, or other error if the interface could not be mapped to a name.
 **Call shape [`apr_sockaddr_zone_get`](../net.lm2#L665):**
 
 ```lm2
-net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
+net.apr\sockaddr_zone_get(input_sa input_name input_id input_p)
 ```
 
 **C implementation:** [sockaddr.c:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1270)
@@ -16496,7 +16496,7 @@ which isn't link-local.
 **Call shape [`apr_sockaddr_zone_set`](../net.lm2#L216):**
 
 ```lm2
-net\apr\sockaddr_zone_set(input_sa input_zone_id)
+net.apr\sockaddr_zone_set(input_sa input_zone_id)
 ```
 
 **C implementation:** [sockaddr.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1234)
@@ -16530,7 +16530,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_accept ( apr_socket_t * * new_sock , apr
 **Call shape [`apr_socket_accept`](../net.lm2#L786):**
 
 ```lm2
-net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
+net.apr\socket_accept(input_new_sock input_sock input_connection_pool)
 ```
 
 <details>
@@ -16573,7 +16573,7 @@ apr_status_t apr_socket_accept_filter ( apr_socket_t * sock , char * name , char
 **Call shape [`apr_socket_accept_filter`](../net.lm2#L542):**
 
 ```lm2
-net\apr\socket_accept_filter(input_sock input_name input_args)
+net.apr\socket_accept_filter(input_sock input_name input_args)
 ```
 
 **C implementation:** [sockopt.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-410)
@@ -16607,7 +16607,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_addr_get ( apr_sockaddr_t * * sa , apr_i
 **Call shape [`apr_socket_addr_get`](../net.lm2#L712):**
 
 ```lm2
-net\apr\socket_addr_get(input_sa input_which input_sock)
+net.apr\socket_addr_get(input_sa input_which input_sock)
 ```
 
 **C implementation:** [sockaddr.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-219)
@@ -16640,7 +16640,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_atmark ( apr_socket_t * sock , int * atm
 **Call shape [`apr_socket_atmark`](../net.lm2#L572):**
 
 ```lm2
-net\apr\socket_atmark(input_sock input_atmark)
+net.apr\socket_atmark(input_sock input_atmark)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-118) · [unix/sockopt.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-373) · [win32/sockopt.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-276)
@@ -16674,7 +16674,7 @@ status, in which case *atreadeof is not changed.
 **Call shape [`apr_socket_atreadeof`](../net.lm2#L589):**
 
 ```lm2
-net\apr\socket_atreadeof(input_sock input_atreadeof)
+net.apr\socket_atreadeof(input_sock input_atreadeof)
 ```
 
 **C implementation:** [socket_util.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsocket_util.c&lang=en#line-20)
@@ -16707,7 +16707,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_bind ( apr_socket_t * sock , apr_sockadd
 **Call shape [`apr_socket_bind`](../net.lm2#L455):**
 
 ```lm2
-net\apr\socket_bind(input_sock input_sa)
+net.apr\socket_bind(input_sock input_sa)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-136) · [unix/sockets.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-216) · [win32/sockets.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-213)
@@ -16739,7 +16739,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_close ( apr_socket_t * thesocket )
 **Call shape [`apr_socket_close`](../net.lm2#L848):**
 
 ```lm2
-net\apr\socket_close(input_thesocket)
+net.apr\socket_close(input_thesocket)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-130) · [unix/sockets.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-211) · [win32/sockets.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-207)
@@ -16772,7 +16772,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_connect ( apr_socket_t * sock , apr_sock
 **Call shape [`apr_socket_connect`](../net.lm2#L462):**
 
 ```lm2
-net\apr\socket_connect(input_sock input_sa)
+net.apr\socket_connect(input_sock input_sa)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-194) · [unix/sockets.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-388) · [win32/sockets.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-376)
@@ -16808,7 +16808,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_create ( apr_socket_t * * new_sock , int
 **Call shape [`apr_socket_create`](../net.lm2#L770):**
 
 ```lm2
-net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
+net.apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
 ```
 
 <details>
@@ -16851,7 +16851,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_data_get ( void * * data , const char * 
 **Call shape [`apr_socket_data_get`](../net.lm2#L680):**
 
 ```lm2
-net\apr\socket_data_get(input_data input_key input_sock)
+net.apr\socket_data_get(input_data input_key input_sock)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-217) · [unix/sockets.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-472) · [win32/sockets.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-449)
@@ -16886,7 +16886,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_data_set ( apr_socket_t * sock , void * 
 **Call shape [`apr_socket_data_set`](../net.lm2#L391):**
 
 ```lm2
-net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
+net.apr\socket_data_set(input_sock input_data input_key input_cleanup)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-237) · [unix/sockets.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-489) · [win32/sockets.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-467)
@@ -16919,7 +16919,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_listen ( apr_socket_t * sock , apr_int32
 **Call shape [`apr_socket_listen`](../net.lm2#L288):**
 
 ```lm2
-net\apr\socket_listen(input_sock input_backlog)
+net.apr\socket_listen(input_sock input_backlog)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-153) · [unix/sockets.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-239) · [win32/sockets.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-230)
@@ -16953,7 +16953,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_opt_get ( apr_socket_t * sock , apr_int3
 **Call shape [`apr_socket_opt_get`](../net.lm2#L328):**
 
 ```lm2
-net\apr\socket_opt_get(input_sock input_opt input_on)
+net.apr\socket_opt_get(input_sock input_opt input_on)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-107) · [unix/sockopt.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-362) · [win32/sockopt.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-256)
@@ -16987,7 +16987,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_opt_set ( apr_socket_t * sock , apr_int3
 **Call shape [`apr_socket_opt_set`](../net.lm2#L308):**
 
 ```lm2
-net\apr\socket_opt_set(input_sock input_opt input_on)
+net.apr\socket_opt_set(input_sock input_opt input_on)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-40) · [unix/sockopt.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-113) · [win32/sockopt.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-99)
@@ -17020,7 +17020,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_protocol_get ( apr_socket_t * sock , int
 **Call shape [`apr_socket_protocol_get`](../net.lm2#L601):**
 
 ```lm2
-net\apr\socket_protocol_get(input_sock input_protocol)
+net.apr\socket_protocol_get(input_sock input_protocol)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-76) · [unix/sockets.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-110) · [win32/sockets.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-86)
@@ -17054,7 +17054,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_recv ( apr_socket_t * sock , char * buf 
 **Call shape [`apr_socket_recv`](../net.lm2#L528):**
 
 ```lm2
-net\apr\socket_recv(input_sock input_buf input_len)
+net.apr\socket_recv(input_sock input_buf input_len)
 ```
 
 <details>
@@ -17105,7 +17105,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_recvfrom ( apr_sockaddr_t * from , apr_s
 **Call shape [`apr_socket_recvfrom`](../net.lm2#L248):**
 
 ```lm2
-net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
+net.apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
 ```
 
 **C implementation — source variants:** [beos/sendrecv.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-170) · [sendrecv_udp.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=en#line-66) · [unix/sendrecv.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-146) · [win32/sendrecv.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-171)
@@ -17139,7 +17139,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_send ( apr_socket_t * sock , const char 
 **Call shape [`apr_socket_send`](../net.lm2#L374):**
 
 ```lm2
-net\apr\socket_send(input_sock input_buf input_len)
+net.apr\socket_send(input_sock input_buf input_len)
 ```
 
 <details>
@@ -17191,7 +17191,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_sendfile ( apr_socket_t * sock , apr_fil
 **Call shape [`apr_socket_sendfile`](../net.lm2#L416):**
 
 ```lm2
-net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
+net.apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
 ```
 
 <details>
@@ -17236,7 +17236,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_sendto ( apr_socket_t * sock , apr_socka
 **Call shape [`apr_socket_sendto`](../net.lm2#L480):**
 
 ```lm2
-net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
+net.apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
 ```
 
 **C implementation — source variants:** [beos/sendrecv.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-135) · [sendrecv_udp.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=en#line-26) · [unix/sendrecv.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-112) · [win32/sendrecv.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-151)
@@ -17271,7 +17271,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_sendv ( apr_socket_t * sock , const stru
 **Call shape [`apr_socket_sendv`](../net.lm2#L559):**
 
 ```lm2
-net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
+net.apr\socket_sendv(input_sock input_vec input_nvec input_len)
 ```
 
 <details>
@@ -17318,7 +17318,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_shutdown ( apr_socket_t * thesocket , ap
 **Call shape [`apr_socket_shutdown`](../net.lm2#L359):**
 
 ```lm2
-net\apr\socket_shutdown(input_thesocket input_how)
+net.apr\socket_shutdown(input_thesocket input_how)
 ```
 
 <details>
@@ -17358,7 +17358,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_timeout_get ( apr_socket_t * sock , apr_
 **Call shape [`apr_socket_timeout_get`](../net.lm2#L429):**
 
 ```lm2
-net\apr\socket_timeout_get(input_sock input_t)
+net.apr\socket_timeout_get(input_sock input_t)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-99) · [unix/sockopt.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-355) · [win32/sockopt.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-249)
@@ -17391,7 +17391,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_timeout_set ( apr_socket_t * sock , apr_
 **Call shape [`apr_socket_timeout_set`](../net.lm2#L343):**
 
 ```lm2
-net\apr\socket_timeout_set(input_sock input_t)
+net.apr\socket_timeout_set(input_sock input_t)
 ```
 
 **C implementation — source variants:** [os2/sockopt.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-32) · [unix/sockopt.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-75) · [win32/sockopt.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-53)
@@ -17424,7 +17424,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_type_get ( apr_socket_t * sock , int * t
 **Call shape [`apr_socket_type_get`](../net.lm2#L613):**
 
 ```lm2
-net\apr\socket_type_get(input_sock input_type)
+net.apr\socket_type_get(input_sock input_type)
 ```
 
 **C implementation — source variants:** [os2/sockets.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-211) · [unix/sockets.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-466) · [win32/sockets.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-443)
@@ -17459,7 +17459,7 @@ APR_DECLARE ( apr_status_t ) apr_stat ( apr_finfo_t * finfo , const char * fname
 **Call shape [`apr_stat`](../fs.lm2#L686):**
 
 ```lm2
-fs\apr\stat(input_finfo input_fname input_wanted input_pool)
+fs.apr\stat(input_finfo input_fname input_wanted input_pool)
 ```
 
 <details>
@@ -17502,7 +17502,7 @@ APR_DECLARE ( char * ) apr_strerror ( apr_status_t statcode , char * buf , apr_s
 **Call shape [`apr_strerror`](../os.lm2#L441):**
 
 ```lm2
-os\apr\strerror(input_statcode input_buf input_bufsize)
+os.apr\strerror(input_statcode input_buf input_bufsize)
 ```
 
 **C implementation:** [errorcodes.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Ferrorcodes.c&lang=en#line-416)
@@ -17535,7 +17535,7 @@ APR_DECLARE ( char * ) apr_strfsize ( apr_off_t size , char * buf )
 **Call shape [`apr_strfsize`](../text.lm2#L244):**
 
 ```lm2
-text\apr\strfsize(input_size input_buf)
+text.apr\strfsize(input_size input_buf)
 ```
 
 **C implementation:** [apr_strings.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-432)
@@ -17571,7 +17571,7 @@ APR_DECLARE ( apr_status_t ) apr_strftime ( char * s , apr_size_t * retsize , ap
 **Call shape [`apr_strftime`](../os.lm2#L13800):**
 
 ```lm2
-os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
+os.time\apr\strftime(input_s input_retsize input_max input_format input_tm)
 ```
 
 **C implementation — source variants:** [unix/timestr.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=en#line-132) · [win32/timestr.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=en#line-199)
@@ -17606,7 +17606,7 @@ first string is greater than second string it retuns >0.
 **Call shape [`apr_strnatcasecmp`](../text.lm2#L150):**
 
 ```lm2
-text\apr\strnatcasecmp(input_a input_b)
+text.apr\strnatcasecmp(input_a input_b)
 ```
 
 **C implementation:** [apr_strnatcmp.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=en#line-146)
@@ -17641,7 +17641,7 @@ first string is greater than second string it retuns >0.
 **Call shape [`apr_strnatcmp`](../text.lm2#L159):**
 
 ```lm2
-text\apr\strnatcmp(input_a input_b)
+text.apr\strnatcmp(input_a input_b)
 ```
 
 **C implementation:** [apr_strnatcmp.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=en#line-139)
@@ -17676,7 +17676,7 @@ APR_DECLARE ( apr_status_t ) apr_strtoff ( apr_off_t * offset , const char * buf
 **Call shape [`apr_strtoff`](../text.lm2#L560):**
 
 ```lm2
-text\apr\strtoff(input_offset input_buf input_end input_base)
+text.apr\strtoff(input_offset input_buf input_end input_base)
 ```
 
 **C implementation:** [apr_strings.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-236)
@@ -17711,7 +17711,7 @@ to ERANGE.  On success, errno is set to 0.
 **Call shape [`apr_strtoi64`](../text.lm2#L403):**
 
 ```lm2
-text\apr\strtoi64(input_buf input_end input_base)
+text.apr\strtoi64(input_buf input_end input_base)
 ```
 
 **C implementation:** [apr_strings.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-244)
@@ -17745,7 +17745,7 @@ APR_DECLARE ( char * ) apr_strtok ( char * str , const char * sep , char * * las
 **Call shape [`apr_strtok`](../text.lm2#L1116):**
 
 ```lm2
-text\apr\strtok(input_str input_sep input_last)
+text.apr\strtok(input_str input_sep input_last)
 ```
 
 <details>
@@ -17789,7 +17789,7 @@ APR_DECLARE ( void ) apr_table_add ( apr_table_t * t , const char * key , const 
 **Call shape [`apr_table_add`](../seq.lm2#L476):**
 
 ```lm2
-seq\apr\table_add(input_t input_key input_val)
+seq.apr\table_add(input_t input_key input_val)
 ```
 
 **C implementation:** [apr_tables.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-790)
@@ -17821,7 +17821,7 @@ APR_DECLARE ( void ) apr_table_addn ( apr_table_t * t , const char * key , const
 **Call shape [`apr_table_addn`](../seq.lm2#L486):**
 
 ```lm2
-seq\apr\table_addn(input_t input_key input_val)
+seq.apr\table_addn(input_t input_key input_val)
 ```
 
 **C implementation:** [apr_tables.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-810)
@@ -17851,7 +17851,7 @@ APR_DECLARE ( void ) apr_table_clear ( apr_table_t * t )
 **Call shape [`apr_table_clear`](../seq.lm2#L685):**
 
 ```lm2
-seq\apr\table_clear(input_t)
+seq.apr\table_clear(input_t)
 ```
 
 **C implementation:** [apr_tables.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-465)
@@ -17884,7 +17884,7 @@ APR_DECLARE ( apr_table_t * ) apr_table_clone ( apr_pool_t * p , const apr_table
 **Call shape [`apr_table_clone`](../seq.lm2#L389):**
 
 ```lm2
-seq\apr\table_clone(input_p input_t)
+seq.apr\table_clone(input_p input_t)
 ```
 
 **C implementation:** [apr_tables.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-434)
@@ -17915,7 +17915,7 @@ APR_DECLARE ( void ) apr_table_compress ( apr_table_t * t , unsigned flags )
 **Call shape [`apr_table_compress`](../seq.lm2#L552):**
 
 ```lm2
-seq\apr\table_compress(input_t input_flags)
+seq.apr\table_compress(input_t input_flags)
 ```
 
 <details>
@@ -17956,7 +17956,7 @@ APR_DECLARE ( apr_table_t * ) apr_table_copy ( apr_pool_t * p , const apr_table_
 **Call shape [`apr_table_copy`](../seq.lm2#L397):**
 
 ```lm2
-seq\apr\table_copy(input_p input_t)
+seq.apr\table_copy(input_p input_t)
 ```
 
 <details>
@@ -18041,7 +18041,7 @@ APR_DECLARE ( const apr_array_header_t * ) apr_table_elts ( const apr_table_t * 
 **Call shape [`apr_table_elts`](../seq.lm2#L720):**
 
 ```lm2
-seq\apr\table_elts(input_t)
+seq.apr\table_elts(input_t)
 ```
 
 **C implementation:** [apr_tables.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-390)
@@ -18074,7 +18074,7 @@ APR_DECLARE ( const char * ) apr_table_get ( const apr_table_t * t , const char 
 **Call shape [`apr_table_get`](../seq.lm2#L566):**
 
 ```lm2
-seq\apr\table_get(input_t input_key)
+seq.apr\table_get(input_t input_key)
 ```
 
 **C implementation:** [apr_tables.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-471)
@@ -18108,7 +18108,7 @@ APR_DECLARE ( const char * ) apr_table_getm ( apr_pool_t * p , const apr_table_t
 **Call shape [`apr_table_getm`](../seq.lm2#L414):**
 
 ```lm2
-seq\apr\table_getm(input_p input_t input_key)
+seq.apr\table_getm(input_p input_t input_key)
 ```
 
 **C implementation:** [apr_tables.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-1280)
@@ -18141,7 +18141,7 @@ APR_DECLARE ( apr_table_t * ) apr_table_make ( apr_pool_t * p , int nelts )
 **Call shape [`apr_table_make`](../seq.lm2#L232):**
 
 ```lm2
-seq\apr\table_make(input_p input_nelts)
+seq.apr\table_make(input_p input_nelts)
 ```
 
 <details>
@@ -18180,7 +18180,7 @@ APR_DECLARE ( void ) apr_table_merge ( apr_table_t * t , const char * key , cons
 **Call shape [`apr_table_merge`](../seq.lm2#L496):**
 
 ```lm2
-seq\apr\table_merge(input_t input_key input_val)
+seq.apr\table_merge(input_t input_key input_val)
 ```
 
 **C implementation:** [apr_tables.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-698)
@@ -18212,7 +18212,7 @@ APR_DECLARE ( void ) apr_table_mergen ( apr_table_t * t , const char * key , con
 **Call shape [`apr_table_mergen`](../seq.lm2#L506):**
 
 ```lm2
-seq\apr\table_mergen(input_t input_key input_val)
+seq.apr\table_mergen(input_t input_key input_val)
 ```
 
 **C implementation:** [apr_tables.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-735)
@@ -18244,7 +18244,7 @@ APR_DECLARE ( void ) apr_table_overlap ( apr_table_t * a , const apr_table_t * b
 **Call shape [`apr_table_overlap`](../seq.lm2#L539):**
 
 ```lm2
-seq\apr\table_overlap(input_a input_b input_flags)
+seq.apr\table_overlap(input_a input_b input_flags)
 ```
 
 <details>
@@ -18306,7 +18306,7 @@ APR_DECLARE ( apr_table_t * ) apr_table_overlay ( apr_pool_t * p , const apr_tab
 **Call shape [`apr_table_overlay`](../seq.lm2#L429):**
 
 ```lm2
-seq\apr\table_overlay(input_p input_overlay input_base)
+seq.apr\table_overlay(input_p input_overlay input_base)
 ```
 
 **C implementation:** [apr_tables.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-843)
@@ -18338,7 +18338,7 @@ APR_DECLARE ( void ) apr_table_set ( apr_table_t * t , const char * key , const 
 **Call shape [`apr_table_set`](../seq.lm2#L515):**
 
 ```lm2
-seq\apr\table_set(input_t input_key input_val)
+seq.apr\table_set(input_t input_key input_val)
 ```
 
 **C implementation:** [apr_tables.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-500)
@@ -18370,7 +18370,7 @@ APR_DECLARE ( void ) apr_table_setn ( apr_table_t * t , const char * key , const
 **Call shape [`apr_table_setn`](../seq.lm2#L524):**
 
 ```lm2
-seq\apr\table_setn(input_t input_key input_val)
+seq.apr\table_setn(input_t input_key input_val)
 ```
 
 <details>
@@ -18410,7 +18410,7 @@ APR_DECLARE ( void ) apr_table_unset ( apr_table_t * t , const char * key )
 **Call shape [`apr_table_unset`](../seq.lm2#L462):**
 
 ```lm2
-seq\apr\table_unset(input_t input_key)
+seq.apr\table_unset(input_t input_key)
 ```
 
 **C implementation:** [apr_tables.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-644)
@@ -18446,7 +18446,7 @@ iterations returned non-zero
 **Call shape [`apr_table_vdo`](../seq.lm2#L450):**
 
 ```lm2
-seq\apr\table_vdo(input_comp input_rec input_t input_vp)
+seq.apr\table_vdo(input_comp input_rec input_t input_vp)
 ```
 
 <details>
@@ -18489,7 +18489,7 @@ APR_DECLARE ( apr_status_t ) apr_temp_dir_get ( const char * * temp_dir , apr_po
 **Call shape [`apr_temp_dir_get`](../fs.lm2#L366):**
 
 ```lm2
-fs\apr\temp_dir_get(input_temp_dir input_p)
+fs.apr\temp_dir_get(input_temp_dir input_p)
 ```
 
 <details>
@@ -18525,7 +18525,7 @@ APR_DECLARE_NONSTD ( void ) apr_terminate ( void )
 **Call shape [`apr_terminate`](../os.lm2#L1430):**
 
 ```lm2
-os\apr\terminate()
+os.apr\terminate()
 ```
 
 <details>
@@ -18560,7 +18560,7 @@ APR_DECLARE ( void ) apr_terminate2 ( void )
 **Call shape [`apr_terminate2`](../os.lm2#L1439):**
 
 ```lm2
-os\apr\terminate2()
+os.apr\terminate2()
 ```
 
 **C implementation — source variants:** [netware/start.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-200) · [unix/start.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-86) · [win32/start.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-229)
@@ -18592,7 +18592,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_broadcast ( apr_thread_cond_t * con
 **Call shape [`apr_thread_cond_broadcast`](../os.lm2#L9760):**
 
 ```lm2
-os\thread\apr\thread_cond_broadcast(input_cond)
+os.thread\apr\thread_cond_broadcast(input_cond)
 ```
 
 <details>
@@ -18634,7 +18634,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_create ( apr_thread_cond_t * * cond
 **Call shape [`apr_thread_cond_create`](../os.lm2#L9279):**
 
 ```lm2
-os\thread\apr\thread_cond_create(input_cond input_pool)
+os.thread\apr\thread_cond_create(input_cond input_pool)
 ```
 
 <details>
@@ -18675,7 +18675,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_destroy ( apr_thread_cond_t * cond 
 **Call shape [`apr_thread_cond_destroy`](../os.lm2#L9766):**
 
 ```lm2
-os\thread\apr\thread_cond_destroy(input_cond)
+os.thread\apr\thread_cond_destroy(input_cond)
 ```
 
 <details>
@@ -18716,7 +18716,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_signal ( apr_thread_cond_t * cond )
 **Call shape [`apr_thread_cond_signal`](../os.lm2#L9774):**
 
 ```lm2
-os\thread\apr\thread_cond_signal(input_cond)
+os.thread\apr\thread_cond_signal(input_cond)
 ```
 
 <details>
@@ -18759,7 +18759,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_timedwait ( apr_thread_cond_t * con
 **Call shape [`apr_thread_cond_timedwait`](../os.lm2#L9052):**
 
 ```lm2
-os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
+os.thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
 ```
 
 <details>
@@ -18801,7 +18801,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_cond_wait ( apr_thread_cond_t * cond , a
 **Call shape [`apr_thread_cond_wait`](../os.lm2#L9032):**
 
 ```lm2
-os\thread\apr\thread_cond_wait(input_cond input_mutex)
+os.thread\apr\thread_cond_wait(input_cond input_mutex)
 ```
 
 <details>
@@ -18846,7 +18846,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_create ( apr_thread_t * * new_thread , a
 **Call shape [`apr_thread_create`](../os.lm2#L9341):**
 
 ```lm2
-os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
+os.thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
 ```
 
 <details>
@@ -18889,7 +18889,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_data_get ( void * * data , const char * 
 **Call shape [`apr_thread_data_get`](../os.lm2#L9147):**
 
 ```lm2
-os\thread\apr\thread_data_get(input_data input_key input_thread)
+os.thread\apr\thread_data_get(input_data input_key input_thread)
 ```
 
 <details>
@@ -18933,7 +18933,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_data_set ( void * data , const char * ke
 **Call shape [`apr_thread_data_set`](../os.lm2#L8618):**
 
 ```lm2
-os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
+os.thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
 ```
 
 <details>
@@ -18974,7 +18974,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_detach ( apr_thread_t * thd )
 **Call shape [`apr_thread_detach`](../os.lm2#L9868):**
 
 ```lm2
-os\thread\apr\thread_detach(input_thd)
+os.thread\apr\thread_detach(input_thd)
 ```
 
 <details>
@@ -19016,7 +19016,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_exit ( apr_thread_t * thd , apr_status_t
 **Call shape [`apr_thread_exit`](../os.lm2#L9094):**
 
 ```lm2
-os\thread\apr\thread_exit(input_thd input_retval)
+os.thread\apr\thread_exit(input_thd input_retval)
 ```
 
 <details>
@@ -19058,7 +19058,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_join ( apr_status_t * retval , apr_threa
 **Call shape [`apr_thread_join`](../os.lm2#L9015):**
 
 ```lm2
-os\thread\apr\thread_join(input_retval input_thd)
+os.thread\apr\thread_join(input_retval input_thd)
 ```
 
 <details>
@@ -19101,7 +19101,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_create ( apr_thread_mutex_t * * mu
 **Call shape [`apr_thread_mutex_create`](../os.lm2#L9296):**
 
 ```lm2
-os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
+os.thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
 ```
 
 <details>
@@ -19151,7 +19151,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_destroy ( apr_thread_mutex_t * mut
 **Call shape [`apr_thread_mutex_destroy`](../os.lm2#L9785):**
 
 ```lm2
-os\thread\apr\thread_mutex_destroy(input_mutex)
+os.thread\apr\thread_mutex_destroy(input_mutex)
 ```
 
 <details>
@@ -19192,7 +19192,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_lock ( apr_thread_mutex_t * mutex 
 **Call shape [`apr_thread_mutex_lock`](../os.lm2#L9792):**
 
 ```lm2
-os\thread\apr\thread_mutex_lock(input_mutex)
+os.thread\apr\thread_mutex_lock(input_mutex)
 ```
 
 <details>
@@ -19234,7 +19234,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_timedlock ( apr_thread_mutex_t * m
 **Call shape [`apr_thread_mutex_timedlock`](../os.lm2#L9066):**
 
 ```lm2
-os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
+os.thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
 ```
 
 <details>
@@ -19283,7 +19283,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_trylock ( apr_thread_mutex_t * mut
 **Call shape [`apr_thread_mutex_trylock`](../os.lm2#L9800):**
 
 ```lm2
-os\thread\apr\thread_mutex_trylock(input_mutex)
+os.thread\apr\thread_mutex_trylock(input_mutex)
 ```
 
 <details>
@@ -19333,7 +19333,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_mutex_unlock ( apr_thread_mutex_t * mute
 **Call shape [`apr_thread_mutex_unlock`](../os.lm2#L9806):**
 
 ```lm2
-os\thread\apr\thread_mutex_unlock(input_mutex)
+os.thread\apr\thread_mutex_unlock(input_mutex)
 ```
 
 <details>
@@ -19375,7 +19375,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_once ( apr_thread_once_t * control , voi
 **Call shape [`apr_thread_once`](../os.lm2#L9081):**
 
 ```lm2
-os\thread\apr\thread_once(input_control input_func)
+os.thread\apr\thread_once(input_control input_func)
 ```
 
 <a id="worked-capi_553093cfd65cd4d7"></a>
@@ -19384,7 +19384,7 @@ os\thread\apr\thread_once(input_control input_func)
 Call `thread_once` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\thread\apr\apr_status_t os\thread\apr\thread_once(control func)
+observed :os.thread\apr\apr_status_t os.thread\apr\thread_once(control func)
 matched :int (observed = expectedStatus)
 ```
 
@@ -19429,7 +19429,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_once_init ( apr_thread_once_t * * contro
 **Call shape [`apr_thread_once_init`](../os.lm2#L9309):**
 
 ```lm2
-os\thread\apr\thread_once_init(input_control input_p)
+os.thread\apr\thread_once_init(input_control input_p)
 ```
 
 <details>
@@ -19471,7 +19471,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_create ( apr_thread_rwlock_t * * 
 **Call shape [`apr_thread_rwlock_create`](../os.lm2#L9322):**
 
 ```lm2
-os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
+os.thread\apr\thread_rwlock_create(input_rwlock input_pool)
 ```
 
 <details>
@@ -19513,7 +19513,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_destroy ( apr_thread_rwlock_t * r
 **Call shape [`apr_thread_rwlock_destroy`](../os.lm2#L9817):**
 
 ```lm2
-os\thread\apr\thread_rwlock_destroy(input_rwlock)
+os.thread\apr\thread_rwlock_destroy(input_rwlock)
 ```
 
 <details>
@@ -19555,7 +19555,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_rdlock ( apr_thread_rwlock_t * rw
 **Call shape [`apr_thread_rwlock_rdlock`](../os.lm2#L9824):**
 
 ```lm2
-os\thread\apr\thread_rwlock_rdlock(input_rwlock)
+os.thread\apr\thread_rwlock_rdlock(input_rwlock)
 ```
 
 <details>
@@ -19597,7 +19597,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_tryrdlock ( apr_thread_rwlock_t *
 **Call shape [`apr_thread_rwlock_tryrdlock`](../os.lm2#L9833):**
 
 ```lm2
-os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
+os.thread\apr\thread_rwlock_tryrdlock(input_rwlock)
 ```
 
 <details>
@@ -19648,7 +19648,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_trywrlock ( apr_thread_rwlock_t *
 **Call shape [`apr_thread_rwlock_trywrlock`](../os.lm2#L9842):**
 
 ```lm2
-os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
+os.thread\apr\thread_rwlock_trywrlock(input_rwlock)
 ```
 
 <details>
@@ -19699,7 +19699,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_unlock ( apr_thread_rwlock_t * rw
 **Call shape [`apr_thread_rwlock_unlock`](../os.lm2#L9849):**
 
 ```lm2
-os\thread\apr\thread_rwlock_unlock(input_rwlock)
+os.thread\apr\thread_rwlock_unlock(input_rwlock)
 ```
 
 <details>
@@ -19741,7 +19741,7 @@ APR_DECLARE ( apr_status_t ) apr_thread_rwlock_wrlock ( apr_thread_rwlock_t * rw
 **Call shape [`apr_thread_rwlock_wrlock`](../os.lm2#L9857):**
 
 ```lm2
-os\thread\apr\thread_rwlock_wrlock(input_rwlock)
+os.thread\apr\thread_rwlock_wrlock(input_rwlock)
 ```
 
 <details>
@@ -19779,7 +19779,7 @@ APR_DECLARE ( void ) apr_thread_yield ( void )
 **Call shape [`apr_thread_yield`](../os.lm2#L9585):**
 
 ```lm2
-os\thread\apr\thread_yield()
+os.thread\apr\thread_yield()
 ```
 
 <details>
@@ -19821,7 +19821,7 @@ APR_DECLARE ( apr_status_t ) apr_threadattr_create ( apr_threadattr_t * * new_at
 **Call shape [`apr_threadattr_create`](../os.lm2#L9354):**
 
 ```lm2
-os\thread\apr\threadattr_create(input_new_attr input_cont)
+os.thread\apr\threadattr_create(input_new_attr input_cont)
 ```
 
 <details>
@@ -19863,7 +19863,7 @@ if threads are to be joinable.
 **Call shape [`apr_threadattr_detach_get`](../os.lm2#L9880):**
 
 ```lm2
-os\thread\apr\threadattr_detach_get(input_attr)
+os.thread\apr\threadattr_detach_get(input_attr)
 ```
 
 <details>
@@ -19905,7 +19905,7 @@ APR_DECLARE ( apr_status_t ) apr_threadattr_detach_set ( apr_threadattr_t * attr
 **Call shape [`apr_threadattr_detach_set`](../os.lm2#L9107):**
 
 ```lm2
-os\thread\apr\threadattr_detach_set(input_attr input_on)
+os.thread\apr\threadattr_detach_set(input_attr input_on)
 ```
 
 <details>
@@ -19947,7 +19947,7 @@ APR_DECLARE ( apr_status_t ) apr_threadattr_guardsize_set ( apr_threadattr_t * a
 **Call shape [`apr_threadattr_guardsize_set`](../os.lm2#L9120):**
 
 ```lm2
-os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
+os.thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
 ```
 
 <a id="worked-capi_7abd52b8140a5e6c"></a>
@@ -19956,7 +19956,7 @@ os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
 Call `threadattr_guardsize_set` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\thread\apr\apr_status_t os\thread\apr\threadattr_guardsize_set(attr guardsize)
+observed :os.thread\apr\apr_status_t os.thread\apr\threadattr_guardsize_set(attr guardsize)
 matched :int (observed = expectedStatus)
 ```
 
@@ -20013,7 +20013,7 @@ APR_DECLARE ( apr_status_t ) apr_threadattr_stacksize_set ( apr_threadattr_t * a
 **Call shape [`apr_threadattr_stacksize_set`](../os.lm2#L9132):**
 
 ```lm2
-os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
+os.thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
 ```
 
 <details>
@@ -20056,7 +20056,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_data_get ( void * * data , const char
 **Call shape [`apr_threadkey_data_get`](../os.lm2#L9162):**
 
 ```lm2
-os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
+os.thread\apr\threadkey_data_get(input_data input_key input_threadkey)
 ```
 
 <details>
@@ -20100,7 +20100,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_data_set ( void * data , const char *
 **Call shape [`apr_threadkey_data_set`](../os.lm2#L8635):**
 
 ```lm2
-os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
+os.thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
 ```
 
 <details>
@@ -20143,7 +20143,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_private_create ( apr_threadkey_t * * 
 **Call shape [`apr_threadkey_private_create`](../os.lm2#L9369):**
 
 ```lm2
-os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
+os.thread\apr\threadkey_private_create(input_key input_dest input_cont)
 ```
 
 <details>
@@ -20184,7 +20184,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_private_delete ( apr_threadkey_t * ke
 **Call shape [`apr_threadkey_private_delete`](../os.lm2#L9891):**
 
 ```lm2
-os\thread\apr\threadkey_private_delete(input_key)
+os.thread\apr\threadkey_private_delete(input_key)
 ```
 
 <details>
@@ -20226,7 +20226,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_private_get ( void * * new_mem , apr_
 **Call shape [`apr_threadkey_private_get`](../os.lm2#L9175):**
 
 ```lm2
-os\thread\apr\threadkey_private_get(input_new_mem input_key)
+os.thread\apr\threadkey_private_get(input_new_mem input_key)
 ```
 
 <details>
@@ -20268,7 +20268,7 @@ APR_DECLARE ( apr_status_t ) apr_threadkey_private_set ( void * priv , apr_threa
 **Call shape [`apr_threadkey_private_set`](../os.lm2#L8648):**
 
 ```lm2
-os\thread\apr\threadkey_private_set(input_priv input_key)
+os.thread\apr\threadkey_private_set(input_priv input_key)
 ```
 
 <details>
@@ -20310,7 +20310,7 @@ APR_DECLARE ( apr_status_t ) apr_time_ansi_put ( apr_time_t * result , time_t in
 **Call shape [`apr_time_ansi_put`](../os.lm2#L13758):**
 
 ```lm2
-os\time\apr\time_ansi_put(input_result input_input)
+os.time\apr\time_ansi_put(input_result input_input)
 ```
 
 **C implementation — source variants:** [unix/time.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-66) · [win32/time.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-82)
@@ -20340,7 +20340,7 @@ APR_DECLARE ( void ) apr_time_clock_hires ( apr_pool_t * p )
 **Call shape [`apr_time_clock_hires`](../os.lm2#L13821):**
 
 ```lm2
-os\time\apr\time_clock_hires(input_p)
+os.time\apr\time_clock_hires(input_p)
 ```
 
 **C implementation — source variants:** [unix/time.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-347) · [win32/time.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-322) · [win32/time.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-334)
@@ -20373,7 +20373,7 @@ APR_DECLARE ( apr_status_t ) apr_time_exp_get ( apr_time_t * result , apr_time_e
 **Call shape [`apr_time_exp_get`](../os.lm2#L13738):**
 
 ```lm2
-os\time\apr\time_exp_get(input_result input_input)
+os.time\apr\time_exp_get(input_result input_input)
 ```
 
 **C implementation — source variants:** [unix/time.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-138) · [win32/time.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-226)
@@ -20406,7 +20406,7 @@ APR_DECLARE ( apr_status_t ) apr_time_exp_gmt ( apr_time_exp_t * result , apr_ti
 **Call shape [`apr_time_exp_gmt`](../os.lm2#L13703):**
 
 ```lm2
-os\time\apr\time_exp_gmt(input_result input_input)
+os.time\apr\time_exp_gmt(input_result input_input)
 ```
 
 **C implementation — source variants:** [unix/time.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-120) · [win32/time.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-105)
@@ -20439,7 +20439,7 @@ APR_DECLARE ( apr_status_t ) apr_time_exp_gmt_get ( apr_time_t * result , apr_ti
 **Call shape [`apr_time_exp_gmt_get`](../os.lm2#L13745):**
 
 ```lm2
-os\time\apr\time_exp_gmt_get(input_result input_input)
+os.time\apr\time_exp_gmt_get(input_result input_input)
 ```
 
 **C implementation — source variants:** [unix/time.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-167) · [win32/time.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-257)
@@ -20472,7 +20472,7 @@ APR_DECLARE ( apr_status_t ) apr_time_exp_lt ( apr_time_exp_t * result , apr_tim
 **Call shape [`apr_time_exp_lt`](../os.lm2#L13710):**
 
 ```lm2
-os\time\apr\time_exp_lt(input_result input_input)
+os.time\apr\time_exp_lt(input_result input_input)
 ```
 
 **C implementation — source variants:** [unix/time.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-126) · [win32/time.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-139)
@@ -20506,7 +20506,7 @@ APR_DECLARE ( apr_status_t ) apr_time_exp_tz ( apr_time_exp_t * result , apr_tim
 **Call shape [`apr_time_exp_tz`](../os.lm2#L13725):**
 
 ```lm2
-os\time\apr\time_exp_tz(input_result input_input input_offs)
+os.time\apr\time_exp_tz(input_result input_input input_offs)
 ```
 
 **C implementation — source variants:** [unix/time.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-112) · [win32/time.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-121)
@@ -20534,7 +20534,7 @@ APR_DECLARE ( apr_time_t ) apr_time_now ( void )
 **Call shape [`apr_time_now`](../os.lm2#L13810):**
 
 ```lm2
-os\time\apr\time_now()
+os.time\apr\time_now()
 ```
 
 **C implementation — source variants:** [unix/time.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-74) · [win32/time.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-90)
@@ -20568,7 +20568,7 @@ APR_DECLARE ( apr_status_t ) apr_tokenize_to_argv ( const char * arg_str , char 
 **Call shape [`apr_tokenize_to_argv`](../text.lm2#L418):**
 
 ```lm2
-text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
+text.apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
 ```
 
 **C implementation:** [apr_cpystrn.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-87)
@@ -20602,7 +20602,7 @@ APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
 **Call shape [`apr_uid_compare`](../os.lm2#L414):**
 
 ```lm2
-os\apr\uid_compare(input_left input_right)
+os.apr\uid_compare(input_left input_right)
 ```
 
 **C implementation:** [userinfo.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-279)
@@ -20636,7 +20636,7 @@ APR_DECLARE ( apr_status_t ) apr_uid_current ( apr_uid_t * userid , apr_gid_t * 
 **Call shape [`apr_uid_current`](../os.lm2#L1019):**
 
 ```lm2
-os\apr\uid_current(input_userid input_groupid input_p)
+os.apr\uid_current(input_userid input_groupid input_p)
 ```
 
 **C implementation — source variants:** [netware/userinfo.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-49) · [unix/userinfo.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-91) · [win32/userinfo.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-163)
@@ -20671,7 +20671,7 @@ APR_DECLARE ( apr_status_t ) apr_uid_get ( apr_uid_t * userid , apr_gid_t * grou
 **Call shape [`apr_uid_get`](../os.lm2#L1004):**
 
 ```lm2
-os\apr\uid_get(input_userid input_groupid input_username input_p)
+os.apr\uid_get(input_userid input_groupid input_username input_p)
 ```
 
 **C implementation — source variants:** [netware/userinfo.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-59) · [unix/userinfo.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-104) · [win32/userinfo.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-211)
@@ -20705,7 +20705,7 @@ APR_DECLARE ( apr_status_t ) apr_uid_homepath_get ( char * * dirname , const cha
 **Call shape [`apr_uid_homepath_get`](../os.lm2#L1362):**
 
 ```lm2
-os\apr\uid_homepath_get(input_dirname input_username input_p)
+os.apr\uid_homepath_get(input_dirname input_username input_p)
 ```
 
 **C implementation — source variants:** [netware/userinfo.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-40) · [unix/userinfo.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-69) · [win32/userinfo.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-67)
@@ -20739,7 +20739,7 @@ APR_DECLARE ( apr_status_t ) apr_uid_name_get ( char * * username , apr_uid_t us
 **Call shape [`apr_uid_name_get`](../os.lm2#L1347):**
 
 ```lm2
-os\apr\uid_name_get(input_username input_userid input_p)
+os.apr\uid_name_get(input_username input_userid input_p)
 ```
 
 **C implementation — source variants:** [netware/userinfo.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-65) · [unix/userinfo.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-120) · [win32/userinfo.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-258)
@@ -20775,7 +20775,7 @@ detected or the string was NULL
 **Call shape [`apr_unescape_entity`](../text.lm2#L1098):**
 
 ```lm2
-text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
+text.apr\unescape_entity(input_unescaped input_str input_slen input_len)
 ```
 
 **C implementation:** [apr_escape.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-660)
@@ -20812,7 +20812,7 @@ if a non hex character is present.
 **Call shape [`apr_unescape_hex`](../text.lm2#L438):**
 
 ```lm2
-text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
+text.apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
 ```
 
 **C implementation:** [apr_escape.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1032)
@@ -20852,7 +20852,7 @@ found, APR_BADCH if a character on the forbid list is found.
 **Call shape [`apr_unescape_url`](../text.lm2#L976):**
 
 ```lm2
-text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
+text.apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
 ```
 
 **C implementation:** [apr_escape.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-139)
@@ -20882,7 +20882,7 @@ APR_DECLARE ( void ) apr_version ( apr_version_t * pvsn )
 **Call shape [`apr_version`](../os.lm2#L1522):**
 
 ```lm2
-os\apr\version(input_pvsn)
+os.apr\version(input_pvsn)
 ```
 
 **C implementation:** [version.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=en#line-20)
@@ -20912,7 +20912,7 @@ APR_DECLARE ( const char * ) apr_version_string ( void )
 **Call shape [`apr_version_string`](../os.lm2#L1419):**
 
 ```lm2
-os\apr\version_string()
+os.apr\version_string()
 ```
 
 <a id="worked-capi_593dc0c95709b738"></a>
@@ -20921,7 +20921,7 @@ os\apr\version_string()
 Save the address returned by `version_string` and check it before accessing the data.
 
 ```lm2
-const: address :@char os\apr\version_string()
+const: address :@char os.apr\version_string()
 hasAddress :int (address != 0)
 ```
 
@@ -20959,7 +20959,7 @@ APR_DECLARE ( int ) apr_vformatter ( int ( * flush_func ) ( apr_vformatter_buff_
 **Call shape [`apr_vformatter`](../text.lm2#L261):**
 
 ```lm2
-text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
+text.apr\vformatter(input_flush_func input_c input_fmt input_ap)
 ```
 
 <details>
@@ -21060,7 +21060,7 @@ APR_DECLARE ( int ) apr_vsnprintf ( char * buf , apr_size_t len , const char * f
 **Call shape [`apr_vsnprintf`](../text.lm2#L920):**
 
 ```lm2
-text\apr\vsnprintf(input_buf input_len input_format input_ap)
+text.apr\vsnprintf(input_buf input_len input_format input_ap)
 ```
 
 **C implementation:** [apr_snprintf.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=en#line-1387)
@@ -21094,7 +21094,7 @@ apr_status_t apr_wait_for_io_or_timeout ( apr_file_t * f , apr_socket_t * s , in
 **Call shape [`apr_wait_for_io_or_timeout`](../net.lm2#L9595):**
 
 ```lm2
-net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
+net.event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
 ```
 
 <details>
@@ -21136,7 +21136,7 @@ void * memchr ( const void * s , int c , size_t n )
 **Call shape [`memchr`](../os.lm2#L496):**
 
 ```lm2
-os\apr\memchr(input_s input_c input_n)
+os.apr\memchr(input_s input_c input_n)
 ```
 
 **C implementation:** [apr_strings.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-216)
@@ -21169,7 +21169,7 @@ int strcasecmp ( const char * a , const char * b )
 **Call shape [`strcasecmp`](../os.lm2#L426):**
 
 ```lm2
-os\apr\strcasecmp(input_a input_b)
+os.apr\strcasecmp(input_a input_b)
 ```
 
 <details>
@@ -21208,7 +21208,7 @@ int strncasecmp ( const char * a , const char * b , size_t n )
 **Call shape [`strncasecmp`](../os.lm2#L468):**
 
 ```lm2
-os\apr\strncasecmp(input_a input_b input_n)
+os.apr\strncasecmp(input_a input_b input_n)
 ```
 
 **C implementation:** [apr_cpystrn.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-267)

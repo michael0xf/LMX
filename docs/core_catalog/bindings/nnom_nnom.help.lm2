@@ -34,8 +34,8 @@ C99Help_nnom_nnom:
     ---
     Fixture:
         entry :[]char "capi_dc6db9b05e593795"
-        adapter :[]char "ml\\shape_size"
-        call :[]char "ml\\shape_size"
+        adapter :[]char "ml.shape_size"
+        call :[]char "ml.shape_size"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "s"
@@ -43,10 +43,10 @@ C99Help_nnom_nnom:
     ---
     Examples:
         usage:
-            s :@ml\nnom\nnom_3d_shape_t
+            s :@ml.nnom\nnom_3d_shape_t
             return: size_t
             run:
-                return: ml\shape_size(s)
+                return: ml.shape_size(s)
     ---
     Tests:
         file :[]char "nnom_nnom.help.lm2"
@@ -56,10 +56,10 @@ C99Help_nnom_nnom:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Calculate the scalar element count for height 2, width 3, channels 4."
         behavior:
-            s :@ml\nnom\nnom_3d_shape_t
+            s :@ml.nnom\nnom_3d_shape_t
             return: int
             check:
-                input00_00 :@ml\nnom\nnom_3d_shape_t s
+                input00_00 :@ml.nnom\nnom_3d_shape_t s
                 actual00 :size_t C99Help_nnom_nnom\Examples\usage\run(input00_00)
                 if: actual00 != (24)
                     return: 0

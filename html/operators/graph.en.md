@@ -12,57 +12,57 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\equalFields` | `equalFields(first, second, same)` | Compare corresponding fields recursively in order. Defaults: `same` — `0`. |
+| `graph.equalFields` | `equalFields(first, second, same)` | Compare corresponding fields recursively in order. Defaults: `same` — `0`. |
 
 ### Fields, properties and operation adaptation
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\asOperand` | `asOperand(operation template)` | Registers the same method in `sys.operators` with a prefix, suffix or binary template; no separate priority argument is accepted. |
-| `graph\assoc` | `assoc(rows, key, same, keyIndex)` | Find the first row with a matching key and return it in Maybe. Defaults: `same` — `0`, `keyIndex` — `0`. |
-| `graph\getProperties` | `getProperties(properties, indicators, same)` | Find the first property matching a supplied key and return its key, value and index. Defaults: `same` — `0`. |
-| `graph\getProperty` | `getProperty(properties, key, same)` | Find the first property value for a key and return it in Maybe. Defaults: `same` — `0`. |
-| `graph\mismatch` | `mismatch(first, second, same)` | Find the first differing index or shared-prefix boundary when lengths differ. Defaults: `same` — `0`. |
-| `graph\pairlis` | `pairlis(keys, values, tail)` | Build key-value rows from two sequences and append the supplied tail. Defaults: `tail` — `()`. |
-| `graph\removeProperty` | `removeProperty(properties, key, same)` | Remove the first pair with the supplied key and report whether it was removed. Defaults: `same` — `0`. |
-| `graph\searchSequence` | `searchSequence(items, pattern, same, start)` | Find the first full subsequence match starting at or after the supplied position. Defaults: `same` — `0`, `start` — `0`. |
-| `graph\setProperty` | `setProperty(properties, key, value, same)` | Update the first matching property or append a new key-value pair. Defaults: `same` — `0`. |
-| `graph\substitute` | `substitute(items, oldValue, newValue, same)` | Create an Array replacing every element equal to the specified value. Defaults: `same` — `0`. |
+| `graph.asOperand` | `asOperand(operation template)` | Registers the same method in `sys.operators` with a prefix, suffix or binary template; no separate priority argument is accepted. |
+| `graph.assoc` | `assoc(rows, key, same, keyIndex)` | Find the first row with a matching key and return it in Maybe. Defaults: `same` — `0`, `keyIndex` — `0`. |
+| `graph.getProperties` | `getProperties(properties, indicators, same)` | Find the first property matching a supplied key and return its key, value and index. Defaults: `same` — `0`. |
+| `graph.getProperty` | `getProperty(properties, key, same)` | Find the first property value for a key and return it in Maybe. Defaults: `same` — `0`. |
+| `graph.mismatch` | `mismatch(first, second, same)` | Find the first differing index or shared-prefix boundary when lengths differ. Defaults: `same` — `0`. |
+| `graph.pairlis` | `pairlis(keys, values, tail)` | Build key-value rows from two sequences and append the supplied tail. Defaults: `tail` — `()`. |
+| `graph.removeProperty` | `removeProperty(properties, key, same)` | Remove the first pair with the supplied key and report whether it was removed. Defaults: `same` — `0`. |
+| `graph.searchSequence` | `searchSequence(items, pattern, same, start)` | Find the first full subsequence match starting at or after the supplied position. Defaults: `same` — `0`, `start` — `0`. |
+| `graph.setProperty` | `setProperty(properties, key, value, same)` | Update the first matching property or append a new key-value pair. Defaults: `same` — `0`. |
+| `graph.substitute` | `substitute(items, oldValue, newValue, same)` | Create an Array replacing every element equal to the specified value. Defaults: `same` — `0`. |
 
 ### Value type
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\type` | `type(x)` | Obtain the `lmx` value from the `type` field of `{type value}`. For a frame variable this is the declared type. |
+| `graph.type` | `type(x)` | Obtain the `lmx` value from the `type` field of `{type value}`. For a frame variable this is the declared type. |
 
 ### Field types
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\types` | `types(source)` | Return immediate field TypeRefs in order, preserving canonical type identities. |
+| `graph.types` | `types(source)` | Return immediate field TypeRefs in order, preserving canonical type identities. |
 
 ### Names and signatures
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\names` | `names(source)` | Return immediate field names, retaining typed absence for anonymous positions. |
-| `graph\rename` | `rename(source, indices, labels)` | Copy the graph and replace selected field names. |
-| `graph\signature` | `signature(operation)` | Obtain a method's positional input and result description. |
+| `graph.names` | `names(source)` | Return immediate field names, retaining typed absence for anonymous positions. |
+| `graph.rename` | `rename(source, indices, labels)` | Copy the graph and replace selected field names. |
+| `graph.signature` | `signature(operation)` | Obtain a method's positional input and result description. |
 
 ### Field selection and composition
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\bindFields` | `bindFields(operation, bindings)` | Supply DATA defaults through merge while retaining method input positions. |
-| `graph\composeData` | `composeData(code, overlay)` | Merge a method's actual DATA with explicitly supplied data. |
-| `graph\defaults` | `defaults(source, fallback)` | Add fallback fields while retaining fields already present in the source. |
-| `graph\derive` | `derive(base, extension)` | Build a derived Structure through ordinary merge composition. |
-| `graph\diff` | `diff(before, after)` | Describe differences between field sequences by record identity. |
-| `graph\omit` | `omit(source, indices)` | Create a sequence omitting fields at the specified indices. |
-| `graph\patch` | `patch(source, change)` | Apply prevalidated changes to a fresh field container. |
-| `graph\project` | `project(source, indices)` | Deep-copy selected fields through one shared graph map. |
-| `graph\reorder` | `reorder(source, permutation)` | Create a field sequence under a complete validated permutation. |
-| `graph\select` | `select(source, indices)` | Select fields by index while retaining their types and storage profile. |
+| `graph.bindFields` | `bindFields(operation, bindings)` | Supply DATA defaults through merge while retaining method input positions. |
+| `graph.composeData` | `composeData(code, overlay)` | Merge a method's actual DATA with explicitly supplied data. |
+| `graph.defaults` | `defaults(source, fallback)` | Add fallback fields while retaining fields already present in the source. |
+| `graph.derive` | `derive(base, extension)` | Build a derived Structure through ordinary merge composition. |
+| `graph.diff` | `diff(before, after)` | Describe differences between field sequences by record identity. |
+| `graph.omit` | `omit(source, indices)` | Create a sequence omitting fields at the specified indices. |
+| `graph.patch` | `patch(source, change)` | Apply prevalidated changes to a fresh field container. |
+| `graph.project` | `project(source, indices)` | Deep-copy selected fields through one shared graph map. |
+| `graph.reorder` | `reorder(source, permutation)` | Create a field sequence under a complete validated permutation. |
+| `graph.select` | `select(source, indices)` | Select fields by index while retaining their types and storage profile. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 

@@ -32,8 +32,8 @@ C99Help_media_dr_wav:
     ---
     Fixture:
         entry :[]char "capi_019ad58396e9b129"
-        adapter :[]char "audio\\drwav_bytes_to_s16"
-        call :[]char "audio\\drwav_bytes_to_s16"
+        adapter :[]char "audio.drwav_bytes_to_s16"
+        call :[]char "audio.drwav_bytes_to_s16"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "data"
@@ -41,10 +41,10 @@ C99Help_media_dr_wav:
     ---
     Examples:
         usage:
-            const: data :@audio\dr_wav\drwav_uint8
-            return: audio\dr_wav\drwav_int16
+            const: data :@audio.dr_wav\drwav_uint8
+            return: audio.dr_wav\drwav_int16
             run:
-                return: audio\drwav_bytes_to_s16(data)
+                return: audio.drwav_bytes_to_s16(data)
     ---
     Tests:
         file :[]char "media_dr_wav.help.lm2"
@@ -54,11 +54,11 @@ C99Help_media_dr_wav:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Convert bytes [52,18] to signed sample 4660 (0x1234)."
         behavior:
-            const: data :@audio\dr_wav\drwav_uint8
+            const: data :@audio.dr_wav\drwav_uint8
             return: int
             check:
-                const: input00_00 :@audio\dr_wav\drwav_uint8 data
-                actual00 :audio\dr_wav\drwav_int16 C99Help_media_dr_wav\Examples\usage\run(input00_00)
+                const: input00_00 :@audio.dr_wav\drwav_uint8 data
+                actual00 :audio.dr_wav\drwav_int16 C99Help_media_dr_wav\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0
                 return: 1

@@ -32,8 +32,8 @@ C99Help_graphics_nuklear:
     ---
     Fixture:
         entry :[]char "capi_de420af4d5515780"
-        adapter :[]char "ui\\nk_strlen"
-        call :[]char "ui\\nk_strlen"
+        adapter :[]char "ui.nk_strlen"
+        call :[]char "ui.nk_strlen"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "str"
@@ -44,7 +44,7 @@ C99Help_graphics_nuklear:
             const: str :@char
             return: int
             run:
-                return: ui\nk_strlen(str)
+                return: ui.nk_strlen(str)
     ---
     Tests:
         file :[]char "graphics_nuklear.help.lm2"

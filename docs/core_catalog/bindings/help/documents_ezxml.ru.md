@@ -9,11 +9,11 @@
 
 ```lm2
 OptionalIdentifier:
-    root :document\markup\ezxml\ezxml_t
+    root :document.markup\ezxml\ezxml_t
     const: attribute :@char
     return: const: @char
     run:
-        return: document\markup\ezxml\ezxml_attr(root attribute)
+        return: document.markup\ezxml\ezxml_attr(root attribute)
 ```
 
 Получим пустой указатель. По этому признаку можно отличить отсутствие атрибута от записанной пустой строки.
@@ -60,7 +60,7 @@ ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 **Форма вызова [`ezxml_add_child`](../document.lm2#L67704):**
 
 ```lm2
-document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
+document.markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 ```
 
 **Реализация C:** [ezxml.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-892)
@@ -89,26 +89,26 @@ EzxmlRoundtrip:
             titleText := "A & B\0"
             expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
         const: expected :@char @expectedBytes[0]
-        root :document\markup\ezxml\ezxml_t document\markup\ezxml_new(@rootName[0])
+        root :document.markup\ezxml\ezxml_t document.markup\ezxml_new(@rootName[0])
         Standard\assert(root != 0)
-        Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-        title :document\markup\ezxml\ezxml_t document\markup\ezxml_add_child(root, @titleName[0], 0)
+        Standard\assert(document.markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+        title :document.markup\ezxml\ezxml_t document.markup\ezxml_add_child(root, @titleName[0], 0)
         Standard\assert(title != 0)
-        Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-        encoded :@char document\markup\ezxml_toxml(root)
+        Standard\assert(document.markup\ezxml_set_txt(title, @titleText[0]) = title)
+        encoded :@char document.markup\ezxml_toxml(root)
         Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-        restored :document\markup\ezxml\ezxml_t document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+        restored :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
         Standard\assert(restored != 0)
-        const: error :@char document\markup\ezxml_error(restored)
+        const: error :@char document.markup\ezxml_error(restored)
         Standard\assert(error[0] = 0)
-        Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-        again :@char document\markup\ezxml_toxml(restored)
+        Standard\assert(Standard\strcmp(document.markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+        again :@char document.markup\ezxml_toxml(restored)
         Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
         Standard\puts(again)
         Standard\free(again)
-        document\markup\ezxml_free(restored)
+        document.markup\ezxml_free(restored)
         Standard\free(encoded)
-        document\markup\ezxml_free(root)
+        document.markup\ezxml_free(root)
         return: 0
 ```
 
@@ -140,7 +140,7 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 **Форма вызова [`ezxml_attr`](../document.lm2#L67637):**
 
 ```lm2
-document\markup\ezxml\ezxml_attr(input_xml input_attr)
+document.markup\ezxml\ezxml_attr(input_xml input_attr)
 ```
 
 <details>
@@ -180,7 +180,7 @@ ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 **Форма вызова [`ezxml_child`](../document.lm2#L67649):**
 
 ```lm2
-document\markup\ezxml\ezxml_child(input_xml input_name)
+document.markup\ezxml\ezxml_child(input_xml input_name)
 ```
 
 <a id="worked-capi_992928b90745f64e"></a>
@@ -190,11 +190,11 @@ document\markup\ezxml\ezxml_child(input_xml input_name)
 
 ```lm2
 ReadEzxmlChild:
-    xml :document\markup\ezxml\ezxml_t
+    xml :document.markup\ezxml\ezxml_t
     const: name :@char
-    return: document\markup\ezxml\ezxml_t
+    return: document.markup\ezxml\ezxml_t
     run:
-        return: document\markup\ezxml\ezxml_child(xml name)
+        return: document.markup\ezxml\ezxml_child(xml name)
 ```
 
 При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -228,7 +228,7 @@ ezxml_t ezxml_cut ( ezxml_t xml )
 **Форма вызова [`ezxml_cut`](../document.lm2#L67583):**
 
 ```lm2
-document\markup\ezxml\ezxml_cut(input_xml)
+document.markup\ezxml\ezxml_cut(input_xml)
 ```
 
 <a id="worked-capi_23e3cb58bf89e52b"></a>
@@ -238,10 +238,10 @@ document\markup\ezxml\ezxml_cut(input_xml)
 
 ```lm2
 ReadEzxmlCut:
-    xml :document\markup\ezxml\ezxml_t
-    return: document\markup\ezxml\ezxml_t
+    xml :document.markup\ezxml\ezxml_t
+    return: document.markup\ezxml\ezxml_t
     run:
-        return: document\markup\ezxml\ezxml_cut(xml)
+        return: document.markup\ezxml\ezxml_cut(xml)
 ```
 
 При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -275,7 +275,7 @@ const char * ezxml_error ( ezxml_t xml )
 **Форма вызова [`ezxml_error`](../document.lm2#L67593):**
 
 ```lm2
-document\markup\ezxml\ezxml_error(input_xml)
+document.markup\ezxml\ezxml_error(input_xml)
 ```
 
 <details>
@@ -312,7 +312,7 @@ void ezxml_free ( ezxml_t xml )
 **Форма вызова [`ezxml_free`](../document.lm2#L67612):**
 
 ```lm2
-document\markup\ezxml\ezxml_free(input_xml)
+document.markup\ezxml\ezxml_free(input_xml)
 ```
 
 <details>
@@ -383,7 +383,7 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 **Форма вызова [`ezxml_idx`](../document.lm2#L67732):**
 
 ```lm2
-document\markup\ezxml\ezxml_idx(input_xml input_idx)
+document.markup\ezxml\ezxml_idx(input_xml input_idx)
 ```
 
 <details>
@@ -424,7 +424,7 @@ ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 **Форма вызова [`ezxml_insert`](../document.lm2#L67718):**
 
 ```lm2
-document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
+document.markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 ```
 
 **Реализация C:** [ezxml.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-849)
@@ -456,7 +456,7 @@ ezxml_t ezxml_new ( const char * name )
 **Форма вызова [`ezxml_new`](../document.lm2#L67572):**
 
 ```lm2
-document\markup\ezxml\ezxml_new(input_name)
+document.markup\ezxml\ezxml_new(input_name)
 ```
 
 **Реализация C:** [ezxml.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-834)
@@ -488,7 +488,7 @@ ezxml_t ezxml_parse_fd ( int fd )
 **Форма вызова [`ezxml_parse_fd`](../document.lm2#L67624):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fd(input_fd)
+document.markup\ezxml\ezxml_parse_fd(input_fd)
 ```
 
 **Реализация C:** [ezxml.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-626)
@@ -520,7 +520,7 @@ ezxml_t ezxml_parse_file ( const char * file )
 **Форма вызова [`ezxml_parse_file`](../document.lm2#L67562):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_file(input_file)
+document.markup\ezxml\ezxml_parse_file(input_file)
 ```
 
 <a id="worked-capi_465a455d60beba97"></a>
@@ -531,9 +531,9 @@ document\markup\ezxml\ezxml_parse_file(input_file)
 ```lm2
 ReadEzxmlParseFile:
     const: file :@char
-    return: document\markup\ezxml\ezxml_t
+    return: document.markup\ezxml\ezxml_t
     run:
-        return: document\markup\ezxml\ezxml_parse_file(file)
+        return: document.markup\ezxml\ezxml_parse_file(file)
 ```
 
 При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -574,7 +574,7 @@ ezxml_t ezxml_parse_fp ( FILE * fp )
 **Форма вызова [`ezxml_parse_fp`](../document.lm2#L67772):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fp(input_fp)
+document.markup\ezxml\ezxml_parse_fp(input_fp)
 ```
 
 **Реализация C:** [ezxml.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-605)
@@ -607,7 +607,7 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 **Форма вызова [`ezxml_parse_str`](../document.lm2#L67760):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_str(input_s input_len)
+document.markup\ezxml\ezxml_parse_str(input_s input_len)
 ```
 
 <details>
@@ -647,7 +647,7 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 **Форма вызова [`ezxml_pi`](../document.lm2#L67661):**
 
 ```lm2
-document\markup\ezxml\ezxml_pi(input_xml input_target)
+document.markup\ezxml\ezxml_pi(input_xml input_target)
 ```
 
 <details>
@@ -688,7 +688,7 @@ ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 **Форма вызова [`ezxml_set_attr`](../document.lm2#L67688):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
+document.markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 ```
 
 **Реализация C:** [ezxml.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-918)
@@ -721,7 +721,7 @@ ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 **Форма вызова [`ezxml_set_flag`](../document.lm2#L67745):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
+document.markup\ezxml\ezxml_set_flag(input_xml input_flag)
 ```
 
 **Реализация C:** [ezxml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-959)
@@ -754,7 +754,7 @@ ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 **Форма вызова [`ezxml_set_txt`](../document.lm2#L67673):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
+document.markup\ezxml\ezxml_set_txt(input_xml input_txt)
 ```
 
 **Реализация C:** [ezxml.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-907)
@@ -786,7 +786,7 @@ char * ezxml_toxml ( ezxml_t xml )
 **Форма вызова [`ezxml_toxml`](../document.lm2#L67603):**
 
 ```lm2
-document\markup\ezxml\ezxml_toxml(input_xml)
+document.markup\ezxml\ezxml_toxml(input_xml)
 ```
 
 **Реализация C:** [ezxml.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-745)

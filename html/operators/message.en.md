@@ -10,7 +10,7 @@ Messaging separates sending a request from receiving its outcome. A post descrip
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `message\retryPost` | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Retry posting under a bounded policy with backoff, timeout and retained final outcome. |
+| `message.retryPost` | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Retry posting under a bounded policy with backoff, timeout and retained final outcome. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 

@@ -11,7 +11,7 @@
 BsonSeriesTwo:
     return: int
     run:
-        major :int document\bson\mongo_c_driver\bson_get_major_version()
+        major :int document.bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -134,7 +134,7 @@ BSON_EXPORT ( void ) bcon_append_ctx_init ( bcon_append_ctx_t * ctx )
 **Форма вызова [`bcon_append_ctx_init`](../db.lm2#L8386):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
+db.document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
 ```
 
 **Реализация C:** [bson-bcon.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-970)
@@ -166,7 +166,7 @@ BSON_EXPORT ( void ) bcon_append_ctx_va ( bson_t * bson , bcon_append_ctx_t * ct
 **Форма вызова [`bcon_append_ctx_va`](../db.lm2#L1521):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
+db.document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
 ```
 
 <details>
@@ -207,10 +207,10 @@ static BSON_INLINE bool bcon_ensure_bool ( bool _t )
 **Форма вызова [`bcon_ensure_bool`](../db.lm2#L8065):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_bool(input__t)
+db.document\mongo_c_driver\bcon_ensure_bool(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:67 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-67) · [Адаптер LMX: db.lm2:8059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059)
+**Реализация в заголовке:** [bson-bcon.h:67 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-67) · [LMX adapter: db.lm2:8059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059)
 
 Источник: [bson-bcon.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-67) · [LMX adapter: db.lm2:8059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8059)
 
@@ -237,10 +237,10 @@ static BSON_INLINE bool * bcon_ensure_bool_ptr ( bool * _t )
 **Форма вызова [`bcon_ensure_bool_ptr`](../db.lm2#L11554):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:68 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-68) · [Адаптер LMX: db.lm2:11548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:11548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548)
+**Реализация в заголовке:** [bson-bcon.h:68 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-68) · [LMX adapter: db.lm2:11548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548)
 
 Источник: [bson-bcon.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-68) · [LMX adapter: db.lm2:11548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11548)
 
@@ -267,10 +267,10 @@ static BSON_INLINE bson_iter_t * bcon_ensure_bson_iter_ptr ( bson_iter_t * _t )
 **Форма вызова [`bcon_ensure_bson_iter_ptr`](../db.lm2#L8406):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-70) · [Адаптер LMX: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400)
+**Реализация в заголовке:** [bson-bcon.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-70) · [LMX adapter: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400)
 
 Источник: [bson-bcon.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-70) · [LMX adapter: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400) · [bson-types.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-322) · [LMX adapter: db.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8400)
 
@@ -297,10 +297,10 @@ static BSON_INLINE bson_t * bcon_ensure_bson_ptr ( bson_t * _t )
 **Форма вызова [`bcon_ensure_bson_ptr`](../db.lm2#L8428):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:53 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-53) · [Адаптер LMX: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422)
+**Реализация в заголовке:** [bson-bcon.h:53 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-53) · [LMX adapter: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422)
 
 Источник: [bson-bcon.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-53) · [LMX adapter: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422) · [bson_t.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson_t.h&lang=ru#line-27) · [LMX adapter: db.lm2:8422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8422)
 
@@ -327,10 +327,10 @@ static BSON_INLINE bson_type_t bcon_ensure_bson_type ( bson_type_t _t )
 **Форма вызова [`bcon_ensure_bson_type`](../db.lm2#L1134):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
+db.document\mongo_c_driver\bcon_ensure_bson_type(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:69 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-69) · [Адаптер LMX: db.lm2:1128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128)
+**Реализация в заголовке:** [bson-bcon.h:69 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-69) · [LMX adapter: db.lm2:1128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128)
 
 Источник: [bson-bcon.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-69) · [LMX adapter: db.lm2:1128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1128)
 
@@ -357,10 +357,10 @@ static BSON_INLINE const bson_iter_t * bcon_ensure_const_bson_iter_ptr ( const b
 **Форма вызова [`bcon_ensure_const_bson_iter_ptr`](../db.lm2#L8450):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-71) · [Адаптер LMX: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444)
+**Реализация в заголовке:** [bson-bcon.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-71) · [LMX adapter: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444)
 
 Источник: [bson-bcon.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-71) · [LMX adapter: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444) · [bson-types.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-322) · [LMX adapter: db.lm2:8444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8444)
 
@@ -387,10 +387,10 @@ static BSON_INLINE const bson_t * bcon_ensure_const_bson_ptr ( const bson_t * _t
 **Форма вызова [`bcon_ensure_const_bson_ptr`](../db.lm2#L8471):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:52 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-52) · [Адаптер LMX: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465)
+**Реализация в заголовке:** [bson-bcon.h:52 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-52) · [LMX adapter: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465)
 
 Источник: [bson-bcon.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-52) · [LMX adapter: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465) · [bson_t.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson_t.h&lang=ru#line-27) · [LMX adapter: db.lm2:8465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8465)
 
@@ -417,10 +417,10 @@ BSON_BEGIN_DECLS static BSON_INLINE const char * bcon_ensure_const_char_ptr ( co
 **Форма вызова [`bcon_ensure_const_char_ptr`](../db.lm2#L1145):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:48 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-48) · [Адаптер LMX: db.lm2:1139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139)
+**Реализация в заголовке:** [bson-bcon.h:48 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-48) · [LMX adapter: db.lm2:1139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139)
 
 Источник: [bson-bcon.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-48) · [LMX adapter: db.lm2:1139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1139)
 
@@ -447,10 +447,10 @@ static BSON_INLINE const char * * bcon_ensure_const_char_ptr_ptr ( const char * 
 **Форма вызова [`bcon_ensure_const_char_ptr_ptr`](../db.lm2#L1227):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:49 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-49) · [Адаптер LMX: db.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221)
+**Реализация в заголовке:** [bson-bcon.h:49 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-49) · [LMX adapter: db.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221)
 
 Источник: [bson-bcon.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-49) · [LMX adapter: db.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1221)
 
@@ -477,10 +477,10 @@ static BSON_INLINE const bson_decimal128_t * bcon_ensure_const_decimal128_ptr ( 
 **Форма вызова [`bcon_ensure_const_decimal128_ptr`](../db.lm2#L8439):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:66 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-66) · [Адаптер LMX: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433)
+**Реализация в заголовке:** [bson-bcon.h:66 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-66) · [LMX adapter: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433)
 
 Источник: [bson-bcon.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-66) · [LMX adapter: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433) · [bson-types.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-129) · [LMX adapter: db.lm2:8433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8433)
 
@@ -507,10 +507,10 @@ static BSON_INLINE const bson_oid_t * bcon_ensure_const_oid_ptr ( const bson_oid
 **Форма вызова [`bcon_ensure_const_oid_ptr`](../db.lm2#L8460):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:60 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-60) · [Адаптер LMX: db.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455)
+**Реализация в заголовке:** [bson-bcon.h:60 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-60) · [LMX adapter: db.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455)
 
 Источник: [bson-bcon.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-60) · [LMX adapter: db.lm2:8455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8455)
 
@@ -537,10 +537,10 @@ static BSON_INLINE const bson_oid_t * * bcon_ensure_const_oid_ptr_ptr ( const bs
 **Форма вызова [`bcon_ensure_const_oid_ptr_ptr`](../db.lm2#L11564):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:61 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-61) · [Адаптер LMX: db.lm2:11559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:11559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559)
+**Реализация в заголовке:** [bson-bcon.h:61 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-61) · [LMX adapter: db.lm2:11559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559)
 
 Источник: [bson-bcon.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-61) · [LMX adapter: db.lm2:11559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11559)
 
@@ -567,10 +567,10 @@ static BSON_INLINE const uint8_t * bcon_ensure_const_uint8_ptr ( const uint8_t *
 **Форма вызова [`bcon_ensure_const_uint8_ptr`](../db.lm2#L1238):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:56 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-56) · [Адаптер LMX: db.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232)
+**Реализация в заголовке:** [bson-bcon.h:56 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-56) · [LMX adapter: db.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232)
 
 Источник: [bson-bcon.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-56) · [LMX adapter: db.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1232)
 
@@ -597,10 +597,10 @@ static BSON_INLINE const uint8_t * * bcon_ensure_const_uint8_ptr_ptr ( const uin
 **Форма вызова [`bcon_ensure_const_uint8_ptr_ptr`](../db.lm2#L1249):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:57 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-57) · [Адаптер LMX: db.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243)
+**Реализация в заголовке:** [bson-bcon.h:57 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-57) · [LMX adapter: db.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243)
 
 Источник: [bson-bcon.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-57) · [LMX adapter: db.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1243)
 
@@ -627,7 +627,7 @@ static BSON_INLINE double bcon_ensure_double ( double _t )
 **Форма вызова [`bcon_ensure_double`](../db.lm2#L1260):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_double(input__t)
+db.document\mongo_c_driver\bcon_ensure_double(input__t)
 ```
 
 <a id="worked-capi_5111e71aaf0ced66"></a>
@@ -637,13 +637,13 @@ db\document\mongo_c_driver\bcon_ensure_double(input__t)
 
 ```lm2
 double:
-    observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+    observed := db.document\mongo_c_driver\bcon_ensure_double(_t)
     difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [bson-bcon.h:50 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-50) · [Адаптер LMX: db.lm2:1254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1254) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1254)
+**Реализация в заголовке:** [bson-bcon.h:50 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-50) · [LMX adapter: db.lm2:1254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1254) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1254)
 
 Источник: [bson-bcon.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-50) · [LMX adapter: db.lm2:1254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1254)
 
@@ -670,10 +670,10 @@ static BSON_INLINE double * bcon_ensure_double_ptr ( double * _t )
 **Форма вызова [`bcon_ensure_double_ptr`](../db.lm2#L10558):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:51 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-51) · [Адаптер LMX: db.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552)
+**Реализация в заголовке:** [bson-bcon.h:51 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-51) · [LMX adapter: db.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552)
 
 Источник: [bson-bcon.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-51) · [LMX adapter: db.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10552)
 
@@ -700,10 +700,10 @@ static BSON_INLINE int32_t bcon_ensure_int32 ( int32_t _t )
 **Форма вызова [`bcon_ensure_int32`](../db.lm2#L1304):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_int32(input__t)
+db.document\mongo_c_driver\bcon_ensure_int32(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:62 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-62) · [Адаптер LMX: db.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298)
+**Реализация в заголовке:** [bson-bcon.h:62 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-62) · [LMX adapter: db.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298)
 
 Источник: [bson-bcon.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-62) · [LMX adapter: db.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1298)
 
@@ -730,10 +730,10 @@ static BSON_INLINE int32_t * bcon_ensure_int32_ptr ( int32_t * _t )
 **Форма вызова [`bcon_ensure_int32_ptr`](../db.lm2#L10590):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:63 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-63) · [Адаптер LMX: db.lm2:10584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:10584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584)
+**Реализация в заголовке:** [bson-bcon.h:63 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-63) · [LMX adapter: db.lm2:10584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584)
 
 Источник: [bson-bcon.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-63) · [LMX adapter: db.lm2:10584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10584)
 
@@ -760,10 +760,10 @@ static BSON_INLINE int64_t bcon_ensure_int64 ( int64_t _t )
 **Форма вызова [`bcon_ensure_int64`](../db.lm2#L1315):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_int64(input__t)
+db.document\mongo_c_driver\bcon_ensure_int64(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:64 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-64) · [Адаптер LMX: db.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309)
+**Реализация в заголовке:** [bson-bcon.h:64 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-64) · [LMX adapter: db.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309)
 
 Источник: [bson-bcon.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-64) · [LMX adapter: db.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1309)
 
@@ -790,10 +790,10 @@ static BSON_INLINE int64_t * bcon_ensure_int64_ptr ( int64_t * _t )
 **Форма вызова [`bcon_ensure_int64_ptr`](../db.lm2#L10601):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:65 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-65) · [Адаптер LMX: db.lm2:10595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:10595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595)
+**Реализация в заголовке:** [bson-bcon.h:65 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-65) · [LMX adapter: db.lm2:10595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:10595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595)
 
 Источник: [bson-bcon.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-65) · [LMX adapter: db.lm2:10595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-10595)
 
@@ -820,10 +820,10 @@ static BSON_INLINE bson_subtype_t bcon_ensure_subtype ( bson_subtype_t _t )
 **Форма вызова [`bcon_ensure_subtype`](../db.lm2#L1123):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
+db.document\mongo_c_driver\bcon_ensure_subtype(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:54 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-54) · [Адаптер LMX: db.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117)
+**Реализация в заголовке:** [bson-bcon.h:54 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-54) · [LMX adapter: db.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117)
 
 Источник: [bson-bcon.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-54) · [LMX adapter: db.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-1117)
 
@@ -850,10 +850,10 @@ static BSON_INLINE bson_subtype_t * bcon_ensure_subtype_ptr ( bson_subtype_t * _
 **Форма вызова [`bcon_ensure_subtype_ptr`](../db.lm2#L8417):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:55 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-55) · [Адаптер LMX: db.lm2:8411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:8411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411)
+**Реализация в заголовке:** [bson-bcon.h:55 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-55) · [LMX adapter: db.lm2:8411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:8411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411)
 
 Источник: [bson-bcon.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-55) · [LMX adapter: db.lm2:8411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-8411)
 
@@ -880,10 +880,10 @@ static BSON_INLINE uint32_t bcon_ensure_uint32 ( uint32_t _t )
 **Форма вызова [`bcon_ensure_uint32`](../db.lm2#L11586):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
+db.document\mongo_c_driver\bcon_ensure_uint32(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:58 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-58) · [Адаптер LMX: db.lm2:11580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:11580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580)
+**Реализация в заголовке:** [bson-bcon.h:58 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-58) · [LMX adapter: db.lm2:11580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580)
 
 Источник: [bson-bcon.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-58) · [LMX adapter: db.lm2:11580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11580)
 
@@ -910,10 +910,10 @@ static BSON_INLINE uint32_t * bcon_ensure_uint32_ptr ( uint32_t * _t )
 **Форма вызова [`bcon_ensure_uint32_ptr`](../db.lm2#L11575):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
+db.document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
 ```
 
-**Реализация в заголовке:** [bson-bcon.h:59 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-59) · [Адаптер LMX: db.lm2:11569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [Адаптер LMX: db.lm2:11569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569)
+**Реализация в заголовке:** [bson-bcon.h:59 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-59) · [LMX adapter: db.lm2:11569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569) · [тело макроса: bson-bcon.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-38) · [LMX adapter: db.lm2:11569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569)
 
 Источник: [bson-bcon.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=ru#line-59) · [LMX adapter: db.lm2:11569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-11569)
 
@@ -995,7 +995,7 @@ BSON_EXPORT ( void ) bcon_extract_ctx_init ( bcon_extract_ctx_t * ctx )
 **Форма вызова [`bcon_extract_ctx_init`](../db.lm2#L8395):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
+db.document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
 ```
 
 **Реализация C:** [bson-bcon.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-903)
@@ -1029,7 +1029,7 @@ BSON_EXPORT ( bool ) bcon_extract_ctx_va ( bson_t * bson , bcon_extract_ctx_t * 
 **Форма вызова [`bcon_extract_ctx_va`](../db.lm2#L1539):**
 
 ```lm2
-db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
+db.document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
 ```
 
 <details>
@@ -1130,7 +1130,7 @@ BSON_EXPORT ( void * ) bson_aligned_alloc ( size_t alignment , size_t num_bytes 
 **Форма вызова [`bson_aligned_alloc`](../document.lm2#L21627):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
+document.bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
 ```
 
 **Реализация C:** [memory.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-181)
@@ -1161,7 +1161,7 @@ BSON_EXPORT ( void * ) bson_aligned_alloc0 ( size_t alignment , size_t num_bytes
 **Форма вызова [`bson_aligned_alloc0`](../document.lm2#L21633):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
+document.bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
 ```
 
 **Реализация C:** [memory.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-219)
@@ -1194,7 +1194,7 @@ BSON_EXPORT ( bool ) bson_append_array ( bson_t * bson , const char * key , int 
 **Форма вызова [`bson_append_array`](../document.lm2#L19961):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
+document.bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
 ```
 
 **Реализация C:** [bson.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-659)
@@ -1274,7 +1274,7 @@ BSON_EXPORT ( bool ) bson_append_array_builder_begin ( bson_t * bson , const cha
 **Форма вызова [`bson_append_array_builder_begin`](../document.lm2#L20012):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
+document.bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
 ```
 
 **Реализация C:** [bson.c:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2854)
@@ -1325,7 +1325,7 @@ bson_destroy(&parent);
 **Форма вызова [`bson_append_array_builder_end`](../document.lm2#L20178):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
+document.bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
 ```
 
 **Реализация C:** [bson.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2869)
@@ -1356,7 +1356,7 @@ BSON_EXPORT ( bool ) bson_append_array_end ( bson_t * bson , bson_t * child )
 **Форма вызова [`bson_append_array_end`](../document.lm2#L21198):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
+document.bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
 ```
 
 <a id="worked-capi_cee4358a3d95c185"></a>
@@ -1366,7 +1366,7 @@ document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_append_array_end(bson child)
+flag :native_bool document.bson\mongo_c_driver\bson_append_array_end(bson child)
 if: flag
     matches += 1
 ```
@@ -1403,7 +1403,7 @@ BSON_EXPORT ( bool ) bson_append_array_from_vector ( bson_t * bson , const char 
 **Форма вызова [`bson_append_array_from_vector`](../document.lm2#L19876):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
+document.bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-678)
@@ -1436,7 +1436,7 @@ BSON_EXPORT ( bool ) bson_append_array_from_vector_float32 ( bson_t * bson , con
 **Форма вызова [`bson_append_array_from_vector_float32`](../document.lm2#L19596):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
+document.bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
 ```
 
 **Реализация C:** [bson-vector.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-643)
@@ -1469,7 +1469,7 @@ BSON_EXPORT ( bool ) bson_append_array_from_vector_int8 ( bson_t * bson , const 
 **Форма вызова [`bson_append_array_from_vector_int8`](../document.lm2#L19613):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
+document.bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
 ```
 
 **Реализация C:** [bson-vector.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-629)
@@ -1502,7 +1502,7 @@ BSON_EXPORT ( bool ) bson_append_array_from_vector_packed_bit ( bson_t * bson , 
 **Форма вызова [`bson_append_array_from_vector_packed_bit`](../document.lm2#L19630):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
+document.bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
 ```
 
 **Реализация C:** [bson-vector.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-660)
@@ -1535,7 +1535,7 @@ BSON_EXPORT ( bool ) bson_append_array_unsafe_begin ( bson_t * bson , const char
 **Форма вызова [`bson_append_array_unsafe_begin`](../document.lm2#L19836):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
+document.bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
 ```
 
 **Реализация C:** [bson.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-528)
@@ -1570,7 +1570,7 @@ BSON_EXPORT ( bool ) bson_append_binary ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_binary`](../document.lm2#L19558):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
+document.bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
 ```
 
 **Реализация C:** [bson.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-804)
@@ -1605,7 +1605,7 @@ BSON_EXPORT ( bool ) bson_append_binary_uninit ( bson_t * bson , const char * ke
 **Форма вызова [`bson_append_binary_uninit`](../document.lm2#L19579):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
+document.bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
 ```
 
 **Реализация C:** [bson.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-844)
@@ -1638,7 +1638,7 @@ BSON_EXPORT ( bool ) bson_append_bool ( bson_t * bson , const char * key , int k
 **Форма вызова [`bson_append_bool`](../document.lm2#L19818):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-879)
@@ -1671,7 +1671,7 @@ BSON_EXPORT ( bool ) bson_append_code ( bson_t * bson , const char * key , int k
 **Форма вызова [`bson_append_code`](../document.lm2#L19646):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
+document.bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
 ```
 
 **Реализация C:** [bson.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-931)
@@ -1705,7 +1705,7 @@ BSON_EXPORT ( bool ) bson_append_code_with_scope ( bson_t * bson , const char * 
 **Форма вызова [`bson_append_code_with_scope`](../document.lm2#L19746):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
+document.bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
 ```
 
 **Реализация C:** [bson.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-984)
@@ -1738,7 +1738,7 @@ BSON_EXPORT ( bool ) bson_append_date_time ( bson_t * bson , const char * key , 
 **Форма вызова [`bson_append_date_time`](../document.lm2#L19794):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1695)
@@ -1772,7 +1772,7 @@ BSON_EXPORT ( bool ) bson_append_dbpointer ( bson_t * bson , const char * key , 
 **Форма вызова [`bson_append_dbpointer`](../document.lm2#L19728):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
+document.bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
 ```
 
 **Реализация C:** [bson.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1057)
@@ -1805,7 +1805,7 @@ BSON_EXPORT ( bool ) bson_append_decimal128 ( bson_t * bson , const char * key ,
 **Форма вызова [`bson_append_decimal128`](../document.lm2#L19860):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1225)
@@ -1838,7 +1838,7 @@ BSON_EXPORT ( bool ) bson_append_document ( bson_t * bson , const char * key , i
 **Форма вызова [`bson_append_document`](../document.lm2#L19976):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1119)
@@ -1891,7 +1891,7 @@ BSON_EXPORT ( bool ) bson_append_document_begin ( bson_t * bson , const char * k
 **Форма вызова [`bson_append_document_begin`](../document.lm2#L19844):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
+document.bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
 ```
 
 **Реализация C:** [bson.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-596)
@@ -1942,7 +1942,7 @@ bson_destroy(&parent);
 **Форма вызова [`bson_append_document_end`](../document.lm2#L21204):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
+document.bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
 ```
 
 **Реализация C:** [bson.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-629)
@@ -1975,7 +1975,7 @@ BSON_EXPORT ( bool ) bson_append_double ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_double`](../document.lm2#L19762):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1147)
@@ -2028,7 +2028,7 @@ bson_destroy(&parent);
 **Форма вызова [`bson_append_int32`](../document.lm2#L19778):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1173)
@@ -2049,17 +2049,17 @@ include: "../bindings/standard.lm2"
 BsonDocument:
     return: int
     run:
-        sensorDocument :@document\bson\mongo_c_driver\bson_t document\bson\bson_new()
-        field :document\bson\mongo_c_driver\bson_iter_t
+        sensorDocument :@document.bson\mongo_c_driver\bson_t document.bson\bson_new()
+        field :document.bson\mongo_c_driver\bson_iter_t
         length :uint32_t
         Standard\assert(sensorDocument != 0)
-        Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
-        Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
-        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
-        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-        const: name :@char document\bson\bson_iter_utf8(@field, @length)
+        Standard\assert(document.bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+        Standard\assert(document.bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+        Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "rate") && document.bson\bson_iter_int32(@field) = 42)
+        Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "name"))
+        const: name :@char document.bson\bson_iter_utf8(@field, @length)
         Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
-        document\bson\bson_destroy(sensorDocument)
+        document.bson\bson_destroy(sensorDocument)
         Standard\puts("BSON sensor north: rate 42")
         return: 0
 ```
@@ -2092,7 +2092,7 @@ BSON_EXPORT ( bool ) bson_append_int64 ( bson_t * bson , const char * key , int 
 **Форма вызова [`bson_append_int64`](../document.lm2#L19802):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1199)
@@ -2125,7 +2125,7 @@ BSON_EXPORT ( bool ) bson_append_iter ( bson_t * bson , const char * key , int k
 **Форма вызова [`bson_append_iter`](../document.lm2#L19884):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
+document.bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
 ```
 
 **Реализация C:** [bson.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1254)
@@ -2157,7 +2157,7 @@ BSON_EXPORT ( bool ) bson_append_maxkey ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_maxkey`](../document.lm2#L19510):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
+document.bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
 ```
 
 **Реализация C:** [bson.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1406)
@@ -2189,7 +2189,7 @@ BSON_EXPORT ( bool ) bson_append_minkey ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_minkey`](../document.lm2#L19517):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
+document.bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
 ```
 
 **Реализация C:** [bson.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1429)
@@ -2221,7 +2221,7 @@ BSON_EXPORT ( bool ) bson_append_now_utc ( bson_t * bson , const char * key , in
 **Форма вызова [`bson_append_now_utc`](../document.lm2#L19524):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
+document.bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
 ```
 
 **Реализация C:** [bson.c:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1684)
@@ -2253,7 +2253,7 @@ BSON_EXPORT ( bool ) bson_append_null ( bson_t * bson , const char * key , int k
 **Форма вызова [`bson_append_null`](../document.lm2#L19531):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
+document.bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
 ```
 
 <a id="worked-capi_63bbe01d450d0ecc"></a>
@@ -2263,7 +2263,7 @@ document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_len
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+flag :native_bool document.bson\mongo_c_driver\bson_append_null(bson key key_length)
 if: flag
     matches += 1
 ```
@@ -2300,7 +2300,7 @@ BSON_EXPORT ( bool ) bson_append_oid ( bson_t * bson , const char * key , int ke
 **Форма вызова [`bson_append_oid`](../document.lm2#L19945):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
+document.bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
 ```
 
 **Реализация C:** [bson.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1475)
@@ -2334,7 +2334,7 @@ BSON_EXPORT ( bool ) bson_append_regex ( bson_t * bson , const char * key , int 
 **Форма вызова [`bson_append_regex`](../document.lm2#L19663):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
+document.bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
 ```
 
 **Реализация C:** [bson.c:1500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1500)
@@ -2369,7 +2369,7 @@ BSON_EXPORT ( bool ) bson_append_regex_w_len ( bson_t * bson , const char * key 
 **Форма вызова [`bson_append_regex_w_len`](../document.lm2#L19710):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
+document.bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
 ```
 
 **Реализация C:** [bson.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1507)
@@ -2403,7 +2403,7 @@ BSON_EXPORT ( bool ) bson_append_symbol ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_symbol`](../document.lm2#L19681):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
+document.bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
 ```
 
 **Реализация C:** [bson.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1598)
@@ -2436,7 +2436,7 @@ BSON_EXPORT ( bool ) bson_append_time_t ( bson_t * bson , const char * key , int
 **Форма вызова [`bson_append_time_t`](../document.lm2#L20101):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1642)
@@ -2470,7 +2470,7 @@ BSON_EXPORT ( bool ) bson_append_timestamp ( bson_t * bson , const char * key , 
 **Форма вызова [`bson_append_timestamp`](../document.lm2#L20118):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
+document.bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
 ```
 
 **Реализация C:** [bson.c:1658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1658)
@@ -2503,7 +2503,7 @@ BSON_EXPORT ( bool ) bson_append_timeval ( bson_t * bson , const char * key , in
 **Форма вызова [`bson_append_timeval`](../document.lm2#L20028):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1721)
@@ -2535,7 +2535,7 @@ BSON_EXPORT ( bool ) bson_append_undefined ( bson_t * bson , const char * key , 
 **Форма вызова [`bson_append_undefined`](../document.lm2#L19538):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
+document.bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
 ```
 
 **Реализация C:** [bson.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1735)
@@ -2569,7 +2569,7 @@ BSON_EXPORT ( bool ) bson_append_utf8 ( bson_t * bson , const char * key , int k
 **Форма вызова [`bson_append_utf8`](../document.lm2#L19690):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
+document.bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
 ```
 
 **Реализация C:** [bson.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1554)
@@ -2602,7 +2602,7 @@ BSON_EXPORT ( bool ) bson_append_value ( bson_t * bson , const char * key , int 
 **Форма вызова [`bson_append_value`](../document.lm2#L19994):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
+document.bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
 ```
 
 **Реализация C:** [bson.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1758)
@@ -2636,7 +2636,7 @@ BSON_EXPORT ( bool ) bson_append_vector_float32_from_array ( bson_t * bson , con
 **Форма вызова [`bson_append_vector_float32_from_array`](../document.lm2#L19905):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
+document.bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
 ```
 
 **Реализация C:** [bson-vector.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-458)
@@ -2670,7 +2670,7 @@ BSON_EXPORT ( bool ) bson_append_vector_float32_uninit ( bson_t * bson , const c
 **Форма вызова [`bson_append_vector_float32_uninit`](../document.lm2#L20047):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+document.bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
 ```
 
 **Реализация C:** [bson-vector.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-321)
@@ -2704,7 +2704,7 @@ BSON_EXPORT ( bool ) bson_append_vector_int8_from_array ( bson_t * bson , const 
 **Форма вызова [`bson_append_vector_int8_from_array`](../document.lm2#L19917):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
+document.bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
 ```
 
 **Реализация C:** [bson-vector.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-406)
@@ -2738,7 +2738,7 @@ BSON_EXPORT ( bool ) bson_append_vector_int8_uninit ( bson_t * bson , const char
 **Форма вызова [`bson_append_vector_int8_uninit`](../document.lm2#L20066):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+document.bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
 ```
 
 **Реализация C:** [bson-vector.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-296)
@@ -2772,7 +2772,7 @@ BSON_EXPORT ( bool ) bson_append_vector_packed_bit_from_array ( bson_t * bson , 
 **Форма вызова [`bson_append_vector_packed_bit_from_array`](../document.lm2#L19929):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
+document.bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
 ```
 
 **Реализация C:** [bson-vector.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-500)
@@ -2806,7 +2806,7 @@ BSON_EXPORT ( bool ) bson_append_vector_packed_bit_uninit ( bson_t * bson , cons
 **Форма вызова [`bson_append_vector_packed_bit_uninit`](../document.lm2#L20085):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+document.bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
 ```
 
 **Реализация C:** [bson-vector.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-346)
@@ -2837,7 +2837,7 @@ BSON_EXPORT ( void * ) bson_array_alloc ( size_t num_elems , size_t elem_size )
 **Форма вызова [`bson_array_alloc`](../document.lm2#L21676):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
+document.bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
 ```
 
 **Реализация C:** [memory.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-257)
@@ -2868,7 +2868,7 @@ BSON_EXPORT ( void * ) bson_array_alloc0 ( size_t num_elems , size_t elem_size )
 **Форма вызова [`bson_array_alloc0`](../document.lm2#L21682):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
+document.bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
 ```
 
 **Реализация C:** [memory.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-292)
@@ -2899,7 +2899,7 @@ BSON_EXPORT ( char * ) bson_array_as_canonical_extended_json ( const bson_t * bs
 **Форма вызова [`bson_array_as_canonical_extended_json`](../document.lm2#L20767):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2477)
@@ -2930,7 +2930,7 @@ BSON_EXPORT ( char * ) bson_array_as_legacy_extended_json ( const bson_t * bson 
 **Форма вызова [`bson_array_as_legacy_extended_json`](../document.lm2#L20774):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2461)
@@ -2981,7 +2981,7 @@ BSON_EXPORT ( char * ) bson_array_as_relaxed_extended_json ( const bson_t * bson
 **Форма вызова [`bson_array_as_relaxed_extended_json`](../document.lm2#L20781):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2469)
@@ -3012,7 +3012,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_array ( bson_array_builder_t * ba
 **Форма вызова [`bson_array_builder_append_array`](../document.lm2#L19040):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
+document.bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
 ```
 
 **Реализация C:** [bson.c:2599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2599)
@@ -3043,7 +3043,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_array_builder_begin ( bson_array_
 **Форма вызова [`bson_array_builder_append_array_builder_begin`](../document.lm2#L19081):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
+document.bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
 ```
 
 **Реализация C:** [bson.c:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2818)
@@ -3074,7 +3074,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_array_builder_end ( bson_array_bu
 **Форма вызова [`bson_array_builder_append_array_builder_end`](../document.lm2#L21038):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
+document.bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
 ```
 
 **Реализация C:** [bson.c:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2824)
@@ -3105,7 +3105,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_array_from_vector ( bson_array_bu
 **Форма вызова [`bson_array_builder_append_array_from_vector`](../document.lm2#L19005):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
+document.bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
 ```
 
 **Реализация C:** [bson.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2606)
@@ -3138,7 +3138,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_binary ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_binary`](../document.lm2#L18769):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
+document.bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
 ```
 
 **Реализация C:** [bson.c:2613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2613)
@@ -3171,7 +3171,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_binary_uninit ( bson_array_builde
 **Форма вызова [`bson_array_builder_append_binary_uninit`](../document.lm2#L18786):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
+document.bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
 ```
 
 **Реализация C:** [bson.c:2623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2623)
@@ -3202,7 +3202,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_bool ( bson_array_builder_t * bab
 **Форма вызова [`bson_array_builder_append_bool`](../document.lm2#L18943):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2633)
@@ -3233,7 +3233,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_code ( bson_array_builder_t * bab
 **Форма вызова [`bson_array_builder_append_code`](../document.lm2#L18799):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
+document.bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
 ```
 
 **Реализация C:** [bson.c:2640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2640)
@@ -3265,7 +3265,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_code_with_scope ( bson_array_buil
 **Форма вызова [`bson_array_builder_append_code_with_scope`](../document.lm2#L18884):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
+document.bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
 ```
 
 **Реализация C:** [bson.c:2647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2647)
@@ -3296,7 +3296,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_date_time ( bson_array_builder_t 
 **Форма вызова [`bson_array_builder_append_date_time`](../document.lm2#L18923):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2790)
@@ -3328,7 +3328,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_dbpointer ( bson_array_builder_t 
 **Форма вызова [`bson_array_builder_append_dbpointer`](../document.lm2#L18868):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
+document.bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
 ```
 
 **Реализация C:** [bson.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2654)
@@ -3359,7 +3359,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_decimal128 ( bson_array_builder_t
 **Форма вызова [`bson_array_builder_append_decimal128`](../document.lm2#L18991):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2703)
@@ -3390,7 +3390,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_document ( bson_array_builder_t *
 **Форма вызова [`bson_array_builder_append_document`](../document.lm2#L19053):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2668)
@@ -3421,7 +3421,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_document_begin ( bson_array_build
 **Форма вызова [`bson_array_builder_append_document_begin`](../document.lm2#L18957):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
+document.bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
 ```
 
 **Реализация C:** [bson.c:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2675)
@@ -3452,7 +3452,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_document_end ( bson_array_builder
 **Форма вызова [`bson_array_builder_append_document_end`](../document.lm2#L18965):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
+document.bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
 ```
 
 **Реализация C:** [bson.c:2682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2682)
@@ -3483,7 +3483,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_double ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_double`](../document.lm2#L18897):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2661)
@@ -3534,7 +3534,7 @@ bson_free(str);
 **Форма вызова [`bson_array_builder_append_int32`](../document.lm2#L18910):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2689)
@@ -3565,7 +3565,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_int64 ( bson_array_builder_t * ba
 **Форма вызова [`bson_array_builder_append_int64`](../document.lm2#L18930):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2696)
@@ -3596,7 +3596,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_iter ( bson_array_builder_t * bab
 **Форма вызова [`bson_array_builder_append_iter`](../document.lm2#L19013):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
+document.bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
 ```
 
 **Реализация C:** [bson.c:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2710)
@@ -3626,7 +3626,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_maxkey ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_maxkey`](../document.lm2#L21048):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
 ```
 
 **Реализация C:** [bson.c:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2724)
@@ -3656,7 +3656,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_minkey ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_minkey`](../document.lm2#L21054):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
 ```
 
 **Реализация C:** [bson.c:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2717)
@@ -3686,7 +3686,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_now_utc ( bson_array_builder_t * 
 **Форма вызова [`bson_array_builder_append_now_utc`](../document.lm2#L21060):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
 ```
 
 **Реализация C:** [bson.c:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2797)
@@ -3716,7 +3716,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_null ( bson_array_builder_t * bab
 **Форма вызова [`bson_array_builder_append_null`](../document.lm2#L21066):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
 ```
 
 <a id="worked-capi_987a0345c0bb7f75"></a>
@@ -3726,7 +3726,7 @@ document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+flag :native_bool document.bson\mongo_c_driver\bson_array_builder_append_null(bab)
 if: flag
     matches += 1
 ```
@@ -3761,7 +3761,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_oid ( bson_array_builder_t * bab 
 **Форма вызова [`bson_array_builder_append_oid`](../document.lm2#L19026):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
+document.bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
 ```
 
 **Реализация C:** [bson.c:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2738)
@@ -3793,7 +3793,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_regex ( bson_array_builder_t * ba
 **Форма вызова [`bson_array_builder_append_regex`](../document.lm2#L18813):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
+document.bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
 ```
 
 **Реализация C:** [bson.c:2745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2745)
@@ -3826,7 +3826,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_regex_w_len ( bson_array_builder_
 **Форма вызова [`bson_array_builder_append_regex_w_len`](../document.lm2#L18853):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
+document.bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
 ```
 
 **Реализация C:** [bson.c:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2752)
@@ -3858,7 +3858,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_symbol ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_symbol`](../document.lm2#L18828):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
+document.bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
 ```
 
 **Реализация C:** [bson.c:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2769)
@@ -3889,7 +3889,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_time_t ( bson_array_builder_t * b
 **Форма вызова [`bson_array_builder_append_time_t`](../document.lm2#L19107):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2776)
@@ -3921,7 +3921,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_timestamp ( bson_array_builder_t 
 **Форма вызова [`bson_array_builder_append_timestamp`](../document.lm2#L19121):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
+document.bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
 ```
 
 **Реализация C:** [bson.c:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2804)
@@ -3952,7 +3952,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_timeval ( bson_array_builder_t * 
 **Форма вызова [`bson_array_builder_append_timeval`](../document.lm2#L19094):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2783)
@@ -3982,7 +3982,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_undefined ( bson_array_builder_t 
 **Форма вызова [`bson_array_builder_append_undefined`](../document.lm2#L21072):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
 ```
 
 **Реализация C:** [bson.c:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2811)
@@ -4014,7 +4014,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_utf8 ( bson_array_builder_t * bab
 **Форма вызова [`bson_array_builder_append_utf8`](../document.lm2#L18836):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
+document.bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
 ```
 
 **Реализация C:** [bson.c:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2762)
@@ -4045,7 +4045,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_value ( bson_array_builder_t * ba
 **Форма вызова [`bson_array_builder_append_value`](../document.lm2#L19067):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
+document.bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
 ```
 
 **Реализация C:** [bson.c:2592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2592)
@@ -4076,7 +4076,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_vector_elements ( struct _bson_ar
 **Форма вызова [`bson_array_builder_append_vector_elements`](../document.lm2#L20913):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
+document.bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-602)
@@ -4107,7 +4107,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_vector_float32_elements ( struct 
 **Форма вызова [`bson_array_builder_append_vector_float32_elements`](../document.lm2#L20873):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
+document.bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
 ```
 
 **Реализация C:** [bson-vector.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-570)
@@ -4138,7 +4138,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_vector_int8_elements ( struct _bs
 **Форма вызова [`bson_array_builder_append_vector_int8_elements`](../document.lm2#L20886):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
+document.bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
 ```
 
 **Реализация C:** [bson-vector.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-553)
@@ -4169,7 +4169,7 @@ BSON_EXPORT ( bool ) bson_array_builder_append_vector_packed_bit_elements ( stru
 **Форма вызова [`bson_array_builder_append_vector_packed_bit_elements`](../document.lm2#L20899):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
+document.bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
 ```
 
 **Реализация C:** [bson-vector.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-585)
@@ -4220,7 +4220,7 @@ bson_array_builder_destroy(bab);
 **Форма вызова [`bson_array_builder_build`](../document.lm2#L18978):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
+document.bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
 ```
 
 **Реализация C:** [bson.c:2831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2831)
@@ -4266,7 +4266,7 @@ BSON_EXPORT ( void ) bson_array_builder_destroy ( bson_array_builder_t * bab )
 **Форма вызова [`bson_array_builder_destroy`](../document.lm2#L21081):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
+document.bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
 ```
 
 **Реализация C:** [bson.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2844)
@@ -4316,7 +4316,7 @@ BSON_EXPORT ( bson_array_builder_t * ) bson_array_builder_new ( void )
 **Форма вызова [`bson_array_builder_new`](../document.lm2#L20991):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_array_builder_new()
+document.bson\mongo_c_driver\bson_array_builder_new()
 ```
 
 **Реализация C:** [bson.c:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2546)
@@ -4367,7 +4367,7 @@ BSON_EXPORT ( char * ) bson_as_canonical_extended_json ( const bson_t * bson , s
 **Форма вызова [`bson_as_canonical_extended_json`](../document.lm2#L20787):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2437)
@@ -4399,7 +4399,7 @@ BSON_EXPORT ( char * ) bson_as_json_with_opts ( const bson_t * bson , size_t * l
 **Форма вызова [`bson_as_json_with_opts`](../document.lm2#L20813):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
+document.bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
 ```
 
 **Реализация C:** [bson.c:2400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2400)
@@ -4430,7 +4430,7 @@ BSON_EXPORT ( char * ) bson_as_legacy_extended_json ( const bson_t * bson , size
 **Форма вызова [`bson_as_legacy_extended_json`](../document.lm2#L20793):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2445)
@@ -4481,7 +4481,7 @@ BSON_EXPORT ( char * ) bson_as_relaxed_extended_json ( const bson_t * bson , siz
 **Форма вызова [`bson_as_relaxed_extended_json`](../document.lm2#L20799):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
+document.bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
 ```
 
 **Реализация C:** [bson.c:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2453)
@@ -4520,7 +4520,7 @@ errno будет установлен в случае ошибки.
 **Форма вызова [`bson_ascii_strtoll`](../document.lm2#L18532):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
+document.bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
 ```
 
 <details>
@@ -4568,7 +4568,7 @@ BSON_EXPORT ( const char * ) bson_bcon_magic ( void ) BSON_GNUC_PURE
 **Форма вызова [`bson_bcon_magic`](../document.lm2#L20938):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_bcon_magic()
+document.bson\mongo_c_driver\bson_bcon_magic()
 ```
 
 **Реализация C:** [bson-bcon.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-186)
@@ -4596,7 +4596,7 @@ BSON_EXPORT ( const char * ) bson_bcone_magic ( void ) BSON_GNUC_PURE
 **Форма вызова [`bson_bcone_magic`](../document.lm2#L20943):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_bcone_magic()
+document.bson\mongo_c_driver\bson_bcone_magic()
 ```
 
 **Реализация C:** [bson-bcon.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-193)
@@ -4630,7 +4630,7 @@ BSON_EXPORT ( bool ) bson_check_version ( int required_major , int required_mino
 **Форма вызова [`bson_check_version`](../document.lm2#L18244):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
+document.bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
 ```
 
 <a id="worked-capi_4af9a5c5b9c069a3"></a>
@@ -4643,7 +4643,7 @@ int:
     major := 1
     minor := 20
     patch := 0
-compatible :native_bool document\bson\mongo_c_driver\bson_check_version(major minor patch)
+compatible :native_bool document.bson\mongo_c_driver\bson_check_version(major minor patch)
 ```
 
 Проверить версию можно один раз перед обработкой документов.
@@ -4683,7 +4683,7 @@ BSON_EXPORT ( int ) bson_compare ( const bson_t * bson , const bson_t * other )
 **Форма вызова [`bson_compare`](../document.lm2#L21560):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_compare(input_bson input_other)
+document.bson\mongo_c_driver\bson_compare(input_bson input_other)
 ```
 
 **Реализация C:** [bson.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2364)
@@ -4714,7 +4714,7 @@ BSON_EXPORT ( bool ) bson_concat ( bson_t * dst , const bson_t * src )
 **Форма вызова [`bson_concat`](../document.lm2#L20192):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_concat(input_dst input_src)
+document.bson\mongo_c_driver\bson_concat(input_dst input_src)
 ```
 
 **Реализация C:** [bson.c:2521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2521)
@@ -4742,7 +4742,7 @@ BSON_EXPORT ( void ) bson_context_destroy ( bson_context_t * context )
 **Форма вызова [`bson_context_destroy`](../document.lm2#L21090):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_context_destroy(input_context)
+document.bson\mongo_c_driver\bson_context_destroy(input_context)
 ```
 
 **Реализация C:** [bson-context.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-324)
@@ -4770,7 +4770,7 @@ BSON_EXPORT ( bson_context_t * ) bson_context_get_default ( void )
 **Форма вызова [`bson_context_get_default`](../document.lm2#L20999):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_context_get_default()
+document.bson\mongo_c_driver\bson_context_get_default()
 ```
 
 **Реализация C:** [bson-context.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-337)
@@ -4800,7 +4800,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( bson_context_t * ) bson_context_new ( bson_contex
 **Форма вызова [`bson_context_new`](../document.lm2#L18033):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_context_new(input_flags)
+document.bson\mongo_c_driver\bson_context_new(input_flags)
 ```
 
 **Реализация C:** [bson-context.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-312)
@@ -4830,7 +4830,7 @@ BSON_EXPORT ( bson_t * ) bson_copy ( const bson_t * bson )
 **Форма вызова [`bson_copy`](../document.lm2#L21588):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_copy(input_bson)
+document.bson\mongo_c_driver\bson_copy(input_bson)
 ```
 
 **Реализация C:** [bson.c:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2067)
@@ -4859,7 +4859,7 @@ BSON_EXPORT ( void ) bson_copy_to ( const bson_t * src , bson_t * dst )
 **Форма вызова [`bson_copy_to`](../document.lm2#L20737):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
+document.bson\mongo_c_driver\bson_copy_to(input_src input_dst)
 ```
 
 **Реализация C:** [bson.c:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2079)
@@ -4919,7 +4919,7 @@ BSON_EXPORT ( void ) bson_copy_to_excluding_noinit_va ( const bson_t * src , bso
 **Форма вызова [`bson_copy_to_excluding_noinit_va`](../document.lm2#L20754):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
+document.bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
 ```
 
 **Реализация C:** [bson.c:2137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2137)
@@ -4949,7 +4949,7 @@ BSON_EXPORT ( uint32_t ) bson_count_keys ( const bson_t * bson )
 **Форма вызова [`bson_count_keys`](../document.lm2#L21597):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_count_keys(input_bson)
+document.bson\mongo_c_driver\bson_count_keys(input_bson)
 ```
 
 **Реализация C:** [bson.c:2329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2329)
@@ -4980,7 +4980,7 @@ BSON_EXPORT ( bool ) bson_decimal128_from_string ( const char * string , bson_de
 **Форма вызова [`bson_decimal128_from_string`](../document.lm2#L18490):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
+document.bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
 ```
 
 **Реализация C:** [bson-decimal128.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-448)
@@ -5012,7 +5012,7 @@ BSON_EXPORT ( bool ) bson_decimal128_from_string_w_len ( const char * string , i
 **Форма вызова [`bson_decimal128_from_string_w_len`](../document.lm2#L18465):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
+document.bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
 ```
 
 **Реализация C:** [bson-decimal128.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-481)
@@ -5041,7 +5041,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( void ) bson_decimal128_to_string ( const bson_dec
 **Форма вызова [`bson_decimal128_to_string`](../document.lm2#L20423):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
+document.bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
 ```
 
 **Реализация C:** [bson-decimal128.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-131)
@@ -5085,7 +5085,7 @@ BSON_EXPORT ( void ) bson_destroy ( bson_t * bson )
 **Форма вызова [`bson_destroy`](../document.lm2#L21212):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_destroy(input_bson)
+document.bson\mongo_c_driver\bson_destroy(input_bson)
 ```
 
 **Реализация C:** [bson.c:2173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2173)
@@ -5117,7 +5117,7 @@ BSON_EXPORT ( uint8_t * ) bson_destroy_with_steal ( bson_t * bson , bool steal ,
 **Форма вызова [`bson_destroy_with_steal`](../document.lm2#L20164):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
+document.bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
 ```
 
 **Реализация C:** [bson.c:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2281)
@@ -5148,7 +5148,7 @@ BSON_EXPORT ( bool ) bson_equal ( const bson_t * bson , const bson_t * other )
 **Форма вызова [`bson_equal`](../document.lm2#L21570):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_equal(input_bson input_other)
+document.bson\mongo_c_driver\bson_equal(input_bson input_other)
 ```
 
 **Реализация C:** [bson.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2393)
@@ -5178,10 +5178,10 @@ static inline void bson_error_clear ( bson_error_t * error )
 **Форма вызова [`bson_error_clear`](../document.lm2#L21101):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_error_clear(input_error)
+document.bson\mongo_c_driver\bson_error_clear(input_error)
 ```
 
-**Реализация в заголовке:** [error.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21095)
+**Реализация в заголовке:** [error.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=ru#line-60) · [LMX adapter: document.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21095)
 
 Источник: [error.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=ru#line-50) · [LMX adapter: document.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21095) · [error.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=ru#line-60) · [LMX adapter: document.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21095)
 
@@ -5223,7 +5223,7 @@ BSON_EXPORT ( void ) bson_free ( void * mem )
 **Форма вызова [`bson_free`](../document.lm2#L21025):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_free(input_mem)
+document.bson\mongo_c_driver\bson_free(input_mem)
 ```
 
 **Реализация C:** [memory.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-413)
@@ -5253,7 +5253,7 @@ BSON_EXPORT ( const uint8_t * ) bson_get_data ( const bson_t * bson )
 **Форма вызова [`bson_get_data`](../document.lm2#L21579):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_data(input_bson)
+document.bson\mongo_c_driver\bson_get_data(input_bson)
 ```
 
 **Реализация C:** [bson.c:2320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2320)
@@ -5283,7 +5283,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_get_major_version ( void )
 **Форма вызова [`bson_get_major_version`](../document.lm2#L20958):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_major_version()
+document.bson\mongo_c_driver\bson_get_major_version()
 ```
 
 <details>
@@ -5320,7 +5320,7 @@ BSON_EXPORT ( int ) bson_get_micro_version ( void )
 **Форма вызова [`bson_get_micro_version`](../document.lm2#L20964):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_micro_version()
+document.bson\mongo_c_driver\bson_get_micro_version()
 ```
 
 <details>
@@ -5357,7 +5357,7 @@ BSON_EXPORT ( int ) bson_get_minor_version ( void )
 **Форма вызова [`bson_get_minor_version`](../document.lm2#L20970):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_minor_version()
+document.bson\mongo_c_driver\bson_get_minor_version()
 ```
 
 <details>
@@ -5399,7 +5399,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( int64_t ) bson_get_monotonic_time ( void )
 **Форма вызова [`bson_get_monotonic_time`](../document.lm2#L20981):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_monotonic_time()
+document.bson\mongo_c_driver\bson_get_monotonic_time()
 ```
 
 <details>
@@ -5440,7 +5440,7 @@ BSON_EXPORT ( const char * ) bson_get_version ( void )
 **Форма вызова [`bson_get_version`](../document.lm2#L20949):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_get_version()
+document.bson\mongo_c_driver\bson_get_version()
 ```
 
 <a id="worked-capi_7ee1338abd8c6261"></a>
@@ -5449,7 +5449,7 @@ document\bson\mongo_c_driver\bson_get_version()
 Сохраним адрес, возвращённый `bson_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char document\bson\mongo_c_driver\bson_get_version()
+const: address :@char document.bson\mongo_c_driver\bson_get_version()
 hasAddress :int (address != 0)
 ```
 
@@ -5489,7 +5489,7 @@ BSON_EXPORT ( int ) bson_gettimeofday ( struct timeval * tv )
 **Форма вызова [`bson_gettimeofday`](../document.lm2#L21616):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
+document.bson\mongo_c_driver\bson_gettimeofday(input_tv)
 ```
 
 **Реализация C:** [bson-clock.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=ru#line-49)
@@ -5520,7 +5520,7 @@ BSON_EXPORT ( bool ) bson_has_field ( const bson_t * bson , const char * key )
 **Форма вызова [`bson_has_field`](../document.lm2#L20726):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_has_field(input_bson input_key)
+document.bson\mongo_c_driver\bson_has_field(input_bson input_key)
 ```
 
 **Реализация C:** [bson.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2347)
@@ -5568,7 +5568,7 @@ while (mongoc_cursor_next(cursor, &doc)) {
 **Форма вызова [`bson_init`](../document.lm2#L21183):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_init(input_b)
+document.bson\mongo_c_driver\bson_init(input_b)
 ```
 
 **Реализация C:** [bson.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1857)
@@ -5601,7 +5601,7 @@ BSON_EXPORT ( bool ) bson_init_from_json ( bson_t * bson , const char * data , s
 **Форма вызова [`bson_init_from_json`](../document.lm2#L20136):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
+document.bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
 ```
 
 **Реализация C:** [bson-json.c:2304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2304)
@@ -5633,7 +5633,7 @@ BSON_EXPORT ( bool ) bson_init_static ( bson_t * b , const uint8_t * data , size
 **Форма вызова [`bson_init_static`](../document.lm2#L20150):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
+document.bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
 ```
 
 **Реализация C:** [bson.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1893)
@@ -5663,10 +5663,10 @@ static BSON_INLINE bool bson_is_power_of_two ( uint32_t v )
 **Форма вызова [`bson_is_power_of_two`](../document.lm2#L21713):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
+document.bson\mongo_c_driver\bson_is_power_of_two(input_v)
 ```
 
-**Реализация в заголовке:** [bson-types.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:21708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21708)
+**Реализация в заголовке:** [bson-types.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-466) · [LMX adapter: document.lm2:21708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21708)
 
 Источник: [bson-types.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-466) · [LMX adapter: document.lm2:21708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21708)
 
@@ -5693,7 +5693,7 @@ BSON_EXPORT ( bool ) bson_isspace ( int c )
 **Форма вызова [`bson_isspace`](../document.lm2#L18232):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_isspace(input_c)
+document.bson\mongo_c_driver\bson_isspace(input_c)
 ```
 
 <a id="worked-capi_066c3c725df59ae6"></a>
@@ -5703,7 +5703,7 @@ document\bson\mongo_c_driver\bson_isspace(input_c)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_isspace(c)
+flag :native_bool document.bson\mongo_c_driver\bson_isspace(c)
 if: flag
     matches += 1
 ```
@@ -5737,7 +5737,7 @@ BSON_EXPORT ( void ) bson_iter_array ( const bson_iter_t * iter , uint32_t * arr
 **Форма вызова [`bson_iter_array`](../document.lm2#L20600):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
+document.bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
 ```
 
 **Реализация C:** [bson-iter.c:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1968)
@@ -5767,7 +5767,7 @@ BSON_EXPORT ( bool ) bson_iter_as_bool ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_as_bool`](../document.lm2#L21396):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_as_bool(input_iter)
+document.bson\mongo_c_driver\bson_iter_as_bool(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1123)
@@ -5797,7 +5797,7 @@ BSON_EXPORT ( double ) bson_iter_as_double ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_as_double`](../document.lm2#L21326):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_as_double(input_iter)
+document.bson\mongo_c_driver\bson_iter_as_double(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1197)
@@ -5827,7 +5827,7 @@ BSON_EXPORT ( int64_t ) bson_iter_as_int64 ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_as_int64`](../document.lm2#L21367):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_as_int64(input_iter)
+document.bson\mongo_c_driver\bson_iter_as_int64(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1296)
@@ -5858,7 +5858,7 @@ BSON_EXPORT ( void ) bson_iter_binary ( const bson_iter_t * iter , bson_subtype_
 **Форма вызова [`bson_iter_binary`](../document.lm2#L20493):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
+document.bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
 ```
 
 **Реализация C:** [bson-iter.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-886)
@@ -5889,7 +5889,7 @@ BSON_EXPORT ( bool ) bson_iter_binary_equal ( const bson_iter_t * iter_a , const
 **Форма вызова [`bson_iter_binary_equal`](../document.lm2#L21273):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
+document.bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
 ```
 
 **Реализация C:** [bson-iter.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1055)
@@ -5919,7 +5919,7 @@ BSON_EXPORT ( bson_subtype_t ) bson_iter_binary_subtype ( const bson_iter_t * it
 **Форма вызова [`bson_iter_binary_subtype`](../document.lm2#L21282):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
+document.bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1025)
@@ -5949,7 +5949,7 @@ BSON_EXPORT ( bool ) bson_iter_bool ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_bool`](../document.lm2#L21402):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_bool(input_iter)
+document.bson\mongo_c_driver\bson_iter_bool(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1090)
@@ -5981,7 +5981,7 @@ static BSON_INLINE bool bson_iter_bool_unsafe ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_bool_unsafe`](../document.lm2#L21409):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
 ```
 
 <a id="worked-capi_bea4310726c3eb09"></a>
@@ -5991,14 +5991,14 @@ document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+flag :native_bool document.bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [bson-iter.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:21390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21390)
+**Реализация в заголовке:** [bson-iter.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-464) · [LMX adapter: document.lm2:21390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21390)
 
 Источник: [bson-iter.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-455) · [LMX adapter: document.lm2:21390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21390) · [bson-iter.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-464) · [LMX adapter: document.lm2:21390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21390)
 
@@ -6026,7 +6026,7 @@ BSON_EXPORT ( const char * ) bson_iter_code ( const bson_iter_t * iter , uint32_
 **Форма вызова [`bson_iter_code`](../document.lm2#L20539):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_code(input_iter input_length)
 ```
 
 **Реализация C:** [bson-iter.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1525)
@@ -6059,10 +6059,10 @@ static BSON_INLINE const char * bson_iter_code_unsafe ( const bson_iter_t * iter
 **Форма вызова [`bson_iter_code_unsafe`](../document.lm2#L20548):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:20532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20532)
+**Реализация в заголовке:** [bson-iter.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-151) · [LMX adapter: document.lm2:20532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20532)
 
 Источник: [bson-iter.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-141) · [LMX adapter: document.lm2:20532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20532) · [bson-iter.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-151) · [LMX adapter: document.lm2:20532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20532)
 
@@ -6092,7 +6092,7 @@ BSON_EXPORT ( const char * ) bson_iter_codewscope ( const bson_iter_t * iter , u
 **Форма вызова [`bson_iter_codewscope`](../document.lm2#L20639):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
+document.bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
 ```
 
 **Реализация C:** [bson-iter.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1574)
@@ -6122,7 +6122,7 @@ BSON_EXPORT ( int64_t ) bson_iter_date_time ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_date_time`](../document.lm2#L21373):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_date_time(input_iter)
+document.bson\mongo_c_driver\bson_iter_date_time(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1738)
@@ -6153,7 +6153,7 @@ BSON_EXPORT ( void ) bson_iter_dbpointer ( const bson_iter_t * iter , uint32_t *
 **Форма вызова [`bson_iter_dbpointer`](../document.lm2#L20587):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
+document.bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
 ```
 
 **Реализация C:** [bson-iter.c:1641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1641)
@@ -6184,7 +6184,7 @@ BSON_EXPORT ( bool ) bson_iter_decimal128 ( const bson_iter_t * iter , bson_deci
 **Форма вызова [`bson_iter_decimal128`](../document.lm2#L20450):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
+document.bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
 ```
 
 **Реализация C:** [bson-iter.c:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1334)
@@ -6215,10 +6215,10 @@ static BSON_INLINE void bson_iter_decimal128_unsafe ( const bson_iter_t * iter ,
 **Форма вызова [`bson_iter_decimal128_unsafe`](../document.lm2#L20464):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
+document.bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:20454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454)
+**Реализация в заголовке:** [bson-iter.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-334) · [LMX adapter: document.lm2:20454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454)
 
 Источник: [bson-iter.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-325) · [LMX adapter: document.lm2:20454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454) · [bson-iter.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-334) · [LMX adapter: document.lm2:20454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454) · [bson-types.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-129) · [LMX adapter: document.lm2:20454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454)
 
@@ -6245,7 +6245,7 @@ BSON_EXPORT ( void ) bson_iter_document ( const bson_iter_t * iter , uint32_t * 
 **Форма вызова [`bson_iter_document`](../document.lm2#L20612):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
+document.bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
 ```
 
 **Реализация C:** [bson-iter.c:1907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1907)
@@ -6275,7 +6275,7 @@ BSON_EXPORT ( double ) bson_iter_double ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_double`](../document.lm2#L21332):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_double(input_iter)
+document.bson\mongo_c_driver\bson_iter_double(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1164)
@@ -6307,10 +6307,10 @@ static BSON_INLINE double bson_iter_double_unsafe ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_double_unsafe`](../document.lm2#L21340):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:21320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21320)
+**Реализация в заголовке:** [bson-iter.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-187) · [LMX adapter: document.lm2:21320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21320)
 
 Источник: [bson-iter.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-178) · [LMX adapter: document.lm2:21320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21320) · [bson-iter.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-187) · [LMX adapter: document.lm2:21320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21320)
 
@@ -6338,7 +6338,7 @@ BSON_EXPORT ( char * ) bson_iter_dup_utf8 ( const bson_iter_t * iter , uint32_t 
 **Форма вызова [`bson_iter_dup_utf8`](../document.lm2#L20572):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
 ```
 
 **Реализация C:** [bson-iter.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1479)
@@ -6369,7 +6369,7 @@ BSON_EXPORT ( bool ) bson_iter_find ( bson_iter_t * iter , const char * key )
 **Форма вызова [`bson_iter_find`](../document.lm2#L19148):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_find(input_iter input_key)
+document.bson\mongo_c_driver\bson_iter_find(input_iter input_key)
 ```
 
 **Реализация C:** [bson-iter.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-338)
@@ -6400,7 +6400,7 @@ BSON_EXPORT ( bool ) bson_iter_find_case ( bson_iter_t * iter , const char * key
 **Форма вызова [`bson_iter_find_case`](../document.lm2#L19154):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
+document.bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
 ```
 
 **Реализация C:** [bson-iter.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-367)
@@ -6432,7 +6432,7 @@ BSON_EXPORT ( bool ) bson_iter_find_descendant ( bson_iter_t * iter , const char
 **Форма вызова [`bson_iter_find_descendant`](../document.lm2#L19183):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
+document.bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
 ```
 
 **Реализация C:** [bson-iter.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-402)
@@ -6464,7 +6464,7 @@ BSON_EXPORT ( bool ) bson_iter_find_w_len ( bson_iter_t * iter , const char * ke
 **Форма вызова [`bson_iter_find_w_len`](../document.lm2#L19168):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
+document.bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
 ```
 
 **Реализация C:** [bson-iter.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-297)
@@ -6495,7 +6495,7 @@ BSON_EXPORT ( bool ) bson_iter_init ( bson_iter_t * iter , const bson_t * bson )
 **Форма вызова [`bson_iter_init`](../document.lm2#L19310):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
+document.bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
 ```
 
 **Реализация C:** [bson-iter.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-47)
@@ -6527,7 +6527,7 @@ BSON_EXPORT ( bool ) bson_iter_init_find ( bson_iter_t * iter , const bson_t * b
 **Форма вызова [`bson_iter_init_find`](../document.lm2#L19325):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
+document.bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
 ```
 
 **Реализация C:** [bson-iter.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-206)
@@ -6559,7 +6559,7 @@ BSON_EXPORT ( bool ) bson_iter_init_find_case ( bson_iter_t * iter , const bson_
 **Форма вызова [`bson_iter_init_find_case`](../document.lm2#L19333):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
+document.bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
 ```
 
 **Реализация C:** [bson-iter.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-266)
@@ -6592,7 +6592,7 @@ BSON_EXPORT ( bool ) bson_iter_init_find_w_len ( bson_iter_t * iter , const bson
 **Форма вызова [`bson_iter_init_find_w_len`](../document.lm2#L19350):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
+document.bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
 ```
 
 **Реализация C:** [bson-iter.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-236)
@@ -6624,7 +6624,7 @@ BSON_EXPORT ( bool ) bson_iter_init_from_data ( bson_iter_t * iter , const uint8
 **Форма вызова [`bson_iter_init_from_data`](../document.lm2#L19198):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
+document.bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
 ```
 
 **Реализация C:** [bson-iter.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-92)
@@ -6658,7 +6658,7 @@ BSON_EXPORT ( bool ) bson_iter_init_from_data_at_offset ( bson_iter_t * iter , c
 **Форма вызова [`bson_iter_init_from_data_at_offset`](../document.lm2#L19216):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
+document.bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
 ```
 
 **Реализация C:** [bson-iter.c:2590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2590)
@@ -6688,7 +6688,7 @@ BSON_EXPORT ( int32_t ) bson_iter_int32 ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_int32`](../document.lm2#L21350):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_int32(input_iter)
+document.bson\mongo_c_driver\bson_iter_int32(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1233)
@@ -6720,10 +6720,10 @@ static BSON_INLINE int32_t bson_iter_int32_unsafe ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_int32_unsafe`](../document.lm2#L21357):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:21344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21344)
+**Реализация в заголовке:** [bson-iter.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-233) · [LMX adapter: document.lm2:21344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21344)
 
 Источник: [bson-iter.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-224) · [LMX adapter: document.lm2:21344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21344) · [bson-iter.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-233) · [LMX adapter: document.lm2:21344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21344)
 
@@ -6750,7 +6750,7 @@ BSON_EXPORT ( int64_t ) bson_iter_int64 ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_int64`](../document.lm2#L21379):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_int64(input_iter)
+document.bson\mongo_c_driver\bson_iter_int64(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1262)
@@ -6782,10 +6782,10 @@ static BSON_INLINE int64_t bson_iter_int64_unsafe ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_int64_unsafe`](../document.lm2#L21386):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:21361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21361)
+**Реализация в заголовке:** [bson-iter.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-265) · [LMX adapter: document.lm2:21361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21361)
 
 Источник: [bson-iter.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-256) · [LMX adapter: document.lm2:21361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21361) · [bson-iter.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-265) · [LMX adapter: document.lm2:21361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21361)
 
@@ -6812,7 +6812,7 @@ BSON_EXPORT ( const char * ) bson_iter_key ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_key`](../document.lm2#L21309):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_key(input_iter)
+document.bson\mongo_c_driver\bson_iter_key(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-455)
@@ -6842,7 +6842,7 @@ BSON_EXPORT ( uint32_t ) bson_iter_key_len ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_key_len`](../document.lm2#L21453):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
+document.bson\mongo_c_driver\bson_iter_key_len(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2576)
@@ -6874,10 +6874,10 @@ static BSON_INLINE const char * bson_iter_key_unsafe ( const bson_iter_t * iter 
 **Форма вызова [`bson_iter_key_unsafe`](../document.lm2#L21316):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-365) · [Адаптер LMX: document.lm2:21303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21303)
+**Реализация в заголовке:** [bson-iter.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-365) · [LMX adapter: document.lm2:21303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21303)
 
 Источник: [bson-iter.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-356) · [LMX adapter: document.lm2:21303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21303) · [bson-iter.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-365) · [LMX adapter: document.lm2:21303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21303)
 
@@ -6904,7 +6904,7 @@ BSON_EXPORT ( bool ) bson_iter_next ( bson_iter_t * iter )
 **Форма вызова [`bson_iter_next`](../document.lm2#L21112):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_next(input_iter)
+document.bson\mongo_c_driver\bson_iter_next(input_iter)
 ```
 
 <a id="worked-capi_dceece65b10dd4fa"></a>
@@ -6914,7 +6914,7 @@ document\bson\mongo_c_driver\bson_iter_next(input_iter)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_iter_next(iter)
+flag :native_bool document.bson\mongo_c_driver\bson_iter_next(iter)
 if: flag
     matches += 1
 ```
@@ -6948,7 +6948,7 @@ BSON_EXPORT ( uint32_t ) bson_iter_offset ( bson_iter_t * iter )
 **Форма вызова [`bson_iter_offset`](../document.lm2#L21132):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_offset(input_iter)
+document.bson\mongo_c_driver\bson_iter_offset(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2622)
@@ -6978,7 +6978,7 @@ BSON_EXPORT ( const bson_oid_t * ) bson_iter_oid ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_oid`](../document.lm2#L21419):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_oid(input_iter)
+document.bson\mongo_c_driver\bson_iter_oid(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1366)
@@ -7010,10 +7010,10 @@ static BSON_INLINE const bson_oid_t * bson_iter_oid_unsafe ( const bson_iter_t *
 **Форма вызова [`bson_iter_oid_unsafe`](../document.lm2#L21426):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:21413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21413)
+**Реализация в заголовке:** [bson-iter.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-313) · [LMX adapter: document.lm2:21413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21413)
 
 Источник: [bson-iter.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-304) · [LMX adapter: document.lm2:21413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21413) · [bson-iter.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-313) · [LMX adapter: document.lm2:21413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21413)
 
@@ -7041,7 +7041,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_binary ( bson_iter_t * iter , bson_subt
 **Форма вызова [`bson_iter_overwrite_binary`](../document.lm2#L19136):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
+document.bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
 ```
 
 **Реализация C:** [bson-iter.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-964)
@@ -7070,7 +7070,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_bool ( bson_iter_t * iter , bool value 
 **Форма вызова [`bson_iter_overwrite_bool`](../document.lm2#L19271):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2306)
@@ -7099,7 +7099,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_date_time ( bson_iter_t * iter , int64_
 **Форма вызова [`bson_iter_overwrite_date_time`](../document.lm2#L19252):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2341)
@@ -7128,7 +7128,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_decimal128 ( bson_iter_t * iter , const
 **Форма вызова [`bson_iter_overwrite_decimal128`](../document.lm2#L19284):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2455)
@@ -7157,7 +7157,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_double ( bson_iter_t * iter , double va
 **Форма вызова [`bson_iter_overwrite_double`](../document.lm2#L19228):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2427)
@@ -7186,7 +7186,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_int32 ( bson_iter_t * iter , int32_t va
 **Форма вызова [`bson_iter_overwrite_int32`](../document.lm2#L19240):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2369)
@@ -7215,7 +7215,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_int64 ( bson_iter_t * iter , int64_t va
 **Форма вызова [`bson_iter_overwrite_int64`](../document.lm2#L19259):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2398)
@@ -7244,7 +7244,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_oid ( bson_iter_t * iter , const bson_o
 **Форма вызова [`bson_iter_overwrite_oid`](../document.lm2#L19296):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
+document.bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
 ```
 
 **Реализация C:** [bson-iter.c:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2318)
@@ -7274,7 +7274,7 @@ BSON_EXPORT ( void ) bson_iter_overwrite_timestamp ( bson_iter_t * iter , uint32
 **Форма вызова [`bson_iter_overwrite_timestamp`](../document.lm2#L19378):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
+document.bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
 ```
 
 **Реализация C:** [bson-iter.c:2329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2329)
@@ -7305,7 +7305,7 @@ BSON_EXPORT ( bool ) bson_iter_recurse ( const bson_iter_t * iter , bson_iter_t 
 **Форма вызова [`bson_iter_recurse`](../document.lm2#L20478):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
+document.bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
 ```
 
 **Реализация C:** [bson-iter.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-155)
@@ -7336,7 +7336,7 @@ BSON_EXPORT ( const char * ) bson_iter_regex ( const bson_iter_t * iter , const 
 **Форма вызова [`bson_iter_regex`](../document.lm2#L20436):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
+document.bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
 ```
 
 **Реализация C:** [bson-iter.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1396)
@@ -7367,7 +7367,7 @@ BSON_EXPORT ( const char * ) bson_iter_symbol ( const bson_iter_t * iter , uint3
 **Форма вызова [`bson_iter_symbol`](../document.lm2#L20554):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
 ```
 
 **Реализация C:** [bson-iter.c:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1699)
@@ -7397,7 +7397,7 @@ BSON_EXPORT ( time_t ) bson_iter_time_t ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_time_t`](../document.lm2#L21436):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
+document.bson\mongo_c_driver\bson_iter_time_t(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1768)
@@ -7429,10 +7429,10 @@ static BSON_INLINE time_t bson_iter_time_t_unsafe ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_time_t_unsafe`](../document.lm2#L21443):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:21430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21430)
+**Реализация в заголовке:** [bson-iter.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-416) · [LMX adapter: document.lm2:21430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21430)
 
 Источник: [bson-iter.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-406) · [LMX adapter: document.lm2:21430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21430) · [bson-iter.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-416) · [LMX adapter: document.lm2:21430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21430)
 
@@ -7459,7 +7459,7 @@ BSON_EXPORT ( void ) bson_iter_timestamp ( const bson_iter_t * iter , uint32_t *
 **Форма вызова [`bson_iter_timestamp`](../document.lm2#L20624):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
+document.bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
 ```
 
 **Реализация C:** [bson-iter.c:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1803)
@@ -7488,7 +7488,7 @@ BSON_EXPORT ( void ) bson_iter_timeval ( const bson_iter_t * iter , struct timev
 **Форма вызова [`bson_iter_timeval`](../document.lm2#L20520):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
+document.bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
 ```
 
 **Реализация C:** [bson-iter.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1849)
@@ -7519,10 +7519,10 @@ static BSON_INLINE void bson_iter_timeval_unsafe ( const bson_iter_t * iter , st
 **Форма вызова [`bson_iter_timeval_unsafe`](../document.lm2#L20527):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
+document.bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-434) · [Адаптер LMX: document.lm2:20513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20513)
+**Реализация в заголовке:** [bson-iter.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-434) · [LMX adapter: document.lm2:20513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20513)
 
 Источник: [bson-iter.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-426) · [LMX adapter: document.lm2:20513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20513) · [bson-iter.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-434) · [LMX adapter: document.lm2:20513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20513)
 
@@ -7549,7 +7549,7 @@ BSON_EXPORT ( bson_type_t ) bson_iter_type ( const bson_iter_t * iter )
 **Форма вызова [`bson_iter_type`](../document.lm2#L21292):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_type(input_iter)
+document.bson\mongo_c_driver\bson_iter_type(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-481)
@@ -7581,10 +7581,10 @@ static BSON_INLINE bson_type_t bson_iter_type_unsafe ( const bson_iter_t * iter 
 **Форма вызова [`bson_iter_type_unsafe`](../document.lm2#L21299):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:21286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21286)
+**Реализация в заголовке:** [bson-iter.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-500) · [LMX adapter: document.lm2:21286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21286)
 
 Источник: [bson-iter.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-491) · [LMX adapter: document.lm2:21286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21286) · [bson-iter.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-500) · [LMX adapter: document.lm2:21286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21286)
 
@@ -7612,7 +7612,7 @@ BSON_EXPORT ( const char * ) bson_iter_utf8 ( const bson_iter_t * iter , uint32_
 **Форма вызова [`bson_iter_utf8`](../document.lm2#L20560):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
 ```
 
 **Реализация C:** [bson-iter.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1439)
@@ -7644,10 +7644,10 @@ static BSON_INLINE uint32_t bson_iter_utf8_len_unsafe ( const bson_iter_t * iter
 **Форма вызова [`bson_iter_utf8_len_unsafe`](../document.lm2#L21461):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
+document.bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
 ```
 
-**Реализация в заголовке:** [bson-iter.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:21447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21447)
+**Реализация в заголовке:** [bson-iter.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-104) · [LMX adapter: document.lm2:21447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21447)
 
 Источник: [bson-iter.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-95) · [LMX adapter: document.lm2:21447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21447) · [bson-iter.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-104) · [LMX adapter: document.lm2:21447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21447)
 
@@ -7677,7 +7677,7 @@ static BSON_INLINE const char * bson_iter_utf8_unsafe ( const bson_iter_t * iter
 **Форма вызова [`bson_iter_utf8_unsafe`](../document.lm2#L20508):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
+document.bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 ```
 
 <details>
@@ -7687,7 +7687,7 @@ document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 
 </details>
 
-**Реализация в заголовке:** [bson-iter.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498)
+**Реализация в заголовке:** [bson-iter.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-385) · [LMX adapter: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498)
 
 Источник: [bson-iter.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-377) · [LMX adapter: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498) · [bson-iter.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-385) · [LMX adapter: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498) · [bson-types.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-322) · [LMX adapter: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498) · [bson-iter.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-377) · [LMX adapter: document.lm2:20498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20498)
 
@@ -7714,7 +7714,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( const bson_value_t * ) bson_iter_value ( bson_ite
 **Форма вызова [`bson_iter_value`](../document.lm2#L21122):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_value(input_iter)
+document.bson\mongo_c_driver\bson_iter_value(input_iter)
 ```
 
 **Реализация C:** [bson-iter.c:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2489)
@@ -7746,7 +7746,7 @@ BSON_EXPORT ( bool ) bson_iter_visit_all ( bson_iter_t * iter , const bson_visit
 **Форма вызова [`bson_iter_visit_all`](../document.lm2#L19365):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
+document.bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
 ```
 
 **Реализация C:** [bson-iter.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2016)
@@ -7776,7 +7776,7 @@ BSON_EXPORT ( void ) bson_json_data_reader_ingest ( bson_json_reader_t * reader 
 **Форма вызова [`bson_json_data_reader_ingest`](../document.lm2#L19403):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
+document.bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
 ```
 
 **Реализация C:** [bson-json.c:2257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2257)
@@ -7807,7 +7807,7 @@ BSON_EXPORT ( bson_json_reader_t * ) bson_json_data_reader_new ( bool allow_mult
 **Форма вызова [`bson_json_data_reader_new`](../document.lm2#L18680):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
+document.bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
 ```
 
 **Реализация C:** [bson-json.c:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2247)
@@ -7835,7 +7835,7 @@ BSON_EXPORT ( void ) bson_json_opts_destroy ( bson_json_opts_t * opts )
 **Форма вызова [`bson_json_opts_destroy`](../document.lm2#L21141):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
+document.bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [bson-json.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-419)
@@ -7866,7 +7866,7 @@ BSON_EXPORT ( bson_json_opts_t * ) bson_json_opts_new ( bson_json_mode_t mode , 
 **Форма вызова [`bson_json_opts_new`](../document.lm2#L18256):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
+document.bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
 ```
 
 **Реализация C:** [bson-json.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-404)
@@ -7895,7 +7895,7 @@ BSON_EXPORT ( void ) bson_json_opts_set_outermost_array ( bson_json_opts_t * opt
 **Форма вызова [`bson_json_opts_set_outermost_array`](../document.lm2#L19390):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
+document.bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
 ```
 
 **Реализация C:** [bson-json.c:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2213)
@@ -7923,7 +7923,7 @@ BSON_EXPORT ( void ) bson_json_reader_destroy ( bson_json_reader_t * reader )
 **Форма вызова [`bson_json_reader_destroy`](../document.lm2#L21150):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
+document.bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
 ```
 
 **Реализация C:** [bson-json.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2166)
@@ -7957,7 +7957,7 @@ BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new ( void * data , bson_j
 **Форма вызова [`bson_json_reader_new`](../document.lm2#L18698):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
+document.bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
 ```
 
 **Реализация C:** [bson-json.c:2133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2133)
@@ -7988,7 +7988,7 @@ BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new_from_fd ( int fd , boo
 **Форма вызова [`bson_json_reader_new_from_fd`](../document.lm2#L18642):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
+document.bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
 ```
 
 **Реализация C:** [bson-json.c:2382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2382)
@@ -8019,7 +8019,7 @@ BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new_from_file ( const char
 **Форма вызова [`bson_json_reader_new_from_file`](../document.lm2#L18503):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
+document.bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
 ```
 
 **Реализация C:** [bson-json.c:2399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2399)
@@ -8051,7 +8051,7 @@ BSON_EXPORT ( int ) bson_json_reader_read ( bson_json_reader_t * reader , bson_t
 **Форма вызова [`bson_json_reader_read`](../document.lm2#L19419):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
+document.bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
 ```
 
 **Реализация C:** [bson-json.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2040)
@@ -8081,7 +8081,7 @@ BSON_EXPORT ( void * ) bson_malloc ( size_t num_bytes )
 **Форма вызова [`bson_malloc`](../document.lm2#L21661):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_malloc(input_num_bytes)
+document.bson\mongo_c_driver\bson_malloc(input_num_bytes)
 ```
 
 **Реализация C:** [memory.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-101)
@@ -8111,7 +8111,7 @@ BSON_EXPORT ( void * ) bson_malloc0 ( size_t num_bytes )
 **Форма вызова [`bson_malloc0`](../document.lm2#L21666):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_malloc0(input_num_bytes)
+document.bson\mongo_c_driver\bson_malloc0(input_num_bytes)
 ```
 
 **Реализация C:** [memory.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-139)
@@ -8137,7 +8137,7 @@ BSON_EXPORT ( void ) bson_mem_restore_vtable ( void )
 **Форма вызова [`bson_mem_restore_vtable`](../document.lm2#L21016):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_mem_restore_vtable()
+document.bson\mongo_c_driver\bson_mem_restore_vtable()
 ```
 
 **Реализация C:** [memory.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-502)
@@ -8172,7 +8172,7 @@ BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )
 **Форма вызова [`bson_mem_set_vtable`](../document.lm2#L21472):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
+document.bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 ```
 
 <details>
@@ -8215,7 +8215,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( bson_t * ) bson_new ( void )
 **Форма вызова [`bson_new`](../document.lm2#L21009):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_new()
+document.bson\mongo_c_driver\bson_new()
 ```
 
 <details>
@@ -8255,7 +8255,7 @@ BSON_EXPORT ( bson_t * ) bson_new_from_buffer ( uint8_t * * buf , size_t * buf_l
 **Форма вызова [`bson_new_from_buffer`](../document.lm2#L20842):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
+document.bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
 ```
 
 **Реализация C:** [bson.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2016)
@@ -8286,7 +8286,7 @@ BSON_EXPORT ( bson_t * ) bson_new_from_data ( const uint8_t * data , size_t leng
 **Форма вызова [`bson_new_from_data`](../document.lm2#L18630):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
+document.bson\mongo_c_driver\bson_new_from_data(input_data input_length)
 ```
 
 **Реализация C:** [bson.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1991)
@@ -8318,7 +8318,7 @@ BSON_EXPORT ( bson_t * ) bson_new_from_json ( const uint8_t * data , ssize_t len
 **Форма вызова [`bson_new_from_json`](../document.lm2#L18607):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
+document.bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
 ```
 
 **Реализация C:** [bson-json.c:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2270)
@@ -8350,10 +8350,10 @@ static BSON_INLINE size_t bson_next_power_of_two ( size_t v )
 **Форма вызова [`bson_next_power_of_two`](../document.lm2#L21703):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_next_power_of_two(input_v)
+document.bson\mongo_c_driver\bson_next_power_of_two(input_v)
 ```
 
-**Реализация в заголовке:** [bson-types.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:21695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21695)
+**Реализация в заголовке:** [bson-types.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-448) · [LMX adapter: document.lm2:21695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21695)
 
 Источник: [bson-types.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-436) · [LMX adapter: document.lm2:21695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21695) · [bson-types.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-448) · [LMX adapter: document.lm2:21695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21695)
 
@@ -8381,7 +8381,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_oid_compare ( const bson_oid_t * oid1 
 **Форма вызова [`bson_oid_compare`](../document.lm2#L21483):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
+document.bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
 ```
 
 **Реализация C:** [bson-oid.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-191)
@@ -8415,10 +8415,10 @@ integer > 0, если @oid1 больше @oid2.
 **Форма вызова [`bson_oid_compare_unsafe`](../document.lm2#L21494):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
+document.bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:21477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21477)
+**Реализация в заголовке:** [bson-oid.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-71) · [LMX adapter: document.lm2:21477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21477)
 
 Источник: [bson-oid.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-57) · [LMX adapter: document.lm2:21477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21477) · [bson-oid.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-71) · [LMX adapter: document.lm2:21477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21477)
 
@@ -8444,7 +8444,7 @@ BSON_EXPORT ( void ) bson_oid_copy ( const bson_oid_t * src , bson_oid_t * dst )
 **Форма вызова [`bson_oid_copy`](../document.lm2#L20661):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
+document.bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
 ```
 
 **Реализация C:** [bson-oid.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-213)
@@ -8475,10 +8475,10 @@ static BSON_INLINE void bson_oid_copy_unsafe ( const bson_oid_t * src , bson_oid
 **Форма вызова [`bson_oid_copy_unsafe`](../document.lm2#L20670):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
+document.bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-135) · [Адаптер LMX: document.lm2:20655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20655)
+**Реализация в заголовке:** [bson-oid.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-135) · [LMX adapter: document.lm2:20655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20655)
 
 Источник: [bson-oid.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-124) · [LMX adapter: document.lm2:20655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20655) · [bson-oid.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-135) · [LMX adapter: document.lm2:20655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20655)
 
@@ -8506,7 +8506,7 @@ BSON_EXPORT ( bool ) bson_oid_equal ( const bson_oid_t * oid1 , const bson_oid_t
 **Форма вызова [`bson_oid_equal`](../document.lm2#L21504):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
+document.bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
 ```
 
 **Реализация C:** [bson-oid.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-202)
@@ -8539,7 +8539,7 @@ static BSON_INLINE bool bson_oid_equal_unsafe ( const bson_oid_t * oid1 , const 
 **Форма вызова [`bson_oid_equal_unsafe`](../document.lm2#L21514):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
+document.bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
 ```
 
 <a id="worked-capi_4c00eede778f1dfd"></a>
@@ -8549,14 +8549,14 @@ document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+flag :native_bool document.bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [bson-oid.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-90) · [Адаптер LMX: document.lm2:21498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21498)
+**Реализация в заголовке:** [bson-oid.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-90) · [LMX adapter: document.lm2:21498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21498)
 
 Источник: [bson-oid.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-77) · [LMX adapter: document.lm2:21498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21498) · [bson-oid.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-90) · [LMX adapter: document.lm2:21498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21498)
 
@@ -8583,7 +8583,7 @@ BSON_EXPORT ( time_t ) bson_oid_get_time_t ( const bson_oid_t * oid )
 **Форма вызова [`bson_oid_get_time_t`](../document.lm2#L21523):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
+document.bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
 ```
 
 **Реализация C:** [bson-oid.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-125)
@@ -8615,10 +8615,10 @@ static BSON_INLINE time_t bson_oid_get_time_t_unsafe ( const bson_oid_t * oid )
 **Форма вызова [`bson_oid_get_time_t_unsafe`](../document.lm2#L21530):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
+document.bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-232) · [Адаптер LMX: document.lm2:21518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21518)
+**Реализация в заголовке:** [bson-oid.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-232) · [LMX adapter: document.lm2:21518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21518)
 
 Источник: [bson-oid.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-223) · [LMX adapter: document.lm2:21518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21518) · [bson-oid.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-232) · [LMX adapter: document.lm2:21518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21518)
 
@@ -8645,7 +8645,7 @@ BSON_EXPORT ( uint32_t ) bson_oid_hash ( const bson_oid_t * oid )
 **Форма вызова [`bson_oid_hash`](../document.lm2#L21539):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_hash(input_oid)
+document.bson\mongo_c_driver\bson_oid_hash(input_oid)
 ```
 
 **Реализация C:** [bson-oid.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-182)
@@ -8677,10 +8677,10 @@ static BSON_INLINE uint32_t bson_oid_hash_unsafe ( const bson_oid_t * oid )
 **Форма вызова [`bson_oid_hash_unsafe`](../document.lm2#L21549):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
+document.bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-109) · [Адаптер LMX: document.lm2:21534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21534)
+**Реализация в заголовке:** [bson-oid.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-109) · [LMX adapter: document.lm2:21534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21534)
 
 Источник: [bson-oid.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-95) · [LMX adapter: document.lm2:21534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21534) · [bson-oid.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-109) · [LMX adapter: document.lm2:21534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21534)
 
@@ -8706,7 +8706,7 @@ BSON_EXPORT ( void ) bson_oid_init ( bson_oid_t * oid , bson_context_t * context
 **Форма вызова [`bson_oid_init`](../document.lm2#L19462):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
+document.bson\mongo_c_driver\bson_oid_init(input_oid input_context)
 ```
 
 **Реализация C:** [bson-oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-82)
@@ -8735,7 +8735,7 @@ BSON_EXPORT ( void ) bson_oid_init_from_data ( bson_oid_t * oid , const uint8_t 
 **Форма вызова [`bson_oid_init_from_data`](../document.lm2#L19451):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
+document.bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
 ```
 
 **Реализация C:** [bson-oid.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-103)
@@ -8764,7 +8764,7 @@ BSON_EXPORT ( void ) bson_oid_init_from_string ( bson_oid_t * oid , const char *
 **Форма вызова [`bson_oid_init_from_string`](../document.lm2#L19430):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
+document.bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
 ```
 
 **Реализация C:** [bson-oid.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-114)
@@ -8795,10 +8795,10 @@ static BSON_INLINE void bson_oid_init_from_string_unsafe ( bson_oid_t * oid , co
 **Форма вызова [`bson_oid_init_from_string_unsafe`](../document.lm2#L19440):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
+document.bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:19424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-19424)
+**Реализация в заголовке:** [bson-oid.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-211) · [LMX adapter: document.lm2:19424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-19424)
 
 Источник: [bson-oid.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-199) · [LMX adapter: document.lm2:19424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-19424) · [bson-oid.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-211) · [LMX adapter: document.lm2:19424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-19424)
 
@@ -8826,7 +8826,7 @@ BSON_EXPORT ( bool ) bson_oid_is_valid ( const char * str , size_t length )
 **Форма вызова [`bson_oid_is_valid`](../document.lm2#L18555):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
+document.bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
 ```
 
 **Реализация C:** [bson-oid.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-224)
@@ -8858,10 +8858,10 @@ static BSON_INLINE uint8_t bson_oid_parse_hex_char ( char hex )
 **Форма вызова [`bson_oid_parse_hex_char`](../document.lm2#L18184):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
+document.bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
 ```
 
-**Реализация в заголовке:** [bson-oid.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:18175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18175)
+**Реализация в заголовке:** [bson-oid.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-152) · [LMX adapter: document.lm2:18175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18175)
 
 Источник: [bson-oid.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-141) · [LMX adapter: document.lm2:18175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18175) · [bson-oid.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-152) · [LMX adapter: document.lm2:18175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18175)
 
@@ -8887,7 +8887,7 @@ BSON_EXPORT ( void ) bson_oid_to_string ( const bson_oid_t * oid , char str [ 25
 **Форма вызова [`bson_oid_to_string`](../document.lm2#L20650):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
+document.bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
 ```
 
 **Реализация C:** [bson-oid.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-134)
@@ -8915,7 +8915,7 @@ BSON_EXPORT ( void ) bson_reader_destroy ( bson_reader_t * reader )
 **Форма вызова [`bson_reader_destroy`](../document.lm2#L21168):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_destroy(input_reader)
+document.bson\mongo_c_driver\bson_reader_destroy(input_reader)
 ```
 
 **Реализация C:** [bson-reader.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-631)
@@ -8946,7 +8946,7 @@ BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_data ( const uint8_t * data
 **Форма вызова [`bson_reader_new_from_data`](../document.lm2#L18619):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
+document.bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
 ```
 
 **Реализация C:** [bson-reader.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-521)
@@ -8977,7 +8977,7 @@ BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_fd ( int fd , bool close_on
 **Форма вызова [`bson_reader_new_from_fd`](../document.lm2#L18653):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
+document.bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
 ```
 
 **Реализация C:** [bson-reader.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-292)
@@ -9008,7 +9008,7 @@ BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_file ( const char * path , 
 **Форма вызова [`bson_reader_new_from_file`](../document.lm2#L18515):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
+document.bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
 ```
 
 **Реализация C:** [bson-reader.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-768)
@@ -9048,7 +9048,7 @@ BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_handle ( void * handle , bs
 **Форма вызова [`bson_reader_new_from_handle`](../document.lm2#L18716):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
+document.bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
 ```
 
 <details>
@@ -9091,7 +9091,7 @@ BSON_EXPORT ( const bson_t * ) bson_reader_read ( bson_reader_t * reader , bool 
 **Форма вызова [`bson_reader_read`](../document.lm2#L19496):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
+document.bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
 ```
 
 **Реализация C:** [bson-reader.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-691)
@@ -9121,7 +9121,7 @@ BSON_EXPORT ( void ) bson_reader_reset ( bson_reader_t * reader )
 **Форма вызова [`bson_reader_reset`](../document.lm2#L21174):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_reset(input_reader)
+document.bson\mongo_c_driver\bson_reader_reset(input_reader)
 ```
 
 <details>
@@ -9162,7 +9162,7 @@ BSON_EXPORT ( void ) bson_reader_set_destroy_func ( bson_reader_t * reader , bso
 **Форма вызова [`bson_reader_set_destroy_func`](../document.lm2#L19473):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
+document.bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
 ```
 
 **Реализация C:** [bson-reader.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-366)
@@ -9191,7 +9191,7 @@ BSON_EXPORT ( void ) bson_reader_set_read_func ( bson_reader_t * reader , bson_r
 **Форма вызова [`bson_reader_set_read_func`](../document.lm2#L19484):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
+document.bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
 ```
 
 **Реализация C:** [bson-reader.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-335)
@@ -9221,7 +9221,7 @@ BSON_EXPORT ( off_t ) bson_reader_tell ( bson_reader_t * reader )
 **Форма вызова [`bson_reader_tell`](../document.lm2#L21160):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reader_tell(input_reader)
+document.bson\mongo_c_driver\bson_reader_tell(input_reader)
 ```
 
 **Реализация C:** [bson-reader.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-730)
@@ -9252,7 +9252,7 @@ BSON_EXPORT ( void * ) bson_realloc ( void * mem , size_t num_bytes )
 **Форма вызова [`bson_realloc`](../document.lm2#L18728):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
+document.bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
 ```
 
 **Реализация C:** [memory.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-331)
@@ -9284,7 +9284,7 @@ BSON_EXPORT ( void * ) bson_realloc_ctx ( void * mem , size_t num_bytes , void *
 **Форма вызова [`bson_realloc_ctx`](../document.lm2#L18752):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
+document.bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
 ```
 
 **Реализация C:** [memory.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-380)
@@ -9312,7 +9312,7 @@ BSON_EXPORT ( void ) bson_reinit ( bson_t * b )
 **Форма вызова [`bson_reinit`](../document.lm2#L21188):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reinit(input_b)
+document.bson\mongo_c_driver\bson_reinit(input_b)
 ```
 
 **Реализация C:** [bson.c:1874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1874)
@@ -9343,7 +9343,7 @@ BSON_EXPORT ( uint8_t * ) bson_reserve_buffer ( bson_t * bson , uint32_t total_s
 **Форма вызова [`bson_reserve_buffer`](../document.lm2#L20205):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
+document.bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
 ```
 
 **Реализация C:** [bson.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2195)
@@ -9403,7 +9403,7 @@ BSON_EXPORT ( bson_t * ) bson_sized_new ( size_t size )
 **Форма вызова [`bson_sized_new`](../document.lm2#L21691):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_sized_new(input_size)
+document.bson\mongo_c_driver\bson_sized_new(input_size)
 ```
 
 <a id="worked-capi_3e2380ee66efd6c6"></a>
@@ -9412,7 +9412,7 @@ document\bson\mongo_c_driver\bson_sized_new(input_size)
 Сохраним адрес, возвращённый `bson_sized_new`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@document\bson\mongo_c_driver\bson_t document\bson\mongo_c_driver\bson_sized_new(size)
+address :@document.bson\mongo_c_driver\bson_t document.bson\mongo_c_driver\bson_sized_new(size)
 hasAddress :int (address != 0)
 ```
 
@@ -9477,7 +9477,7 @@ BSON_EXPORT ( bool ) bson_steal ( bson_t * dst , bson_t * src )
 **Форма вызова [`bson_steal`](../document.lm2#L21224):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_steal(input_dst input_src)
+document.bson\mongo_c_driver\bson_steal(input_dst input_src)
 ```
 
 <a id="worked-capi_f89c3aedbc0fa77f"></a>
@@ -9487,7 +9487,7 @@ document\bson\mongo_c_driver\bson_steal(input_dst input_src)
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_steal(dst src)
+flag :native_bool document.bson\mongo_c_driver\bson_steal(dst src)
 if: flag
     matches += 1
 ```
@@ -9522,7 +9522,7 @@ BSON_EXPORT ( int ) bson_strcasecmp ( const char * s1 , const char * s2 )
 **Форма вызова [`bson_strcasecmp`](../document.lm2#L18195):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
+document.bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
 ```
 
 **Реализация C:** [bson-string.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-541)
@@ -9572,7 +9572,7 @@ if (!uri) {
 **Форма вызова [`bson_strdup`](../document.lm2#L18204):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strdup(input_str)
+document.bson\mongo_c_driver\bson_strdup(input_str)
 ```
 
 **Реализация C:** [bson-string.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-55)
@@ -9652,7 +9652,7 @@ BSON_EXPORT ( char * ) bson_strdupv_printf ( const char * format , va_list args 
 **Форма вызова [`bson_strdupv_printf`](../document.lm2#L18592):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
+document.bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
 ```
 
 **Реализация C:** [bson-string.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-94)
@@ -9684,7 +9684,7 @@ BSON_EXPORT ( char * ) bson_strerror_r ( int err_code , char * buf , size_t bufl
 **Форма вызова [`bson_strerror_r`](../document.lm2#L18667):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
+document.bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
 ```
 
 **Реализация C:** [error.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.c&lang=ru#line-108)
@@ -9712,7 +9712,7 @@ BSON_EXPORT ( void ) bson_strfreev ( char * * strv )
 **Форма вызова [`bson_strfreev`](../document.lm2#L21606):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strfreev(input_strv)
+document.bson\mongo_c_driver\bson_strfreev(input_strv)
 ```
 
 **Реализация C:** [bson-string.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-209)
@@ -9742,7 +9742,7 @@ BSON_EXPORT ( void ) bson_strncpy ( char * dst , const char * src , size_t size 
 **Форма вызова [`bson_strncpy`](../document.lm2#L20395):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
+document.bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
 ```
 
 **Реализация C:** [bson-string.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-277)
@@ -9773,7 +9773,7 @@ BSON_EXPORT ( char * ) bson_strndup ( const char * str , size_t n_bytes )
 **Форма вызова [`bson_strndup`](../document.lm2#L18566):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
+document.bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
 ```
 
 **Реализация C:** [bson-string.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-177)
@@ -9804,7 +9804,7 @@ BSON_EXPORT ( size_t ) bson_strnlen ( const char * s , size_t maxlen )
 **Форма вызова [`bson_strnlen`](../document.lm2#L18544):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
+document.bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
 ```
 
 **Реализация C:** [bson-string.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-238)
@@ -9837,7 +9837,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( size_t ) bson_uint32_to_string ( uint32_t value ,
 **Форма вызова [`bson_uint32_to_string`](../document.lm2#L20929):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
+document.bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
 ```
 
 **Реализация C:** [bson-keys.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-keys.c&lang=ru#line-128)
@@ -9868,7 +9868,7 @@ BSON_EXPORT ( char * ) bson_utf8_escape_for_json ( const char * utf8 , ssize_t u
 **Форма вызова [`bson_utf8_escape_for_json`](../document.lm2#L18477):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
+document.bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
 ```
 
 <a id="worked-capi_938bc0703f6911dc"></a>
@@ -9877,7 +9877,7 @@ document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len
 Сохраним адрес, возвращённый `bson_utf8_escape_for_json`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+address :@char document.bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
 hasAddress :int (address != 0)
 ```
 
@@ -9910,7 +9910,7 @@ BSON_EXPORT ( void ) bson_utf8_from_unichar ( bson_unichar_t unichar , char utf8
 **Форма вызова [`bson_utf8_from_unichar`](../document.lm2#L18269):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
+document.bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
 ```
 
 **Реализация C:** [bson-utf8.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-358)
@@ -9940,7 +9940,7 @@ BSON_EXPORT ( bson_unichar_t ) bson_utf8_get_char ( const char * utf8 )
 **Форма вызова [`bson_utf8_get_char`](../document.lm2#L18222):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
+document.bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
 ```
 
 **Реализация C:** [bson-utf8.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-280)
@@ -9970,7 +9970,7 @@ BSON_EXPORT ( const char * ) bson_utf8_next_char ( const char * utf8 )
 **Форма вызова [`bson_utf8_next_char`](../document.lm2#L18213):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
+document.bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
 ```
 
 **Реализация C:** [bson-utf8.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-321)
@@ -10002,7 +10002,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( bool ) bson_utf8_validate ( const char * utf8 , s
 **Форма вызова [`bson_utf8_validate`](../document.lm2#L18580):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
+document.bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
 ```
 
 <a id="worked-capi_8d00c5b16d2bf8be"></a>
@@ -10012,7 +10012,7 @@ document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+flag :native_bool document.bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
 if: flag
     matches += 1
 ```
@@ -10048,7 +10048,7 @@ BSON_EXPORT ( bool ) bson_validate ( const bson_t * bson , bson_validate_flags_t
 **Форма вызова [`bson_validate`](../document.lm2#L20698):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
+document.bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
 ```
 
 **Реализация C:** [bson.c:2485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2485)
@@ -10080,7 +10080,7 @@ BSON_EXPORT ( bool ) bson_validate_with_error ( const bson_t * bson , bson_valid
 **Форма вызова [`bson_validate_with_error`](../document.lm2#L20684):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
+document.bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
 ```
 
 **Реализация C:** [bson.c:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2492)
@@ -10113,7 +10113,7 @@ BSON_EXPORT ( bool ) bson_validate_with_error_and_offset ( const bson_t * bson ,
 **Форма вызова [`bson_validate_with_error_and_offset`](../document.lm2#L20714):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
+document.bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
 ```
 
 **Реализация C:** [bson.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2498)
@@ -10142,7 +10142,7 @@ BSON_BEGIN_DECLS BSON_EXPORT ( void ) bson_value_copy ( const bson_value_t * src
 **Форма вызова [`bson_value_copy`](../document.lm2#L20826):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_value_copy(input_src input_dst)
+document.bson\mongo_c_driver\bson_value_copy(input_src input_dst)
 ```
 
 **Реализация C:** [bson-value.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=ru#line-29)
@@ -10170,7 +10170,7 @@ BSON_EXPORT ( void ) bson_value_destroy ( bson_value_t * value )
 **Форма вызова [`bson_value_destroy`](../document.lm2#L21234):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_value_destroy(input_value)
+document.bson\mongo_c_driver\bson_value_destroy(input_value)
 ```
 
 **Реализация C:** [bson-value.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=ru#line-152)
@@ -10202,10 +10202,10 @@ static BSON_INLINE bson_vector_binary_const_view_impl_t bson_vector_binary_view_
 **Форма вызова [`bson_vector_binary_view_impl_as_const`](../document.lm2#L18045):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
+document.bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:18038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038)
+**Реализация в заголовке:** [bson-vector.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-67) · [LMX adapter: document.lm2:18038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038)
 
 Источник: [bson-vector.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-65) · [LMX adapter: document.lm2:18038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038) · [bson-vector.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-67) · [LMX adapter: document.lm2:18038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038) · [bson-vector.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-65) · [LMX adapter: document.lm2:18038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038)
 
@@ -10232,10 +10232,10 @@ static BSON_INLINE uint32_t bson_vector_float32_binary_data_length ( size_t elem
 **Форма вызова [`bson_vector_float32_binary_data_length`](../document.lm2#L21642):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
+document.bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
+**Реализация в заголовке:** [bson-vector.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-290) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
 Источник: [bson-vector.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-290) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
@@ -10263,7 +10263,7 @@ BSON_EXPORT ( bool ) bson_vector_float32_const_view_from_iter ( bson_vector_floa
 **Форма вызова [`bson_vector_float32_const_view_from_iter`](../document.lm2#L20233):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-246)
@@ -10295,7 +10295,7 @@ BSON_EXPORT ( bool ) bson_vector_float32_const_view_init ( bson_vector_float32_c
 **Форма вызова [`bson_vector_float32_const_view_init`](../document.lm2#L20220):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 **Реализация C:** [bson-vector.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-139)
@@ -10325,10 +10325,10 @@ static BSON_INLINE size_t bson_vector_float32_const_view_length ( bson_vector_fl
 **Форма вызова [`bson_vector_float32_const_view_length`](../document.lm2#L18055):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:18050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18050)
+**Реализация в заголовке:** [bson-vector.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-322) · [LMX adapter: document.lm2:18050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18050)
 
 Источник: [bson-vector.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-322) · [LMX adapter: document.lm2:18050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18050)
 
@@ -10358,10 +10358,10 @@ static BSON_INLINE bool bson_vector_float32_const_view_read ( bson_vector_float3
 **Форма вызова [`bson_vector_float32_const_view_read`](../document.lm2#L18284):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:18274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18274)
+**Реализация в заголовке:** [bson-vector.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-427) · [LMX adapter: document.lm2:18274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18274)
 
 Источник: [bson-vector.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-427) · [LMX adapter: document.lm2:18274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18274)
 
@@ -10388,10 +10388,10 @@ static BSON_INLINE bson_vector_float32_const_view_t bson_vector_float32_view_as_
 **Форма вызова [`bson_vector_float32_view_as_const`](../document.lm2#L18065):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
+document.bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-117) · [Адаптер LMX: document.lm2:18060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18060)
+**Реализация в заголовке:** [bson-vector.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-117) · [LMX adapter: document.lm2:18060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18060)
 
 Источник: [bson-vector.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-117) · [LMX adapter: document.lm2:18060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18060)
 
@@ -10419,7 +10419,7 @@ BSON_EXPORT ( bool ) bson_vector_float32_view_from_iter ( bson_vector_float32_vi
 **Форма вызова [`bson_vector_float32_view_from_iter`](../document.lm2#L20246):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-231)
@@ -10451,7 +10451,7 @@ BSON_EXPORT ( bool ) bson_vector_float32_view_init ( bson_vector_float32_view_t 
 **Форма вызова [`bson_vector_float32_view_init`](../document.lm2#L20260):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 **Реализация C:** [bson-vector.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-121)
@@ -10481,10 +10481,10 @@ static BSON_INLINE size_t bson_vector_float32_view_length ( bson_vector_float32_
 **Форма вызова [`bson_vector_float32_view_length`](../document.lm2#L18074):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:18069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18069)
+**Реализация в заголовке:** [bson-vector.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-328) · [LMX adapter: document.lm2:18069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18069)
 
 Источник: [bson-vector.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-328) · [LMX adapter: document.lm2:18069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18069)
 
@@ -10514,10 +10514,10 @@ static BSON_INLINE bool bson_vector_float32_view_read ( bson_vector_float32_view
 **Форма вызова [`bson_vector_float32_view_read`](../document.lm2#L18314):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18304)
+**Реализация в заголовке:** [bson-vector.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-454) · [LMX adapter: document.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18304)
 
 Источник: [bson-vector.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-454) · [LMX adapter: document.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18304)
 
@@ -10547,10 +10547,10 @@ static BSON_INLINE bool bson_vector_float32_view_write ( bson_vector_float32_vie
 **Форма вызова [`bson_vector_float32_view_write`](../document.lm2#L18299):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:18289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18289)
+**Реализация в заголовке:** [bson-vector.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-464) · [LMX adapter: document.lm2:18289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18289)
 
 Источник: [bson-vector.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-464) · [LMX adapter: document.lm2:18289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18289)
 
@@ -10577,10 +10577,10 @@ static BSON_INLINE uint32_t bson_vector_int8_binary_data_length ( size_t element
 **Форма вызова [`bson_vector_int8_binary_data_length`](../document.lm2#L21647):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
+document.bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
+**Реализация в заголовке:** [bson-vector.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-283) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
 Источник: [bson-vector.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-283) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
@@ -10608,7 +10608,7 @@ BSON_EXPORT ( bool ) bson_vector_int8_const_view_from_iter ( bson_vector_int8_co
 **Форма вызова [`bson_vector_int8_const_view_from_iter`](../document.lm2#L20288):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-215)
@@ -10640,7 +10640,7 @@ BSON_EXPORT ( bool ) bson_vector_int8_const_view_init ( bson_vector_int8_const_v
 **Форма вызова [`bson_vector_int8_const_view_init`](../document.lm2#L20275):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 <a id="worked-capi_3d8c9848db716794"></a>
@@ -10650,7 +10650,7 @@ document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out inp
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
 if: flag
     matches += 1
 ```
@@ -10684,10 +10684,10 @@ static BSON_INLINE size_t bson_vector_int8_const_view_length ( bson_vector_int8_
 **Форма вызова [`bson_vector_int8_const_view_length`](../document.lm2#L18093):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:18088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18088)
+**Реализация в заголовке:** [bson-vector.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-310) · [LMX adapter: document.lm2:18088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18088)
 
 Источник: [bson-vector.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-310) · [LMX adapter: document.lm2:18088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18088)
 
@@ -10714,10 +10714,10 @@ static BSON_INLINE const int8_t * bson_vector_int8_const_view_pointer ( bson_vec
 **Форма вызова [`bson_vector_int8_const_view_pointer`](../document.lm2#L18084):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
+document.bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:18079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18079)
+**Реализация в заголовке:** [bson-vector.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-266) · [LMX adapter: document.lm2:18079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18079)
 
 Источник: [bson-vector.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-266) · [LMX adapter: document.lm2:18079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18079)
 
@@ -10747,10 +10747,10 @@ static BSON_INLINE bool bson_vector_int8_const_view_read ( bson_vector_int8_cons
 **Форма вызова [`bson_vector_int8_const_view_read`](../document.lm2#L18329):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:18319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18319)
+**Реализация в заголовке:** [bson-vector.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-380) · [LMX adapter: document.lm2:18319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18319)
 
 Источник: [bson-vector.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-380) · [LMX adapter: document.lm2:18319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18319)
 
@@ -10777,10 +10777,10 @@ static BSON_INLINE bson_vector_int8_const_view_t bson_vector_int8_view_as_const 
 **Форма вызова [`bson_vector_int8_view_as_const`](../document.lm2#L18103):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
+document.bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-109) · [Адаптер LMX: document.lm2:18098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18098)
+**Реализация в заголовке:** [bson-vector.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-109) · [LMX adapter: document.lm2:18098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18098)
 
 Источник: [bson-vector.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-109) · [LMX adapter: document.lm2:18098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18098)
 
@@ -10808,7 +10808,7 @@ BSON_EXPORT ( bool ) bson_vector_int8_view_from_iter ( bson_vector_int8_view_t *
 **Форма вызова [`bson_vector_int8_view_from_iter`](../document.lm2#L20301):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-200)
@@ -10840,7 +10840,7 @@ BSON_EXPORT ( bool ) bson_vector_int8_view_init ( bson_vector_int8_view_t * view
 **Форма вызова [`bson_vector_int8_view_init`](../document.lm2#L20315):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 **Реализация C:** [bson-vector.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-83)
@@ -10870,7 +10870,7 @@ static BSON_INLINE size_t bson_vector_int8_view_length ( bson_vector_int8_view_t
 **Форма вызова [`bson_vector_int8_view_length`](../document.lm2#L18121):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
 ```
 
 <a id="worked-capi_bb82b5c5ae26e2db"></a>
@@ -10879,13 +10879,13 @@ document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
 Сравним результат `bson_vector_int8_view_length` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+measured :size_t document.bson\mongo_c_driver\bson_vector_int8_view_length(view)
 atLeast16 :int (measured >= 16)
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [bson-vector.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:18116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18116)
+**Реализация в заголовке:** [bson-vector.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-316) · [LMX adapter: document.lm2:18116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18116)
 
 Источник: [bson-vector.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-316) · [LMX adapter: document.lm2:18116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18116)
 
@@ -10912,10 +10912,10 @@ static BSON_INLINE int8_t * bson_vector_int8_view_pointer ( bson_vector_int8_vie
 **Форма вызова [`bson_vector_int8_view_pointer`](../document.lm2#L18112):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
+document.bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:18107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18107)
+**Реализация в заголовке:** [bson-vector.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-274) · [LMX adapter: document.lm2:18107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18107)
 
 Источник: [bson-vector.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-274) · [LMX adapter: document.lm2:18107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18107)
 
@@ -10945,7 +10945,7 @@ static BSON_INLINE bool bson_vector_int8_view_read ( bson_vector_int8_view_t vie
 **Форма вызова [`bson_vector_int8_view_read`](../document.lm2#L18360):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
 ```
 
 <a id="worked-capi_90d39ee2f8f07c6e"></a>
@@ -10955,14 +10955,14 @@ document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_
 
 ```lm2
 matches :int 0
-flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [bson-vector.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:18349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18349)
+**Реализация в заголовке:** [bson-vector.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-397) · [LMX adapter: document.lm2:18349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18349)
 
 Источник: [bson-vector.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-397) · [LMX adapter: document.lm2:18349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18349)
 
@@ -10992,10 +10992,10 @@ static BSON_INLINE bool bson_vector_int8_view_write ( bson_vector_int8_view_t vi
 **Форма вызова [`bson_vector_int8_view_write`](../document.lm2#L18344):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:18334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18334)
+**Реализация в заголовке:** [bson-vector.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-407) · [LMX adapter: document.lm2:18334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18334)
 
 Источник: [bson-vector.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-407) · [LMX adapter: document.lm2:18334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18334)
 
@@ -11022,10 +11022,10 @@ static BSON_INLINE uint32_t bson_vector_packed_bit_binary_data_length ( size_t e
 **Форма вызова [`bson_vector_packed_bit_binary_data_length`](../document.lm2#L21652):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
+document.bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
+**Реализация в заголовке:** [bson-vector.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-299) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
 Источник: [bson-vector.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-299) · [LMX adapter: document.lm2:21637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
 
@@ -11053,7 +11053,7 @@ BSON_EXPORT ( bool ) bson_vector_packed_bit_const_view_from_iter ( bson_vector_p
 **Форма вызова [`bson_vector_packed_bit_const_view_from_iter`](../document.lm2#L20343):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-278)
@@ -11085,7 +11085,7 @@ BSON_EXPORT ( bool ) bson_vector_packed_bit_const_view_init ( bson_vector_packed
 **Форма вызова [`bson_vector_packed_bit_const_view_init`](../document.lm2#L20330):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 **Реализация C:** [bson-vector.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-179)
@@ -11115,10 +11115,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_const_view_length ( bson_vector
 **Форма вызова [`bson_vector_packed_bit_const_view_length`](../document.lm2#L18131):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-367) · [Адаптер LMX: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
+**Реализация в заголовке:** [bson-vector.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-367) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
 Источник: [bson-vector.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-367) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
@@ -11145,10 +11145,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_const_view_length_bytes ( bson_
 **Форма вызова [`bson_vector_packed_bit_const_view_length_bytes`](../document.lm2#L18136):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
+**Реализация в заголовке:** [bson-vector.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-334) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
 Источник: [bson-vector.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-334) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
@@ -11175,10 +11175,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_const_view_padding ( bson_vecto
 **Форма вызова [`bson_vector_packed_bit_const_view_padding`](../document.lm2#L18141):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-353) · [Адаптер LMX: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
+**Реализация в заголовке:** [bson-vector.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-353) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
 Источник: [bson-vector.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-353) · [LMX adapter: document.lm2:18126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
 
@@ -11208,10 +11208,10 @@ static BSON_INLINE bool bson_vector_packed_bit_const_view_read_packed ( bson_vec
 **Форма вызова [`bson_vector_packed_bit_const_view_read_packed`](../document.lm2#L18390):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-491) · [Адаптер LMX: document.lm2:18380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18380)
+**Реализация в заголовке:** [bson-vector.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-491) · [LMX adapter: document.lm2:18380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18380)
 
 Источник: [bson-vector.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-491) · [LMX adapter: document.lm2:18380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18380)
 
@@ -11241,10 +11241,10 @@ static BSON_INLINE bool bson_vector_packed_bit_const_view_unpack_bool ( bson_vec
 **Форма вызова [`bson_vector_packed_bit_const_view_unpack_bool`](../document.lm2#L18375):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-545) · [Адаптер LMX: document.lm2:18365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18365)
+**Реализация в заголовке:** [bson-vector.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-545) · [LMX adapter: document.lm2:18365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18365)
 
 Источник: [bson-vector.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-545) · [LMX adapter: document.lm2:18365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18365)
 
@@ -11271,10 +11271,10 @@ static BSON_INLINE bson_vector_packed_bit_const_view_t bson_vector_packed_bit_vi
 **Форма вызова [`bson_vector_packed_bit_view_as_const`](../document.lm2#L18151):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18146)
+**Реализация в заголовке:** [bson-vector.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-125) · [LMX adapter: document.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18146)
 
 Источник: [bson-vector.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-125) · [LMX adapter: document.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18146)
 
@@ -11302,7 +11302,7 @@ BSON_EXPORT ( bool ) bson_vector_packed_bit_view_from_iter ( bson_vector_packed_
 **Форма вызова [`bson_vector_packed_bit_view_from_iter`](../document.lm2#L20356):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
 ```
 
 **Реализация C:** [bson-vector.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-263)
@@ -11334,7 +11334,7 @@ BSON_EXPORT ( bool ) bson_vector_packed_bit_view_init ( bson_vector_packed_bit_v
 **Форма вызова [`bson_vector_packed_bit_view_init`](../document.lm2#L20370):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
 ```
 
 **Реализация C:** [bson-vector.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-159)
@@ -11364,10 +11364,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_view_length ( bson_vector_packe
 **Форма вызова [`bson_vector_packed_bit_view_length`](../document.lm2#L18160):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-373) · [Адаптер LMX: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
+**Реализация в заголовке:** [bson-vector.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-373) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
 Источник: [bson-vector.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-373) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
@@ -11394,10 +11394,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_view_length_bytes ( bson_vector
 **Форма вызова [`bson_vector_packed_bit_view_length_bytes`](../document.lm2#L18165):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-340) · [Адаптер LMX: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
+**Реализация в заголовке:** [bson-vector.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-340) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
 Источник: [bson-vector.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-340) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
@@ -11427,10 +11427,10 @@ static BSON_INLINE bool bson_vector_packed_bit_view_pack_bool ( bson_vector_pack
 **Форма вызова [`bson_vector_packed_bit_view_pack_bool`](../document.lm2#L18420):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-577) · [Адаптер LMX: document.lm2:18410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18410)
+**Реализация в заголовке:** [bson-vector.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-577) · [LMX adapter: document.lm2:18410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18410)
 
 Источник: [bson-vector.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-577) · [LMX adapter: document.lm2:18410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18410)
 
@@ -11457,10 +11457,10 @@ static BSON_INLINE size_t bson_vector_packed_bit_view_padding ( bson_vector_pack
 **Форма вызова [`bson_vector_packed_bit_view_padding`](../document.lm2#L18170):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-361) · [Адаптер LMX: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
+**Реализация в заголовке:** [bson-vector.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-361) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
 Источник: [bson-vector.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-361) · [LMX adapter: document.lm2:18155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
 
@@ -11490,10 +11490,10 @@ static BSON_INLINE bool bson_vector_packed_bit_view_read_packed ( bson_vector_pa
 **Форма вызова [`bson_vector_packed_bit_view_read_packed`](../document.lm2#L18450):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-508) · [Адаптер LMX: document.lm2:18440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18440)
+**Реализация в заголовке:** [bson-vector.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-508) · [LMX adapter: document.lm2:18440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18440)
 
 Источник: [bson-vector.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-508) · [LMX adapter: document.lm2:18440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18440)
 
@@ -11523,10 +11523,10 @@ static BSON_INLINE bool bson_vector_packed_bit_view_unpack_bool ( bson_vector_pa
 **Форма вызова [`bson_vector_packed_bit_view_unpack_bool`](../document.lm2#L18405):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-567) · [Адаптер LMX: document.lm2:18395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18395)
+**Реализация в заголовке:** [bson-vector.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-567) · [LMX adapter: document.lm2:18395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18395)
 
 Источник: [bson-vector.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-567) · [LMX adapter: document.lm2:18395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18395)
 
@@ -11556,10 +11556,10 @@ static BSON_INLINE bool bson_vector_packed_bit_view_write_packed ( bson_vector_p
 **Форма вызова [`bson_vector_packed_bit_view_write_packed`](../document.lm2#L18435):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
+document.bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-518) · [Адаптер LMX: document.lm2:18425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18425)
+**Реализация в заголовке:** [bson-vector.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-518) · [LMX adapter: document.lm2:18425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18425)
 
 Источник: [bson-vector.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-518) · [LMX adapter: document.lm2:18425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18425)
 
@@ -11588,10 +11588,10 @@ static BSON_INLINE size_t bson_vector_padding_from_header_byte_1 ( uint8_t byte_
 **Форма вызова [`bson_vector_padding_from_header_byte_1`](../document.lm2#L21724):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
+document.bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
 ```
 
-**Реализация в заголовке:** [bson-vector.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-347) · [Адаптер LMX: document.lm2:21718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718)
+**Реализация в заголовке:** [bson-vector.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-347) · [LMX adapter: document.lm2:21718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718)
 
 Источник: [bson-vector.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-345) · [LMX adapter: document.lm2:21718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718) · [bson-vector.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-347) · [LMX adapter: document.lm2:21718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718) · [bson-vector.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-345) · [LMX adapter: document.lm2:21718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718)
 
@@ -11621,7 +11621,7 @@ BSON_EXPORT ( int ) bson_vsnprintf ( char * str , size_t size , const char * for
 **Форма вызова [`bson_vsnprintf`](../document.lm2#L20411):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
+document.bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
 ```
 
 **Реализация C:** [bson-string.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-321)
@@ -11652,7 +11652,7 @@ BSON_EXPORT ( bool ) bson_writer_begin ( bson_writer_t * writer , bson_t * * bso
 **Форма вызова [`bson_writer_begin`](../document.lm2#L20382):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
+document.bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
 ```
 
 **Реализация C:** [bson-writer.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-160)
@@ -11680,7 +11680,7 @@ BSON_EXPORT ( void ) bson_writer_destroy ( bson_writer_t * writer )
 **Форма вызова [`bson_writer_destroy`](../document.lm2#L21252):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_destroy(input_writer)
+document.bson\mongo_c_driver\bson_writer_destroy(input_writer)
 ```
 
 **Реализация C:** [bson-writer.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-101)
@@ -11708,7 +11708,7 @@ BSON_EXPORT ( void ) bson_writer_end ( bson_writer_t * writer )
 **Форма вызова [`bson_writer_end`](../document.lm2#L21257):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_end(input_writer)
+document.bson\mongo_c_driver\bson_writer_end(input_writer)
 ```
 
 **Реализация C:** [bson-writer.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-231)
@@ -11738,7 +11738,7 @@ BSON_EXPORT ( size_t ) bson_writer_get_length ( bson_writer_t * writer )
 **Форма вызова [`bson_writer_get_length`](../document.lm2#L21244):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
+document.bson\mongo_c_driver\bson_writer_get_length(input_writer)
 ```
 
 **Реализация C:** [bson-writer.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-130)
@@ -11772,7 +11772,7 @@ BSON_EXPORT ( bson_writer_t * ) bson_writer_new ( uint8_t * * buf , size_t * buf
 **Форма вызова [`bson_writer_new`](../document.lm2#L20860):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
+document.bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
 ```
 
 **Реализация C:** [bson-writer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-62)
@@ -11800,7 +11800,7 @@ BSON_EXPORT ( void ) bson_writer_rollback ( bson_writer_t * writer )
 **Форма вызова [`bson_writer_rollback`](../document.lm2#L21262):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_writer_rollback(input_writer)
+document.bson\mongo_c_driver\bson_writer_rollback(input_writer)
 ```
 
 **Реализация C:** [bson-writer.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-262)
@@ -11829,7 +11829,7 @@ BSON_EXPORT ( void ) bson_zero_free ( void * mem , size_t size )
 **Форма вызова [`bson_zero_free`](../document.lm2#L18738):**
 
 ```lm2
-document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
+document.bson\mongo_c_driver\bson_zero_free(input_mem input_size)
 ```
 
 **Реализация C:** [memory.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-442)
@@ -11859,7 +11859,7 @@ void gcp_access_token_destroy ( gcp_service_account_token * token )
 **Форма вызова [`gcp_access_token_destroy`](../db.lm2#L10579):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
+db.document\mongo_c_driver\gcp_access_token_destroy(input_token)
 ```
 
 **Реализация C:** [service-gcp.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-107)
@@ -11895,7 +11895,7 @@ bool gcp_access_token_from_gcp_server ( gcp_service_account_token * out , const 
 **Форма вызова [`gcp_access_token_from_gcp_server`](../db.lm2#L2252):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
+db.document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
 ```
 
 <details>
@@ -11938,7 +11938,7 @@ bool gcp_access_token_try_parse_from_json ( gcp_service_account_token * out , co
 **Форма вызова [`gcp_access_token_try_parse_from_json`](../db.lm2#L2270):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
+db.document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
 ```
 
 <details>
@@ -11981,7 +11981,7 @@ bool gcp_identity_token_from_gcp_server ( gcp_service_account_token * out , cons
 **Форма вызова [`gcp_identity_token_from_gcp_server`](../db.lm2#L2288):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
+db.document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
 ```
 
 <details>
@@ -12018,7 +12018,7 @@ void gcp_request_destroy ( gcp_request * req )
 **Форма вызова [`gcp_request_destroy`](../db.lm2#L10569):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_request_destroy(input_req)
+db.document\mongo_c_driver\gcp_request_destroy(input_req)
 ```
 
 **Реализация C:** [service-gcp.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-92)
@@ -12055,7 +12055,7 @@ bool gcp_request_init ( gcp_request * req , const char * metadata_path , const c
 **Форма вызова [`gcp_request_init`](../db.lm2#L2232):**
 
 ```lm2
-db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
+db.document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
 ```
 
 <details>
@@ -12092,7 +12092,7 @@ void mcd_azure_access_token_destroy ( mcd_azure_access_token * token )
 **Форма вызова [`mcd_azure_access_token_destroy`](../db.lm2#L10611):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
+db.document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
 ```
 
 **Реализация C:** [mcd-azure.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-179)
@@ -12131,7 +12131,7 @@ bool mcd_azure_access_token_from_imds ( mcd_azure_access_token * const out , con
 **Форма вызова [`mcd_azure_access_token_from_imds`](../db.lm2#L1466):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
+db.document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
 ```
 
 <details>
@@ -12174,7 +12174,7 @@ bool mcd_azure_access_token_try_init_from_json_str ( mcd_azure_access_token * ou
 **Форма вызова [`mcd_azure_access_token_try_init_from_json_str`](../db.lm2#L2306):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
+db.document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
 ```
 
 <details>
@@ -12212,7 +12212,7 @@ void mcd_azure_imds_request_destroy ( mcd_azure_imds_request * req )
 **Форма вызова [`mcd_azure_imds_request_destroy`](../db.lm2#L10622):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
+db.document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 ```
 
 **Реализация C:** [mcd-azure.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-92)
@@ -12250,7 +12250,7 @@ bool mcd_azure_imds_request_init ( mcd_azure_imds_request * req , const char * t
 **Форма вызова [`mcd_azure_imds_request_init`](../db.lm2#L2327):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
+db.document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
 ```
 
 <details>
@@ -12291,7 +12291,7 @@ int32_t mcd_nsinfo_append ( mcd_nsinfo_t * self , const char * ns , bson_error_t
 **Форма вызова [`mcd_nsinfo_append`](../db.lm2#L2346):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
+db.document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 ```
 
 **Реализация C:** [mcd-nsinfo.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-67)
@@ -12323,7 +12323,7 @@ const mongoc_buffer_t * mcd_nsinfo_as_document_sequence ( const mcd_nsinfo_t * s
 **Форма вызова [`mcd_nsinfo_as_document_sequence`](../db.lm2#L8506):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
+db.document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
 ```
 
 **Реализация C:** [mcd-nsinfo.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-136)
@@ -12351,7 +12351,7 @@ void mcd_nsinfo_destroy ( mcd_nsinfo_t * self )
 **Форма вызова [`mcd_nsinfo_destroy`](../db.lm2#L10632):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
+db.document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
 ```
 
 **Реализация C:** [mcd-nsinfo.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-47)
@@ -12384,7 +12384,7 @@ int32_t mcd_nsinfo_find ( const mcd_nsinfo_t * self , const char * ns )
 **Форма вызова [`mcd_nsinfo_find`](../db.lm2#L1566):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
+db.document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 ```
 
 **Реализация C:** [mcd-nsinfo.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-103)
@@ -12416,7 +12416,7 @@ uint32_t mcd_nsinfo_get_bson_size ( const char * ns )
 **Форма вызова [`mcd_nsinfo_get_bson_size`](../db.lm2#L1198):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
+db.document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
 ```
 
 **Реализация C:** [mcd-nsinfo.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-123)
@@ -12444,7 +12444,7 @@ mcd_nsinfo_t * mcd_nsinfo_new ( void )
 **Форма вызова [`mcd_nsinfo_new`](../db.lm2#L8138):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_nsinfo_new()
+db.document\mongo_c_driver\mcd_nsinfo_new()
 ```
 
 **Реализация C:** [mcd-nsinfo.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-39)
@@ -12476,7 +12476,7 @@ int32_t mcd_rpc_header_get_message_length ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_header_get_message_length`](../db.lm2#L8623):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
 ```
 
 <a id="worked-capi_9d335bcc48452874"></a>
@@ -12485,7 +12485,7 @@ db\document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
 Сравним результат `mcd_rpc_header_get_message_length` с порогом 16, включая саму границу.
 
 ```lm2
-measured :int32_t db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
+measured :int32_t db.document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -12520,7 +12520,7 @@ int32_t mcd_rpc_header_get_op_code ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_header_get_op_code`](../db.lm2#L8629):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
 ```
 
 <details>
@@ -12559,7 +12559,7 @@ int32_t mcd_rpc_header_get_request_id ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_header_get_request_id`](../db.lm2#L8635):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
 ```
 
 **Реализация C:** [mcd-rpc.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1661)
@@ -12591,7 +12591,7 @@ int32_t mcd_rpc_header_get_response_to ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_header_get_response_to`](../db.lm2#L8641):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
 ```
 
 **Реализация C:** [mcd-rpc.c:1668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1668)
@@ -12624,7 +12624,7 @@ int32_t mcd_rpc_header_set_message_length ( mcd_rpc_message * rpc , int32_t mess
 **Форма вызова [`mcd_rpc_header_set_message_length`](../db.lm2#L2559):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
+db.document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
 ```
 
 <details>
@@ -12664,7 +12664,7 @@ int32_t mcd_rpc_header_set_op_code ( mcd_rpc_message * rpc , int32_t op_code )
 **Форма вызова [`mcd_rpc_header_set_op_code`](../db.lm2#L2614):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
+db.document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 ```
 
 <details>
@@ -12706,7 +12706,7 @@ int32_t mcd_rpc_header_set_request_id ( mcd_rpc_message * rpc , int32_t request_
 **Форма вызова [`mcd_rpc_header_set_request_id`](../db.lm2#L2639):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
+db.document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
 ```
 
 <details>
@@ -12746,7 +12746,7 @@ int32_t mcd_rpc_header_set_response_to ( mcd_rpc_message * rpc , int32_t respons
 **Форма вызова [`mcd_rpc_header_set_response_to`](../db.lm2#L2663):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
+db.document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
 ```
 
 <details>
@@ -12783,7 +12783,7 @@ void mcd_rpc_message_destroy ( mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_message_destroy`](../db.lm2#L10642):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
 ```
 
 **Реализация C:** [mcd-rpc.c:1625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1625)
@@ -12817,7 +12817,7 @@ mcd_rpc_message * mcd_rpc_message_from_data ( const void * data , size_t length 
 **Форма вызова [`mcd_rpc_message_from_data`](../db.lm2#L1430):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
+db.document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
 ```
 
 <details>
@@ -12863,7 +12863,7 @@ bool mcd_rpc_message_from_data_in_place ( mcd_rpc_message * rpc , const void * d
 **Форма вызова [`mcd_rpc_message_from_data_in_place`](../db.lm2#L2513):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
+db.document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
 ```
 
 <details>
@@ -12900,7 +12900,7 @@ mcd_rpc_message * mcd_rpc_message_new ( void )
 **Форма вызова [`mcd_rpc_message_new`](../db.lm2#L8148):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_new()
+db.document\mongo_c_driver\mcd_rpc_message_new()
 ```
 
 **Реализация C:** [mcd-rpc.c:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1544)
@@ -12930,7 +12930,7 @@ void mcd_rpc_message_reset ( mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_message_reset`](../db.lm2#L10648):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
 ```
 
 **Реализация C:** [mcd-rpc.c:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1637)
@@ -12961,7 +12961,7 @@ void mcd_rpc_message_set_length ( mcd_rpc_message * rpc , int32_t value )
 **Форма вызова [`mcd_rpc_message_set_length`](../db.lm2#L2699):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
+db.document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
 ```
 
 **Реализация C:** [mcd-rpc.c:1647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1647)
@@ -12994,7 +12994,7 @@ void * mcd_rpc_message_to_iovecs ( mcd_rpc_message * rpc , size_t * count )
 **Форма вызова [`mcd_rpc_message_to_iovecs`](../db.lm2#L2733):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
+db.document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
 ```
 
 <details>
@@ -13039,7 +13039,7 @@ const void * mcd_rpc_op_compressed_get_compressed_message ( const mcd_rpc_messag
 **Форма вызова [`mcd_rpc_op_compressed_get_compressed_message`](../db.lm2#L8571):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
 ```
 
 <details>
@@ -13078,7 +13078,7 @@ size_t mcd_rpc_op_compressed_get_compressed_message_length ( const mcd_rpc_messa
 **Форма вызова [`mcd_rpc_op_compressed_get_compressed_message_length`](../db.lm2#L8745):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
 ```
 
 <details>
@@ -13117,7 +13117,7 @@ uint8_t mcd_rpc_op_compressed_get_compressor_id ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_compressed_get_compressor_id`](../db.lm2#L8783):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
 ```
 
 <details>
@@ -13156,7 +13156,7 @@ int32_t mcd_rpc_op_compressed_get_original_opcode ( const mcd_rpc_message * rpc 
 **Форма вызова [`mcd_rpc_op_compressed_get_original_opcode`](../db.lm2#L8647):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
 ```
 
 <details>
@@ -13197,7 +13197,7 @@ int32_t mcd_rpc_op_compressed_get_uncompressed_size ( const mcd_rpc_message * rp
 **Форма вызова [`mcd_rpc_op_compressed_get_uncompressed_size`](../db.lm2#L8653):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
 ```
 
 <details>
@@ -13238,7 +13238,7 @@ int32_t mcd_rpc_op_compressed_set_compressed_message ( mcd_rpc_message * rpc , c
 **Форма вызова [`mcd_rpc_op_compressed_set_compressed_message`](../db.lm2#L2474):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
 ```
 
 <details>
@@ -13278,7 +13278,7 @@ int32_t mcd_rpc_op_compressed_set_compressor_id ( mcd_rpc_message * rpc , uint8_
 **Форма вызова [`mcd_rpc_op_compressed_set_compressor_id`](../db.lm2#L2860):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
 ```
 
 <details>
@@ -13318,7 +13318,7 @@ int32_t mcd_rpc_op_compressed_set_original_opcode ( mcd_rpc_message * rpc , int3
 **Форма вызова [`mcd_rpc_op_compressed_set_original_opcode`](../db.lm2#L2627):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
 ```
 
 <details>
@@ -13358,7 +13358,7 @@ int32_t mcd_rpc_op_compressed_set_uncompressed_size ( mcd_rpc_message * rpc , in
 **Форма вызова [`mcd_rpc_op_compressed_set_uncompressed_size`](../db.lm2#L2687):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
+db.document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
 ```
 
 <details>
@@ -13397,7 +13397,7 @@ int32_t mcd_rpc_op_delete_get_flags ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_delete_get_flags`](../db.lm2#L8659):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
 ```
 
 <details>
@@ -13436,7 +13436,7 @@ const char * mcd_rpc_op_delete_get_full_collection_name ( const mcd_rpc_message 
 **Форма вызова [`mcd_rpc_op_delete_get_full_collection_name`](../db.lm2#L8517):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
 ```
 
 <details>
@@ -13475,7 +13475,7 @@ const void * mcd_rpc_op_delete_get_selector ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_delete_get_selector`](../db.lm2#L8577):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 ```
 
 <details>
@@ -13515,7 +13515,7 @@ int32_t mcd_rpc_op_delete_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 **Форма вызова [`mcd_rpc_op_delete_set_flags`](../db.lm2#L2526):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
+db.document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 ```
 
 <details>
@@ -13555,7 +13555,7 @@ int32_t mcd_rpc_op_delete_set_full_collection_name ( mcd_rpc_message * rpc , con
 **Форма вызова [`mcd_rpc_op_delete_set_full_collection_name`](../db.lm2#L2359):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
+db.document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
 ```
 
 <details>
@@ -13595,7 +13595,7 @@ int32_t mcd_rpc_op_delete_set_selector ( mcd_rpc_message * rpc , const void * se
 **Форма вызова [`mcd_rpc_op_delete_set_selector`](../db.lm2#L2440):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
+db.document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
 ```
 
 <details>
@@ -13634,7 +13634,7 @@ int64_t mcd_rpc_op_get_more_get_cursor_id ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_get_more_get_cursor_id`](../db.lm2#L8729):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
 ```
 
 <details>
@@ -13673,7 +13673,7 @@ const char * mcd_rpc_op_get_more_get_full_collection_name ( const mcd_rpc_messag
 **Форма вызова [`mcd_rpc_op_get_more_get_full_collection_name`](../db.lm2#L8523):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
 ```
 
 <details>
@@ -13712,7 +13712,7 @@ int32_t mcd_rpc_op_get_more_get_number_to_return ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_get_more_get_number_to_return`](../db.lm2#L8665):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 ```
 
 <details>
@@ -13752,7 +13752,7 @@ int32_t mcd_rpc_op_get_more_set_cursor_id ( mcd_rpc_message * rpc , int64_t curs
 **Форма вызова [`mcd_rpc_op_get_more_set_cursor_id`](../db.lm2#L2712):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
 ```
 
 <details>
@@ -13792,7 +13792,7 @@ int32_t mcd_rpc_op_get_more_set_full_collection_name ( mcd_rpc_message * rpc , c
 **Форма вызова [`mcd_rpc_op_get_more_set_full_collection_name`](../db.lm2#L2366):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
 ```
 
 <details>
@@ -13832,7 +13832,7 @@ int32_t mcd_rpc_op_get_more_set_number_to_return ( mcd_rpc_message * rpc , int32
 **Форма вызова [`mcd_rpc_op_get_more_set_number_to_return`](../db.lm2#L2583):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
+db.document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
 ```
 
 <details>
@@ -13871,7 +13871,7 @@ const void * mcd_rpc_op_insert_get_documents ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_insert_get_documents`](../db.lm2#L8583):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
 ```
 
 <details>
@@ -13910,7 +13910,7 @@ size_t mcd_rpc_op_insert_get_documents_len ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_insert_get_documents_len`](../db.lm2#L8751):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
 ```
 
 <details>
@@ -13951,7 +13951,7 @@ int32_t mcd_rpc_op_insert_get_flags ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_insert_get_flags`](../db.lm2#L8671):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
 ```
 
 <details>
@@ -13990,7 +13990,7 @@ const char * mcd_rpc_op_insert_get_full_collection_name ( const mcd_rpc_message 
 **Форма вызова [`mcd_rpc_op_insert_get_full_collection_name`](../db.lm2#L8529):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 ```
 
 <details>
@@ -14031,7 +14031,7 @@ int32_t mcd_rpc_op_insert_set_documents ( mcd_rpc_message * rpc , const void * d
 **Форма вызова [`mcd_rpc_op_insert_set_documents`](../db.lm2#L2488):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
+db.document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
 ```
 
 <details>
@@ -14073,7 +14073,7 @@ int32_t mcd_rpc_op_insert_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 **Форма вызова [`mcd_rpc_op_insert_set_flags`](../db.lm2#L2533):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
+db.document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 ```
 
 <details>
@@ -14113,7 +14113,7 @@ int32_t mcd_rpc_op_insert_set_full_collection_name ( mcd_rpc_message * rpc , con
 **Форма вызова [`mcd_rpc_op_insert_set_full_collection_name`](../db.lm2#L2373):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
+db.document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
 ```
 
 <details>
@@ -14152,7 +14152,7 @@ const int64_t * mcd_rpc_op_kill_cursors_get_cursor_ids ( const mcd_rpc_message *
 **Форма вызова [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../db.lm2#L8551):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
 ```
 
 <details>
@@ -14193,7 +14193,7 @@ int32_t mcd_rpc_op_kill_cursors_get_number_of_cursor_ids ( const mcd_rpc_message
 **Форма вызова [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../db.lm2#L8677):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
 ```
 
 <a id="worked-capi_bdcaaefc777d41ad"></a>
@@ -14202,7 +14202,7 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(inpu
 Сравним результат `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` с порогом 16, включая саму границу.
 
 ```lm2
-measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14246,7 +14246,7 @@ int32_t mcd_rpc_op_kill_cursors_set_cursor_ids ( mcd_rpc_message * rpc , const i
 **Форма вызова [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../db.lm2#L2403):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
+db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
 ```
 
 <details>
@@ -14285,7 +14285,7 @@ const uint32_t * mcd_rpc_op_msg_get_checksum ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_msg_get_checksum`](../db.lm2#L8561):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
 ```
 
 <details>
@@ -14326,7 +14326,7 @@ uint32_t mcd_rpc_op_msg_get_flag_bits ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_msg_get_flag_bits`](../db.lm2#L8773):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
 ```
 
 <details>
@@ -14365,7 +14365,7 @@ size_t mcd_rpc_op_msg_get_sections_count ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_msg_get_sections_count`](../db.lm2#L8757):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
 ```
 
 <a id="worked-capi_45ffb66debdd6411"></a>
@@ -14374,7 +14374,7 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
 Сравним результат `mcd_rpc_op_msg_get_sections_count` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
+measured :size_t db.document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14417,7 +14417,7 @@ const void * mcd_rpc_op_msg_section_get_body ( const mcd_rpc_message * rpc , siz
 **Форма вызова [`mcd_rpc_op_msg_section_get_body`](../db.lm2#L1591):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
 ```
 
 <details>
@@ -14459,7 +14459,7 @@ const void * mcd_rpc_op_msg_section_get_document_sequence ( const mcd_rpc_messag
 **Форма вызова [`mcd_rpc_op_msg_section_get_document_sequence`](../db.lm2#L1599):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
 ```
 
 <details>
@@ -14501,7 +14501,7 @@ size_t mcd_rpc_op_msg_section_get_document_sequence_length ( const mcd_rpc_messa
 **Форма вызова [`mcd_rpc_op_msg_section_get_document_sequence_length`](../db.lm2#L1623):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
 ```
 
 <details>
@@ -14545,7 +14545,7 @@ const char * mcd_rpc_op_msg_section_get_identifier ( const mcd_rpc_message * rpc
 **Форма вызова [`mcd_rpc_op_msg_section_get_identifier`](../db.lm2#L1579):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
 ```
 
 <details>
@@ -14587,7 +14587,7 @@ uint8_t mcd_rpc_op_msg_section_get_kind ( const mcd_rpc_message * rpc , size_t i
 **Форма вызова [`mcd_rpc_op_msg_section_get_kind`](../db.lm2#L1635):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
 ```
 
 <details>
@@ -14628,7 +14628,7 @@ int32_t mcd_rpc_op_msg_section_get_length ( const mcd_rpc_message * rpc , size_t
 **Форма вызова [`mcd_rpc_op_msg_section_get_length`](../db.lm2#L1611):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
 ```
 
 <details>
@@ -14673,7 +14673,7 @@ int32_t mcd_rpc_op_msg_section_set_body ( mcd_rpc_message * rpc , size_t index ,
 **Форма вызова [`mcd_rpc_op_msg_section_set_body`](../db.lm2#L2775):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
 ```
 
 <details>
@@ -14719,7 +14719,7 @@ int32_t mcd_rpc_op_msg_section_set_document_sequence ( mcd_rpc_message * rpc , s
 **Форма вызова [`mcd_rpc_op_msg_section_set_document_sequence`](../db.lm2#L2792):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
 ```
 
 <details>
@@ -14764,7 +14764,7 @@ int32_t mcd_rpc_op_msg_section_set_identifier ( mcd_rpc_message * rpc , size_t i
 **Форма вызова [`mcd_rpc_op_msg_section_set_identifier`](../db.lm2#L2760):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
 ```
 
 <details>
@@ -14807,7 +14807,7 @@ int32_t mcd_rpc_op_msg_section_set_kind ( mcd_rpc_message * rpc , size_t index ,
 **Форма вызова [`mcd_rpc_op_msg_section_set_kind`](../db.lm2#L2822):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
 ```
 
 <details>
@@ -14849,7 +14849,7 @@ int32_t mcd_rpc_op_msg_section_set_length ( mcd_rpc_message * rpc , size_t index
 **Форма вызова [`mcd_rpc_op_msg_section_set_length`](../db.lm2#L2807):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
+db.document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
 ```
 
 <details>
@@ -14893,7 +14893,7 @@ int32_t mcd_rpc_op_msg_set_checksum ( mcd_rpc_message * rpc , uint32_t checksum 
 **Форма вызова [`mcd_rpc_op_msg_set_checksum`](../db.lm2#L2835):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
+db.document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 ```
 
 <details>
@@ -14933,7 +14933,7 @@ int32_t mcd_rpc_op_msg_set_flag_bits ( mcd_rpc_message * rpc , uint32_t flag_bit
 **Форма вызова [`mcd_rpc_op_msg_set_flag_bits`](../db.lm2#L2847):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
+db.document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
 ```
 
 <details>
@@ -14971,7 +14971,7 @@ void mcd_rpc_op_msg_set_sections_count ( mcd_rpc_message * rpc , size_t section_
 **Форма вызова [`mcd_rpc_op_msg_set_sections_count`](../db.lm2#L2745):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
+db.document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
 ```
 
 <details>
@@ -15010,7 +15010,7 @@ int32_t mcd_rpc_op_query_get_flags ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_query_get_flags`](../db.lm2#L8683):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
 ```
 
 <details>
@@ -15049,7 +15049,7 @@ const char * mcd_rpc_op_query_get_full_collection_name ( const mcd_rpc_message *
 **Форма вызова [`mcd_rpc_op_query_get_full_collection_name`](../db.lm2#L8535):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
 ```
 
 <details>
@@ -15088,7 +15088,7 @@ int32_t mcd_rpc_op_query_get_number_to_return ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_query_get_number_to_return`](../db.lm2#L8689):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
 ```
 
 <details>
@@ -15127,7 +15127,7 @@ int32_t mcd_rpc_op_query_get_number_to_skip ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_query_get_number_to_skip`](../db.lm2#L8695):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
 ```
 
 <a id="worked-capi_39d3eb84ff82a0b4"></a>
@@ -15136,7 +15136,7 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
 Сравним результат `mcd_rpc_op_query_get_number_to_skip` с порогом 16, включая саму границу.
 
 ```lm2
-measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -15178,7 +15178,7 @@ const void * mcd_rpc_op_query_get_query ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_query_get_query`](../db.lm2#L8589):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
 ```
 
 <details>
@@ -15217,7 +15217,7 @@ const void * mcd_rpc_op_query_get_return_fields_selector ( const mcd_rpc_message
 **Форма вызова [`mcd_rpc_op_query_get_return_fields_selector`](../db.lm2#L8595):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
 ```
 
 <details>
@@ -15259,7 +15259,7 @@ int32_t mcd_rpc_op_query_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 **Форма вызова [`mcd_rpc_op_query_set_flags`](../db.lm2#L2540):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 ```
 
 <details>
@@ -15299,7 +15299,7 @@ int32_t mcd_rpc_op_query_set_full_collection_name ( mcd_rpc_message * rpc , cons
 **Форма вызова [`mcd_rpc_op_query_set_full_collection_name`](../db.lm2#L2380):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
 ```
 
 <details>
@@ -15339,7 +15339,7 @@ int32_t mcd_rpc_op_query_set_number_to_return ( mcd_rpc_message * rpc , int32_t 
 **Форма вызова [`mcd_rpc_op_query_set_number_to_return`](../db.lm2#L2590):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
 ```
 
 <details>
@@ -15379,7 +15379,7 @@ int32_t mcd_rpc_op_query_set_number_to_skip ( mcd_rpc_message * rpc , int32_t nu
 **Форма вызова [`mcd_rpc_op_query_set_number_to_skip`](../db.lm2#L2602):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
 ```
 
 <details>
@@ -15419,7 +15419,7 @@ int32_t mcd_rpc_op_query_set_query ( mcd_rpc_message * rpc , const void * query 
 **Форма вызова [`mcd_rpc_op_query_set_query`](../db.lm2#L2416):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 ```
 
 <details>
@@ -15459,7 +15459,7 @@ int32_t mcd_rpc_op_query_set_return_fields_selector ( mcd_rpc_message * rpc , co
 **Форма вызова [`mcd_rpc_op_query_set_return_fields_selector`](../db.lm2#L2428):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
+db.document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
 ```
 
 <details>
@@ -15500,7 +15500,7 @@ int64_t mcd_rpc_op_reply_get_cursor_id ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_cursor_id`](../db.lm2#L8735):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
 ```
 
 <details>
@@ -15539,7 +15539,7 @@ const void * mcd_rpc_op_reply_get_documents ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_documents`](../db.lm2#L8601):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
 ```
 
 <details>
@@ -15580,7 +15580,7 @@ size_t mcd_rpc_op_reply_get_documents_len ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_documents_len`](../db.lm2#L8763):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
 ```
 
 <details>
@@ -15621,7 +15621,7 @@ int32_t mcd_rpc_op_reply_get_number_returned ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_number_returned`](../db.lm2#L8701):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
 ```
 
 <details>
@@ -15660,7 +15660,7 @@ int32_t mcd_rpc_op_reply_get_response_flags ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_response_flags`](../db.lm2#L8707):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
 ```
 
 <details>
@@ -15699,7 +15699,7 @@ int32_t mcd_rpc_op_reply_get_starting_from ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_reply_get_starting_from`](../db.lm2#L8713):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 ```
 
 <details>
@@ -15739,7 +15739,7 @@ int32_t mcd_rpc_op_reply_set_cursor_id ( mcd_rpc_message * rpc , int64_t cursor_
 **Форма вызова [`mcd_rpc_op_reply_set_cursor_id`](../db.lm2#L2719):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
+db.document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
 ```
 
 <details>
@@ -15780,7 +15780,7 @@ int32_t mcd_rpc_op_reply_set_documents ( mcd_rpc_message * rpc , const void * do
 **Форма вызова [`mcd_rpc_op_reply_set_documents`](../db.lm2#L2496):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
+db.document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
 ```
 
 <details>
@@ -15822,7 +15822,7 @@ int32_t mcd_rpc_op_reply_set_number_returned ( mcd_rpc_message * rpc , int32_t n
 **Форма вызова [`mcd_rpc_op_reply_set_number_returned`](../db.lm2#L2571):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
+db.document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
 ```
 
 <details>
@@ -15862,7 +15862,7 @@ int32_t mcd_rpc_op_reply_set_response_flags ( mcd_rpc_message * rpc , int32_t re
 **Форма вызова [`mcd_rpc_op_reply_set_response_flags`](../db.lm2#L2651):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
+db.document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
 ```
 
 <details>
@@ -15902,7 +15902,7 @@ int32_t mcd_rpc_op_reply_set_starting_from ( mcd_rpc_message * rpc , int32_t sta
 **Форма вызова [`mcd_rpc_op_reply_set_starting_from`](../db.lm2#L2675):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
+db.document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
 ```
 
 <details>
@@ -15941,7 +15941,7 @@ int32_t mcd_rpc_op_update_get_flags ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_update_get_flags`](../db.lm2#L8719):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
 ```
 
 <details>
@@ -15980,7 +15980,7 @@ const char * mcd_rpc_op_update_get_full_collection_name ( const mcd_rpc_message 
 **Форма вызова [`mcd_rpc_op_update_get_full_collection_name`](../db.lm2#L8541):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
 ```
 
 <details>
@@ -16019,7 +16019,7 @@ const void * mcd_rpc_op_update_get_selector ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_update_get_selector`](../db.lm2#L8607):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
 ```
 
 <details>
@@ -16058,7 +16058,7 @@ const void * mcd_rpc_op_update_get_update ( const mcd_rpc_message * rpc )
 **Форма вызова [`mcd_rpc_op_update_get_update`](../db.lm2#L8613):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
+db.document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 ```
 
 <details>
@@ -16098,7 +16098,7 @@ int32_t mcd_rpc_op_update_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 **Форма вызова [`mcd_rpc_op_update_set_flags`](../db.lm2#L2547):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
+db.document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 ```
 
 <details>
@@ -16138,7 +16138,7 @@ int32_t mcd_rpc_op_update_set_full_collection_name ( mcd_rpc_message * rpc , con
 **Форма вызова [`mcd_rpc_op_update_set_full_collection_name`](../db.lm2#L2387):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
+db.document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
 ```
 
 <details>
@@ -16178,7 +16178,7 @@ int32_t mcd_rpc_op_update_set_selector ( mcd_rpc_message * rpc , const void * se
 **Форма вызова [`mcd_rpc_op_update_set_selector`](../db.lm2#L2447):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
+db.document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
 ```
 
 <details>
@@ -16218,7 +16218,7 @@ int32_t mcd_rpc_op_update_set_update ( mcd_rpc_message * rpc , const void * upda
 **Форма вызова [`mcd_rpc_op_update_set_update`](../db.lm2#L2459):**
 
 ```lm2
-db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
+db.document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
 ```
 
 <details>
@@ -16253,7 +16253,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_callbacks_destroy ( mongoc_apm_callbacks_t * c
 **Форма вызова [`mongoc_apm_callbacks_destroy`](../db.lm2#L10657):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
+db.document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
 ```
 
 **Реализация C:** [mongoc-apm.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-818)
@@ -16283,7 +16283,7 @@ MONGOC_EXPORT ( mongoc_apm_callbacks_t * ) mongoc_apm_callbacks_new ( void ) BSO
 **Форма вызова [`mongoc_apm_callbacks_new`](../db.lm2#L8157):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_callbacks_new()
+db.document\mongo_c_driver\mongoc_apm_callbacks_new()
 ```
 
 **Реализация C:** [mongoc-apm.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-809)
@@ -16313,7 +16313,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_failed_get_command_name ( cons
 **Форма вызова [`mongoc_apm_command_failed_get_command_name`](../db.lm2#L8794):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-487)
@@ -16343,7 +16343,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_command_failed_get_context ( const mongoc_ap
 **Форма вызова [`mongoc_apm_command_failed_get_context`](../db.lm2#L8839):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-553)
@@ -16373,7 +16373,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_failed_get_database_name ( con
 **Форма вызова [`mongoc_apm_command_failed_get_database_name`](../db.lm2#L8800):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-560)
@@ -16405,7 +16405,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_duration ( const mongoc_
 **Форма вызова [`mongoc_apm_command_failed_get_duration`](../db.lm2#L8811):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
 ```
 
 <a id="worked-capi_70b9d642ad945b16"></a>
@@ -16414,7 +16414,7 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
 Сверим ответ `mongoc_apm_command_failed_get_duration` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :int64_t db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+observed :int64_t db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
 matches :int (observed = expected)
 ```
 
@@ -16446,7 +16446,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_command_failed_get_error ( const mongoc_apm_co
 **Форма вызова [`mongoc_apm_command_failed_get_error`](../db.lm2#L1648):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
 ```
 
 **Реализация C:** [mongoc-apm.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-494)
@@ -16476,7 +16476,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_command_failed_get_host 
 **Форма вызова [`mongoc_apm_command_failed_get_host`](../db.lm2#L8869):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-520)
@@ -16506,7 +16506,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_operation_id ( const mon
 **Форма вызова [`mongoc_apm_command_failed_get_operation_id`](../db.lm2#L8817):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-513)
@@ -16536,7 +16536,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_apm_command_failed_get_reply ( const mon
 **Форма вызова [`mongoc_apm_command_failed_get_reply`](../db.lm2#L8859):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-500)
@@ -16566,7 +16566,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_request_id ( const mongo
 **Форма вызова [`mongoc_apm_command_failed_get_request_id`](../db.lm2#L8823):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-506)
@@ -16596,7 +16596,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_server_connection_id_int
 **Форма вызова [`mongoc_apm_command_failed_get_server_connection_id_int64`](../db.lm2#L8829):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-546)
@@ -16626,7 +16626,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_apm_command_failed_get_server_id ( const mongo
 **Форма вызова [`mongoc_apm_command_failed_get_server_id`](../db.lm2#L8879):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-527)
@@ -16656,7 +16656,7 @@ MONGOC_EXPORT ( const bson_oid_t * ) mongoc_apm_command_failed_get_service_id ( 
 **Форма вызова [`mongoc_apm_command_failed_get_service_id`](../db.lm2#L8849):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-534)
@@ -16688,7 +16688,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_apm_command_started_get_command ( const 
 **Форма вызова [`mongoc_apm_command_started_get_command`](../db.lm2#L8949):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-321)
@@ -16718,7 +16718,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_started_get_command_name ( con
 **Форма вызова [`mongoc_apm_command_started_get_command_name`](../db.lm2#L8890):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-335)
@@ -16748,7 +16748,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_command_started_get_context ( const mongoc_a
 **Форма вызова [`mongoc_apm_command_started_get_context`](../db.lm2#L8928):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-389)
@@ -16778,7 +16778,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_started_get_database_name ( co
 **Форма вызова [`mongoc_apm_command_started_get_database_name`](../db.lm2#L8896):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-328)
@@ -16808,7 +16808,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_command_started_get_host
 **Форма вызова [`mongoc_apm_command_started_get_host`](../db.lm2#L8959):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-356)
@@ -16838,7 +16838,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_started_get_operation_id ( const mo
 **Форма вызова [`mongoc_apm_command_started_get_operation_id`](../db.lm2#L8906):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-349)
@@ -16868,7 +16868,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_started_get_request_id ( const mong
 **Форма вызова [`mongoc_apm_command_started_get_request_id`](../db.lm2#L8912):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-342)
@@ -16898,7 +16898,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_started_get_server_connection_id_in
 **Форма вызова [`mongoc_apm_command_started_get_server_connection_id_int64`](../db.lm2#L8918):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-382)
@@ -16928,7 +16928,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_apm_command_started_get_server_id ( const mong
 **Форма вызова [`mongoc_apm_command_started_get_server_id`](../db.lm2#L8969):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-363)
@@ -16958,7 +16958,7 @@ MONGOC_EXPORT ( const bson_oid_t * ) mongoc_apm_command_started_get_service_id (
 **Форма вызова [`mongoc_apm_command_started_get_service_id`](../db.lm2#L8938):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-370)
@@ -16988,7 +16988,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_succeeded_get_command_name ( c
 **Форма вызова [`mongoc_apm_command_succeeded_get_command_name`](../db.lm2#L8980):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-412)
@@ -17018,7 +17018,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_command_succeeded_get_context ( const mongoc
 **Форма вызова [`mongoc_apm_command_succeeded_get_context`](../db.lm2#L9025):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-471)
@@ -17048,7 +17048,7 @@ MONGOC_EXPORT ( const char * ) mongoc_apm_command_succeeded_get_database_name ( 
 **Форма вызова [`mongoc_apm_command_succeeded_get_database_name`](../db.lm2#L8986):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-418)
@@ -17080,7 +17080,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_duration ( const mong
 **Форма вызова [`mongoc_apm_command_succeeded_get_duration`](../db.lm2#L8997):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-398)
@@ -17110,7 +17110,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_command_succeeded_get_ho
 **Форма вызова [`mongoc_apm_command_succeeded_get_host`](../db.lm2#L9055):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-438)
@@ -17140,7 +17140,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_operation_id ( const 
 **Форма вызова [`mongoc_apm_command_succeeded_get_operation_id`](../db.lm2#L9003):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-431)
@@ -17170,7 +17170,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_apm_command_succeeded_get_reply ( const 
 **Форма вызова [`mongoc_apm_command_succeeded_get_reply`](../db.lm2#L9045):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-405)
@@ -17200,7 +17200,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_request_id ( const mo
 **Форма вызова [`mongoc_apm_command_succeeded_get_request_id`](../db.lm2#L9009):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-424)
@@ -17230,7 +17230,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_server_connection_id_
 **Форма вызова [`mongoc_apm_command_succeeded_get_server_connection_id_int64`](../db.lm2#L9015):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-464)
@@ -17260,7 +17260,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_apm_command_succeeded_get_server_id ( const mo
 **Форма вызова [`mongoc_apm_command_succeeded_get_server_id`](../db.lm2#L9065):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-445)
@@ -17290,7 +17290,7 @@ MONGOC_EXPORT ( const bson_oid_t * ) mongoc_apm_command_succeeded_get_service_id
 **Форма вызова [`mongoc_apm_command_succeeded_get_service_id`](../db.lm2#L9035):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
+db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-452)
@@ -17320,7 +17320,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_changed_get_context ( const mongoc_ap
 **Форма вызова [`mongoc_apm_server_changed_get_context`](../db.lm2#L9076):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-597)
@@ -17352,7 +17352,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_changed_get_host 
 **Форма вызова [`mongoc_apm_server_changed_get_host`](../db.lm2#L9087):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-569)
@@ -17382,7 +17382,7 @@ MONGOC_EXPORT ( const mongoc_server_description_t * ) mongoc_apm_server_changed_
 **Форма вызова [`mongoc_apm_server_changed_get_new_description`](../db.lm2#L9097):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-590)
@@ -17412,7 +17412,7 @@ MONGOC_EXPORT ( const mongoc_server_description_t * ) mongoc_apm_server_changed_
 **Форма вызова [`mongoc_apm_server_changed_get_previous_description`](../db.lm2#L9103):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-583)
@@ -17441,7 +17441,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_server_changed_get_topology_id ( const mongoc_
 **Форма вызова [`mongoc_apm_server_changed_get_topology_id`](../db.lm2#L1660):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-576)
@@ -17471,7 +17471,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_closed_get_context ( const mongoc_apm
 **Форма вызова [`mongoc_apm_server_closed_get_context`](../db.lm2#L9113):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-643)
@@ -17503,7 +17503,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_closed_get_host (
 **Форма вызова [`mongoc_apm_server_closed_get_host`](../db.lm2#L9123):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-629)
@@ -17532,7 +17532,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_server_closed_get_topology_id ( const mongoc_a
 **Форма вызова [`mongoc_apm_server_closed_get_topology_id`](../db.lm2#L1671):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-636)
@@ -17562,7 +17562,7 @@ MONGOC_EXPORT ( bool ) mongoc_apm_server_heartbeat_failed_get_awaited ( const mo
 **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_awaited`](../db.lm2#L9145):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-799)
@@ -17592,7 +17592,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_heartbeat_failed_get_context ( const 
 **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_context`](../db.lm2#L9155):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-793)
@@ -17624,7 +17624,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_failed_get_duration ( cons
 **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_duration`](../db.lm2#L9135):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-772)
@@ -17653,7 +17653,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_server_heartbeat_failed_get_error ( const mong
 **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_error`](../db.lm2#L1684):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
 ```
 
 **Реализация C:** [mongoc-apm.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-779)
@@ -17683,7 +17683,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_heartbeat_failed_
 **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_host`](../db.lm2#L9165):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-786)
@@ -17713,7 +17713,7 @@ MONGOC_EXPORT ( bool ) mongoc_apm_server_heartbeat_started_get_awaited ( const m
 **Форма вызова [`mongoc_apm_server_heartbeat_started_get_awaited`](../db.lm2#L9176):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-727)
@@ -17743,7 +17743,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_heartbeat_started_get_context ( const
 **Форма вызова [`mongoc_apm_server_heartbeat_started_get_context`](../db.lm2#L9186):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-721)
@@ -17775,7 +17775,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_heartbeat_started
 **Форма вызова [`mongoc_apm_server_heartbeat_started_get_host`](../db.lm2#L9197):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-714)
@@ -17805,7 +17805,7 @@ MONGOC_EXPORT ( bool ) mongoc_apm_server_heartbeat_succeeded_get_awaited ( const
 **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_awaited`](../db.lm2#L9219):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-763)
@@ -17835,7 +17835,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_heartbeat_succeeded_get_context ( con
 **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_context`](../db.lm2#L9229):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-757)
@@ -17867,7 +17867,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_succeeded_get_duration ( c
 **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_duration`](../db.lm2#L9209):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-736)
@@ -17897,7 +17897,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_heartbeat_succeed
 **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_host`](../db.lm2#L9249):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-750)
@@ -17927,7 +17927,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_apm_server_heartbeat_succeeded_get_reply
 **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_reply`](../db.lm2#L9239):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-743)
@@ -17957,7 +17957,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_server_opening_get_context ( const mongoc_ap
 **Форма вызова [`mongoc_apm_server_opening_get_context`](../db.lm2#L9260):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-620)
@@ -17989,7 +17989,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_opening_get_host 
 **Форма вызова [`mongoc_apm_server_opening_get_host`](../db.lm2#L9271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
+db.document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-606)
@@ -18018,7 +18018,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_server_opening_get_topology_id ( const mongoc_
 **Форма вызова [`mongoc_apm_server_opening_get_topology_id`](../db.lm2#L1696):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-613)
@@ -18047,7 +18047,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_command_failed_cb ( mongoc_apm_callbacks_t
 **Форма вызова [`mongoc_apm_set_command_failed_cb`](../db.lm2#L2871):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-839)
@@ -18076,7 +18076,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_command_started_cb ( mongoc_apm_callbacks_
 **Форма вызова [`mongoc_apm_set_command_started_cb`](../db.lm2#L2882):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-825)
@@ -18105,7 +18105,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_command_succeeded_cb ( mongoc_apm_callback
 **Форма вызова [`mongoc_apm_set_command_succeeded_cb`](../db.lm2#L2893):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-832)
@@ -18134,7 +18134,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_changed_cb ( mongoc_apm_callbacks_t
 **Форма вызова [`mongoc_apm_set_server_changed_cb`](../db.lm2#L2904):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-845)
@@ -18163,7 +18163,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_closed_cb ( mongoc_apm_callbacks_t 
 **Форма вызова [`mongoc_apm_set_server_closed_cb`](../db.lm2#L2915):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-859)
@@ -18192,7 +18192,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_heartbeat_failed_cb ( mongoc_apm_ca
 **Форма вызова [`mongoc_apm_set_server_heartbeat_failed_cb`](../db.lm2#L2926):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-903)
@@ -18221,7 +18221,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_heartbeat_started_cb ( mongoc_apm_c
 **Форма вызова [`mongoc_apm_set_server_heartbeat_started_cb`](../db.lm2#L2937):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-887)
@@ -18250,7 +18250,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_heartbeat_succeeded_cb ( mongoc_apm
 **Форма вызова [`mongoc_apm_set_server_heartbeat_succeeded_cb`](../db.lm2#L2948):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-895)
@@ -18279,7 +18279,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_server_opening_cb ( mongoc_apm_callbacks_t
 **Форма вызова [`mongoc_apm_set_server_opening_cb`](../db.lm2#L2959):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-852)
@@ -18308,7 +18308,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_topology_changed_cb ( mongoc_apm_callbacks
 **Форма вызова [`mongoc_apm_set_topology_changed_cb`](../db.lm2#L2970):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-866)
@@ -18337,7 +18337,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_topology_closed_cb ( mongoc_apm_callbacks_
 **Форма вызова [`mongoc_apm_set_topology_closed_cb`](../db.lm2#L2981):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-880)
@@ -18366,7 +18366,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_set_topology_opening_cb ( mongoc_apm_callbacks
 **Форма вызова [`mongoc_apm_set_topology_opening_cb`](../db.lm2#L2992):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
+db.document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
 ```
 
 **Реализация C:** [mongoc-apm.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-873)
@@ -18396,7 +18396,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_topology_changed_get_context ( const mongoc_
 **Форма вызова [`mongoc_apm_topology_changed_get_context`](../db.lm2#L9282):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-673)
@@ -18426,7 +18426,7 @@ MONGOC_EXPORT ( const mongoc_topology_description_t * ) mongoc_apm_topology_chan
 **Форма вызова [`mongoc_apm_topology_changed_get_new_description`](../db.lm2#L9292):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
+db.document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-666)
@@ -18456,7 +18456,7 @@ MONGOC_EXPORT ( const mongoc_topology_description_t * ) mongoc_apm_topology_chan
 **Форма вызова [`mongoc_apm_topology_changed_get_previous_description`](../db.lm2#L9298):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
+db.document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-659)
@@ -18487,7 +18487,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_topology_changed_get_topology_id ( const mongo
 **Форма вызова [`mongoc_apm_topology_changed_get_topology_id`](../db.lm2#L1709):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-652)
@@ -18517,7 +18517,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_topology_closed_get_context ( const mongoc_a
 **Форма вызова [`mongoc_apm_topology_closed_get_context`](../db.lm2#L9309):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-705)
@@ -18548,7 +18548,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_topology_closed_get_topology_id ( const mongoc
 **Форма вызова [`mongoc_apm_topology_closed_get_topology_id`](../db.lm2#L1722):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-698)
@@ -18578,7 +18578,7 @@ MONGOC_EXPORT ( void * ) mongoc_apm_topology_opening_get_context ( const mongoc_
 **Форма вызова [`mongoc_apm_topology_opening_get_context`](../db.lm2#L9320):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
+db.document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
 ```
 
 **Реализация C:** [mongoc-apm.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-689)
@@ -18609,7 +18609,7 @@ MONGOC_EXPORT ( void ) mongoc_apm_topology_opening_get_topology_id ( const mongo
 **Форма вызова [`mongoc_apm_topology_opening_get_topology_id`](../db.lm2#L1735):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
+db.document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
 ```
 
 **Реализация C:** [mongoc-apm.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-682)
@@ -18637,7 +18637,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_destroy ( mongoc_auto_encrypt
 **Форма вызова [`mongoc_auto_encryption_opts_destroy`](../db.lm2#L10666):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-76)
@@ -18665,7 +18665,7 @@ MONGOC_EXPORT ( mongoc_auto_encryption_opts_t * ) mongoc_auto_encryption_opts_ne
 **Форма вызова [`mongoc_auto_encryption_opts_new`](../db.lm2#L8165):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_new()
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-70)
@@ -18694,7 +18694,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_auto_encryption ( 
 **Форма вызова [`mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../db.lm2#L3030):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(input_opts input_bypass_auto_encryption)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(input_opts input_bypass_auto_encryption)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-201)
@@ -18723,7 +18723,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_bypass_query_analysis ( m
 **Форма вызова [`mongoc_auto_encryption_opts_set_bypass_query_analysis`](../db.lm2#L3040):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(input_opts input_bypass_query_analysis)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(input_opts input_bypass_query_analysis)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-210)
@@ -18752,7 +18752,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_encrypted_fields_map ( mo
 **Форма вызова [`mongoc_auto_encryption_opts_set_encrypted_fields_map`](../db.lm2#L3052):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(input_opts input_encrypted_fields_map)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(input_opts input_encrypted_fields_map)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-187)
@@ -18781,7 +18781,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_extra ( mongoc_auto_encry
 **Форма вызова [`mongoc_auto_encryption_opts_set_extra`](../db.lm2#L3063):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts input_extra)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts input_extra)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-219)
@@ -18810,7 +18810,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_key_expiration ( mongoc_a
 **Форма вызова [`mongoc_auto_encryption_opts_set_key_expiration`](../db.lm2#L3131):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(input_opts input_expiration)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(input_opts input_expiration)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-142)
@@ -18839,7 +18839,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_client ( mongoc_
 **Форма вызова [`mongoc_auto_encryption_opts_set_keyvault_client`](../db.lm2#L3120):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input_opts input_client)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input_opts input_client)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-92)
@@ -18868,7 +18868,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_client_pool ( mo
 **Форма вызова [`mongoc_auto_encryption_opts_set_keyvault_client_pool`](../db.lm2#L3108):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(input_opts input_pool)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(input_opts input_pool)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-102)
@@ -18898,7 +18898,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_keyvault_namespace ( mong
 **Форма вызова [`mongoc_auto_encryption_opts_set_keyvault_namespace`](../db.lm2#L3004):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-112)
@@ -18928,7 +18928,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_kms_credential_provider_c
 **Форма вызова [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../db.lm2#L3018):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-232)
@@ -18957,7 +18957,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_kms_providers ( mongoc_au
 **Форма вызова [`mongoc_auto_encryption_opts_set_kms_providers`](../db.lm2#L3074):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(input_opts input_kms_providers)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(input_opts input_kms_providers)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-128)
@@ -18986,7 +18986,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_schema_map ( mongoc_auto_
 **Форма вызова [`mongoc_auto_encryption_opts_set_schema_map`](../db.lm2#L3085):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(input_opts input_schema_map)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(input_opts input_schema_map)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-173)
@@ -19015,7 +19015,7 @@ MONGOC_EXPORT ( void ) mongoc_auto_encryption_opts_set_tls_opts ( mongoc_auto_en
 **Форма вызова [`mongoc_auto_encryption_opts_set_tls_opts`](../db.lm2#L3096):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(input_opts input_tls_opts)
+db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(input_opts input_tls_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-163)
@@ -19043,7 +19043,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_destroy ( mongoc_bulk_operation_t *
 **Форма вызова [`mongoc_bulk_operation_destroy`](../db.lm2#L10676):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_destroy(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_destroy(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-94)
@@ -19075,7 +19075,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_bulk_operation_execute ( mongoc_bulk_operation
 **Форма вызова [`mongoc_bulk_operation_execute`](../db.lm2#L3195):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_execute(input_bulk input_reply input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_execute(input_bulk input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-695)
@@ -19105,7 +19105,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_get_bypass_document_validation ( co
 **Форма вызова [`mongoc_bulk_operation_get_bypass_document_validation`](../db.lm2#L9347):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(input_bulk)
 ```
 
 <a id="worked-capi_208a7ed69c2a4c5f"></a>
@@ -19115,7 +19115,7 @@ db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+flag :native_bool db.document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
 if: flag
     matches += 1
 ```
@@ -19149,7 +19149,7 @@ MONGOC_EXPORT ( const char * ) mongoc_bulk_operation_get_collection ( const mong
 **Форма вызова [`mongoc_bulk_operation_get_collection`](../db.lm2#L9331):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_collection(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_collection(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-973)
@@ -19179,7 +19179,7 @@ MONGOC_EXPORT ( const bson_value_t * ) mongoc_bulk_operation_get_comment ( const
 **Форма вызова [`mongoc_bulk_operation_get_comment`](../db.lm2#L9367):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_comment(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_comment(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-989)
@@ -19209,7 +19209,7 @@ MONGOC_EXPORT ( const char * ) mongoc_bulk_operation_get_database ( const mongoc
 **Форма вызова [`mongoc_bulk_operation_get_database`](../db.lm2#L9337):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_database(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_database(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-981)
@@ -19239,7 +19239,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulk_operation_get_let ( const mongoc_bu
 **Форма вызова [`mongoc_bulk_operation_get_let`](../db.lm2#L9357):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_let(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_let(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-997)
@@ -19269,7 +19269,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_bulk_operation_get_server_id ( const mongoc_bu
 **Форма вызова [`mongoc_bulk_operation_get_server_id`](../db.lm2#L9387):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_server_id(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_server_id(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-904)
@@ -19299,7 +19299,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_bulk_operation_get_write
 **Форма вызова [`mongoc_bulk_operation_get_write_concern`](../db.lm2#L9377):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(input_bulk)
+db.document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(input_bulk)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-834)
@@ -19328,7 +19328,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_insert ( mongoc_bulk_operation_t * 
 **Форма вызова [`mongoc_bulk_operation_insert`](../db.lm2#L3208):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_document)
+db.document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_document)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-316)
@@ -19363,7 +19363,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_insert_with_opts ( mongoc_bulk_oper
 **Форма вызова [`mongoc_bulk_operation_insert_with_opts`](../db.lm2#L3351):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk input_document input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk input_document input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-331)
@@ -19395,7 +19395,7 @@ MONGOC_EXPORT ( mongoc_bulk_operation_t * ) mongoc_bulk_operation_new ( bool ord
 **Форма вызова [`mongoc_bulk_operation_new`](../db.lm2#L8076):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
+db.document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
 ```
 
 <details>
@@ -19437,7 +19437,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_remove ( mongoc_bulk_operation_t * 
 **Форма вызова [`mongoc_bulk_operation_remove`](../db.lm2#L3232):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selector)
+db.document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selector)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-273)
@@ -19472,7 +19472,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_many_with_opts ( mongoc_bulk
 **Форма вызова [`mongoc_bulk_operation_remove_many_with_opts`](../db.lm2#L3370):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(input_bulk input_selector input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(input_bulk input_selector input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-248)
@@ -19501,7 +19501,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_remove_one ( mongoc_bulk_operation_
 **Форма вызова [`mongoc_bulk_operation_remove_one`](../db.lm2#L3240):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_selector)
+db.document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_selector)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-295)
@@ -19536,7 +19536,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_one_with_opts ( mongoc_bulk_
 **Форма вызова [`mongoc_bulk_operation_remove_one_with_opts`](../db.lm2#L3383):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk input_selector input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk input_selector input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-223)
@@ -19567,7 +19567,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_replace_one ( mongoc_bulk_operation
 **Форма вызова [`mongoc_bulk_operation_replace_one`](../db.lm2#L3309):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_selector input_document input_upsert)
+db.document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_selector input_document input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-673)
@@ -19603,7 +19603,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_replace_one_with_opts ( mongoc_bulk
 **Форма вызова [`mongoc_bulk_operation_replace_one_with_opts`](../db.lm2#L3262):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bulk input_selector input_document input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bulk input_selector input_document input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-627)
@@ -19632,7 +19632,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_bypass_document_validation ( mo
 **Форма вызова [`mongoc_bulk_operation_set_bypass_document_validation`](../db.lm2#L3166):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(input_bulk input_bypass)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(input_bulk input_bypass)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-922)
@@ -19661,7 +19661,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_client ( mongoc_bulk_operation_
 **Форма вызова [`mongoc_bulk_operation_set_client`](../db.lm2#L3178):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_client(input_bulk input_client)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_client(input_bulk input_client)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-869)
@@ -19690,7 +19690,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_client_session ( mongoc_bulk_op
 **Форма вызова [`mongoc_bulk_operation_set_client_session`](../db.lm2#L3423):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk input_client_session)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk input_client_session)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-890)
@@ -19719,7 +19719,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_collection ( mongoc_bulk_operat
 **Форма вызова [`mongoc_bulk_operation_set_collection`](../db.lm2#L3143):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_collection(input_bulk input_collection)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_collection(input_bulk input_collection)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-856)
@@ -19748,7 +19748,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_comment ( mongoc_bulk_operation
 **Форма вызова [`mongoc_bulk_operation_set_comment`](../db.lm2#L3396):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_comment)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_comment)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-931)
@@ -19777,7 +19777,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_database ( mongoc_bulk_operatio
 **Форма вызова [`mongoc_bulk_operation_set_database`](../db.lm2#L3154):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_database(input_bulk input_database)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_database(input_bulk input_database)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-843)
@@ -19806,7 +19806,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_let ( mongoc_bulk_operation_t *
 **Форма вызова [`mongoc_bulk_operation_set_let`](../db.lm2#L3220):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-949)
@@ -19835,7 +19835,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_server_id ( mongoc_bulk_operati
 **Форма вызова [`mongoc_bulk_operation_set_server_id`](../db.lm2#L3435):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_server_id(input_bulk input_server_id)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_server_id(input_bulk input_server_id)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-913)
@@ -19864,7 +19864,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_set_write_concern ( mongoc_bulk_ope
 **Форма вызова [`mongoc_bulk_operation_set_write_concern`](../db.lm2#L3409):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk input_write_concern)
+db.document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk input_write_concern)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-818)
@@ -19895,7 +19895,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_update ( mongoc_bulk_operation_t * 
 **Форма вызова [`mongoc_bulk_operation_update`](../db.lm2#L3320):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selector input_document input_upsert)
+db.document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selector input_document input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-570)
@@ -19931,7 +19931,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_many_with_opts ( mongoc_bulk
 **Форма вызова [`mongoc_bulk_operation_update_many_with_opts`](../db.lm2#L3277):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bulk input_selector input_document input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bulk input_selector input_document input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-537)
@@ -19962,7 +19962,7 @@ MONGOC_EXPORT ( void ) mongoc_bulk_operation_update_one ( mongoc_bulk_operation_
 **Форма вызова [`mongoc_bulk_operation_update_one`](../db.lm2#L3331):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_selector input_document input_upsert)
+db.document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_selector input_document input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-598)
@@ -19998,7 +19998,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_one_with_opts ( mongoc_bulk_
 **Форма вызова [`mongoc_bulk_operation_update_one_with_opts`](../db.lm2#L3292):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk input_selector input_document input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk input_selector input_document input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulk-operation.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-504)
@@ -20032,7 +20032,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_deletemany ( mongoc_bulkwrite_t *
 **Форма вызова [`mongoc_bulkwrite_append_deletemany`](../db.lm2#L3549):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_ns input_filter input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_ns input_filter input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-821)
@@ -20066,7 +20066,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_deleteone ( mongoc_bulkwrite_t * 
 **Форма вызова [`mongoc_bulkwrite_append_deleteone`](../db.lm2#L3591):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns input_filter input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns input_filter input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-747)
@@ -20100,7 +20100,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_insertone ( mongoc_bulkwrite_t * 
 **Форма вызова [`mongoc_bulkwrite_append_insertone`](../db.lm2#L3633):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns input_document input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns input_document input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-247)
@@ -20135,7 +20135,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_replaceone ( mongoc_bulkwrite_t *
 **Форма вызова [`mongoc_bulkwrite_append_replaceone`](../db.lm2#L3571):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_ns input_filter input_replacement input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_ns input_filter input_replacement input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-544)
@@ -20170,7 +20170,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_updatemany ( mongoc_bulkwrite_t *
 **Форма вызова [`mongoc_bulkwrite_append_updatemany`](../db.lm2#L3613):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_ns input_filter input_update input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_ns input_filter input_update input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-651)
@@ -20205,7 +20205,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwrite_append_updateone ( mongoc_bulkwrite_t * 
 **Форма вызова [`mongoc_bulkwrite_append_updateone`](../db.lm2#L3655):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_append_updateone(input_self input_ns input_filter input_update input_opts input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_append_updateone(input_self input_ns input_filter input_update input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-404)
@@ -20236,7 +20236,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_check_acknowledged_t ) mongoc_bulkwrite_check_a
 **Форма вызова [`mongoc_bulkwrite_check_acknowledged`](../db.lm2#L3668):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(input_self input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(input_self input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-2000)
@@ -20264,7 +20264,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deletemanyopts_destroy ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_deletemanyopts_destroy`](../db.lm2#L10685):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-810)
@@ -20292,7 +20292,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_deletemanyopts_t * ) mongoc_bulkwrite_deleteman
 **Форма вызова [`mongoc_bulkwrite_deletemanyopts_new`](../db.lm2#L8173):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-793)
@@ -20321,7 +20321,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deletemanyopts_set_collation ( mongoc_bu
 **Форма вызова [`mongoc_bulkwrite_deletemanyopts_set_collation`](../db.lm2#L3447):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(input_self input_collation)
+db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(input_self input_collation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-798)
@@ -20350,7 +20350,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deletemanyopts_set_hint ( mongoc_bulkwri
 **Форма вызова [`mongoc_bulkwrite_deletemanyopts_set_hint`](../db.lm2#L3459):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(input_self input_hint)
+db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(input_self input_hint)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-804)
@@ -20378,7 +20378,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deleteoneopts_destroy ( mongoc_bulkwrite
 **Форма вызова [`mongoc_bulkwrite_deleteoneopts_destroy`](../db.lm2#L10694):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-736)
@@ -20406,7 +20406,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_deleteoneopts_t * ) mongoc_bulkwrite_deleteoneo
 **Форма вызова [`mongoc_bulkwrite_deleteoneopts_new`](../db.lm2#L8181):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-717)
@@ -20435,7 +20435,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deleteoneopts_set_collation ( mongoc_bul
 **Форма вызова [`mongoc_bulkwrite_deleteoneopts_set_collation`](../db.lm2#L3471):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(input_self input_collation)
+db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(input_self input_collation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-722)
@@ -20464,7 +20464,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_deleteoneopts_set_hint ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_deleteoneopts_set_hint`](../db.lm2#L3483):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(input_self input_hint)
+db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(input_self input_hint)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-729)
@@ -20492,7 +20492,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_destroy ( mongoc_bulkwrite_t * self )
 **Форма вызова [`mongoc_bulkwrite_destroy`](../db.lm2#L10721):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-205)
@@ -20523,7 +20523,7 @@ MONGOC_EXPORT ( mongoc_bulkwritereturn_t ) mongoc_bulkwrite_execute ( mongoc_bul
 **Форма вызова [`mongoc_bulkwrite_execute`](../db.lm2#L3692):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_execute(input_self input_opts)
+db.document\mongo_c_driver\mongoc_bulkwrite_execute(input_self input_opts)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1530)
@@ -20551,7 +20551,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_insertoneopts_destroy ( mongoc_bulkwrite
 **Форма вызова [`mongoc_bulkwrite_insertoneopts_destroy`](../db.lm2#L10703):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-231)
@@ -20579,7 +20579,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_insertoneopts_t * ) mongoc_bulkwrite_insertoneo
 **Форма вызова [`mongoc_bulkwrite_insertoneopts_new`](../db.lm2#L8189):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-225)
@@ -20607,7 +20607,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_t * ) mongoc_bulkwrite_new ( void )
 **Форма вызова [`mongoc_bulkwrite_new`](../db.lm2#L8205):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-195)
@@ -20635,7 +20635,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_destroy ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_destroy`](../db.lm2#L10712):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-506)
@@ -20663,7 +20663,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_replaceoneopts_t * ) mongoc_bulkwrite_replaceon
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_new`](../db.lm2#L8197):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-474)
@@ -20692,7 +20692,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_collation ( mongoc_bu
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_collation`](../db.lm2#L3506):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(input_self input_collation)
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(input_self input_collation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-479)
@@ -20721,7 +20721,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_hint ( mongoc_bulkwri
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_hint`](../db.lm2#L3529):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(input_self input_hint)
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(input_self input_hint)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-486)
@@ -20750,7 +20750,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_sort ( mongoc_bulkwri
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_sort`](../db.lm2#L3517):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self input_sort)
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self input_sort)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-499)
@@ -20779,7 +20779,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_replaceoneopts_set_upsert ( mongoc_bulkw
 **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_upsert`](../db.lm2#L3494):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(input_self input_upsert)
+db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(input_self input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-493)
@@ -20810,7 +20810,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_serverid_t ) mongoc_bulkwrite_serverid ( mongoc
 **Форма вызова [`mongoc_bulkwrite_serverid`](../db.lm2#L3680):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_serverid(input_self input_error)
+db.document\mongo_c_driver\mongoc_bulkwrite_serverid(input_self input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-2021)
@@ -20839,7 +20839,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_set_client ( mongoc_bulkwrite_t * self ,
 **Форма вызова [`mongoc_bulkwrite_set_client`](../db.lm2#L3716):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_set_client(input_self input_client)
+db.document\mongo_c_driver\mongoc_bulkwrite_set_client(input_self input_client)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1497)
@@ -20868,7 +20868,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_set_session ( mongoc_bulkwrite_t * self 
 **Форма вызова [`mongoc_bulkwrite_set_session`](../db.lm2#L3704):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_set_session(input_self input_session)
+db.document\mongo_c_driver\mongoc_bulkwrite_set_session(input_self input_session)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1517)
@@ -20896,7 +20896,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_destroy ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_destroy`](../db.lm2#L10730):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-639)
@@ -20924,7 +20924,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_updatemanyopts_t * ) mongoc_bulkwrite_updateman
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_new`](../db.lm2#L8213):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-607)
@@ -20953,7 +20953,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_arrayfilters ( mongoc
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../db.lm2#L3739):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(input_self input_arrayfilters)
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(input_self input_arrayfilters)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-612)
@@ -20982,7 +20982,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_collation ( mongoc_bu
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_collation`](../db.lm2#L3750):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(input_self input_collation)
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(input_self input_collation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-619)
@@ -21011,7 +21011,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_hint ( mongoc_bulkwri
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_hint`](../db.lm2#L3762):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self input_hint)
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self input_hint)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-626)
@@ -21040,7 +21040,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updatemanyopts_set_upsert ( mongoc_bulkw
 **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_upsert`](../db.lm2#L3727):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(input_self input_upsert)
+db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(input_self input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-633)
@@ -21068,7 +21068,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_destroy ( mongoc_bulkwrite
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_destroy`](../db.lm2#L10739):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-391)
@@ -21096,7 +21096,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_updateoneopts_t * ) mongoc_bulkwrite_updateoneo
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_new`](../db.lm2#L8221):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-352)
@@ -21125,7 +21125,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_arrayfilters ( mongoc_
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../db.lm2#L3785):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(input_self input_arrayfilters)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(input_self input_arrayfilters)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-357)
@@ -21154,7 +21154,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_collation ( mongoc_bul
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_collation`](../db.lm2#L3796):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(input_self input_collation)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(input_self input_collation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-364)
@@ -21183,7 +21183,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_hint ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_hint`](../db.lm2#L3819):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(input_self input_hint)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(input_self input_hint)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-371)
@@ -21212,7 +21212,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_sort ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_sort`](../db.lm2#L3807):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self input_sort)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self input_sort)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-384)
@@ -21241,7 +21241,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwrite_updateoneopts_set_upsert ( mongoc_bulkwr
 **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_upsert`](../db.lm2#L3773):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self input_upsert)
+db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self input_upsert)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-378)
@@ -21269,7 +21269,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteexception_destroy ( mongoc_bulkwriteexcep
 **Форма вызова [`mongoc_bulkwriteexception_destroy`](../db.lm2#L10749):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1089)
@@ -21302,7 +21302,7 @@ MONGOC_EXPORT ( bool ) mongoc_bulkwriteexception_error ( const mongoc_bulkwritee
 **Форма вызова [`mongoc_bulkwriteexception_error`](../db.lm2#L1750):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
+db.document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1055)
@@ -21332,7 +21332,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteexception_errorreply ( const mo
 **Форма вызова [`mongoc_bulkwriteexception_errorreply`](../db.lm2#L9398):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1082)
@@ -21362,7 +21362,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteexception_writeconcernerrors ( 
 **Форма вызова [`mongoc_bulkwriteexception_writeconcernerrors`](../db.lm2#L9404):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1075)
@@ -21392,7 +21392,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteexception_writeerrors ( const m
 **Форма вызова [`mongoc_bulkwriteexception_writeerrors`](../db.lm2#L9410):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1068)
@@ -21420,7 +21420,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_destroy ( mongoc_bulkwriteopts_t * s
 **Форма вызова [`mongoc_bulkwriteopts_destroy`](../db.lm2#L10758):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-131)
@@ -21448,7 +21448,7 @@ MONGOC_EXPORT ( mongoc_bulkwriteopts_t * ) mongoc_bulkwriteopts_new ( void )
 **Форма вызова [`mongoc_bulkwriteopts_new`](../db.lm2#L8229):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_new()
+db.document\mongo_c_driver\mongoc_bulkwriteopts_new()
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-73)
@@ -21477,7 +21477,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_bypassdocumentvalidation ( mongo
 **Форма вызова [`mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../db.lm2#L3830):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(input_self input_bypassdocumentvalidation)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(input_self input_bypassdocumentvalidation)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-84)
@@ -21506,7 +21506,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_comment ( mongoc_bulkwriteopts_t
 **Форма вызова [`mongoc_bulkwriteopts_set_comment`](../db.lm2#L3885):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(input_self input_comment)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(input_self input_comment)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-111)
@@ -21535,7 +21535,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_extra ( mongoc_bulkwriteopts_t *
 **Форма вызова [`mongoc_bulkwriteopts_set_extra`](../db.lm2#L3862):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(input_self input_extra)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(input_self input_extra)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-118)
@@ -21564,7 +21564,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_let ( mongoc_bulkwriteopts_t * s
 **Форма вызова [`mongoc_bulkwriteopts_set_let`](../db.lm2#L3873):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-90)
@@ -21593,7 +21593,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_ordered ( mongoc_bulkwriteopts_t
 **Форма вызова [`mongoc_bulkwriteopts_set_ordered`](../db.lm2#L3840):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ordered)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ordered)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-78)
@@ -21622,7 +21622,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_serverid ( mongoc_bulkwriteopts_
 **Форма вызова [`mongoc_bulkwriteopts_set_serverid`](../db.lm2#L3908):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_serverid)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_serverid)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-125)
@@ -21651,7 +21651,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_verboseresults ( mongoc_bulkwrit
 **Форма вызова [`mongoc_bulkwriteopts_set_verboseresults`](../db.lm2#L3850):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(input_self input_verboseresults)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(input_self input_verboseresults)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-105)
@@ -21680,7 +21680,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteopts_set_writeconcern ( mongoc_bulkwriteo
 **Форма вызова [`mongoc_bulkwriteopts_set_writeconcern`](../db.lm2#L3897):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(input_self input_writeconcern)
+db.document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(input_self input_writeconcern)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-97)
@@ -21710,7 +21710,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_bulkwriteresult_deletedcount ( const mongoc_bul
 **Форма вызова [`mongoc_bulkwriteresult_deletedcount`](../db.lm2#L9420):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
 ```
 
 <a id="worked-capi_5490c4ede216fd07"></a>
@@ -21719,7 +21719,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_deletedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
+observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
 matches :int (observed = expected)
 ```
 
@@ -21752,7 +21752,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteresult_deleteresults ( const mo
 **Форма вызова [`mongoc_bulkwriteresult_deleteresults`](../db.lm2#L9449):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-940)
@@ -21780,7 +21780,7 @@ MONGOC_EXPORT ( void ) mongoc_bulkwriteresult_destroy ( mongoc_bulkwriteresult_t
 **Форма вызова [`mongoc_bulkwriteresult_destroy`](../db.lm2#L10767):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_destroy(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_destroy(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-957)
@@ -21810,7 +21810,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_bulkwriteresult_insertedcount ( const mongoc_bu
 **Форма вызова [`mongoc_bulkwriteresult_insertedcount`](../db.lm2#L9425):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
 ```
 
 <a id="worked-capi_5c72df15ab284453"></a>
@@ -21819,7 +21819,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_insertedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
 matches :int (observed = expected)
 ```
 
@@ -21852,7 +21852,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteresult_insertresults ( const mo
 **Форма вызова [`mongoc_bulkwriteresult_insertresults`](../db.lm2#L9454):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-920)
@@ -21882,7 +21882,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_bulkwriteresult_matchedcount ( const mongoc_bul
 **Форма вызова [`mongoc_bulkwriteresult_matchedcount`](../db.lm2#L9430):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
 ```
 
 <a id="worked-capi_96872cdb91f2a04a"></a>
@@ -21891,7 +21891,7 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_matchedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
+observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
 matches :int (observed = expected)
 ```
 
@@ -21924,7 +21924,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_bulkwriteresult_modifiedcount ( const mongoc_bu
 **Форма вызова [`mongoc_bulkwriteresult_modifiedcount`](../db.lm2#L9435):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-906)
@@ -21954,7 +21954,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_bulkwriteresult_serverid ( const mongoc_bulkwr
 **Форма вызова [`mongoc_bulkwriteresult_serverid`](../db.lm2#L9468):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_serverid(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_serverid(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-950)
@@ -21984,7 +21984,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_bulkwriteresult_updateresults ( const mo
 **Форма вызова [`mongoc_bulkwriteresult_updateresults`](../db.lm2#L9459):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-930)
@@ -22014,7 +22014,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_bulkwriteresult_upsertedcount ( const mongoc_bu
 **Форма вызова [`mongoc_bulkwriteresult_upsertedcount`](../db.lm2#L9440):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
+db.document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-892)
@@ -22042,7 +22042,7 @@ MONGOC_EXPORT ( void ) mongoc_change_stream_destroy ( mongoc_change_stream_t * )
 **Форма вызова [`mongoc_change_stream_destroy`](../db.lm2#L10787):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
+db.document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
 ```
 
 **Реализация C:** [mongoc-change-stream.c:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-614)
@@ -22074,7 +22074,7 @@ MONGOC_EXPORT ( bool ) mongoc_change_stream_error_document ( const mongoc_change
 **Форма вызова [`mongoc_change_stream_error_document`](../db.lm2#L1767):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
+db.document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [mongoc-change-stream.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-593)
@@ -22104,7 +22104,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_change_stream_get_resume_token ( mongoc_
 **Форма вызова [`mongoc_change_stream_get_resume_token`](../db.lm2#L10778):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
+db.document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
 ```
 
 **Реализация C:** [mongoc-change-stream.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-463)
@@ -22135,7 +22135,7 @@ MONGOC_EXPORT ( bool ) mongoc_change_stream_next ( mongoc_change_stream_t * , co
 **Форма вызова [`mongoc_change_stream_next`](../db.lm2#L3922):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
+db.document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [mongoc-change-stream.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-474)
@@ -22169,7 +22169,7 @@ MONGOC_EXPORT ( bool ) mongoc_check_version ( int required_major , int required_
 **Форма вызова [`mongoc_check_version`](../db.lm2#L1293):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
+db.document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
 ```
 
 <details>
@@ -22218,7 +22218,7 @@ MONGOC_EXPORT ( void ) mongoc_cleanup ( void )
 **Форма вызова [`mongoc_cleanup`](../db.lm2#L8366):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cleanup()
+db.document\mongo_c_driver\mongoc_cleanup()
 ```
 
 **Реализация C:** [mongoc-init.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-init.c&lang=ru#line-205)
@@ -22251,7 +22251,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_append_metadata ( mongoc_client_t * client 
 **Форма вызова [`mongoc_client_append_metadata`](../db.lm2#L4883):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
+db.document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
 ```
 
 **Реализация C:** [mongoc-client.c:2829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2829)
@@ -22283,7 +22283,7 @@ MONGOC_EXPORT ( mongoc_bulkwrite_t * ) mongoc_client_bulkwrite_new ( mongoc_clie
 **Форма вызова [`mongoc_client_bulkwrite_new`](../db.lm2#L10987):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
+db.document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
 ```
 
 **Реализация C:** [mongoc-bulkwrite.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-185)
@@ -22338,7 +22338,7 @@ str = bson_as_relaxed_extended_json(&reply, NULL);
 **Форма вызова [`mongoc_client_command_simple`](../db.lm2#L4979):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:1810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1810)
@@ -22374,7 +22374,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_command_simple_with_server_id ( mongoc_clie
 **Форма вызова [`mongoc_client_command_simple_with_server_id`](../db.lm2#L4930):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2144)
@@ -22410,7 +22410,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_command_with_opts ( mongoc_client_t * clien
 **Форма вызова [`mongoc_client_command_with_opts`](../db.lm2#L5007):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2120)
@@ -22459,7 +22459,7 @@ MONGOC_EXPORT ( void ) mongoc_client_destroy ( mongoc_client_t * client )
 **Форма вызова [`mongoc_client_destroy`](../db.lm2#L10970):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_destroy(input_client)
+db.document\mongo_c_driver\mongoc_client_destroy(input_client)
 ```
 
 <details>
@@ -22505,7 +22505,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_enable_auto_encryption ( mongoc_client_t * 
 **Форма вызова [`mongoc_client_enable_auto_encryption`](../db.lm2#L5311):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client input_opts input_error)
 ```
 
 <a id="worked-capi_6b595e79514f96e3"></a>
@@ -22515,7 +22515,7 @@ db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client inp
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
+flag :native_bool db.document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
 if: flag
     matches += 1
 ```
@@ -22553,7 +22553,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_add_key_alt_name ( mongoc_client
 **Форма вызова [`mongoc_client_encryption_add_key_alt_name`](../db.lm2#L4464):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1249) · [mongoc-client-side-encryption.c:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2873)
@@ -22587,7 +22587,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_create_datakey ( mongoc_client_e
 **Форма вызова [`mongoc_client_encryption_create_datakey`](../db.lm2#L4384):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_encryption input_kms_provider input_opts input_keyid input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_encryption input_kms_provider input_opts input_keyid input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1171) · [mongoc-client-side-encryption.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2538)
@@ -22624,7 +22624,7 @@ MONGOC_EXPORT ( struct _mongoc_collection_t * ) mongoc_client_encryption_create_
 **Форма вызова [`mongoc_client_encryption_create_encrypted_collection`](../db.lm2#L4583):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(input_enc input_database input_name input_in_options input_opt_out_options input_kms_provider input_opt_masterkey input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(input_enc input_database input_name input_in_options input_opt_out_options input_kms_provider input_opt_masterkey input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1374) · [mongoc-client-side-encryption.c:3263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-3263)
@@ -22652,7 +22652,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_destroy ( mongoc_cl
 **Форма вызова [`mongoc_client_encryption_datakey_opts_destroy`](../db.lm2#L10797):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-372)
@@ -22680,7 +22680,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_datakey_opts_t * ) mongoc_client_encryp
 **Форма вызова [`mongoc_client_encryption_datakey_opts_new`](../db.lm2#L8237):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-353)
@@ -22710,7 +22710,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_set_keyaltnames ( m
 **Форма вызова [`mongoc_client_encryption_datakey_opts_set_keyaltnames`](../db.lm2#L3963):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(input_opts input_keyaltnames input_keyaltnames_count)
+db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(input_opts input_keyaltnames input_keyaltnames_count)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-400)
@@ -22740,7 +22740,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_set_keymaterial ( m
 **Форма вызова [`mongoc_client_encryption_datakey_opts_set_keymaterial`](../db.lm2#L3936):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(input_opts input_data input_len)
+db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(input_opts input_data input_len)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-422)
@@ -22769,7 +22769,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_datakey_opts_set_masterkey ( mon
 **Форма вызова [`mongoc_client_encryption_datakey_opts_set_masterkey`](../db.lm2#L3949):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(input_opts input_masterkey)
+db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(input_opts input_masterkey)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-386)
@@ -22802,7 +22802,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_decrypt ( mongoc_client_encrypti
 **Форма вызова [`mongoc_client_encryption_decrypt`](../db.lm2#L4495):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_decrypt(input_client_encryption input_ciphertext input_value input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_decrypt(input_client_encryption input_ciphertext input_value input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1350) · [mongoc-client-side-encryption.c:3191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-3191)
@@ -22835,7 +22835,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_delete_key ( mongoc_client_encry
 **Форма вызова [`mongoc_client_encryption_delete_key`](../db.lm2#L4532):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_delete_key(input_client_encryption input_keyid input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_delete_key(input_client_encryption input_keyid input_reply input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1208) · [mongoc-client-side-encryption.c:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2775)
@@ -22863,7 +22863,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_destroy ( mongoc_client_encrypti
 **Форма вызова [`mongoc_client_encryption_destroy`](../db.lm2#L10892):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_destroy(input_client_encryption)
+db.document\mongo_c_driver\mongoc_client_encryption_destroy(input_client_encryption)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1308) · [mongoc-client-side-encryption.c:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2511)
@@ -22897,7 +22897,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_encrypt ( mongoc_client_encrypti
 **Форма вызова [`mongoc_client_encryption_encrypt`](../db.lm2#L4554):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt(input_client_encryption input_value input_opts input_ciphertext input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt(input_client_encryption input_value input_opts input_ciphertext input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1314) · [mongoc-client-side-encryption.c:3081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-3081)
@@ -22931,7 +22931,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_encrypt_expression ( mongoc_clie
 **Форма вызова [`mongoc_client_encryption_encrypt_expression`](../db.lm2#L4443):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(input_client_encryption input_expr input_opts input_expr_out input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(input_client_encryption input_expr input_opts input_expr_out input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1332) · [mongoc-client-side-encryption.c:3143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-3143)
@@ -22959,7 +22959,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_destroy ( mongoc_cl
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_destroy`](../db.lm2#L10807):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-836)
@@ -22987,7 +22987,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_opts_t * ) mongoc_client_encryp
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_new`](../db.lm2#L8245):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-513)
@@ -23016,7 +23016,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_algorithm ( mon
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_algorithm`](../db.lm2#L3975):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(input_opts input_algorithm)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(input_opts input_algorithm)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-877)
@@ -23045,7 +23045,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_contention_fact
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_contention_factor`](../db.lm2#L4009):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(input_opts input_contention_factor)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(input_opts input_contention_factor)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-889)
@@ -23074,7 +23074,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_keyaltname ( mo
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_keyaltname`](../db.lm2#L3986):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(input_opts input_keyaltname)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(input_opts input_keyaltname)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-865)
@@ -23103,7 +23103,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_keyid ( mongoc_
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_keyid`](../db.lm2#L4022):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input_opts input_keyid)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input_opts input_keyid)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-851)
@@ -23132,7 +23132,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_query_type ( mo
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_query_type`](../db.lm2#L3997):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(input_opts input_query_type)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(input_opts input_query_type)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-900)
@@ -23161,7 +23161,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_range_opts ( mo
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_range_opts`](../db.lm2#L4050):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(input_opts input_range_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(input_opts input_range_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-998)
@@ -23192,7 +23192,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_string_opts ( m
 **Форма вызова [`mongoc_client_encryption_encrypt_opts_set_string_opts`](../db.lm2#L4037):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(input_opts input_string_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(input_opts input_string_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1016)
@@ -23245,7 +23245,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_destroy ( mon
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_destroy`](../db.lm2#L10817):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(input_range_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(input_range_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-820)
@@ -23275,7 +23275,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_range_opts_t * ) mongoc_client_
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_new`](../db.lm2#L8255):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-915)
@@ -23304,7 +23304,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_max ( mon
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_set_max`](../db.lm2#L4098):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(input_range_opts input_max)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(input_range_opts input_max)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-953)
@@ -23333,7 +23333,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_min ( mon
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_set_min`](../db.lm2#L4110):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(input_range_opts input_min)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(input_range_opts input_min)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-939)
@@ -23362,7 +23362,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_precision
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_set_precision`](../db.lm2#L4062):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(input_range_opts input_precision)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(input_range_opts input_precision)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-967)
@@ -23391,7 +23391,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_sparsity 
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../db.lm2#L4085):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(input_range_opts input_sparsity)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(input_range_opts input_sparsity)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-930)
@@ -23420,7 +23420,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_range_opts_set_trim_fact
 **Форма вызова [`mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../db.lm2#L4073):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(input_range_opts input_trim_factor)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(input_range_opts input_trim_factor)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-921)
@@ -23448,7 +23448,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_destroy ( mo
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_destroy`](../db.lm2#L10827):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(input_topts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(input_topts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-661)
@@ -23476,7 +23476,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_opts_t * ) mongoc_client
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_new`](../db.lm2#L8263):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-655)
@@ -23505,7 +23505,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_case_sen
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../db.lm2#L4122):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(input_opts input_case_sensitive)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(input_opts input_case_sensitive)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1039)
@@ -23534,7 +23534,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_diacriti
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../db.lm2#L4133):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(input_opts input_diacritic_sensitive)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(input_opts input_diacritic_sensitive)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1048)
@@ -23565,7 +23565,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_prefix (
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_set_prefix`](../db.lm2#L4160):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(input_opts input_popts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(input_opts input_popts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-622)
@@ -23594,7 +23594,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_substrin
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_set_substring`](../db.lm2#L4173):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(input_opts input_ssopts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(input_opts input_ssopts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-644)
@@ -23623,7 +23623,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_suffix (
 **Форма вызова [`mongoc_client_encryption_encrypt_string_opts_set_suffix`](../db.lm2#L4146):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(input_opts input_sopts)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(input_opts input_sopts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-633)
@@ -23651,7 +23651,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_destr
 **Форма вызова [`mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../db.lm2#L10836):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(input_arg1)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(input_arg1)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-525)
@@ -23679,7 +23679,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_prefix_opts_t * ) mongoc
 **Форма вызова [`mongoc_client_encryption_encrypt_string_prefix_opts_new`](../db.lm2#L8271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-519)
@@ -23708,7 +23708,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_s
 **Форма вызова [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../db.lm2#L4186):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-531)
@@ -23737,7 +23737,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_prefix_opts_set_s
 **Форма вызова [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../db.lm2#L4198):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-540)
@@ -23765,7 +23765,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_de
 **Форма вызова [`mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../db.lm2#L10845):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(input_arg1)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(input_arg1)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-587)
@@ -23795,7 +23795,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_substring_opts_t * ) mon
 **Форма вызова [`mongoc_client_encryption_encrypt_string_substring_opts_new`](../db.lm2#L8280):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-581)
@@ -23824,7 +23824,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_se
 **Форма вызова [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../db.lm2#L4210):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(input_opts input_str_max_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(input_opts input_str_max_length)
 ```
 
 <a id="worked-capi_7bdbb52acfa6f9ea"></a>
@@ -23834,7 +23834,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 
 ```lm2
 if: settingsChanged
-    db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts str_max_length)
+    db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts str_max_length)
     settingsChanged := 0
 ```
 
@@ -23866,7 +23866,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_se
 **Форма вызова [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../db.lm2#L4222):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(input_opts input_str_max_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-603)
@@ -23895,7 +23895,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_substring_opts_se
 **Форма вызова [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../db.lm2#L4234):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(input_opts input_str_min_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-612)
@@ -23923,7 +23923,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_destr
 **Форма вызова [`mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../db.lm2#L10854):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(input_arg1)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(input_arg1)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-556)
@@ -23953,7 +23953,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_suffix_opts_t * ) mongoc
 **Форма вызова [`mongoc_client_encryption_encrypt_string_suffix_opts_new`](../db.lm2#L8289):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-550)
@@ -23982,7 +23982,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_s
 **Форма вызова [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../db.lm2#L4247):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-562)
@@ -24011,7 +24011,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_suffix_opts_set_s
 **Форма вызова [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../db.lm2#L4259):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-571)
@@ -24527,7 +24527,7 @@ MONGOC_EXPORT ( const char * ) mongoc_client_encryption_get_crypt_shared_version
 **Форма вызова [`mongoc_client_encryption_get_crypt_shared_version`](../db.lm2#L10902):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(input_enc)
+db.document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(input_enc)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:3472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-3472)
@@ -24560,7 +24560,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_get_key ( mongoc_client_encrypti
 **Форма вызова [`mongoc_client_encryption_get_key`](../db.lm2#L4514):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encryption input_keyid input_key_doc input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encryption input_keyid input_key_doc input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1223) · [mongoc-client-side-encryption.c:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2805)
@@ -24593,7 +24593,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_get_key_by_alt_name ( mongoc_cli
 **Форма вызова [`mongoc_client_encryption_get_key_by_alt_name`](../db.lm2#L4363):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_client_encryption input_keyaltname input_key_doc input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_client_encryption input_keyaltname input_key_doc input_error)
 ```
 
 <a id="worked-capi_ac4f5d7492f5078f"></a>
@@ -24603,7 +24603,7 @@ db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_cl
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
+flag :native_bool db.document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
 if: flag
     matches += 1
 ```
@@ -24638,7 +24638,7 @@ MONGOC_EXPORT ( struct _mongoc_cursor_t * ) mongoc_client_encryption_get_keys ( 
 **Форма вызова [`mongoc_client_encryption_get_keys`](../db.lm2#L4397):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_get_keys(input_client_encryption input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_get_keys(input_client_encryption input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1238) · [mongoc-client-side-encryption.c:2851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2851)
@@ -24669,7 +24669,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_t * ) mongoc_client_encryption_new ( mo
 **Форма вызова [`mongoc_client_encryption_new`](../db.lm2#L4298):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_new(input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_new(input_opts input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1298) · [mongoc-client-side-encryption.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2445)
@@ -24697,7 +24697,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_destroy ( mongoc_client_enc
 **Форма вызова [`mongoc_client_encryption_opts_destroy`](../db.lm2#L10863):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-260)
@@ -24725,7 +24725,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_opts_t * ) mongoc_client_encryption_opt
 **Форма вызова [`mongoc_client_encryption_opts_new`](../db.lm2#L8297):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_new()
+db.document\mongo_c_driver\mongoc_client_encryption_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-254)
@@ -24754,7 +24754,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_key_expiration ( mongoc
 **Форма вызова [`mongoc_client_encryption_opts_set_key_expiration`](../db.lm2#L4345):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(input_opts input_cache_expiration_ms)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(input_opts input_cache_expiration_ms)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-333)
@@ -24783,7 +24783,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_keyvault_client ( mongo
 **Форма вызова [`mongoc_client_encryption_opts_set_keyvault_client`](../db.lm2#L4333):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(input_opts input_keyvault_client)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(input_opts input_keyvault_client)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-274)
@@ -24813,7 +24813,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_keyvault_namespace ( mo
 **Форма вызова [`mongoc_client_encryption_opts_set_keyvault_namespace`](../db.lm2#L4271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-284)
@@ -24843,7 +24843,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_kms_credential_provider
 **Форма вызова [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../db.lm2#L4285):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-323)
@@ -24872,7 +24872,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_kms_providers ( mongoc_
 **Форма вызова [`mongoc_client_encryption_opts_set_kms_providers`](../db.lm2#L4310):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(input_opts input_kms_providers)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(input_opts input_kms_providers)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-300)
@@ -24901,7 +24901,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_opts_set_tls_opts ( mongoc_clien
 **Форма вызова [`mongoc_client_encryption_opts_set_tls_opts`](../db.lm2#L4321):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts input_tls_opts)
+db.document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts input_tls_opts)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-313)
@@ -24935,7 +24935,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_remove_key_alt_name ( mongoc_cli
 **Форма вызова [`mongoc_client_encryption_remove_key_alt_name`](../db.lm2#L4476):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1266) · [mongoc-client-side-encryption.c:2944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2944)
@@ -24970,7 +24970,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_encryption_rewrap_many_datakey ( mongoc_cli
 **Форма вызова [`mongoc_client_encryption_rewrap_many_datakey`](../db.lm2#L4421):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(input_client_encryption input_filter input_provider input_master_key input_result input_error)
+db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(input_client_encryption input_filter input_provider input_master_key input_result input_error)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-client-side-encryption.c:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1190) · [mongoc-client-side-encryption.c:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-2616)
@@ -24998,7 +24998,7 @@ MONGOC_EXPORT ( void ) mongoc_client_encryption_rewrap_many_datakey_result_destr
 **Форма вызова [`mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../db.lm2#L10883):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(input_result)
+db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(input_result)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1076)
@@ -25028,7 +25028,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_client_encryption_rewrap_many_datakey_re
 **Форма вызова [`mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../db.lm2#L10874):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(input_result)
+db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(input_result)
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1088)
@@ -25056,7 +25056,7 @@ MONGOC_EXPORT ( mongoc_client_encryption_rewrap_many_datakey_result_t * ) mongoc
 **Форма вызова [`mongoc_client_encryption_rewrap_many_datakey_result_new`](../db.lm2#L8305):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_new()
+db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_new()
 ```
 
 **Реализация C:** [mongoc-client-side-encryption.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=ru#line-1065)
@@ -25112,7 +25112,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_client_find_databases_with_opts ( mon
 **Форма вызова [`mongoc_client_find_databases_with_opts`](../db.lm2#L5126):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
+db.document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
 ```
 
 **Реализация C:** [mongoc-client.c:2329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2329)
@@ -25171,7 +25171,7 @@ while (mongoc_cursor_next(cursor, &doc)) {
 **Форма вызова [`mongoc_client_get_collection`](../db.lm2#L4868):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
+db.document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
 ```
 
 <details>
@@ -25218,7 +25218,7 @@ MONGOC_EXPORT ( const char * ) mongoc_client_get_crypt_shared_version ( const mo
 **Форма вызова [`mongoc_client_get_crypt_shared_version`](../db.lm2#L9556):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
+db.document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
 ```
 
 <a id="worked-capi_8d6a1c5e53fa01c8"></a>
@@ -25227,7 +25227,7 @@ db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
 Сохраним адрес, возвращённый `mongoc_client_get_crypt_shared_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+const: address :@char db.document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
 hasAddress :int (address != 0)
 ```
 
@@ -25288,7 +25288,7 @@ if (r) {
 **Форма вызова [`mongoc_client_get_database`](../db.lm2#L4851):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
+db.document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
 ```
 
 <details>
@@ -25360,7 +25360,7 @@ MONGOC_EXPORT ( char * * ) mongoc_client_get_database_names_with_opts ( mongoc_c
 **Форма вызова [`mongoc_client_get_database_names_with_opts`](../db.lm2#L5143):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2280)
@@ -25397,7 +25397,7 @@ MONGOC_EXPORT ( mongoc_database_t * ) mongoc_client_get_default_database ( mongo
 **Форма вызова [`mongoc_client_get_default_database`](../db.lm2#L10959):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
+db.document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 ```
 
 <details>
@@ -25450,7 +25450,7 @@ MONGOC_EXPORT ( mongoc_gridfs_t * ) mongoc_client_get_gridfs ( mongoc_client_t *
 **Форма вызова [`mongoc_client_get_gridfs`](../db.lm2#L4903):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
+db.document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
 ```
 
 <details>
@@ -25498,7 +25498,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_client_get_handshake_desc
 **Форма вызова [`mongoc_client_get_handshake_description`](../db.lm2#L5343):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_handshake_description(input_client input_server_id input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_get_handshake_description(input_client input_server_id input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2764)
@@ -25535,7 +25535,7 @@ MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_client_get_read_concern (
 **Форма вызова [`mongoc_client_get_read_concern`](../db.lm2#L9569):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
+db.document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
 ```
 
 <details>
@@ -25581,7 +25581,7 @@ MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_client_get_read_prefs ( con
 **Форма вызова [`mongoc_client_get_read_prefs`](../db.lm2#L9581):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
+db.document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
 ```
 
 <details>
@@ -25621,7 +25621,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_client_get_server_descrip
 **Форма вызова [`mongoc_client_get_server_description`](../db.lm2#L5324):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
+db.document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
 ```
 
 **Реализация C:** [mongoc-client.c:2413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2413)
@@ -25652,7 +25652,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * * ) mongoc_client_get_server_descr
 **Форма вызова [`mongoc_client_get_server_descriptions`](../db.lm2#L1828):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
+db.document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
 ```
 
 **Реализация C:** [mongoc-client.c:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2428)
@@ -25689,7 +25689,7 @@ MONGOC_EXPORT ( const mongoc_uri_t * ) mongoc_client_get_uri ( const mongoc_clie
 **Форма вызова [`mongoc_client_get_uri`](../db.lm2#L9594):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
+db.document\mongo_c_driver\mongoc_client_get_uri(input_client)
 ```
 
 <a id="worked-capi_a0315974fcd064d7"></a>
@@ -25698,7 +25698,7 @@ db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
 Сохраним адрес, возвращённый `mongoc_client_get_uri`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@db\document\mongo_c_driver\mongoc_uri_t db\document\mongo_c_driver\mongoc_client_get_uri(client)
+const: address :@db.document\mongo_c_driver\mongoc_uri_t db.document\mongo_c_driver\mongoc_client_get_uri(client)
 hasAddress :int (address != 0)
 ```
 
@@ -25747,7 +25747,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_client_get_write_concern
 **Форма вызова [`mongoc_client_get_write_concern`](../db.lm2#L9607):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
+db.document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
 ```
 
 <details>
@@ -25786,7 +25786,7 @@ MONGOC_EXPORT ( mongoc_client_t * ) mongoc_client_new ( const char * uri_string 
 **Форма вызова [`mongoc_client_new`](../db.lm2#L1207):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
+db.document\mongo_c_driver\mongoc_client_new(input_uri_string)
 ```
 
 **Реализация C:** [mongoc-client.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-950)
@@ -25836,7 +25836,7 @@ bson_init(&query);
 **Форма вызова [`mongoc_client_new_from_uri`](../db.lm2#L10404):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
+db.document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
 ```
 
 **Реализация C:** [mongoc-client.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1052)
@@ -25867,7 +25867,7 @@ MONGOC_EXPORT ( mongoc_client_t * ) mongoc_client_new_from_uri_with_error ( cons
 **Форма вызова [`mongoc_client_new_from_uri_with_error`](../db.lm2#L2084):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
+db.document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1069)
@@ -25900,7 +25900,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_append_metadata ( mongoc_client_pool_t
 **Форма вызова [`mongoc_client_pool_append_metadata`](../db.lm2#L4609):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
+db.document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-716)
@@ -25928,7 +25928,7 @@ MONGOC_EXPORT ( void ) mongoc_client_pool_destroy ( mongoc_client_pool_t * pool 
 **Форма вызова [`mongoc_client_pool_destroy`](../db.lm2#L10925):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
+db.document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-236)
@@ -25960,7 +25960,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_enable_auto_encryption ( mongoc_client
 **Форма вызова [`mongoc_client_pool_enable_auto_encryption`](../db.lm2#L4703):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-658)
@@ -25989,7 +25989,7 @@ MONGOC_EXPORT ( void ) mongoc_client_pool_max_size ( mongoc_client_pool_t * pool
 **Форма вызова [`mongoc_client_pool_max_size`](../db.lm2#L4726):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
+db.document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
 ```
 
 <a id="worked-capi_973c7be0a802fbd5"></a>
@@ -25999,7 +25999,7 @@ db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool
 
 ```lm2
 if: hasItem
-    db\document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
+    db.document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
     calls += 1
 ```
 
@@ -26032,7 +26032,7 @@ MONGOC_EXPORT ( mongoc_client_pool_t * ) mongoc_client_pool_new ( const mongoc_u
 **Форма вызова [`mongoc_client_pool_new`](../db.lm2#L10394):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_new(input_uri)
+db.document\mongo_c_driver\mongoc_client_pool_new(input_uri)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-130)
@@ -26063,7 +26063,7 @@ MONGOC_EXPORT ( mongoc_client_pool_t * ) mongoc_client_pool_new_with_error ( con
 **Форма вызова [`mongoc_client_pool_new_with_error`](../db.lm2#L2071):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
+db.document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-149)
@@ -26093,7 +26093,7 @@ MONGOC_EXPORT ( mongoc_client_t * ) mongoc_client_pool_pop ( mongoc_client_pool_
 **Форма вызова [`mongoc_client_pool_pop`](../db.lm2#L10912):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
+db.document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-317)
@@ -26122,7 +26122,7 @@ MONGOC_EXPORT ( void ) mongoc_client_pool_push ( mongoc_client_pool_t * pool , m
 **Форма вызова [`mongoc_client_pool_push`](../db.lm2#L4715):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
+db.document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-443)
@@ -26154,7 +26154,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_apm_callbacks ( mongoc_client_pool
 **Форма вызова [`mongoc_client_pool_set_apm_callbacks`](../db.lm2#L4688):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
+db.document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-572)
@@ -26185,7 +26185,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_appname ( mongoc_client_pool_t * p
 **Форма вызова [`mongoc_client_pool_set_appname`](../db.lm2#L4595):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
+db.document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-644)
@@ -26216,7 +26216,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_error_api ( mongoc_client_pool_t *
 **Форма вызова [`mongoc_client_pool_set_error_api`](../db.lm2#L4621):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
+db.document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-623)
@@ -26247,7 +26247,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_oidc_callback ( mongoc_client_pool
 **Форма вызова [`mongoc_client_pool_set_oidc_callback`](../db.lm2#L4634):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
+db.document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-695)
@@ -26279,7 +26279,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_server_api ( mongoc_client_pool_t 
 **Форма вызова [`mongoc_client_pool_set_server_api`](../db.lm2#L4649):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
+db.document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-668)
@@ -26308,7 +26308,7 @@ MONGOC_EXPORT ( void ) mongoc_client_pool_set_ssl_opts ( mongoc_client_pool_t * 
 **Форма вызова [`mongoc_client_pool_set_ssl_opts`](../db.lm2#L4661):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
+db.document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-78)
@@ -26339,7 +26339,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_pool_set_structured_log_opts ( mongoc_clien
 **Форма вызова [`mongoc_client_pool_set_structured_log_opts`](../db.lm2#L4674):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
+db.document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-600)
@@ -26369,7 +26369,7 @@ MONGOC_EXPORT ( mongoc_client_t * ) mongoc_client_pool_try_pop ( mongoc_client_p
 **Форма вызова [`mongoc_client_pool_try_pop`](../db.lm2#L10917):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
+db.document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
 ```
 
 **Реализация C:** [mongoc-client-pool.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-368)
@@ -26405,7 +26405,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_read_command_with_opts ( mongoc_client_t * 
 **Форма вызова [`mongoc_client_read_command_with_opts`](../db.lm2#L5024):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2049)
@@ -26441,7 +26441,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_read_write_command_with_opts ( mongoc_clien
 **Форма вызова [`mongoc_client_read_write_command_with_opts`](../db.lm2#L5040):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2096)
@@ -26469,7 +26469,7 @@ MONGOC_EXPORT ( void ) mongoc_client_reset ( mongoc_client_t * client )
 **Форма вызова [`mongoc_client_reset`](../db.lm2#L10976):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_reset(input_client)
+db.document\mongo_c_driver\mongoc_client_reset(input_client)
 ```
 
 **Реализация C:** [mongoc-client.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2689)
@@ -26502,7 +26502,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_client_select_server ( mo
 **Форма вызова [`mongoc_client_select_server`](../db.lm2#L5112):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
+db.document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2453)
@@ -26533,7 +26533,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_abort_transaction ( mongoc_client_s
 **Форма вызова [`mongoc_client_session_abort_transaction`](../db.lm2#L4764):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
+db.document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1329)
@@ -26562,7 +26562,7 @@ MONGOC_EXPORT ( void ) mongoc_client_session_advance_cluster_time ( mongoc_clien
 **Форма вызова [`mongoc_client_session_advance_cluster_time`](../db.lm2#L4794):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
+db.document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
 ```
 
 **Реализация C:** [mongoc-client-session.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-886)
@@ -26592,7 +26592,7 @@ MONGOC_EXPORT ( void ) mongoc_client_session_advance_operation_time ( mongoc_cli
 **Форма вызова [`mongoc_client_session_advance_operation_time`](../db.lm2#L4823):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
+db.document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
 ```
 
 **Реализация C:** [mongoc-client-session.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-920)
@@ -26624,7 +26624,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_append ( const mongoc_client_sessio
 **Форма вызова [`mongoc_client_session_append`](../db.lm2#L1785):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1654)
@@ -26656,7 +26656,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_commit_transaction ( mongoc_client_
 **Форма вызова [`mongoc_client_session_commit_transaction`](../db.lm2#L4781):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1256)
@@ -26684,7 +26684,7 @@ MONGOC_EXPORT ( void ) mongoc_client_session_destroy ( mongoc_client_session_t *
 **Форма вызова [`mongoc_client_session_destroy`](../db.lm2#L10945):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_destroy(input_session)
+db.document\mongo_c_driver\mongoc_client_session_destroy(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1672)
@@ -26714,7 +26714,7 @@ MONGOC_EXPORT ( mongoc_client_t * ) mongoc_client_session_get_client ( const mon
 **Форма вызова [`mongoc_client_session_get_client`](../db.lm2#L9525):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_client(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_client(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-812)
@@ -26744,7 +26744,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_client_session_get_cluster_time ( const 
 **Форма вызова [`mongoc_client_session_get_cluster_time`](../db.lm2#L9499):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-838)
@@ -26774,7 +26774,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_get_dirty ( mongoc_client_session_t
 **Форма вызова [`mongoc_client_session_get_dirty`](../db.lm2#L10936):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
 ```
 
 <a id="worked-capi_27f3286ddb63bf91"></a>
@@ -26784,7 +26784,7 @@ db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+flag :native_bool db.document\mongo_c_driver\mongoc_client_session_get_dirty(session)
 if: flag
     matches += 1
 ```
@@ -26818,7 +26818,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_client_session_get_lsid ( const mongoc_c
 **Форма вызова [`mongoc_client_session_get_lsid`](../db.lm2#L9505):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-830)
@@ -26848,7 +26848,7 @@ MONGOC_EXPORT ( void ) mongoc_client_session_get_operation_time ( const mongoc_c
 **Форма вызова [`mongoc_client_session_get_operation_time`](../db.lm2#L1798):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
+db.document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
 ```
 
 **Реализация C:** [mongoc-client-session.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-907)
@@ -26878,7 +26878,7 @@ MONGOC_EXPORT ( const mongoc_session_opt_t * ) mongoc_client_session_get_opts ( 
 **Форма вызова [`mongoc_client_session_get_opts`](../db.lm2#L9515):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-821)
@@ -26908,7 +26908,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_client_session_get_server_id ( const mongoc_cl
 **Форма вызова [`mongoc_client_session_get_server_id`](../db.lm2#L9545):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-850)
@@ -26941,7 +26941,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_get_snapshot_time ( const mongoc_cl
 **Форма вызова [`mongoc_client_session_get_snapshot_time`](../db.lm2#L1815):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
+db.document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-858)
@@ -26971,7 +26971,7 @@ MONGOC_EXPORT ( mongoc_transaction_state_t ) mongoc_client_session_get_transacti
 **Форма вызова [`mongoc_client_session_get_transaction_state`](../db.lm2#L9479):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
+db.document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1227)
@@ -27001,7 +27001,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_in_transaction ( const mongoc_clien
 **Форма вызова [`mongoc_client_session_in_transaction`](../db.lm2#L9489):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
+db.document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1215)
@@ -27033,7 +27033,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_start_transaction ( mongoc_client_s
 **Форма вызова [`mongoc_client_session_start_transaction`](../db.lm2#L4810):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1129)
@@ -27068,7 +27068,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_session_with_transaction ( mongoc_client_se
 **Форма вызова [`mongoc_client_session_with_transaction`](../db.lm2#L4750):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client-session.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-968)
@@ -27100,7 +27100,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_set_apm_callbacks ( mongoc_client_t * clien
 **Форма вызова [`mongoc_client_set_apm_callbacks`](../db.lm2#L5295):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
+db.document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
 ```
 
 **Реализация C:** [mongoc-client.c:2379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2379)
@@ -27151,7 +27151,7 @@ collection = mongoc_client_get_collection(client, "db_name", "coll_name");
 **Форма вызова [`mongoc_client_set_appname`](../db.lm2#L4836):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
+db.document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
 ```
 
 **Реализация C:** [mongoc-client.c:2524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2524)
@@ -27202,7 +27202,7 @@ cursor = mongoc_collection_find_with_opts(collection,
 **Форма вызова [`mongoc_client_set_error_api`](../db.lm2#L5064):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
+db.document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
 ```
 
 **Реализация C:** [mongoc-client.c:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2497)
@@ -27233,7 +27233,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_set_oidc_callback ( mongoc_client_t * clien
 **Форма вызова [`mongoc_client_set_oidc_callback`](../db.lm2#L5173):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
+db.document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
 ```
 
 **Реализация C:** [mongoc-client.c:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2800)
@@ -27269,7 +27269,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_read_concern ( mongoc_client_t * client
 **Форма вызова [`mongoc_client_set_read_concern`](../db.lm2#L5188):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
+db.document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
 ```
 
 <details>
@@ -27314,7 +27314,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_read_prefs ( mongoc_client_t * client ,
 **Форма вызова [`mongoc_client_set_read_prefs`](../db.lm2#L5203):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
+db.document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
 ```
 
 <details>
@@ -27355,7 +27355,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_set_server_api ( mongoc_client_t * client ,
 **Форма вызова [`mongoc_client_set_server_api`](../db.lm2#L5219):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
+db.document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2737)
@@ -27384,7 +27384,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_sockettimeoutms ( mongoc_client_t * cli
 **Форма вызова [`mongoc_client_set_sockettimeoutms`](../db.lm2#L5052):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_timeoutms)
+db.document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_timeoutms)
 ```
 
 **Реализация C:** [mongoc-client.c:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1231)
@@ -27413,7 +27413,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_ssl_opts ( mongoc_client_t * client , c
 **Форма вызова [`mongoc_client_set_ssl_opts`](../db.lm2#L5251):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
+db.document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
 ```
 
 **Реализация C:** [mongoc-client.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1006)
@@ -27443,7 +27443,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_stream_initiator ( mongoc_client_t * cl
 **Форма вызова [`mongoc_client_set_stream_initiator`](../db.lm2#L5079):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_stream_initiator(input_client input_initiator input_user_data)
+db.document\mongo_c_driver\mongoc_client_set_stream_initiator(input_client input_initiator input_user_data)
 ```
 
 **Реализация C:** [mongoc-client.c:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2343)
@@ -27474,7 +27474,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_set_structured_log_opts ( mongoc_client_t *
 **Форма вызова [`mongoc_client_set_structured_log_opts`](../db.lm2#L5265):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
+db.document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
 ```
 
 **Реализация C:** [mongoc-client.c:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2396)
@@ -27504,7 +27504,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_usleep_impl ( mongoc_client_t * client 
 **Форма вызова [`mongoc_client_set_usleep_impl`](../db.lm2#L5093):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
+db.document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
 ```
 
 **Реализация C:** [mongoc-util.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=ru#line-110)
@@ -27540,7 +27540,7 @@ MONGOC_EXPORT ( void ) mongoc_client_set_write_concern ( mongoc_client_t * clien
 **Форма вызова [`mongoc_client_set_write_concern`](../db.lm2#L5280):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
+db.document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
 ```
 
 <details>
@@ -27588,7 +27588,7 @@ MONGOC_EXPORT ( mongoc_client_session_t * ) mongoc_client_start_session ( mongoc
 **Форма вызова [`mongoc_client_start_session`](../db.lm2#L5238):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
+db.document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
 ```
 
 <details>
@@ -27632,7 +27632,7 @@ MONGOC_EXPORT ( mongoc_change_stream_t * ) mongoc_client_watch ( mongoc_client_t
 **Форма вызова [`mongoc_client_watch`](../db.lm2#L5159):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
+db.document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
 ```
 
 **Реализация C:** [mongoc-client.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2715)
@@ -27667,7 +27667,7 @@ MONGOC_EXPORT ( bool ) mongoc_client_write_command_with_opts ( mongoc_client_t *
 **Форма вызова [`mongoc_client_write_command_with_opts`](../db.lm2#L4954):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-client.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2073)
@@ -27701,7 +27701,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_collection_aggregate ( mongoc_collect
 **Форма вызова [`mongoc_collection_aggregate`](../db.lm2#L5464):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
+db.document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-collection.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-282)
@@ -27735,7 +27735,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_command_simple ( mongoc_collection_t * 
 **Форма вызова [`mongoc_collection_command_simple`](../db.lm2#L5914):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-450)
@@ -27770,7 +27770,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_command_with_opts ( mongoc_collection_t
 **Форма вызова [`mongoc_collection_command_with_opts`](../db.lm2#L5838):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-419)
@@ -27800,7 +27800,7 @@ MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_collection_copy ( mongoc_collecti
 **Форма вызова [`mongoc_collection_copy`](../db.lm2#L10998):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_copy(input_collection)
+db.document\mongo_c_driver\mongoc_collection_copy(input_collection)
 ```
 
 **Реализация C:** [mongoc-collection.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-266)
@@ -27835,7 +27835,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_collection_count_documents ( mongoc_collection_
 **Форма вызова [`mongoc_collection_count_documents`](../db.lm2#L5767):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-600)
@@ -27866,7 +27866,7 @@ MONGOC_EXPORT ( mongoc_bulk_operation_t * ) mongoc_collection_create_bulk_operat
 **Форма вызова [`mongoc_collection_create_bulk_operation_with_opts`](../db.lm2#L5539):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(input_collection input_opts)
+db.document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(input_collection input_opts)
 ```
 
 **Реализация C:** [mongoc-collection.c:2185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2185)
@@ -27901,7 +27901,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_create_indexes_with_opts ( mongoc_colle
 **Форма вызова [`mongoc_collection_create_indexes_with_opts`](../db.lm2#L5983):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:2563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2563)
@@ -27935,7 +27935,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_delete_many ( mongoc_collection_t * col
 **Форма вызова [`mongoc_collection_delete_many`](../db.lm2#L5632):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1857)
@@ -27969,7 +27969,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_delete_one ( mongoc_collection_t * coll
 **Форма вызова [`mongoc_collection_delete_one`](../db.lm2#L5646):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1831)
@@ -28016,7 +28016,7 @@ MONGOC_EXPORT ( void ) mongoc_collection_destroy ( mongoc_collection_t * collect
 **Форма вызова [`mongoc_collection_destroy`](../db.lm2#L11020):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_destroy(input_collection)
+db.document\mongo_c_driver\mongoc_collection_destroy(input_collection)
 ```
 
 **Реализация C:** [mongoc-collection.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-214)
@@ -28047,7 +28047,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_drop ( mongoc_collection_t * collection
 **Форма вызова [`mongoc_collection_drop`](../db.lm2#L5525):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
+db.document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-688)
@@ -28079,7 +28079,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_drop_index ( mongoc_collection_t * coll
 **Форма вызова [`mongoc_collection_drop_index`](../db.lm2#L5402):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
+db.document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-858)
@@ -28112,7 +28112,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_drop_index_with_opts ( mongoc_collectio
 **Форма вызова [`mongoc_collection_drop_index_with_opts`](../db.lm2#L5421):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
+db.document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-867)
@@ -28144,7 +28144,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_drop_with_opts ( mongoc_collection_t * 
 **Форма вызова [`mongoc_collection_drop_with_opts`](../db.lm2#L5569):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
+db.document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-786)
@@ -28178,7 +28178,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_collection_estimated_document_count ( mongoc_co
 **Форма вызова [`mongoc_collection_estimated_document_count`](../db.lm2#L5892):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-484)
@@ -28225,7 +28225,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify ( mongoc_collection_t *
 **Форма вызова [`mongoc_collection_find_and_modify`](../db.lm2#L5742):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
 ```
 
 <details>
@@ -28291,7 +28291,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify_with_opts ( mongoc_coll
 **Форма вызова [`mongoc_collection_find_and_modify_with_opts`](../db.lm2#L5812):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
 ```
 
 <details>
@@ -28337,7 +28337,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_collection_find_indexes_with_opts ( m
 **Форма вызова [`mongoc_collection_find_indexes_with_opts`](../db.lm2#L5552):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
+db.document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
 ```
 
 **Реализация C:** [mongoc-collection.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1093)
@@ -28399,7 +28399,7 @@ while (mongoc_cursor_next(cursor, &doc)) {
 **Форма вызова [`mongoc_collection_find_with_opts`](../db.lm2#L5786):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
+db.document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
 ```
 
 <a id="worked-capi_bdd1c714b8d57024"></a>
@@ -28408,7 +28408,7 @@ db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection inp
 Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@db\document\mongo_c_driver\mongoc_cursor_t db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
 hasAddress :int (address != 0)
 ```
 
@@ -28460,7 +28460,7 @@ MONGOC_EXPORT ( const char * ) mongoc_collection_get_name ( mongoc_collection_t 
 **Форма вызова [`mongoc_collection_get_name`](../db.lm2#L11011):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
+db.document\mongo_c_driver\mongoc_collection_get_name(input_collection)
 ```
 
 <details>
@@ -28506,7 +28506,7 @@ MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_collection_get_read_conce
 **Форма вызова [`mongoc_collection_get_read_concern`](../db.lm2#L9621):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
+db.document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
 ```
 
 <details>
@@ -28552,7 +28552,7 @@ MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_collection_get_read_prefs (
 **Форма вызова [`mongoc_collection_get_read_prefs`](../db.lm2#L9634):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
+db.document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
 ```
 
 <details>
@@ -28598,7 +28598,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_collection_get_write_con
 **Форма вызова [`mongoc_collection_get_write_concern`](../db.lm2#L9647):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
+db.document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
 ```
 
 <details>
@@ -28641,7 +28641,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_insert ( mongoc_collection_t * collecti
 **Форма вызова [`mongoc_collection_insert`](../db.lm2#L5443):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
+db.document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1129)
@@ -28682,7 +28682,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_insert_many ( mongoc_collection_t * col
 **Форма вызова [`mongoc_collection_insert_many`](../db.lm2#L6007):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
 ```
 
 <details>
@@ -28753,7 +28753,7 @@ bson_free(str);
 **Форма вызова [`mongoc_collection_insert_one`](../db.lm2#L5611):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
 ```
 
 <a id="worked-capi_53b6480514cd2f3c"></a>
@@ -28763,7 +28763,7 @@ db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_d
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+flag :native_bool db.document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
 if: flag
     matches += 1
 ```
@@ -28808,7 +28808,7 @@ MONGOC_EXPORT ( char * ) mongoc_collection_keys_to_index_string ( const bson_t *
 **Форма вызова [`mongoc_collection_keys_to_index_string`](../db.lm2#L8493):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
+db.document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
 ```
 
 **Реализация C:** [mongoc-collection.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-901)
@@ -28843,7 +28843,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_read_command_with_opts ( mongoc_collect
 **Форма вызова [`mongoc_collection_read_command_with_opts`](../db.lm2#L5854):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-348)
@@ -28878,7 +28878,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_read_write_command_with_opts ( mongoc_c
 **Форма вызова [`mongoc_collection_read_write_command_with_opts`](../db.lm2#L5869):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-394)
@@ -28912,7 +28912,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_remove ( mongoc_collection_t * collecti
 **Форма вызова [`mongoc_collection_remove`](../db.lm2#L5487):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
+db.document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1700)
@@ -28950,7 +28950,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_rename ( mongoc_collection_t * collecti
 **Форма вызова [`mongoc_collection_rename`](../db.lm2#L5386):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
+db.document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
 ```
 
 <details>
@@ -29004,7 +29004,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_rename_with_opts ( mongoc_collection_t 
 **Форма вызова [`mongoc_collection_rename_with_opts`](../db.lm2#L5365):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
+db.document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:2112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2112)
@@ -29039,7 +29039,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_replace_one ( mongoc_collection_t * col
 **Форма вызова [`mongoc_collection_replace_one`](../db.lm2#L5670):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1654)
@@ -29075,7 +29075,7 @@ MONGOC_EXPORT ( void ) mongoc_collection_set_read_concern ( mongoc_collection_t 
 **Форма вызова [`mongoc_collection_set_read_concern`](../db.lm2#L5929):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
+db.document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
 ```
 
 <details>
@@ -29120,7 +29120,7 @@ MONGOC_EXPORT ( void ) mongoc_collection_set_read_prefs ( mongoc_collection_t * 
 **Форма вызова [`mongoc_collection_set_read_prefs`](../db.lm2#L5944):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
+db.document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
 ```
 
 <details>
@@ -29165,7 +29165,7 @@ MONGOC_EXPORT ( void ) mongoc_collection_set_write_concern ( mongoc_collection_t
 **Форма вызова [`mongoc_collection_set_write_concern`](../db.lm2#L5959):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
+db.document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
 ```
 
 <details>
@@ -29209,7 +29209,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_update ( mongoc_collection_t * collecti
 **Форма вызова [`mongoc_collection_update`](../db.lm2#L5511):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
+db.document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1346)
@@ -29244,7 +29244,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_update_many ( mongoc_collection_t * col
 **Форма вызова [`mongoc_collection_update_many`](../db.lm2#L5693):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1609)
@@ -29279,7 +29279,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_update_one ( mongoc_collection_t * coll
 **Форма вызова [`mongoc_collection_update_one`](../db.lm2#L5709):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:1564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1564)
@@ -29311,7 +29311,7 @@ MONGOC_EXPORT ( mongoc_change_stream_t * ) mongoc_collection_watch ( const mongo
 **Форма вызова [`mongoc_collection_watch`](../db.lm2#L1844):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
+db.document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
 ```
 
 **Реализация C:** [mongoc-collection.c:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2529)
@@ -29345,7 +29345,7 @@ MONGOC_EXPORT ( bool ) mongoc_collection_write_command_with_opts ( mongoc_collec
 **Форма вызова [`mongoc_collection_write_command_with_opts`](../db.lm2#L5591):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-collection.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-373)
@@ -29375,7 +29375,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_cursor_clone ( const mongoc_cursor_t 
 **Форма вызова [`mongoc_cursor_clone`](../db.lm2#L9684):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1210)
@@ -29405,7 +29405,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_cursor_current ( const mongoc_cursor_t *
 **Форма вызова [`mongoc_cursor_current`](../db.lm2#L9674):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_current(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1258)
@@ -29453,7 +29453,7 @@ MONGOC_EXPORT ( void ) mongoc_cursor_destroy ( mongoc_cursor_t * cursor )
 **Форма вызова [`mongoc_cursor_destroy`](../db.lm2#L11040):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-585)
@@ -29504,7 +29504,7 @@ mongoc_collection_destroy(collection);
 **Форма вызова [`mongoc_cursor_error`](../db.lm2#L6034):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
+db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1013)
@@ -29536,7 +29536,7 @@ MONGOC_EXPORT ( bool ) mongoc_cursor_error_document ( mongoc_cursor_t * cursor ,
 **Форма вызова [`mongoc_cursor_error_document`](../db.lm2#L6051):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
+db.document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1022)
@@ -29566,7 +29566,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_cursor_get_batch_size ( const mongoc_cursor_t 
 **Форма вызова [`mongoc_cursor_get_batch_size`](../db.lm2#L9694):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1297)
@@ -29617,7 +29617,7 @@ MONGOC_EXPORT ( void ) mongoc_cursor_get_host ( mongoc_cursor_t * cursor , mongo
 **Форма вызова [`mongoc_cursor_get_host`](../db.lm2#L6063):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
+db.document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1183)
@@ -29647,7 +29647,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_cursor_get_id ( const mongoc_cursor_t * cursor 
 **Форма вызова [`mongoc_cursor_get_id`](../db.lm2#L9658):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1373)
@@ -29677,7 +29677,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_cursor_get_limit ( const mongoc_cursor_t * curs
 **Форма вызова [`mongoc_cursor_get_limit`](../db.lm2#L9664):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1324)
@@ -29707,7 +29707,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_cursor_get_max_await_time_ms ( const mongoc_cu
 **Форма вызова [`mongoc_cursor_get_max_await_time_ms`](../db.lm2#L9700):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1393)
@@ -29737,7 +29737,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_cursor_get_server_id ( const mongoc_cursor_t *
 **Форма вызова [`mongoc_cursor_get_server_id`](../db.lm2#L9706):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1364)
@@ -29767,7 +29767,7 @@ MONGOC_EXPORT ( bool ) mongoc_cursor_more ( mongoc_cursor_t * cursor )
 **Форма вызова [`mongoc_cursor_more`](../db.lm2#L11031):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
+db.document\mongo_c_driver\mongoc_cursor_more(input_cursor)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1168)
@@ -29799,7 +29799,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_cursor_new_from_command_reply_with_op
 **Форма вызова [`mongoc_cursor_new_from_command_reply_with_opts`](../db.lm2#L7868):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
+db.document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1408)
@@ -29850,7 +29850,7 @@ if (mongoc_cursor_error(cursor, &error)) {
 **Форма вызова [`mongoc_cursor_next`](../db.lm2#L6077):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
+db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1080)
@@ -29879,7 +29879,7 @@ MONGOC_EXPORT ( void ) mongoc_cursor_set_batch_size ( mongoc_cursor_t * cursor ,
 **Форма вызова [`mongoc_cursor_set_batch_size`](../db.lm2#L6089):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
+db.document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1267)
@@ -29933,7 +29933,7 @@ MONGOC_EXPORT ( bool ) mongoc_cursor_set_limit ( mongoc_cursor_t * cursor , int6
 **Форма вызова [`mongoc_cursor_set_limit`](../db.lm2#L6020):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
+db.document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1306)
@@ -29962,7 +29962,7 @@ MONGOC_EXPORT ( void ) mongoc_cursor_set_max_await_time_ms ( mongoc_cursor_t * c
 **Форма вызова [`mongoc_cursor_set_max_await_time_ms`](../db.lm2#L6101):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
+db.document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1382)
@@ -29993,7 +29993,7 @@ MONGOC_EXPORT ( bool ) mongoc_cursor_set_server_id ( mongoc_cursor_t * cursor , 
 **Форма вызова [`mongoc_cursor_set_server_id`](../db.lm2#L6113):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
+db.document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
 ```
 
 **Реализация C:** [mongoc-cursor.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1343)
@@ -30031,7 +30031,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_add_user ( mongoc_database_t * database ,
 **Форма вызова [`mongoc_database_add_user`](../db.lm2#L6147):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
+db.document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-409)
@@ -30064,7 +30064,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_database_aggregate ( mongoc_database_
 **Форма вызова [`mongoc_database_aggregate`](../db.lm2#L6312):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
+db.document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-database.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-134)
@@ -30098,7 +30098,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_command_simple ( mongoc_database_t * data
 **Форма вызова [`mongoc_database_command_simple`](../db.lm2#L6412):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
+db.document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-181)
@@ -30153,7 +30153,7 @@ if (r) {
 **Форма вызова [`mongoc_database_command_with_opts`](../db.lm2#L6338):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-278)
@@ -30190,7 +30190,7 @@ MONGOC_EXPORT ( mongoc_database_t * ) mongoc_database_copy ( mongoc_database_t *
 **Форма вызова [`mongoc_database_copy`](../db.lm2#L11054):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_copy(input_database)
+db.document\mongo_c_driver\mongoc_database_copy(input_database)
 ```
 
 <details>
@@ -30233,7 +30233,7 @@ MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_database_create_collection ( mong
 **Форма вызова [`mongoc_database_create_collection`](../db.lm2#L6200):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
+db.document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1173)
@@ -30286,7 +30286,7 @@ MONGOC_EXPORT ( void ) mongoc_database_destroy ( mongoc_database_t * database )
 **Форма вызова [`mongoc_database_destroy`](../db.lm2#L11076):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_destroy(input_database)
+db.document\mongo_c_driver\mongoc_database_destroy(input_database)
 ```
 
 <details>
@@ -30330,7 +30330,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_drop ( mongoc_database_t * database , bso
 **Форма вызова [`mongoc_database_drop`](../db.lm2#L6216):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
+db.document\mongo_c_driver\mongoc_database_drop(input_database input_error)
 ```
 
 <a id="worked-capi_f0dd057c68bc239f"></a>
@@ -30340,7 +30340,7 @@ db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+flag :native_bool db.document\mongo_c_driver\mongoc_database_drop(database givenError)
 if: flag
     matches += 1
 ```
@@ -30392,7 +30392,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_drop_with_opts ( mongoc_database_t * data
 **Форма вызова [`mongoc_database_drop_with_opts`](../db.lm2#L6255):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
+db.document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-327)
@@ -30423,7 +30423,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_database_find_collections_with_opts (
 **Форма вызова [`mongoc_database_find_collections_with_opts`](../db.lm2#L6238):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
+db.document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
 ```
 
 **Реализация C:** [mongoc-database.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-680)
@@ -30454,7 +30454,7 @@ MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_database_get_collection ( mongoc_
 **Форма вызова [`mongoc_database_get_collection`](../db.lm2#L6126):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
+db.document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
 ```
 
 **Реализация C:** [mongoc-database.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1214)
@@ -30486,7 +30486,7 @@ MONGOC_EXPORT ( char * * ) mongoc_database_get_collection_names_with_opts ( mong
 **Форма вызова [`mongoc_database_get_collection_names_with_opts`](../db.lm2#L6271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
+db.document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-703)
@@ -30516,7 +30516,7 @@ MONGOC_EXPORT ( const char * ) mongoc_database_get_name ( mongoc_database_t * da
 **Форма вызова [`mongoc_database_get_name`](../db.lm2#L11064):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_name(input_database)
+db.document\mongo_c_driver\mongoc_database_get_name(input_database)
 ```
 
 **Реализация C:** [mongoc-database.c:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1229)
@@ -30553,7 +30553,7 @@ MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_database_get_read_concern
 **Форма вызова [`mongoc_database_get_read_concern`](../db.lm2#L9720):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
+db.document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
 ```
 
 <details>
@@ -30592,7 +30592,7 @@ MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_database_get_read_prefs ( c
 **Форма вызова [`mongoc_database_get_read_prefs`](../db.lm2#L9730):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
+db.document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
 ```
 
 **Реализация C:** [mongoc-database.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-464)
@@ -30629,7 +30629,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_database_get_write_conce
 **Форма вызова [`mongoc_database_get_write_concern`](../db.lm2#L9743):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
+db.document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
 ```
 
 <details>
@@ -30672,7 +30672,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_has_collection ( mongoc_database_t * data
 **Форма вызова [`mongoc_database_has_collection`](../db.lm2#L6166):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
+db.document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
 ```
 
 <a id="worked-capi_1e8a8612928f6ae1"></a>
@@ -30682,7 +30682,7 @@ db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_n
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+flag :native_bool db.document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
 if: flag
     matches += 1
 ```
@@ -30721,7 +30721,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_read_command_with_opts ( mongoc_database_
 **Форма вызова [`mongoc_database_read_command_with_opts`](../db.lm2#L6354):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-213)
@@ -30756,7 +30756,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_read_write_command_with_opts ( mongoc_dat
 **Форма вызова [`mongoc_database_read_write_command_with_opts`](../db.lm2#L6369):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-255)
@@ -30787,7 +30787,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_remove_all_users ( mongoc_database_t * da
 **Форма вызова [`mongoc_database_remove_all_users`](../db.lm2#L6224):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
+db.document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-376)
@@ -30819,7 +30819,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_remove_user ( mongoc_database_t * databas
 **Форма вызова [`mongoc_database_remove_user`](../db.lm2#L6181):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
+db.document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-356)
@@ -30855,7 +30855,7 @@ MONGOC_EXPORT ( void ) mongoc_database_set_read_concern ( mongoc_database_t * da
 **Форма вызова [`mongoc_database_set_read_concern`](../db.lm2#L6427):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
+db.document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
 ```
 
 <details>
@@ -30900,7 +30900,7 @@ MONGOC_EXPORT ( void ) mongoc_database_set_read_prefs ( mongoc_database_t * data
 **Форма вызова [`mongoc_database_set_read_prefs`](../db.lm2#L6442):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
+db.document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
 ```
 
 <details>
@@ -30945,7 +30945,7 @@ MONGOC_EXPORT ( void ) mongoc_database_set_write_concern ( mongoc_database_t * d
 **Форма вызова [`mongoc_database_set_write_concern`](../db.lm2#L6457):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
+db.document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
 ```
 
 <details>
@@ -30986,7 +30986,7 @@ MONGOC_EXPORT ( mongoc_change_stream_t * ) mongoc_database_watch ( const mongoc_
 **Форма вызова [`mongoc_database_watch`](../db.lm2#L1860):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
+db.document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
 ```
 
 **Реализация C:** [mongoc-database.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1238)
@@ -31020,7 +31020,7 @@ MONGOC_EXPORT ( bool ) mongoc_database_write_command_with_opts ( mongoc_database
 **Форма вызова [`mongoc_database_write_command_with_opts`](../db.lm2#L6293):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
+db.document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
 ```
 
 **Реализация C:** [mongoc-database.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-236)
@@ -31051,7 +31051,7 @@ MONGOC_EXPORT ( bool ) mongoc_error_has_label ( const bson_t * reply , const cha
 **Форма вызова [`mongoc_error_has_label`](../db.lm2#L1552):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
+db.document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
 ```
 
 <a id="worked-capi_48591b72c79465ab"></a>
@@ -31061,7 +31061,7 @@ db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+flag :native_bool db.document\mongo_c_driver\mongoc_error_has_label(reply label)
 if: flag
     matches += 1
 ```
@@ -31096,7 +31096,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_append ( mongoc_find_and_modi
 **Форма вызова [`mongoc_find_and_modify_opts_append`](../db.lm2#L6495):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_extra)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_extra)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-180)
@@ -31126,7 +31126,7 @@ MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_destroy ( mongoc_find_and_mod
 **Форма вызова [`mongoc_find_and_modify_opts_destroy`](../db.lm2#L11087):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-207)
@@ -31156,7 +31156,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_get_bypass_document_validatio
 **Форма вызова [`mongoc_find_and_modify_opts_get_bypass_document_validation`](../db.lm2#L9764):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(input_opts)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(input_opts)
 ```
 
 <a id="worked-capi_41f4748c2c9bcd1e"></a>
@@ -31166,7 +31166,7 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_valid
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+flag :native_bool db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
 if: flag
     matches += 1
 ```
@@ -31199,7 +31199,7 @@ MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_get_extra ( const mongoc_find
 **Форма вызова [`mongoc_find_and_modify_opts_get_extra`](../db.lm2#L1873):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(input_opts input_extra)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(input_opts input_extra)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-192)
@@ -31228,7 +31228,7 @@ MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_get_fields ( const mongoc_fin
 **Форма вызова [`mongoc_find_and_modify_opts_get_fields`](../db.lm2#L1885):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(input_opts input_fields)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(input_opts input_fields)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-116)
@@ -31258,7 +31258,7 @@ MONGOC_EXPORT ( mongoc_find_and_modify_flags_t ) mongoc_find_and_modify_opts_get
 **Форма вызова [`mongoc_find_and_modify_opts_get_flags`](../db.lm2#L9754):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(input_opts)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(input_opts)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-138)
@@ -31288,7 +31288,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_find_and_modify_opts_get_max_time_ms ( const m
 **Форма вызова [`mongoc_find_and_modify_opts_get_max_time_ms`](../db.lm2#L9774):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(input_opts)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(input_opts)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-172)
@@ -31317,7 +31317,7 @@ MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_get_sort ( const mongoc_find_
 **Форма вызова [`mongoc_find_and_modify_opts_get_sort`](../db.lm2#L1897):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(input_opts input_sort)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(input_opts input_sort)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-62)
@@ -31346,7 +31346,7 @@ MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_get_update ( const mongoc_fin
 **Форма вызова [`mongoc_find_and_modify_opts_get_update`](../db.lm2#L1909):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts input_update)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts input_update)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-89)
@@ -31376,7 +31376,7 @@ MONGOC_EXPORT ( mongoc_find_and_modify_opts_t * ) mongoc_find_and_modify_opts_ne
 **Форма вызова [`mongoc_find_and_modify_opts_new`](../db.lm2#L8315):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_new()
 ```
 
 <details>
@@ -31414,7 +31414,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_bypass_document_validatio
 **Форма вызова [`mongoc_find_and_modify_opts_set_bypass_document_validation`](../db.lm2#L6482):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(input_opts input_bypass)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(input_opts input_bypass)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-146)
@@ -31445,7 +31445,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_fields ( mongoc_find_and_
 **Форма вызова [`mongoc_find_and_modify_opts_set_fields`](../db.lm2#L6507):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts input_fields)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts input_fields)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-102)
@@ -31476,7 +31476,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_flags ( mongoc_find_and_m
 **Форма вызова [`mongoc_find_and_modify_opts_set_flags`](../db.lm2#L6470):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts input_flags)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts input_flags)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-129)
@@ -31507,7 +31507,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_max_time_ms ( mongoc_find
 **Форма вызова [`mongoc_find_and_modify_opts_set_max_time_ms`](../db.lm2#L6544):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(input_opts input_max_time_ms)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(input_opts input_max_time_ms)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-163)
@@ -31538,7 +31538,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_sort ( mongoc_find_and_mo
 **Форма вызова [`mongoc_find_and_modify_opts_set_sort`](../db.lm2#L6519):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(input_opts input_sort)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(input_opts input_sort)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-48)
@@ -31569,7 +31569,7 @@ MONGOC_EXPORT ( bool ) mongoc_find_and_modify_opts_set_update ( mongoc_find_and_
 **Форма вызова [`mongoc_find_and_modify_opts_set_update`](../db.lm2#L6531):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts input_update)
+db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts input_update)
 ```
 
 **Реализация C:** [mongoc-find-and-modify.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-75)
@@ -31632,7 +31632,7 @@ MONGOC_EXPORT ( int ) mongoc_get_micro_version ( void )
 **Форма вызова [`mongoc_get_micro_version`](../db.lm2#L8095):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_get_micro_version()
+db.document\mongo_c_driver\mongoc_get_micro_version()
 ```
 
 <details>
@@ -31669,7 +31669,7 @@ MONGOC_EXPORT ( int ) mongoc_get_minor_version ( void )
 **Форма вызова [`mongoc_get_minor_version`](../db.lm2#L8101):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_get_minor_version()
+db.document\mongo_c_driver\mongoc_get_minor_version()
 ```
 
 <details>
@@ -31706,7 +31706,7 @@ MONGOC_EXPORT ( const char * ) mongoc_get_version ( void )
 **Форма вызова [`mongoc_get_version`](../db.lm2#L8086):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_get_version()
+db.document\mongo_c_driver\mongoc_get_version()
 ```
 
 <a id="worked-capi_3413b52c6eb58a36"></a>
@@ -31715,7 +31715,7 @@ db\document\mongo_c_driver\mongoc_get_version()
 Сохраним адрес, возвращённый `mongoc_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char db\document\mongo_c_driver\mongoc_get_version()
+const: address :@char db.document\mongo_c_driver\mongoc_get_version()
 hasAddress :int (address != 0)
 ```
 
@@ -31755,7 +31755,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_abort_upload ( mongoc_stream_t * str
 **Форма вызова [`mongoc_gridfs_bucket_abort_upload`](../db.lm2#L11437):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-537)
@@ -31787,7 +31787,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_delete_by_id ( mongoc_gridfs_bucket_
 **Форма вызова [`mongoc_gridfs_bucket_delete_by_id`](../db.lm2#L6663):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-445)
@@ -31815,7 +31815,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_bucket_destroy ( mongoc_gridfs_bucket_t * b
 **Форма вызова [`mongoc_gridfs_bucket_destroy`](../db.lm2#L11096):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-526)
@@ -31848,7 +31848,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_download_to_stream ( mongoc_gridfs_b
 **Форма вызова [`mongoc_gridfs_bucket_download_to_stream`](../db.lm2#L6696):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-409)
@@ -31880,7 +31880,7 @@ MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_gridfs_bucket_find ( mongoc_gridfs_bu
 **Форма вызова [`mongoc_gridfs_bucket_find`](../db.lm2#L6603):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-487)
@@ -31913,7 +31913,7 @@ MONGOC_EXPORT ( mongoc_gridfs_bucket_t * ) mongoc_gridfs_bucket_new ( mongoc_dat
 **Форма вызова [`mongoc_gridfs_bucket_new`](../db.lm2#L6389):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-84)
@@ -31945,7 +31945,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_gridfs_bucket_open_download_stream ( 
 **Форма вызова [`mongoc_gridfs_bucket_open_download_stream`](../db.lm2#L6678):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-334)
@@ -31979,7 +31979,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_gridfs_bucket_open_upload_stream ( mo
 **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream`](../db.lm2#L6565):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-210)
@@ -32013,7 +32013,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_gridfs_bucket_open_upload_stream_with
 **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../db.lm2#L6624):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-163)
@@ -32044,7 +32044,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_stream_error ( mongoc_stream_t * str
 **Форма вызова [`mongoc_gridfs_bucket_stream_error`](../db.lm2#L7411):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-502)
@@ -32079,7 +32079,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_upload_from_stream ( mongoc_gridfs_b
 **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream`](../db.lm2#L6588):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-299)
@@ -32114,7 +32114,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_bucket_upload_from_stream_with_id ( mongoc_
 **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../db.lm2#L6647):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
+db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-bucket.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-242)
@@ -32147,7 +32147,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file ( mongoc_grid
 **Форма вызова [`mongoc_gridfs_create_file`](../db.lm2#L6934):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
+db.document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-297)
@@ -32181,7 +32181,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file_from_stream (
 **Форма вызова [`mongoc_gridfs_create_file_from_stream`](../db.lm2#L6950):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
+db.document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
 ```
 
 <details>
@@ -32216,7 +32216,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_destroy ( mongoc_gridfs_t * gridfs )
 **Форма вызова [`mongoc_gridfs_destroy`](../db.lm2#L11222):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
+db.document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-162)
@@ -32247,7 +32247,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_drop ( mongoc_gridfs_t * gridfs , bson_erro
 **Форма вызова [`mongoc_gridfs_drop`](../db.lm2#L6885):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
+db.document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-141)
@@ -32275,7 +32275,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_destroy ( mongoc_gridfs_file_t * file 
 **Форма вызова [`mongoc_gridfs_file_destroy`](../db.lm2#L11198):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-371)
@@ -32306,7 +32306,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_file_error ( mongoc_gridfs_file_t * file , 
 **Форма вызова [`mongoc_gridfs_file_error`](../db.lm2#L6764):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
+db.document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1072)
@@ -32336,7 +32336,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_gridfs_file_get_aliases ( mongoc_gridfs_
 **Форма вызова [`mongoc_gridfs_file_get_aliases`](../db.lm2#L11176):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-105) · [тело макроса: mongoc-gridfs-file.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -32366,7 +32366,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_gridfs_file_get_chunk_size ( mongoc_gridfs_file
 **Форма вызова [`mongoc_gridfs_file_get_chunk_size`](../db.lm2#L11143):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1104)
@@ -32396,7 +32396,7 @@ MONGOC_EXPORT ( const char * ) mongoc_gridfs_file_get_content_type ( mongoc_grid
 **Форма вызова [`mongoc_gridfs_file_get_content_type`](../db.lm2#L11124):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-104) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -32426,7 +32426,7 @@ MONGOC_EXPORT ( const char * ) mongoc_gridfs_file_get_filename ( mongoc_gridfs_f
 **Форма вызова [`mongoc_gridfs_file_get_filename`](../db.lm2#L11129):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-103) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -32480,7 +32480,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_gridfs_file_get_length ( mongoc_gridfs_file_t *
 **Форма вызова [`mongoc_gridfs_file_get_length`](../db.lm2#L11152):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1096)
@@ -32510,7 +32510,7 @@ MONGOC_EXPORT ( const char * ) mongoc_gridfs_file_get_md5 ( mongoc_gridfs_file_t
 **Форма вызова [`mongoc_gridfs_file_get_md5`](../db.lm2#L11134):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-102) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -32540,7 +32540,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_gridfs_file_get_metadata ( mongoc_gridfs
 **Форма вызова [`mongoc_gridfs_file_get_metadata`](../db.lm2#L11181):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-106) · [тело макроса: mongoc-gridfs-file.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -32570,7 +32570,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_gridfs_file_get_upload_date ( mongoc_gridfs_fil
 **Форма вызова [`mongoc_gridfs_file_get_upload_date`](../db.lm2#L11157):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1112)
@@ -32598,7 +32598,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_list_destroy ( mongoc_gridfs_file_list
 **Форма вызова [`mongoc_gridfs_file_list_destroy`](../db.lm2#L11114):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
+db.document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
 ```
 
 **Реализация C:** [mongoc-gridfs-file-list.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-120)
@@ -32629,7 +32629,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_file_list_error ( mongoc_gridfs_file_list_t
 **Форма вызова [`mongoc_gridfs_file_list_error`](../db.lm2#L6709):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
+db.document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-file-list.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-113)
@@ -32659,7 +32659,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_file_list_next ( mongoc_g
 **Форма вызова [`mongoc_gridfs_file_list_next`](../db.lm2#L11106):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
+db.document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
 ```
 
 **Реализация C:** [mongoc-gridfs-file-list.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-93)
@@ -32695,7 +32695,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_readv ( mongoc_gridfs_file_t * file
 **Форма вызова [`mongoc_gridfs_file_readv`](../db.lm2#L6842):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
+db.document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-432)
@@ -32726,7 +32726,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_file_remove ( mongoc_gridfs_file_t * file ,
 **Форма вызова [`mongoc_gridfs_file_remove`](../db.lm2#L6771):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
+db.document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1120)
@@ -32758,7 +32758,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_file_save ( mongoc_gridfs_file_t * file )
 **Форма вызова [`mongoc_gridfs_file_save`](../db.lm2#L11167):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
 ```
 
 <a id="worked-capi_bd2c6530f2e16e42"></a>
@@ -32768,7 +32768,7 @@ db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+flag :native_bool db.document\mongo_c_driver\mongoc_gridfs_file_save(file)
 if: flag
     matches += 1
 ```
@@ -32807,7 +32807,7 @@ MONGOC_EXPORT ( int ) mongoc_gridfs_file_seek ( mongoc_gridfs_file_t * file , in
 **Форма вызова [`mongoc_gridfs_file_seek`](../db.lm2#L6751):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
+db.document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
 ```
 
 <details>
@@ -32849,7 +32849,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_set_aliases ( mongoc_gridfs_file_t * f
 **Форма вызова [`mongoc_gridfs_file_set_aliases`](../db.lm2#L6783):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-105) · [тело макроса: mongoc-gridfs-file.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -32878,7 +32878,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_set_content_type ( mongoc_gridfs_file_
 **Форма вызова [`mongoc_gridfs_file_set_content_type`](../db.lm2#L6720):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-104) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -32907,7 +32907,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_set_filename ( mongoc_gridfs_file_t * 
 **Форма вызова [`mongoc_gridfs_file_set_filename`](../db.lm2#L6726):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-103) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -32941,7 +32941,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_file_set_id ( mongoc_gridfs_file_t * file ,
 **Форма вызова [`mongoc_gridfs_file_set_id`](../db.lm2#L6807):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
 ```
 
 <details>
@@ -32977,7 +32977,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_set_md5 ( mongoc_gridfs_file_t * file 
 **Форма вызова [`mongoc_gridfs_file_set_md5`](../db.lm2#L6732):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-102) · [тело макроса: mongoc-gridfs-file.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-68)
@@ -33006,7 +33006,7 @@ MONGOC_EXPORT ( void ) mongoc_gridfs_file_set_metadata ( mongoc_gridfs_file_t * 
 **Форма вызова [`mongoc_gridfs_file_set_metadata`](../db.lm2#L6790):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
+db.document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
 ```
 
 **Реализация через макрос:** [mongoc-gridfs-file.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-106) · [тело макроса: mongoc-gridfs-file.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-82)
@@ -33036,7 +33036,7 @@ MONGOC_EXPORT ( uint64_t ) mongoc_gridfs_file_tell ( mongoc_gridfs_file_t * file
 **Форма вызова [`mongoc_gridfs_file_tell`](../db.lm2#L11190):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
+db.document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1064)
@@ -33071,7 +33071,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_writev ( mongoc_gridfs_file_t * fil
 **Форма вызова [`mongoc_gridfs_file_writev`](../db.lm2#L6824):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
+db.document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-gridfs-file.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-500)
@@ -33105,7 +33105,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_by_filename ( mo
 **Форма вызова [`mongoc_gridfs_find_one_by_filename`](../db.lm2#L6872):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
+db.document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-222)
@@ -33140,7 +33140,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_with_opts ( mong
 **Форма вызова [`mongoc_gridfs_find_one_with_opts`](../db.lm2#L6920):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
+db.document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-189)
@@ -33174,7 +33174,7 @@ MONGOC_EXPORT ( mongoc_gridfs_file_list_t * ) mongoc_gridfs_find_with_opts ( mon
 **Форма вызова [`mongoc_gridfs_find_with_opts`](../db.lm2#L6901):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
+db.document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-181)
@@ -33204,7 +33204,7 @@ MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_gridfs_get_chunks ( mongoc_gridfs
 **Форма вызова [`mongoc_gridfs_get_chunks`](../db.lm2#L11208):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
+db.document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-320)
@@ -33236,7 +33236,7 @@ MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_gridfs_get_files ( mongoc_gridfs_
 **Форма вызова [`mongoc_gridfs_get_files`](../db.lm2#L11214):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
+db.document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-312)
@@ -33268,7 +33268,7 @@ MONGOC_EXPORT ( bool ) mongoc_gridfs_remove_by_filename ( mongoc_gridfs_t * grid
 **Форма вызова [`mongoc_gridfs_remove_by_filename`](../db.lm2#L6857):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
+db.document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
 ```
 
 **Реализация C:** [mongoc-gridfs.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-329)
@@ -33333,7 +33333,7 @@ MONGOC_EXPORT ( void ) mongoc_index_model_destroy ( mongoc_index_model_t * model
 **Форма вызова [`mongoc_index_model_destroy`](../db.lm2#L11231):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
+db.document\mongo_c_driver\mongoc_index_model_destroy(input_model)
 ```
 
 **Реализация C:** [mongoc-collection.c:2552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2552)
@@ -33364,7 +33364,7 @@ MONGOC_EXPORT ( mongoc_index_model_t * ) mongoc_index_model_new ( const bson_t *
 **Форма вызова [`mongoc_index_model_new`](../db.lm2#L8483):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
+db.document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
 ```
 
 **Реализация C:** [mongoc-collection.c:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2540)
@@ -33466,7 +33466,7 @@ MONGOC_EXPORT ( void ) mongoc_log_default_handler ( mongoc_log_level_t log_level
 **Форма вызова [`mongoc_log_default_handler`](../db.lm2#L1491):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
+db.document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
 ```
 
 **Реализация C:** [mongoc-log.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-152)
@@ -33496,7 +33496,7 @@ MONGOC_EXPORT ( const char * ) mongoc_log_level_str ( mongoc_log_level_t log_lev
 **Форма вызова [`mongoc_log_level_str`](../db.lm2#L7994):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_log_level_str(input_log_level)
+db.document\mongo_c_driver\mongoc_log_level_str(input_log_level)
 ```
 
 **Реализация C:** [mongoc-log.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-128)
@@ -33525,7 +33525,7 @@ MONGOC_EXPORT ( void ) mongoc_log_set_handler ( mongoc_log_func_t log_func , voi
 **Форма вызова [`mongoc_log_set_handler`](../db.lm2#L1477):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
+db.document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
 ```
 
 **Реализация C:** [mongoc-log.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-58)
@@ -33551,7 +33551,7 @@ MONGOC_EXPORT ( void ) mongoc_log_trace_disable ( void )
 **Форма вызова [`mongoc_log_trace_disable`](../db.lm2#L8371):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_log_trace_disable()
+db.document\mongo_c_driver\mongoc_log_trace_disable()
 ```
 
 **Реализация C:** [mongoc-log.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-84)
@@ -33577,7 +33577,7 @@ MONGOC_EXPORT ( void ) mongoc_log_trace_enable ( void )
 **Форма вызова [`mongoc_log_trace_enable`](../db.lm2#L8376):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_log_trace_enable()
+db.document\mongo_c_driver\mongoc_log_trace_enable()
 ```
 
 **Реализация C:** [mongoc-log.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-75)
@@ -33605,7 +33605,7 @@ MONGOC_EXPORT ( void ) mongoc_oidc_callback_destroy ( mongoc_oidc_callback_t * c
 **Форма вызова [`mongoc_oidc_callback_destroy`](../db.lm2#L11252):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
+db.document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-68)
@@ -33635,7 +33635,7 @@ MONGOC_EXPORT ( mongoc_oidc_callback_fn_t ) mongoc_oidc_callback_get_fn ( const 
 **Форма вызова [`mongoc_oidc_callback_get_fn`](../db.lm2#L9826):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
+db.document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-76)
@@ -33665,7 +33665,7 @@ MONGOC_EXPORT ( void * ) mongoc_oidc_callback_get_user_data ( const mongoc_oidc_
 **Форма вызова [`mongoc_oidc_callback_get_user_data`](../db.lm2#L9836):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
+db.document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-83)
@@ -33695,7 +33695,7 @@ MONGOC_EXPORT ( mongoc_oidc_callback_t * ) mongoc_oidc_callback_new ( mongoc_oid
 **Форма вызова [`mongoc_oidc_callback_new`](../db.lm2#L8004):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
+db.document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-44)
@@ -33726,7 +33726,7 @@ MONGOC_EXPORT ( mongoc_oidc_callback_t * ) mongoc_oidc_callback_new_with_user_da
 **Форма вызова [`mongoc_oidc_callback_new_with_user_data`](../db.lm2#L1503):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
+db.document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-56)
@@ -33756,7 +33756,7 @@ MONGOC_EXPORT ( mongoc_oidc_credential_t * ) mongoc_oidc_callback_params_cancel_
 **Форма вызова [`mongoc_oidc_callback_params_cancel_with_timeout`](../db.lm2#L11242):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
+db.document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-181)
@@ -33786,7 +33786,7 @@ MONGOC_EXPORT ( const int64_t * ) mongoc_oidc_callback_params_get_timeout ( cons
 **Форма вызова [`mongoc_oidc_callback_params_get_timeout`](../db.lm2#L9795):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
+db.document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-144)
@@ -33816,7 +33816,7 @@ MONGOC_EXPORT ( void * ) mongoc_oidc_callback_params_get_user_data ( const mongo
 **Форма вызова [`mongoc_oidc_callback_params_get_user_data`](../db.lm2#L9815):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
+db.document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-130)
@@ -33846,7 +33846,7 @@ MONGOC_EXPORT ( const char * ) mongoc_oidc_callback_params_get_username ( const 
 **Форма вызова [`mongoc_oidc_callback_params_get_username`](../db.lm2#L9785):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
+db.document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-166)
@@ -33876,7 +33876,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_oidc_callback_params_get_version ( const mongoc
 **Форма вызова [`mongoc_oidc_callback_params_get_version`](../db.lm2#L9805):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
+db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
 ```
 
 <a id="worked-capi_7f4e2ae11c2700bf"></a>
@@ -33885,7 +33885,7 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
 Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
 ```lm2
-versionCode :int32_t db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+versionCode :int32_t db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
 sameVersion :int (versionCode = expectedVersion)
 ```
 
@@ -33917,7 +33917,7 @@ MONGOC_EXPORT ( void ) mongoc_oidc_callback_set_user_data ( mongoc_oidc_callback
 **Форма вызова [`mongoc_oidc_callback_set_user_data`](../db.lm2#L6962):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
+db.document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-90)
@@ -33945,7 +33945,7 @@ MONGOC_EXPORT ( void ) mongoc_oidc_credential_destroy ( mongoc_oidc_credential_t
 **Форма вызова [`mongoc_oidc_credential_destroy`](../db.lm2#L11262):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
+db.document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-238)
@@ -33975,7 +33975,7 @@ MONGOC_EXPORT ( const char * ) mongoc_oidc_credential_get_access_token ( const m
 **Форма вызова [`mongoc_oidc_credential_get_access_token`](../db.lm2#L9847):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
+db.document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-247)
@@ -34005,7 +34005,7 @@ MONGOC_EXPORT ( const int64_t * ) mongoc_oidc_credential_get_expires_in ( const 
 **Форма вызова [`mongoc_oidc_credential_get_expires_in`](../db.lm2#L9857):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
+db.document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-254)
@@ -34035,7 +34035,7 @@ MONGOC_EXPORT ( mongoc_oidc_credential_t * ) mongoc_oidc_credential_new ( const 
 **Форма вызова [`mongoc_oidc_credential_new`](../db.lm2#L1154):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
+db.document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-203)
@@ -34066,7 +34066,7 @@ MONGOC_EXPORT ( mongoc_oidc_credential_t * ) mongoc_oidc_credential_new_with_exp
 **Форма вызова [`mongoc_oidc_credential_new_with_expires_in`](../db.lm2#L1327):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
+db.document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
 ```
 
 **Реализация C:** [mongoc-oidc-callback.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=ru#line-218)
@@ -34095,7 +34095,7 @@ MONGOC_EXPORT ( void ) mongoc_optional_copy ( const mongoc_optional_t * source ,
 **Форма вызова [`mongoc_optional_copy`](../db.lm2#L1920):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
+db.document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
 ```
 
 **Реализация C:** [mongoc-optional.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-49)
@@ -34123,7 +34123,7 @@ MONGOC_EXPORT ( void ) mongoc_optional_init ( mongoc_optional_t * opt )
 **Форма вызова [`mongoc_optional_init`](../db.lm2#L11271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_optional_init(input_opt)
+db.document\mongo_c_driver\mongoc_optional_init(input_opt)
 ```
 
 **Реализация C:** [mongoc-optional.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-20)
@@ -34153,7 +34153,7 @@ MONGOC_EXPORT ( bool ) mongoc_optional_is_set ( const mongoc_optional_t * opt )
 **Форма вызова [`mongoc_optional_is_set`](../db.lm2#L9868):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
+db.document\mongo_c_driver\mongoc_optional_is_set(input_opt)
 ```
 
 **Реализация C:** [mongoc-optional.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-27)
@@ -34182,7 +34182,7 @@ MONGOC_EXPORT ( void ) mongoc_optional_set_value ( mongoc_optional_t * opt , boo
 **Форма вызова [`mongoc_optional_set_value`](../db.lm2#L6973):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
+db.document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
 ```
 
 **Реализация C:** [mongoc-optional.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-41)
@@ -34212,7 +34212,7 @@ MONGOC_EXPORT ( bool ) mongoc_optional_value ( const mongoc_optional_t * opt )
 **Форма вызова [`mongoc_optional_value`](../db.lm2#L9874):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_optional_value(input_opt)
+db.document\mongo_c_driver\mongoc_optional_value(input_opt)
 ```
 
 **Реализация C:** [mongoc-optional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=ru#line-34)
@@ -34242,7 +34242,7 @@ MONGOC_EXPORT ( void ) mongoc_rand_add ( const void * buf , int num , double ent
 **Форма вызова [`mongoc_rand_add`](../db.lm2#L1414):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
+db.document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
 ```
 
 **Реализация C — варианты исходников:** [mongoc-rand-cng.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=ru#line-67) · [mongoc-rand-common-crypto.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=ru#line-43) · [mongoc-rand-openssl.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=ru#line-54)
@@ -34295,7 +34295,7 @@ MONGOC_EXPORT ( int ) mongoc_rand_status ( void )
 **Форма вызова [`mongoc_rand_status`](../db.lm2#L8106):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_rand_status()
+db.document\mongo_c_driver\mongoc_rand_status()
 ```
 
 **Реализация C — варианты исходников:** [mongoc-rand-cng.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=ru#line-76) · [mongoc-rand-common-crypto.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=ru#line-49) · [mongoc-rand-openssl.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=ru#line-60)
@@ -34328,7 +34328,7 @@ MONGOC_EXPORT ( bool ) mongoc_read_concern_append ( mongoc_read_concern_t * read
 **Форма вызова [`mongoc_read_concern_append`](../db.lm2#L7003):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
+db.document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
 ```
 
 **Реализация C:** [mongoc-read-concern.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-129)
@@ -34358,7 +34358,7 @@ MONGOC_EXPORT ( mongoc_read_concern_t * ) mongoc_read_concern_copy ( const mongo
 **Форма вызова [`mongoc_read_concern_copy`](../db.lm2#L9906):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
+db.document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
 ```
 
 **Реализация C:** [mongoc-read-concern.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-52)
@@ -34388,7 +34388,7 @@ MONGOC_EXPORT ( void ) mongoc_read_concern_destroy ( mongoc_read_concern_t * rea
 **Форма вызова [`mongoc_read_concern_destroy`](../db.lm2#L11282):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
+db.document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
 ```
 
 **Реализация C:** [mongoc-read-concern.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-72)
@@ -34418,7 +34418,7 @@ MONGOC_EXPORT ( const char * ) mongoc_read_concern_get_level ( const mongoc_read
 **Форма вызова [`mongoc_read_concern_get_level`](../db.lm2#L9885):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
+db.document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
 ```
 
 **Реализация C:** [mongoc-read-concern.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-83)
@@ -34450,7 +34450,7 @@ MONGOC_EXPORT ( bool ) mongoc_read_concern_is_default ( const mongoc_read_concer
 **Форма вызова [`mongoc_read_concern_is_default`](../db.lm2#L9896):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
+db.document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
 ```
 
 <a id="worked-capi_f105d281b8fd6478"></a>
@@ -34460,7 +34460,7 @@ db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+flag :native_bool db.document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
 if: flag
     matches += 1
 ```
@@ -34494,7 +34494,7 @@ MONGOC_EXPORT ( mongoc_read_concern_t * ) mongoc_read_concern_new ( void ) BSON_
 **Форма вызова [`mongoc_read_concern_new`](../db.lm2#L8325):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_new()
+db.document\mongo_c_driver\mongoc_read_concern_new()
 ```
 
 <details>
@@ -34534,7 +34534,7 @@ MONGOC_EXPORT ( bool ) mongoc_read_concern_set_level ( mongoc_read_concern_t * r
 **Форма вызова [`mongoc_read_concern_set_level`](../db.lm2#L6989):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
+db.document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
 ```
 
 **Реализация C:** [mongoc-read-concern.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-106)
@@ -34563,7 +34563,7 @@ MONGOC_EXPORT ( void ) mongoc_read_prefs_add_tag ( mongoc_read_prefs_t * read_pr
 **Форма вызова [`mongoc_read_prefs_add_tag`](../db.lm2#L7040):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
+db.document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-82)
@@ -34593,7 +34593,7 @@ MONGOC_EXPORT ( mongoc_read_prefs_t * ) mongoc_read_prefs_copy ( const mongoc_re
 **Форма вызова [`mongoc_read_prefs_copy`](../db.lm2#L9957):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-183)
@@ -34621,7 +34621,7 @@ MONGOC_EXPORT ( void ) mongoc_read_prefs_destroy ( mongoc_read_prefs_t * read_pr
 **Форма вызова [`mongoc_read_prefs_destroy`](../db.lm2#L11292):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-172)
@@ -34675,7 +34675,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_read_prefs_get_max_staleness_seconds ( const mo
 **Форма вызова [`mongoc_read_prefs_get_max_staleness_seconds`](../db.lm2#L9917):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-106)
@@ -34705,7 +34705,7 @@ MONGOC_EXPORT ( mongoc_read_mode_t ) mongoc_read_prefs_get_mode ( const mongoc_r
 **Форма вызова [`mongoc_read_prefs_get_mode`](../db.lm2#L9927):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-42)
@@ -34735,7 +34735,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_read_prefs_get_tags ( const mongoc_read_
 **Форма вызова [`mongoc_read_prefs_get_tags`](../db.lm2#L9947):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-59)
@@ -34765,7 +34765,7 @@ MONGOC_EXPORT ( bool ) mongoc_read_prefs_is_valid ( const mongoc_read_prefs_t * 
 **Форма вызова [`mongoc_read_prefs_is_valid`](../db.lm2#L9937):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
+db.document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
 ```
 
 <a id="worked-capi_3c162ebeb3f361db"></a>
@@ -34775,7 +34775,7 @@ db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+flag :native_bool db.document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
 if: flag
     matches += 1
 ```
@@ -34809,7 +34809,7 @@ MONGOC_EXPORT ( mongoc_read_prefs_t * ) mongoc_read_prefs_new ( mongoc_read_mode
 **Форма вызова [`mongoc_read_prefs_new`](../db.lm2#L8014):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
+db.document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-27)
@@ -34863,7 +34863,7 @@ MONGOC_EXPORT ( void ) mongoc_read_prefs_set_max_staleness_seconds ( mongoc_read
 **Форма вызова [`mongoc_read_prefs_set_max_staleness_seconds`](../db.lm2#L7015):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
+db.document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-115)
@@ -34892,7 +34892,7 @@ MONGOC_EXPORT ( void ) mongoc_read_prefs_set_mode ( mongoc_read_prefs_t * read_p
 **Форма вызова [`mongoc_read_prefs_set_mode`](../db.lm2#L7027):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
+db.document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-49)
@@ -34921,7 +34921,7 @@ MONGOC_EXPORT ( void ) mongoc_read_prefs_set_tags ( mongoc_read_prefs_t * read_p
 **Форма вызова [`mongoc_read_prefs_set_tags`](../db.lm2#L7052):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
+db.document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
 ```
 
 **Реализация C:** [mongoc-read-prefs.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-67)
@@ -34951,7 +34951,7 @@ MONGOC_EXPORT ( mongoc_server_api_t * ) mongoc_server_api_copy ( const mongoc_se
 **Форма вызова [`mongoc_server_api_copy`](../db.lm2#L9990):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
+db.document\mongo_c_driver\mongoc_server_api_copy(input_api)
 ```
 
 **Реализация C:** [mongoc-server-api.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-58)
@@ -34980,7 +34980,7 @@ MONGOC_EXPORT ( void ) mongoc_server_api_deprecation_errors ( mongoc_server_api_
 **Форма вызова [`mongoc_server_api_deprecation_errors`](../db.lm2#L7063):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
+db.document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
 ```
 
 **Реализация C:** [mongoc-server-api.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-92)
@@ -35008,7 +35008,7 @@ MONGOC_EXPORT ( void ) mongoc_server_api_destroy ( mongoc_server_api_t * api )
 **Форма вызова [`mongoc_server_api_destroy`](../db.lm2#L11301):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_destroy(input_api)
+db.document\mongo_c_driver\mongoc_server_api_destroy(input_api)
 ```
 
 **Реализация C:** [mongoc-server-api.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-75)
@@ -35038,7 +35038,7 @@ MONGOC_EXPORT ( const mongoc_optional_t * ) mongoc_server_api_get_deprecation_er
 **Форма вызова [`mongoc_server_api_get_deprecation_errors`](../db.lm2#L9976):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
+db.document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
 ```
 
 **Реализация C:** [mongoc-server-api.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-99)
@@ -35068,7 +35068,7 @@ MONGOC_EXPORT ( const mongoc_optional_t * ) mongoc_server_api_get_strict ( const
 **Форма вызова [`mongoc_server_api_get_strict`](../db.lm2#L9981):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
+db.document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
 ```
 
 **Реализация C:** [mongoc-server-api.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-106)
@@ -35098,7 +35098,7 @@ MONGOC_EXPORT ( mongoc_server_api_version_t ) mongoc_server_api_get_version ( co
 **Форма вызова [`mongoc_server_api_get_version`](../db.lm2#L9967):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
+db.document\mongo_c_driver\mongoc_server_api_get_version(input_api)
 ```
 
 <a id="worked-capi_48788b4fbe8ce1e4"></a>
@@ -35108,10 +35108,10 @@ db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
 
 ```lm2
 ReadMongocServerApiGetVersion:
-    const: api :@db\document\mongo_c_driver\mongoc_server_api_t
-    return: db\document\mongo_c_driver\mongoc_server_api_version_t
+    const: api :@db.document\mongo_c_driver\mongoc_server_api_t
+    return: db.document\mongo_c_driver\mongoc_server_api_version_t
     run:
-        return: db\document\mongo_c_driver\mongoc_server_api_get_version(api)
+        return: db.document\mongo_c_driver\mongoc_server_api_get_version(api)
 ```
 
 При вызове `run` получим значение типа `mongoc_server_api_version_t`. Его можно передать следующему методу с таким же типом входа.
@@ -35143,7 +35143,7 @@ MONGOC_EXPORT ( mongoc_server_api_t * ) mongoc_server_api_new ( mongoc_server_ap
 **Форма вызова [`mongoc_server_api_new`](../db.lm2#L8033):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_new(input_version)
+db.document\mongo_c_driver\mongoc_server_api_new(input_version)
 ```
 
 **Реализация C:** [mongoc-server-api.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-45)
@@ -35172,7 +35172,7 @@ MONGOC_EXPORT ( void ) mongoc_server_api_strict ( mongoc_server_api_t * api , bo
 **Форма вызова [`mongoc_server_api_strict`](../db.lm2#L7073):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
+db.document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
 ```
 
 **Реализация C:** [mongoc-server-api.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-85)
@@ -35203,7 +35203,7 @@ MONGOC_EXPORT ( bool ) mongoc_server_api_version_from_string ( const char * vers
 **Форма вызова [`mongoc_server_api_version_from_string`](../db.lm2#L1365):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
+db.document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
 ```
 
 **Реализация C:** [mongoc-server-api.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-34)
@@ -35233,7 +35233,7 @@ MONGOC_EXPORT ( const char * ) mongoc_server_api_version_to_string ( mongoc_serv
 **Форма вызова [`mongoc_server_api_version_to_string`](../db.lm2#L8024):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
+db.document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
 ```
 
 **Реализация C:** [mongoc-server-api.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-23)
@@ -35267,7 +35267,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_server_description_compressor_id ( const mongoc
 **Форма вызова [`mongoc_server_description_compressor_id`](../db.lm2#L10016):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
+db.document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
 ```
 
 <details>
@@ -35311,7 +35311,7 @@ MONGOC_EXPORT ( void ) mongoc_server_description_destroy ( mongoc_server_descrip
 **Форма вызова [`mongoc_server_description_destroy`](../db.lm2#L11312):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
+db.document\mongo_c_driver\mongoc_server_description_destroy(input_description)
 ```
 
 <details>
@@ -35355,7 +35355,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_server_description_hello_response ( cons
 **Форма вызова [`mongoc_server_description_hello_response`](../db.lm2#L10048):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
+db.document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
 ```
 
 <details>
@@ -35398,7 +35398,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_server_description_host ( co
 **Форма вызова [`mongoc_server_description_host`](../db.lm2#L10061):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_host(input_description)
+db.document\mongo_c_driver\mongoc_server_description_host(input_description)
 ```
 
 <details>
@@ -35441,7 +35441,7 @@ MONGOC_EXPORT ( uint32_t ) mongoc_server_description_id ( const mongoc_server_de
 **Форма вызова [`mongoc_server_description_id`](../db.lm2#L10084):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_id(input_description)
+db.document\mongo_c_driver\mongoc_server_description_id(input_description)
 ```
 
 <details>
@@ -35480,7 +35480,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_server_description_last_update_time ( const mon
 **Форма вызова [`mongoc_server_description_last_update_time`](../db.lm2#L10026):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
+db.document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
 ```
 
 **Реализация C:** [mongoc-server-description.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-304)
@@ -35512,7 +35512,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_server_description_new_co
 **Форма вызова [`mongoc_server_description_new_copy`](../db.lm2#L10072):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
+db.document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
 ```
 
 <details>
@@ -35557,7 +35557,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_server_description_round_trip_time ( const mong
 **Форма вызова [`mongoc_server_description_round_trip_time`](../db.lm2#L10035):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
+db.document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
 ```
 
 <details>
@@ -35601,7 +35601,7 @@ MONGOC_EXPORT ( const char * ) mongoc_server_description_type ( const mongoc_ser
 **Форма вызова [`mongoc_server_description_type`](../db.lm2#L10003):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_description_type(input_description)
+db.document\mongo_c_driver\mongoc_server_description_type(input_description)
 ```
 
 <details>
@@ -35640,7 +35640,7 @@ MONGOC_EXPORT ( void ) mongoc_server_descriptions_destroy_all ( mongoc_server_de
 **Форма вызова [`mongoc_server_descriptions_destroy_all`](../db.lm2#L7851):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
+db.document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
 ```
 
 **Реализация C:** [mongoc-client.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2440)
@@ -35670,7 +35670,7 @@ MONGOC_EXPORT ( mongoc_session_opt_t * ) mongoc_session_opts_clone ( const mongo
 **Форма вызова [`mongoc_session_opts_clone`](../db.lm2#L10117):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
+db.document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-529)
@@ -35698,7 +35698,7 @@ MONGOC_EXPORT ( void ) mongoc_session_opts_destroy ( mongoc_session_opt_t * opts
 **Форма вызова [`mongoc_session_opts_destroy`](../db.lm2#L11321):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-545)
@@ -35728,7 +35728,7 @@ MONGOC_EXPORT ( bool ) mongoc_session_opts_get_causal_consistency ( const mongoc
 **Форма вызова [`mongoc_session_opts_get_causal_consistency`](../db.lm2#L10094):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
+db.document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-380)
@@ -35758,7 +35758,7 @@ MONGOC_EXPORT ( const mongoc_transaction_opt_t * ) mongoc_session_opts_get_defau
 **Форма вызова [`mongoc_session_opts_get_default_transaction_opts`](../db.lm2#L10108):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
+db.document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-492)
@@ -35788,7 +35788,7 @@ MONGOC_EXPORT ( bool ) mongoc_session_opts_get_snapshot ( const mongoc_session_o
 **Форма вызова [`mongoc_session_opts_get_snapshot`](../db.lm2#L10099):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
+db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
 ```
 
 <a id="worked-capi_9f3326b44fc5f719"></a>
@@ -35798,7 +35798,7 @@ db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+flag :native_bool db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
 if: flag
     matches += 1
 ```
@@ -35834,7 +35834,7 @@ MONGOC_EXPORT ( bool ) mongoc_session_opts_get_snapshot_time ( const mongoc_sess
 **Форма вызова [`mongoc_session_opts_get_snapshot_time`](../db.lm2#L1933):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
+db.document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
 ```
 
 **Реализация C:** [mongoc-client-session.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-444)
@@ -35864,7 +35864,7 @@ MONGOC_EXPORT ( mongoc_transaction_opt_t * ) mongoc_session_opts_get_transaction
 **Форма вызова [`mongoc_session_opts_get_transaction_opts`](../db.lm2#L9535):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
+db.document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
 ```
 
 **Реализация C:** [mongoc-client-session.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-503)
@@ -35892,7 +35892,7 @@ MONGOC_EXPORT ( mongoc_session_opt_t * ) mongoc_session_opts_new ( void ) BSON_G
 **Форма вызова [`mongoc_session_opts_new`](../db.lm2#L8333):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_new()
+db.document\mongo_c_driver\mongoc_session_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-session.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-463)
@@ -35921,7 +35921,7 @@ MONGOC_EXPORT ( void ) mongoc_session_opts_set_causal_consistency ( mongoc_sessi
 **Форма вызова [`mongoc_session_opts_set_causal_consistency`](../db.lm2#L7084):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
+db.document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
 ```
 
 **Реализация C:** [mongoc-client-session.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-406)
@@ -35950,7 +35950,7 @@ MONGOC_EXPORT ( void ) mongoc_session_opts_set_default_transaction_opts ( mongoc
 **Форма вызова [`mongoc_session_opts_set_default_transaction_opts`](../db.lm2#L7105):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
+db.document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-474)
@@ -35979,7 +35979,7 @@ MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot ( mongoc_session_opt_t *
 **Форма вызова [`mongoc_session_opts_set_snapshot`](../db.lm2#L7094):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
+db.document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
 ```
 
 **Реализация C:** [mongoc-client-session.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-418)
@@ -36009,7 +36009,7 @@ MONGOC_EXPORT ( void ) mongoc_session_opts_set_snapshot_time ( mongoc_session_op
 **Форма вызова [`mongoc_session_opts_set_snapshot_time`](../db.lm2#L7117):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
+db.document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
 ```
 
 **Реализация C:** [mongoc-client-session.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-430)
@@ -36040,7 +36040,7 @@ MONGOC_EXPORT ( mongoc_socket_t * ) mongoc_socket_accept ( mongoc_socket_t * soc
 **Форма вызова [`mongoc_socket_accept`](../db.lm2#L7161):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
+db.document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
 ```
 
 **Реализация C:** [mongoc-socket.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-628)
@@ -36072,7 +36072,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_bind ( mongoc_socket_t * sock , const struct
 **Форма вызова [`mongoc_socket_bind`](../db.lm2#L7211):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_bind(input_sock input_addr input_addrlen)
+db.document\mongo_c_driver\mongoc_socket_bind(input_sock input_addr input_addrlen)
 ```
 
 **Реализация C:** [mongoc-socket.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-738)
@@ -36102,7 +36102,7 @@ MONGOC_EXPORT ( bool ) mongoc_socket_check_closed ( mongoc_socket_t * sock )
 **Форма вызова [`mongoc_socket_check_closed`](../db.lm2#L11340):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
+db.document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
 ```
 
 <a id="worked-capi_f1318cc6d8a1348d"></a>
@@ -36112,7 +36112,7 @@ db\document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+flag :native_bool db.document\mongo_c_driver\mongoc_socket_check_closed(sock)
 if: flag
     matches += 1
 ```
@@ -36146,7 +36146,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_close ( mongoc_socket_t * socket )
 **Форма вызова [`mongoc_socket_close`](../db.lm2#L11366):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_close(input_socket)
+db.document\mongo_c_driver\mongoc_socket_close(input_socket)
 ```
 
 **Реализация C:** [mongoc-socket.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-759)
@@ -36179,7 +36179,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_connect ( mongoc_socket_t * sock , const str
 **Форма вызова [`mongoc_socket_connect`](../db.lm2#L7228):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_connect(input_sock input_addr input_addrlen input_expire_at)
+db.document\mongo_c_driver\mongoc_socket_connect(input_sock input_addr input_addrlen input_expire_at)
 ```
 
 **Реализация C:** [mongoc-socket.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-821)
@@ -36207,7 +36207,7 @@ MONGOC_EXPORT ( void ) mongoc_socket_destroy ( mongoc_socket_t * sock )
 **Форма вызова [`mongoc_socket_destroy`](../db.lm2#L11357):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_destroy(input_sock)
+db.document\mongo_c_driver\mongoc_socket_destroy(input_sock)
 ```
 
 **Реализация C:** [mongoc-socket.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-889)
@@ -36237,7 +36237,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_errno ( mongoc_socket_t * sock )
 **Форма вызова [`mongoc_socket_errno`](../db.lm2#L11331):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_errno(input_sock)
+db.document\mongo_c_driver\mongoc_socket_errno(input_sock)
 ```
 
 **Реализация C:** [mongoc-socket.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-576)
@@ -36267,7 +36267,7 @@ MONGOC_EXPORT ( char * ) mongoc_socket_getnameinfo ( mongoc_socket_t * sock ) BS
 **Форма вызова [`mongoc_socket_getnameinfo`](../db.lm2#L11349):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
+db.document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
 ```
 
 **Реализация C:** [mongoc-socket.c:1452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1452)
@@ -36299,7 +36299,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_getsockname ( mongoc_socket_t * sock , struc
 **Форма вызова [`mongoc_socket_getsockname`](../db.lm2#L7259):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input_addrlen)
+db.document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input_addrlen)
 ```
 
 **Реализация C:** [mongoc-socket.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1433)
@@ -36329,7 +36329,7 @@ MONGOC_EXPORT ( void ) mongoc_socket_inet_ntop ( struct addrinfo * rp , char * b
 **Форма вызова [`mongoc_socket_inet_ntop`](../db.lm2#L7881):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_buflen)
+db.document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_buflen)
 ```
 
 **Реализация C:** [mongoc-socket.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1520)
@@ -36360,7 +36360,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_listen ( mongoc_socket_t * sock , unsigned i
 **Форма вызова [`mongoc_socket_listen`](../db.lm2#L7271):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
+db.document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
 ```
 
 **Реализация C:** [mongoc-socket.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-917)
@@ -36392,7 +36392,7 @@ MONGOC_EXPORT ( mongoc_socket_t * ) mongoc_socket_new ( int domain , int type , 
 **Форма вызова [`mongoc_socket_new`](../db.lm2#L1272):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_protocol)
+db.document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_protocol)
 ```
 
 **Реализация C:** [mongoc-socket.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-958)
@@ -36424,7 +36424,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_socket_poll ( mongoc_socket_poll_t * sds , size
 **Форма вызова [`mongoc_socket_poll`](../db.lm2#L7131):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout)
+db.document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout)
 ```
 
 **Реализация C:** [mongoc-socket.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-285)
@@ -36458,7 +36458,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_socket_recv ( mongoc_socket_t * sock , void * b
 **Форма вызова [`mongoc_socket_recv`](../db.lm2#L7197):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen input_flags input_expire_at)
+db.document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen input_flags input_expire_at)
 ```
 
 **Реализация C:** [mongoc-socket.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1047)
@@ -36491,7 +36491,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_socket_send ( mongoc_socket_t * sock , const vo
 **Форма вызова [`mongoc_socket_send`](../db.lm2#L7148):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen input_expire_at)
+db.document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen input_expire_at)
 ```
 
 **Реализация C:** [mongoc-socket.c:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1146)
@@ -36524,7 +36524,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_socket_sendv ( mongoc_socket_t * sock , mongoc_
 **Форма вызова [`mongoc_socket_sendv`](../db.lm2#L7245):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt input_expire_at)
+db.document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt input_expire_at)
 ```
 
 **Реализация C:** [mongoc-socket.c:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1339)
@@ -36558,7 +36558,7 @@ MONGOC_EXPORT ( int ) mongoc_socket_setsockopt ( mongoc_socket_t * sock , int le
 **Форма вызова [`mongoc_socket_setsockopt`](../db.lm2#L7178):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_socket_setsockopt(input_sock input_level input_optname input_optval input_optlen)
+db.document\mongo_c_driver\mongoc_socket_setsockopt(input_sock input_level input_optname input_optval input_optlen)
 ```
 
 **Реализация C:** [mongoc-socket.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-socket.c&lang=ru#line-1105)
@@ -36586,7 +36586,7 @@ MONGOC_EXPORT ( const mongoc_ssl_opt_t * ) mongoc_ssl_opt_get_default ( void ) B
 **Форма вызова [`mongoc_ssl_opt_get_default`](../db.lm2#L8130):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_ssl_opt_get_default()
+db.document\mongo_c_driver\mongoc_ssl_opt_get_default()
 ```
 
 **Реализация C:** [mongoc-ssl.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-ssl.c&lang=ru#line-56)
@@ -36643,7 +36643,7 @@ MONGOC_EXPORT ( bool ) mongoc_stream_check_closed ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_check_closed`](../db.lm2#L11442):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
+db.document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
 ```
 
 <a id="worked-capi_45b83623a749cb91"></a>
@@ -36653,7 +36653,7 @@ db\document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+flag :native_bool db.document\mongo_c_driver\mongoc_stream_check_closed(stream)
 if: flag
     matches += 1
 ```
@@ -36689,7 +36689,7 @@ MONGOC_EXPORT ( int ) mongoc_stream_close ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_close`](../db.lm2#L11421):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_close(input_stream)
+db.document\mongo_c_driver\mongoc_stream_close(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-57)
@@ -36719,7 +36719,7 @@ MONGOC_EXPORT ( void ) mongoc_stream_destroy ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_destroy`](../db.lm2#L11462):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_destroy(input_stream)
+db.document\mongo_c_driver\mongoc_stream_destroy(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-108)
@@ -36749,7 +36749,7 @@ MONGOC_EXPORT ( void ) mongoc_stream_failed ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_failed`](../db.lm2#L11470):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_failed(input_stream)
+db.document\mongo_c_driver\mongoc_stream_failed(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-84)
@@ -36779,7 +36779,7 @@ MONGOC_EXPORT ( int ) mongoc_stream_file_get_fd ( mongoc_stream_file_t * stream 
 **Форма вызова [`mongoc_stream_file_get_fd`](../db.lm2#L11385):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
+db.document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream-file.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=ru#line-269)
@@ -36809,7 +36809,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_file_new ( int fd ) BSON_GNUC_
 **Форма вызова [`mongoc_stream_file_new`](../db.lm2#L1281):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_file_new(input_fd)
+db.document\mongo_c_driver\mongoc_stream_file_new(input_fd)
 ```
 
 **Реализация C:** [mongoc-stream-file.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=ru#line-221)
@@ -36841,7 +36841,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_file_new_for_path ( const char
 **Форма вызова [`mongoc_stream_file_new_for_path`](../db.lm2#L1340):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flags input_mode)
+db.document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flags input_mode)
 ```
 
 **Реализация C:** [mongoc-stream-file.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-file.c&lang=ru#line-244)
@@ -36873,7 +36873,7 @@ MONGOC_EXPORT ( int ) mongoc_stream_flush ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_flush`](../db.lm2#L11428):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_flush(input_stream)
+db.document\mongo_c_driver\mongoc_stream_flush(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-133)
@@ -36903,7 +36903,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_get_base_stream ( mongoc_strea
 **Форма вызова [`mongoc_stream_get_base_stream`](../db.lm2#L11405):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_get_base_stream(input_stream)
+db.document\mongo_c_driver\mongoc_stream_get_base_stream(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-294)
@@ -36933,7 +36933,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_get_tls_stream ( mongoc_stream
 **Форма вызова [`mongoc_stream_get_tls_stream`](../db.lm2#L11410):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_get_tls_stream(input_stream)
+db.document\mongo_c_driver\mongoc_stream_get_tls_stream(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-319)
@@ -36991,7 +36991,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_stream_poll ( mongoc_stream_poll_t * streams , 
 **Форма вызова [`mongoc_stream_poll`](../db.lm2#L7285):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input_timeout_ms)
+db.document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input_timeout_ms)
 ```
 
 **Реализация C:** [mongoc-stream.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-330)
@@ -37027,7 +37027,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_stream_read ( mongoc_stream_t * stream , void *
 **Форма вызова [`mongoc_stream_read`](../db.lm2#L7398):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count input_min_bytes input_timeout_msec)
+db.document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count input_min_bytes input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-stream.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-259)
@@ -37063,7 +37063,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_stream_readv ( mongoc_stream_t * stream , mongo
 **Форма вызова [`mongoc_stream_readv`](../db.lm2#L7450):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovcnt input_min_bytes input_timeout_msec)
+db.document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovcnt input_min_bytes input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-stream.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-222)
@@ -37097,7 +37097,7 @@ MONGOC_EXPORT ( int ) mongoc_stream_setsockopt ( mongoc_stream_t * stream , int 
 **Форма вызова [`mongoc_stream_setsockopt`](../db.lm2#L7358):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_setsockopt(input_stream input_level input_optname input_optval input_optlen)
+db.document\mongo_c_driver\mongoc_stream_setsockopt(input_stream input_level input_optname input_optval input_optlen)
 ```
 
 **Реализация C:** [mongoc-stream.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-281)
@@ -37127,7 +37127,7 @@ MONGOC_EXPORT ( bool ) mongoc_stream_should_retry ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_should_retry`](../db.lm2#L11447):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
+db.document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-410)
@@ -37157,7 +37157,7 @@ MONGOC_EXPORT ( mongoc_socket_t * ) mongoc_stream_socket_get_socket ( mongoc_str
 **Форма вызова [`mongoc_stream_socket_get_socket`](../db.lm2#L11395):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
+db.document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream-socket.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-socket.c&lang=ru#line-246)
@@ -37187,7 +37187,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_socket_new ( mongoc_socket_t *
 **Форма вызова [`mongoc_stream_socket_new`](../db.lm2#L11375):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_socket_new(input_socket)
+db.document\mongo_c_driver\mongoc_stream_socket_new(input_socket)
 ```
 
 **Реализация C:** [mongoc-stream-socket.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-socket.c&lang=ru#line-317)
@@ -37217,7 +37217,7 @@ MONGOC_EXPORT ( bool ) mongoc_stream_timed_out ( mongoc_stream_t * stream )
 **Форма вызова [`mongoc_stream_timed_out`](../db.lm2#L11452):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
+db.document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
 ```
 
 **Реализация C:** [mongoc-stream.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-399)
@@ -37253,7 +37253,7 @@ MONGOC_EXPORT ( bool ) mongoc_stream_tls_handshake ( mongoc_stream_t * stream , 
 **Форма вызова [`mongoc_stream_tls_handshake`](../db.lm2#L7322):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
+db.document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
 ```
 
 <details>
@@ -37293,7 +37293,7 @@ MONGOC_EXPORT ( bool ) mongoc_stream_tls_handshake_block ( mongoc_stream_t * str
 **Форма вызова [`mongoc_stream_tls_handshake_block`](../db.lm2#L7302):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_host input_timeout_msec input_error)
+db.document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_host input_timeout_msec input_error)
 ```
 
 **Реализация C:** [mongoc-stream-tls.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=ru#line-75)
@@ -37328,7 +37328,7 @@ MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_new_with_hostname ( mongoc
 **Форма вызова [`mongoc_stream_tls_new_with_hostname`](../db.lm2#L7341):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
+db.document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
 ```
 
 <details>
@@ -37479,7 +37479,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_stream_write ( mongoc_stream_t * stream , void 
 **Форма вызова [`mongoc_stream_write`](../db.lm2#L7377):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_count input_timeout_msec)
+db.document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_count input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-stream.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-186)
@@ -37514,7 +37514,7 @@ MONGOC_EXPORT ( ssize_t ) mongoc_stream_writev ( mongoc_stream_t * stream , mong
 **Форма вызова [`mongoc_stream_writev`](../db.lm2#L7429):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iovcnt input_timeout_msec)
+db.document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iovcnt input_timeout_msec)
 ```
 
 **Реализация C:** [mongoc-stream.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream.c&lang=ru#line-151)
@@ -37544,7 +37544,7 @@ MONGOC_EXPORT ( mongoc_structured_log_component_t ) mongoc_structured_log_entry_
 **Форма вызова [`mongoc_structured_log_entry_get_component`](../db.lm2#L10138):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
+db.document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-96)
@@ -37574,7 +37574,7 @@ MONGOC_EXPORT ( mongoc_structured_log_level_t ) mongoc_structured_log_entry_get_
 **Форма вызова [`mongoc_structured_log_entry_get_level`](../db.lm2#L10148):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
+db.document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-89)
@@ -37604,7 +37604,7 @@ MONGOC_EXPORT ( const char * ) mongoc_structured_log_entry_get_message_string ( 
 **Форма вызова [`mongoc_structured_log_entry_get_message_string`](../db.lm2#L10128):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
+db.document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-103)
@@ -37634,7 +37634,7 @@ MONGOC_EXPORT ( bson_t * ) mongoc_structured_log_entry_message_as_bson ( const m
 **Форма вызова [`mongoc_structured_log_entry_message_as_bson`](../db.lm2#L10158):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
+db.document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-75)
@@ -37664,7 +37664,7 @@ MONGOC_EXPORT ( const char * ) mongoc_structured_log_get_component_name ( mongoc
 **Форма вызова [`mongoc_structured_log_get_component_name`](../db.lm2#L8044):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
+db.document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-256)
@@ -37694,7 +37694,7 @@ MONGOC_EXPORT ( const char * ) mongoc_structured_log_get_level_name ( mongoc_str
 **Форма вызова [`mongoc_structured_log_get_level_name`](../db.lm2#L8054):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
+db.document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-217)
@@ -37725,7 +37725,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_get_named_component ( const char * 
 **Форма вызова [`mongoc_structured_log_get_named_component`](../db.lm2#L1377):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
+db.document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-264)
@@ -37756,7 +37756,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_get_named_level ( const char * name
 **Форма вызова [`mongoc_structured_log_get_named_level`](../db.lm2#L1389):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
+db.document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-225)
@@ -37784,7 +37784,7 @@ MONGOC_EXPORT ( void ) mongoc_structured_log_opts_destroy ( mongoc_structured_lo
 **Форма вызова [`mongoc_structured_log_opts_destroy`](../db.lm2#L11493):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-471)
@@ -37814,7 +37814,7 @@ MONGOC_EXPORT ( size_t ) mongoc_structured_log_opts_get_max_document_length ( co
 **Форма вызова [`mongoc_structured_log_opts_get_max_document_length`](../db.lm2#L10169):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
+db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
 ```
 
 <a id="worked-capi_73d620024c460422"></a>
@@ -37823,7 +37823,7 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(in
 Сравним результат `mongoc_structured_log_opts_get_max_document_length` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+measured :size_t db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -37857,7 +37857,7 @@ MONGOC_EXPORT ( mongoc_structured_log_level_t ) mongoc_structured_log_opts_get_m
 **Форма вызова [`mongoc_structured_log_opts_get_max_level_for_component`](../db.lm2#L1947):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
+db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-112)
@@ -37885,7 +37885,7 @@ MONGOC_EXPORT ( mongoc_structured_log_opts_t * ) mongoc_structured_log_opts_new 
 **Форма вызова [`mongoc_structured_log_opts_new`](../db.lm2#L8341):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_new()
+db.document\mongo_c_driver\mongoc_structured_log_opts_new()
 ```
 
 **Реализация C:** [mongoc-structured-log.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-450)
@@ -37915,7 +37915,7 @@ MONGOC_EXPORT ( void ) mongoc_structured_log_opts_set_handler ( mongoc_structure
 **Форма вызова [`mongoc_structured_log_opts_set_handler`](../db.lm2#L7478):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-126)
@@ -37946,7 +37946,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_opts_set_max_document_length ( mong
 **Форма вызова [`mongoc_structured_log_opts_set_max_document_length`](../db.lm2#L7502):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-286)
@@ -37976,7 +37976,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_opts_set_max_document_length_from_e
 **Форма вызова [`mongoc_structured_log_opts_set_max_document_length_from_env`](../db.lm2#L11480):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-297)
@@ -38007,7 +38007,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_opts_set_max_level_for_all_componen
 **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_all_components`](../db.lm2#L7490):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-162)
@@ -38039,7 +38039,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_opts_set_max_level_for_component ( 
 **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_component`](../db.lm2#L7465):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-146)
@@ -38069,7 +38069,7 @@ MONGOC_EXPORT ( bool ) mongoc_structured_log_opts_set_max_levels_from_env ( mong
 **Форма вызова [`mongoc_structured_log_opts_set_max_levels_from_env`](../db.lm2#L11485):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
+db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
 ```
 
 **Реализация C:** [mongoc-structured-log.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-337)
@@ -38104,7 +38104,7 @@ MONGOC_EXPORT ( void ) mongoc_topology_description_destroy ( mongoc_topology_des
 **Форма вызова [`mongoc_topology_description_destroy`](../db.lm2#L11504):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
+db.document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
 ```
 
 <details>
@@ -38145,7 +38145,7 @@ MONGOC_EXPORT ( mongoc_server_description_t * * ) mongoc_topology_description_ge
 **Форма вызова [`mongoc_topology_description_get_servers`](../db.lm2#L1973):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
+db.document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
 ```
 
 **Реализация C:** [mongoc-topology-description.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2660)
@@ -38178,7 +38178,7 @@ MONGOC_EXPORT ( bool ) mongoc_topology_description_has_readable_server ( const m
 **Форма вызова [`mongoc_topology_description_has_readable_server`](../db.lm2#L1961):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
+db.document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
 ```
 
 <details>
@@ -38224,7 +38224,7 @@ MONGOC_EXPORT ( bool ) mongoc_topology_description_has_writable_server ( const m
 **Форма вызова [`mongoc_topology_description_has_writable_server`](../db.lm2#L10204):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
+db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
 ```
 
 <a id="worked-capi_f64970a89ff9f956"></a>
@@ -38234,7 +38234,7 @@ db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+flag :native_bool db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
 if: flag
     matches += 1
 ```
@@ -38289,7 +38289,7 @@ MONGOC_EXPORT ( mongoc_topology_description_t * ) mongoc_topology_description_ne
 **Форма вызова [`mongoc_topology_description_new_copy`](../db.lm2#L10183):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
+db.document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
 ```
 
 <details>
@@ -38333,7 +38333,7 @@ MONGOC_EXPORT ( const char * ) mongoc_topology_description_type ( const mongoc_t
 **Форма вызова [`mongoc_topology_description_type`](../db.lm2#L10194):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
+db.document\mongo_c_driver\mongoc_topology_description_type(input_td)
 ```
 
 <details>
@@ -38376,7 +38376,7 @@ MONGOC_EXPORT ( mongoc_transaction_opt_t * ) mongoc_transaction_opts_clone ( con
 **Форма вызова [`mongoc_transaction_opts_clone`](../db.lm2#L10241):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-282)
@@ -38404,7 +38404,7 @@ MONGOC_EXPORT ( void ) mongoc_transaction_opts_destroy ( mongoc_transaction_opt_
 **Форма вызова [`mongoc_transaction_opts_destroy`](../db.lm2#L11522):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-298)
@@ -38434,7 +38434,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_transaction_opts_get_max_commit_time_ms ( mongo
 **Форма вызова [`mongoc_transaction_opts_get_max_commit_time_ms`](../db.lm2#L11514):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-322)
@@ -38464,7 +38464,7 @@ MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_transaction_opts_get_read
 **Форма вызова [`mongoc_transaction_opts_get_read_concern`](../db.lm2#L10214):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-339)
@@ -38494,7 +38494,7 @@ MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_transaction_opts_get_read_p
 **Форма вызова [`mongoc_transaction_opts_get_read_prefs`](../db.lm2#L10223):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-373)
@@ -38524,7 +38524,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_transaction_opts_get_wri
 **Форма вызова [`mongoc_transaction_opts_get_write_concern`](../db.lm2#L10232):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
+db.document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
 ```
 
 **Реализация C:** [mongoc-client-session.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-356)
@@ -38552,7 +38552,7 @@ MONGOC_EXPORT ( mongoc_transaction_opt_t * ) mongoc_transaction_opts_new ( void 
 **Форма вызова [`mongoc_transaction_opts_new`](../db.lm2#L8349):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_new()
+db.document\mongo_c_driver\mongoc_transaction_opts_new()
 ```
 
 **Реализация C:** [mongoc-client-session.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-271)
@@ -38581,7 +38581,7 @@ MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_max_commit_time_ms ( mongoc_t
 **Форма вызова [`mongoc_transaction_opts_set_max_commit_time_ms`](../db.lm2#L7514):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
+db.document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
 ```
 
 **Реализация C:** [mongoc-client-session.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-314)
@@ -38610,7 +38610,7 @@ MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_read_concern ( mongoc_transac
 **Форма вызова [`mongoc_transaction_opts_set_read_concern`](../db.lm2#L7526):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
+db.document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
 ```
 
 **Реализация C:** [mongoc-client-session.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-330)
@@ -38639,7 +38639,7 @@ MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_read_prefs ( mongoc_transacti
 **Форма вызова [`mongoc_transaction_opts_set_read_prefs`](../db.lm2#L7538):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
+db.document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
 ```
 
 **Реализация C:** [mongoc-client-session.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-364)
@@ -38668,7 +38668,7 @@ MONGOC_EXPORT ( void ) mongoc_transaction_opts_set_write_concern ( mongoc_transa
 **Форма вызова [`mongoc_transaction_opts_set_write_concern`](../db.lm2#L7550):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
+db.document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
 ```
 
 **Реализация C:** [mongoc-client-session.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-347)
@@ -38698,7 +38698,7 @@ MONGOC_EXPORT ( mongoc_uri_t * ) mongoc_uri_copy ( const mongoc_uri_t * uri ) BS
 **Форма вызова [`mongoc_uri_copy`](../db.lm2#L10414):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_copy(input_uri)
+db.document\mongo_c_driver\mongoc_uri_copy(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2782)
@@ -38744,7 +38744,7 @@ MONGOC_EXPORT ( void ) mongoc_uri_destroy ( mongoc_uri_t * uri )
 **Форма вызова [`mongoc_uri_destroy`](../db.lm2#L11532):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_destroy(input_uri)
+db.document\mongo_c_driver\mongoc_uri_destroy(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2757)
@@ -38774,7 +38774,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_appname ( const mongoc_uri_t * uri
 **Форма вызова [`mongoc_uri_get_appname`](../db.lm2#L10252):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2618)
@@ -38804,7 +38804,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_auth_mechanism ( const mongoc_uri_
 **Форма вызова [`mongoc_uri_get_auth_mechanism`](../db.lm2#L10258):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2156)
@@ -38834,7 +38834,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_auth_source ( const mongoc_uri_t *
 **Форма вызова [`mongoc_uri_get_auth_source`](../db.lm2#L10264):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2541)
@@ -38864,7 +38864,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_uri_get_compressors ( const mongoc_uri_t
 **Форма вызова [`mongoc_uri_get_compressors`](../db.lm2#L10332):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2673)
@@ -38894,7 +38894,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_uri_get_credentials ( const mongoc_uri_t
 **Форма вызова [`mongoc_uri_get_credentials`](../db.lm2#L10338):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2148)
@@ -38924,7 +38924,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_database ( const mongoc_uri_t * ur
 **Форма вызова [`mongoc_uri_get_database`](../db.lm2#L10270):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_database(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2506)
@@ -38954,7 +38954,7 @@ MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_uri_get_hosts ( const mongoc
 **Форма вызова [`mongoc_uri_get_hosts`](../db.lm2#L10354):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2125)
@@ -38985,7 +38985,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_get_mechanism_properties ( const mongoc_uri_t 
 **Форма вызова [`mongoc_uri_get_mechanism_properties`](../db.lm2#L2098):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
+db.document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
 ```
 
 **Реализация C:** [mongoc-uri.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2190)
@@ -39021,7 +39021,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_get_option_as_bool ( const mongoc_uri_t * uri 
 **Форма вызова [`mongoc_uri_get_option_as_bool`](../db.lm2#L2057):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
+db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
 ```
 
 <a id="worked-capi_ba3364b07a9d07c4"></a>
@@ -39031,7 +39031,7 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option 
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+flag :native_bool db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
 if: flag
     matches += 1
 ```
@@ -39084,7 +39084,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_uri_get_option_as_int32 ( const mongoc_uri_t * 
 **Форма вызова [`mongoc_uri_get_option_as_int32`](../db.lm2#L2021):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
+db.document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
 ```
 
 <details>
@@ -39137,7 +39137,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_uri_get_option_as_int64 ( const mongoc_uri_t * 
 **Форма вызова [`mongoc_uri_get_option_as_int64`](../db.lm2#L2039):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
+db.document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
 ```
 
 <details>
@@ -39191,7 +39191,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_option_as_utf8 ( const mongoc_uri_
 **Форма вызова [`mongoc_uri_get_option_as_utf8`](../db.lm2#L2003):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
+db.document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
 ```
 
 <details>
@@ -39234,7 +39234,7 @@ MONGOC_EXPORT ( const bson_t * ) mongoc_uri_get_options ( const mongoc_uri_t * u
 **Форма вызова [`mongoc_uri_get_options`](../db.lm2#L10344):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_options(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_options(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2749)
@@ -39264,7 +39264,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_password ( const mongoc_uri_t * ur
 **Форма вызова [`mongoc_uri_get_password`](../db.lm2#L10276):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_password(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_password(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2476)
@@ -39294,7 +39294,7 @@ MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_uri_get_read_concern ( co
 **Форма вызова [`mongoc_uri_get_read_concern`](../db.lm2#L10364):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2862)
@@ -39324,7 +39324,7 @@ MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_uri_get_read_prefs_t ( cons
 **Форма вызова [`mongoc_uri_get_read_prefs_t`](../db.lm2#L10374):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2842)
@@ -39354,7 +39354,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_replica_set ( const mongoc_uri_t *
 **Форма вызова [`mongoc_uri_get_replica_set`](../db.lm2#L10282):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2133)
@@ -39384,7 +39384,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_server_monitoring_mode ( const mon
 **Форма вызова [`mongoc_uri_get_server_monitoring_mode`](../db.lm2#L10288):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2928)
@@ -39414,7 +39414,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_srv_hostname ( const mongoc_uri_t 
 **Форма вызова [`mongoc_uri_get_srv_hostname`](../db.lm2#L10294):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2717)
@@ -39444,7 +39444,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_srv_service_name ( const mongoc_ur
 **Форма вызова [`mongoc_uri_get_srv_service_name`](../db.lm2#L10300):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2733)
@@ -39474,7 +39474,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_string ( const mongoc_uri_t * uri 
 **Форма вызова [`mongoc_uri_get_string`](../db.lm2#L10306):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_string(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_string(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2822)
@@ -39504,7 +39504,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_get_tls ( const mongoc_uri_t * uri )
 **Форма вызова [`mongoc_uri_get_tls`](../db.lm2#L10322):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2902)
@@ -39534,7 +39534,7 @@ MONGOC_EXPORT ( const char * ) mongoc_uri_get_username ( const mongoc_uri_t * ur
 **Форма вызова [`mongoc_uri_get_username`](../db.lm2#L10312):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_username(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_username(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2446)
@@ -39564,7 +39564,7 @@ MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_uri_get_write_concern ( 
 **Форма вызова [`mongoc_uri_get_write_concern`](../db.lm2#L10384):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
+db.document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
 ```
 
 **Реализация C:** [mongoc-uri.c:2882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2882)
@@ -39595,7 +39595,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_has_option ( const mongoc_uri_t * uri , const 
 **Форма вызова [`mongoc_uri_has_option`](../db.lm2#L1986):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
+db.document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
 ```
 
 **Реализация C:** [mongoc-uri.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-683)
@@ -39625,7 +39625,7 @@ MONGOC_EXPORT ( mongoc_uri_t * ) mongoc_uri_new ( const char * uri_string ) BSON
 **Форма вызова [`mongoc_uri_new`](../db.lm2#L1216):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
+db.document\mongo_c_driver\mongoc_uri_new(input_uri_string)
 ```
 
 **Реализация C:** [mongoc-uri.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2414)
@@ -39656,7 +39656,7 @@ MONGOC_EXPORT ( mongoc_uri_t * ) mongoc_uri_new_for_host_port ( const char * hos
 **Форма вызова [`mongoc_uri_new_for_host_port`](../db.lm2#L1401):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
+db.document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
 ```
 
 **Реализация C:** [mongoc-uri.c:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2429)
@@ -39707,7 +39707,7 @@ if (!uri) {
 **Форма вызова [`mongoc_uri_new_with_error`](../db.lm2#L1353):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
+db.document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
 ```
 
 **Реализация C:** [mongoc-uri.c:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2358)
@@ -39737,7 +39737,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_option_is_bool ( const char * key )
 **Форма вызова [`mongoc_uri_option_is_bool`](../db.lm2#L1172):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
+db.document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
 ```
 
 **Реализация C:** [mongoc-uri.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-708)
@@ -39767,7 +39767,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_option_is_int32 ( const char * key )
 **Форма вызова [`mongoc_uri_option_is_int32`](../db.lm2#L1177):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
+db.document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
 ```
 
 **Реализация C:** [mongoc-uri.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-690)
@@ -39797,7 +39797,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_option_is_int64 ( const char * key )
 **Форма вызова [`mongoc_uri_option_is_int64`](../db.lm2#L1182):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
+db.document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
 ```
 
 **Реализация C:** [mongoc-uri.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-702)
@@ -39827,7 +39827,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_option_is_utf8 ( const char * key )
 **Форма вызова [`mongoc_uri_option_is_utf8`](../db.lm2#L1187):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
+db.document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
 ```
 
 **Реализация C:** [mongoc-uri.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-731)
@@ -39858,7 +39858,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_appname ( mongoc_uri_t * uri , const char 
 **Форма вызова [`mongoc_uri_set_appname`](../db.lm2#L7599):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
+db.document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
 ```
 
 **Реализация C:** [mongoc-uri.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2627)
@@ -39889,7 +39889,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_auth_mechanism ( mongoc_uri_t * uri , cons
 **Форма вызова [`mongoc_uri_set_auth_mechanism`](../db.lm2#L7606):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
+db.document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
 ```
 
 **Реализация C:** [mongoc-uri.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2171)
@@ -39920,7 +39920,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_auth_source ( mongoc_uri_t * uri , const c
 **Форма вызова [`mongoc_uri_set_auth_source`](../db.lm2#L7613):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
+db.document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
 ```
 
 **Реализация C:** [mongoc-uri.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2594)
@@ -39951,7 +39951,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_compressors ( mongoc_uri_t * uri , const c
 **Форма вызова [`mongoc_uri_set_compressors`](../db.lm2#L7620):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
+db.document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
 ```
 
 **Реализация C:** [mongoc-uri.c:2645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2645)
@@ -39982,7 +39982,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_database ( mongoc_uri_t * uri , const char
 **Форма вызова [`mongoc_uri_set_database`](../db.lm2#L7563):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
+db.document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
 ```
 
 **Реализация C:** [mongoc-uri.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2513)
@@ -40013,7 +40013,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_mechanism_properties ( mongoc_uri_t * uri 
 **Форма вызова [`mongoc_uri_set_mechanism_properties`](../db.lm2#L7712):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
+db.document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
 ```
 
 **Реализация C:** [mongoc-uri.c:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2213)
@@ -40049,7 +40049,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_bool ( mongoc_uri_t * uri , cons
 **Форма вызова [`mongoc_uri_set_option_as_bool`](../db.lm2#L7698):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
+db.document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
 ```
 
 <details>
@@ -40106,7 +40106,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int32 ( mongoc_uri_t * uri , con
 **Форма вызова [`mongoc_uri_set_option_as_int32`](../db.lm2#L7662):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
+db.document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
 ```
 
 <details>
@@ -40163,7 +40163,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int64 ( mongoc_uri_t * uri , con
 **Форма вызова [`mongoc_uri_set_option_as_int64`](../db.lm2#L7680):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
+db.document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
 ```
 
 <details>
@@ -40220,7 +40220,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_utf8 ( mongoc_uri_t * uri , cons
 **Форма вызова [`mongoc_uri_set_option_as_utf8`](../db.lm2#L7644):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
+db.document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
 ```
 
 <details>
@@ -40273,7 +40273,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_password ( mongoc_uri_t * uri , const char
 **Форма вызова [`mongoc_uri_set_password`](../db.lm2#L7575):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
+db.document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
 ```
 
 **Реализация C:** [mongoc-uri.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2484)
@@ -40302,7 +40302,7 @@ MONGOC_EXPORT ( void ) mongoc_uri_set_read_concern ( mongoc_uri_t * uri , const 
 **Форма вызова [`mongoc_uri_set_read_concern`](../db.lm2#L7725):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
+db.document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
 ```
 
 **Реализация C:** [mongoc-uri.c:2871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2871)
@@ -40331,7 +40331,7 @@ MONGOC_EXPORT ( void ) mongoc_uri_set_read_prefs_t ( mongoc_uri_t * uri , const 
 **Форма вызова [`mongoc_uri_set_read_prefs_t`](../db.lm2#L7738):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
+db.document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
 ```
 
 **Реализация C:** [mongoc-uri.c:2851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2851)
@@ -40362,7 +40362,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_server_monitoring_mode ( mongoc_uri_t * ur
 **Форма вызова [`mongoc_uri_set_server_monitoring_mode`](../db.lm2#L7627):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
+db.document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
 ```
 
 **Реализация C:** [mongoc-uri.c:2937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2937)
@@ -40393,7 +40393,7 @@ MONGOC_EXPORT ( bool ) mongoc_uri_set_username ( mongoc_uri_t * uri , const char
 **Форма вызова [`mongoc_uri_set_username`](../db.lm2#L7587):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
+db.document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
 ```
 
 **Реализация C:** [mongoc-uri.c:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2454)
@@ -40422,7 +40422,7 @@ MONGOC_EXPORT ( void ) mongoc_uri_set_write_concern ( mongoc_uri_t * uri , const
 **Форма вызова [`mongoc_uri_set_write_concern`](../db.lm2#L7751):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
+db.document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
 ```
 
 **Реализация C:** [mongoc-uri.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2891)
@@ -40452,7 +40452,7 @@ MONGOC_EXPORT ( char * ) mongoc_uri_unescape ( const char * escaped_string ) BSO
 **Форма вызова [`mongoc_uri_unescape`](../db.lm2#L1163):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
+db.document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
 ```
 
 **Реализация C:** [mongoc-uri.c:2830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2830)
@@ -40481,7 +40481,7 @@ MONGOC_EXPORT ( void ) mongoc_usleep_default_impl ( int64_t usec , void * user_d
 **Форма вызова [`mongoc_usleep_default_impl`](../db.lm2#L1441):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
+db.document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
 ```
 
 **Реализация C:** [mongoc-util.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=ru#line-120)
@@ -40514,7 +40514,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_append ( mongoc_write_concern_t * wr
 **Форма вызова [`mongoc_write_concern_append`](../db.lm2#L7840):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
+db.document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-417)
@@ -40544,7 +40544,7 @@ MONGOC_EXPORT ( mongoc_write_concern_t * ) mongoc_write_concern_copy ( const mon
 **Форма вызова [`mongoc_write_concern_copy`](../db.lm2#L10506):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-55)
@@ -40574,7 +40574,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_destroy ( mongoc_write_concern_t * w
 **Форма вызова [`mongoc_write_concern_destroy`](../db.lm2#L11543):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-79)
@@ -40604,7 +40604,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_get_journal ( const mongoc_write_con
 **Форма вызова [`mongoc_write_concern_get_journal`](../db.lm2#L10461):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-89)
@@ -40634,7 +40634,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_write_concern_get_w ( const mongoc_write_concer
 **Форма вызова [`mongoc_write_concern_get_w`](../db.lm2#L10435):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-121)
@@ -40664,7 +40664,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_get_wmajority ( const mongoc_write_c
 **Форма вызова [`mongoc_write_concern_get_wmajority`](../db.lm2#L10467):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-185)
@@ -40694,7 +40694,7 @@ MONGOC_EXPORT ( const char * ) mongoc_write_concern_get_wtag ( const mongoc_writ
 **Форма вызова [`mongoc_write_concern_get_wtag`](../db.lm2#L10425):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-218)
@@ -40724,7 +40724,7 @@ MONGOC_EXPORT ( int32_t ) mongoc_write_concern_get_wtimeout ( const mongoc_write
 **Форма вызова [`mongoc_write_concern_get_wtimeout`](../db.lm2#L10441):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-152)
@@ -40754,7 +40754,7 @@ MONGOC_EXPORT ( int64_t ) mongoc_write_concern_get_wtimeout_int64 ( const mongoc
 **Форма вызова [`mongoc_write_concern_get_wtimeout_int64`](../db.lm2#L10451):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-158)
@@ -40786,7 +40786,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_is_acknowledged ( const mongoc_write
 **Форма вызова [`mongoc_write_concern_is_acknowledged`](../db.lm2#L10475):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-325)
@@ -40818,7 +40818,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_is_default ( const mongoc_write_conc
 **Форма вызова [`mongoc_write_concern_is_default`](../db.lm2#L10482):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-268)
@@ -40850,7 +40850,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_is_valid ( const mongoc_write_concer
 **Форма вызова [`mongoc_write_concern_is_valid`](../db.lm2#L10490):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
 ```
 
 <a id="worked-capi_f7ded853716b9051"></a>
@@ -40860,7 +40860,7 @@ db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
 
 ```lm2
 matches :int 0
-flag :native_bool db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+flag :native_bool db.document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
 if: flag
     matches += 1
 ```
@@ -40894,7 +40894,7 @@ MONGOC_EXPORT ( bool ) mongoc_write_concern_journal_is_set ( const mongoc_write_
 **Форма вызова [`mongoc_write_concern_journal_is_set`](../db.lm2#L10496):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
+db.document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-96)
@@ -40924,7 +40924,7 @@ MONGOC_EXPORT ( mongoc_write_concern_t * ) mongoc_write_concern_new ( void ) BSO
 **Форма вызова [`mongoc_write_concern_new`](../db.lm2#L8359):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_new()
+db.document\mongo_c_driver\mongoc_write_concern_new()
 ```
 
 <details>
@@ -40962,7 +40962,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_journal ( mongoc_write_concern_t
 **Форма вызова [`mongoc_write_concern_set_journal`](../db.lm2#L7826):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
+db.document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-111)
@@ -40993,7 +40993,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_w ( mongoc_write_concern_t * wri
 **Форма вызова [`mongoc_write_concern_set_w`](../db.lm2#L7778):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
+db.document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-139)
@@ -41024,7 +41024,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_wmajority ( mongoc_write_concern
 **Форма вызова [`mongoc_write_concern_set_wmajority`](../db.lm2#L7792):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
+db.document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-204)
@@ -41053,7 +41053,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtag ( mongoc_write_concern_t * 
 **Форма вызова [`mongoc_write_concern_set_wtag`](../db.lm2#L7763):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
+db.document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-230)
@@ -41082,7 +41082,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout ( mongoc_write_concern_
 **Форма вызова [`mongoc_write_concern_set_wtimeout`](../db.lm2#L7800):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
+db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-165)
@@ -41111,7 +41111,7 @@ MONGOC_EXPORT ( void ) mongoc_write_concern_set_wtimeout_int64 ( mongoc_write_co
 **Форма вызова [`mongoc_write_concern_set_wtimeout_int64`](../db.lm2#L7813):**
 
 ```lm2
-db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
+db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
 ```
 
 **Реализация C:** [mongoc-write-concern.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-171)
@@ -41143,7 +41143,7 @@ UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFC ( const utf8proc_uint8_t * st
 **Форма вызова [`utf8proc_NFC`](../db.lm2#L10518):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_NFC(input_str)
+db.document\mongo_c_driver\utf8proc_NFC(input_str)
 ```
 
 **Реализация C:** [utf8proc.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-812)
@@ -41175,7 +41175,7 @@ UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFD ( const utf8proc_uint8_t * st
 **Форма вызова [`utf8proc_NFD`](../db.lm2#L10525):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_NFD(input_str)
+db.document\mongo_c_driver\utf8proc_NFD(input_str)
 ```
 
 **Реализация C:** [utf8proc.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-805)
@@ -41207,7 +41207,7 @@ UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC ( const utf8proc_uint8_t * s
 **Форма вызова [`utf8proc_NFKC`](../db.lm2#L10532):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_NFKC(input_str)
+db.document\mongo_c_driver\utf8proc_NFKC(input_str)
 ```
 
 **Реализация C:** [utf8proc.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-826)
@@ -41239,7 +41239,7 @@ UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC_Casefold ( const utf8proc_ui
 **Форма вызова [`utf8proc_NFKC_Casefold`](../db.lm2#L10540):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
+db.document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 ```
 
 **Реализация C:** [utf8proc.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-833)
@@ -41271,7 +41271,7 @@ UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKD ( const utf8proc_uint8_t * s
 **Форма вызова [`utf8proc_NFKD`](../db.lm2#L10547):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_NFKD(input_str)
+db.document\mongo_c_driver\utf8proc_NFKD(input_str)
 ```
 
 **Реализация C:** [utf8proc.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-819)
@@ -41303,7 +41303,7 @@ UTF8PROC_DLLEXPORT utf8proc_category_t utf8proc_category ( utf8proc_int32_t code
 **Форма вызова [`utf8proc_category`](../db.lm2#L11681):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_category(input_codepoint)
+db.document\mongo_c_driver\utf8proc_category(input_codepoint)
 ```
 
 **Реализация C:** [utf8proc.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-439)
@@ -41335,7 +41335,7 @@ UTF8PROC_DLLEXPORT const char * utf8proc_category_string ( utf8proc_int32_t code
 **Форма вызова [`utf8proc_category_string`](../db.lm2#L11691):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
+db.document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 ```
 
 **Реализация C:** [utf8proc.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-443)
@@ -41367,7 +41367,7 @@ UTF8PROC_DLLEXPORT int utf8proc_charwidth ( utf8proc_int32_t codepoint )
 **Форма вызова [`utf8proc_charwidth`](../db.lm2#L11653):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
+db.document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 ```
 
 <details>
@@ -41409,7 +41409,7 @@ UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_charwidth_ambiguous ( utf8proc_int32_t
 **Форма вызова [`utf8proc_charwidth_ambiguous`](../db.lm2#L11663):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
+db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
 ```
 
 <a id="worked-capi_5ba8a95f36fa0c7f"></a>
@@ -41419,10 +41419,10 @@ db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
 
 ```lm2
 ReadUtf8procCharwidthAmbiguous:
-    codepoint :db\document\mongo_c_driver\utf8proc_int32_t
-    return: db\document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
+    codepoint :db.document\mongo_c_driver\utf8proc_int32_t
+    return: db.document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
     run:
-        return: db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
+        return: db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
 ```
 
 При вызове `run` получим значение типа `UTF8PROC_DLLEXPORT_utf8proc_bool`. Его можно передать следующему методу с таким же типом входа.
@@ -41463,7 +41463,7 @@ UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_codepoint_valid ( utf8proc_int32_t cod
 **Форма вызова [`utf8proc_codepoint_valid`](../db.lm2#L11671):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
+db.document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 ```
 
 **Реализация C:** [utf8proc.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-173)
@@ -41499,7 +41499,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose ( const utf8proc_uint8_t 
 **Форма вызова [`utf8proc_decompose`](../db.lm2#L2166):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
+db.document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
 ```
 
 <details>
@@ -41545,7 +41545,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_char ( utf8proc_int32_t c
 **Форма вызова [`utf8proc_decompose_char`](../db.lm2#L7952):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
+db.document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
 ```
 
 <details>
@@ -41590,7 +41590,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_custom ( const utf8proc_u
 **Форма вызова [`utf8proc_decompose_custom`](../db.lm2#L2194):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
+db.document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
 ```
 
 **Реализация C:** [utf8proc.c:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-547)
@@ -41623,7 +41623,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_encode_char ( utf8proc_int32_t code
 **Форма вызова [`utf8proc_encode_char`](../db.lm2#L7966):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
+db.document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 ```
 
 <details>
@@ -41664,7 +41664,7 @@ UTF8PROC_DLLEXPORT const char * utf8proc_errmsg ( utf8proc_ssize_t errcode )
 **Форма вызова [`utf8proc_errmsg`](../db.lm2#L11714):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
+db.document\mongo_c_driver\utf8proc_errmsg(input_errcode)
 ```
 
 **Реализация C:** [utf8proc.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-107)
@@ -41696,7 +41696,7 @@ UTF8PROC_DLLEXPORT const utf8proc_property_t * utf8proc_get_property ( utf8proc_
 **Форма вызова [`utf8proc_get_property`](../db.lm2#L11702):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
+db.document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 ```
 
 <details>
@@ -41736,7 +41736,7 @@ UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break ( utf8proc_int32_t code
 **Форма вызова [`utf8proc_grapheme_break`](../db.lm2#L11642):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
+db.document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
 ```
 
 **Реализация C:** [utf8proc.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-358)
@@ -41770,7 +41770,7 @@ UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break_stateful ( utf8proc_int
 **Форма вызова [`utf8proc_grapheme_break_stateful`](../db.lm2#L7984):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
+db.document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
 ```
 
 <details>
@@ -41809,7 +41809,7 @@ UTF8PROC_DLLEXPORT int utf8proc_islower ( utf8proc_int32_t c )
 **Форма вызова [`utf8proc_islower`](../db.lm2#L11597):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_islower(input_c)
+db.document\mongo_c_driver\utf8proc_islower(input_c)
 ```
 
 **Реализация C:** [utf8proc.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-417)
@@ -41841,7 +41841,7 @@ UTF8PROC_DLLEXPORT int utf8proc_isupper ( utf8proc_int32_t c )
 **Форма вызова [`utf8proc_isupper`](../db.lm2#L11603):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_isupper(input_c)
+db.document\mongo_c_driver\utf8proc_isupper(input_c)
 ```
 
 **Реализация C:** [utf8proc.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-423)
@@ -41875,7 +41875,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_iterate ( const utf8proc_uint8_t * 
 **Форма вызова [`utf8proc_iterate`](../db.lm2#L2211):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
+db.document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
 ```
 
 <details>
@@ -41918,7 +41918,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map ( const utf8proc_uint8_t * str 
 **Форма вызова [`utf8proc_map`](../db.lm2#L2144):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
+db.document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
 ```
 
 <details>
@@ -41968,7 +41968,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map_custom ( const utf8proc_uint8_t
 **Форма вызова [`utf8proc_map_custom`](../db.lm2#L2124):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
+db.document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
 ```
 
 **Реализация C:** [utf8proc.c:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-775)
@@ -42002,7 +42002,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_normalize_utf32 ( utf8proc_int32_t 
 **Форма вызова [`utf8proc_normalize_utf32`](../db.lm2#L7904):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
+db.document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
 ```
 
 <details>
@@ -42043,7 +42043,7 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_reencode ( utf8proc_int32_t * buffe
 **Форма вызова [`utf8proc_reencode`](../db.lm2#L7920):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
+db.document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
 ```
 
 <details>
@@ -42082,7 +42082,7 @@ UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_tolower ( utf8proc_int32_t c )
 **Форма вызова [`utf8proc_tolower`](../db.lm2#L11614):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_tolower(input_c)
+db.document\mongo_c_driver\utf8proc_tolower(input_c)
 ```
 
 **Реализация C:** [utf8proc.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-399)
@@ -42114,7 +42114,7 @@ UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_totitle ( utf8proc_int32_t c )
 **Форма вызова [`utf8proc_totitle`](../db.lm2#L11621):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_totitle(input_c)
+db.document\mongo_c_driver\utf8proc_totitle(input_c)
 ```
 
 **Реализация C:** [utf8proc.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-411)
@@ -42146,7 +42146,7 @@ UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_toupper ( utf8proc_int32_t c )
 **Форма вызова [`utf8proc_toupper`](../db.lm2#L11628):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_toupper(input_c)
+db.document\mongo_c_driver\utf8proc_toupper(input_c)
 ```
 
 **Реализация C:** [utf8proc.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-405)
@@ -42176,7 +42176,7 @@ UTF8PROC_DLLEXPORT const char * utf8proc_unicode_version ( void )
 **Форма вызова [`utf8proc_unicode_version`](../db.lm2#L8115):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_unicode_version()
+db.document\mongo_c_driver\utf8proc_unicode_version()
 ```
 
 **Реализация C:** [utf8proc.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-103)
@@ -42206,7 +42206,7 @@ UTF8PROC_DLLEXPORT const char * utf8proc_version ( void )
 **Форма вызова [`utf8proc_version`](../db.lm2#L8122):**
 
 ```lm2
-db\document\mongo_c_driver\utf8proc_version()
+db.document\mongo_c_driver\utf8proc_version()
 ```
 
 <details>

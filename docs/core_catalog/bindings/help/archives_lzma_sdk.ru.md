@@ -10,10 +10,10 @@
 ```lm2
 BlockChecksum:
     const: digits :@
-    return: archive\lzma_sdk\UInt32_Z7_FASTCALL
+    return: archive.lzma_sdk\UInt32_Z7_FASTCALL
     run:
         byteCount :size_t 9
-        return: archive\lzma_sdk\CrcCalc(digits byteCount)
+        return: archive.lzma_sdk\CrcCalc(digits byteCount)
 ```
 
 Контрольная сумма равна `0xCBF43926`. Если захватить завершающий нулевой байт, изменится и сумма.
@@ -60,7 +60,7 @@ void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 **Форма вызова [`AesCbc_Decode`](../archive.lm2#L6200):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-48) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -90,7 +90,7 @@ void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 **Форма вызова [`AesCbc_Decode_HW`](../archive.lm2#L6208):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-52) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -120,7 +120,7 @@ void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t nu
 **Форма вызова [`AesCbc_Decode_HW_256`](../archive.lm2#L6216):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-55) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -150,7 +150,7 @@ void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 **Форма вызова [`AesCbc_Encode`](../archive.lm2#L6224):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-47) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -180,7 +180,7 @@ void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 **Форма вызова [`AesCbc_Encode_HW`](../archive.lm2#L6232):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-51) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -209,7 +209,7 @@ void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 **Форма вызова [`AesCbc_Init`](../archive.lm2#L6268):**
 
 ```lm2
-archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
+archive.lzma_sdk\AesCbc_Init(input_ivAes input_iv)
 ```
 
 Источник: [Aes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-27) · [LMX adapter: archive.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6261) · [Aes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-28) · [LMX adapter: archive.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6261)
@@ -239,7 +239,7 @@ void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 **Форма вызова [`AesCtr_Code`](../archive.lm2#L6240):**
 
 ```lm2
-archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-49) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -269,7 +269,7 @@ void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlock
 **Форма вызова [`AesCtr_Code_HW`](../archive.lm2#L6248):**
 
 ```lm2
-archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-53) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -299,7 +299,7 @@ void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numB
 **Форма вызова [`AesCtr_Code_HW_256`](../archive.lm2#L6256):**
 
 ```lm2
-archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
+archive.lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
 Источник: [Aes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-56) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -327,7 +327,7 @@ EXTERN_C_BEGIN void AesGenTables ( void )
 **Форма вызова [`AesGenTables`](../archive.lm2#L6610):**
 
 ```lm2
-archive\lzma_sdk\AesGenTables()
+archive.lzma_sdk\AesGenTables()
 ```
 
 <a id="worked-capi_fc7b57454c26dcce"></a>
@@ -337,7 +337,7 @@ archive\lzma_sdk\AesGenTables()
 
 ```lm2
 if: hasItem
-    archive\lzma_sdk\AesGenTables()
+    archive.lzma_sdk\AesGenTables()
     calls += 1
 ```
 
@@ -370,7 +370,7 @@ void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned key
 **Форма вызова [`Aes_SetKey_Dec`](../archive.lm2#L6282):**
 
 ```lm2
-archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
+archive.lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 ```
 
 Источник: [Aes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6273)
@@ -400,7 +400,7 @@ void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned key
 **Форма вызова [`Aes_SetKey_Enc`](../archive.lm2#L6289):**
 
 ```lm2
-archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
+archive.lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
 ```
 
 Источник: [Aes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6273)
@@ -426,7 +426,7 @@ void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
 **Форма вызова [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6721):**
 
 ```lm2
-archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
+archive.lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 ```
 
 Источник: [Alloc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-71) · [LMX adapter: archive.lm2:6716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6716) · [Alloc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-69) · [LMX adapter: archive.lm2:6716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6716)
@@ -455,7 +455,7 @@ WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
 **Форма вызова [`AutoResetEvent_Create`](../archive.lm2#L5137):**
 
 ```lm2
-archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
+archive.lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 ```
 
 Источник: [Threads.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-173) · [LMX adapter: archive.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5130)
@@ -483,7 +483,7 @@ WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
 **Форма вызова [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6731):**
 
 ```lm2
-archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
+archive.lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 ```
 
 Источник: [Threads.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-174) · [LMX adapter: archive.lm2:6726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6726)
@@ -511,7 +511,7 @@ WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
 **Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6736):**
 
 ```lm2
-archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
+archive.lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
 ```
 
 Источник: [Threads.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-256) · [LMX adapter: archive.lm2:6726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6726)
@@ -540,7 +540,7 @@ SZ_ERROR_DATA : if данные в стартовых byte 5 stream BCJ2_STREAM_
 **Форма вызова [`Bcj2Dec_Decode`](../archive.lm2#L6748):**
 
 ```lm2
-archive\lzma_sdk\Bcj2Dec_Decode(input_p)
+archive.lzma_sdk\Bcj2Dec_Decode(input_p)
 ```
 
 <a id="worked-capi_a7fbb0305abbd0f6"></a>
@@ -550,10 +550,10 @@ archive\lzma_sdk\Bcj2Dec_Decode(input_p)
 
 ```lm2
 ReadBcj2DecDecode:
-    p :@archive\lzma_sdk\CBcj2Dec
-    return: archive\lzma_sdk\SRes
+    p :@archive.lzma_sdk\CBcj2Dec
+    return: archive.lzma_sdk\SRes
     run:
-        return: archive\lzma_sdk\Bcj2Dec_Decode(p)
+        return: archive.lzma_sdk\Bcj2Dec_Decode(p)
 ```
 
 При вызове `run` получим значение типа `SRes`. Его можно передать следующему методу с таким же типом входа.
@@ -585,7 +585,7 @@ void Bcj2Dec_Init ( CBcj2Dec * p )
 **Форма вызова [`Bcj2Dec_Init`](../archive.lm2#L6759):**
 
 ```lm2
-archive\lzma_sdk\Bcj2Dec_Init(input_p)
+archive.lzma_sdk\Bcj2Dec_Init(input_p)
 ```
 
 <details>
@@ -622,7 +622,7 @@ void Bcj2Enc_Encode ( CBcj2Enc * p )
 **Форма вызова [`Bcj2Enc_Encode`](../archive.lm2#L6772):**
 
 ```lm2
-archive\lzma_sdk\Bcj2Enc_Encode(input_p)
+archive.lzma_sdk\Bcj2Enc_Encode(input_p)
 ```
 
 Источник: [Bcj2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-294) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6764) · [Bcj2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-302) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6764) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-289) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6764)
@@ -648,7 +648,7 @@ void Bcj2Enc_Init ( CBcj2Enc * p )
 **Форма вызова [`Bcj2Enc_Init`](../archive.lm2#L6778):**
 
 ```lm2
-archive\lzma_sdk\Bcj2Enc_Init(input_p)
+archive.lzma_sdk\Bcj2Enc_Init(input_p)
 ```
 
 <a id="worked-capi_df1b693f0808e2ca"></a>
@@ -658,7 +658,7 @@ archive\lzma_sdk\Bcj2Enc_Init(input_p)
 
 ```lm2
 if: settingsChanged
-    archive\lzma_sdk\Bcj2Enc_Init(p)
+    archive.lzma_sdk\Bcj2Enc_Init(p)
     settingsChanged := 0
 ```
 
@@ -689,7 +689,7 @@ void * BigAlloc ( size_t size )
 **Форма вызова [`BigAlloc`](../archive.lm2#L7499):**
 
 ```lm2
-archive\lzma_sdk\BigAlloc(input_size)
+archive.lzma_sdk\BigAlloc(input_size)
 ```
 
 Источник: [Alloc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-53) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -715,7 +715,7 @@ void BigFree ( void * address )
 **Форма вызова [`BigFree`](../archive.lm2#L6675):**
 
 ```lm2
-archive\lzma_sdk\BigFree(input_address)
+archive.lzma_sdk\BigFree(input_address)
 ```
 
 Источник: [Alloc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-54) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -744,7 +744,7 @@ UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 **Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5527):**
 
 ```lm2
-archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
+archive.lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
 Источник: [LzFind.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-150) · [LMX adapter: archive.lm2:5519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5519)
@@ -771,7 +771,7 @@ void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 **Форма вызова [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5478):**
 
 ```lm2
-archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
+archive.lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
 Источник: [LzFind.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-153) · [LMX adapter: archive.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5472)
@@ -801,7 +801,7 @@ int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
 **Форма вызова [`Buf_Create`](../archive.lm2#L5162):**
 
 ```lm2
-archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
+archive.lzma_sdk\Buf_Create(input_p input_size input_alloc)
 ```
 
 **Реализация C:** [7zBuf.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-14)
@@ -830,7 +830,7 @@ void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
 **Форма вызова [`Buf_Free`](../archive.lm2#L5148):**
 
 ```lm2
-archive\lzma_sdk\Buf_Free(input_p input_alloc)
+archive.lzma_sdk\Buf_Free(input_p input_alloc)
 ```
 
 **Реализация C:** [7zBuf.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-31)
@@ -860,7 +860,7 @@ void Buf_Init ( CBuf * p )
 **Форма вызова [`Buf_Init`](../archive.lm2#L6788):**
 
 ```lm2
-archive\lzma_sdk\Buf_Init(input_p)
+archive.lzma_sdk\Buf_Init(input_p)
 ```
 
 **Реализация C:** [7zBuf.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-8)
@@ -888,7 +888,7 @@ BoolInt CPU_IsSupported_AES ( void )
 **Форма вызова [`CPU_IsSupported_AES`](../archive.lm2#L6512):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_AES()
+archive.lzma_sdk\CPU_IsSupported_AES()
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-459) · [CpuArch.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-855)
@@ -918,7 +918,7 @@ BoolInt CPU_IsSupported_AVX ( void )
 **Форма вызова [`CPU_IsSupported_AVX`](../archive.lm2#L6520):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_AVX()
+archive.lzma_sdk\CPU_IsSupported_AVX()
 ```
 
 **Реализация C:** [CpuArch.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-646)
@@ -946,7 +946,7 @@ BoolInt CPU_IsSupported_AVX2 ( void )
 **Форма вызова [`CPU_IsSupported_AVX2`](../archive.lm2#L6525):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_AVX2()
+archive.lzma_sdk\CPU_IsSupported_AVX2()
 ```
 
 **Реализация C:** [CpuArch.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-706)
@@ -974,7 +974,7 @@ BoolInt CPU_IsSupported_AVX512F_AVX512VL ( void )
 **Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6530):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
+archive.lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
 ```
 
 **Реализация C:** [CpuArch.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-722)
@@ -1002,7 +1002,7 @@ BoolInt CPU_IsSupported_CMOV ( void )
 **Форма вызова [`CPU_IsSupported_CMOV`](../archive.lm2#L6535):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_CMOV()
+archive.lzma_sdk\CPU_IsSupported_CMOV()
 ```
 
 **Реализация C:** [CpuArch.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-421)
@@ -1030,7 +1030,7 @@ BoolInt CPU_IsSupported_CRC32 ( void )
 **Форма вызова [`CPU_IsSupported_CRC32`](../archive.lm2#L6540):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_CRC32()
+archive.lzma_sdk\CPU_IsSupported_CRC32()
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-787) · [CpuArch.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-825)
@@ -1058,7 +1058,7 @@ BoolInt CPU_IsSupported_CRYPTO ( void )
 **Форма вызова [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6545):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_CRYPTO()
+archive.lzma_sdk\CPU_IsSupported_CRYPTO()
 ```
 
 **Реализация C:** [CpuArch.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-788)
@@ -1086,7 +1086,7 @@ BoolInt CPU_IsSupported_NEON ( void )
 **Форма вызова [`CPU_IsSupported_NEON`](../archive.lm2#L6550):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_NEON()
+archive.lzma_sdk\CPU_IsSupported_NEON()
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-789) · [CpuArch.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-830) · [CpuArch.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-904) · [CpuArch.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-920)
@@ -1114,7 +1114,7 @@ BoolInt CPU_IsSupported_PageGB ( void )
 **Форма вызова [`CPU_IsSupported_PageGB`](../archive.lm2#L6555):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_PageGB()
+archive.lzma_sdk\CPU_IsSupported_PageGB()
 ```
 
 **Реализация C:** [CpuArch.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-767)
@@ -1142,7 +1142,7 @@ BoolInt CPU_IsSupported_SHA ( void )
 **Форма вызова [`CPU_IsSupported_SHA`](../archive.lm2#L6560):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SHA()
+archive.lzma_sdk\CPU_IsSupported_SHA()
 ```
 
 **Реализация C:** [CpuArch.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-474)
@@ -1172,7 +1172,7 @@ BoolInt CPU_IsSupported_SHA1 ( void )
 **Форма вызова [`CPU_IsSupported_SHA1`](../archive.lm2#L6566):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SHA1()
+archive.lzma_sdk\CPU_IsSupported_SHA1()
 ```
 
 **Реализация C:** [CpuArch.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-853)
@@ -1200,7 +1200,7 @@ BoolInt CPU_IsSupported_SHA2 ( void )
 **Форма вызова [`CPU_IsSupported_SHA2`](../archive.lm2#L6571):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SHA2()
+archive.lzma_sdk\CPU_IsSupported_SHA2()
 ```
 
 **Реализация C:** [CpuArch.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-854)
@@ -1228,7 +1228,7 @@ BoolInt CPU_IsSupported_SHA512 ( void )
 **Форма вызова [`CPU_IsSupported_SHA512`](../archive.lm2#L6576):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SHA512()
+archive.lzma_sdk\CPU_IsSupported_SHA512()
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-488) · [CpuArch.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-835)
@@ -1256,7 +1256,7 @@ BoolInt CPU_IsSupported_SSE ( void )
 **Форма вызова [`CPU_IsSupported_SSE`](../archive.lm2#L6581):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SSE()
+archive.lzma_sdk\CPU_IsSupported_SSE()
 ```
 
 **Реализация C:** [CpuArch.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-429)
@@ -1284,7 +1284,7 @@ BoolInt CPU_IsSupported_SSE2 ( void )
 **Форма вызова [`CPU_IsSupported_SSE2`](../archive.lm2#L6586):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SSE2()
+archive.lzma_sdk\CPU_IsSupported_SSE2()
 ```
 
 **Реализация C:** [CpuArch.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-438)
@@ -1312,7 +1312,7 @@ BoolInt CPU_IsSupported_SSE41 ( void )
 **Форма вызова [`CPU_IsSupported_SSE41`](../archive.lm2#L6591):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SSE41()
+archive.lzma_sdk\CPU_IsSupported_SSE41()
 ```
 
 **Реализация C:** [CpuArch.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-469)
@@ -1340,7 +1340,7 @@ BoolInt CPU_IsSupported_SSSE3 ( void )
 **Форма вызова [`CPU_IsSupported_SSSE3`](../archive.lm2#L6596):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_SSSE3()
+archive.lzma_sdk\CPU_IsSupported_SSSE3()
 ```
 
 **Реализация C:** [CpuArch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-464)
@@ -1368,7 +1368,7 @@ BoolInt CPU_IsSupported_VAES_AVX2 ( void )
 **Форма вызова [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6601):**
 
 ```lm2
-archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
+archive.lzma_sdk\CPU_IsSupported_VAES_AVX2()
 ```
 
 **Реализация C:** [CpuArch.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-750)
@@ -1398,7 +1398,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 **Форма вызова [`Crc64GenerateTable`](../archive.lm2#L6625):**
 
 ```lm2
-archive\lzma_sdk\Crc64GenerateTable()
+archive.lzma_sdk\Crc64GenerateTable()
 ```
 
 Источник: [XzCrc64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6619) · [XzCrc64.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-15) · [LMX adapter: archive.lm2:6619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6619)
@@ -1430,7 +1430,7 @@ UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 **Форма вызова [`Crc64Update`](../archive.lm2#L4770):**
 
 ```lm2
-archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
+archive.lzma_sdk\Crc64Update(input_crc input_data input_size)
 ```
 
 Источник: [XzCrc64.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-19) · [LMX adapter: archive.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4760) · [XzCrc64.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-21) · [LMX adapter: archive.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4760)
@@ -1459,7 +1459,7 @@ UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
 **Форма вызова [`CrcCalc`](../archive.lm2#L4809):**
 
 ```lm2
-archive\lzma_sdk\CrcCalc(input_data input_size)
+archive.lzma_sdk\CrcCalc(input_data input_size)
 ```
 
 **Реализация C:** [7zCrc.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-298)
@@ -1489,7 +1489,7 @@ void Z7_FASTCALL CrcGenerateTable ( void )
 **Форма вызова [`CrcGenerateTable`](../archive.lm2#L6666):**
 
 ```lm2
-archive\lzma_sdk\CrcGenerateTable()
+archive.lzma_sdk\CrcGenerateTable()
 ```
 
 <a id="worked-capi_191acfa161c0b61d"></a>
@@ -1499,7 +1499,7 @@ archive\lzma_sdk\CrcGenerateTable()
 
 ```lm2
 if: hasItem
-    archive\lzma_sdk\CrcGenerateTable()
+    archive.lzma_sdk\CrcGenerateTable()
     calls += 1
 ```
 
@@ -1534,7 +1534,7 @@ UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
 **Форма вызова [`CrcUpdate`](../archive.lm2#L4729):**
 
 ```lm2
-archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
+archive.lzma_sdk\CrcUpdate(input_crc input_data input_size)
 ```
 
 Источник: [7zCrc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=ru#line-20) · [LMX adapter: archive.lm2:4720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4720)
@@ -1560,7 +1560,7 @@ void CriticalSection_Delete ( CCriticalSection * cs )
 **Форма вызова [`CriticalSection_Delete`](../archive.lm2#L6797):**
 
 ```lm2
-archive\lzma_sdk\CriticalSection_Delete(input_cs)
+archive.lzma_sdk\CriticalSection_Delete(input_cs)
 ```
 
 Источник: [Threads.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-247) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1586,7 +1586,7 @@ void CriticalSection_Enter ( CCriticalSection * cs )
 **Форма вызова [`CriticalSection_Enter`](../archive.lm2#L6802):**
 
 ```lm2
-archive\lzma_sdk\CriticalSection_Enter(input_cs)
+archive.lzma_sdk\CriticalSection_Enter(input_cs)
 ```
 
 Источник: [Threads.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-248) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1614,7 +1614,7 @@ WRes CriticalSection_Init ( CCriticalSection * p )
 **Форма вызова [`CriticalSection_Init`](../archive.lm2#L6816):**
 
 ```lm2
-archive\lzma_sdk\CriticalSection_Init(input_p)
+archive.lzma_sdk\CriticalSection_Init(input_p)
 ```
 
 Источник: [Threads.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-187) · [LMX adapter: archive.lm2:6811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6811)
@@ -1640,7 +1640,7 @@ void CriticalSection_Leave ( CCriticalSection * cs )
 **Форма вызова [`CriticalSection_Leave`](../archive.lm2#L6807):**
 
 ```lm2
-archive\lzma_sdk\CriticalSection_Leave(input_cs)
+archive.lzma_sdk\CriticalSection_Leave(input_cs)
 ```
 
 Источник: [Threads.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-249) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1669,7 +1669,7 @@ void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 **Форма вызова [`Delta_Decode`](../archive.lm2#L5116):**
 
 ```lm2
-archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
+archive.lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
 ```
 
 **Реализация C:** [Delta.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-89)
@@ -1700,7 +1700,7 @@ void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 **Форма вызова [`Delta_Encode`](../archive.lm2#L5125):**
 
 ```lm2
-archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
+archive.lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 ```
 
 **Реализация C:** [Delta.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-16)
@@ -1725,11 +1725,11 @@ LzmaDelta:
         [4]uint8_t:
             samples := [10, 13, 16, 19]
             original := [10, 13, 16, 19]
-        archive\Delta_Init(@state[0])
-        archive\Delta_Encode(@state[0], 1, @samples[0], 4)
+        archive.Delta_Init(@state[0])
+        archive.Delta_Encode(@state[0], 1, @samples[0], 4)
         Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
-        archive\Delta_Init(@state[0])
-        archive\Delta_Decode(@state[0], 1, @samples[0], 4)
+        archive.Delta_Init(@state[0])
+        archive.Delta_Decode(@state[0], 1, @samples[0], 4)
         Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
         Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
         return: 0
@@ -1762,7 +1762,7 @@ EXTERN_C_BEGIN void Delta_Init ( Byte * state )
 **Форма вызова [`Delta_Init`](../archive.lm2#L6711):**
 
 ```lm2
-archive\lzma_sdk\Delta_Init(input_state)
+archive.lzma_sdk\Delta_Init(input_state)
 ```
 
 <details>
@@ -1799,7 +1799,7 @@ void DynBuf_Construct ( CDynBuf * p )
 **Форма вызова [`DynBuf_Construct`](../archive.lm2#L6826):**
 
 ```lm2
-archive\lzma_sdk\DynBuf_Construct(input_p)
+archive.lzma_sdk\DynBuf_Construct(input_p)
 ```
 
 **Реализация C:** [7zBuf2.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-10)
@@ -1828,7 +1828,7 @@ void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
 **Форма вызова [`DynBuf_Free`](../archive.lm2#L5173):**
 
 ```lm2
-archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
+archive.lzma_sdk\DynBuf_Free(input_p input_alloc)
 ```
 
 **Реализация C:** [7zBuf2.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-46)
@@ -1856,7 +1856,7 @@ void DynBuf_SeekToBeg ( CDynBuf * p )
 **Форма вызова [`DynBuf_SeekToBeg`](../archive.lm2#L6831):**
 
 ```lm2
-archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
+archive.lzma_sdk\DynBuf_SeekToBeg(input_p)
 ```
 
 **Реализация C:** [7zBuf2.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-17)
@@ -1889,7 +1889,7 @@ int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr al
 **Форма вызова [`DynBuf_Write`](../archive.lm2#L5189):**
 
 ```lm2
-archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
+archive.lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 ```
 
 **Реализация C:** [7zBuf2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-22)
@@ -1919,7 +1919,7 @@ WRes Event_Close ( CEvent * p )
 **Форма вызова [`Event_Close`](../archive.lm2#L6841):**
 
 ```lm2
-archive\lzma_sdk\Event_Close(input_p)
+archive.lzma_sdk\Event_Close(input_p)
 ```
 
 Источник: [Threads.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-218) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1947,7 +1947,7 @@ WRes Event_Reset ( CEvent * p )
 **Форма вызова [`Event_Reset`](../archive.lm2#L6846):**
 
 ```lm2
-archive\lzma_sdk\Event_Reset(input_p)
+archive.lzma_sdk\Event_Reset(input_p)
 ```
 
 Источник: [Threads.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-170) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1975,7 +1975,7 @@ WRes Event_Set ( CEvent * p )
 **Форма вызова [`Event_Set`](../archive.lm2#L6851):**
 
 ```lm2
-archive\lzma_sdk\Event_Set(input_p)
+archive.lzma_sdk\Event_Set(input_p)
 ```
 
 Источник: [Threads.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-169) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -2003,7 +2003,7 @@ WRes Event_Wait ( CEvent * p )
 **Форма вызова [`Event_Wait`](../archive.lm2#L6856):**
 
 ```lm2
-archive\lzma_sdk\Event_Wait(input_p)
+archive.lzma_sdk\Event_Wait(input_p)
 ```
 
 Источник: [Threads.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-217) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -2029,7 +2029,7 @@ void FileInStream_CreateVTable ( CFileInStream * p )
 **Форма вызова [`FileInStream_CreateVTable`](../archive.lm2#L6866):**
 
 ```lm2
-archive\lzma_sdk\FileInStream_CreateVTable(input_p)
+archive.lzma_sdk\FileInStream_CreateVTable(input_p)
 ```
 
 **Реализация C:** [7zFile.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-423)
@@ -2057,7 +2057,7 @@ void FileOutStream_CreateVTable ( CFileOutStream * p )
 **Форма вызова [`FileOutStream_CreateVTable`](../archive.lm2#L6876):**
 
 ```lm2
-archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
+archive.lzma_sdk\FileOutStream_CreateVTable(input_p)
 ```
 
 **Реализация C:** [7zFile.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-440)
@@ -2085,7 +2085,7 @@ void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
 **Форма вызова [`FileSeqInStream_CreateVTable`](../archive.lm2#L6886):**
 
 ```lm2
-archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
+archive.lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 ```
 
 **Реализация C:** [7zFile.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-399)
@@ -2115,7 +2115,7 @@ WRes File_Close ( CSzFile * p )
 **Форма вызова [`File_Close`](../archive.lm2#L7272):**
 
 ```lm2
-archive\lzma_sdk\File_Close(input_p)
+archive.lzma_sdk\File_Close(input_p)
 ```
 
 **Реализация C:** [7zFile.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-115)
@@ -2145,7 +2145,7 @@ void File_Construct ( CSzFile * p )
 **Форма вызова [`File_Construct`](../archive.lm2#L7284):**
 
 ```lm2
-archive\lzma_sdk\File_Construct(input_p)
+archive.lzma_sdk\File_Construct(input_p)
 ```
 
 **Реализация C:** [7zFile.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-40)
@@ -2176,7 +2176,7 @@ WRes File_GetLength ( CSzFile * p , UInt64 * length )
 **Форма вызова [`File_GetLength`](../archive.lm2#L5806):**
 
 ```lm2
-archive\lzma_sdk\File_GetLength(input_p input_length)
+archive.lzma_sdk\File_GetLength(input_p input_length)
 ```
 
 <a id="worked-capi_1c281f14de85fefe"></a>
@@ -2186,11 +2186,11 @@ archive\lzma_sdk\File_GetLength(input_p input_length)
 
 ```lm2
 ReadFileGetLength:
-    p :@archive\lzma_sdk\CSzFile
-    length :@archive\lzma_sdk\UInt64
-    return: archive\lzma_sdk\WRes
+    p :@archive.lzma_sdk\CSzFile
+    length :@archive.lzma_sdk\UInt64
+    return: archive.lzma_sdk\WRes
     run:
-        return: archive\lzma_sdk\File_GetLength(p length)
+        return: archive.lzma_sdk\File_GetLength(p length)
 ```
 
 При вызове `run` получим значение типа `WRes`. Его можно передать следующему методу с таким же типом входа.
@@ -2226,7 +2226,7 @@ WRes File_Read ( CSzFile * p , void * data , size_t * size )
 **Форма вызова [`File_Read`](../archive.lm2#L5821):**
 
 ```lm2
-archive\lzma_sdk\File_Read(input_p input_data input_size)
+archive.lzma_sdk\File_Read(input_p input_data input_size)
 ```
 
 **Реализация C:** [7zFile.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-155)
@@ -2258,7 +2258,7 @@ WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
 **Форма вызова [`File_Seek`](../archive.lm2#L5794):**
 
 ```lm2
-archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
+archive.lzma_sdk\File_Seek(input_p input_pos input_origin)
 ```
 
 **Реализация C:** [7zFile.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-283)
@@ -2292,7 +2292,7 @@ WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 **Форма вызова [`File_Write`](../archive.lm2#L5780):**
 
 ```lm2
-archive\lzma_sdk\File_Write(input_p input_data input_size)
+archive.lzma_sdk\File_Write(input_p input_data input_size)
 ```
 
 **Реализация C:** [7zFile.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-221)
@@ -2331,7 +2331,7 @@ UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , cons
 **Форма вызова [`GetMatchesSpec1`](../archive.lm2#L4703):**
 
 ```lm2
-archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
+archive.lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
 ```
 
 Источник: [LzFind.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-117) · [LMX adapter: archive.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4682)
@@ -2361,7 +2361,7 @@ Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RE
 **Форма вызова [`HandlePtr_Close`](../archive.lm2#L7400):**
 
 ```lm2
-archive\lzma_sdk\HandlePtr_Close(input_h)
+archive.lzma_sdk\HandlePtr_Close(input_h)
 ```
 
 Источник: [Threads.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-21) · [LMX adapter: archive.lm2:7394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7394) · [Threads.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-41) · [LMX adapter: archive.lm2:7394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7394)
@@ -2389,7 +2389,7 @@ WRes Handle_WaitObject ( HANDLE h )
 **Форма вызова [`Handle_WaitObject`](../archive.lm2#L4186):**
 
 ```lm2
-archive\lzma_sdk\Handle_WaitObject(input_h)
+archive.lzma_sdk\Handle_WaitObject(input_h)
 ```
 
 Источник: [Threads.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-42) · [LMX adapter: archive.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4181)
@@ -2418,7 +2418,7 @@ UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 **Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5534):**
 
 ```lm2
-archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
+archive.lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
 Источник: [LzFind.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-151) · [LMX adapter: archive.lm2:5519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5519)
@@ -2445,7 +2445,7 @@ void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 **Форма вызова [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5484):**
 
 ```lm2
-archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
+archive.lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
 Источник: [LzFind.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-154) · [LMX adapter: archive.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5472)
@@ -2476,7 +2476,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 **Форма вызова [`HeapSort`](../archive.lm2#L6312):**
 
 ```lm2
-archive\lzma_sdk\HeapSort(input_p input_size)
+archive.lzma_sdk\HeapSort(input_p input_size)
 ```
 
 Источник: [Sort.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6304) · [Sort.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=ru#line-11) · [LMX adapter: archive.lm2:6304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6304)
@@ -2505,7 +2505,7 @@ WRes InFile_Open ( CSzFile * p , const char * name )
 **Форма вызова [`InFile_Open`](../archive.lm2#L5759):**
 
 ```lm2
-archive\lzma_sdk\InFile_Open(input_p input_name)
+archive.lzma_sdk\InFile_Open(input_p input_name)
 ```
 
 **Реализация C:** [7zFile.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-86)
@@ -2536,7 +2536,7 @@ WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
 **Форма вызова [`InFile_OpenW`](../archive.lm2#L5833):**
 
 ```lm2
-archive\lzma_sdk\InFile_OpenW(input_p input_name)
+archive.lzma_sdk\InFile_OpenW(input_p input_name)
 ```
 
 **Реализация C:** [7zFile.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-111)
@@ -2566,7 +2566,7 @@ LONG InterlockedDecrement ( LONG volatile * addend )
 **Форма вызова [`InterlockedDecrement`](../archive.lm2#L7410):**
 
 ```lm2
-archive\lzma_sdk\InterlockedDecrement(input_addend)
+archive.lzma_sdk\InterlockedDecrement(input_addend)
 ```
 
 Источник: [Threads.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-252) · [LMX adapter: archive.lm2:7405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7405)
@@ -2594,7 +2594,7 @@ LONG InterlockedIncrement ( LONG volatile * addend )
 **Форма вызова [`InterlockedIncrement`](../archive.lm2#L7415):**
 
 ```lm2
-archive\lzma_sdk\InterlockedIncrement(input_addend)
+archive.lzma_sdk\InterlockedIncrement(input_addend)
 ```
 
 Источник: [Threads.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-251) · [LMX adapter: archive.lm2:7405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7405)
@@ -2618,7 +2618,7 @@ void LoadSecurityDlls ( void )
 **Форма вызова [`LoadSecurityDlls`](../archive.lm2#L6640):**
 
 ```lm2
-archive\lzma_sdk\LoadSecurityDlls()
+archive.lzma_sdk\LoadSecurityDlls()
 ```
 
 Источник: [DllSecur.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-14) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -2648,7 +2648,7 @@ SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * siz
 **Форма вызова [`LookInStream_LookRead`](../archive.lm2#L4558):**
 
 ```lm2
-archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
+archive.lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 ```
 
 **Реализация C:** [7zStream.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-67)
@@ -2680,7 +2680,7 @@ SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
 **Форма вызова [`LookInStream_Read`](../archive.lm2#L4572):**
 
 ```lm2
-archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
+archive.lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 ```
 
 **Реализация C:** [7zStream.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-91)
@@ -2715,7 +2715,7 @@ SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , S
 **Форма вызова [`LookInStream_Read2`](../archive.lm2#L4589):**
 
 ```lm2
-archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
+archive.lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
 ```
 
 **Реализация C:** [7zStream.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-77)
@@ -2746,7 +2746,7 @@ SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
 **Форма вызова [`LookInStream_SeekTo`](../archive.lm2#L4543):**
 
 ```lm2
-archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
+archive.lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
 ```
 
 **Реализация C:** [7zStream.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-61)
@@ -2775,7 +2775,7 @@ void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
 **Форма вызова [`LookToRead2_CreateVTable`](../archive.lm2#L5201):**
 
 ```lm2
-archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
+archive.lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 ```
 
 **Реализация C:** [7zStream.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-167)
@@ -2801,7 +2801,7 @@ void LzFindPrepare ( void )
 **Форма вызова [`LzFindPrepare`](../archive.lm2#L6645):**
 
 ```lm2
-archive\lzma_sdk\LzFindPrepare()
+archive.lzma_sdk\LzFindPrepare()
 ```
 
 Источник: [LzFind.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-156) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -2829,7 +2829,7 @@ void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 **Форма вызова [`Lzma2DecMtProps_Init`](../archive.lm2#L6906):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
+archive.lzma_sdk\Lzma2DecMtProps_Init(input_p)
 ```
 
 Источник: [Lzma2DecMt.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900) · [Lzma2DecMt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900)
@@ -2860,7 +2860,7 @@ CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 **Форма вызова [`Lzma2DecMt_Create`](../archive.lm2#L4230):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
+archive.lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 ```
 
 Источник: [Lzma2DecMt.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-43) · [LMX adapter: archive.lm2:4223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223) · [Lzma2DecMt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-45) · [LMX adapter: archive.lm2:4223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223)
@@ -2897,7 +2897,7 @@ SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProp
 **Форма вызова [`Lzma2DecMt_Decode`](../archive.lm2#L4280):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
+archive.lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
 ```
 
 Источник: [Lzma2DecMt.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-48) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-53) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-60) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-52) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255)
@@ -2923,7 +2923,7 @@ void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
 **Форма вызова [`Lzma2DecMt_Destroy`](../archive.lm2#L4120):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
+archive.lzma_sdk\Lzma2DecMt_Destroy(input_p)
 ```
 
 Источник: [Lzma2DecMt.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-46) · [LMX adapter: archive.lm2:4115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4115)
@@ -2956,7 +2956,7 @@ SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps
 **Форма вызова [`Lzma2DecMt_Init`](../archive.lm2#L4302):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
+archive.lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
 ```
 
 Источник: [Lzma2DecMt.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-68) · [LMX adapter: archive.lm2:4285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [LMX adapter: archive.lm2:4285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285)
@@ -2987,7 +2987,7 @@ SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , U
 **Форма вызова [`Lzma2DecMt_Read`](../archive.lm2#L4320):**
 
 ```lm2
-archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
+archive.lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
 ```
 
 Источник: [Lzma2DecMt.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-74) · [LMX adapter: archive.lm2:4307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4307)
@@ -3017,7 +3017,7 @@ SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 **Форма вызова [`Lzma2Dec_Allocate`](../archive.lm2#L5215):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
+archive.lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 ```
 
 **Реализация C:** [Lzma2Dec.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-78)
@@ -3049,7 +3049,7 @@ SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 **Форма вызова [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5222):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
+archive.lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 ```
 
 **Реализация C:** [Lzma2Dec.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-71)
@@ -3085,7 +3085,7 @@ SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , cons
 **Форма вызова [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5290):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+archive.lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
 
 **Реализация C:** [Lzma2Dec.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-430)
@@ -3127,7 +3127,7 @@ SZ_ERROR_DATA - Ошибка данных
 **Форма вызова [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5247):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
+archive.lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
 ```
 
 **Реализация C:** [Lzma2Dec.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-178)
@@ -3155,7 +3155,7 @@ void Lzma2Dec_Init ( CLzma2Dec * p )
 **Форма вызова [`Lzma2Dec_Init`](../archive.lm2#L6895):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_Init(input_p)
+archive.lzma_sdk\Lzma2Dec_Init(input_p)
 ```
 
 **Реализация C:** [Lzma2Dec.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-85)
@@ -3189,7 +3189,7 @@ ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * 
 **Форма вызова [`Lzma2Dec_Parse`](../archive.lm2#L5266):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
+archive.lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
 ```
 
 **Реализация C:** [Lzma2Dec.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-309)
@@ -3232,7 +3232,7 @@ SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — Ошибка memory a
 **Форма вызова [`Lzma2Decode`](../archive.lm2#L5045):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
+archive.lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
 ```
 
 **Реализация C:** [Lzma2Dec.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-471)
@@ -3260,7 +3260,7 @@ void Lzma2EncProps_Init ( CLzma2EncProps * p )
 **Форма вызова [`Lzma2EncProps_Init`](../archive.lm2#L6916):**
 
 ```lm2
-archive\lzma_sdk\Lzma2EncProps_Init(input_p)
+archive.lzma_sdk\Lzma2EncProps_Init(input_p)
 ```
 
 Источник: [Lzma2Enc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6911) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-22) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6911)
@@ -3286,7 +3286,7 @@ void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
 **Форма вызова [`Lzma2EncProps_Normalize`](../archive.lm2#L6922):**
 
 ```lm2
-archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
+archive.lzma_sdk\Lzma2EncProps_Normalize(input_p)
 ```
 
 Источник: [Lzma2Enc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6911) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-22) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6911)
@@ -3317,7 +3317,7 @@ CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 **Форма вызова [`Lzma2Enc_Create`](../archive.lm2#L4208):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
+archive.lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 ```
 
 Источник: [Lzma2Enc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-42) · [LMX adapter: archive.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4201) · [Lzma2Enc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-44) · [LMX adapter: archive.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4201)
@@ -3343,7 +3343,7 @@ void Lzma2Enc_Destroy ( CLzma2EncHandle p )
 **Форма вызова [`Lzma2Enc_Destroy`](../archive.lm2#L4138):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
+archive.lzma_sdk\Lzma2Enc_Destroy(input_p)
 ```
 
 Источник: [Lzma2Enc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-45) · [LMX adapter: archive.lm2:4134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4134)
@@ -3378,7 +3378,7 @@ SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * 
 **Форма вызова [`Lzma2Enc_Encode2`](../archive.lm2#L4344):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
+archive.lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
 ```
 
 Источник: [Lzma2Enc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-49) · [LMX adapter: archive.lm2:4325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4325)
@@ -3405,7 +3405,7 @@ void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
 **Форма вызова [`Lzma2Enc_SetDataSize`](../archive.lm2#L4355):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
+archive.lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
 Источник: [Lzma2Enc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-47) · [LMX adapter: archive.lm2:4349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4349)
@@ -3434,7 +3434,7 @@ SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
 **Форма вызова [`Lzma2Enc_SetProps`](../archive.lm2#L4368):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
+archive.lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 ```
 
 Источник: [Lzma2Enc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-46) · [LMX adapter: archive.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4360) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-22) · [LMX adapter: archive.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4360)
@@ -3462,7 +3462,7 @@ Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
 **Форма вызова [`Lzma2Enc_WriteProperties`](../archive.lm2#L4130):**
 
 ```lm2
-archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
+archive.lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 ```
 
 Источник: [Lzma2Enc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=ru#line-48) · [LMX adapter: archive.lm2:4125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4125)
@@ -3495,7 +3495,7 @@ SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * 
 **Форма вызова [`Lzma86_Decode`](../archive.lm2#L5015):**
 
 ```lm2
-archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
+archive.lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 ```
 
 Источник: [Lzma86.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-89) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-107) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-92) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-94) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-95) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001)
@@ -3529,7 +3529,7 @@ SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t 
 **Форма вызова [`Lzma86_Encode`](../archive.lm2#L5100):**
 
 ```lm2
-archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
+archive.lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
 ```
 
 Источник: [Lzma86.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-71) · [LMX adapter: archive.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5083)
@@ -3561,7 +3561,7 @@ SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSiz
 **Форма вызова [`Lzma86_GetUnpackSize`](../archive.lm2#L6340):**
 
 ```lm2
-archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
+archive.lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 ```
 
 Источник: [Lzma86.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-75) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-87) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-78) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-79) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-81) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329)
@@ -3604,7 +3604,7 @@ SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Невер
 **Форма вызова [`LzmaCompress`](../archive.lm2#L6503):**
 
 ```lm2
-archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
+archive.lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
 ```
 
 <details>
@@ -3695,7 +3695,7 @@ SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize ,
 **Форма вызова [`LzmaDec_Allocate`](../archive.lm2#L5376):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
+archive.lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
 ```
 
 **Реализация C:** [LzmaDec.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1312)
@@ -3730,7 +3730,7 @@ SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsS
 **Форма вызова [`LzmaDec_AllocateProbs`](../archive.lm2#L5387):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
+archive.lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
 ```
 
 <details>
@@ -3777,7 +3777,7 @@ SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const 
 **Форма вызова [`LzmaDec_DecodeToBuf`](../archive.lm2#L5360):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+archive.lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
 
 <details>
@@ -3830,7 +3830,7 @@ SZ_ERROR_DATA - Ошибка данных SZ_ERROR_FAIL — некоторая �
 **Форма вызова [`LzmaDec_DecodeToDic`](../archive.lm2#L5333):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
+archive.lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
 ```
 
 <details>
@@ -3872,7 +3872,7 @@ void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
 **Форма вызова [`LzmaDec_Free`](../archive.lm2#L5301):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
+archive.lzma_sdk\LzmaDec_Free(input_p input_alloc)
 ```
 
 **Реализация C:** [LzmaDec.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1256)
@@ -3901,7 +3901,7 @@ void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
 **Форма вызова [`LzmaDec_FreeProbs`](../archive.lm2#L5307):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
+archive.lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 ```
 
 **Реализация C:** [LzmaDec.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1244)
@@ -3929,7 +3929,7 @@ void LzmaDec_Init ( CLzmaDec * p )
 **Форма вызова [`LzmaDec_Init`](../archive.lm2#L6931):**
 
 ```lm2
-archive\lzma_sdk\LzmaDec_Init(input_p)
+archive.lzma_sdk\LzmaDec_Init(input_p)
 ```
 
 **Реализация C:** [LzmaDec.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-926)
@@ -3975,7 +3975,7 @@ SZ_ERROR_FAIL — некоторая непредвиденная ошибка: 
 **Форма вызова [`LzmaDecode`](../archive.lm2#L5078):**
 
 ```lm2
-archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
+archive.lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
 ```
 
 <details>
@@ -4015,7 +4015,7 @@ UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
 **Форма вызова [`LzmaEncProps_GetDictSize`](../archive.lm2#L7426):**
 
 ```lm2
-archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
+archive.lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 ```
 
 Источник: [LzmaEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-43) · [LMX adapter: archive.lm2:7420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7420) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-39) · [LMX adapter: archive.lm2:7420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7420)
@@ -4041,7 +4041,7 @@ void LzmaEncProps_Init ( CLzmaEncProps * p )
 **Форма вызова [`LzmaEncProps_Init`](../archive.lm2#L6941):**
 
 ```lm2
-archive\lzma_sdk\LzmaEncProps_Init(input_p)
+archive.lzma_sdk\LzmaEncProps_Init(input_p)
 ```
 
 Источник: [LzmaEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-41) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6936) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-39) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6936)
@@ -4067,7 +4067,7 @@ void LzmaEncProps_Normalize ( CLzmaEncProps * p )
 **Форма вызова [`LzmaEncProps_Normalize`](../archive.lm2#L6947):**
 
 ```lm2
-archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
+archive.lzma_sdk\LzmaEncProps_Normalize(input_p)
 ```
 
 Источник: [LzmaEnc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-42) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6936) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-39) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6936)
@@ -4097,7 +4097,7 @@ CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 **Форма вызова [`LzmaEnc_Create`](../archive.lm2#L4250):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_Create(input_alloc)
+archive.lzma_sdk\LzmaEnc_Create(input_alloc)
 ```
 
 Источник: [LzmaEnc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-61) · [LMX adapter: archive.lm2:4244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4244) · [LzmaEnc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-63) · [LMX adapter: archive.lm2:4244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4244)
@@ -4125,7 +4125,7 @@ void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocB
 **Форма вызова [`LzmaEnc_Destroy`](../archive.lm2#L4399):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
+archive.lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 ```
 
 Источник: [LzmaEnc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-64) · [LMX adapter: archive.lm2:4392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4392)
@@ -4158,7 +4158,7 @@ SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStre
 **Форма вызова [`LzmaEnc_Encode`](../archive.lm2#L4387):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
+archive.lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
 ```
 
 Источник: [LzmaEnc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-71) · [LMX adapter: archive.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4373)
@@ -4186,7 +4186,7 @@ unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
 **Форма вызова [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L4148):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
+archive.lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 ```
 
 Источник: [LzmaEnc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-69) · [LMX adapter: archive.lm2:4143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4143)
@@ -4222,7 +4222,7 @@ SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , cons
 **Форма вызова [`LzmaEnc_MemEncode`](../archive.lm2#L4449):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
+archive.lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
 Источник: [LzmaEnc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-73) · [LMX adapter: archive.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4429)
@@ -4249,7 +4249,7 @@ void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
 **Форма вызова [`LzmaEnc_SetDataSize`](../archive.lm2#L4410):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
+archive.lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
 Источник: [LzmaEnc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-67) · [LMX adapter: archive.lm2:4404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4404)
@@ -4278,7 +4278,7 @@ SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
 **Форма вызова [`LzmaEnc_SetProps`](../archive.lm2#L4462):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
+archive.lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 ```
 
 Источник: [LzmaEnc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-66) · [LMX adapter: archive.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4454) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-39) · [LMX adapter: archive.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4454)
@@ -4308,7 +4308,7 @@ SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * si
 **Форма вызова [`LzmaEnc_WriteProperties`](../archive.lm2#L4424):**
 
 ```lm2
-archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
+archive.lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 ```
 
 Источник: [LzmaEnc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-68) · [LMX adapter: archive.lm2:4415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4415)
@@ -4346,7 +4346,7 @@ SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLe
 **Форма вызова [`LzmaEncode`](../archive.lm2#L4996):**
 
 ```lm2
-archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
+archive.lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
 Источник: [LzmaEnc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-79) · [LMX adapter: archive.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4971) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=ru#line-39) · [LMX adapter: archive.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4971)
@@ -4379,7 +4379,7 @@ SZ_ERROR_UNSUPPORTED - Неподдерживаемые свойства
 **Форма вызова [`LzmaProps_Decode`](../archive.lm2#L5403):**
 
 ```lm2
-archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
+archive.lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 ```
 
 **Реализация C:** [LzmaDec.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1262)
@@ -4417,7 +4417,7 @@ SZ_ERROR_DATA        - Ошибка данных SZ_ERROR_MEM — ошибка m
 **Форма вызова [`LzmaUncompress`](../archive.lm2#L6459):**
 
 ```lm2
-archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
+archive.lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
 ```
 
 Источник: [LzmaLib.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-114) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-133) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-118) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-119) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-120) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-121) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440)
@@ -4446,7 +4446,7 @@ WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
 **Форма вызова [`ManualResetEvent_Create`](../archive.lm2#L5415):**
 
 ```lm2
-archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
+archive.lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 ```
 
 Источник: [Threads.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-171) · [LMX adapter: archive.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5408)
@@ -4474,7 +4474,7 @@ WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
 **Форма вызова [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L6957):**
 
 ```lm2
-archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
+archive.lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 ```
 
 Источник: [Threads.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-172) · [LMX adapter: archive.lm2:6952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6952)
@@ -4502,7 +4502,7 @@ void MatchFinderMt_Construct ( CMatchFinderMt * p )
 **Форма вызова [`MatchFinderMt_Construct`](../archive.lm2#L7023):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_Construct(input_p)
+archive.lzma_sdk\MatchFinderMt_Construct(input_p)
 ```
 
 Источник: [LzFindMt.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-100) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018) · [LzFindMt.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-101) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018)
@@ -4535,7 +4535,7 @@ SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 kee
 **Форма вызова [`MatchFinderMt_Create`](../archive.lm2#L5444):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+archive.lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
 Источник: [LzFindMt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-104) · [LMX adapter: archive.lm2:5431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5431)
@@ -4562,7 +4562,7 @@ void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
 **Форма вызова [`MatchFinderMt_CreateVTable`](../archive.lm2#L5456):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
+archive.lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 ```
 
 Источник: [LzFindMt.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-106) · [LMX adapter: archive.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5449)
@@ -4589,7 +4589,7 @@ void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
 **Форма вызова [`MatchFinderMt_Destruct`](../archive.lm2#L5426):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
+archive.lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 ```
 
 Источник: [LzFindMt.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-102) · [LMX adapter: archive.lm2:5420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5420)
@@ -4619,7 +4619,7 @@ SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 **Форма вызова [`MatchFinderMt_InitMt`](../archive.lm2#L7014):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
+archive.lzma_sdk\MatchFinderMt_InitMt(input_p)
 ```
 
 Источник: [LzFindMt.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-108) · [LMX adapter: archive.lm2:7008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7008) · [LzFindMt.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-109) · [LMX adapter: archive.lm2:7008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7008)
@@ -4645,7 +4645,7 @@ void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
 **Форма вызова [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7028):**
 
 ```lm2
-archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
+archive.lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 ```
 
 Источник: [LzFindMt.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-110) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018)
@@ -4671,7 +4671,7 @@ void MatchFinder_Construct ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_Construct`](../archive.lm2#L6977):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Construct(input_p)
+archive.lzma_sdk\MatchFinder_Construct(input_p)
 ```
 
 Источник: [LzFind.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-72) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4704,7 +4704,7 @@ int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddB
 **Форма вызова [`MatchFinder_Create`](../archive.lm2#L5502):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+archive.lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
 Источник: [LzFind.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-99) · [LMX adapter: archive.lm2:5489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5489)
@@ -4731,7 +4731,7 @@ void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
 **Форма вызова [`MatchFinder_CreateVTable`](../archive.lm2#L5514):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
+archive.lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 ```
 
 Источник: [LzFind.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-142) · [LMX adapter: archive.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5507)
@@ -4758,7 +4758,7 @@ void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
 **Форма вызова [`MatchFinder_Free`](../archive.lm2#L5467):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
+archive.lzma_sdk\MatchFinder_Free(input_p input_alloc)
 ```
 
 Источник: [LzFind.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-102) · [LMX adapter: archive.lm2:5461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5461)
@@ -4786,7 +4786,7 @@ void MatchFinder_Init ( void * p )
 **Форма вызова [`MatchFinder_Init`](../archive.lm2#L6694):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Init(input_p)
+archive.lzma_sdk\MatchFinder_Init(input_p)
 ```
 
 Источник: [LzFind.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-147) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689) · [LzFind.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-148) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689)
@@ -4812,7 +4812,7 @@ void MatchFinder_Init_4 ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_Init_4`](../archive.lm2#L6982):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Init_4(input_p)
+archive.lzma_sdk\MatchFinder_Init_4(input_p)
 ```
 
 Источник: [LzFind.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-146) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4838,7 +4838,7 @@ void MatchFinder_Init_HighHash ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_Init_HighHash`](../archive.lm2#L6987):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
+archive.lzma_sdk\MatchFinder_Init_HighHash(input_p)
 ```
 
 Источник: [LzFind.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-145) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4864,7 +4864,7 @@ void MatchFinder_Init_LowHash ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_Init_LowHash`](../archive.lm2#L6992):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
+archive.lzma_sdk\MatchFinder_Init_LowHash(input_p)
 ```
 
 Источник: [LzFind.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-144) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4892,7 +4892,7 @@ void MatchFinder_MoveBlock ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_MoveBlock`](../archive.lm2#L6998):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
+archive.lzma_sdk\MatchFinder_MoveBlock(input_p)
 ```
 
 Источник: [LzFind.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-68) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973) · [LzFind.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-69) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4922,7 +4922,7 @@ int MatchFinder_NeedMove ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_NeedMove`](../archive.lm2#L6969):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_NeedMove(input_p)
+archive.lzma_sdk\MatchFinder_NeedMove(input_p)
 ```
 
 Источник: [LzFind.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-60) · [LMX adapter: archive.lm2:6962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6962) · [LzFind.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-67) · [LMX adapter: archive.lm2:6962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6962)
@@ -4950,7 +4950,7 @@ void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems
 **Форма вызова [`MatchFinder_Normalize3`](../archive.lm2#L4742):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
+archive.lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
 ```
 
 Источник: [LzFind.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-103) · [LMX adapter: archive.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4734)
@@ -4976,7 +4976,7 @@ void MatchFinder_ReadIfRequired ( CMatchFinder * p )
 **Форма вызова [`MatchFinder_ReadIfRequired`](../archive.lm2#L7003):**
 
 ```lm2
-archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
+archive.lzma_sdk\MatchFinder_ReadIfRequired(input_p)
 ```
 
 Источник: [LzFind.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-70) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -5004,7 +5004,7 @@ void * MidAlloc ( size_t size )
 **Форма вызова [`MidAlloc`](../archive.lm2#L7504):**
 
 ```lm2
-archive\lzma_sdk\MidAlloc(input_size)
+archive.lzma_sdk\MidAlloc(input_size)
 ```
 
 Источник: [Alloc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-32) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -5030,7 +5030,7 @@ void MidFree ( void * address )
 **Форма вызова [`MidFree`](../archive.lm2#L6680):**
 
 ```lm2
-archive\lzma_sdk\MidFree(input_address)
+archive.lzma_sdk\MidFree(input_address)
 ```
 
 Источник: [Alloc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-33) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -5058,7 +5058,7 @@ SRes MtCoder_Code ( CMtCoder * p )
 **Форма вызова [`MtCoder_Code`](../archive.lm2#L7038):**
 
 ```lm2
-archive\lzma_sdk\MtCoder_Code(input_p)
+archive.lzma_sdk\MtCoder_Code(input_p)
 ```
 
 Источник: [MtCoder.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-136) · [LMX adapter: archive.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7033)
@@ -5084,7 +5084,7 @@ void MtCoder_Construct ( CMtCoder * p )
 **Форма вызова [`MtCoder_Construct`](../archive.lm2#L7046):**
 
 ```lm2
-archive\lzma_sdk\MtCoder_Construct(input_p)
+archive.lzma_sdk\MtCoder_Construct(input_p)
 ```
 
 Источник: [MtCoder.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-134) · [LMX adapter: archive.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7042)
@@ -5110,7 +5110,7 @@ void MtCoder_Destruct ( CMtCoder * p )
 **Форма вызова [`MtCoder_Destruct`](../archive.lm2#L7051):**
 
 ```lm2
-archive\lzma_sdk\MtCoder_Destruct(input_p)
+archive.lzma_sdk\MtCoder_Destruct(input_p)
 ```
 
 Источник: [MtCoder.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-135) · [LMX adapter: archive.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7042)
@@ -5136,7 +5136,7 @@ void MtDecThread_FreeInBufs ( CMtDecThread * t )
 **Форма вызова [`MtDecThread_FreeInBufs`](../archive.lm2#L7104):**
 
 ```lm2
-archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
+archive.lzma_sdk\MtDecThread_FreeInBufs(input_t)
 ```
 
 Источник: [MtDec.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-56) · [LMX adapter: archive.lm2:7099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099) · [MtDec.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-54) · [LMX adapter: archive.lm2:7099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099)
@@ -5166,7 +5166,7 @@ SRes MtDec_Code ( CMtDec * p )
 **Форма вызова [`MtDec_Code`](../archive.lm2#L7063):**
 
 ```lm2
-archive\lzma_sdk\MtDec_Code(input_p)
+archive.lzma_sdk\MtDec_Code(input_p)
 ```
 
 Источник: [MtDec.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-186) · [LMX adapter: archive.lm2:7056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056) · [MtDec.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-192) · [LMX adapter: archive.lm2:7056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056)
@@ -5192,7 +5192,7 @@ void MtDec_Construct ( CMtDec * p )
 **Форма вызова [`MtDec_Construct`](../archive.lm2#L7089):**
 
 ```lm2
-archive\lzma_sdk\MtDec_Construct(input_p)
+archive.lzma_sdk\MtDec_Construct(input_p)
 ```
 
 Источник: [MtDec.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-183) · [LMX adapter: archive.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
@@ -5218,7 +5218,7 @@ void MtDec_Destruct ( CMtDec * p )
 **Форма вызова [`MtDec_Destruct`](../archive.lm2#L7094):**
 
 ```lm2
-archive\lzma_sdk\MtDec_Destruct(input_p)
+archive.lzma_sdk\MtDec_Destruct(input_p)
 ```
 
 Источник: [MtDec.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-184) · [LMX adapter: archive.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
@@ -5246,7 +5246,7 @@ Byte * MtDec_GetCrossBuff ( CMtDec * p )
 **Форма вызова [`MtDec_GetCrossBuff`](../archive.lm2#L7081):**
 
 ```lm2
-archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
+archive.lzma_sdk\MtDec_GetCrossBuff(input_p)
 ```
 
 Источник: [MtDec.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-193) · [LMX adapter: archive.lm2:7076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7076)
@@ -5274,7 +5274,7 @@ int MtDec_PrepareRead ( CMtDec * p )
 **Форма вызова [`MtDec_PrepareRead`](../archive.lm2#L7072):**
 
 ```lm2
-archive\lzma_sdk\MtDec_PrepareRead(input_p)
+archive.lzma_sdk\MtDec_PrepareRead(input_p)
 ```
 
 Источник: [MtDec.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-195) · [LMX adapter: archive.lm2:7067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7067)
@@ -5303,7 +5303,7 @@ const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
 **Форма вызова [`MtDec_Read`](../archive.lm2#L5546):**
 
 ```lm2
-archive\lzma_sdk\MtDec_Read(input_p input_inLim)
+archive.lzma_sdk\MtDec_Read(input_p input_inLim)
 ```
 
 Источник: [MtDec.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-196) · [LMX adapter: archive.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5539)
@@ -5329,7 +5329,7 @@ void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
 **Форма вызова [`MtProgressThunk_CreateVTable`](../archive.lm2#L7131):**
 
 ```lm2
-archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
+archive.lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 ```
 
 Источник: [MtCoder.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-38) · [LMX adapter: archive.lm2:7126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7126) · [MtCoder.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-36) · [LMX adapter: archive.lm2:7126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7126)
@@ -5357,7 +5357,7 @@ SRes MtProgress_GetError ( CMtProgress * p )
 **Форма вызова [`MtProgress_GetError`](../archive.lm2#L7115):**
 
 ```lm2
-archive\lzma_sdk\MtProgress_GetError(input_p)
+archive.lzma_sdk\MtProgress_GetError(input_p)
 ```
 
 <a id="worked-capi_0572204ee180fa13"></a>
@@ -5367,10 +5367,10 @@ archive\lzma_sdk\MtProgress_GetError(input_p)
 
 ```lm2
 ReadMtProgressGetError:
-    p :@archive\lzma_sdk\CMtProgress
-    return: archive\lzma_sdk\SRes
+    p :@archive.lzma_sdk\CMtProgress
+    return: archive.lzma_sdk\SRes
     run:
-        return: archive\lzma_sdk\MtProgress_GetError(p)
+        return: archive.lzma_sdk\MtProgress_GetError(p)
 ```
 
 При вызове `run` получим значение типа `SRes`. Его можно передать следующему методу с таким же типом входа.
@@ -5399,7 +5399,7 @@ void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
 **Форма вызова [`MtProgress_Init`](../archive.lm2#L5558):**
 
 ```lm2
-archive\lzma_sdk\MtProgress_Init(input_p input_progress)
+archive.lzma_sdk\MtProgress_Init(input_p input_progress)
 ```
 
 Источник: [MtDec.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-33) · [LMX adapter: archive.lm2:5551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5551) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5551)
@@ -5429,7 +5429,7 @@ SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
 **Форма вызова [`MtProgress_ProgressAdd`](../archive.lm2#L5584):**
 
 ```lm2
-archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
+archive.lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 ```
 
 Источник: [MtDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-35) · [LMX adapter: archive.lm2:5575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5575) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5575)
@@ -5457,7 +5457,7 @@ SRes MtProgress_Progress_ST ( CMtProgress * p )
 **Форма вызова [`MtProgress_Progress_ST`](../archive.lm2#L7121):**
 
 ```lm2
-archive\lzma_sdk\MtProgress_Progress_ST(input_p)
+archive.lzma_sdk\MtProgress_Progress_ST(input_p)
 ```
 
 Источник: [MtDec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-34) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7109) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7109)
@@ -5484,7 +5484,7 @@ void MtProgress_SetError ( CMtProgress * p , SRes res )
 **Форма вызова [`MtProgress_SetError`](../archive.lm2#L5570):**
 
 ```lm2
-archive\lzma_sdk\MtProgress_SetError(input_p input_res)
+archive.lzma_sdk\MtProgress_SetError(input_p input_res)
 ```
 
 Источник: [MtDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-37) · [LMX adapter: archive.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5563) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5563)
@@ -5514,7 +5514,7 @@ EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 **Форма вызова [`MyAlloc`](../archive.lm2#L7522):**
 
 ```lm2
-archive\lzma_sdk\MyAlloc(input_size)
+archive.lzma_sdk\MyAlloc(input_size)
 ```
 
 Источник: [Alloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-11) · [LMX adapter: archive.lm2:7513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7513) · [Alloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-21) · [LMX adapter: archive.lm2:7513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7513)
@@ -5540,7 +5540,7 @@ void MyFree ( void * address )
 **Форма вызова [`MyFree`](../archive.lm2#L6685):**
 
 ```lm2
-archive\lzma_sdk\MyFree(input_address)
+archive.lzma_sdk\MyFree(input_address)
 ```
 
 Источник: [Alloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-22) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -5569,7 +5569,7 @@ void * MyRealloc ( void * address , size_t size )
 **Форма вызова [`MyRealloc`](../archive.lm2#L6324):**
 
 ```lm2
-archive\lzma_sdk\MyRealloc(input_address input_size)
+archive.lzma_sdk\MyRealloc(input_address input_size)
 ```
 
 Источник: [Alloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-23) · [LMX adapter: archive.lm2:6317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6317)
@@ -5597,7 +5597,7 @@ EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 **Форма вызова [`My_SetDefaultDllDirectories`](../archive.lm2#L6616):**
 
 ```lm2
-archive\lzma_sdk\My_SetDefaultDllDirectories()
+archive.lzma_sdk\My_SetDefaultDllDirectories()
 ```
 
 Источник: [DllSecur.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6604) · [DllSecur.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6604)
@@ -5626,7 +5626,7 @@ WRes OutFile_Open ( CSzFile * p , const char * name )
 **Форма вызова [`OutFile_Open`](../archive.lm2#L5765):**
 
 ```lm2
-archive\lzma_sdk\OutFile_Open(input_p input_name)
+archive.lzma_sdk\OutFile_Open(input_p input_name)
 ```
 
 **Реализация C:** [7zFile.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-88)
@@ -5657,7 +5657,7 @@ WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
 **Форма вызова [`OutFile_OpenW`](../archive.lm2#L5839):**
 
 ```lm2
-archive\lzma_sdk\OutFile_OpenW(input_p input_name)
+archive.lzma_sdk\OutFile_OpenW(input_p input_name)
 ```
 
 **Реализация C:** [7zFile.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-112)
@@ -5689,7 +5689,7 @@ BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
 **Форма вызова [`Ppmd7_Alloc`](../archive.lm2#L5609):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
+archive.lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 ```
 
 **Реализация C:** [Ppmd7.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-92)
@@ -5717,7 +5717,7 @@ void Ppmd7_Construct ( CPpmd7 * p )
 **Форма вызова [`Ppmd7_Construct`](../archive.lm2#L7155):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Construct(input_p)
+archive.lzma_sdk\Ppmd7_Construct(input_p)
 ```
 
 **Реализация C:** [Ppmd7.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-52)
@@ -5746,7 +5746,7 @@ void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
 **Форма вызова [`Ppmd7_Free`](../archive.lm2#L5595):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
+archive.lzma_sdk\Ppmd7_Free(input_p input_alloc)
 ```
 
 **Реализация C:** [Ppmd7.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-84)
@@ -5775,7 +5775,7 @@ void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
 **Форма вызова [`Ppmd7_Init`](../archive.lm2#L5633):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
+archive.lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 ```
 
 **Реализация C:** [Ppmd7.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-431)
@@ -5807,7 +5807,7 @@ CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale
 **Форма вызова [`Ppmd7_MakeEscFreq`](../archive.lm2#L5648):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
+archive.lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 ```
 
 **Реализация C:** [Ppmd7.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-930)
@@ -5835,7 +5835,7 @@ void Ppmd7_Update1 ( CPpmd7 * p )
 **Форма вызова [`Ppmd7_Update1`](../archive.lm2#L7160):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Update1(input_p)
+archive.lzma_sdk\Ppmd7_Update1(input_p)
 ```
 
 **Реализация C:** [Ppmd7.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-970)
@@ -5863,7 +5863,7 @@ void Ppmd7_Update1_0 ( CPpmd7 * p )
 **Форма вызова [`Ppmd7_Update1_0`](../archive.lm2#L7165):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Update1_0(input_p)
+archive.lzma_sdk\Ppmd7_Update1_0(input_p)
 ```
 
 **Реализация C:** [Ppmd7.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-988)
@@ -5893,7 +5893,7 @@ void Ppmd7_Update2 ( CPpmd7 * p )
 **Форма вызова [`Ppmd7_Update2`](../archive.lm2#L7172):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7_Update2(input_p)
+archive.lzma_sdk\Ppmd7_Update2(input_p)
 ```
 
 **Реализация C:** [Ppmd7.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-1016)
@@ -5923,7 +5923,7 @@ int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
 **Форма вызова [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7141):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
+archive.lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 ```
 
 Источник: [Ppmd7.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-163) · [LMX adapter: archive.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
@@ -5953,7 +5953,7 @@ BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 **Форма вызова [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7194):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
+archive.lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 ```
 
 Источник: [Ppmd7.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-160) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187) · [Ppmd7.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-161) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-59) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
@@ -5983,7 +5983,7 @@ int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 **Форма вызова [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7147):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
+archive.lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 ```
 
 **Реализация C:** [Ppmd7Dec.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-64)
@@ -6015,7 +6015,7 @@ void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 **Форма вызова [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5622):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
+archive.lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 ```
 
 Источник: [Ppmd7.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-176) · [LMX adapter: archive.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5614) · [Ppmd7.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-177) · [LMX adapter: archive.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5614)
@@ -6041,7 +6041,7 @@ void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
 **Форма вызова [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7177):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
+archive.lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 ```
 
 Источник: [Ppmd7.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-175) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7151)
@@ -6067,7 +6067,7 @@ void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
 **Форма вызова [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7182):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
+archive.lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 ```
 
 Источник: [Ppmd7.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-174) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7151)
@@ -6097,7 +6097,7 @@ BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
 **Форма вызова [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7201):**
 
 ```lm2
-archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
+archive.lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 ```
 
 <details>
@@ -6133,7 +6133,7 @@ void SecToLook_CreateVTable ( CSecToLook * p )
 **Форма вызова [`SecToLook_CreateVTable`](../archive.lm2#L7210):**
 
 ```lm2
-archive\lzma_sdk\SecToLook_CreateVTable(input_p)
+archive.lzma_sdk\SecToLook_CreateVTable(input_p)
 ```
 
 **Реализация C:** [7zStream.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-185)
@@ -6161,7 +6161,7 @@ void SecToRead_CreateVTable ( CSecToRead * p )
 **Форма вызова [`SecToRead_CreateVTable`](../archive.lm2#L7219):**
 
 ```lm2
-archive\lzma_sdk\SecToRead_CreateVTable(input_p)
+archive.lzma_sdk\SecToRead_CreateVTable(input_p)
 ```
 
 **Реализация C:** [7zStream.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-196)
@@ -6191,7 +6191,7 @@ WRes Semaphore_Close ( CSemaphore * p )
 **Форма вызова [`Semaphore_Close`](../archive.lm2#L7229):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_Close(input_p)
+archive.lzma_sdk\Semaphore_Close(input_p)
 ```
 
 Источник: [Threads.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-238) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -6221,7 +6221,7 @@ WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 **Форма вызова [`Semaphore_Create`](../archive.lm2#L5673):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
+archive.lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 ```
 
 Источник: [Threads.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-181) · [LMX adapter: archive.lm2:5665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5665)
@@ -6251,7 +6251,7 @@ WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCou
 **Форма вызова [`Semaphore_OptCreateInit`](../archive.lm2#L5680):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
+archive.lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 ```
 
 Источник: [Threads.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-182) · [LMX adapter: archive.lm2:5665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5665)
@@ -6279,7 +6279,7 @@ WRes Semaphore_Release1 ( CSemaphore * p )
 **Форма вызова [`Semaphore_Release1`](../archive.lm2#L7234):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_Release1(input_p)
+archive.lzma_sdk\Semaphore_Release1(input_p)
 ```
 
 Источник: [Threads.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-184) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -6308,7 +6308,7 @@ WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
 **Форма вызова [`Semaphore_ReleaseN`](../archive.lm2#L5660):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
+archive.lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 ```
 
 Источник: [Threads.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-183) · [LMX adapter: archive.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5653)
@@ -6336,7 +6336,7 @@ WRes Semaphore_Wait ( CSemaphore * p )
 **Форма вызова [`Semaphore_Wait`](../archive.lm2#L7239):**
 
 ```lm2
-archive\lzma_sdk\Semaphore_Wait(input_p)
+archive.lzma_sdk\Semaphore_Wait(input_p)
 ```
 
 Источник: [Threads.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-237) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -6367,7 +6367,7 @@ SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
 **Форма вызова [`SeqInStream_ReadByte`](../archive.lm2#L4603):**
 
 ```lm2
-archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
+archive.lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 ```
 
 <details>
@@ -6425,7 +6425,7 @@ SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * proces
 **Форма вызова [`SeqInStream_ReadMax`](../archive.lm2#L4619):**
 
 ```lm2
-archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
+archive.lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 ```
 
 <details>
@@ -6460,7 +6460,7 @@ void Sha256Prepare ( void )
 **Форма вызова [`Sha256Prepare`](../archive.lm2#L6652):**
 
 ```lm2
-archive\lzma_sdk\Sha256Prepare()
+archive.lzma_sdk\Sha256Prepare()
 ```
 
 Источник: [Sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-77) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636) · [Sha256.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-82) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -6487,7 +6487,7 @@ void Sha256_Final ( CSha256 * p , Byte * digest )
 **Форма вызова [`Sha256_Final`](../archive.lm2#L5691):**
 
 ```lm2
-archive\lzma_sdk\Sha256_Final(input_p input_digest)
+archive.lzma_sdk\Sha256_Final(input_p input_digest)
 ```
 
 Источник: [Sha256.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-70) · [LMX adapter: archive.lm2:5685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5685)
@@ -6513,7 +6513,7 @@ void Sha256_Init ( CSha256 * p )
 **Форма вызова [`Sha256_Init`](../archive.lm2#L7248):**
 
 ```lm2
-archive\lzma_sdk\Sha256_Init(input_p)
+archive.lzma_sdk\Sha256_Init(input_p)
 ```
 
 Источник: [Sha256.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-68) · [LMX adapter: archive.lm2:7244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7244)
@@ -6539,7 +6539,7 @@ void Sha256_InitState ( CSha256 * p )
 **Форма вызова [`Sha256_InitState`](../archive.lm2#L7253):**
 
 ```lm2
-archive\lzma_sdk\Sha256_InitState(input_p)
+archive.lzma_sdk\Sha256_InitState(input_p)
 ```
 
 Источник: [Sha256.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-67) · [LMX adapter: archive.lm2:7244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7244)
@@ -6570,7 +6570,7 @@ BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
 **Форма вызова [`Sha256_SetFunction`](../archive.lm2#L5719):**
 
 ```lm2
-archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
+archive.lzma_sdk\Sha256_SetFunction(input_p input_algo)
 ```
 
 <a id="worked-capi_ff5051eb8ecbf20d"></a>
@@ -6580,11 +6580,11 @@ archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
 
 ```lm2
 ReadSha256SetFunction:
-    p :@archive\lzma_sdk\CSha256
+    p :@archive.lzma_sdk\CSha256
     algo :uint
-    return: archive\lzma_sdk\BoolInt
+    return: archive.lzma_sdk\BoolInt
     run:
-        return: archive\lzma_sdk\Sha256_SetFunction(p algo)
+        return: archive.lzma_sdk\Sha256_SetFunction(p algo)
 ```
 
 При вызове `run` получим значение типа `BoolInt`. Его можно передать следующему методу с таким же типом входа.
@@ -6614,7 +6614,7 @@ void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
 **Форма вызова [`Sha256_Update`](../archive.lm2#L5704):**
 
 ```lm2
-archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
+archive.lzma_sdk\Sha256_Update(input_p input_data input_size)
 ```
 
 Источник: [Sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-69) · [LMX adapter: archive.lm2:5696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5696)
@@ -6645,7 +6645,7 @@ EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 **Форма вызова [`SzAlloc`](../archive.lm2#L4677):**
 
 ```lm2
-archive\lzma_sdk\SzAlloc(input_p input_size)
+archive.lzma_sdk\SzAlloc(input_p input_size)
 ```
 
 **Реализация C:** [7zAlloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-38)
@@ -6676,7 +6676,7 @@ void * SzAllocTemp ( ISzAllocPtr p , size_t size )
 **Форма вызова [`SzAllocTemp`](../archive.lm2#L4665):**
 
 ```lm2
-archive\lzma_sdk\SzAllocTemp(input_p input_size)
+archive.lzma_sdk\SzAllocTemp(input_p input_size)
 ```
 
 **Реализация C:** [7zAlloc.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-59)
@@ -6717,7 +6717,7 @@ SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fi
 **Форма вызова [`SzArEx_Extract`](../archive.lm2#L6381):**
 
 ```lm2
-archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
+archive.lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
 ```
 
 <details>
@@ -6764,7 +6764,7 @@ void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
 **Форма вызова [`SzArEx_Free`](../archive.lm2#L5747):**
 
 ```lm2
-archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
+archive.lzma_sdk\SzArEx_Free(input_p input_alloc)
 ```
 
 Источник: [7z.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-136) · [LMX adapter: archive.lm2:5741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5741)
@@ -6796,7 +6796,7 @@ size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 *
 **Форма вызова [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6399):**
 
 ```lm2
-archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
+archive.lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 ```
 
 **Реализация C:** [7zArcIn.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1680)
@@ -6876,7 +6876,7 @@ void SzArEx_Init ( CSzArEx * p )
 **Форма вызова [`SzArEx_Init`](../archive.lm2#L7262):**
 
 ```lm2
-archive\lzma_sdk\SzArEx_Init(input_p)
+archive.lzma_sdk\SzArEx_Init(input_p)
 ```
 
 Источник: [7z.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-135) · [LMX adapter: archive.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7258)
@@ -6909,7 +6909,7 @@ SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMa
 **Форма вызова [`SzArEx_Open`](../archive.lm2#L5736):**
 
 ```lm2
-archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
+archive.lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
 ```
 
 **Реализация C:** [7zArcIn.c:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1593)
@@ -6945,7 +6945,7 @@ SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr
 **Форма вызова [`SzAr_DecodeFolder`](../archive.lm2#L6435):**
 
 ```lm2
-archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
+archive.lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
 ```
 
 **Реализация C:** [7zDec.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=ru#line-630)
@@ -6976,7 +6976,7 @@ UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
 **Форма вызова [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6412):**
 
 ```lm2
-archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
+archive.lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 ```
 
 **Реализация C:** [7zArcIn.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-816)
@@ -7005,7 +7005,7 @@ void SzFree ( ISzAllocPtr p , void * address )
 **Форма вызова [`SzFree`](../archive.lm2#L4647):**
 
 ```lm2
-archive\lzma_sdk\SzFree(input_p input_address)
+archive.lzma_sdk\SzFree(input_p input_address)
 ```
 
 **Реализация C:** [7zAlloc.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-49)
@@ -7034,7 +7034,7 @@ void SzFreeTemp ( ISzAllocPtr p , void * address )
 **Форма вызова [`SzFreeTemp`](../archive.lm2#L4653):**
 
 ```lm2
-archive\lzma_sdk\SzFreeTemp(input_p input_address)
+archive.lzma_sdk\SzFreeTemp(input_p input_address)
 ```
 
 **Реализация C:** [7zAlloc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-75)
@@ -7065,7 +7065,7 @@ SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
 **Форма вызова [`SzGetNextFolderItem`](../archive.lm2#L5851):**
 
 ```lm2
-archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
+archive.lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 ```
 
 **Реализация C:** [7zArcIn.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-424)
@@ -7095,7 +7095,7 @@ unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
 **Форма вызова [`ThreadNextGroup_GetNext`](../archive.lm2#L7309):**
 
 ```lm2
-archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
+archive.lzma_sdk\ThreadNextGroup_GetNext(input_p)
 ```
 
 Источник: [Threads.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-157) · [LMX adapter: archive.lm2:7304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7304) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-154) · [LMX adapter: archive.lm2:7304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7304)
@@ -7123,7 +7123,7 @@ void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned
 **Форма вызова [`ThreadNextGroup_Init`](../archive.lm2#L5863):**
 
 ```lm2
-archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
+archive.lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 ```
 
 Источник: [Threads.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-156) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5856) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-154) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5856)
@@ -7151,7 +7151,7 @@ WRes Thread_Close ( CThread * p )
 **Форма вызова [`Thread_Close`](../archive.lm2#L7294):**
 
 ```lm2
-archive\lzma_sdk\Thread_Close(input_p)
+archive.lzma_sdk\Thread_Close(input_p)
 ```
 
 Источник: [Threads.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-83) · [LMX adapter: archive.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7289)
@@ -7181,7 +7181,7 @@ WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
 **Форма вызова [`Thread_Create`](../archive.lm2#L5877):**
 
 ```lm2
-archive\lzma_sdk\Thread_Create(input_p input_func input_param)
+archive.lzma_sdk\Thread_Create(input_p input_func input_param)
 ```
 
 Источник: [Threads.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-138) · [LMX adapter: archive.lm2:5868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5868)
@@ -7212,7 +7212,7 @@ WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID 
 **Форма вызова [`Thread_Create_With_Affinity`](../archive.lm2#L5893):**
 
 ```lm2
-archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
+archive.lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
 ```
 
 Источник: [Threads.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-139) · [LMX adapter: archive.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5882)
@@ -7243,7 +7243,7 @@ WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID pa
 **Форма вызова [`Thread_Create_With_CpuSet`](../archive.lm2#L5909):**
 
 ```lm2
-archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
+archive.lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
 ```
 
 Источник: [Threads.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-147) · [LMX adapter: archive.lm2:5898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5898)
@@ -7275,7 +7275,7 @@ WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID par
 **Форма вызова [`Thread_Create_With_Group`](../archive.lm2#L5927):**
 
 ```lm2
-archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
+archive.lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
 ```
 
 Источник: [Threads.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-143) · [LMX adapter: archive.lm2:5914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5914)
@@ -7303,7 +7303,7 @@ WRes Thread_Wait_Close ( CThread * p )
 **Форма вызова [`Thread_Wait_Close`](../archive.lm2#L7299):**
 
 ```lm2
-archive\lzma_sdk\Thread_Wait_Close(input_p)
+archive.lzma_sdk\Thread_Wait_Close(input_p)
 ```
 
 Источник: [Threads.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-140) · [LMX adapter: archive.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7289)
@@ -7332,7 +7332,7 @@ SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
 **Форма вызова [`XzBlock_Parse`](../archive.lm2#L5957):**
 
 ```lm2
-archive\lzma_sdk\XzBlock_Parse(input_p input_header)
+archive.lzma_sdk\XzBlock_Parse(input_p input_header)
 ```
 
 Источник: [Xz.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-58) · [LMX adapter: archive.lm2:5949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5949) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-51) · [LMX adapter: archive.lm2:5949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5949)
@@ -7363,7 +7363,7 @@ SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * is
 **Форма вызова [`XzBlock_ReadHeader`](../archive.lm2#L5944):**
 
 ```lm2
-archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
+archive.lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
 ```
 
 Источник: [Xz.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-59) · [LMX adapter: archive.lm2:5932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5932) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-51) · [LMX adapter: archive.lm2:5932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5932)
@@ -7392,7 +7392,7 @@ int XzCheck_Final ( CXzCheck * p , Byte * digest )
 **Форма вызова [`XzCheck_Final`](../archive.lm2#L5984):**
 
 ```lm2
-archive\lzma_sdk\XzCheck_Final(input_p input_digest)
+archive.lzma_sdk\XzCheck_Final(input_p input_digest)
 ```
 
 Источник: [Xz.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-97) · [LMX adapter: archive.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5976) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5976)
@@ -7419,7 +7419,7 @@ void XzCheck_Init ( CXzCheck * p , unsigned mode )
 **Форма вызова [`XzCheck_Init`](../archive.lm2#L5996):**
 
 ```lm2
-archive\lzma_sdk\XzCheck_Init(input_p input_mode)
+archive.lzma_sdk\XzCheck_Init(input_p input_mode)
 ```
 
 Источник: [Xz.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-95) · [LMX adapter: archive.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5989) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5989)
@@ -7447,7 +7447,7 @@ void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
 **Форма вызова [`XzCheck_Update`](../archive.lm2#L5971):**
 
 ```lm2
-archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
+archive.lzma_sdk\XzCheck_Update(input_p input_data input_size)
 ```
 
 Источник: [Xz.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-96) · [LMX adapter: archive.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5962) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5962)
@@ -7473,7 +7473,7 @@ void XzDecMtProps_Init ( CXzDecMtProps * p )
 **Форма вызова [`XzDecMtProps_Init`](../archive.lm2#L7319):**
 
 ```lm2
-archive\lzma_sdk\XzDecMtProps_Init(input_p)
+archive.lzma_sdk\XzDecMtProps_Init(input_p)
 ```
 
 Источник: [Xz.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-457) · [LMX adapter: archive.lm2:7314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-455) · [LMX adapter: archive.lm2:7314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314)
@@ -7502,7 +7502,7 @@ CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 **Форма вызова [`XzDecMt_Create`](../archive.lm2#L4240):**
 
 ```lm2
-archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
+archive.lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 ```
 
 Источник: [Xz.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-463) · [LMX adapter: archive.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234) · [Xz.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-468) · [LMX adapter: archive.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234)
@@ -7540,7 +7540,7 @@ SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UIn
 **Форма вызова [`XzDecMt_Decode`](../archive.lm2#L4491):**
 
 ```lm2
-archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
+archive.lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
 ```
 
 <details>
@@ -7575,7 +7575,7 @@ void XzDecMt_Destroy ( CXzDecMtHandle p )
 **Форма вызова [`XzDecMt_Destroy`](../archive.lm2#L4157):**
 
 ```lm2
-archive\lzma_sdk\XzDecMt_Destroy(input_p)
+archive.lzma_sdk\XzDecMt_Destroy(input_p)
 ```
 
 Источник: [Xz.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-469) · [LMX adapter: archive.lm2:4153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4153)
@@ -7606,7 +7606,7 @@ CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 **Форма вызова [`XzEnc_Create`](../archive.lm2#L4219):**
 
 ```lm2
-archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
+archive.lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 ```
 
 Источник: [XzEnc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-47) · [LMX adapter: archive.lm2:4212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4212) · [XzEnc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-49) · [LMX adapter: archive.lm2:4212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4212)
@@ -7632,7 +7632,7 @@ void XzEnc_Destroy ( CXzEncHandle p )
 **Форма вызова [`XzEnc_Destroy`](../archive.lm2#L4166):**
 
 ```lm2
-archive\lzma_sdk\XzEnc_Destroy(input_p)
+archive.lzma_sdk\XzEnc_Destroy(input_p)
 ```
 
 Источник: [XzEnc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-50) · [LMX adapter: archive.lm2:4162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4162)
@@ -7663,7 +7663,7 @@ SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPt
 **Форма вызова [`XzEnc_Encode`](../archive.lm2#L4507):**
 
 ```lm2
-archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
+archive.lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
 ```
 
 Источник: [XzEnc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-53) · [LMX adapter: archive.lm2:4496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4496)
@@ -7690,7 +7690,7 @@ void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
 **Форма вызова [`XzEnc_SetDataSize`](../archive.lm2#L4518):**
 
 ```lm2
-archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
+archive.lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
 Источник: [XzEnc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-52) · [LMX adapter: archive.lm2:4512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4512)
@@ -7719,7 +7719,7 @@ SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
 **Форма вызова [`XzEnc_SetProps`](../archive.lm2#L4531):**
 
 ```lm2
-archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
+archive.lzma_sdk\XzEnc_SetProps(input_p input_props)
 ```
 
 Источник: [XzEnc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-51) · [LMX adapter: archive.lm2:4523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4523) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-41) · [LMX adapter: archive.lm2:4523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4523)
@@ -7745,7 +7745,7 @@ void XzFilterProps_Init ( CXzFilterProps * p )
 **Форма вызова [`XzFilterProps_Init`](../archive.lm2#L7329):**
 
 ```lm2
-archive\lzma_sdk\XzFilterProps_Init(input_p)
+archive.lzma_sdk\XzFilterProps_Init(input_p)
 ```
 
 Источник: [XzEnc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-26) · [LMX adapter: archive.lm2:7324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7324) · [XzEnc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-24) · [LMX adapter: archive.lm2:7324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7324)
@@ -7773,7 +7773,7 @@ unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
 **Форма вызова [`XzFlags_GetCheckSize`](../archive.lm2#L4176):**
 
 ```lm2
-archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
+archive.lzma_sdk\XzFlags_GetCheckSize(input_f)
 ```
 
 Источник: [Xz.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-104) · [LMX adapter: archive.lm2:4171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4171)
@@ -7799,7 +7799,7 @@ void XzProps_Init ( CXzProps * p )
 **Форма вызова [`XzProps_Init`](../archive.lm2#L7339):**
 
 ```lm2
-archive\lzma_sdk\XzProps_Init(input_p)
+archive.lzma_sdk\XzProps_Init(input_p)
 ```
 
 Источник: [XzEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-43) · [LMX adapter: archive.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7334) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-41) · [LMX adapter: archive.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7334)
@@ -7825,7 +7825,7 @@ void XzStatInfo_Clear ( CXzStatInfo * p )
 **Форма вызова [`XzStatInfo_Clear`](../archive.lm2#L7349):**
 
 ```lm2
-archive\lzma_sdk\XzStatInfo_Clear(input_p)
+archive.lzma_sdk\XzStatInfo_Clear(input_p)
 ```
 
 Источник: [Xz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-502) · [LMX adapter: archive.lm2:7344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7344) · [Xz.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-500) · [LMX adapter: archive.lm2:7344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7344)
@@ -7875,7 +7875,7 @@ SZ_ERROR_NO_ARCHIVE — ошибка с заголовком stream xz по од
 **Форма вызова [`XzUnpacker_Code`](../archive.lm2#L6107):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
+archive.lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
 ```
 
 Источник: [Xz.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-333) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-365) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-334) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-341) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071)
@@ -7909,7 +7909,7 @@ SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , con
 **Форма вызова [`XzUnpacker_CodeFull`](../archive.lm2#L6066):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+archive.lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
 
 Источник: [Xz.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-369) · [LMX adapter: archive.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6047)
@@ -7936,7 +7936,7 @@ void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
 **Форма вызова [`XzUnpacker_Construct`](../archive.lm2#L6042):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
+archive.lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 ```
 
 Источник: [Xz.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-281) · [LMX adapter: archive.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036) · [Xz.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-282) · [LMX adapter: archive.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036)
@@ -7962,7 +7962,7 @@ void XzUnpacker_Free ( CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_Free`](../archive.lm2#L7367):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_Free(input_p)
+archive.lzma_sdk\XzUnpacker_Free(input_p)
 ```
 
 Источник: [Xz.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-285) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -7992,7 +7992,7 @@ UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_GetExtraSize`](../archive.lm2#L7472):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
+archive.lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 ```
 
 <details>
@@ -8026,7 +8026,7 @@ void XzUnpacker_Init ( CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_Init`](../archive.lm2#L7372):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_Init(input_p)
+archive.lzma_sdk\XzUnpacker_Init(input_p)
 ```
 
 Источник: [Xz.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-283) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -8054,7 +8054,7 @@ BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7453):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
+archive.lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 ```
 
 Источник: [Xz.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-408) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
@@ -8084,7 +8084,7 @@ BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7460):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
+archive.lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 ```
 
 Источник: [Xz.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-373) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448) · [Xz.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-378) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
@@ -8112,7 +8112,7 @@ void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 **Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7379):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
+archive.lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 ```
 
 Источник: [Xz.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-395) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363) · [Xz.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-407) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -8140,7 +8140,7 @@ void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize 
 **Форма вызова [`XzUnpacker_SetOutBuf`](../archive.lm2#L6121):**
 
 ```lm2
-archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
+archive.lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
 ```
 
 Источник: [Xz.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-284) · [LMX adapter: archive.lm2:6112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6112)
@@ -8166,7 +8166,7 @@ void Xz_Construct ( CXzStream * p )
 **Форма вызова [`Xz_Construct`](../archive.lm2#L7358):**
 
 ```lm2
-archive\lzma_sdk\Xz_Construct(input_p)
+archive.lzma_sdk\Xz_Construct(input_p)
 ```
 
 Источник: [Xz.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-125) · [LMX adapter: archive.lm2:7354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7354) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7354)
@@ -8197,7 +8197,7 @@ SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const C
 **Форма вызова [`Xz_Encode`](../archive.lm2#L4636):**
 
 ```lm2
-archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
+archive.lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
 ```
 
 Источник: [XzEnc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-55) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4624) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-41) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4624)
@@ -8225,7 +8225,7 @@ SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
 **Форма вызова [`Xz_EncodeEmpty`](../archive.lm2#L4196):**
 
 ```lm2
-archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
+archive.lzma_sdk\Xz_EncodeEmpty(input_outStream)
 ```
 
 Источник: [XzEnc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=ru#line-58) · [LMX adapter: archive.lm2:4191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4191)
@@ -8252,7 +8252,7 @@ void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
 **Форма вызова [`Xz_Free`](../archive.lm2#L6031):**
 
 ```lm2
-archive\lzma_sdk\Xz_Free(input_p input_alloc)
+archive.lzma_sdk\Xz_Free(input_p input_alloc)
 ```
 
 Источник: [Xz.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-126) · [LMX adapter: archive.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6025) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6025)
@@ -8280,7 +8280,7 @@ UInt64 Xz_GetPackSize ( const CXzStream * p )
 **Форма вызова [`Xz_GetPackSize`](../archive.lm2#L7437):**
 
 ```lm2
-archive\lzma_sdk\Xz_GetPackSize(input_p)
+archive.lzma_sdk\Xz_GetPackSize(input_p)
 ```
 
 Источник: [Xz.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-131) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431)
@@ -8308,7 +8308,7 @@ UInt64 Xz_GetUnpackSize ( const CXzStream * p )
 **Форма вызова [`Xz_GetUnpackSize`](../archive.lm2#L7443):**
 
 ```lm2
-archive\lzma_sdk\Xz_GetUnpackSize(input_p)
+archive.lzma_sdk\Xz_GetUnpackSize(input_p)
 ```
 
 Источник: [Xz.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-130) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431)
@@ -8337,7 +8337,7 @@ SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
 **Форма вызова [`Xz_ParseHeader`](../archive.lm2#L6020):**
 
 ```lm2
-archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
+archive.lzma_sdk\Xz_ParseHeader(input_p input_buf)
 ```
 
 Источник: [Xz.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-106) · [LMX adapter: archive.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6013)
@@ -8366,7 +8366,7 @@ SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
 **Форма вызова [`Xz_ReadHeader`](../archive.lm2#L6008):**
 
 ```lm2
-archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
+archive.lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 ```
 
 Источник: [Xz.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-107) · [LMX adapter: archive.lm2:6001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6001)
@@ -8398,7 +8398,7 @@ EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64
 **Форма вызова [`Xz_ReadVarInt`](../archive.lm2#L6355):**
 
 ```lm2
-archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
+archive.lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 ```
 
 Источник: [Xz.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6345) · [Xz.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6345)
@@ -8429,7 +8429,7 @@ SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func
 **Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6172):**
 
 ```lm2
-archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
+archive.lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
 ```
 
 Источник: [Xz.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-198) · [LMX adapter: archive.lm2:6160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6160)
@@ -8458,7 +8458,7 @@ unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
 **Форма вызова [`Xz_WriteVarInt`](../archive.lm2#L4966):**
 
 ```lm2
-archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
+archive.lzma_sdk\Xz_WriteVarInt(input_buf input_v)
 ```
 
 Источник: [Xz.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-25) · [LMX adapter: archive.lm2:4959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4959)
@@ -8484,7 +8484,7 @@ void Xzs_Construct ( CXzs * p )
 **Форма вызова [`Xzs_Construct`](../archive.lm2#L7389):**
 
 ```lm2
-archive\lzma_sdk\Xzs_Construct(input_p)
+archive.lzma_sdk\Xzs_Construct(input_p)
 ```
 
 Источник: [Xz.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-141) · [LMX adapter: archive.lm2:7384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7384) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7384)
@@ -8511,7 +8511,7 @@ void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
 **Форма вызова [`Xzs_Free`](../archive.lm2#L6155):**
 
 ```lm2
-archive\lzma_sdk\Xzs_Free(input_p input_alloc)
+archive.lzma_sdk\Xzs_Free(input_p input_alloc)
 ```
 
 Источник: [Xz.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-142) · [LMX adapter: archive.lm2:6148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6148) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:6148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6148)
@@ -8539,7 +8539,7 @@ UInt64 Xzs_GetNumBlocks ( const CXzs * p )
 **Форма вызова [`Xzs_GetNumBlocks`](../archive.lm2#L7483):**
 
 ```lm2
-archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
+archive.lzma_sdk\Xzs_GetNumBlocks(input_p)
 ```
 
 Источник: [Xz.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-149) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
@@ -8567,7 +8567,7 @@ UInt64 Xzs_GetUnpackSize ( const CXzs * p )
 **Форма вызова [`Xzs_GetUnpackSize`](../archive.lm2#L7489):**
 
 ```lm2
-archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
+archive.lzma_sdk\Xzs_GetUnpackSize(input_p)
 ```
 
 Источник: [Xz.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-150) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
@@ -8601,7 +8601,7 @@ SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffs
 **Форма вызова [`Xzs_ReadBackward`](../archive.lm2#L6143):**
 
 ```lm2
-archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
+archive.lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
 ```
 
 Источник: [Xz.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-143) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6126) · [Xz.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-147) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6126) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6126)
@@ -8629,7 +8629,7 @@ void * z7_AlignedAlloc ( size_t size )
 **Форма вызова [`z7_AlignedAlloc`](../archive.lm2#L7509):**
 
 ```lm2
-archive\lzma_sdk\z7_AlignedAlloc(input_size)
+archive.lzma_sdk\z7_AlignedAlloc(input_size)
 ```
 
 Источник: [Alloc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-25) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -8655,7 +8655,7 @@ void z7_AlignedFree ( void * p )
 **Форма вызова [`z7_AlignedFree`](../archive.lm2#L6699):**
 
 ```lm2
-archive\lzma_sdk\z7_AlignedFree(input_p)
+archive.lzma_sdk\z7_AlignedFree(input_p)
 ```
 
 Источник: [Alloc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-26) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689)
@@ -8686,7 +8686,7 @@ Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 **Форма вызова [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L4945):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
+archive.lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
 ```
 
 Источник: [Bra.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-27) · [LMX adapter: archive.lm2:4933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4933)
@@ -8717,7 +8717,7 @@ Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 **Форма вызова [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L4954):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
+archive.lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
 ```
 
 Источник: [Bra.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-28) · [LMX adapter: archive.lm2:4933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4933)
@@ -8747,7 +8747,7 @@ Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4824):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-34) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8777,7 +8777,7 @@ Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L4832):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-34) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8807,7 +8807,7 @@ Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L4840):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-36) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8837,7 +8837,7 @@ Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L4848):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-36) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8867,7 +8867,7 @@ Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARM_Dec`](../archive.lm2#L4856):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-35) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8897,7 +8897,7 @@ Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_ARM_Enc`](../archive.lm2#L4864):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-35) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8927,7 +8927,7 @@ Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_IA64_Dec`](../archive.lm2#L4872):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-39) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8957,7 +8957,7 @@ Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_IA64_Enc`](../archive.lm2#L4880):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-39) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -8987,7 +8987,7 @@ Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_PPC_Dec`](../archive.lm2#L4888):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-37) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9017,7 +9017,7 @@ Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_PPC_Enc`](../archive.lm2#L4896):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-37) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9047,7 +9047,7 @@ Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L4904):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-40) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9077,7 +9077,7 @@ Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L4912):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-40) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9107,7 +9107,7 @@ Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L4920):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-38) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9137,7 +9137,7 @@ Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
 **Форма вызова [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L4928):**
 
 ```lm2
-archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
+archive.lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
 ```
 
 Источник: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-38) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -9165,7 +9165,7 @@ Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
 **Форма вызова [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7533):**
 
 ```lm2
-archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
+archive.lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 ```
 
 **Реализация C:** [7zCrc.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-377)
@@ -9195,7 +9195,7 @@ void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
 **Форма вызова [`z7_LargePage_Set`](../archive.lm2#L4755):**
 
 ```lm2
-archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
+archive.lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 ```
 
 Источник: [Alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-51) · [LMX adapter: archive.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4747)
@@ -9226,7 +9226,7 @@ EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 **Форма вызова [`z7_SwapBytes2`](../archive.lm2#L6185):**
 
 ```lm2
-archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
+archive.lzma_sdk\z7_SwapBytes2(input_data input_numItems)
 ```
 
 <a id="worked-capi_af4a9199a63fb5ff"></a>
@@ -9236,7 +9236,7 @@ archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
 
 ```lm2
 if: hasItem
-    archive\lzma_sdk\z7_SwapBytes2(data numItems)
+    archive.lzma_sdk\z7_SwapBytes2(data numItems)
     calls += 1
 ```
 
@@ -9266,7 +9266,7 @@ void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
 **Форма вызова [`z7_SwapBytes4`](../archive.lm2#L6300):**
 
 ```lm2
-archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
+archive.lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 ```
 
 Источник: [SwapBytes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=ru#line-12) · [LMX adapter: archive.lm2:6294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6294)
@@ -9290,7 +9290,7 @@ void z7_SwapBytesPrepare ( void )
 **Форма вызова [`z7_SwapBytesPrepare`](../archive.lm2#L6657):**
 
 ```lm2
-archive\lzma_sdk\z7_SwapBytesPrepare()
+archive.lzma_sdk\z7_SwapBytesPrepare()
 ```
 
 Источник: [SwapBytes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -9322,7 +9322,7 @@ int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 **Форма вызова [`z7_sysctlbyname_Get`](../archive.lm2#L4797):**
 
 ```lm2
-archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
+archive.lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
 ```
 
 **Реализация C:** [CpuArch.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-956)
@@ -9353,7 +9353,7 @@ int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
 **Форма вызова [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4782):**
 
 ```lm2
-archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
+archive.lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
 ```
 
 **Реализация C:** [CpuArch.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-961)
@@ -9384,7 +9384,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function 
 **Форма вызова [`z7_x86_cpuid`](../archive.lm2#L4715):**
 
 ```lm2
-archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
+archive.lzma_sdk\z7_x86_cpuid(input_a input_function)
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-84) · [CpuArch.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-147) · [CpuArch.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-195)
@@ -9412,7 +9412,7 @@ UInt32 Z7_FASTCALL z7_x86_cpuid_GetMaxFunc ( void )
 **Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6633):**
 
 ```lm2
-archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
+archive.lzma_sdk\z7_x86_cpuid_GetMaxFunc()
 ```
 
 **Реализация C — варианты исходников:** [CpuArch.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-152) · [CpuArch.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-161)

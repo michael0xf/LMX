@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\document`.
+Группа: `db.document`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -24,12 +24,12 @@
 | `error` | Место для диагностической ошибки, ответа команды или результата. Ответы BSON читают после успешного вызова и освобождают по правилам владельца документа. |
 | `event`, `callbacks`, `cb` | Событие или запись журнала для чтения; callbacks/cb/log_func задают обработчики, context/user_data передают их пользовательское состояние. |
 
-- [`db\document\mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794)
+- [`db.document\mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794)
 
   **Форма вызова [`mongoc_apm_command_failed_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8794):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_command_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-487)
@@ -42,12 +42,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839)
+- [`db.document\mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839)
 
   **Форма вызова [`mongoc_apm_command_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L8839):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-553)
@@ -60,12 +60,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800)
+- [`db.document\mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800)
 
   **Форма вызова [`mongoc_apm_command_failed_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8800):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-560)
@@ -78,14 +78,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811)
+- [`db.document\mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811)
 
   field событий, выполненных с ошибкой команды
 
   **Форма вызова [`mongoc_apm_command_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8811):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
   ```
 
   <a id="worked-capi_70b9d642ad945b16"></a>
@@ -94,7 +94,7 @@
   Сверим ответ `mongoc_apm_command_failed_get_duration` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :int64_t db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+  observed :int64_t db.document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
   matches :int (observed = expected)
   ```
 
@@ -110,12 +110,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648)
+- [`db.document\mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648)
 
   **Форма вызова [`mongoc_apm_command_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1648):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_error(input_event input_error)
   ```
 
   **Реализация C:** [mongoc-apm.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-494)
@@ -128,12 +128,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869)
+- [`db.document\mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869)
 
   **Форма вызова [`mongoc_apm_command_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L8869):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-520)
@@ -146,12 +146,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817)
+- [`db.document\mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817)
 
   **Форма вызова [`mongoc_apm_command_failed_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8817):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_operation_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-513)
@@ -164,12 +164,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859)
+- [`db.document\mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859)
 
   **Форма вызова [`mongoc_apm_command_failed_get_reply`](../../docs/core_catalog/bindings/db.lm2#L8859):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_reply(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-500)
@@ -182,12 +182,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823)
+- [`db.document\mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823)
 
   **Форма вызова [`mongoc_apm_command_failed_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_request_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-506)
@@ -200,12 +200,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829)
+- [`db.document\mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829)
 
   **Форма вызова [`mongoc_apm_command_failed_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8829):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_connection_id_int64(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-546)
@@ -218,12 +218,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879)
+- [`db.document\mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879)
 
   **Форма вызова [`mongoc_apm_command_failed_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8879):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_server_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-527)
@@ -236,12 +236,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849)
+- [`db.document\mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849)
 
   **Форма вызова [`mongoc_apm_command_failed_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8849):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-534)
@@ -254,14 +254,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949)
+- [`db.document\mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949)
 
   field событий, запускаемых командой
 
   **Форма вызова [`mongoc_apm_command_started_get_command`](../../docs/core_catalog/bindings/db.lm2#L8949):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_command(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-321)
@@ -274,12 +274,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890)
+- [`db.document\mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890)
 
   **Форма вызова [`mongoc_apm_command_started_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8890):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_command_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-335)
@@ -292,12 +292,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928)
+- [`db.document\mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928)
 
   **Форма вызова [`mongoc_apm_command_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L8928):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-389)
@@ -310,12 +310,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896)
+- [`db.document\mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896)
 
   **Форма вызова [`mongoc_apm_command_started_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8896):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_database_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-328)
@@ -328,12 +328,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959)
+- [`db.document\mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959)
 
   **Форма вызова [`mongoc_apm_command_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L8959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-356)
@@ -346,12 +346,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906)
+- [`db.document\mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906)
 
   **Форма вызова [`mongoc_apm_command_started_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L8906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_operation_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-349)
@@ -364,12 +364,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912)
+- [`db.document\mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912)
 
   **Форма вызова [`mongoc_apm_command_started_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8912):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_request_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-342)
@@ -382,12 +382,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918)
+- [`db.document\mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918)
 
   **Форма вызова [`mongoc_apm_command_started_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L8918):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_server_connection_id_int64(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-382)
@@ -400,12 +400,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969)
+- [`db.document\mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969)
 
   **Форма вызова [`mongoc_apm_command_started_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L8969):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_server_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-363)
@@ -418,12 +418,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938)
+- [`db.document\mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938)
 
   **Форма вызова [`mongoc_apm_command_started_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L8938):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_started_get_service_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-370)
@@ -436,12 +436,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980)
+- [`db.document\mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_command_name`](../../docs/core_catalog/bindings/db.lm2#L8980):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_command_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-412)
@@ -454,12 +454,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025)
+- [`db.document\mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9025):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-471)
@@ -472,12 +472,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986)
+- [`db.document\mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_database_name`](../../docs/core_catalog/bindings/db.lm2#L8986):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-418)
@@ -490,14 +490,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997)
+- [`db.document\mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997)
 
   field событий, выполненных командой
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L8997):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_duration(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-398)
@@ -510,12 +510,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055)
+- [`db.document\mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9055):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-438)
@@ -528,12 +528,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003)
+- [`db.document\mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_operation_id`](../../docs/core_catalog/bindings/db.lm2#L9003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_operation_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-431)
@@ -546,12 +546,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045)
+- [`db.document\mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9045):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_reply(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-405)
@@ -564,12 +564,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009)
+- [`db.document\mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L9009):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_request_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-424)
@@ -582,12 +582,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015)
+- [`db.document\mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_server_connection_id_int64`](../../docs/core_catalog/bindings/db.lm2#L9015):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_connection_id_int64(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-464)
@@ -600,12 +600,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065)
+- [`db.document\mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9065):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_server_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-445)
@@ -618,12 +618,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035)
+- [`db.document\mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035)
 
   **Форма вызова [`mongoc_apm_command_succeeded_get_service_id`](../../docs/core_catalog/bindings/db.lm2#L9035):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
+  db.document\mongo_c_driver\mongoc_apm_command_succeeded_get_service_id(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-452)
@@ -636,12 +636,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871)
+- [`db.document\mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871)
 
   **Форма вызова [`mongoc_apm_set_command_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2871):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_failed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-839)
@@ -654,12 +654,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882)
+- [`db.document\mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882)
 
   **Форма вызова [`mongoc_apm_set_command_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2882):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_started_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-825)
@@ -672,12 +672,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893)
+- [`db.document\mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893)
 
   **Форма вызова [`mongoc_apm_set_command_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2893):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_command_succeeded_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-832)
@@ -697,12 +697,12 @@
 | `error` | Место для диагностической ошибки, ответа команды или результата. Ответы BSON читают после успешного вызова и освобождают по правилам владельца документа. |
 | `event`, `callbacks`, `cb`, `topology_id`, `td`, `description` | Событие или запись журнала для чтения; callbacks/cb/log_func задают обработчики, context/user_data передают их пользовательское состояние. |
 
-- [`db\document\mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076)
+- [`db.document\mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076)
 
   **Форма вызова [`mongoc_apm_server_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9076):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-597)
@@ -715,14 +715,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087)
+- [`db.document\mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087)
 
   field событий, измененные сервером
 
   **Форма вызова [`mongoc_apm_server_changed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9087):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-569)
@@ -735,12 +735,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097)
+- [`db.document\mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097)
 
   **Форма вызова [`mongoc_apm_server_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9097):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_new_description(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-590)
@@ -753,12 +753,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103)
+- [`db.document\mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103)
 
   **Форма вызова [`mongoc_apm_server_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9103):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_previous_description(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-583)
@@ -771,12 +771,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660)
+- [`db.document\mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660)
 
   **Форма вызова [`mongoc_apm_server_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1660):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_changed_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-576)
@@ -789,12 +789,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113)
+- [`db.document\mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113)
 
   **Форма вызова [`mongoc_apm_server_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9113):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-643)
@@ -807,14 +807,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123)
+- [`db.document\mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123)
 
   field событий закрытия сервера
 
   **Форма вызова [`mongoc_apm_server_closed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9123):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-629)
@@ -827,12 +827,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671)
+- [`db.document\mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671)
 
   **Форма вызова [`mongoc_apm_server_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1671):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_closed_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-636)
@@ -845,12 +845,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9145):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_awaited(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-799)
@@ -863,12 +863,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9155):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-793)
@@ -881,14 +881,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135)
 
   field событий с ошибкой Heartbeat
 
   **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9135):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_duration(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-772)
@@ -901,12 +901,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_error`](../../docs/core_catalog/bindings/db.lm2#L1684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_error(input_event input_error)
   ```
 
   **Реализация C:** [mongoc-apm.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-779)
@@ -919,12 +919,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165)
+- [`db.document\mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_failed_get_host`](../../docs/core_catalog/bindings/db.lm2#L9165):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-786)
@@ -937,12 +937,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_started_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_awaited(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-727)
@@ -955,12 +955,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_started_get_context`](../../docs/core_catalog/bindings/db.lm2#L9186):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-721)
@@ -973,14 +973,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197)
+- [`db.document\mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197)
 
   field события, начавшегося с пульса
 
   **Форма вызова [`mongoc_apm_server_heartbeat_started_get_host`](../../docs/core_catalog/bindings/db.lm2#L9197):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-714)
@@ -993,12 +993,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_awaited`](../../docs/core_catalog/bindings/db.lm2#L9219):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_awaited(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-763)
@@ -1011,12 +1011,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_context`](../../docs/core_catalog/bindings/db.lm2#L9229):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-757)
@@ -1029,14 +1029,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209)
 
   field событий, прошедших контрольное сообщение
 
   **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_duration`](../../docs/core_catalog/bindings/db.lm2#L9209):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_duration(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-736)
@@ -1049,12 +1049,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_host`](../../docs/core_catalog/bindings/db.lm2#L9249):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-750)
@@ -1067,12 +1067,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239)
+- [`db.document\mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239)
 
   **Форма вызова [`mongoc_apm_server_heartbeat_succeeded_get_reply`](../../docs/core_catalog/bindings/db.lm2#L9239):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_reply(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-743)
@@ -1085,12 +1085,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260)
+- [`db.document\mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260)
 
   **Форма вызова [`mongoc_apm_server_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9260):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-620)
@@ -1103,14 +1103,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271)
+- [`db.document\mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271)
 
   field событий открытия сервера
 
   **Форма вызова [`mongoc_apm_server_opening_get_host`](../../docs/core_catalog/bindings/db.lm2#L9271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_host(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-606)
@@ -1123,12 +1123,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696)
+- [`db.document\mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696)
 
   **Форма вызова [`mongoc_apm_server_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1696):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_server_opening_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-613)
@@ -1141,12 +1141,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904)
+- [`db.document\mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904)
 
   **Форма вызова [`mongoc_apm_set_server_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2904):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_changed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-845)
@@ -1159,12 +1159,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915)
+- [`db.document\mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915)
 
   **Форма вызова [`mongoc_apm_set_server_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2915):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_closed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-859)
@@ -1177,12 +1177,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926)
+- [`db.document\mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926)
 
   **Форма вызова [`mongoc_apm_set_server_heartbeat_failed_cb`](../../docs/core_catalog/bindings/db.lm2#L2926):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_failed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-903)
@@ -1195,12 +1195,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937)
+- [`db.document\mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937)
 
   **Форма вызова [`mongoc_apm_set_server_heartbeat_started_cb`](../../docs/core_catalog/bindings/db.lm2#L2937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_started_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-887)
@@ -1213,12 +1213,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948)
+- [`db.document\mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948)
 
   **Форма вызова [`mongoc_apm_set_server_heartbeat_succeeded_cb`](../../docs/core_catalog/bindings/db.lm2#L2948):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_heartbeat_succeeded_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-895)
@@ -1231,12 +1231,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959)
+- [`db.document\mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959)
 
   **Форма вызова [`mongoc_apm_set_server_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_server_opening_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-852)
@@ -1249,12 +1249,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970)
+- [`db.document\mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970)
 
   **Форма вызова [`mongoc_apm_set_topology_changed_cb`](../../docs/core_catalog/bindings/db.lm2#L2970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_changed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-866)
@@ -1267,12 +1267,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981)
+- [`db.document\mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981)
 
   **Форма вызова [`mongoc_apm_set_topology_closed_cb`](../../docs/core_catalog/bindings/db.lm2#L2981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_closed_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-880)
@@ -1285,12 +1285,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992)
+- [`db.document\mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992)
 
   **Форма вызова [`mongoc_apm_set_topology_opening_cb`](../../docs/core_catalog/bindings/db.lm2#L2992):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
+  db.document\mongo_c_driver\mongoc_apm_set_topology_opening_cb(input_callbacks input_cb)
   ```
 
   **Реализация C:** [mongoc-apm.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-873)
@@ -1303,12 +1303,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282)
+- [`db.document\mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282)
 
   **Форма вызова [`mongoc_apm_topology_changed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-673)
@@ -1321,12 +1321,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292)
+- [`db.document\mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292)
 
   **Форма вызова [`mongoc_apm_topology_changed_get_new_description`](../../docs/core_catalog/bindings/db.lm2#L9292):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_new_description(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-666)
@@ -1339,12 +1339,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298)
+- [`db.document\mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298)
 
   **Форма вызова [`mongoc_apm_topology_changed_get_previous_description`](../../docs/core_catalog/bindings/db.lm2#L9298):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-659)
@@ -1357,14 +1357,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709)
+- [`db.document\mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709)
 
   field событий с измененной топологией
 
   **Форма вызова [`mongoc_apm_topology_changed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_changed_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-652)
@@ -1377,12 +1377,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309)
+- [`db.document\mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309)
 
   **Форма вызова [`mongoc_apm_topology_closed_get_context`](../../docs/core_catalog/bindings/db.lm2#L9309):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-705)
@@ -1395,14 +1395,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722)
+- [`db.document\mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722)
 
   field событий с закрытой топологией
 
   **Форма вызова [`mongoc_apm_topology_closed_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1722):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_closed_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-698)
@@ -1415,12 +1415,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320)
+- [`db.document\mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320)
 
   **Форма вызова [`mongoc_apm_topology_opening_get_context`](../../docs/core_catalog/bindings/db.lm2#L9320):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
+  db.document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
   ```
 
   **Реализация C:** [mongoc-apm.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-689)
@@ -1433,14 +1433,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735)
+- [`db.document\mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735)
 
   field события открытия топологии
 
   **Форма вызова [`mongoc_apm_topology_opening_get_topology_id`](../../docs/core_catalog/bindings/db.lm2#L1735):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
+  db.document\mongo_c_driver\mongoc_apm_topology_opening_get_topology_id(input_event input_topology_id)
   ```
 
   **Реализация C:** [mongoc-apm.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-682)
@@ -1453,12 +1453,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063)
+- [`db.document\mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063)
 
   **Форма вызова [`mongoc_server_api_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L7063):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
+  db.document\mongo_c_driver\mongoc_server_api_deprecation_errors(input_api input_deprecation_errors)
   ```
 
   **Реализация C:** [mongoc-server-api.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-92)
@@ -1471,12 +1471,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976)
+- [`db.document\mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976)
 
   **Форма вызова [`mongoc_server_api_get_deprecation_errors`](../../docs/core_catalog/bindings/db.lm2#L9976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_deprecation_errors(input_api)
   ```
 
   **Реализация C:** [mongoc-server-api.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-99)
@@ -1489,7 +1489,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504)
+- [`db.document\mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504)
 
   --------------------------------------------------------------------------
 
@@ -1503,7 +1503,7 @@
   **Форма вызова [`mongoc_topology_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11504):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
+  db.document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
   ```
 
   <details>
@@ -1526,12 +1526,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973)
+- [`db.document\mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973)
 
   **Форма вызова [`mongoc_topology_description_get_servers`](../../docs/core_catalog/bindings/db.lm2#L1973):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
+  db.document\mongo_c_driver\mongoc_topology_description_get_servers(input_td input_n)
   ```
 
   **Реализация C:** [mongoc-topology-description.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2660)
@@ -1544,14 +1544,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961)
+- [`db.document\mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961)
 
   --------------------------------------------------------------------------
 
   **Форма вызова [`mongoc_topology_description_has_readable_server`](../../docs/core_catalog/bindings/db.lm2#L1961):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
+  db.document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
   ```
 
   <details>
@@ -1578,14 +1578,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204)
+- [`db.document\mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204)
 
   --------------------------------------------------------------------------
 
   **Форма вызова [`mongoc_topology_description_has_writable_server`](../../docs/core_catalog/bindings/db.lm2#L10204):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
+  db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(input_td)
   ```
 
   <a id="worked-capi_f64970a89ff9f956"></a>
@@ -1595,7 +1595,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+  flag :native_bool db.document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
   if: flag
       matches += 1
   ```
@@ -1626,7 +1626,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183)
+- [`db.document\mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183)
 
   -------------------------------------------------------------------------
 
@@ -1640,7 +1640,7 @@
   **Форма вызова [`mongoc_topology_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10183):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
+  db.document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
   ```
 
   <details>
@@ -1663,7 +1663,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194)
+- [`db.document\mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194)
 
   --------------------------------------------------------------------------
 
@@ -1674,7 +1674,7 @@
   **Форма вызова [`mongoc_topology_description_type`](../../docs/core_catalog/bindings/db.lm2#L10194):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
+  db.document\mongo_c_driver\mongoc_topology_description_type(input_td)
   ```
 
   <details>
@@ -1700,12 +1700,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288)
+- [`db.document\mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288)
 
   **Форма вызова [`mongoc_uri_get_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L10288):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_server_monitoring_mode(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2928)
@@ -1718,12 +1718,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627)
+- [`db.document\mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627)
 
   **Форма вызова [`mongoc_uri_set_server_monitoring_mode`](../../docs/core_catalog/bindings/db.lm2#L7627):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_server_monitoring_mode(input_uri input_value)
   ```
 
   **Реализация C:** [mongoc-uri.c:2937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2937)
@@ -1745,12 +1745,12 @@
 | `entry`, `user_data`, `log_func` | Событие или запись журнала для чтения; callbacks/cb/log_func задают обработчики, context/user_data передают их пользовательское состояние. |
 | `opts`, `log_level`, `level`, `component`, `log_domain`, `name`, `out`, `message` | Компонент и уровень журналирования, сообщение и предел длины документа. Format задаёт шаблон форматируемого сообщения. |
 
-- [`db\document\mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674)
+- [`db.document\mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674)
 
   **Форма вызова [`mongoc_client_pool_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L4674):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
+  db.document\mongo_c_driver\mongoc_client_pool_set_structured_log_opts(input_pool input_opts)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-600)
@@ -1763,12 +1763,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265)
+- [`db.document\mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265)
 
   **Форма вызова [`mongoc_client_set_structured_log_opts`](../../docs/core_catalog/bindings/db.lm2#L5265):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_set_structured_log_opts(input_client input_opts)
   ```
 
   **Реализация C:** [mongoc-client.c:2396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2396)
@@ -1781,7 +1781,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8978f1b99abc518f)
+- [`db.document\mongoc_log`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8978f1b99abc518f)
 
   **Форма вызова `mongoc_log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1795,12 +1795,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491)
+- [`db.document\mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491)
 
   **Форма вызова [`mongoc_log_default_handler`](../../docs/core_catalog/bindings/db.lm2#L1491):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
+  db.document\mongo_c_driver\mongoc_log_default_handler(input_log_level input_log_domain input_message input_user_data)
   ```
 
   **Реализация C:** [mongoc-log.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-152)
@@ -1813,12 +1813,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994)
+- [`db.document\mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994)
 
   **Форма вызова [`mongoc_log_level_str`](../../docs/core_catalog/bindings/db.lm2#L7994):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_level_str(input_log_level)
+  db.document\mongo_c_driver\mongoc_log_level_str(input_log_level)
   ```
 
   **Реализация C:** [mongoc-log.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-128)
@@ -1831,12 +1831,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477)
+- [`db.document\mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477)
 
   **Форма вызова [`mongoc_log_set_handler`](../../docs/core_catalog/bindings/db.lm2#L1477):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
+  db.document\mongo_c_driver\mongoc_log_set_handler(input_log_func input_user_data)
   ```
 
   **Реализация C:** [mongoc-log.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-58)
@@ -1849,12 +1849,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371)
+- [`db.document\mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371)
 
   **Форма вызова [`mongoc_log_trace_disable`](../../docs/core_catalog/bindings/db.lm2#L8371):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_trace_disable()
+  db.document\mongo_c_driver\mongoc_log_trace_disable()
   ```
 
   **Реализация C:** [mongoc-log.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-84)
@@ -1867,12 +1867,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376)
+- [`db.document\mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376)
 
   **Форма вызова [`mongoc_log_trace_enable`](../../docs/core_catalog/bindings/db.lm2#L8376):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_log_trace_enable()
+  db.document\mongo_c_driver\mongoc_log_trace_enable()
   ```
 
   **Реализация C:** [mongoc-log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-log.c&lang=ru#line-75)
@@ -1885,12 +1885,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138)
+- [`db.document\mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138)
 
   **Форма вызова [`mongoc_structured_log_entry_get_component`](../../docs/core_catalog/bindings/db.lm2#L10138):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_component(input_entry)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-96)
@@ -1903,12 +1903,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148)
+- [`db.document\mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148)
 
   **Форма вызова [`mongoc_structured_log_entry_get_level`](../../docs/core_catalog/bindings/db.lm2#L10148):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_level(input_entry)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-89)
@@ -1921,12 +1921,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128)
+- [`db.document\mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128)
 
   **Форма вызова [`mongoc_structured_log_entry_get_message_string`](../../docs/core_catalog/bindings/db.lm2#L10128):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_get_message_string(input_entry)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-103)
@@ -1939,12 +1939,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158)
+- [`db.document\mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158)
 
   **Форма вызова [`mongoc_structured_log_entry_message_as_bson`](../../docs/core_catalog/bindings/db.lm2#L10158):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
+  db.document\mongo_c_driver\mongoc_structured_log_entry_message_as_bson(input_entry)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-75)
@@ -1957,12 +1957,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044)
+- [`db.document\mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044)
 
   **Форма вызова [`mongoc_structured_log_get_component_name`](../../docs/core_catalog/bindings/db.lm2#L8044):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
+  db.document\mongo_c_driver\mongoc_structured_log_get_component_name(input_component)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-256)
@@ -1975,12 +1975,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054)
+- [`db.document\mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054)
 
   **Форма вызова [`mongoc_structured_log_get_level_name`](../../docs/core_catalog/bindings/db.lm2#L8054):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_get_level_name(input_level)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-217)
@@ -1993,12 +1993,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377)
+- [`db.document\mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377)
 
   **Форма вызова [`mongoc_structured_log_get_named_component`](../../docs/core_catalog/bindings/db.lm2#L1377):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
+  db.document\mongo_c_driver\mongoc_structured_log_get_named_component(input_name input_out)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-264)
@@ -2011,12 +2011,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389)
+- [`db.document\mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389)
 
   **Форма вызова [`mongoc_structured_log_get_named_level`](../../docs/core_catalog/bindings/db.lm2#L1389):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
+  db.document\mongo_c_driver\mongoc_structured_log_get_named_level(input_name input_out)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-225)
@@ -2029,12 +2029,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493)
+- [`db.document\mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493)
 
   **Форма вызова [`mongoc_structured_log_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11493):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_destroy(input_opts)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-471)
@@ -2047,12 +2047,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169)
+- [`db.document\mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169)
 
   **Форма вызова [`mongoc_structured_log_opts_get_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L10169):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(input_opts)
   ```
 
   <a id="worked-capi_73d620024c460422"></a>
@@ -2061,7 +2061,7 @@
   Сравним результат `mongoc_structured_log_opts_get_max_document_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+  measured :size_t db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2077,12 +2077,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947)
+- [`db.document\mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947)
 
   **Форма вызова [`mongoc_structured_log_opts_get_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L1947):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_get_max_level_for_component(input_opts input_component)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-112)
@@ -2095,12 +2095,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341)
+- [`db.document\mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341)
 
   **Форма вызова [`mongoc_structured_log_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8341):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_new()
+  db.document\mongo_c_driver\mongoc_structured_log_opts_new()
   ```
 
   **Реализация C:** [mongoc-structured-log.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-450)
@@ -2113,12 +2113,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478)
+- [`db.document\mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478)
 
   **Форма вызова [`mongoc_structured_log_opts_set_handler`](../../docs/core_catalog/bindings/db.lm2#L7478):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_handler(input_opts input_log_func input_user_data)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-126)
@@ -2131,12 +2131,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502)
+- [`db.document\mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502)
 
   **Форма вызова [`mongoc_structured_log_opts_set_max_document_length`](../../docs/core_catalog/bindings/db.lm2#L7502):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length(input_opts input_max_document_length)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-286)
@@ -2149,12 +2149,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480)
+- [`db.document\mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480)
 
   **Форма вызова [`mongoc_structured_log_opts_set_max_document_length_from_env`](../../docs/core_catalog/bindings/db.lm2#L11480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_document_length_from_env(input_opts)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-297)
@@ -2167,12 +2167,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490)
+- [`db.document\mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490)
 
   **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_all_components`](../../docs/core_catalog/bindings/db.lm2#L7490):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_all_components(input_opts input_level)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-162)
@@ -2185,12 +2185,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465)
+- [`db.document\mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465)
 
   **Форма вызова [`mongoc_structured_log_opts_set_max_level_for_component`](../../docs/core_catalog/bindings/db.lm2#L7465):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_level_for_component(input_opts input_component input_level)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-146)
@@ -2203,12 +2203,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485)
+- [`db.document\mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485)
 
   **Форма вызова [`mongoc_structured_log_opts_set_max_levels_from_env`](../../docs/core_catalog/bindings/db.lm2#L11485):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
+  db.document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(input_opts)
   ```
 
   **Реализация C:** [mongoc-structured-log.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-structured-log.c&lang=ru#line-337)
@@ -2229,12 +2229,12 @@
 | `error`, `reply` | Место для диагностической ошибки, ответа команды или результата. Ответы BSON читают после успешного вызова и освобождают по правилам владельца документа. |
 | `self`, `callbacks`, `context` | Событие или запись журнала для чтения; callbacks/cb/log_func задают обработчики, context/user_data передают их пользовательское состояние. |
 
-- [`db\document\mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657)
+- [`db.document\mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657)
 
   **Форма вызова [`mongoc_apm_callbacks_destroy`](../../docs/core_catalog/bindings/db.lm2#L10657):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
+  db.document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
   ```
 
   **Реализация C:** [mongoc-apm.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-818)
@@ -2247,14 +2247,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157)
+- [`db.document\mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157)
 
   регистрация callback
 
   **Форма вызова [`mongoc_apm_callbacks_new`](../../docs/core_catalog/bindings/db.lm2#L8157):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_apm_callbacks_new()
+  db.document\mongo_c_driver\mongoc_apm_callbacks_new()
   ```
 
   **Реализация C:** [mongoc-apm.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-apm.c&lang=ru#line-809)
@@ -2267,14 +2267,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750)
+- [`db.document\mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750)
 
   Возвращает true, если произошла ошибка верхнего уровня.
 
   **Форма вызова [`mongoc_bulkwriteexception_error`](../../docs/core_catalog/bindings/db.lm2#L1750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_error(input_self input_error)
   ```
 
   **Реализация C:** [mongoc-bulkwrite.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1055)
@@ -2287,12 +2287,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398)
+- [`db.document\mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398)
 
   **Форма вызова [`mongoc_bulkwriteexception_errorreply`](../../docs/core_catalog/bindings/db.lm2#L9398):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_errorreply(input_self)
   ```
 
   **Реализация C:** [mongoc-bulkwrite.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1082)
@@ -2305,12 +2305,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404)
+- [`db.document\mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404)
 
   **Форма вызова [`mongoc_bulkwriteexception_writeconcernerrors`](../../docs/core_catalog/bindings/db.lm2#L9404):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_writeconcernerrors(input_self)
   ```
 
   **Реализация C:** [mongoc-bulkwrite.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1075)
@@ -2323,12 +2323,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410)
+- [`db.document\mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410)
 
   **Форма вызова [`mongoc_bulkwriteexception_writeerrors`](../../docs/core_catalog/bindings/db.lm2#L9410):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_writeerrors(input_self)
   ```
 
   **Реализация C:** [mongoc-bulkwrite.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=ru#line-1068)
@@ -2341,12 +2341,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767)
+- [`db.document\mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767)
 
   **Форма вызова [`mongoc_change_stream_error_document`](../../docs/core_catalog/bindings/db.lm2#L1767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
+  db.document\mongo_c_driver\mongoc_change_stream_error_document(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [mongoc-change-stream.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=ru#line-593)
@@ -2359,12 +2359,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084)
+- [`db.document\mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084)
 
   **Форма вызова [`mongoc_client_new_from_uri_with_error`](../../docs/core_catalog/bindings/db.lm2#L2084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
+  db.document\mongo_c_driver\mongoc_client_new_from_uri_with_error(input_uri input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1069)
@@ -2377,12 +2377,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071)
+- [`db.document\mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071)
 
   **Форма вызова [`mongoc_client_pool_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L2071):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
+  db.document\mongo_c_driver\mongoc_client_pool_new_with_error(input_uri input_error)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-149)
@@ -2395,12 +2395,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688)
+- [`db.document\mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688)
 
   **Форма вызова [`mongoc_client_pool_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L4688):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
+  db.document\mongo_c_driver\mongoc_client_pool_set_apm_callbacks(input_pool input_callbacks input_context)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-572)
@@ -2413,12 +2413,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621)
+- [`db.document\mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621)
 
   **Форма вызова [`mongoc_client_pool_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L4621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
+  db.document\mongo_c_driver\mongoc_client_pool_set_error_api(input_pool input_version)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-623)
@@ -2431,12 +2431,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479)
+- [`db.document\mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479)
 
   **Форма вызова [`mongoc_client_session_get_transaction_state`](../../docs/core_catalog/bindings/db.lm2#L9479):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_transaction_state(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1227)
@@ -2449,12 +2449,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295)
+- [`db.document\mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295)
 
   **Форма вызова [`mongoc_client_set_apm_callbacks`](../../docs/core_catalog/bindings/db.lm2#L5295):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
+  db.document\mongo_c_driver\mongoc_client_set_apm_callbacks(input_client input_callbacks input_context)
   ```
 
   **Реализация C:** [mongoc-client.c:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2379)
@@ -2467,7 +2467,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064)
+- [`db.document\mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064)
 
   **Фрагмент исходного примера:**
 
@@ -2492,7 +2492,7 @@
   **Форма вызова [`mongoc_client_set_error_api`](../../docs/core_catalog/bindings/db.lm2#L5064):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
+  db.document\mongo_c_driver\mongoc_client_set_error_api(input_client input_version)
   ```
 
   **Реализация C:** [mongoc-client.c:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2497)
@@ -2505,7 +2505,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034)
+- [`db.document\mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034)
 
   **Фрагмент исходного примера:**
 
@@ -2530,7 +2530,7 @@
   **Форма вызова [`mongoc_cursor_error`](../../docs/core_catalog/bindings/db.lm2#L6034):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
+  db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1013)
@@ -2543,12 +2543,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051)
+- [`db.document\mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051)
 
   **Форма вызова [`mongoc_cursor_error_document`](../../docs/core_catalog/bindings/db.lm2#L6051):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
+  db.document\mongo_c_driver\mongoc_cursor_error_document(input_cursor input_error input_doc)
   ```
 
   **Реализация C:** [mongoc-cursor.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1022)
@@ -2561,12 +2561,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552)
+- [`db.document\mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552)
 
   **Форма вызова [`mongoc_error_has_label`](../../docs/core_catalog/bindings/db.lm2#L1552):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
+  db.document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
   ```
 
   <a id="worked-capi_48591b72c79465ab"></a>
@@ -2576,7 +2576,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+  flag :native_bool db.document\mongo_c_driver\mongoc_error_has_label(reply label)
   if: flag
       matches += 1
   ```
@@ -2593,12 +2593,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411)
+- [`db.document\mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411)
 
   **Форма вызова [`mongoc_gridfs_bucket_stream_error`](../../docs/core_catalog/bindings/db.lm2#L7411):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_stream_error(input_stream input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-bucket.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=ru#line-502)
@@ -2611,12 +2611,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764)
+- [`db.document\mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764)
 
   **Форма вызова [`mongoc_gridfs_file_error`](../../docs/core_catalog/bindings/db.lm2#L6764):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_error(input_file input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-file.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-1072)
@@ -2629,12 +2629,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709)
+- [`db.document\mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709)
 
   **Форма вызова [`mongoc_gridfs_file_list_error`](../../docs/core_catalog/bindings/db.lm2#L6709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_error(input_list input_error)
   ```
 
   **Реализация C:** [mongoc-gridfs-file-list.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=ru#line-113)
@@ -2647,12 +2647,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106)
+- [`db.document\mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106)
 
   **Форма вызова [`mongoc_rand_status`](../../docs/core_catalog/bindings/db.lm2#L8106):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_rand_status()
+  db.document\mongo_c_driver\mongoc_rand_status()
   ```
 
   **Реализация C — варианты исходников:** [mongoc-rand-cng.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=ru#line-76) · [mongoc-rand-common-crypto.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=ru#line-49) · [mongoc-rand-openssl.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=ru#line-60)
@@ -2665,7 +2665,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353)
+- [`db.document\mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353)
 
   **Фрагмент исходного примера:**
 
@@ -2690,7 +2690,7 @@
   **Форма вызова [`mongoc_uri_new_with_error`](../../docs/core_catalog/bindings/db.lm2#L1353):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
+  db.document\mongo_c_driver\mongoc_uri_new_with_error(input_uri_string input_error)
   ```
 
   **Реализация C:** [mongoc-uri.c:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2358)
@@ -2703,7 +2703,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\void`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_128612db227d4819)
+- [`db.document\void`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_128612db227d4819)
 
   Учитывая l-значение pointer `bson_error_t`, убедитесь, что оно не равно нулю, и очистите все значения ошибок, которые оно может содержать.
 

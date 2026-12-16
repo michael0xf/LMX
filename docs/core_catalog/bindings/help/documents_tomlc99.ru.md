@@ -9,10 +9,10 @@
 
 ```lm2
 ValuesCount:
-    const: values :@document\config\tomlc99\toml_array_t
+    const: values :@document.config\tomlc99\toml_array_t
     return: int
     run:
-        return: document\config\tomlc99\toml_array_nelem(values)
+        return: document.config\tomlc99\toml_array_nelem(values)
 ```
 
 Длина массива равна 3, поэтому доступны индексы 0, 1 и 2. После работы с массивом освободите таблицу через `toml_free`.
@@ -80,7 +80,7 @@ for (int i = 0; i < n; i++) {
 **Форма вызова [`toml_array_at`](../document.lm2#L23790):**
 
 ```lm2
-document\config\tomlc99\toml_array_at(input_arr input_idx)
+document.config\tomlc99\toml_array_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1956)
@@ -133,7 +133,7 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 **Форма вызова [`toml_array_in`](../document.lm2#L23909):**
 
 ```lm2
-document\config\tomlc99\toml_array_in(input_tab input_key)
+document.config\tomlc99\toml_array_in(input_tab input_key)
 ```
 
 **Реализация C:** [toml.c:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1906)
@@ -165,7 +165,7 @@ TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 **Форма вызова [`toml_array_key`](../document.lm2#L24050):**
 
 ```lm2
-document\config\tomlc99\toml_array_key(input_arr)
+document.config\tomlc99\toml_array_key(input_arr)
 ```
 
 <a id="worked-capi_9f74ed88731bde31"></a>
@@ -174,7 +174,7 @@ document\config\tomlc99\toml_array_key(input_arr)
 Сохраним адрес, возвращённый `toml_array_key`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char document\config\tomlc99\toml_array_key(arr)
+const: address :@char document.config\tomlc99\toml_array_key(arr)
 hasAddress :int (address != 0)
 ```
 
@@ -229,7 +229,7 @@ static void print_array(toml_array_t *curarr) {
 **Форма вызова [`toml_array_kind`](../document.lm2#L24033):**
 
 ```lm2
-document\config\tomlc99\toml_array_kind(input_arr)
+document.config\tomlc99\toml_array_kind(input_arr)
 ```
 
 **Реализация C:** [toml.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1928)
@@ -281,7 +281,7 @@ for (int i = 0; i < n; i++) {
 **Форма вызова [`toml_array_nelem`](../document.lm2#L24060):**
 
 ```lm2
-document\config\tomlc99\toml_array_nelem(input_arr)
+document.config\tomlc99\toml_array_nelem(input_arr)
 ```
 
 **Реализация C:** [toml.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1940)
@@ -313,7 +313,7 @@ TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 **Форма вызова [`toml_array_type`](../document.lm2#L24040):**
 
 ```lm2
-document\config\tomlc99\toml_array_type(input_arr)
+document.config\tomlc99\toml_array_type(input_arr)
 ```
 
 **Реализация C:** [toml.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1930)
@@ -364,7 +364,7 @@ d = toml_int_at(curarr, i);
 **Форма вызова [`toml_bool_at`](../document.lm2#L23812):**
 
 ```lm2
-document\config\tomlc99\toml_bool_at(input_arr input_idx)
+document.config\tomlc99\toml_bool_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2272)
@@ -415,7 +415,7 @@ d = toml_int_in(curtab, key);
 **Форма вызова [`toml_bool_in`](../document.lm2#L23860):**
 
 ```lm2
-document\config\tomlc99\toml_bool_in(input_arr input_key)
+document.config\tomlc99\toml_bool_in(input_arr input_key)
 ```
 
 **Реализация C:** [toml.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2333)
@@ -466,7 +466,7 @@ d = toml_timestamp_at(curarr, i);
 **Форма вызова [`toml_double_at`](../document.lm2#L23818):**
 
 ```lm2
-document\config\tomlc99\toml_double_at(input_arr input_idx)
+document.config\tomlc99\toml_double_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2286)
@@ -517,7 +517,7 @@ d = toml_timestamp_in(curtab, key);
 **Форма вызова [`toml_double_in`](../document.lm2#L23866):**
 
 ```lm2
-document\config\tomlc99\toml_double_in(input_arr input_key)
+document.config\tomlc99\toml_double_in(input_arr input_key)
 ```
 
 **Реализация C:** [toml.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2347)
@@ -567,7 +567,7 @@ int main(int argc, const char *argv[]) {
 **Форма вызова [`toml_free`](../document.lm2#L24104):**
 
 ```lm2
-document\config\tomlc99\toml_free(input_tab)
+document.config\tomlc99\toml_free(input_tab)
 ```
 
 **Реализация C:** [toml.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1583)
@@ -618,7 +618,7 @@ d = toml_double_at(curarr, i);
 **Форма вызова [`toml_int_at`](../document.lm2#L23824):**
 
 ```lm2
-document\config\tomlc99\toml_int_at(input_arr input_idx)
+document.config\tomlc99\toml_int_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2279)
@@ -669,7 +669,7 @@ d = toml_double_in(curtab, key);
 **Форма вызова [`toml_int_in`](../document.lm2#L23872):**
 
 ```lm2
-document\config\tomlc99\toml_int_in(input_arr input_key)
+document.config\tomlc99\toml_int_in(input_arr input_key)
 ```
 
 **Реализация C:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2340)
@@ -702,7 +702,7 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 **Форма вызова [`toml_key_exists`](../document.lm2#L23897):**
 
 ```lm2
-document\config\tomlc99\toml_key_exists(input_tab input_key)
+document.config\tomlc99\toml_key_exists(input_tab input_key)
 ```
 
 **Реализация C:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1880)
@@ -755,7 +755,7 @@ for (i = 0; 0 != (key = toml_key_in(curtab, i)); i++) {
 **Форма вызова [`toml_key_in`](../document.lm2#L23944):**
 
 ```lm2
-document\config\tomlc99\toml_key_in(input_tab input_keyidx)
+document.config\tomlc99\toml_key_in(input_tab input_keyidx)
 ```
 
 **Реализация C:** [toml.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1865)
@@ -789,7 +789,7 @@ TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbuf
 **Форма вызова [`toml_parse`](../document.lm2#L23777):**
 
 ```lm2
-document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
+document.config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 ```
 
 **Реализация C:** [toml.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1402)
@@ -843,7 +843,7 @@ static void cat(FILE *fp) {
 **Форма вызова [`toml_parse_file`](../document.lm2#L23762):**
 
 ```lm2
-document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
+document.config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 ```
 
 **Реализация C:** [toml.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1480)
@@ -894,7 +894,7 @@ fprintf(stderr, "ERROR: unable to decode value in array\n");
 **Форма вызова [`toml_raw_at`](../document.lm2#L23848):**
 
 ```lm2
-document\config\tomlc99\toml_raw_at(input_arr input_idx)
+document.config\tomlc99\toml_raw_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1924)
@@ -924,23 +924,23 @@ TomlArray:
             error := Standard\malloc(200)
         Standard\assert(configuration != 0 && error != 0)
         Standard\strcpy(configuration, source)
-        root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+        root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
         Standard\assert(root != 0)
-        weights :@document\config\tomlc99\toml_array_t document\config\toml_array_in(root, @weightsKey[0])
+        weights :@document.config\tomlc99\toml_array_t document.config\toml_array_in(root, @weightsKey[0])
         Standard\assert(weights != 0)
-        count :int document\config\toml_array_nelem(weights)
+        count :int document.config\toml_array_nelem(weights)
         int64_t:
             total := 0
             value := 0
         i :int 0
         while: i < count
-            Standard\assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+            Standard\assert(document.config\toml_rtoi(document.config\toml_raw_at(weights, i), @value) = 0)
             total := total + value
             i := i + 1
         Standard\assert(count = 3 && total = 16)
         Standard\assert(count = 3 && total = 16)
         Standard\puts("weights: 3, total: 16")
-        document\config\toml_free(root)
+        document.config\toml_free(root)
         Standard\free(error)
         Standard\free(configuration)
         return: 0
@@ -992,7 +992,7 @@ if (0 != (raw = toml_raw_in(curtab, key))) {
 **Форма вызова [`toml_raw_in`](../document.lm2#L23931):**
 
 ```lm2
-document\config\tomlc99\toml_raw_in(input_tab input_key)
+document.config\tomlc99\toml_raw_in(input_tab input_key)
 ```
 
 **Реализация C:** [toml.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1897)
@@ -1045,7 +1045,7 @@ TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 **Форма вызова [`toml_rtob`](../document.lm2#L23985):**
 
 ```lm2
-document\config\tomlc99\toml_rtob(input_s input_ret)
+document.config\tomlc99\toml_rtob(input_s input_ret)
 ```
 
 **Реализация C:** [toml.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2055)
@@ -1076,7 +1076,7 @@ TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )
 **Форма вызова [`toml_rtod`](../document.lm2#L23956):**
 
 ```lm2
-document\config\tomlc99\toml_rtod(input_s input_ret)
+document.config\tomlc99\toml_rtod(input_s input_ret)
 ```
 
 **Реализация C:** [toml.c:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2205)
@@ -1129,7 +1129,7 @@ TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int bu
 **Форма вызова [`toml_rtod_ex`](../document.lm2#L23972):**
 
 ```lm2
-document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
+document.config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 ```
 
 **Реализация C:** [toml.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2146)
@@ -1182,7 +1182,7 @@ if (0 == toml_rtos(s, &sval)) {
 **Форма вызова [`toml_rtoi`](../document.lm2#L23998):**
 
 ```lm2
-document\config\tomlc99\toml_rtoi(input_s input_ret)
+document.config\tomlc99\toml_rtoi(input_s input_ret)
 ```
 
 **Реализация C:** [toml.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2073)
@@ -1233,7 +1233,7 @@ if (0 == toml_rtos(s, &sval)) {
 **Форма вызова [`toml_rtos`](../document.lm2#L24010):**
 
 ```lm2
-document\config\tomlc99\toml_rtos(input_s input_ret)
+document.config\tomlc99\toml_rtos(input_s input_ret)
 ```
 
 **Реализация C:** [toml.c:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2210)
@@ -1264,11 +1264,11 @@ TomlOwnedString:
             title := 0
         Standard\assert(configuration != 0 && error != 0)
         Standard\strcpy(configuration, source)
-        root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+        root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
         Standard\assert(root != 0)
-        Standard\assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+        Standard\assert(document.config\toml_rtos(document.config\toml_raw_in(root, @titleKey[0]), @title) = 0)
         Standard\assert(title != 0)
-        document\config\toml_free(root)
+        document.config\toml_free(root)
         Standard\free(error)
         Standard\free(configuration)
         Standard\assert(Standard\strcmp(title, "Line\nTwo") = 0)
@@ -1324,7 +1324,7 @@ TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
 **Форма вызова [`toml_rtots`](../document.lm2#L24022):**
 
 ```lm2
-document\config\tomlc99\toml_rtots(input_s input_ret)
+document.config\tomlc99\toml_rtots(input_s input_ret)
 ```
 
 **Реализация C:** [toml.c:1966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1966)
@@ -1353,7 +1353,7 @@ TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * 
 **Форма вызова [`toml_set_memutil`](../document.lm2#L23718):**
 
 ```lm2
-document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
+document.config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 ```
 
 **Реализация C:** [toml.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-41)
@@ -1406,7 +1406,7 @@ if (d.ok) {
 **Форма вызова [`toml_string_at`](../document.lm2#L23831):**
 
 ```lm2
-document\config\tomlc99\toml_string_at(input_arr input_idx)
+document.config\tomlc99\toml_string_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2265)
@@ -1459,7 +1459,7 @@ if (d.ok) {
 **Форма вызова [`toml_string_in`](../document.lm2#L23879):**
 
 ```lm2
-document\config\tomlc99\toml_string_in(input_arr input_key)
+document.config\tomlc99\toml_string_in(input_arr input_key)
 ```
 
 **Реализация C:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2323)
@@ -1510,7 +1510,7 @@ static void print_array(toml_array_t *curarr) {
 **Форма вызова [`toml_table_at`](../document.lm2#L23801):**
 
 ```lm2
-document\config\tomlc99\toml_table_at(input_arr input_idx)
+document.config\tomlc99\toml_table_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1960)
@@ -1561,7 +1561,7 @@ TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char
 **Форма вызова [`toml_table_in`](../document.lm2#L23920):**
 
 ```lm2
-document\config\tomlc99\toml_table_in(input_tab input_key)
+document.config\tomlc99\toml_table_in(input_tab input_key)
 ```
 
 **Реализация C:** [toml.c:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1915)
@@ -1593,18 +1593,18 @@ TomlServer:
             error := Standard\malloc(200)
         Standard\assert(configuration != 0 && error != 0)
         Standard\strcpy(configuration, source)
-        root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+        root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
         Standard\assert(root != 0)
-        server :@document\config\tomlc99\toml_table_t document\config\toml_table_in(root, @sectionName[0])
+        server :@document.config\tomlc99\toml_table_t document.config\toml_table_in(root, @sectionName[0])
         Standard\assert(server != 0)
         port :int64_t 0
         enabled :int 0
-        Standard\assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
-        Standard\assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+        Standard\assert(document.config\toml_rtoi(document.config\toml_raw_in(server, @portKey[0]), @port) = 0)
+        Standard\assert(document.config\toml_rtob(document.config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
         Standard\assert(port = 8080 && enabled = 1)
         Standard\assert(port = 8080 && enabled = 1)
         Standard\puts("server port: 8080, enabled: 1")
-        document\config\toml_free(root)
+        document.config\toml_free(root)
         Standard\free(error)
         Standard\free(configuration)
         return: 0
@@ -1637,7 +1637,7 @@ TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 **Форма вызова [`toml_table_key`](../document.lm2#L24071):**
 
 ```lm2
-document\config\tomlc99\toml_table_key(input_tab)
+document.config\tomlc99\toml_table_key(input_tab)
 ```
 
 **Реализация C:** [toml.c:1952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1952)
@@ -1669,7 +1669,7 @@ TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 **Форма вызова [`toml_table_narr`](../document.lm2#L24081):**
 
 ```lm2
-document\config\tomlc99\toml_table_narr(input_tab)
+document.config\tomlc99\toml_table_narr(input_tab)
 ```
 
 **Реализация C:** [toml.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1948)
@@ -1701,7 +1701,7 @@ TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 **Форма вызова [`toml_table_nkval`](../document.lm2#L24087):**
 
 ```lm2
-document\config\tomlc99\toml_table_nkval(input_tab)
+document.config\tomlc99\toml_table_nkval(input_tab)
 ```
 
 **Реализация C:** [toml.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1946)
@@ -1733,7 +1733,7 @@ TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 **Форма вызова [`toml_table_ntab`](../document.lm2#L24093):**
 
 ```lm2
-document\config\tomlc99\toml_table_ntab(input_tab)
+document.config\tomlc99\toml_table_ntab(input_tab)
 ```
 
 **Реализация C:** [toml.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1950)
@@ -1784,7 +1784,7 @@ if (d.ok) {
 **Форма вызова [`toml_timestamp_at`](../document.lm2#L23837):**
 
 ```lm2
-document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
+document.config\tomlc99\toml_timestamp_at(input_arr input_idx)
 ```
 
 **Реализация C:** [toml.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2293)
@@ -1835,7 +1835,7 @@ if (d.ok) {
 **Форма вызова [`toml_timestamp_in`](../document.lm2#L23885):**
 
 ```lm2
-document\config\tomlc99\toml_timestamp_in(input_arr input_key)
+document.config\tomlc99\toml_timestamp_in(input_arr input_key)
 ```
 
 **Реализация C:** [toml.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2354)
@@ -1868,7 +1868,7 @@ TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 **Форма вызова [`toml_ucs_to_utf8`](../document.lm2#L23747):**
 
 ```lm2
-document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
+document.config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 ```
 
 **Реализация C:** [toml.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-198)
@@ -1902,7 +1902,7 @@ TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 **Форма вызова [`toml_utf8_to_ucs`](../document.lm2#L23733):**
 
 ```lm2
-document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
+document.config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
 ```
 
 **Реализация C:** [toml.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-97)

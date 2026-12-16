@@ -9,10 +9,10 @@
 
 ```lm2
 IsNonblocking:
-    session :@net\ssh\libssh2\LIBSSH2_SESSION
+    session :@net.ssh\libssh2\LIBSSH2_SESSION
     return: int
     run:
-        blocking :int net\ssh\libssh2\session_get_blocking(session)
+        blocking :int net.ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -66,7 +66,7 @@ LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )
 **Форма вызова [`libssh2_agent_connect`](../net.lm2#L31016):**
 
 ```lm2
-net\ssh\libssh2\agent_connect(input_agent)
+net.ssh\libssh2\agent_connect(input_agent)
 ```
 
 <details>
@@ -113,7 +113,7 @@ LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )
 **Форма вызова [`libssh2_agent_disconnect`](../net.lm2#L31022):**
 
 ```lm2
-net\ssh\libssh2\agent_disconnect(input_agent)
+net.ssh\libssh2\agent_disconnect(input_agent)
 ```
 
 <details>
@@ -158,7 +158,7 @@ LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
 **Форма вызова [`libssh2_agent_free`](../net.lm2#L31037):**
 
 ```lm2
-net\ssh\libssh2\agent_free(input_agent)
+net.ssh\libssh2\agent_free(input_agent)
 ```
 
 <details>
@@ -204,7 +204,7 @@ LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libs
 **Форма вызова [`libssh2_agent_get_identity`](../net.lm2#L29596):**
 
 ```lm2
-net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
+net.ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 ```
 
 <details>
@@ -247,7 +247,7 @@ LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent
 **Форма вызова [`libssh2_agent_get_identity_path`](../net.lm2#L31006):**
 
 ```lm2
-net\ssh\libssh2\agent_get_identity_path(input_agent)
+net.ssh\libssh2\agent_get_identity_path(input_agent)
 ```
 
 <a id="worked-capi_6278d81e00628fa5"></a>
@@ -256,7 +256,7 @@ net\ssh\libssh2\agent_get_identity_path(input_agent)
 Сохраним адрес, возвращённый `agent_get_identity_path`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\ssh\libssh2\agent_get_identity_path(agent)
+const: address :@char net.ssh\libssh2\agent_get_identity_path(agent)
 hasAddress :int (address != 0)
 ```
 
@@ -302,7 +302,7 @@ LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_agent_init`](../net.lm2#L31205):**
 
 ```lm2
-net\ssh\libssh2\agent_init(input_session)
+net.ssh\libssh2\agent_init(input_session)
 ```
 
 <a id="worked-capi_227f387c01fc0796"></a>
@@ -311,7 +311,7 @@ net\ssh\libssh2\agent_init(input_session)
 Сохраним адрес, возвращённый `agent_init`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\ssh\libssh2\LIBSSH2_AGENT net\ssh\libssh2\agent_init(session)
+address :@net.ssh\libssh2\LIBSSH2_AGENT net.ssh\libssh2\agent_init(session)
 hasAddress :int (address != 0)
 ```
 
@@ -357,7 +357,7 @@ LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )
 **Форма вызова [`libssh2_agent_list_identities`](../net.lm2#L31028):**
 
 ```lm2
-net\ssh\libssh2\agent_list_identities(input_agent)
+net.ssh\libssh2\agent_list_identities(input_agent)
 ```
 
 <details>
@@ -403,7 +403,7 @@ LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const
 **Форма вызова [`libssh2_agent_set_identity_path`](../net.lm2#L29565):**
 
 ```lm2
-net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
+net.ssh\libssh2\agent_set_identity_path(input_agent input_path)
 ```
 
 <a id="worked-capi_ac1ee00684dbfb77"></a>
@@ -413,7 +413,7 @@ net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
 
 ```lm2
 if: settingsChanged
-    net\ssh\libssh2\agent_set_identity_path(agent path)
+    net.ssh\libssh2\agent_set_identity_path(agent path)
     settingsChanged := 0
 ```
 
@@ -466,7 +466,7 @@ LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agen
 **Форма вызова [`libssh2_agent_sign`](../net.lm2#L29621):**
 
 ```lm2
-net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
+net.ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
 ```
 
 <details>
@@ -515,7 +515,7 @@ LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * us
 **Форма вызова [`libssh2_agent_userauth`](../net.lm2#L29580):**
 
 ```lm2
-net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
+net.ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 ```
 
 <details>
@@ -593,7 +593,7 @@ LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * des
 **Форма вызова [`libssh2_base64_decode`](../net.lm2#L30662):**
 
 ```lm2
-net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
+net.ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
 ```
 
 <details>
@@ -654,7 +654,7 @@ if(rc == 0) {
 **Форма вызова [`libssh2_channel_close`](../net.lm2#L31048):**
 
 ```lm2
-net\ssh\libssh2\channel_close(input_channel)
+net.ssh\libssh2\channel_close(input_channel)
 ```
 
 <details>
@@ -696,7 +696,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SE
 **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L30191):**
 
 ```lm2
-net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
+net.ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
 ```
 
 <details>
@@ -739,7 +739,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION 
 **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L30210):**
 
 ```lm2
-net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
+net.ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
 ```
 
 <details>
@@ -778,7 +778,7 @@ LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )
 **Форма вызова [`libssh2_channel_eof`](../net.lm2#L31054):**
 
 ```lm2
-net\ssh\libssh2\channel_eof(input_channel)
+net.ssh\libssh2\channel_eof(input_channel)
 ```
 
 <a id="worked-capi_4bbed693c5d12453"></a>
@@ -787,7 +787,7 @@ net\ssh\libssh2\channel_eof(input_channel)
 Сверим ответ `channel_eof` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net\ssh\libssh2\channel_eof(channel), matches := observed = expected
+int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -829,7 +829,7 @@ LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int strea
 **Форма вызова [`libssh2_channel_flush_ex`](../net.lm2#L29744):**
 
 ```lm2
-net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
+net.ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 ```
 
 <details>
@@ -868,7 +868,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER 
 **Форма вызова [`libssh2_channel_forward_accept`](../net.lm2#L31121):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_accept(input_listener)
+net.ssh\libssh2\channel_forward_accept(input_listener)
 ```
 
 <details>
@@ -907,7 +907,7 @@ LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )
 **Форма вызова [`libssh2_channel_forward_cancel`](../net.lm2#L31111):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_cancel(input_listener)
+net.ssh\libssh2\channel_forward_cancel(input_listener)
 ```
 
 <details>
@@ -952,7 +952,7 @@ LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSI
 **Форма вызова [`libssh2_channel_forward_listen_ex`](../net.lm2#L30249):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
+net.ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
 ```
 
 <details>
@@ -1011,7 +1011,7 @@ shutdown:
 **Форма вызова [`libssh2_channel_free`](../net.lm2#L31060):**
 
 ```lm2
-net\ssh\libssh2\channel_free(input_channel)
+net.ssh\libssh2\channel_free(input_channel)
 ```
 
 <a id="worked-capi_f1699f30b1988a24"></a>
@@ -1020,7 +1020,7 @@ net\ssh\libssh2\channel_free(input_channel)
 Сверим ответ `channel_free` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net\ssh\libssh2\channel_free(channel), matches := observed = expected
+int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1089,7 +1089,7 @@ else
 **Форма вызова [`libssh2_channel_get_exit_signal`](../net.lm2#L29834):**
 
 ```lm2
-net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
+net.ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
 ```
 
 <details>
@@ -1149,7 +1149,7 @@ else
 **Форма вызова [`libssh2_channel_get_exit_status`](../net.lm2#L31066):**
 
 ```lm2
-net\ssh\libssh2\channel_get_exit_status(input_channel)
+net.ssh\libssh2\channel_get_exit_status(input_channel)
 ```
 
 <details>
@@ -1226,7 +1226,7 @@ LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channe
 **Форма вызова [`libssh2_channel_handle_extended_data2`](../net.lm2#L29732):**
 
 ```lm2
-net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
+net.ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 ```
 
 **Реализация C:** [channel.c:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2028)
@@ -1264,7 +1264,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * sessio
 **Форма вызова [`libssh2_channel_open_ex`](../net.lm2#L30390):**
 
 ```lm2
-net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
+net.ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
 ```
 
 <details>
@@ -1309,7 +1309,7 @@ LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , co
 **Форма вызова [`libssh2_channel_process_startup`](../net.lm2#L29654):**
 
 ```lm2
-net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
+net.ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
 ```
 
 <details>
@@ -1351,7 +1351,7 @@ LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int st
 **Форма вызова [`libssh2_channel_read_ex`](../net.lm2#L29811):**
 
 ```lm2
-net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
+net.ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
 ```
 
 <details>
@@ -1436,7 +1436,7 @@ LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * chann
 **Форма вызова [`libssh2_channel_receive_window_adjust2`](../net.lm2#L29880):**
 
 ```lm2
-net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
+net.ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
 ```
 
 <details>
@@ -1479,7 +1479,7 @@ LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )
 **Форма вызова [`libssh2_channel_request_auth_agent`](../net.lm2#L31072):**
 
 ```lm2
-net\ssh\libssh2\channel_request_auth_agent(input_channel)
+net.ssh\libssh2\channel_request_auth_agent(input_channel)
 ```
 
 <details>
@@ -1526,7 +1526,7 @@ LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , con
 **Форма вызова [`libssh2_channel_request_pty_ex`](../net.lm2#L29696):**
 
 ```lm2
-net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
+net.ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
 ```
 
 **Реализация C:** [channel.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1272)
@@ -1560,7 +1560,7 @@ LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel 
 **Форма вызова [`libssh2_channel_request_pty_size_ex`](../net.lm2#L29794):**
 
 ```lm2
-net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
+net.ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
 ```
 
 **Реализация C:** [channel.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1348)
@@ -1592,7 +1592,7 @@ LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )
 **Форма вызова [`libssh2_channel_send_eof`](../net.lm2#L31078):**
 
 ```lm2
-net\ssh\libssh2\channel_send_eof(input_channel)
+net.ssh\libssh2\channel_send_eof(input_channel)
 ```
 
 <details>
@@ -1630,7 +1630,7 @@ LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int 
 **Форма вызова [`libssh2_channel_set_blocking`](../net.lm2#L29708):**
 
 ```lm2
-net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
+net.ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 ```
 
 <a id="worked-capi_076f159eff9774af"></a>
@@ -1640,7 +1640,7 @@ net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 
 ```lm2
 if: settingsChanged
-    net\ssh\libssh2\channel_set_blocking(channel blocking)
+    net.ssh\libssh2\channel_set_blocking(channel blocking)
     settingsChanged := 0
 ```
 
@@ -1686,7 +1686,7 @@ LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const ch
 **Форма вызова [`libssh2_channel_setenv_ex`](../net.lm2#L29672):**
 
 ```lm2
-net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
+net.ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
 ```
 
 <details>
@@ -1725,7 +1725,7 @@ LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const ch
 **Форма вызова [`libssh2_channel_signal_ex`](../net.lm2#L29635):**
 
 ```lm2
-net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
+net.ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 ```
 
 **Реализация C:** [channel.c:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-3063)
@@ -1757,7 +1757,7 @@ LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )
 **Форма вызова [`libssh2_channel_wait_closed`](../net.lm2#L31084):**
 
 ```lm2
-net\ssh\libssh2\channel_wait_closed(input_channel)
+net.ssh\libssh2\channel_wait_closed(input_channel)
 ```
 
 <details>
@@ -1796,7 +1796,7 @@ LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )
 **Форма вызова [`libssh2_channel_wait_eof`](../net.lm2#L31090):**
 
 ```lm2
-net\ssh\libssh2\channel_wait_eof(input_channel)
+net.ssh\libssh2\channel_wait_eof(input_channel)
 ```
 
 <details>
@@ -1835,7 +1835,7 @@ LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * cha
 **Форма вызова [`libssh2_channel_window_read_ex`](../net.lm2#L29862):**
 
 ```lm2
-net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
+net.ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
 ```
 
 **Реализация C:** [channel.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2922)
@@ -1868,7 +1868,7 @@ LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * ch
 **Форма вызова [`libssh2_channel_window_write_ex`](../net.lm2#L29848):**
 
 ```lm2
-net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
+net.ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 ```
 
 <details>
@@ -1910,7 +1910,7 @@ LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int s
 **Форма вызова [`libssh2_channel_write_ex`](../net.lm2#L29779):**
 
 ```lm2
-net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
+net.ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
 ```
 
 <details>
@@ -1953,7 +1953,7 @@ LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int sin
 **Форма вызова [`libssh2_channel_x11_req_ex`](../net.lm2#L29762):**
 
 ```lm2
-net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
+net.ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
 ```
 
 **Реализация C:** [channel.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1504)
@@ -1981,7 +1981,7 @@ LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )
 **Форма вызова [`libssh2_crypto_engine`](../net.lm2#L30987):**
 
 ```lm2
-net\ssh\libssh2\crypto_engine()
+net.ssh\libssh2\crypto_engine()
 ```
 
 **Реализация C:** [version.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-51)
@@ -2029,7 +2029,7 @@ LIBSSH2_API void libssh2_exit ( void )
 **Форма вызова [`libssh2_exit`](../net.lm2#L30995):**
 
 ```lm2
-net\ssh\libssh2\exit()
+net.ssh\libssh2\exit()
 ```
 
 <details>
@@ -2067,7 +2067,7 @@ LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )
 **Форма вызова [`libssh2_free`](../net.lm2#L30586):**
 
 ```lm2
-net\ssh\libssh2\free(input_session input_ptr)
+net.ssh\libssh2\free(input_session input_ptr)
 ```
 
 <details>
@@ -2129,7 +2129,7 @@ fprintf(stderr, "\n");
 **Форма вызова [`libssh2_hostkey_hash`](../net.lm2#L30426):**
 
 ```lm2
-net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
+net.ssh\libssh2\hostkey_hash(input_session input_hash_type)
 ```
 
 <details>
@@ -2188,7 +2188,7 @@ if(rc) {
 **Форма вызова [`libssh2_init`](../net.lm2#L29544):**
 
 ```lm2
-net\ssh\libssh2\init(input_flags)
+net.ssh\libssh2\init(input_flags)
 ```
 
 <details>
@@ -2226,18 +2226,18 @@ MoreSystemsSshKnownHost:
         []char:
             key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
             line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-        Standard\assert(net\ssh\libssh2\init(0) = 0)
-        session :@net\ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
+        Standard\assert(net.ssh\libssh2\init(0) = 0)
+        session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
         Standard\assert(session != 0)
-        hosts :@net\ssh\libssh2\LIBSSH2_KNOWNHOSTS net\ssh\libssh2\knownhost_init(session)
+        hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
         Standard\assert(hosts != 0)
-        Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+        Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
         flags :int (SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519())
-        Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
-        Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
-        net\ssh\libssh2\knownhost_free(hosts)
-        Standard\assert(net\ssh\libssh2\session_free(session) = 0)
-        net\ssh\libssh2\exit()
+        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
+        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+        net.ssh\libssh2\knownhost_free(hosts)
+        Standard\assert(net.ssh\libssh2\session_free(session) = 0)
+        net.ssh\libssh2\exit()
         Standard\puts("known_hosts: example.test matches; other.test absent")
         return: 0
 ```
@@ -2269,7 +2269,7 @@ LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want
 **Форма вызова [`libssh2_keepalive_config`](../net.lm2#L30541):**
 
 ```lm2
-net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
+net.ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 ```
 
 <details>
@@ -2313,7 +2313,7 @@ LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * secon
 **Форма вызова [`libssh2_keepalive_send`](../net.lm2#L30613):**
 
 ```lm2
-net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
+net.ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 ```
 
 <details>
@@ -2358,7 +2358,7 @@ LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char 
 **Форма вызова [`libssh2_knownhost_add`](../net.lm2#L29926):**
 
 ```lm2
-net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
+net.ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
 ```
 
 <details>
@@ -2416,7 +2416,7 @@ LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char
 **Форма вызова [`libssh2_knownhost_addc`](../net.lm2#L29905):**
 
 ```lm2
-net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
+net.ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
 ```
 
 <details>
@@ -2496,7 +2496,7 @@ LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 **Форма вызова [`libssh2_knownhost_check`](../net.lm2#L29949):**
 
 ```lm2
-net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
+net.ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
 ```
 
 <details>
@@ -2581,7 +2581,7 @@ if(fingerprint) {
 **Форма вызова [`libssh2_knownhost_checkp`](../net.lm2#L29999):**
 
 ```lm2
-net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
+net.ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
 ```
 
 <details>
@@ -2631,7 +2631,7 @@ LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libs
 **Форма вызова [`libssh2_knownhost_del`](../net.lm2#L30047):**
 
 ```lm2
-net\ssh\libssh2\knownhost_del(input_hosts input_entry)
+net.ssh\libssh2\knownhost_del(input_hosts input_entry)
 ```
 
 <details>
@@ -2692,7 +2692,7 @@ if(strlen(password) != 0) {
 **Форма вызова [`libssh2_knownhost_free`](../net.lm2#L31100):**
 
 ```lm2
-net\ssh\libssh2\knownhost_free(input_hosts)
+net.ssh\libssh2\knownhost_free(input_hosts)
 ```
 
 <details>
@@ -2738,7 +2738,7 @@ LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libs
 **Форма вызова [`libssh2_knownhost_get`](../net.lm2#L30033):**
 
 ```lm2
-net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
+net.ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 ```
 
 <details>
@@ -2801,7 +2801,7 @@ libssh2_knownhost_readfile(nh, "known_hosts",
 **Форма вызова [`libssh2_knownhost_init`](../net.lm2#L31215):**
 
 ```lm2
-net\ssh\libssh2\knownhost_init(input_session)
+net.ssh\libssh2\knownhost_init(input_session)
 ```
 
 <details>
@@ -2866,7 +2866,7 @@ fingerprint = libssh2_session_hostkey(session, &len, &type);
 **Форма вызова [`libssh2_knownhost_readfile`](../net.lm2#L29964):**
 
 ```lm2
-net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
+net.ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 ```
 
 <details>
@@ -2918,7 +2918,7 @@ LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const 
 **Форма вызова [`libssh2_knownhost_readline`](../net.lm2#L30016):**
 
 ```lm2
-net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
+net.ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 ```
 
 <details>
@@ -3005,7 +3005,7 @@ if(fingerprint) {
 **Форма вызова [`libssh2_knownhost_writefile`](../net.lm2#L29972):**
 
 ```lm2
-net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
+net.ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 ```
 
 <details>
@@ -3055,7 +3055,7 @@ LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struc
 **Форма вызова [`libssh2_knownhost_writeline`](../net.lm2#L30069):**
 
 ```lm2
-net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
+net.ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
 ```
 
 <details>
@@ -3100,7 +3100,7 @@ LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long t
 **Форма вызова [`libssh2_poll`](../net.lm2#L30085):**
 
 ```lm2
-net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
+net.ssh\libssh2\poll(input_fds input_nfds input_timeout)
 ```
 
 <details>
@@ -3140,7 +3140,7 @@ LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int exte
 **Форма вызова [`libssh2_poll_channel_read`](../net.lm2#L29720):**
 
 ```lm2
-net\ssh\libssh2\poll_channel_read(input_channel input_extended)
+net.ssh\libssh2\poll_channel_read(input_channel input_extended)
 ```
 
 <details>
@@ -3186,7 +3186,7 @@ LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsi
 **Форма вызова [`libssh2_publickey_add_ex`](../net.lm2#L30112):**
 
 ```lm2
-net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
+net.ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
 ```
 
 <details>
@@ -3225,7 +3225,7 @@ LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * sessi
 **Форма вызова [`libssh2_publickey_init`](../net.lm2#L31225):**
 
 ```lm2
-net\ssh\libssh2\publickey_init(input_session)
+net.ssh\libssh2\publickey_init(input_session)
 ```
 
 <details>
@@ -3268,7 +3268,7 @@ LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsign
 **Форма вызова [`libssh2_publickey_list_fetch`](../net.lm2#L30162):**
 
 ```lm2
-net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
+net.ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 ```
 
 **Реализация C:** [publickey.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-822)
@@ -3299,7 +3299,7 @@ LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh
 **Форма вызова [`libssh2_publickey_list_free`](../net.lm2#L30146):**
 
 ```lm2
-net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
+net.ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 ```
 
 **Реализация C:** [publickey.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1222)
@@ -3335,7 +3335,7 @@ LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const u
 **Форма вызова [`libssh2_publickey_remove_ex`](../net.lm2#L30133):**
 
 ```lm2
-net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
+net.ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
 ```
 
 **Реализация C:** [publickey.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-737)
@@ -3367,7 +3367,7 @@ LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )
 **Форма вызова [`libssh2_publickey_shutdown`](../net.lm2#L31133):**
 
 ```lm2
-net\ssh\libssh2\publickey_shutdown(input_pkey)
+net.ssh\libssh2\publickey_shutdown(input_pkey)
 ```
 
 <a id="worked-capi_4a312f4dbe0b3300"></a>
@@ -3376,7 +3376,7 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 Сверим ответ `publickey_shutdown` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net\ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3449,7 +3449,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , co
 **Форма вызова [`libssh2_scp_recv2`](../net.lm2#L30284):**
 
 ```lm2
-net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
+net.ssh\libssh2\scp_recv2(input_session input_path input_sb)
 ```
 
 <details>
@@ -3495,7 +3495,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , c
 **Форма вызова [`libssh2_scp_send64`](../net.lm2#L30230):**
 
 ```lm2
-net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
+net.ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
 ```
 
 <details>
@@ -3539,7 +3539,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , 
 **Форма вызова [`libssh2_scp_send_ex`](../net.lm2#L30269):**
 
 ```lm2
-net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
+net.ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
 ```
 
 <details>
@@ -3578,7 +3578,7 @@ LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_session_abstract`](../net.lm2#L31245):**
 
 ```lm2
-net\ssh\libssh2\session_abstract(input_session)
+net.ssh\libssh2\session_abstract(input_session)
 ```
 
 **Реализация C:** [session.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1327)
@@ -3610,7 +3610,7 @@ LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session 
 **Форма вызова [`libssh2_session_banner_get`](../net.lm2#L31144):**
 
 ```lm2
-net\ssh\libssh2\session_banner_get(input_session)
+net.ssh\libssh2\session_banner_get(input_session)
 ```
 
 <a id="worked-capi_6e6338cbe1ee54d4"></a>
@@ -3619,7 +3619,7 @@ net\ssh\libssh2\session_banner_get(input_session)
 Сохраним адрес, возвращённый `session_banner_get`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\ssh\libssh2\session_banner_get(session)
+const: address :@char net.ssh\libssh2\session_banner_get(session)
 hasAddress :int (address != 0)
 ```
 
@@ -3655,7 +3655,7 @@ LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const c
 **Форма вызова [`libssh2_session_banner_set`](../net.lm2#L30175):**
 
 ```lm2
-net\ssh\libssh2\session_banner_set(input_session input_banner)
+net.ssh\libssh2\session_banner_set(input_session input_banner)
 ```
 
 <a id="worked-capi_d49326b6895bfa61"></a>
@@ -3665,7 +3665,7 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 
 ```lm2
 int:
-    observed := net\ssh\libssh2\session_banner_set(session banner)
+    observed := net.ssh\libssh2\session_banner_set(session banner)
     matches := observed = expected
 ```
 
@@ -3720,7 +3720,7 @@ LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_session_block_directions`](../net.lm2#L31154):**
 
 ```lm2
-net\ssh\libssh2\session_block_directions(input_session)
+net.ssh\libssh2\session_block_directions(input_session)
 ```
 
 <details>
@@ -3789,7 +3789,7 @@ LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION
 **Форма вызова [`libssh2_session_callback_set2`](../net.lm2#L30527):**
 
 ```lm2
-net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
+net.ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 ```
 
 <details>
@@ -3831,7 +3831,7 @@ LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int 
 **Форма вызова [`libssh2_session_disconnect_ex`](../net.lm2#L30483):**
 
 ```lm2
-net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
+net.ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
 ```
 
 **Реализация C:** [session.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1244)
@@ -3865,7 +3865,7 @@ LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , in
 **Форма вызова [`libssh2_session_flag`](../net.lm2#L30512):**
 
 ```lm2
-net\ssh\libssh2\session_flag(input_session input_flag input_value)
+net.ssh\libssh2\session_flag(input_session input_flag input_value)
 ```
 
 <details>
@@ -3926,7 +3926,7 @@ shutdown:
 **Форма вызова [`libssh2_session_free`](../net.lm2#L31160):**
 
 ```lm2
-net\ssh\libssh2\session_free(input_session)
+net.ssh\libssh2\session_free(input_session)
 ```
 
 <a id="worked-capi_b648ae195fcbd073"></a>
@@ -3935,7 +3935,7 @@ net\ssh\libssh2\session_free(input_session)
 Сверим ответ `session_free` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net\ssh\libssh2\session_free(session), matches := observed = expected
+int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3976,7 +3976,7 @@ LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_session_get_blocking`](../net.lm2#L31166):**
 
 ```lm2
-net\ssh\libssh2\session_get_blocking(input_session)
+net.ssh\libssh2\session_get_blocking(input_session)
 ```
 
 <details>
@@ -4015,7 +4015,7 @@ LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_session_get_read_timeout`](../net.lm2#L31189):**
 
 ```lm2
-net\ssh\libssh2\session_get_read_timeout(input_session)
+net.ssh\libssh2\session_get_read_timeout(input_session)
 ```
 
 <details>
@@ -4054,7 +4054,7 @@ LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_session_get_timeout`](../net.lm2#L31195):**
 
 ```lm2
-net\ssh\libssh2\session_get_timeout(input_session)
+net.ssh\libssh2\session_get_timeout(input_session)
 ```
 
 <details>
@@ -4114,7 +4114,7 @@ if(rc) {
 **Форма вызова [`libssh2_session_handshake`](../net.lm2#L30555):**
 
 ```lm2
-net\ssh\libssh2\session_handshake(input_session input_sock)
+net.ssh\libssh2\session_handshake(input_session input_sock)
 ```
 
 <a id="worked-capi_0f77e79cdd32c328"></a>
@@ -4123,7 +4123,7 @@ net\ssh\libssh2\session_handshake(input_session input_sock)
 Проверим, успешно ли завершился вызов `session_handshake`.
 
 ```lm2
-int: status := net\ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4179,7 +4179,7 @@ if(fingerprint) {
 **Форма вызова [`libssh2_session_hostkey`](../net.lm2#L30697):**
 
 ```lm2
-net\ssh\libssh2\session_hostkey(input_session input_len input_type)
+net.ssh\libssh2\session_hostkey(input_session input_len input_type)
 ```
 
 <details>
@@ -4238,7 +4238,7 @@ do {
 **Форма вызова [`libssh2_session_last_errno`](../net.lm2#L31172):**
 
 ```lm2
-net\ssh\libssh2\session_last_errno(input_session)
+net.ssh\libssh2\session_last_errno(input_session)
 ```
 
 <details>
@@ -4300,7 +4300,7 @@ if(!channel) {
 **Форма вызова [`libssh2_session_last_error`](../net.lm2#L30643):**
 
 ```lm2
-net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
+net.ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
 ```
 
 <details>
@@ -4341,7 +4341,7 @@ LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int me
 **Форма вызова [`libssh2_session_method_pref`](../net.lm2#L30467):**
 
 ```lm2
-net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
+net.ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 ```
 
 **Реализация C:** [kex.c:4192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4192)
@@ -4374,7 +4374,7 @@ LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , i
 **Форма вызова [`libssh2_session_methods`](../net.lm2#L30438):**
 
 ```lm2
-net\ssh\libssh2\session_methods(input_session input_method_type)
+net.ssh\libssh2\session_methods(input_session input_method_type)
 ```
 
 <details>
@@ -4434,7 +4434,7 @@ if(rc) {
 **Форма вызова [`libssh2_session_set_blocking`](../net.lm2#L30414):**
 
 ```lm2
-net\ssh\libssh2\session_set_blocking(input_session input_blocking)
+net.ssh\libssh2\session_set_blocking(input_session input_blocking)
 ```
 
 <details>
@@ -4475,7 +4475,7 @@ LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int
 **Форма вызова [`libssh2_session_set_last_error`](../net.lm2#L30453):**
 
 ```lm2
-net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
+net.ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 ```
 
 <details>
@@ -4515,7 +4515,7 @@ LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , 
 **Форма вызова [`libssh2_session_set_read_timeout`](../net.lm2#L30567):**
 
 ```lm2
-net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
+net.ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 ```
 
 <details>
@@ -4553,7 +4553,7 @@ LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long 
 **Форма вызова [`libssh2_session_set_timeout`](../net.lm2#L30574):**
 
 ```lm2
-net\ssh\libssh2\session_set_timeout(input_session input_timeout)
+net.ssh\libssh2\session_set_timeout(input_session input_timeout)
 ```
 
 <details>
@@ -4628,7 +4628,7 @@ LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int
 **Форма вызова [`libssh2_session_supported_algs`](../net.lm2#L30498):**
 
 ```lm2
-net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
+net.ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
 ```
 
 <details>
@@ -4671,7 +4671,7 @@ LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
 **Форма вызова [`libssh2_sftp_close_handle`](../net.lm2#L31287):**
 
 ```lm2
-net\ssh\libssh2\sftp_close_handle(input_handle)
+net.ssh\libssh2\sftp_close_handle(input_handle)
 ```
 
 <details>
@@ -4712,7 +4712,7 @@ LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_S
 **Форма вызова [`libssh2_sftp_fstat_ex`](../net.lm2#L30740):**
 
 ```lm2
-net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
+net.ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 ```
 
 **Реализация C:** [sftp.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2527)
@@ -4745,7 +4745,7 @@ LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_S
 **Форма вызова [`libssh2_sftp_fstatvfs`](../net.lm2#L30755):**
 
 ```lm2
-net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
+net.ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 ```
 
 **Реализация C:** [sftp.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3277)
@@ -4777,7 +4777,7 @@ LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )
 **Форма вызова [`libssh2_sftp_fsync`](../net.lm2#L31293):**
 
 ```lm2
-net\ssh\libssh2\sftp_fsync(input_handle)
+net.ssh\libssh2\sftp_fsync(input_handle)
 ```
 
 **Реализация C:** [sftp.c:2403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2403)
@@ -4809,7 +4809,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )
 **Форма вызова [`libssh2_sftp_get_channel`](../net.lm2#L31266):**
 
 ```lm2
-net\ssh\libssh2\sftp_get_channel(input_sftp)
+net.ssh\libssh2\sftp_get_channel(input_sftp)
 ```
 
 <a id="worked-capi_1f9eb3e647267e4f"></a>
@@ -4818,7 +4818,7 @@ net\ssh\libssh2\sftp_get_channel(input_sftp)
 Сохраним адрес, возвращённый `sftp_get_channel`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\ssh\libssh2\LIBSSH2_CHANNEL net\ssh\libssh2\sftp_get_channel(sftp)
+address :@net.ssh\libssh2\LIBSSH2_CHANNEL net.ssh\libssh2\sftp_get_channel(sftp)
 hasAddress :int (address != 0)
 ```
 
@@ -4873,7 +4873,7 @@ fprintf(stderr, "libssh2_sftp_open().\n");
 **Форма вызова [`libssh2_sftp_init`](../net.lm2#L31235):**
 
 ```lm2
-net\ssh\libssh2\sftp_init(input_session)
+net.ssh\libssh2\sftp_init(input_session)
 ```
 
 <a id="worked-capi_dcb0478dd26d6763"></a>
@@ -4882,7 +4882,7 @@ net\ssh\libssh2\sftp_init(input_session)
 Сохраним адрес, возвращённый `sftp_init`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\ssh\libssh2\LIBSSH2_SFTP net\ssh\libssh2\sftp_init(session)
+address :@net.ssh\libssh2\LIBSSH2_SFTP net.ssh\libssh2\sftp_init(session)
 hasAddress :int (address != 0)
 ```
 
@@ -4944,7 +4944,7 @@ do {
 **Форма вызова [`libssh2_sftp_last_error`](../net.lm2#L31276):**
 
 ```lm2
-net\ssh\libssh2\sftp_last_error(input_sftp)
+net.ssh\libssh2\sftp_last_error(input_sftp)
 ```
 
 **Реализация C:** [sftp.c:3956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3956)
@@ -4979,7 +4979,7 @@ LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path 
 **Форма вызова [`libssh2_sftp_mkdir_ex`](../net.lm2#L30934):**
 
 ```lm2
-net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
+net.ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 ```
 
 **Реализация C:** [sftp.c:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3532)
@@ -5016,7 +5016,7 @@ LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , c
 **Форма вызова [`libssh2_sftp_open_ex`](../net.lm2#L30978):**
 
 ```lm2
-net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
+net.ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
 ```
 
 <details>
@@ -5061,7 +5061,7 @@ LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp ,
 **Форма вызова [`libssh2_sftp_open_ex_r`](../net.lm2#L30846):**
 
 ```lm2
-net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
+net.ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
 ```
 
 **Реализация C:** [sftp.c:1382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1382)
@@ -5097,7 +5097,7 @@ LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char 
 **Форма вызова [`libssh2_sftp_posix_rename_ex`](../net.lm2#L30802):**
 
 ```lm2
-net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
+net.ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
 ```
 
 **Реализация C:** [sftp.c:3137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3137)
@@ -5151,7 +5151,7 @@ LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * bu
 **Форма вызова [`libssh2_sftp_read`](../net.lm2#L30770):**
 
 ```lm2
-net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
+net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 ```
 
 **Реализация C:** [sftp.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1797)
@@ -5183,7 +5183,7 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 
 **Нативный результат:** `int`.
 
-**Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+**Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 **Реализация C:** [sftp.c:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2030)
 
@@ -5219,7 +5219,7 @@ LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * sour
 **Форма вызова [`libssh2_sftp_rename_ex`](../net.lm2#L30897):**
 
 ```lm2
-net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
+net.ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
 ```
 
 <details>
@@ -5260,7 +5260,7 @@ LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path 
 **Форма вызова [`libssh2_sftp_rmdir_ex`](../net.lm2#L30875):**
 
 ```lm2
-net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
+net.ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 ```
 
 **Реализация C:** [sftp.c:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3636)
@@ -5291,7 +5291,7 @@ LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offse
 **Форма вызова [`libssh2_sftp_seek`](../net.lm2#L30782):**
 
 ```lm2
-net\ssh\libssh2\sftp_seek(input_handle input_offset)
+net.ssh\libssh2\sftp_seek(input_handle input_offset)
 ```
 
 **Реализация C:** [sftp.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2569)
@@ -5322,7 +5322,7 @@ LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_ui
 **Форма вызова [`libssh2_sftp_seek64`](../net.lm2#L30724):**
 
 ```lm2
-net\ssh\libssh2\sftp_seek64(input_handle input_offset)
+net.ssh\libssh2\sftp_seek64(input_handle input_offset)
 ```
 
 **Реализация C:** [sftp.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2543)
@@ -5374,7 +5374,7 @@ shutdown:
 **Форма вызова [`libssh2_sftp_shutdown`](../net.lm2#L31256):**
 
 ```lm2
-net\ssh\libssh2\sftp_shutdown(input_sftp)
+net.ssh\libssh2\sftp_shutdown(input_sftp)
 ```
 
 <a id="worked-capi_366f8f706ec4ad61"></a>
@@ -5383,7 +5383,7 @@ net\ssh\libssh2\sftp_shutdown(input_sftp)
 Сверим ответ `sftp_shutdown` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net\ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5421,7 +5421,7 @@ LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path ,
 **Форма вызова [`libssh2_sftp_stat_ex`](../net.lm2#L30917):**
 
 ```lm2
-net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
+net.ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
 ```
 
 **Реализация C:** [sftp.c:3777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3777)
@@ -5456,7 +5456,7 @@ LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path ,
 **Форма вызова [`libssh2_sftp_statvfs`](../net.lm2#L30821):**
 
 ```lm2
-net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
+net.ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 ```
 
 **Реализация C:** [sftp.c:3412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3412)
@@ -5493,7 +5493,7 @@ LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * pat
 **Форма вызова [`libssh2_sftp_symlink_ex`](../net.lm2#L30956):**
 
 ```lm2
-net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
+net.ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
 ```
 
 **Реализация C:** [sftp.c:3939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3939)
@@ -5525,7 +5525,7 @@ LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )
 **Форма вызова [`libssh2_sftp_tell`](../net.lm2#L31313):**
 
 ```lm2
-net\ssh\libssh2\sftp_tell(input_handle)
+net.ssh\libssh2\sftp_tell(input_handle)
 ```
 
 <a id="worked-capi_94d3e65703ee3026"></a>
@@ -5534,7 +5534,7 @@ net\ssh\libssh2\sftp_tell(input_handle)
 Сверим ответ `sftp_tell` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t net\ssh\libssh2\sftp_tell(handle)
+observed :size_t net.ssh\libssh2\sftp_tell(handle)
 matches :int (observed = expected)
 ```
 
@@ -5569,7 +5569,7 @@ LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle 
 **Форма вызова [`libssh2_sftp_tell64`](../net.lm2#L31303):**
 
 ```lm2
-net\ssh\libssh2\sftp_tell64(input_handle)
+net.ssh\libssh2\sftp_tell64(input_handle)
 ```
 
 **Реализация C:** [sftp.c:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2593)
@@ -5603,7 +5603,7 @@ LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * file
 **Форма вызова [`libssh2_sftp_unlink_ex`](../net.lm2#L30861):**
 
 ```lm2
-net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
+net.ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 ```
 
 **Реализация C:** [sftp.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2868)
@@ -5637,7 +5637,7 @@ LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const ch
 **Форма вызова [`libssh2_sftp_write`](../net.lm2#L30712):**
 
 ```lm2
-net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
+net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 ```
 
 **Реализация C:** [sftp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2298)
@@ -5672,7 +5672,7 @@ int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t
 **Форма вызова [`libssh2_sign_sk`](../net.lm2#L30682):**
 
 ```lm2
-net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
+net.ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
 ```
 
 **Реализация C:** [userauth.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-903)
@@ -5725,7 +5725,7 @@ LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
 **Форма вызова [`libssh2_trace`](../net.lm2#L30403):**
 
 ```lm2
-net\ssh\libssh2\trace(input_session input_bitmask)
+net.ssh\libssh2\trace(input_session input_bitmask)
 ```
 
 **Реализация C — варианты исходников:** [misc.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-521) · [misc.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-603)
@@ -5757,7 +5757,7 @@ LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * co
 **Форма вызова [`libssh2_trace_sethandler`](../net.lm2#L30600):**
 
 ```lm2
-net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
+net.ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 ```
 
 **Реализация C — варианты исходников:** [misc.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-528) · [misc.c:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-611)
@@ -5789,7 +5789,7 @@ LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )
 **Форма вызова [`libssh2_userauth_authenticated`](../net.lm2#L31179):**
 
 ```lm2
-net\ssh\libssh2\userauth_authenticated(input_session)
+net.ssh\libssh2\userauth_authenticated(input_session)
 ```
 
 <a id="worked-capi_dcbe8b7dab6343f5"></a>
@@ -5799,7 +5799,7 @@ net\ssh\libssh2\userauth_authenticated(input_session)
 
 ```lm2
 int:
-    observed := net\ssh\libssh2\userauth_authenticated(session)
+    observed := net.ssh\libssh2\userauth_authenticated(session)
     matches := observed = expected
 ```
 
@@ -5835,7 +5835,7 @@ LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * b
 **Форма вызова [`libssh2_userauth_banner`](../net.lm2#L30626):**
 
 ```lm2
-net\ssh\libssh2\userauth_banner(input_session input_banner)
+net.ssh\libssh2\userauth_banner(input_session input_banner)
 ```
 
 <details>
@@ -5884,7 +5884,7 @@ LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * sessi
 **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L30369):**
 
 ```lm2
-net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
+net.ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
 ```
 
 **Реализация C:** [userauth.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1239)
@@ -5916,7 +5916,7 @@ LIBSSH2_API int libssh2_userauth_keyboard_interactive_ex ( LIBSSH2_SESSION * ses
 
 **Нативный результат:** `int`.
 
-**Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+**Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 <details>
 <summary>Подробности из документации библиотеки</summary>
@@ -5978,7 +5978,7 @@ if(userauthlist) {
 **Форма вызова [`libssh2_userauth_list`](../net.lm2#L30324):**
 
 ```lm2
-net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
+net.ssh\libssh2\userauth_list(input_session input_username input_username_len)
 ```
 
 <details>
@@ -6021,7 +6021,7 @@ LIBSSH2_API int libssh2_userauth_password_ex ( LIBSSH2_SESSION * session , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+**Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 <details>
 <summary>Подробности из документации библиотеки</summary>
@@ -6061,7 +6061,7 @@ LIBSSH2_API int libssh2_userauth_publickey ( LIBSSH2_SESSION * session , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+**Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 **Реализация C:** [userauth.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2072)
 
@@ -6097,7 +6097,7 @@ LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * sessi
 **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L30343):**
 
 ```lm2
-net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
+net.ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
 ```
 
 **Реализация C:** [userauth.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2047)
@@ -6136,7 +6136,7 @@ LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * sessio
 **Форма вызова [`libssh2_userauth_publickey_frommemory`](../net.lm2#L30309):**
 
 ```lm2
-net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
+net.ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
 ```
 
 **Реализация C:** [userauth.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2017)
@@ -6174,7 +6174,7 @@ LIBSSH2_API int libssh2_userauth_publickey_sk ( LIBSSH2_SESSION * session , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+**Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 <details>
 <summary>Подробности из документации библиотеки</summary>
@@ -6210,7 +6210,7 @@ LIBSSH2_API const char * libssh2_version ( int req_version_num )
 **Форма вызова [`libssh2_version`](../net.lm2#L29553):**
 
 ```lm2
-net\ssh\libssh2\version(input_req_version_num)
+net.ssh\libssh2\version(input_req_version_num)
 ```
 
 <a id="worked-capi_9de08b4af9d25c94"></a>
@@ -6219,7 +6219,7 @@ net\ssh\libssh2\version(input_req_version_num)
 Сохраним адрес, возвращённый `version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\ssh\libssh2\version(req_version_num)
+const: address :@char net.ssh\libssh2\version(req_version_num)
 hasAddress :int (address != 0)
 ```
 
@@ -6255,7 +6255,7 @@ libssh2_session_init_ex(my_alloc, my_free, my_realloc, abstract);
 **Форма вызова [`session_init_ex`](../typed/net.lm2#L74):**
 
 ```lm2
-net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
+net.ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
 ```
 
 <a id="worked-capi_1db83bfcf9a7d16e"></a>
@@ -6264,7 +6264,7 @@ net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc in
 После инициализации libssh2 создадим сеанс SSH со стандартным распределителем памяти. Для этого передадим три нулевых указателя на функции и пустой контекст.
 
 ```lm2
-session :@net\ssh\libssh2\LIBSSH2_SESSION net\ssh\libssh2\session_init_ex(0 0 0 0)
+session :@net.ssh\libssh2\LIBSSH2_SESSION net.ssh\libssh2\session_init_ex(0 0 0 0)
 created :int (session != 0)
 ```
 

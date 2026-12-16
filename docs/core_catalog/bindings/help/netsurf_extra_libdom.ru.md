@@ -9,10 +9,10 @@
 
 ```lm2
 DomTextBytes:
-    const: text :@document\dom\libdom\dom_string
+    const: text :@document.dom\libdom\dom_string
     return: size_t
     run:
-        return: document\dom\libdom\dom_string_byte_length(text)
+        return: document.dom\libdom\dom_string_byte_length(text)
 ```
 
 Получим 3 байта. Для других алфавитов число байтов может отличаться от числа букв. Освободите ссылку через `dom_string_unref`.
@@ -71,7 +71,7 @@ dom_exception dom__html_select_element_add ( dom_html_select_element * select , 
 **Форма вызова [`dom__html_select_element_add`](../document.lm2#L31893):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
+document.dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
 ```
 
 **Реализация C:** [html_select_element.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-637)
@@ -104,7 +104,7 @@ dom_exception dom__html_select_element_get_options ( dom_html_select_element * e
 **Форма вызова [`dom__html_select_element_get_options`](../document.lm2#L31878):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
+document.dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 ```
 
 **Реализация C:** [html_select_element.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-483)
@@ -137,7 +137,7 @@ dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
 **Форма вызова [`dom_attr_get_bool`](../document.lm2#L26703):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_bool(input_a input_value)
+document.dom\libdom\dom_attr_get_bool(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-341)
@@ -170,7 +170,7 @@ dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
 **Форма вызова [`dom_attr_get_integer`](../document.lm2#L26717):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_integer(input_a input_value)
+document.dom\libdom\dom_attr_get_integer(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-207)
@@ -201,10 +201,10 @@ static inline dom_exception dom_attr_get_name ( struct dom_attr * attr , dom_str
 **Форма вызова [`dom_attr_get_name`](../document.lm2#L33818):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_name(input_attr input_result)
+document.dom\libdom\dom_attr_get_name(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+**Реализация в заголовке:** [attr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
 
 Источник: [attr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-53) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
 
@@ -232,10 +232,10 @@ static inline dom_exception dom_attr_get_owner_element ( struct dom_attr * attr 
 **Форма вызова [`dom_attr_get_owner_element`](../document.lm2#L33839):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
+document.dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33830)
+**Реализация в заголовке:** [attr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-86) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33830)
 
 Источник: [attr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-86) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33830) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33830)
 
@@ -263,10 +263,10 @@ static inline dom_exception dom_attr_get_schema_type_info ( struct dom_attr * at
 **Форма вызова [`dom_attr_get_schema_type_info`](../document.lm2#L33852):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
+document.dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:33844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33844)
+**Реализация в заголовке:** [attr.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33844)
 
 Источник: [attr.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-95) · [LMX adapter: document.lm2:33844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33844)
 
@@ -296,7 +296,7 @@ dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
 **Форма вызова [`dom_attr_get_short`](../document.lm2#L26731):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_short(input_a input_value)
+document.dom\libdom\dom_attr_get_short(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-274)
@@ -327,10 +327,10 @@ static inline dom_exception dom_attr_get_specified ( struct dom_attr * attr , bo
 **Форма вызова [`dom_attr_get_specified`](../document.lm2#L33798):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_specified(input_attr input_result)
+document.dom\libdom\dom_attr_get_specified(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [Адаптер LMX: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+**Реализация в заголовке:** [attr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
 
 Источник: [attr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-61) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
 
@@ -359,7 +359,7 @@ dom_attr_type dom_attr_get_type ( dom_attr * a )
 **Форма вызова [`dom_attr_get_type`](../document.lm2#L35638):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_type(input_a)
+document.dom\libdom\dom_attr_get_type(input_a)
 ```
 
 <a id="worked-capi_122ba09db486eb7e"></a>
@@ -369,10 +369,10 @@ document\dom\libdom\dom_attr_get_type(input_a)
 
 ```lm2
 ReadDomAttrGetType:
-    a :@document\dom\libdom\dom_attr
-    return: document\dom\libdom\dom_attr_type
+    a :@document.dom\libdom\dom_attr
+    return: document.dom\libdom\dom_attr_type
     run:
-        return: document\dom\libdom\dom_attr_get_type(a)
+        return: document.dom\libdom\dom_attr_get_type(a)
 ```
 
 При вызове `run` получим значение типа `dom_attr_type`. Его можно передать следующему методу с таким же типом входа.
@@ -425,10 +425,10 @@ static inline dom_exception dom_attr_get_value ( struct dom_attr * attr , dom_st
 **Форма вызова [`dom_attr_get_value`](../document.lm2#L33825):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_value(input_attr input_result)
+document.dom\libdom\dom_attr_get_value(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
+**Реализация в заголовке:** [attr.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
 
 Источник: [attr.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-70) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33810)
 
@@ -456,10 +456,10 @@ static inline dom_exception dom_attr_is_id ( struct dom_attr * attr , bool * res
 **Форма вызова [`dom_attr_is_id`](../document.lm2#L33805):**
 
 ```lm2
-document\dom\libdom\dom_attr_is_id(input_attr input_result)
+document.dom\libdom\dom_attr_is_id(input_attr input_result)
 ```
 
-**Реализация в заголовке:** [attr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
+**Реализация в заголовке:** [attr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
 
 Источник: [attr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-104) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33790)
 
@@ -486,7 +486,7 @@ void dom_attr_mark_readonly ( dom_attr * a )
 **Форма вызова [`dom_attr_mark_readonly`](../document.lm2#L35647):**
 
 ```lm2
-document\dom\libdom\dom_attr_mark_readonly(input_a)
+document.dom\libdom\dom_attr_mark_readonly(input_a)
 ```
 
 <details>
@@ -526,7 +526,7 @@ dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
 **Форма вызова [`dom_attr_set_bool`](../document.lm2#L26689):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_bool(input_a input_value)
+document.dom\libdom\dom_attr_set_bool(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-361)
@@ -559,7 +559,7 @@ dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
 **Форма вызова [`dom_attr_set_integer`](../document.lm2#L26746):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_integer(input_a input_value)
+document.dom\libdom\dom_attr_set_integer(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-227)
@@ -592,7 +592,7 @@ dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
 **Форма вызова [`dom_attr_set_short`](../document.lm2#L26761):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_short(input_a input_value)
+document.dom\libdom\dom_attr_set_short(input_a input_value)
 ```
 
 **Реализация C:** [attr.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-294)
@@ -623,10 +623,10 @@ static inline dom_exception dom_attr_set_value ( struct dom_attr * attr , dom_st
 **Форма вызова [`dom_attr_set_value`](../document.lm2#L33785):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_value(input_attr input_value)
+document.dom\libdom\dom_attr_set_value(input_attr input_value)
 ```
 
-**Реализация в заголовке:** [attr.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:33777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33777)
+**Реализация в заголовке:** [attr.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33777)
 
 Источник: [attr.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=ru#line-78) · [LMX adapter: document.lm2:33777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33777)
 
@@ -654,10 +654,10 @@ static inline dom_exception dom_characterdata_append_data ( struct dom_character
 **Форма вызова [`dom_characterdata_append_data`](../document.lm2#L33865):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-88) · [Адаптер LMX: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857)
+**Реализация в заголовке:** [characterdata.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-88) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857)
 
 Источник: [characterdata.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-88) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -686,10 +686,10 @@ static inline dom_exception dom_characterdata_delete_data ( struct dom_character
 **Форма вызова [`dom_characterdata_delete_data`](../document.lm2#L33928):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
+document.dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
 ```
 
-**Реализация в заголовке:** [characterdata.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:33918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33918)
+**Реализация в заголовке:** [characterdata.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-107) · [LMX adapter: document.lm2:33918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33918)
 
 Источник: [characterdata.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-107) · [LMX adapter: document.lm2:33918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33918)
 
@@ -717,10 +717,10 @@ static inline dom_exception dom_characterdata_get_data ( struct dom_characterdat
 **Форма вызова [`dom_characterdata_get_data`](../document.lm2#L33898):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:33890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33890)
+**Реализация в заголовке:** [characterdata.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-48) · [LMX adapter: document.lm2:33890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33890)
 
 Источник: [characterdata.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-48) · [LMX adapter: document.lm2:33890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33890)
 
@@ -748,7 +748,7 @@ static inline dom_exception dom_characterdata_get_length ( struct dom_characterd
 **Форма вызова [`dom_characterdata_get_length`](../document.lm2#L33885):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
+document.dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 ```
 
 <a id="worked-capi_1194f2b573e84593"></a>
@@ -757,13 +757,13 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 Вызовем `dom_characterdata_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_characterdata_get_length(cdata length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_characterdata_get_length(cdata length)
 matched :int (observed = expectedStatus)
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
-**Реализация в заголовке:** [characterdata.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:33877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33877)
+**Реализация в заголовке:** [characterdata.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-66) · [LMX adapter: document.lm2:33877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33877)
 
 Источник: [characterdata.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-66) · [LMX adapter: document.lm2:33877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33877)
 
@@ -792,10 +792,10 @@ static inline dom_exception dom_characterdata_insert_data ( struct dom_character
 **Форма вызова [`dom_characterdata_insert_data`](../document.lm2#L33913):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
+document.dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:33903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33903)
+**Реализация в заголовке:** [characterdata.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-97) · [LMX adapter: document.lm2:33903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33903)
 
 Источник: [characterdata.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-97) · [LMX adapter: document.lm2:33903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33903) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -825,10 +825,10 @@ static inline dom_exception dom_characterdata_replace_data ( struct dom_characte
 **Форма вызова [`dom_characterdata_replace_data`](../document.lm2#L33945):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
+document.dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:33933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33933)
+**Реализация в заголовке:** [characterdata.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-118) · [LMX adapter: document.lm2:33933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33933)
 
 Источник: [characterdata.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-118) · [LMX adapter: document.lm2:33933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33933) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -856,10 +856,10 @@ static inline dom_exception dom_characterdata_set_data ( struct dom_characterdat
 **Форма вызова [`dom_characterdata_set_data`](../document.lm2#L33872):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-57) · [Адаптер LMX: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857)
+**Реализация в заголовке:** [characterdata.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-57) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857)
 
 Источник: [characterdata.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-57) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33857)
 
@@ -889,10 +889,10 @@ static inline dom_exception dom_characterdata_substring_data ( struct dom_charac
 **Форма вызова [`dom_characterdata_substring_data`](../document.lm2#L33962):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
+document.dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
 ```
 
-**Реализация в заголовке:** [characterdata.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33950)
+**Реализация в заголовке:** [characterdata.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-75) · [LMX adapter: document.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33950)
 
 Источник: [characterdata.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=ru#line-75) · [LMX adapter: document.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33950) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -921,10 +921,10 @@ static inline dom_exception dom_document_adopt_node ( struct dom_document * doc 
 **Форма вызова [`dom_document_adopt_node`](../document.lm2#L34385):**
 
 ```lm2
-document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
+document.dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 ```
 
-**Реализация в заголовке:** [document.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34373)
+**Реализация в заголовке:** [document.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-415) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34373)
 
 Источник: [document.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-415) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34373) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34373) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34373)
 
@@ -953,10 +953,10 @@ static inline dom_exception dom_document_create_attribute ( struct dom_document 
 **Форма вызова [`dom_document_create_attribute`](../document.lm2#L34097):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
+document.dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
 ```
 
-**Реализация в заголовке:** [document.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-230) · [Адаптер LMX: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34087)
+**Реализация в заголовке:** [document.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-230) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34087)
 
 Источник: [document.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-230) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34087) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34087) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -986,10 +986,10 @@ static inline dom_exception dom_document_create_attribute_ns ( struct dom_docume
 **Форма вызова [`dom_document_create_attribute_ns`](../document.lm2#L34046):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
+document.dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
 ```
 
-**Реализация в заголовке:** [document.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34034)
+**Реализация в заголовке:** [document.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-288) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34034)
 
 Источник: [document.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-288) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34034) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34034) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -1018,10 +1018,10 @@ static inline dom_exception dom_document_create_cdata_section ( struct dom_docum
 **Форма вызова [`dom_document_create_cdata_section`](../document.lm2#L34113):**
 
 ```lm2
-document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
 ```
 
-**Реализация в заголовке:** [document.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34102)
+**Реализация в заголовке:** [document.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-205) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34102)
 
 Источник: [document.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-205) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34102) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34102)
 
@@ -1050,10 +1050,10 @@ static inline dom_exception dom_document_create_comment ( struct dom_document * 
 **Форма вызова [`dom_document_create_comment`](../document.lm2#L34128):**
 
 ```lm2
-document\dom\libdom\dom_document_create_comment(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_comment(input_doc input_data input_result)
 ```
 
-**Реализация в заголовке:** [document.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34118)
+**Реализация в заголовке:** [document.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-194) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34118)
 
 Источник: [document.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-194) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34118) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34118)
 
@@ -1081,7 +1081,7 @@ static inline dom_exception dom_document_create_document_fragment ( struct dom_d
 **Форма вызова [`dom_document_create_document_fragment`](../document.lm2#L34301):**
 
 ```lm2
-document\dom\libdom\dom_document_create_document_fragment(input_doc input_result)
+document.dom\libdom\dom_document_create_document_fragment(input_doc input_result)
 ```
 
 <a id="worked-capi_9b60990a77d2353f"></a>
@@ -1090,13 +1090,13 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 Вызовем `dom_document_create_document_fragment` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_create_document_fragment(doc givenResult)
 matched :int (observed = expectedStatus)
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
-**Реализация в заголовке:** [document.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34292)
+**Реализация в заголовке:** [document.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-172) · [LMX adapter: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34292)
 
 Источник: [document.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-172) · [LMX adapter: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34292) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34292)
 
@@ -1125,10 +1125,10 @@ static inline dom_exception dom_document_create_element ( struct dom_document * 
 **Форма вызова [`dom_document_create_element`](../document.lm2#L34160):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
+document.dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
 ```
 
-**Реализация в заголовке:** [document.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34148)
+**Реализация в заголовке:** [document.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-161) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34148)
 
 Источник: [document.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-161) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34148) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34148) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34148) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -1158,10 +1158,10 @@ static inline dom_exception dom_document_create_element_ns ( struct dom_document
 **Форма вызова [`dom_document_create_element_ns`](../document.lm2#L34064):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
+document.dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
 ```
 
-**Реализация в заголовке:** [document.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34051)
+**Реализация в заголовке:** [document.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-275) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34051)
 
 Источник: [document.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-275) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34051) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34051) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34051)
 
@@ -1190,10 +1190,10 @@ static inline dom_exception dom_document_create_entity_reference ( struct dom_do
 **Форма вызова [`dom_document_create_entity_reference`](../document.lm2#L34176):**
 
 ```lm2
-document\dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
+document.dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
 ```
 
-**Реализация в заголовке:** [document.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34165)
+**Реализация в заголовке:** [document.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-241) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34165)
 
 Источник: [document.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-241) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34165) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34165) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -1223,10 +1223,10 @@ static inline dom_exception dom_document_create_processing_instruction ( struct 
 **Форма вызова [`dom_document_create_processing_instruction`](../document.lm2#L34029):**
 
 ```lm2
-document\dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
+document.dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
 ```
 
-**Реализация в заголовке:** [document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-216) · [Адаптер LMX: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34017)
+**Реализация в заголовке:** [document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-216) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34017)
 
 Источник: [document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-216) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34017) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34017)
 
@@ -1255,10 +1255,10 @@ static inline dom_exception dom_document_create_text_node ( struct dom_document 
 **Форма вызова [`dom_document_create_text_node`](../document.lm2#L34207):**
 
 ```lm2
-document\dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
 ```
 
-**Реализация в заголовке:** [document.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34197)
+**Реализация в заголовке:** [document.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-183) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34197)
 
 Источник: [document.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-183) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34197) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34197)
 
@@ -1286,10 +1286,10 @@ static inline dom_exception dom_document_get_doctype ( struct dom_document * doc
 **Форма вызова [`dom_document_get_doctype`](../document.lm2#L34314):**
 
 ```lm2
-document\dom\libdom\dom_document_get_doctype(input_doc input_result)
+document.dom\libdom\dom_document_get_doctype(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34306)
+**Реализация в заголовке:** [document.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-133) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34306)
 
 Источник: [document.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-133) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34306) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34306)
 
@@ -1317,10 +1317,10 @@ static inline dom_exception dom_document_get_document_element ( struct dom_docum
 **Форма вызова [`dom_document_get_document_element`](../document.lm2#L34328):**
 
 ```lm2
-document\dom\libdom\dom_document_get_document_element(input_doc input_result)
+document.dom\libdom\dom_document_get_document_element(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34319)
+**Реализация в заголовке:** [document.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-151) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34319)
 
 Источник: [document.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-151) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34319) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34319) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34319)
 
@@ -1348,10 +1348,10 @@ static inline dom_exception dom_document_get_dom_config ( struct dom_document * 
 **Форма вызова [`dom_document_get_dom_config`](../document.lm2#L34287):**
 
 ```lm2
-document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
+document.dom\libdom\dom_document_get_dom_config(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34279)
+**Реализация в заголовке:** [document.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-424) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34279)
 
 Источник: [document.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-424) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34279) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34279)
 
@@ -1380,10 +1380,10 @@ static inline dom_exception dom_document_get_element_by_id ( struct dom_document
 **Форма вызова [`dom_document_get_element_by_id`](../document.lm2#L34144):**
 
 ```lm2
-document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
+document.dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
 ```
 
-**Реализация в заголовке:** [document.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34133)
+**Реализация в заголовке:** [document.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-312) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34133)
 
 Источник: [document.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-312) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34133) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34133) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34133)
 
@@ -1412,10 +1412,10 @@ static inline dom_exception dom_document_get_elements_by_tag_name ( struct dom_d
 **Форма вызова [`dom_document_get_elements_by_tag_name`](../document.lm2#L34192):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
+document.dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
 ```
 
-**Реализация в заголовке:** [document.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-253) · [Адаптер LMX: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34181)
+**Реализация в заголовке:** [document.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-253) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34181)
 
 Источник: [document.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-253) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34181) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34181) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -1445,10 +1445,10 @@ static inline dom_exception dom_document_get_elements_by_tag_name_ns ( struct do
 **Форма вызова [`dom_document_get_elements_by_tag_name_ns`](../document.lm2#L34082):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
+document.dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
 ```
 
-**Реализация в заголовке:** [document.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34069)
+**Реализация в заголовке:** [document.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-300) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34069)
 
 Источник: [document.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-300) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34069) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34069) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -1476,10 +1476,10 @@ static inline dom_exception dom_document_get_implementation ( struct dom_documen
 **Форма вызова [`dom_document_get_implementation`](../document.lm2#L34240):**
 
 ```lm2
-document\dom\libdom\dom_document_get_implementation(input_doc input_result)
+document.dom\libdom\dom_document_get_implementation(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34232)
+**Реализация в заголовке:** [document.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-142) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34232)
 
 Источник: [document.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-142) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34232) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34232)
 
@@ -1507,10 +1507,10 @@ static inline dom_exception dom_document_get_input_encoding ( struct dom_documen
 **Форма вызова [`dom_document_get_input_encoding`](../document.lm2#L34253):**
 
 ```lm2
-document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
+document.dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-323) · [Адаптер LMX: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
+**Реализация в заголовке:** [document.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-323) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
 Источник: [document.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-323) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
@@ -1538,10 +1538,10 @@ static inline dom_exception dom_document_get_quirks_mode ( dom_document * doc , 
 **Форма вызова [`dom_document_get_quirks_mode`](../document.lm2#L26787):**
 
 ```lm2
-document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
+document.dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26779)
+**Реализация в заголовке:** [document.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-453) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26779)
 
 Источник: [document.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-453) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26779) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26779)
 
@@ -1569,10 +1569,10 @@ static inline dom_exception dom_document_get_strict_error_checking ( struct dom_
 **Форма вызова [`dom_document_get_strict_error_checking`](../document.lm2#L34220):**
 
 ```lm2
-document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
+document.dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-377) · [Адаптер LMX: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
+**Реализация в заголовке:** [document.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-377) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
 
 Источник: [document.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-377) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
 
@@ -1600,10 +1600,10 @@ static inline dom_exception dom_document_get_uri ( struct dom_document * doc , d
 **Форма вызова [`dom_document_get_uri`](../document.lm2#L34260):**
 
 ```lm2
-document\dom\libdom\dom_document_get_uri(input_doc input_result)
+document.dom\libdom\dom_document_get_uri(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
+**Реализация в заголовке:** [document.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-397) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
 Источник: [document.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-397) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
@@ -1631,10 +1631,10 @@ static inline dom_exception dom_document_get_xml_encoding ( struct dom_document 
 **Форма вызова [`dom_document_get_xml_encoding`](../document.lm2#L34267):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
+**Реализация в заголовке:** [document.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-332) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
 Источник: [document.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-332) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
@@ -1662,10 +1662,10 @@ static inline dom_exception dom_document_get_xml_standalone ( struct dom_documen
 **Форма вызова [`dom_document_get_xml_standalone`](../document.lm2#L34227):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 ```
 
-**Реализация в заголовке:** [document.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-341) · [Адаптер LMX: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
+**Реализация в заголовке:** [document.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-341) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
 
 Источник: [document.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-341) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34212)
 
@@ -1693,7 +1693,7 @@ static inline dom_exception dom_document_get_xml_version ( struct dom_document *
 **Форма вызова [`dom_document_get_xml_version`](../document.lm2#L34274):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_version(input_doc input_result)
 ```
 
 <a id="worked-capi_67077679e279ca23"></a>
@@ -1702,13 +1702,13 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Вызовем `dom_document_get_xml_version` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_get_xml_version(doc givenResult)
 matched :int (observed = expectedStatus)
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
-**Реализация в заголовке:** [document.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-359) · [Адаптер LMX: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
+**Реализация в заголовке:** [document.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-359) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
 Источник: [document.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-359) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34245)
 
@@ -1738,10 +1738,10 @@ static inline dom_exception dom_document_import_node ( struct dom_document * doc
 **Форма вызова [`dom_document_import_node`](../document.lm2#L34347):**
 
 ```lm2
-document\dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
+document.dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
 ```
 
-**Реализация в заголовке:** [document.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34333)
+**Реализация в заголовке:** [document.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-265) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34333)
 
 Источник: [document.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-265) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34333) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34333) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34333)
 
@@ -1768,7 +1768,7 @@ static inline dom_exception dom_document_normalize ( struct dom_document * doc )
 **Форма вызова [`dom_document_normalize`](../document.lm2#L35963):**
 
 ```lm2
-document\dom\libdom\dom_document_normalize(input_doc)
+document.dom\libdom\dom_document_normalize(input_doc)
 ```
 
 <a id="worked-capi_ebbf5e7047cfd6d0"></a>
@@ -1777,13 +1777,13 @@ document\dom\libdom\dom_document_normalize(input_doc)
 Вызовем `dom_document_normalize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_normalize(doc)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_normalize(doc)
 matched :int (observed = expectedStatus)
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
-**Реализация в заголовке:** [document.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35957)
+**Реализация в заголовке:** [document.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-433) · [LMX adapter: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35957)
 
 Источник: [document.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-433) · [LMX adapter: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35957) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35957)
 
@@ -1814,10 +1814,10 @@ static inline dom_exception dom_document_rename_node ( struct dom_document * doc
 **Форма вызова [`dom_document_rename_node`](../document.lm2#L34368):**
 
 ```lm2
-document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
+document.dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
 ```
 
-**Реализация в заголовке:** [document.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-440) · [Адаптер LMX: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34352)
+**Реализация в заголовке:** [document.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-440) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34352)
 
 Источник: [document.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-440) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34352) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34352) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34352)
 
@@ -1845,10 +1845,10 @@ static inline dom_exception dom_document_set_quirks_mode ( dom_document * doc , 
 **Форма вызова [`dom_document_set_quirks_mode`](../document.lm2#L26774):**
 
 ```lm2
-document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
+document.dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 ```
 
-**Реализация в заголовке:** [document.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-462) · [Адаптер LMX: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26766)
+**Реализация в заголовке:** [document.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-462) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26766)
 
 Источник: [document.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-462) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26766) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26766)
 
@@ -1876,10 +1876,10 @@ static inline dom_exception dom_document_set_strict_error_checking ( struct dom_
 **Форма вызова [`dom_document_set_strict_error_checking`](../document.lm2#L33987):**
 
 ```lm2
-document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
+document.dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
 ```
 
-**Реализация в заголовке:** [document.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-387) · [Адаптер LMX: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33979)
+**Реализация в заголовке:** [document.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-387) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33979)
 
 Источник: [document.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-387) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33979) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33979)
 
@@ -1907,10 +1907,10 @@ static inline dom_exception dom_document_set_uri ( struct dom_document * doc , d
 **Форма вызова [`dom_document_set_uri`](../document.lm2#L34000):**
 
 ```lm2
-document\dom\libdom\dom_document_set_uri(input_doc input_uri)
+document.dom\libdom\dom_document_set_uri(input_doc input_uri)
 ```
 
-**Реализация в заголовке:** [document.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33992)
+**Реализация в заголовке:** [document.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-406) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33992)
 
 Источник: [document.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-406) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33992) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33992)
 
@@ -1938,10 +1938,10 @@ static inline dom_exception dom_document_set_xml_standalone ( struct dom_documen
 **Форма вызова [`dom_document_set_xml_standalone`](../document.lm2#L33975):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
+document.dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 ```
 
-**Реализация в заголовке:** [document.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-350) · [Адаптер LMX: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33967)
+**Реализация в заголовке:** [document.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-350) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33967)
 
 Источник: [document.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-350) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33967) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-33967)
 
@@ -1969,10 +1969,10 @@ static inline dom_exception dom_document_set_xml_version ( struct dom_document *
 **Форма вызова [`dom_document_set_xml_version`](../document.lm2#L34012):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
+document.dom\libdom\dom_document_set_xml_version(input_doc input_version)
 ```
 
-**Реализация в заголовке:** [document.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34004)
+**Реализация в заголовке:** [document.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-368) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34004)
 
 Источник: [document.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=ru#line-368) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34004) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34004)
 
@@ -2000,10 +2000,10 @@ static inline dom_exception dom_document_type_get_entities ( struct dom_document
 **Форма вызова [`dom_document_type_get_entities`](../document.lm2#L34432):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-51) · [Адаптер LMX: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
+**Реализация в заголовке:** [document_type.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-51) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
 
 Источник: [document_type.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-51) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
 
@@ -2031,10 +2031,10 @@ static inline dom_exception dom_document_type_get_internal_subset ( struct dom_d
 **Форма вызова [`dom_document_type_get_internal_subset`](../document.lm2#L34398):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
+**Реализация в заголовке:** [document_type.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-93) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
 Источник: [document_type.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-93) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
@@ -2062,10 +2062,10 @@ static inline dom_exception dom_document_type_get_name ( struct dom_document_typ
 **Форма вызова [`dom_document_type_get_name`](../document.lm2#L34405):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
+**Реализация в заголовке:** [document_type.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-42) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
 Источник: [document_type.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-42) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
@@ -2093,10 +2093,10 @@ static inline dom_exception dom_document_type_get_notations ( struct dom_documen
 **Форма вызова [`dom_document_type_get_notations`](../document.lm2#L34439):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-61) · [Адаптер LMX: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
+**Реализация в заголовке:** [document_type.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-61) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
 
 Источник: [document_type.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-61) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34424)
 
@@ -2124,10 +2124,10 @@ static inline dom_exception dom_document_type_get_public_id ( struct dom_documen
 **Форма вызова [`dom_document_type_get_public_id`](../document.lm2#L34412):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
+**Реализация в заголовке:** [document_type.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-71) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
 Источник: [document_type.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-71) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
@@ -2155,10 +2155,10 @@ static inline dom_exception dom_document_type_get_system_id ( struct dom_documen
 **Форма вызова [`dom_document_type_get_system_id`](../document.lm2#L34419):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 ```
 
-**Реализация в заголовке:** [document_type.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
+**Реализация в заголовке:** [document_type.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-82) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
 Источник: [document_type.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=ru#line-82) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34390)
 
@@ -2187,10 +2187,10 @@ static inline dom_exception dom_element_get_attribute ( struct dom_element * ele
 **Форма вызова [`dom_element_get_attribute`](../document.lm2#L34634):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
+document.dom\libdom\dom_element_get_attribute(input_element input_name input_value)
 ```
 
-**Реализация в заголовке:** [element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34623)
+**Реализация в заголовке:** [element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-110) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34623)
 
 Источник: [element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-110) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34623) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34623) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2219,10 +2219,10 @@ static inline dom_exception dom_element_get_attribute_node ( struct dom_element 
 **Форма вызова [`dom_element_get_attribute_node`](../document.lm2#L34649):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
+document.dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
 ```
 
-**Реализация в заголовке:** [element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34639)
+**Реализация в заголовке:** [element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-139) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34639)
 
 Источник: [element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-139) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34639) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34639) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2252,10 +2252,10 @@ static inline dom_exception dom_element_get_attribute_node_ns ( struct dom_eleme
 **Форма вызова [`dom_element_get_attribute_node_ns`](../document.lm2#L34585):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
 ```
 
-**Реализация в заголовке:** [element.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34572)
+**Реализация в заголовке:** [element.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-224) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34572)
 
 Источник: [element.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-224) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34572) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34572) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2285,10 +2285,10 @@ static inline dom_exception dom_element_get_attribute_ns ( struct dom_element * 
 **Форма вызова [`dom_element_get_attribute_ns`](../document.lm2#L34567):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
+document.dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
 ```
 
-**Реализация в заголовке:** [element.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34553)
+**Реализация в заголовке:** [element.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-186) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34553)
 
 Источник: [element.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-186) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34553) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34553) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2317,10 +2317,10 @@ static inline dom_exception dom_element_get_classes ( struct dom_element * eleme
 **Форма вызова [`dom_element_get_classes`](../document.lm2#L34707):**
 
 ```lm2
-document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
+document.dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
 ```
 
-**Реализация в заголовке:** [element.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34697)
+**Реализация в заголовке:** [element.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-327) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34697)
 
 Источник: [element.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-327) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34697) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34697)
 
@@ -2349,10 +2349,10 @@ static inline dom_exception dom_element_get_elements_by_tag_name ( struct dom_el
 **Форма вызова [`dom_element_get_elements_by_tag_name`](../document.lm2#L34664):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
+document.dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
 ```
 
-**Реализация в заголовке:** [element.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34654)
+**Реализация в заголовке:** [element.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-174) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34654)
 
 Источник: [element.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-174) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34654) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34654) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2382,10 +2382,10 @@ static inline dom_exception dom_element_get_elements_by_tag_name_ns ( struct dom
 **Форма вызова [`dom_element_get_elements_by_tag_name_ns`](../document.lm2#L34603):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
 ```
 
-**Реализация в заголовке:** [element.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34590)
+**Реализация в заголовке:** [element.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-249) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34590)
 
 Источник: [element.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-249) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34590) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34590) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2413,10 +2413,10 @@ static inline dom_exception dom_element_get_schema_type_info ( struct dom_elemen
 **Форма вызова [`dom_element_get_schema_type_info`](../document.lm2#L34720):**
 
 ```lm2
-document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
+document.dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 ```
 
-**Реализация в заголовке:** [element.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34712)
+**Реализация в заголовке:** [element.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-282) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34712)
 
 Источник: [element.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-282) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34712) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34712)
 
@@ -2444,10 +2444,10 @@ static inline dom_exception dom_element_get_tag_name ( struct dom_element * elem
 **Форма вызова [`dom_element_get_tag_name`](../document.lm2#L34692):**
 
 ```lm2
-document\dom\libdom\dom_element_get_tag_name(input_element input_name)
+document.dom\libdom\dom_element_get_tag_name(input_element input_name)
 ```
 
-**Реализация в заголовке:** [element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34684)
+**Реализация в заголовке:** [element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-101) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34684)
 
 Источник: [element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-101) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34684) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34684)
 
@@ -2476,10 +2476,10 @@ static inline dom_exception dom_element_has_attribute ( struct dom_element * ele
 **Форма вызова [`dom_element_has_attribute`](../document.lm2#L34618):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
+document.dom\libdom\dom_element_has_attribute(input_element input_name input_result)
 ```
 
-**Реализация в заголовке:** [element.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34608)
+**Реализация в заголовке:** [element.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-261) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34608)
 
 Источник: [element.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-261) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34608) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34608) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2509,10 +2509,10 @@ static inline dom_exception dom_element_has_attribute_ns ( struct dom_element * 
 **Форма вызова [`dom_element_has_attribute_ns`](../document.lm2#L34548):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
 ```
 
-**Реализация в заголовке:** [element.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34535)
+**Реализация в заголовке:** [element.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-271) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34535)
 
 Источник: [element.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-271) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34535) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34535) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2541,10 +2541,10 @@ static inline dom_exception dom_element_has_class ( struct dom_element * element
 **Форма вызова [`dom_element_has_class`](../document.lm2#L34679):**
 
 ```lm2
-document\dom\libdom\dom_element_has_class(input_element input_name input_match)
+document.dom\libdom\dom_element_has_class(input_element input_name input_match)
 ```
 
-**Реализация в заголовке:** [element.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-338) · [Адаптер LMX: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34669)
+**Реализация в заголовке:** [element.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-338) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34669)
 
 Источник: [element.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-338) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34669) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34669)
 
@@ -2575,7 +2575,7 @@ dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_stri
 **Форма вызова [`dom_element_named_ancestor_node`](../document.lm2#L26805):**
 
 ```lm2
-document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
+document.dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
 ```
 
 <details>
@@ -2618,7 +2618,7 @@ dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string
 **Форма вызова [`dom_element_named_parent_node`](../document.lm2#L26820):**
 
 ```lm2
-document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
+document.dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
 ```
 
 <details>
@@ -2658,7 +2658,7 @@ dom_exception dom_element_parent_node ( dom_element * element , dom_element * * 
 **Форма вызова [`dom_element_parent_node`](../document.lm2#L26834):**
 
 ```lm2
-document\dom\libdom\dom_element_parent_node(input_element input_parent)
+document.dom\libdom\dom_element_parent_node(input_element input_parent)
 ```
 
 <details>
@@ -2696,10 +2696,10 @@ static inline dom_exception dom_element_remove_attribute ( struct dom_element * 
 **Форма вызова [`dom_element_remove_attribute`](../document.lm2#L34452):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute(input_element input_name)
+document.dom\libdom\dom_element_remove_attribute(input_element input_name)
 ```
 
-**Реализация в заголовке:** [element.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34444)
+**Реализация в заголовке:** [element.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-130) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34444)
 
 Источник: [element.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-130) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34444) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34444) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2728,10 +2728,10 @@ static inline dom_exception dom_element_remove_attribute_node ( struct dom_eleme
 **Форма вызова [`dom_element_remove_attribute_node`](../document.lm2#L34752):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
+document.dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
 ```
 
-**Реализация в заголовке:** [element.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
+**Реализация в заголовке:** [element.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-161) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
 Источник: [element.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-161) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
@@ -2760,10 +2760,10 @@ static inline dom_exception dom_element_remove_attribute_ns ( struct dom_element
 **Форма вызова [`dom_element_remove_attribute_ns`](../document.lm2#L34496):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
+document.dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
 ```
 
-**Реализация в заголовке:** [element.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34485)
+**Реализация в заголовке:** [element.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-211) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34485)
 
 Источник: [element.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-211) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34485) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34485) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2792,10 +2792,10 @@ static inline dom_exception dom_element_set_attribute ( struct dom_element * ele
 **Форма вызова [`dom_element_set_attribute`](../document.lm2#L34481):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
+document.dom\libdom\dom_element_set_attribute(input_element input_name input_value)
 ```
 
-**Реализация в заголовке:** [element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-120) · [Адаптер LMX: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34472)
+**Реализация в заголовке:** [element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-120) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34472)
 
 Источник: [element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-120) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34472) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34472) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2824,10 +2824,10 @@ static inline dom_exception dom_element_set_attribute_node ( struct dom_element 
 **Форма вызова [`dom_element_set_attribute_node`](../document.lm2#L34762):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
+document.dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
 ```
 
-**Реализация в заголовке:** [element.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
+**Реализация в заголовке:** [element.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-150) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
 Источник: [element.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-150) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
@@ -2856,10 +2856,10 @@ static inline dom_exception dom_element_set_attribute_node_ns ( struct dom_eleme
 **Форма вызова [`dom_element_set_attribute_node_ns`](../document.lm2#L34772):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
+document.dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
 ```
 
-**Реализация в заголовке:** [element.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
+**Реализация в заголовке:** [element.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-237) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
 Источник: [element.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-237) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34741)
 
@@ -2889,10 +2889,10 @@ static inline dom_exception dom_element_set_attribute_ns ( struct dom_element * 
 **Форма вызова [`dom_element_set_attribute_ns`](../document.lm2#L34530):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
+document.dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
 ```
 
-**Реализация в заголовке:** [element.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34519)
+**Реализация в заголовке:** [element.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-198) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34519)
 
 Источник: [element.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-198) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34519) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34519) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2921,10 +2921,10 @@ static inline dom_exception dom_element_set_id_attribute ( struct dom_element * 
 **Форма вызова [`dom_element_set_id_attribute`](../document.lm2#L34467):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
+document.dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
 ```
 
-**Реализация в заголовке:** [element.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34457)
+**Реализация в заголовке:** [element.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-292) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34457)
 
 Источник: [element.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-292) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34457) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34457) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -2953,10 +2953,10 @@ static inline dom_exception dom_element_set_id_attribute_node ( struct dom_eleme
 **Форма вызова [`dom_element_set_id_attribute_node`](../document.lm2#L34736):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
+document.dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
 ```
 
-**Реализация в заголовке:** [element.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34725)
+**Реализация в заголовке:** [element.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-315) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34725)
 
 Источник: [element.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-315) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34725) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34725)
 
@@ -2986,10 +2986,10 @@ static inline dom_exception dom_element_set_id_attribute_ns ( struct dom_element
 **Форма вызова [`dom_element_set_id_attribute_ns`](../document.lm2#L34514):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
+document.dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
 ```
 
-**Реализация в заголовке:** [element.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34501)
+**Реализация в заголовке:** [element.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-303) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34501)
 
 Источник: [element.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=ru#line-303) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34501) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=ru#line-27) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34501) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -3020,7 +3020,7 @@ dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom
 **Форма вызова [`dom_event_listener_create`](../document.lm2#L26623):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
+document.dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
 ```
 
 **Реализация C:** [event_listener.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-22)
@@ -3050,7 +3050,7 @@ void dom_event_listener_ref ( dom_event_listener * listener )
 **Форма вызова [`dom_event_listener_ref`](../document.lm2#L35657):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_ref(input_listener)
+document.dom\libdom\dom_event_listener_ref(input_listener)
 ```
 
 <a id="worked-capi_c9fc7253b6267b89"></a>
@@ -3060,7 +3060,7 @@ document\dom\libdom\dom_event_listener_ref(input_listener)
 
 ```lm2
 if: hasItem
-    document\dom\libdom\dom_event_listener_ref(listener)
+    document.dom\libdom\dom_event_listener_ref(listener)
     calls += 1
 ```
 
@@ -3093,7 +3093,7 @@ void dom_event_listener_unref ( dom_event_listener * listener )
 **Форма вызова [`dom_event_listener_unref`](../document.lm2#L35663):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_unref(input_listener)
+document.dom\libdom\dom_event_listener_unref(input_listener)
 ```
 
 **Реализация C:** [event_listener.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=ru#line-53)
@@ -3126,10 +3126,10 @@ static inline dom_exception dom_event_target_add_event_listener ( dom_event_targ
 **Форма вызова [`dom_event_target_add_event_listener`](../document.lm2#L26881):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
 ```
 
-**Реализация в заголовке:** [event_target.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
+**Реализация в заголовке:** [event_target.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
 
 Источник: [event_target.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-48) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -3160,10 +3160,10 @@ static inline dom_exception dom_event_target_add_event_listener_ns ( dom_event_t
 **Форма вызова [`dom_event_target_add_event_listener_ns`](../document.lm2#L26853):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
-**Реализация в заголовке:** [event_target.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
+**Реализация в заголовке:** [event_target.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
 
 Источник: [event_target.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-82) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -3192,10 +3192,10 @@ static inline dom_exception dom_event_target_dispatch_event ( dom_event_target *
 **Форма вызова [`dom_event_target_dispatch_event`](../document.lm2#L26904):**
 
 ```lm2
-document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
+document.dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
 ```
 
-**Реализация в заголовке:** [event_target.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:26895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26895)
+**Реализация в заголовке:** [event_target.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26895)
 
 Источник: [event_target.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-72) · [LMX adapter: document.lm2:26895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26895)
 
@@ -3225,10 +3225,10 @@ static inline dom_exception dom_event_target_remove_event_listener ( dom_event_t
 **Форма вызова [`dom_event_target_remove_event_listener`](../document.lm2#L26890):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
 ```
 
-**Реализация в заголовке:** [event_target.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
+**Реализация в заголовке:** [event_target.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869)
 
 Источник: [event_target.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-60) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26869) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -3259,10 +3259,10 @@ static inline dom_exception dom_event_target_remove_event_listener_ns ( dom_even
 **Форма вызова [`dom_event_target_remove_event_listener_ns`](../document.lm2#L26864):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
-**Реализация в заголовке:** [event_target.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
+**Реализация в заголовке:** [event_target.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839)
 
 Источник: [event_target.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=ru#line-96) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26839) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -3291,7 +3291,7 @@ dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
 **Форма вызова [`dom_html_anchor_element_blur`](../document.lm2#L35675):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_blur(input_ele)
+document.dom\libdom\dom_html_anchor_element_blur(input_ele)
 ```
 
 <a id="worked-capi_899d4ab586609ca0"></a>
@@ -3300,7 +3300,7 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 Вызовем `dom_html_anchor_element_blur` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_anchor_element_blur(ele)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_anchor_element_blur(ele)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3335,7 +3335,7 @@ dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
 **Форма вызова [`dom_html_anchor_element_focus`](../document.lm2#L35682):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_focus(input_ele)
+document.dom\libdom\dom_html_anchor_element_focus(input_ele)
 ```
 
 **Реализация C:** [html_anchor_element.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-241)
@@ -3366,7 +3366,7 @@ dom_exception dom_html_anchor_element_get_access_key ( dom_html_anchor_element *
 **Форма вызова [`dom_html_anchor_element_get_access_key`](../document.lm2#L27050):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
+document.dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-188) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3397,7 +3397,7 @@ dom_exception dom_html_anchor_element_get_charset ( dom_html_anchor_element * an
 **Форма вызова [`dom_html_anchor_element_get_charset`](../document.lm2#L27061):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
+document.dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-189) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3428,7 +3428,7 @@ dom_exception dom_html_anchor_element_get_coords ( dom_html_anchor_element * anc
 **Форма вызова [`dom_html_anchor_element_get_coords`](../document.lm2#L27072):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
+document.dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-190) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3459,7 +3459,7 @@ dom_exception dom_html_anchor_element_get_href ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_get_href`](../document.lm2#L27083):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
+document.dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-191) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3490,7 +3490,7 @@ dom_exception dom_html_anchor_element_get_hreflang ( dom_html_anchor_element * a
 **Форма вызова [`dom_html_anchor_element_get_hreflang`](../document.lm2#L27094):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
+document.dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-192) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3521,7 +3521,7 @@ dom_exception dom_html_anchor_element_get_name ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_get_name`](../document.lm2#L27105):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
+document.dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-193) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3552,7 +3552,7 @@ dom_exception dom_html_anchor_element_get_rel ( dom_html_anchor_element * anchor
 **Форма вызова [`dom_html_anchor_element_get_rel`](../document.lm2#L27116):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
+document.dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-194) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3583,7 +3583,7 @@ dom_exception dom_html_anchor_element_get_rev ( dom_html_anchor_element * anchor
 **Форма вызова [`dom_html_anchor_element_get_rev`](../document.lm2#L27127):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
+document.dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-195) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3614,7 +3614,7 @@ dom_exception dom_html_anchor_element_get_shape ( dom_html_anchor_element * anch
 **Форма вызова [`dom_html_anchor_element_get_shape`](../document.lm2#L27138):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
+document.dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-196) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3645,7 +3645,7 @@ dom_exception dom_html_anchor_element_get_tab_index ( dom_html_anchor_element * 
 **Форма вызова [`dom_html_anchor_element_get_tab_index`](../document.lm2#L27038):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
+document.dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
 ```
 
 **Реализация C:** [html_anchor_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-200)
@@ -3676,7 +3676,7 @@ dom_exception dom_html_anchor_element_get_target ( dom_html_anchor_element * anc
 **Форма вызова [`dom_html_anchor_element_get_target`](../document.lm2#L27149):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
+document.dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-197) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3707,7 +3707,7 @@ dom_exception dom_html_anchor_element_get_type ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_get_type`](../document.lm2#L27160):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
+document.dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-198) · [тело макроса: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-151)
@@ -3738,7 +3738,7 @@ dom_exception dom_html_anchor_element_set_access_key ( dom_html_anchor_element *
 **Форма вызова [`dom_html_anchor_element_set_access_key`](../document.lm2#L26916):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
+document.dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-188) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3769,7 +3769,7 @@ dom_exception dom_html_anchor_element_set_charset ( dom_html_anchor_element * an
 **Форма вызова [`dom_html_anchor_element_set_charset`](../document.lm2#L26927):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
+document.dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-189) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3800,7 +3800,7 @@ dom_exception dom_html_anchor_element_set_coords ( dom_html_anchor_element * anc
 **Форма вызова [`dom_html_anchor_element_set_coords`](../document.lm2#L26938):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
+document.dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-190) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3831,7 +3831,7 @@ dom_exception dom_html_anchor_element_set_href ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_set_href`](../document.lm2#L26949):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
+document.dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-191) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3862,7 +3862,7 @@ dom_exception dom_html_anchor_element_set_hreflang ( dom_html_anchor_element * a
 **Форма вызова [`dom_html_anchor_element_set_hreflang`](../document.lm2#L26960):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
+document.dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-192) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3893,7 +3893,7 @@ dom_exception dom_html_anchor_element_set_name ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_set_name`](../document.lm2#L26971):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
+document.dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-193) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3924,7 +3924,7 @@ dom_exception dom_html_anchor_element_set_rel ( dom_html_anchor_element * anchor
 **Форма вызова [`dom_html_anchor_element_set_rel`](../document.lm2#L26982):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
+document.dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-194) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3955,7 +3955,7 @@ dom_exception dom_html_anchor_element_set_rev ( dom_html_anchor_element * anchor
 **Форма вызова [`dom_html_anchor_element_set_rev`](../document.lm2#L26993):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
+document.dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-195) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -3986,7 +3986,7 @@ dom_exception dom_html_anchor_element_set_shape ( dom_html_anchor_element * anch
 **Форма вызова [`dom_html_anchor_element_set_shape`](../document.lm2#L27004):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
+document.dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-196) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -4017,7 +4017,7 @@ dom_exception dom_html_anchor_element_set_tab_index ( dom_html_anchor_element * 
 **Форма вызова [`dom_html_anchor_element_set_tab_index`](../document.lm2#L27172):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
+document.dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
 ```
 
 **Реализация C:** [html_anchor_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-207)
@@ -4048,7 +4048,7 @@ dom_exception dom_html_anchor_element_set_target ( dom_html_anchor_element * anc
 **Форма вызова [`dom_html_anchor_element_set_target`](../document.lm2#L27015):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
+document.dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-197) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -4079,7 +4079,7 @@ dom_exception dom_html_anchor_element_set_type ( dom_html_anchor_element * ancho
 **Форма вызова [`dom_html_anchor_element_set_type`](../document.lm2#L27026):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
+document.dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 ```
 
 **Реализация через макрос:** [html_anchor_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-198) · [тело макроса: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=ru#line-168)
@@ -4110,7 +4110,7 @@ dom_exception dom_html_applet_element_get_align ( dom_html_applet_element * appl
 **Форма вызова [`dom_html_applet_element_get_align`](../document.lm2#L27307):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
+document.dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-188) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4141,7 +4141,7 @@ dom_exception dom_html_applet_element_get_alt ( dom_html_applet_element * applet
 **Форма вызова [`dom_html_applet_element_get_alt`](../document.lm2#L27318):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
+document.dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-189) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4172,7 +4172,7 @@ dom_exception dom_html_applet_element_get_archive ( dom_html_applet_element * ap
 **Форма вызова [`dom_html_applet_element_get_archive`](../document.lm2#L27329):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
+document.dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-190) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4203,7 +4203,7 @@ dom_exception dom_html_applet_element_get_code ( dom_html_applet_element * apple
 **Форма вызова [`dom_html_applet_element_get_code`](../document.lm2#L27351):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
+document.dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-191) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4234,7 +4234,7 @@ dom_exception dom_html_applet_element_get_code_base ( dom_html_applet_element * 
 **Форма вызова [`dom_html_applet_element_get_code_base`](../document.lm2#L27340):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
+document.dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-192) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4265,7 +4265,7 @@ dom_exception dom_html_applet_element_get_height ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_get_height`](../document.lm2#L27362):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
+document.dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-193) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4296,7 +4296,7 @@ dom_exception dom_html_applet_element_get_hspace ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_get_hspace`](../document.lm2#L27284):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
+document.dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
 ```
 
 **Реализация C:** [html_applet_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-198)
@@ -4327,7 +4327,7 @@ dom_exception dom_html_applet_element_get_name ( dom_html_applet_element * apple
 **Форма вызова [`dom_html_applet_element_get_name`](../document.lm2#L27373):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
+document.dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-194) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4358,7 +4358,7 @@ dom_exception dom_html_applet_element_get_object ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_get_object`](../document.lm2#L27384):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
+document.dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-195) · [тело макроса: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-151)
@@ -4389,7 +4389,7 @@ dom_exception dom_html_applet_element_get_vspace ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_get_vspace`](../document.lm2#L27295):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
+document.dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
 ```
 
 **Реализация C:** [html_applet_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-212)
@@ -4420,7 +4420,7 @@ dom_exception dom_html_applet_element_get_width ( dom_html_applet_element * appl
 **Форма вызова [`dom_html_applet_element_get_width`](../document.lm2#L27395):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
+document.dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 ```
 
 <a id="worked-capi_e1ad37c830d5739a"></a>
@@ -4429,7 +4429,7 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 Вызовем `dom_html_applet_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_applet_element_get_width(applet width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_applet_element_get_width(applet width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4463,7 +4463,7 @@ dom_exception dom_html_applet_element_set_align ( dom_html_applet_element * appl
 **Форма вызова [`dom_html_applet_element_set_align`](../document.lm2#L27184):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
+document.dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-188) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4494,7 +4494,7 @@ dom_exception dom_html_applet_element_set_alt ( dom_html_applet_element * applet
 **Форма вызова [`dom_html_applet_element_set_alt`](../document.lm2#L27195):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
+document.dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-189) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4525,7 +4525,7 @@ dom_exception dom_html_applet_element_set_archive ( dom_html_applet_element * ap
 **Форма вызова [`dom_html_applet_element_set_archive`](../document.lm2#L27206):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
+document.dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-190) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4556,7 +4556,7 @@ dom_exception dom_html_applet_element_set_code ( dom_html_applet_element * apple
 **Форма вызова [`dom_html_applet_element_set_code`](../document.lm2#L27228):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
+document.dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-191) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4587,7 +4587,7 @@ dom_exception dom_html_applet_element_set_code_base ( dom_html_applet_element * 
 **Форма вызова [`dom_html_applet_element_set_code_base`](../document.lm2#L27217):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
+document.dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-192) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4618,7 +4618,7 @@ dom_exception dom_html_applet_element_set_height ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_set_height`](../document.lm2#L27239):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
+document.dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-193) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4649,7 +4649,7 @@ dom_exception dom_html_applet_element_set_hspace ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_set_hspace`](../document.lm2#L27407):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
+document.dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
 ```
 
 **Реализация C:** [html_applet_element.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-205)
@@ -4680,7 +4680,7 @@ dom_exception dom_html_applet_element_set_name ( dom_html_applet_element * apple
 **Форма вызова [`dom_html_applet_element_set_name`](../document.lm2#L27250):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
+document.dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-194) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4711,7 +4711,7 @@ dom_exception dom_html_applet_element_set_object ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_set_object`](../document.lm2#L27261):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
+document.dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-195) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4742,7 +4742,7 @@ dom_exception dom_html_applet_element_set_vspace ( dom_html_applet_element * app
 **Форма вызова [`dom_html_applet_element_set_vspace`](../document.lm2#L27418):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
+document.dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
 ```
 
 **Реализация C:** [html_applet_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-219)
@@ -4773,7 +4773,7 @@ dom_exception dom_html_applet_element_set_width ( dom_html_applet_element * appl
 **Форма вызова [`dom_html_applet_element_set_width`](../document.lm2#L27272):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
+document.dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 ```
 
 **Реализация через макрос:** [html_applet_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-196) · [тело макроса: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=ru#line-168)
@@ -4804,7 +4804,7 @@ dom_exception dom_html_area_element_get_access_key ( dom_html_area_element * are
 **Форма вызова [`dom_html_area_element_get_access_key`](../document.lm2#L27539):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
+document.dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
 ```
 
 **Реализация через макрос:** [html_area_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-243) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -4835,7 +4835,7 @@ dom_exception dom_html_area_element_get_alt ( dom_html_area_element * area , dom
 **Форма вызова [`dom_html_area_element_get_alt`](../document.lm2#L27550):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
+document.dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 ```
 
 **Реализация через макрос:** [html_area_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-244) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -4866,7 +4866,7 @@ dom_exception dom_html_area_element_get_coords ( dom_html_area_element * area , 
 **Форма вызова [`dom_html_area_element_get_coords`](../document.lm2#L27561):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
+document.dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 ```
 
 **Реализация через макрос:** [html_area_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-245) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -4897,7 +4897,7 @@ dom_exception dom_html_area_element_get_href ( dom_html_area_element * area , do
 **Форма вызова [`dom_html_area_element_get_href`](../document.lm2#L27572):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
+document.dom\libdom\dom_html_area_element_get_href(input_area input_href)
 ```
 
 **Реализация через макрос:** [html_area_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-246) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -4930,7 +4930,7 @@ dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , 
 **Форма вызова [`dom_html_area_element_get_no_href`](../document.lm2#L27527):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
+document.dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 ```
 
 **Реализация C:** [html_area_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-94)
@@ -4961,7 +4961,7 @@ dom_exception dom_html_area_element_get_shape ( dom_html_area_element * area , d
 **Форма вызова [`dom_html_area_element_get_shape`](../document.lm2#L27583):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
+document.dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 ```
 
 **Реализация через макрос:** [html_area_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-247) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -4994,7 +4994,7 @@ dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area
 **Форма вызова [`dom_html_area_element_get_tab_index`](../document.lm2#L27513):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
+document.dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
 ```
 
 **Реализация C:** [html_area_element.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-122)
@@ -5025,7 +5025,7 @@ dom_exception dom_html_area_element_get_target ( dom_html_area_element * area , 
 **Форма вызова [`dom_html_area_element_get_target`](../document.lm2#L27594):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
+document.dom\libdom\dom_html_area_element_get_target(input_area input_target)
 ```
 
 **Реализация через макрос:** [html_area_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-248) · [тело макроса: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-206)
@@ -5056,7 +5056,7 @@ dom_exception dom_html_area_element_set_access_key ( dom_html_area_element * are
 **Форма вызова [`dom_html_area_element_set_access_key`](../document.lm2#L27444):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
+document.dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
 ```
 
 **Реализация через макрос:** [html_area_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-243) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5087,7 +5087,7 @@ dom_exception dom_html_area_element_set_alt ( dom_html_area_element * area , dom
 **Форма вызова [`dom_html_area_element_set_alt`](../document.lm2#L27455):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
+document.dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 ```
 
 **Реализация через макрос:** [html_area_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-244) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5118,7 +5118,7 @@ dom_exception dom_html_area_element_set_coords ( dom_html_area_element * area , 
 **Форма вызова [`dom_html_area_element_set_coords`](../document.lm2#L27466):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
+document.dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 ```
 
 **Реализация через макрос:** [html_area_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-245) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5149,7 +5149,7 @@ dom_exception dom_html_area_element_set_href ( dom_html_area_element * area , do
 **Форма вызова [`dom_html_area_element_set_href`](../document.lm2#L27477):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
+document.dom\libdom\dom_html_area_element_set_href(input_area input_href)
 ```
 
 **Реализация через макрос:** [html_area_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-246) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5182,7 +5182,7 @@ dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , 
 **Форма вызова [`dom_html_area_element_set_no_href`](../document.lm2#L27432):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
+document.dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 ```
 
 **Реализация C:** [html_area_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-108)
@@ -5213,7 +5213,7 @@ dom_exception dom_html_area_element_set_shape ( dom_html_area_element * area , d
 **Форма вызова [`dom_html_area_element_set_shape`](../document.lm2#L27488):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
+document.dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 ```
 
 **Реализация через макрос:** [html_area_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-247) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5246,7 +5246,7 @@ dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area
 **Форма вызова [`dom_html_area_element_set_tab_index`](../document.lm2#L27608):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
+document.dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
 ```
 
 **Реализация C:** [html_area_element.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-136)
@@ -5277,7 +5277,7 @@ dom_exception dom_html_area_element_set_target ( dom_html_area_element * area , 
 **Форма вызова [`dom_html_area_element_set_target`](../document.lm2#L27499):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
+document.dom\libdom\dom_html_area_element_set_target(input_area input_target)
 ```
 
 **Реализация через макрос:** [html_area_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-248) · [тело макроса: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=ru#line-223)
@@ -5308,7 +5308,7 @@ dom_exception dom_html_base_element_get_href ( dom_html_base_element * element ,
 **Форма вызова [`dom_html_base_element_get_href`](../document.lm2#L27643):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
+document.dom\libdom\dom_html_base_element_get_href(input_element input_href)
 ```
 
 **Реализация через макрос:** [html_base_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-183) · [тело макроса: html_base_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-146)
@@ -5339,7 +5339,7 @@ dom_exception dom_html_base_element_get_target ( dom_html_base_element * element
 **Форма вызова [`dom_html_base_element_get_target`](../document.lm2#L27654):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
+document.dom\libdom\dom_html_base_element_get_target(input_element input_target)
 ```
 
 **Реализация через макрос:** [html_base_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-184) · [тело макроса: html_base_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-146)
@@ -5370,7 +5370,7 @@ dom_exception dom_html_base_element_set_href ( dom_html_base_element * element ,
 **Форма вызова [`dom_html_base_element_set_href`](../document.lm2#L27620):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
+document.dom\libdom\dom_html_base_element_set_href(input_element input_href)
 ```
 
 **Реализация через макрос:** [html_base_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-183) · [тело макроса: html_base_element.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-163)
@@ -5401,7 +5401,7 @@ dom_exception dom_html_base_element_set_target ( dom_html_base_element * element
 **Форма вызова [`dom_html_base_element_set_target`](../document.lm2#L27631):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
+document.dom\libdom\dom_html_base_element_set_target(input_element input_target)
 ```
 
 **Реализация через макрос:** [html_base_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-184) · [тело макроса: html_base_element.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=ru#line-163)
@@ -5432,7 +5432,7 @@ dom_exception dom_html_base_font_element_get_color ( dom_html_base_font_element 
 **Форма вызова [`dom_html_base_font_element_get_color`](../document.lm2#L27705):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
+document.dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
 ```
 
 **Реализация через макрос:** [html_basefont_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-210) · [тело макроса: html_basefont_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-174)
@@ -5463,7 +5463,7 @@ dom_exception dom_html_base_font_element_get_face ( dom_html_base_font_element *
 **Форма вызова [`dom_html_base_font_element_get_face`](../document.lm2#L27717):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
+document.dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
 ```
 
 **Реализация через макрос:** [html_basefont_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-211) · [тело макроса: html_basefont_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-174)
@@ -5496,7 +5496,7 @@ dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element *
 **Форма вызова [`dom_html_base_font_element_get_size`](../document.lm2#L27692):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
+document.dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
 ```
 
 **Реализация C:** [html_basefont_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-92)
@@ -5527,7 +5527,7 @@ dom_exception dom_html_base_font_element_set_color ( dom_html_base_font_element 
 **Форма вызова [`dom_html_base_font_element_set_color`](../document.lm2#L27667):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
+document.dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
 ```
 
 **Реализация через макрос:** [html_basefont_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-210) · [тело макроса: html_basefont_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-191)
@@ -5558,7 +5558,7 @@ dom_exception dom_html_base_font_element_set_face ( dom_html_base_font_element *
 **Форма вызова [`dom_html_base_font_element_set_face`](../document.lm2#L27679):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
+document.dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
 ```
 
 **Реализация через макрос:** [html_basefont_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-211) · [тело макроса: html_basefont_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=ru#line-191)
@@ -5591,7 +5591,7 @@ dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element *
 **Форма вызова [`dom_html_base_font_element_set_size`](../document.lm2#L27730):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
+document.dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
 ```
 
 <a id="worked-capi_4f78f3014bcacf6b"></a>
@@ -5600,7 +5600,7 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 Вызовем `dom_html_base_font_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_base_font_element_set_size(element size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_base_font_element_set_size(element size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -5634,7 +5634,7 @@ dom_exception dom_html_body_element_get_a_link ( dom_html_body_element * ele , d
 **Форма вызова [`dom_html_body_element_get_a_link`](../document.lm2#L27809):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
+document.dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-185) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5665,7 +5665,7 @@ dom_exception dom_html_body_element_get_background ( dom_html_body_element * ele
 **Форма вызова [`dom_html_body_element_get_background`](../document.lm2#L27820):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_background(input_ele input_background)
+document.dom\libdom\dom_html_body_element_get_background(input_ele input_background)
 ```
 
 **Реализация через макрос:** [html_body_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-186) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5696,7 +5696,7 @@ dom_exception dom_html_body_element_get_bg_color ( dom_html_body_element * ele ,
 **Форма вызова [`dom_html_body_element_get_bg_color`](../document.lm2#L27831):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
+document.dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 ```
 
 **Реализация через макрос:** [html_body_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-187) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5727,7 +5727,7 @@ dom_exception dom_html_body_element_get_link ( dom_html_body_element * ele , dom
 **Форма вызова [`dom_html_body_element_get_link`](../document.lm2#L27842):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
+document.dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-188) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5758,7 +5758,7 @@ dom_exception dom_html_body_element_get_text ( dom_html_body_element * ele , dom
 **Форма вызова [`dom_html_body_element_get_text`](../document.lm2#L27853):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
+document.dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 ```
 
 **Реализация через макрос:** [html_body_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-189) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5789,7 +5789,7 @@ dom_exception dom_html_body_element_get_v_link ( dom_html_body_element * ele , d
 **Форма вызова [`dom_html_body_element_get_v_link`](../document.lm2#L27864):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
+document.dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-190) · [тело макроса: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-148)
@@ -5820,7 +5820,7 @@ dom_exception dom_html_body_element_set_a_link ( dom_html_body_element * ele , d
 **Форма вызова [`dom_html_body_element_set_a_link`](../document.lm2#L27742):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
+document.dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-185) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -5851,7 +5851,7 @@ dom_exception dom_html_body_element_set_background ( dom_html_body_element * ele
 **Форма вызова [`dom_html_body_element_set_background`](../document.lm2#L27753):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_background(input_ele input_background)
+document.dom\libdom\dom_html_body_element_set_background(input_ele input_background)
 ```
 
 **Реализация через макрос:** [html_body_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-186) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -5882,7 +5882,7 @@ dom_exception dom_html_body_element_set_bg_color ( dom_html_body_element * ele ,
 **Форма вызова [`dom_html_body_element_set_bg_color`](../document.lm2#L27764):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
+document.dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 ```
 
 **Реализация через макрос:** [html_body_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-187) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -5913,7 +5913,7 @@ dom_exception dom_html_body_element_set_link ( dom_html_body_element * ele , dom
 **Форма вызова [`dom_html_body_element_set_link`](../document.lm2#L27775):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
+document.dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-188) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -5944,7 +5944,7 @@ dom_exception dom_html_body_element_set_text ( dom_html_body_element * ele , dom
 **Форма вызова [`dom_html_body_element_set_text`](../document.lm2#L27786):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
+document.dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 ```
 
 **Реализация через макрос:** [html_body_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-189) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -5975,7 +5975,7 @@ dom_exception dom_html_body_element_set_v_link ( dom_html_body_element * ele , d
 **Форма вызова [`dom_html_body_element_set_v_link`](../document.lm2#L27797):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
+document.dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 ```
 
 **Реализация через макрос:** [html_body_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-190) · [тело макроса: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=ru#line-165)
@@ -6006,7 +6006,7 @@ dom_exception dom_html_br_element_get_clear ( dom_html_br_element * ele , dom_st
 **Форма вызова [`dom_html_br_element_get_clear`](../document.lm2#L27888):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
+document.dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 ```
 
 **Реализация через макрос:** [html_br_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=ru#line-188) · [тело макроса: html_br_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=ru#line-151)
@@ -6037,7 +6037,7 @@ dom_exception dom_html_br_element_set_clear ( dom_html_br_element * ele , dom_st
 **Форма вызова [`dom_html_br_element_set_clear`](../document.lm2#L27876):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
+document.dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 ```
 
 **Реализация через макрос:** [html_br_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=ru#line-188) · [тело макроса: html_br_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=ru#line-168)
@@ -6068,7 +6068,7 @@ dom_exception dom_html_button_element_get_access_key ( dom_html_button_element *
 **Форма вызова [`dom_html_button_element_get_access_key`](../document.lm2#L27986):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
+document.dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
 ```
 
 **Реализация через макрос:** [html_button_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-224) · [тело макроса: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-187)
@@ -6101,7 +6101,7 @@ dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * b
 **Форма вызова [`dom_html_button_element_get_disabled`](../document.lm2#L27962):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
+document.dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
 ```
 
 **Реализация C:** [html_button_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-99)
@@ -6132,7 +6132,7 @@ dom_exception dom_html_button_element_get_form ( dom_html_button_element * butto
 **Форма вызова [`dom_html_button_element_get_form`](../document.lm2#L27974):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
+document.dom\libdom\dom_html_button_element_get_form(input_button input_form)
 ```
 
 **Реализация C:** [html_button_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-243)
@@ -6163,7 +6163,7 @@ dom_exception dom_html_button_element_get_name ( dom_html_button_element * butto
 **Форма вызова [`dom_html_button_element_get_name`](../document.lm2#L27997):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
+document.dom\libdom\dom_html_button_element_get_name(input_button input_name)
 ```
 
 **Реализация через макрос:** [html_button_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-225) · [тело макроса: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-187)
@@ -6194,7 +6194,7 @@ dom_exception dom_html_button_element_get_tab_index ( dom_html_button_element * 
 **Форма вызова [`dom_html_button_element_get_tab_index`](../document.lm2#L27948):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
+document.dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
 ```
 
 **Реализация C:** [html_button_element.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-229)
@@ -6225,7 +6225,7 @@ dom_exception dom_html_button_element_get_type ( dom_html_button_element * butto
 **Форма вызова [`dom_html_button_element_get_type`](../document.lm2#L28008):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
+document.dom\libdom\dom_html_button_element_get_type(input_button input_type)
 ```
 
 **Реализация через макрос:** [html_button_element.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-226) · [тело макроса: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-187)
@@ -6256,7 +6256,7 @@ dom_exception dom_html_button_element_get_value ( dom_html_button_element * butt
 **Форма вызова [`dom_html_button_element_get_value`](../document.lm2#L28019):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
+document.dom\libdom\dom_html_button_element_get_value(input_button input_value)
 ```
 
 **Реализация через макрос:** [html_button_element.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-227) · [тело макроса: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-187)
@@ -6287,7 +6287,7 @@ dom_exception dom_html_button_element_set_access_key ( dom_html_button_element *
 **Форма вызова [`dom_html_button_element_set_access_key`](../document.lm2#L27914):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
+document.dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
 ```
 
 **Реализация через макрос:** [html_button_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-224) · [тело макроса: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-204)
@@ -6320,7 +6320,7 @@ dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * b
 **Форма вызова [`dom_html_button_element_set_disabled`](../document.lm2#L27902):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
+document.dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
 ```
 
 **Реализация C:** [html_button_element.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-113)
@@ -6351,7 +6351,7 @@ dom_exception dom_html_button_element_set_name ( dom_html_button_element * butto
 **Форма вызова [`dom_html_button_element_set_name`](../document.lm2#L27925):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
+document.dom\libdom\dom_html_button_element_set_name(input_button input_name)
 ```
 
 **Реализация через макрос:** [html_button_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-225) · [тело макроса: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-204)
@@ -6382,7 +6382,7 @@ dom_exception dom_html_button_element_set_tab_index ( dom_html_button_element * 
 **Форма вызова [`dom_html_button_element_set_tab_index`](../document.lm2#L28031):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
+document.dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
 ```
 
 **Реализация C:** [html_button_element.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-236)
@@ -6413,7 +6413,7 @@ dom_exception dom_html_button_element_set_value ( dom_html_button_element * butt
 **Форма вызова [`dom_html_button_element_set_value`](../document.lm2#L27936):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
+document.dom\libdom\dom_html_button_element_set_value(input_button input_value)
 ```
 
 **Реализация через макрос:** [html_button_element.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-227) · [тело макроса: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=ru#line-204)
@@ -6444,7 +6444,7 @@ dom_exception dom_html_canvas_element_get_height ( dom_html_canvas_element * obj
 **Форма вызова [`dom_html_canvas_element_get_height`](../document.lm2#L28066):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
+document.dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
 ```
 
 **Реализация C:** [html_canvas_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=ru#line-184)
@@ -6477,7 +6477,7 @@ dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * obje
 **Форма вызова [`dom_html_canvas_element_get_width`](../document.lm2#L28078):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
+document.dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 ```
 
 **Реализация C:** [html_canvas_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=ru#line-152)
@@ -6508,7 +6508,7 @@ dom_exception dom_html_canvas_element_set_height ( dom_html_canvas_element * obj
 **Форма вызова [`dom_html_canvas_element_set_height`](../document.lm2#L28043):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
+document.dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
 ```
 
 **Реализация C:** [html_canvas_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=ru#line-206)
@@ -6539,7 +6539,7 @@ dom_exception dom_html_canvas_element_set_width ( dom_html_canvas_element * obje
 **Форма вызова [`dom_html_canvas_element_set_width`](../document.lm2#L28054):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
+document.dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 ```
 
 **Реализация C:** [html_canvas_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=ru#line-174)
@@ -6572,7 +6572,7 @@ dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint3
 **Форма вызова [`dom_html_collection_get_length`](../document.lm2#L28108):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_get_length(input_col input_len)
+document.dom\libdom\dom_html_collection_get_length(input_col input_len)
 ```
 
 **Реализация C:** [html_collection.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-116)
@@ -6606,7 +6606,7 @@ dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t in
 **Форма вызова [`dom_html_collection_item`](../document.lm2#L28124):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
+document.dom\libdom\dom_html_collection_item(input_col input_index input_node)
 ```
 
 **Реализация C:** [html_collection.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-160)
@@ -6640,7 +6640,7 @@ dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_s
 **Форма вызова [`dom_html_collection_named_item`](../document.lm2#L28094):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
+document.dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
 ```
 
 **Реализация C:** [html_collection.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-212)
@@ -6670,7 +6670,7 @@ void dom_html_collection_ref ( dom_html_collection * col )
 **Форма вызова [`dom_html_collection_ref`](../document.lm2#L35692):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_ref(input_col)
+document.dom\libdom\dom_html_collection_ref(input_col)
 ```
 
 **Реализация C:** [html_collection.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-292)
@@ -6700,7 +6700,7 @@ void dom_html_collection_unref ( dom_html_collection * col )
 **Форма вызова [`dom_html_collection_unref`](../document.lm2#L35698):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_unref(input_col)
+document.dom\libdom\dom_html_collection_unref(input_col)
 ```
 
 **Реализация C:** [html_collection.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=ru#line-305)
@@ -6733,7 +6733,7 @@ dom_exception dom_html_directory_element_get_compact ( dom_html_directory_elemen
 **Форма вызова [`dom_html_directory_element_get_compact`](../document.lm2#L28152):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_directory_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=ru#line-94)
@@ -6766,7 +6766,7 @@ dom_exception dom_html_directory_element_set_compact ( dom_html_directory_elemen
 **Форма вызова [`dom_html_directory_element_set_compact`](../document.lm2#L28138):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_directory_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=ru#line-108)
@@ -6797,7 +6797,7 @@ dom_exception dom_html_div_element_get_align ( dom_html_div_element * element , 
 **Форма вызова [`dom_html_div_element_get_align`](../document.lm2#L28176):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_div_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_div_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=ru#line-187) · [тело макроса: html_div_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=ru#line-150)
@@ -6828,7 +6828,7 @@ dom_exception dom_html_div_element_set_align ( dom_html_div_element * element , 
 **Форма вызова [`dom_html_div_element_set_align`](../document.lm2#L28164):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_div_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_div_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=ru#line-187) · [тело макроса: html_div_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=ru#line-167)
@@ -6861,7 +6861,7 @@ dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele 
 **Форма вызова [`dom_html_dlist_element_get_compact`](../document.lm2#L28204):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_dlist_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=ru#line-94)
@@ -6894,7 +6894,7 @@ dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele 
 **Форма вызова [`dom_html_dlist_element_set_compact`](../document.lm2#L28190):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_dlist_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=ru#line-108)
@@ -6924,10 +6924,10 @@ static inline dom_exception dom_html_document_close ( dom_html_document * doc )
 **Форма вызова [`dom_html_document_close`](../document.lm2#L35708):**
 
 ```lm2
-document\dom\libdom\dom_html_document_close(input_doc)
+document.dom\libdom\dom_html_document_close(input_doc)
 ```
 
-**Реализация в заголовке:** [html_document.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
+**Реализация в заголовке:** [html_document.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-207) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
 
 Источник: [html_document.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-207) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
 
@@ -6955,10 +6955,10 @@ static inline dom_exception dom_html_document_get_anchors ( dom_html_document * 
 **Форма вызова [`dom_html_document_get_anchors`](../document.lm2#L28326):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
+document.dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 ```
 
-**Реализация в заголовке:** [html_document.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+**Реализация в заголовке:** [html_document.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
 Источник: [html_document.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-170) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
@@ -6986,10 +6986,10 @@ static inline dom_exception dom_html_document_get_applets ( dom_html_document * 
 **Форма вызова [`dom_html_document_get_applets`](../document.lm2#L28332):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
+document.dom\libdom\dom_html_document_get_applets(input_doc input_col)
 ```
 
-**Реализация в заголовке:** [html_document.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+**Реализация в заголовке:** [html_document.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
 Источник: [html_document.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-140) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
@@ -7017,10 +7017,10 @@ static inline dom_exception dom_html_document_get_body ( dom_html_document * doc
 **Форма вызова [`dom_html_document_get_body`](../document.lm2#L28362):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_body(input_doc input_body)
+document.dom\libdom\dom_html_document_get_body(input_doc input_body)
 ```
 
-**Реализация в заголовке:** [html_document.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:28355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28355)
+**Реализация в заголовке:** [html_document.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-110) · [LMX adapter: document.lm2:28355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28355)
 
 Источник: [html_document.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-110) · [LMX adapter: document.lm2:28355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28355)
 
@@ -7048,10 +7048,10 @@ static inline dom_exception dom_html_document_get_cookie ( dom_html_document * d
 **Форма вызова [`dom_html_document_get_cookie`](../document.lm2#L28270):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
+document.dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 ```
 
-**Реализация в заголовке:** [html_document.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:28263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28263)
+**Реализация в заголовке:** [html_document.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-180) · [LMX adapter: document.lm2:28263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28263)
 
 Источник: [html_document.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-180) · [LMX adapter: document.lm2:28263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28263)
 
@@ -7079,10 +7079,10 @@ static inline dom_exception dom_html_document_get_domain ( dom_html_document * d
 **Форма вызова [`dom_html_document_get_domain`](../document.lm2#L28281):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
+document.dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 ```
 
-**Реализация в заголовке:** [html_document.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:28274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28274)
+**Реализация в заголовке:** [html_document.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-92) · [LMX adapter: document.lm2:28274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28274)
 
 Источник: [html_document.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-92) · [LMX adapter: document.lm2:28274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28274)
 
@@ -7111,10 +7111,10 @@ static inline dom_exception dom_html_document_get_elements_by_name ( dom_html_do
 **Форма вызова [`dom_html_document_get_elements_by_name`](../document.lm2#L28258):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
+document.dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
 ```
 
-**Реализация в заголовке:** [html_document.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28249)
+**Реализация в заголовке:** [html_document.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-234) · [LMX adapter: document.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28249)
 
 Источник: [html_document.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-234) · [LMX adapter: document.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28249) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -7142,10 +7142,10 @@ static inline dom_exception dom_html_document_get_forms ( dom_html_document * do
 **Форма вызова [`dom_html_document_get_forms`](../document.lm2#L28338):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
+document.dom\libdom\dom_html_document_get_forms(input_doc input_col)
 ```
 
-**Реализация в заголовке:** [html_document.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+**Реализация в заголовке:** [html_document.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-160) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
 Источник: [html_document.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-160) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
@@ -7173,10 +7173,10 @@ static inline dom_exception dom_html_document_get_images ( dom_html_document * d
 **Форма вызова [`dom_html_document_get_images`](../document.lm2#L28344):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_images(input_doc input_col)
+document.dom\libdom\dom_html_document_get_images(input_doc input_col)
 ```
 
-**Реализация в заголовке:** [html_document.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+**Реализация в заголовке:** [html_document.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
 Источник: [html_document.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-130) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
@@ -7204,10 +7204,10 @@ static inline dom_exception dom_html_document_get_links ( dom_html_document * do
 **Форма вызова [`dom_html_document_get_links`](../document.lm2#L28350):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_links(input_doc input_col)
+document.dom\libdom\dom_html_document_get_links(input_doc input_col)
 ```
 
-**Реализация в заголовке:** [html_document.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
+**Реализация в заголовке:** [html_document.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-150) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
 Источник: [html_document.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-150) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28319)
 
@@ -7235,10 +7235,10 @@ static inline dom_exception dom_html_document_get_referrer ( dom_html_document *
 **Форма вызова [`dom_html_document_get_referrer`](../document.lm2#L28292):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
+document.dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 ```
 
-**Реализация в заголовке:** [html_document.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:28285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28285)
+**Реализация в заголовке:** [html_document.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-83) · [LMX adapter: document.lm2:28285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28285)
 
 Источник: [html_document.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-83) · [LMX adapter: document.lm2:28285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28285)
 
@@ -7266,10 +7266,10 @@ static inline dom_exception dom_html_document_get_title ( dom_html_document * do
 **Форма вызова [`dom_html_document_get_title`](../document.lm2#L28303):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_title(input_doc input_title)
+document.dom\libdom\dom_html_document_get_title(input_doc input_title)
 ```
 
-**Реализация в заголовке:** [html_document.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-65) · [Адаптер LMX: document.lm2:28296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28296)
+**Реализация в заголовке:** [html_document.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-65) · [LMX adapter: document.lm2:28296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28296)
 
 Источник: [html_document.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-65) · [LMX adapter: document.lm2:28296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28296)
 
@@ -7297,10 +7297,10 @@ static inline dom_exception dom_html_document_get_url ( dom_html_document * doc 
 **Форма вызова [`dom_html_document_get_url`](../document.lm2#L28314):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_url(input_doc input_url)
+document.dom\libdom\dom_html_document_get_url(input_doc input_url)
 ```
 
-**Реализация в заголовке:** [html_document.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:28307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28307)
+**Реализация в заголовке:** [html_document.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-101) · [LMX adapter: document.lm2:28307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28307)
 
 Источник: [html_document.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-101) · [LMX adapter: document.lm2:28307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28307)
 
@@ -7327,10 +7327,10 @@ static inline dom_exception dom_html_document_open ( dom_html_document * doc )
 **Форма вызова [`dom_html_document_open`](../document.lm2#L35713):**
 
 ```lm2
-document\dom\libdom\dom_html_document_open(input_doc)
+document.dom\libdom\dom_html_document_open(input_doc)
 ```
 
-**Реализация в заголовке:** [html_document.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
+**Реализация в заголовке:** [html_document.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-199) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
 
 Источник: [html_document.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-199) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35703)
 
@@ -7358,10 +7358,10 @@ static inline dom_exception dom_html_document_set_body ( dom_html_document * doc
 **Форма вызова [`dom_html_document_set_body`](../document.lm2#L28374):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_body(input_doc input_body)
+document.dom\libdom\dom_html_document_set_body(input_doc input_body)
 ```
 
-**Реализация в заголовке:** [html_document.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-120) · [Адаптер LMX: document.lm2:28367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28367)
+**Реализация в заголовке:** [html_document.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-120) · [LMX adapter: document.lm2:28367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28367)
 
 Источник: [html_document.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-120) · [LMX adapter: document.lm2:28367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28367)
 
@@ -7389,10 +7389,10 @@ static inline dom_exception dom_html_document_set_cookie ( dom_html_document * d
 **Форма вызова [`dom_html_document_set_cookie`](../document.lm2#L28216):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
+document.dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 ```
 
-**Реализация в заголовке:** [html_document.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:28209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28209)
+**Реализация в заголовке:** [html_document.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-189) · [LMX adapter: document.lm2:28209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28209)
 
 Источник: [html_document.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-189) · [LMX adapter: document.lm2:28209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28209)
 
@@ -7420,10 +7420,10 @@ static inline dom_exception dom_html_document_set_title ( dom_html_document * do
 **Форма вызова [`dom_html_document_set_title`](../document.lm2#L28244):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_title(input_doc input_title)
+document.dom\libdom\dom_html_document_set_title(input_doc input_title)
 ```
 
-**Реализация в заголовке:** [html_document.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-74) · [Адаптер LMX: document.lm2:28237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28237)
+**Реализация в заголовке:** [html_document.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-74) · [LMX adapter: document.lm2:28237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28237)
 
 Источник: [html_document.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-74) · [LMX adapter: document.lm2:28237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28237)
 
@@ -7451,10 +7451,10 @@ static inline dom_exception dom_html_document_write ( dom_html_document * doc , 
 **Форма вызова [`dom_html_document_write`](../document.lm2#L28227):**
 
 ```lm2
-document\dom\libdom\dom_html_document_write(input_doc input_text)
+document.dom\libdom\dom_html_document_write(input_doc input_text)
 ```
 
-**Реализация в заголовке:** [html_document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-216) · [Адаптер LMX: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220)
+**Реализация в заголовке:** [html_document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-216) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220)
 
 Источник: [html_document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-216) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -7482,10 +7482,10 @@ static inline dom_exception dom_html_document_writeln ( dom_html_document * doc 
 **Форма вызова [`dom_html_document_writeln`](../document.lm2#L28233):**
 
 ```lm2
-document\dom\libdom\dom_html_document_writeln(input_doc input_text)
+document.dom\libdom\dom_html_document_writeln(input_doc input_text)
 ```
 
-**Реализация в заголовке:** [html_document.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-225) · [Адаптер LMX: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220)
+**Реализация в заголовке:** [html_document.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-225) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220)
 
 Источник: [html_document.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=ru#line-225) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-28220) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -7513,10 +7513,10 @@ static inline dom_exception dom_html_element_get_class_name ( struct dom_html_el
 **Форма вызова [`dom_html_element_get_class_name`](../document.lm2#L34862):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
+document.dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
 ```
 
-**Реализация в заголовке:** [html_element.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:34854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34854)
+**Реализация в заголовке:** [html_element.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-129) · [LMX adapter: document.lm2:34854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34854)
 
 Источник: [html_element.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-129) · [LMX adapter: document.lm2:34854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34854)
 
@@ -7544,10 +7544,10 @@ static inline dom_exception dom_html_element_get_dir ( struct dom_html_element *
 **Форма вызова [`dom_html_element_get_dir`](../document.lm2#L34874):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
+document.dom\libdom\dom_html_element_get_dir(input_element input_dir)
 ```
 
-**Реализация в заголовке:** [html_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:34866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34866)
+**Реализация в заголовке:** [html_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-111) · [LMX adapter: document.lm2:34866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34866)
 
 Источник: [html_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-111) · [LMX adapter: document.lm2:34866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34866)
 
@@ -7575,10 +7575,10 @@ static inline dom_exception dom_html_element_get_id ( struct dom_html_element * 
 **Форма вызова [`dom_html_element_get_id`](../document.lm2#L34886):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_id(input_element input_id)
+document.dom\libdom\dom_html_element_get_id(input_element input_id)
 ```
 
-**Реализация в заголовке:** [html_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-57) · [Адаптер LMX: document.lm2:34878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34878)
+**Реализация в заголовке:** [html_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:34878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34878)
 
 Источник: [html_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-57) · [LMX adapter: document.lm2:34878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34878)
 
@@ -7606,10 +7606,10 @@ static inline dom_exception dom_html_element_get_lang ( struct dom_html_element 
 **Форма вызова [`dom_html_element_get_lang`](../document.lm2#L34898):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
+document.dom\libdom\dom_html_element_get_lang(input_element input_lang)
 ```
 
-**Реализация в заголовке:** [html_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:34890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34890)
+**Реализация в заголовке:** [html_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-93) · [LMX adapter: document.lm2:34890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34890)
 
 Источник: [html_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-93) · [LMX adapter: document.lm2:34890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34890)
 
@@ -7637,10 +7637,10 @@ static inline dom_exception dom_html_element_get_tag_type ( const struct dom_htm
 **Форма вызова [`dom_html_element_get_tag_type`](../document.lm2#L26658):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
+document.dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 ```
 
-**Реализация в заголовке:** [html_element.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:26650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26650)
+**Реализация в заголовке:** [html_element.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-149) · [LMX adapter: document.lm2:26650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26650)
 
 Источник: [html_element.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-149) · [LMX adapter: document.lm2:26650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26650)
 
@@ -7668,10 +7668,10 @@ static inline dom_exception dom_html_element_get_title ( struct dom_html_element
 **Форма вызова [`dom_html_element_get_title`](../document.lm2#L34910):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_title(input_element input_title)
+document.dom\libdom\dom_html_element_get_title(input_element input_title)
 ```
 
-**Реализация в заголовке:** [html_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:34902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34902)
+**Реализация в заголовке:** [html_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:34902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34902)
 
 Источник: [html_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-75) · [LMX adapter: document.lm2:34902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34902)
 
@@ -7699,10 +7699,10 @@ static inline dom_exception dom_html_element_set_class_name ( struct dom_html_el
 **Форма вызова [`dom_html_element_set_class_name`](../document.lm2#L34801):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
+document.dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
 ```
 
-**Реализация в заголовке:** [html_element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:34793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34793)
+**Реализация в заголовке:** [html_element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-139) · [LMX adapter: document.lm2:34793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34793)
 
 Источник: [html_element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-139) · [LMX adapter: document.lm2:34793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34793)
 
@@ -7730,10 +7730,10 @@ static inline dom_exception dom_html_element_set_dir ( struct dom_html_element *
 **Форма вызова [`dom_html_element_set_dir`](../document.lm2#L34813):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
+document.dom\libdom\dom_html_element_set_dir(input_element input_dir)
 ```
 
-**Реализация в заголовке:** [html_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-120) · [Адаптер LMX: document.lm2:34805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34805)
+**Реализация в заголовке:** [html_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-120) · [LMX adapter: document.lm2:34805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34805)
 
 Источник: [html_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-120) · [LMX adapter: document.lm2:34805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34805)
 
@@ -7761,10 +7761,10 @@ static inline dom_exception dom_html_element_set_id ( struct dom_html_element * 
 **Форма вызова [`dom_html_element_set_id`](../document.lm2#L34825):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_id(input_element input_id)
+document.dom\libdom\dom_html_element_set_id(input_element input_id)
 ```
 
-**Реализация в заголовке:** [html_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:34817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34817)
+**Реализация в заголовке:** [html_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:34817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34817)
 
 Источник: [html_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-66) · [LMX adapter: document.lm2:34817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34817)
 
@@ -7792,10 +7792,10 @@ static inline dom_exception dom_html_element_set_lang ( struct dom_html_element 
 **Форма вызова [`dom_html_element_set_lang`](../document.lm2#L34837):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
+document.dom\libdom\dom_html_element_set_lang(input_element input_lang)
 ```
 
-**Реализация в заголовке:** [html_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:34829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34829)
+**Реализация в заголовке:** [html_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-102) · [LMX adapter: document.lm2:34829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34829)
 
 Источник: [html_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-102) · [LMX adapter: document.lm2:34829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34829)
 
@@ -7823,10 +7823,10 @@ static inline dom_exception dom_html_element_set_title ( struct dom_html_element
 **Форма вызова [`dom_html_element_set_title`](../document.lm2#L34849):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_title(input_element input_title)
+document.dom\libdom\dom_html_element_set_title(input_element input_title)
 ```
 
-**Реализация в заголовке:** [html_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-84) · [Адаптер LMX: document.lm2:34841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34841)
+**Реализация в заголовке:** [html_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-84) · [LMX adapter: document.lm2:34841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34841)
 
 Источник: [html_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=ru#line-84) · [LMX adapter: document.lm2:34841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34841)
 
@@ -7856,7 +7856,7 @@ dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element *
 **Форма вызова [`dom_html_field_set_element_get_form`](../document.lm2#L28388):**
 
 ```lm2
-document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 ```
 
 **Реализация C:** [html_fieldset_element.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_fieldset_element.c&lang=ru#line-155)
@@ -7887,7 +7887,7 @@ dom_exception dom_html_font_element_get_color ( dom_html_font_element * ele , do
 **Форма вызова [`dom_html_font_element_get_color`](../document.lm2#L28434):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
+document.dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 ```
 
 **Реализация через макрос:** [html_font_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-188) · [тело макроса: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-151)
@@ -7918,7 +7918,7 @@ dom_exception dom_html_font_element_get_face ( dom_html_font_element * ele , dom
 **Форма вызова [`dom_html_font_element_get_face`](../document.lm2#L28445):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
+document.dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 ```
 
 **Реализация через макрос:** [html_font_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-189) · [тело макроса: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-151)
@@ -7949,7 +7949,7 @@ dom_exception dom_html_font_element_get_size ( dom_html_font_element * ele , dom
 **Форма вызова [`dom_html_font_element_get_size`](../document.lm2#L28456):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
+document.dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 ```
 
 **Реализация через макрос:** [html_font_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-190) · [тело макроса: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-151)
@@ -7980,7 +7980,7 @@ dom_exception dom_html_font_element_set_color ( dom_html_font_element * ele , do
 **Форма вызова [`dom_html_font_element_set_color`](../document.lm2#L28400):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
+document.dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 ```
 
 **Реализация через макрос:** [html_font_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-188) · [тело макроса: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-168)
@@ -8011,7 +8011,7 @@ dom_exception dom_html_font_element_set_face ( dom_html_font_element * ele , dom
 **Форма вызова [`dom_html_font_element_set_face`](../document.lm2#L28411):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
+document.dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 ```
 
 **Реализация через макрос:** [html_font_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-189) · [тело макроса: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-168)
@@ -8042,7 +8042,7 @@ dom_exception dom_html_font_element_set_size ( dom_html_font_element * ele , dom
 **Форма вызова [`dom_html_font_element_set_size`](../document.lm2#L28422):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 ```
 
 **Реализация через макрос:** [html_font_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-190) · [тело макроса: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=ru#line-168)
@@ -8073,7 +8073,7 @@ dom_exception dom_html_form_element_get_accept_charset ( dom_html_form_element *
 **Форма вызова [`dom_html_form_element_get_accept_charset`](../document.lm2#L28524):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
+document.dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
 ```
 
 **Реализация через макрос:** [html_form_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-246) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8104,7 +8104,7 @@ dom_exception dom_html_form_element_get_action ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_get_action`](../document.lm2#L28535):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
+document.dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 ```
 
 **Реализация через макрос:** [html_form_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-247) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8137,7 +8137,7 @@ dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele ,
 **Форма вызова [`dom_html_form_element_get_elements`](../document.lm2#L28582):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
+document.dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 ```
 
 **Реализация C:** [html_form_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-169)
@@ -8168,7 +8168,7 @@ dom_exception dom_html_form_element_get_enctype ( dom_html_form_element * ele , 
 **Форма вызова [`dom_html_form_element_get_enctype`](../document.lm2#L28546):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
+document.dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 ```
 
 **Реализация через макрос:** [html_form_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-248) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8201,7 +8201,7 @@ dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , u
 **Форма вызова [`dom_html_form_element_get_length`](../document.lm2#L28596):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
+document.dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 ```
 
 <a id="worked-capi_28592d1167b2e5cd"></a>
@@ -8210,7 +8210,7 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 Вызовем `dom_html_form_element_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_form_element_get_length(ele len)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_form_element_get_length(ele len)
 matched :int (observed = expectedStatus)
 ```
 
@@ -8244,7 +8244,7 @@ dom_exception dom_html_form_element_get_method ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_get_method`](../document.lm2#L28557):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
+document.dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 ```
 
 **Реализация через макрос:** [html_form_element.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-249) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8275,7 +8275,7 @@ dom_exception dom_html_form_element_get_target ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_get_target`](../document.lm2#L28568):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
+document.dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 ```
 
 **Реализация через макрос:** [html_form_element.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-250) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8307,7 +8307,7 @@ dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
 **Форма вызова [`dom_html_form_element_reset`](../document.lm2#L35725):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_reset(input_ele)
+document.dom\libdom\dom_html_form_element_reset(input_ele)
 ```
 
 **Реализация C:** [html_form_element.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-281)
@@ -8338,7 +8338,7 @@ dom_exception dom_html_form_element_set_accept_charset ( dom_html_form_element *
 **Форма вызова [`dom_html_form_element_set_accept_charset`](../document.lm2#L28468):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
+document.dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
 ```
 
 **Реализация через макрос:** [html_form_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-246) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8369,7 +8369,7 @@ dom_exception dom_html_form_element_set_action ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_set_action`](../document.lm2#L28479):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
+document.dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 ```
 
 **Реализация через макрос:** [html_form_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-247) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8400,7 +8400,7 @@ dom_exception dom_html_form_element_set_enctype ( dom_html_form_element * ele , 
 **Форма вызова [`dom_html_form_element_set_enctype`](../document.lm2#L28490):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
+document.dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 ```
 
 **Реализация через макрос:** [html_form_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-248) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8431,7 +8431,7 @@ dom_exception dom_html_form_element_set_method ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_set_method`](../document.lm2#L28501):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
+document.dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 ```
 
 **Реализация через макрос:** [html_form_element.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-249) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8462,7 +8462,7 @@ dom_exception dom_html_form_element_set_target ( dom_html_form_element * ele , d
 **Форма вызова [`dom_html_form_element_set_target`](../document.lm2#L28512):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
+document.dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 ```
 
 **Реализация через макрос:** [html_form_element.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-250) · [тело макроса: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-211)
@@ -8494,7 +8494,7 @@ dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
 **Форма вызова [`dom_html_form_element_submit`](../document.lm2#L35732):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_submit(input_ele)
+document.dom\libdom\dom_html_form_element_submit(input_ele)
 ```
 
 **Реализация C:** [html_form_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=ru#line-259)
@@ -8525,7 +8525,7 @@ dom_exception dom_html_frame_element_get_content_document ( dom_html_frame_eleme
 **Форма вызова [`dom_html_frame_element_get_content_document`](../document.lm2#L28715):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
+document.dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
 ```
 
 **Реализация C:** [html_frame_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-223)
@@ -8556,7 +8556,7 @@ dom_exception dom_html_frame_element_get_frame_border ( dom_html_frame_element *
 **Форма вызова [`dom_html_frame_element_get_frame_border`](../document.lm2#L28738):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-218) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8587,7 +8587,7 @@ dom_exception dom_html_frame_element_get_long_desc ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_get_long_desc`](../document.lm2#L28727):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-215) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8618,7 +8618,7 @@ dom_exception dom_html_frame_element_get_margin_height ( dom_html_frame_element 
 **Форма вызова [`dom_html_frame_element_get_margin_height`](../document.lm2#L28749):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-220) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8649,7 +8649,7 @@ dom_exception dom_html_frame_element_get_margin_width ( dom_html_frame_element *
 **Форма вызова [`dom_html_frame_element_get_margin_width`](../document.lm2#L28760):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-219) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8680,7 +8680,7 @@ dom_exception dom_html_frame_element_get_name ( dom_html_frame_element * element
 **Форма вызова [`dom_html_frame_element_get_name`](../document.lm2#L28771):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-216) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8713,7 +8713,7 @@ dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_get_no_resize`](../document.lm2#L28702):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
+document.dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
 ```
 
 **Реализация C:** [html_frame_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-94)
@@ -8744,7 +8744,7 @@ dom_exception dom_html_frame_element_get_scrolling ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_get_scrolling`](../document.lm2#L28782):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-221) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8775,7 +8775,7 @@ dom_exception dom_html_frame_element_get_src ( dom_html_frame_element * element 
 **Форма вызова [`dom_html_frame_element_get_src`](../document.lm2#L28793):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
+document.dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-217) · [тело макроса: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-178)
@@ -8806,7 +8806,7 @@ dom_exception dom_html_frame_element_set_frame_border ( dom_html_frame_element *
 **Форма вызова [`dom_html_frame_element_set_frame_border`](../document.lm2#L28633):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-218) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -8837,7 +8837,7 @@ dom_exception dom_html_frame_element_set_long_desc ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_set_long_desc`](../document.lm2#L28622):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-215) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -8868,7 +8868,7 @@ dom_exception dom_html_frame_element_set_margin_height ( dom_html_frame_element 
 **Форма вызова [`dom_html_frame_element_set_margin_height`](../document.lm2#L28644):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-220) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -8899,7 +8899,7 @@ dom_exception dom_html_frame_element_set_margin_width ( dom_html_frame_element *
 **Форма вызова [`dom_html_frame_element_set_margin_width`](../document.lm2#L28655):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-219) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -8930,7 +8930,7 @@ dom_exception dom_html_frame_element_set_name ( dom_html_frame_element * element
 **Форма вызова [`dom_html_frame_element_set_name`](../document.lm2#L28666):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-216) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -8963,7 +8963,7 @@ dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_set_no_resize`](../document.lm2#L28610):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
+document.dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
 ```
 
 <a id="worked-capi_7125bfbb82eca3ff"></a>
@@ -8972,7 +8972,7 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 Вызовем `dom_html_frame_element_set_no_resize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
 matched :int (observed = expectedStatus)
 ```
 
@@ -9006,7 +9006,7 @@ dom_exception dom_html_frame_element_set_scrolling ( dom_html_frame_element * el
 **Форма вызова [`dom_html_frame_element_set_scrolling`](../document.lm2#L28677):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-221) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -9037,7 +9037,7 @@ dom_exception dom_html_frame_element_set_src ( dom_html_frame_element * element 
 **Форма вызова [`dom_html_frame_element_set_src`](../document.lm2#L28688):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
+document.dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 ```
 
 **Реализация через макрос:** [html_frame_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-217) · [тело макроса: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=ru#line-195)
@@ -9068,7 +9068,7 @@ dom_exception dom_html_frame_set_element_get_cols ( dom_html_frame_set_element *
 **Форма вызова [`dom_html_frame_set_element_get_cols`](../document.lm2#L28831):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
+document.dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 ```
 
 **Реализация через макрос:** [html_frameset_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-188) · [тело макроса: html_frameset_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-150)
@@ -9099,7 +9099,7 @@ dom_exception dom_html_frame_set_element_get_rows ( dom_html_frame_set_element *
 **Форма вызова [`dom_html_frame_set_element_get_rows`](../document.lm2#L28843):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
+document.dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
 ```
 
 **Реализация через макрос:** [html_frameset_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-187) · [тело макроса: html_frameset_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-150)
@@ -9130,7 +9130,7 @@ dom_exception dom_html_frame_set_element_set_cols ( dom_html_frame_set_element *
 **Форма вызова [`dom_html_frame_set_element_set_cols`](../document.lm2#L28806):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
+document.dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 ```
 
 **Реализация через макрос:** [html_frameset_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-188) · [тело макроса: html_frameset_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-167)
@@ -9161,7 +9161,7 @@ dom_exception dom_html_frame_set_element_set_rows ( dom_html_frame_set_element *
 **Форма вызова [`dom_html_frame_set_element_set_rows`](../document.lm2#L28818):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
+document.dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
 ```
 
 **Реализация через макрос:** [html_frameset_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-187) · [тело макроса: html_frameset_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=ru#line-167)
@@ -9192,7 +9192,7 @@ dom_exception dom_html_head_element_get_profile ( struct dom_html_head_element *
 **Форма вызова [`dom_html_head_element_get_profile`](../document.lm2#L34934):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
+document.dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
 ```
 
 **Реализация C:** [html_head_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_head_element.c&lang=ru#line-146)
@@ -9223,7 +9223,7 @@ dom_exception dom_html_head_element_set_profile ( struct dom_html_head_element *
 **Форма вызова [`dom_html_head_element_set_profile`](../document.lm2#L34922):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
+document.dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
 ```
 
 **Реализация C:** [html_head_element.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_head_element.c&lang=ru#line-161)
@@ -9254,7 +9254,7 @@ dom_exception dom_html_heading_element_get_align ( dom_html_heading_element * el
 **Форма вызова [`dom_html_heading_element_get_align`](../document.lm2#L28867):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_heading_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_heading_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=ru#line-187) · [тело макроса: html_heading_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=ru#line-150)
@@ -9285,7 +9285,7 @@ dom_exception dom_html_heading_element_set_align ( dom_html_heading_element * el
 **Форма вызова [`dom_html_heading_element_set_align`](../document.lm2#L28855):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_heading_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_heading_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=ru#line-187) · [тело макроса: html_heading_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=ru#line-167)
@@ -9316,7 +9316,7 @@ dom_exception dom_html_hr_element_get_align ( dom_html_hr_element * element , do
 **Форма вызова [`dom_html_hr_element_get_align`](../document.lm2#L28952):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-216) · [тело макроса: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-178)
@@ -9349,7 +9349,7 @@ dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , boo
 **Форма вызова [`dom_html_hr_element_get_no_shade`](../document.lm2#L28929):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
+document.dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 ```
 
 **Реализация C:** [html_hr_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-94)
@@ -9380,7 +9380,7 @@ dom_exception dom_html_hr_element_get_size ( dom_html_hr_element * element , dom
 **Форма вызова [`dom_html_hr_element_get_size`](../document.lm2#L28963):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
+document.dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-215) · [тело макроса: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-178)
@@ -9411,7 +9411,7 @@ dom_exception dom_html_hr_element_get_width ( dom_html_hr_element * ele , dom_st
 **Форма вызова [`dom_html_hr_element_get_width`](../document.lm2#L28941):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
+document.dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-217) · [тело макроса: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-178)
@@ -9442,7 +9442,7 @@ dom_exception dom_html_hr_element_set_align ( dom_html_hr_element * element , do
 **Форма вызова [`dom_html_hr_element_set_align`](../document.lm2#L28915):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-216) · [тело макроса: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-195)
@@ -9475,7 +9475,7 @@ dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , boo
 **Форма вызова [`dom_html_hr_element_set_no_shade`](../document.lm2#L28881):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
+document.dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 ```
 
 **Реализация C:** [html_hr_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-108)
@@ -9506,7 +9506,7 @@ dom_exception dom_html_hr_element_set_size ( dom_html_hr_element * ele , dom_str
 **Форма вызова [`dom_html_hr_element_set_size`](../document.lm2#L28893):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-215) · [тело макроса: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-195)
@@ -9537,7 +9537,7 @@ dom_exception dom_html_hr_element_set_width ( dom_html_hr_element * ele , dom_st
 **Форма вызова [`dom_html_hr_element_set_width`](../document.lm2#L28904):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
+document.dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 ```
 
 **Реализация через макрос:** [html_hr_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-217) · [тело макроса: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=ru#line-195)
@@ -9568,7 +9568,7 @@ dom_exception dom_html_html_element_get_version ( struct dom_html_html_element *
 **Форма вызова [`dom_html_html_element_get_version`](../document.lm2#L34958):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_get_version(input_element input_version)
+document.dom\libdom\dom_html_html_element_get_version(input_element input_version)
 ```
 
 <a id="worked-capi_7b6dee0ec45cb7dc"></a>
@@ -9577,7 +9577,7 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 Вызовем `dom_html_html_element_get_version` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_html_element_get_version(element version)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_html_element_get_version(element version)
 matched :int (observed = expectedStatus)
 ```
 
@@ -9611,7 +9611,7 @@ dom_exception dom_html_html_element_set_version ( struct dom_html_html_element *
 **Форма вызова [`dom_html_html_element_set_version`](../document.lm2#L34946):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_set_version(input_element input_version)
+document.dom\libdom\dom_html_html_element_set_version(input_element input_version)
 ```
 
 **Реализация C:** [html_html_element.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_html_element.c&lang=ru#line-162)
@@ -9642,7 +9642,7 @@ dom_exception dom_html_iframe_element_get_align ( dom_html_iframe_element * elem
 **Форма вызова [`dom_html_iframe_element_get_align`](../document.lm2#L29111):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-188) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9675,7 +9675,7 @@ dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_ele
 **Форма вызова [`dom_html_iframe_element_get_content_document`](../document.lm2#L29088):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
+document.dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
 ```
 
 **Реализация C:** [html_iframe_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-206)
@@ -9706,7 +9706,7 @@ dom_exception dom_html_iframe_element_get_frame_border ( dom_html_iframe_element
 **Форма вызова [`dom_html_iframe_element_get_frame_border`](../document.lm2#L29122):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-194) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9737,7 +9737,7 @@ dom_exception dom_html_iframe_element_get_height ( dom_html_iframe_element * ele
 **Форма вызова [`dom_html_iframe_element_get_height`](../document.lm2#L29133):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
+document.dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-196) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9768,7 +9768,7 @@ dom_exception dom_html_iframe_element_get_long_desc ( dom_html_iframe_element * 
 **Форма вызова [`dom_html_iframe_element_get_long_desc`](../document.lm2#L29100):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-187) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9799,7 +9799,7 @@ dom_exception dom_html_iframe_element_get_margin_height ( dom_html_iframe_elemen
 **Форма вызова [`dom_html_iframe_element_get_margin_height`](../document.lm2#L29144):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-192) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9830,7 +9830,7 @@ dom_exception dom_html_iframe_element_get_margin_width ( dom_html_iframe_element
 **Форма вызова [`dom_html_iframe_element_get_margin_width`](../document.lm2#L29155):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-191) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9861,7 +9861,7 @@ dom_exception dom_html_iframe_element_get_name ( dom_html_iframe_element * eleme
 **Форма вызова [`dom_html_iframe_element_get_name`](../document.lm2#L29166):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-189) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9892,7 +9892,7 @@ dom_exception dom_html_iframe_element_get_scrolling ( dom_html_iframe_element * 
 **Форма вызова [`dom_html_iframe_element_get_scrolling`](../document.lm2#L29177):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-193) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9923,7 +9923,7 @@ dom_exception dom_html_iframe_element_get_src ( dom_html_iframe_element * elemen
 **Форма вызова [`dom_html_iframe_element_get_src`](../document.lm2#L29188):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
+document.dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-190) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9954,7 +9954,7 @@ dom_exception dom_html_iframe_element_get_width ( dom_html_iframe_element * elem
 **Форма вызова [`dom_html_iframe_element_get_width`](../document.lm2#L29199):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
+document.dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-195) · [тело макроса: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-150)
@@ -9985,7 +9985,7 @@ dom_exception dom_html_iframe_element_set_align ( dom_html_iframe_element * elem
 **Форма вызова [`dom_html_iframe_element_set_align`](../document.lm2#L28986):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-188) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10016,7 +10016,7 @@ dom_exception dom_html_iframe_element_set_frame_border ( dom_html_iframe_element
 **Форма вызова [`dom_html_iframe_element_set_frame_border`](../document.lm2#L28997):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-194) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10047,7 +10047,7 @@ dom_exception dom_html_iframe_element_set_height ( dom_html_iframe_element * ele
 **Форма вызова [`dom_html_iframe_element_set_height`](../document.lm2#L29008):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
+document.dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-196) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10078,7 +10078,7 @@ dom_exception dom_html_iframe_element_set_long_desc ( dom_html_iframe_element * 
 **Форма вызова [`dom_html_iframe_element_set_long_desc`](../document.lm2#L28975):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-187) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10109,7 +10109,7 @@ dom_exception dom_html_iframe_element_set_margin_height ( dom_html_iframe_elemen
 **Форма вызова [`dom_html_iframe_element_set_margin_height`](../document.lm2#L29019):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-192) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10140,7 +10140,7 @@ dom_exception dom_html_iframe_element_set_margin_width ( dom_html_iframe_element
 **Форма вызова [`dom_html_iframe_element_set_margin_width`](../document.lm2#L29030):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-191) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10171,7 +10171,7 @@ dom_exception dom_html_iframe_element_set_name ( dom_html_iframe_element * eleme
 **Форма вызова [`dom_html_iframe_element_set_name`](../document.lm2#L29041):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-189) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10202,7 +10202,7 @@ dom_exception dom_html_iframe_element_set_scrolling ( dom_html_iframe_element * 
 **Форма вызова [`dom_html_iframe_element_set_scrolling`](../document.lm2#L29052):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-193) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10233,7 +10233,7 @@ dom_exception dom_html_iframe_element_set_src ( dom_html_iframe_element * elemen
 **Форма вызова [`dom_html_iframe_element_set_src`](../document.lm2#L29063):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
+document.dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-190) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10264,7 +10264,7 @@ dom_exception dom_html_iframe_element_set_width ( dom_html_iframe_element * elem
 **Форма вызова [`dom_html_iframe_element_set_width`](../document.lm2#L29074):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
+document.dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 ```
 
 **Реализация через макрос:** [html_iframe_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-195) · [тело макроса: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=ru#line-167)
@@ -10295,7 +10295,7 @@ dom_exception dom_html_image_element_get_align ( dom_html_image_element * image 
 **Форма вызова [`dom_html_image_element_get_align`](../document.lm2#L29407):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
+document.dom\libdom\dom_html_image_element_get_align(input_image input_align)
 ```
 
 **Реализация через макрос:** [html_image_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-189) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10326,7 +10326,7 @@ dom_exception dom_html_image_element_get_alt ( dom_html_image_element * image , 
 **Форма вызова [`dom_html_image_element_get_alt`](../document.lm2#L29418):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
+document.dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 ```
 
 **Реализация через макрос:** [html_image_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-190) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10357,7 +10357,7 @@ dom_exception dom_html_image_element_get_border ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_get_border`](../document.lm2#L29429):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
+document.dom\libdom\dom_html_image_element_get_border(input_image input_border)
 ```
 
 **Реализация через макрос:** [html_image_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-191) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10388,7 +10388,7 @@ dom_exception dom_html_image_element_get_height ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_get_height`](../document.lm2#L29348):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
+document.dom\libdom\dom_html_image_element_get_height(input_image input_height)
 ```
 
 **Реализация C:** [html_image_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-196)
@@ -10419,7 +10419,7 @@ dom_exception dom_html_image_element_get_hspace ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_get_hspace`](../document.lm2#L29359):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
+document.dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 ```
 
 **Реализация C:** [html_image_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-210)
@@ -10452,7 +10452,7 @@ dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele ,
 **Форма вызова [`dom_html_image_element_get_is_map`](../document.lm2#L29395):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
+document.dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 ```
 
 **Реализация C:** [html_image_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-259)
@@ -10483,7 +10483,7 @@ dom_exception dom_html_image_element_get_long_desc ( dom_html_image_element * im
 **Форма вызова [`dom_html_image_element_get_long_desc`](../document.lm2#L29440):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
+document.dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
 ```
 
 **Реализация через макрос:** [html_image_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-192) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10514,7 +10514,7 @@ dom_exception dom_html_image_element_get_name ( dom_html_image_element * image ,
 **Форма вызова [`dom_html_image_element_get_name`](../document.lm2#L29451):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
+document.dom\libdom\dom_html_image_element_get_name(input_image input_name)
 ```
 
 **Реализация через макрос:** [html_image_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-188) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10545,7 +10545,7 @@ dom_exception dom_html_image_element_get_src ( dom_html_image_element * image , 
 **Форма вызова [`dom_html_image_element_get_src`](../document.lm2#L29462):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
+document.dom\libdom\dom_html_image_element_get_src(input_image input_src)
 ```
 
 **Реализация через макрос:** [html_image_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-193) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10576,7 +10576,7 @@ dom_exception dom_html_image_element_get_use_map ( dom_html_image_element * imag
 **Форма вызова [`dom_html_image_element_get_use_map`](../document.lm2#L29473):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
+document.dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
 ```
 
 **Реализация через макрос:** [html_image_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-194) · [тело макроса: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-151)
@@ -10607,7 +10607,7 @@ dom_exception dom_html_image_element_get_vspace ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_get_vspace`](../document.lm2#L29370):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
+document.dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 ```
 
 **Реализация C:** [html_image_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-224)
@@ -10638,7 +10638,7 @@ dom_exception dom_html_image_element_get_width ( dom_html_image_element * image 
 **Форма вызова [`dom_html_image_element_get_width`](../document.lm2#L29381):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
+document.dom\libdom\dom_html_image_element_get_width(input_image input_width)
 ```
 
 <a id="worked-capi_3b29c50e550657ae"></a>
@@ -10647,7 +10647,7 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 Вызовем `dom_html_image_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_image_element_get_width(image width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_image_element_get_width(image width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -10681,7 +10681,7 @@ dom_exception dom_html_image_element_set_align ( dom_html_image_element * image 
 **Форма вызова [`dom_html_image_element_set_align`](../document.lm2#L29270):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
+document.dom\libdom\dom_html_image_element_set_align(input_image input_align)
 ```
 
 **Реализация через макрос:** [html_image_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-189) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10712,7 +10712,7 @@ dom_exception dom_html_image_element_set_alt ( dom_html_image_element * image , 
 **Форма вызова [`dom_html_image_element_set_alt`](../document.lm2#L29281):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
+document.dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 ```
 
 **Реализация через макрос:** [html_image_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-190) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10743,7 +10743,7 @@ dom_exception dom_html_image_element_set_border ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_set_border`](../document.lm2#L29292):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
+document.dom\libdom\dom_html_image_element_set_border(input_image input_border)
 ```
 
 **Реализация через макрос:** [html_image_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-191) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10774,7 +10774,7 @@ dom_exception dom_html_image_element_set_height ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_set_height`](../document.lm2#L29211):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
+document.dom\libdom\dom_html_image_element_set_height(input_image input_height)
 ```
 
 **Реализация C:** [html_image_element.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-203)
@@ -10805,7 +10805,7 @@ dom_exception dom_html_image_element_set_hspace ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_set_hspace`](../document.lm2#L29222):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
+document.dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 ```
 
 **Реализация C:** [html_image_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-217)
@@ -10838,7 +10838,7 @@ dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele ,
 **Форма вызова [`dom_html_image_element_set_is_map`](../document.lm2#L29258):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
+document.dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 ```
 
 **Реализация C:** [html_image_element.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-273)
@@ -10869,7 +10869,7 @@ dom_exception dom_html_image_element_set_long_desc ( dom_html_image_element * im
 **Форма вызова [`dom_html_image_element_set_long_desc`](../document.lm2#L29303):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
+document.dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
 ```
 
 **Реализация через макрос:** [html_image_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-192) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10900,7 +10900,7 @@ dom_exception dom_html_image_element_set_name ( dom_html_image_element * image ,
 **Форма вызова [`dom_html_image_element_set_name`](../document.lm2#L29314):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
+document.dom\libdom\dom_html_image_element_set_name(input_image input_name)
 ```
 
 **Реализация через макрос:** [html_image_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-188) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10931,7 +10931,7 @@ dom_exception dom_html_image_element_set_src ( dom_html_image_element * image , 
 **Форма вызова [`dom_html_image_element_set_src`](../document.lm2#L29325):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
+document.dom\libdom\dom_html_image_element_set_src(input_image input_src)
 ```
 
 **Реализация через макрос:** [html_image_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-193) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10962,7 +10962,7 @@ dom_exception dom_html_image_element_set_use_map ( dom_html_image_element * imag
 **Форма вызова [`dom_html_image_element_set_use_map`](../document.lm2#L29336):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
+document.dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
 ```
 
 **Реализация через макрос:** [html_image_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-194) · [тело макроса: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-168)
@@ -10993,7 +10993,7 @@ dom_exception dom_html_image_element_set_vspace ( dom_html_image_element * image
 **Форма вызова [`dom_html_image_element_set_vspace`](../document.lm2#L29233):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
+document.dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 ```
 
 **Реализация C:** [html_image_element.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-231)
@@ -11024,7 +11024,7 @@ dom_exception dom_html_image_element_set_width ( dom_html_image_element * image 
 **Форма вызова [`dom_html_image_element_set_width`](../document.lm2#L29244):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
+document.dom\libdom\dom_html_image_element_set_width(input_image input_width)
 ```
 
 **Реализация C:** [html_image_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=ru#line-245)
@@ -11056,7 +11056,7 @@ dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
 **Форма вызова [`dom_html_input_element_blur`](../document.lm2#L35744):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_blur(input_ele)
+document.dom\libdom\dom_html_input_element_blur(input_ele)
 ```
 
 **Реализация C:** [html_input_element.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-469)
@@ -11088,7 +11088,7 @@ dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
 **Форма вызова [`dom_html_input_element_click`](../document.lm2#L35751):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_click(input_ele)
+document.dom\libdom\dom_html_input_element_click(input_ele)
 ```
 
 **Реализация C:** [html_input_element.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-529)
@@ -11120,7 +11120,7 @@ dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
 **Форма вызова [`dom_html_input_element_focus`](../document.lm2#L35758):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_focus(input_ele)
+document.dom\libdom\dom_html_input_element_focus(input_ele)
 ```
 
 **Реализация C:** [html_input_element.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-489)
@@ -11151,7 +11151,7 @@ dom_exception dom_html_input_element_get_accept ( dom_html_input_element * input
 **Форма вызова [`dom_html_input_element_get_accept`](../document.lm2#L29752):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
+document.dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 ```
 
 **Реализация через макрос:** [html_input_element.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-393) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11182,7 +11182,7 @@ dom_exception dom_html_input_element_get_access_key ( dom_html_input_element * i
 **Форма вызова [`dom_html_input_element_get_access_key`](../document.lm2#L29763):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
+document.dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
 ```
 
 **Реализация через макрос:** [html_input_element.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-394) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11213,7 +11213,7 @@ dom_exception dom_html_input_element_get_align ( dom_html_input_element * input 
 **Форма вызова [`dom_html_input_element_get_align`](../document.lm2#L29774):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
+document.dom\libdom\dom_html_input_element_get_align(input_input input_align)
 ```
 
 **Реализация через макрос:** [html_input_element.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-395) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11244,7 +11244,7 @@ dom_exception dom_html_input_element_get_alt ( dom_html_input_element * input , 
 **Форма вызова [`dom_html_input_element_get_alt`](../document.lm2#L29785):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
+document.dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 ```
 
 **Реализация через макрос:** [html_input_element.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-396) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11277,7 +11277,7 @@ dom_exception dom_html_input_element_get_checked ( dom_html_input_element * inpu
 **Форма вызова [`dom_html_input_element_get_checked`](../document.lm2#L29689):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
+document.dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
 ```
 
 **Реализация C:** [html_input_element.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-166)
@@ -11310,7 +11310,7 @@ dom_exception dom_html_input_element_get_default_checked ( dom_html_input_elemen
 **Форма вызова [`dom_html_input_element_get_default_checked`](../document.lm2#L29702):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
+document.dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
 ```
 
 **Реализация C:** [html_input_element.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-239)
@@ -11343,7 +11343,7 @@ dom_exception dom_html_input_element_get_default_value ( dom_html_input_element 
 **Форма вызова [`dom_html_input_element_get_default_value`](../document.lm2#L29798):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
+document.dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
 ```
 
 **Реализация C:** [html_input_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-199)
@@ -11376,7 +11376,7 @@ dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * inp
 **Форма вызова [`dom_html_input_element_get_disabled`](../document.lm2#L29715):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
+document.dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
 ```
 
 **Реализация C:** [html_input_element.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-110)
@@ -11407,7 +11407,7 @@ dom_exception dom_html_input_element_get_form ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_get_form`](../document.lm2#L29740):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
+document.dom\libdom\dom_html_input_element_get_form(input_input input_form)
 ```
 
 **Реализация C:** [html_input_element.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-444)
@@ -11438,7 +11438,7 @@ dom_exception dom_html_input_element_get_max_length ( dom_html_input_element * i
 **Форма вызова [`dom_html_input_element_get_max_length`](../document.lm2#L29664):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
+document.dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
 ```
 
 **Реализация C:** [html_input_element.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-430)
@@ -11469,7 +11469,7 @@ dom_exception dom_html_input_element_get_name ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_get_name`](../document.lm2#L29809):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
+document.dom\libdom\dom_html_input_element_get_name(input_input input_name)
 ```
 
 **Реализация через макрос:** [html_input_element.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-397) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11502,7 +11502,7 @@ dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * in
 **Форма вызова [`dom_html_input_element_get_read_only`](../document.lm2#L29728):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
+document.dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
 ```
 
 **Реализация C:** [html_input_element.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-138)
@@ -11533,7 +11533,7 @@ dom_exception dom_html_input_element_get_size ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_get_size`](../document.lm2#L29652):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
+document.dom\libdom\dom_html_input_element_get_size(input_input input_size)
 ```
 
 **Реализация C:** [html_input_element.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-403)
@@ -11564,7 +11564,7 @@ dom_exception dom_html_input_element_get_src ( dom_html_input_element * input , 
 **Форма вызова [`dom_html_input_element_get_src`](../document.lm2#L29820):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
+document.dom\libdom\dom_html_input_element_get_src(input_input input_src)
 ```
 
 **Реализация через макрос:** [html_input_element.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-398) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11595,7 +11595,7 @@ dom_exception dom_html_input_element_get_tab_index ( dom_html_input_element * in
 **Форма вызова [`dom_html_input_element_get_tab_index`](../document.lm2#L29675):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
+document.dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
 ```
 
 **Реализация C:** [html_input_element.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-416)
@@ -11626,7 +11626,7 @@ dom_exception dom_html_input_element_get_type ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_get_type`](../document.lm2#L29831):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
+document.dom\libdom\dom_html_input_element_get_type(input_input input_type)
 ```
 
 **Реализация через макрос:** [html_input_element.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-399) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11657,7 +11657,7 @@ dom_exception dom_html_input_element_get_use_map ( dom_html_input_element * inpu
 **Форма вызова [`dom_html_input_element_get_use_map`](../document.lm2#L29842):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
+document.dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
 ```
 
 **Реализация через макрос:** [html_input_element.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-400) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11688,7 +11688,7 @@ dom_exception dom_html_input_element_get_value ( dom_html_input_element * input 
 **Форма вызова [`dom_html_input_element_get_value`](../document.lm2#L29853):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
+document.dom\libdom\dom_html_input_element_get_value(input_input input_value)
 ```
 
 **Реализация через макрос:** [html_input_element.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-401) · [тело макроса: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-356)
@@ -11720,7 +11720,7 @@ dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
 **Форма вызова [`dom_html_input_element_select`](../document.lm2#L35765):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_select(input_ele)
+document.dom\libdom\dom_html_input_element_select(input_ele)
 ```
 
 **Реализация C:** [html_input_element.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-509)
@@ -11751,7 +11751,7 @@ dom_exception dom_html_input_element_set_accept ( dom_html_input_element * input
 **Форма вызова [`dom_html_input_element_set_accept`](../document.lm2#L29550):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
+document.dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 ```
 
 **Реализация через макрос:** [html_input_element.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-393) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -11782,7 +11782,7 @@ dom_exception dom_html_input_element_set_access_key ( dom_html_input_element * i
 **Форма вызова [`dom_html_input_element_set_access_key`](../document.lm2#L29561):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
+document.dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
 ```
 
 **Реализация через макрос:** [html_input_element.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-394) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -11813,7 +11813,7 @@ dom_exception dom_html_input_element_set_align ( dom_html_input_element * input 
 **Форма вызова [`dom_html_input_element_set_align`](../document.lm2#L29572):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
+document.dom\libdom\dom_html_input_element_set_align(input_input input_align)
 ```
 
 **Реализация через макрос:** [html_input_element.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-395) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -11844,7 +11844,7 @@ dom_exception dom_html_input_element_set_alt ( dom_html_input_element * input , 
 **Форма вызова [`dom_html_input_element_set_alt`](../document.lm2#L29583):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
+document.dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 ```
 
 **Реализация через макрос:** [html_input_element.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-396) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -11877,7 +11877,7 @@ dom_exception dom_html_input_element_set_checked ( dom_html_input_element * inpu
 **Форма вызова [`dom_html_input_element_set_checked`](../document.lm2#L29499):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
+document.dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
 ```
 
 **Реализация C:** [html_input_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-185)
@@ -11910,7 +11910,7 @@ dom_exception dom_html_input_element_set_default_checked ( dom_html_input_elemen
 **Форма вызова [`dom_html_input_element_set_default_checked`](../document.lm2#L29512):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
+document.dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
 ```
 
 **Реализация C:** [html_input_element.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-254)
@@ -11943,7 +11943,7 @@ dom_exception dom_html_input_element_set_default_value ( dom_html_input_element 
 **Форма вызова [`dom_html_input_element_set_default_value`](../document.lm2#L29596):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
+document.dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
 ```
 
 **Реализация C:** [html_input_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-217)
@@ -11976,7 +11976,7 @@ dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * inp
 **Форма вызова [`dom_html_input_element_set_disabled`](../document.lm2#L29525):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
+document.dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
 ```
 
 **Реализация C:** [html_input_element.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-124)
@@ -12007,7 +12007,7 @@ dom_exception dom_html_input_element_set_max_length ( dom_html_input_element * i
 **Форма вызова [`dom_html_input_element_set_max_length`](../document.lm2#L29865):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
+document.dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
 ```
 
 **Реализация C:** [html_input_element.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-437)
@@ -12038,7 +12038,7 @@ dom_exception dom_html_input_element_set_name ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_set_name`](../document.lm2#L29607):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
+document.dom\libdom\dom_html_input_element_set_name(input_input input_name)
 ```
 
 **Реализация через макрос:** [html_input_element.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-397) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -12071,7 +12071,7 @@ dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * in
 **Форма вызова [`dom_html_input_element_set_read_only`](../document.lm2#L29538):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
+document.dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
 ```
 
 **Реализация C:** [html_input_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-152)
@@ -12102,7 +12102,7 @@ dom_exception dom_html_input_element_set_size ( dom_html_input_element * input ,
 **Форма вызова [`dom_html_input_element_set_size`](../document.lm2#L29485):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
+document.dom\libdom\dom_html_input_element_set_size(input_input input_size)
 ```
 
 <a id="worked-capi_d638dec61d6b0114"></a>
@@ -12111,7 +12111,7 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 Вызовем `dom_html_input_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_input_element_set_size(input size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_input_element_set_size(input size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -12145,7 +12145,7 @@ dom_exception dom_html_input_element_set_src ( dom_html_input_element * input , 
 **Форма вызова [`dom_html_input_element_set_src`](../document.lm2#L29618):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
+document.dom\libdom\dom_html_input_element_set_src(input_input input_src)
 ```
 
 **Реализация через макрос:** [html_input_element.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-398) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -12176,7 +12176,7 @@ dom_exception dom_html_input_element_set_tab_index ( dom_html_input_element * in
 **Форма вызова [`dom_html_input_element_set_tab_index`](../document.lm2#L29876):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
+document.dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
 ```
 
 **Реализация C:** [html_input_element.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-423)
@@ -12207,7 +12207,7 @@ dom_exception dom_html_input_element_set_use_map ( dom_html_input_element * inpu
 **Форма вызова [`dom_html_input_element_set_use_map`](../document.lm2#L29629):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
+document.dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
 ```
 
 **Реализация через макрос:** [html_input_element.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-400) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -12238,7 +12238,7 @@ dom_exception dom_html_input_element_set_value ( dom_html_input_element * input 
 **Форма вызова [`dom_html_input_element_set_value`](../document.lm2#L29640):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
+document.dom\libdom\dom_html_input_element_set_value(input_input input_value)
 ```
 
 **Реализация через макрос:** [html_input_element.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-401) · [тело макроса: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=ru#line-373)
@@ -12271,7 +12271,7 @@ dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele
 **Форма вызова [`dom_html_isindex_element_get_form`](../document.lm2#L29914):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 ```
 
 **Реализация C:** [html_isindex_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=ru#line-195)
@@ -12302,7 +12302,7 @@ dom_exception dom_html_isindex_element_get_prompt ( dom_html_isindex_element * e
 **Форма вызова [`dom_html_isindex_element_get_prompt`](../document.lm2#L29900):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
+document.dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 ```
 
 **Реализация через макрос:** [html_isindex_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=ru#line-184) · [тело макроса: html_isindex_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=ru#line-148)
@@ -12333,7 +12333,7 @@ dom_exception dom_html_isindex_element_set_prompt ( dom_html_isindex_element * e
 **Форма вызова [`dom_html_isindex_element_set_prompt`](../document.lm2#L29888):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
+document.dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 ```
 
 **Реализация через макрос:** [html_isindex_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=ru#line-184) · [тело макроса: html_isindex_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=ru#line-165)
@@ -12364,7 +12364,7 @@ dom_exception dom_html_label_element_get_access_key ( dom_html_label_element * e
 **Форма вызова [`dom_html_label_element_get_access_key`](../document.lm2#L29963):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
+document.dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
 ```
 
 **Реализация через макрос:** [html_label_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-217) · [тело макроса: html_label_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-181)
@@ -12397,7 +12397,7 @@ dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , d
 **Форма вызова [`dom_html_label_element_get_form`](../document.lm2#L29951):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 ```
 
 <a id="worked-capi_b42e50bc2d8e7d76"></a>
@@ -12406,7 +12406,7 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 Вызовем `dom_html_label_element_get_form` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_label_element_get_form(ele form)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_label_element_get_form(ele form)
 matched :int (observed = expectedStatus)
 ```
 
@@ -12440,7 +12440,7 @@ dom_exception dom_html_label_element_get_html_for ( dom_html_label_element * ele
 **Форма вызова [`dom_html_label_element_get_html_for`](../document.lm2#L29974):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
+document.dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
 ```
 
 **Реализация через макрос:** [html_label_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-218) · [тело макроса: html_label_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-181)
@@ -12471,7 +12471,7 @@ dom_exception dom_html_label_element_set_access_key ( dom_html_label_element * e
 **Форма вызова [`dom_html_label_element_set_access_key`](../document.lm2#L29926):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
+document.dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
 ```
 
 **Реализация через макрос:** [html_label_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-217) · [тело макроса: html_label_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-198)
@@ -12502,7 +12502,7 @@ dom_exception dom_html_label_element_set_html_for ( dom_html_label_element * ele
 **Форма вызова [`dom_html_label_element_set_html_for`](../document.lm2#L29937):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
+document.dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
 ```
 
 **Реализация через макрос:** [html_label_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-218) · [тело макроса: html_label_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=ru#line-198)
@@ -12533,7 +12533,7 @@ dom_exception dom_html_legend_element_get_access_key ( dom_html_legend_element *
 **Форма вызова [`dom_html_legend_element_get_access_key`](../document.lm2#L30023):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
+document.dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
 ```
 
 **Реализация через макрос:** [html_legend_element.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-222) · [тело макроса: html_legend_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-185)
@@ -12564,7 +12564,7 @@ dom_exception dom_html_legend_element_get_align ( dom_html_legend_element * elem
 **Форма вызова [`dom_html_legend_element_get_align`](../document.lm2#L30034):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 ```
 
 **Реализация C:** [html_legend_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-225)
@@ -12597,7 +12597,7 @@ dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele ,
 **Форма вызова [`dom_html_legend_element_get_form`](../document.lm2#L30011):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 ```
 
 **Реализация C:** [html_legend_element.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-96)
@@ -12628,7 +12628,7 @@ dom_exception dom_html_legend_element_set_access_key ( dom_html_legend_element *
 **Форма вызова [`dom_html_legend_element_set_access_key`](../document.lm2#L29997):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
+document.dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
 ```
 
 **Реализация через макрос:** [html_legend_element.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-222) · [тело макроса: html_legend_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-202)
@@ -12659,7 +12659,7 @@ dom_exception dom_html_legend_element_set_align ( dom_html_legend_element * ele 
 **Форма вызова [`dom_html_legend_element_set_align`](../document.lm2#L29986):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
+document.dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 ```
 
 **Реализация через макрос:** [html_legend_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-223) · [тело макроса: html_legend_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=ru#line-202)
@@ -12690,7 +12690,7 @@ dom_exception dom_html_li_element_get_type ( dom_html_li_element * ele , dom_str
 **Форма вызова [`dom_html_li_element_get_type`](../document.lm2#L30084):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_li_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-211) · [тело макроса: html_li_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-174)
@@ -12723,7 +12723,7 @@ dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_lo
 **Форма вызова [`dom_html_li_element_get_value`](../document.lm2#L30060):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 ```
 
 **Реализация C:** [html_li_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-92)
@@ -12754,7 +12754,7 @@ dom_exception dom_html_li_element_set_type ( dom_html_li_element * ele , dom_str
 **Форма вызова [`dom_html_li_element_set_type`](../document.lm2#L30072):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_li_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-211) · [тело макроса: html_li_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-191)
@@ -12787,7 +12787,7 @@ dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_lo
 **Форма вызова [`dom_html_li_element_set_value`](../document.lm2#L30047):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 ```
 
 **Реализация C:** [html_li_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=ru#line-104)
@@ -12818,7 +12818,7 @@ dom_exception dom_html_link_element_get_charset ( dom_html_link_element * ele , 
 **Форма вызова [`dom_html_link_element_get_charset`](../document.lm2#L30213):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
+document.dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 ```
 
 **Реализация через макрос:** [html_link_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-214) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -12851,7 +12851,7 @@ dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele ,
 **Форма вызова [`dom_html_link_element_get_disabled`](../document.lm2#L30201):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_link_element.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-95)
@@ -12882,7 +12882,7 @@ dom_exception dom_html_link_element_get_href ( dom_html_link_element * ele , dom
 **Форма вызова [`dom_html_link_element_get_href`](../document.lm2#L30224):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
+document.dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 ```
 
 **Реализация через макрос:** [html_link_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-215) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -12913,7 +12913,7 @@ dom_exception dom_html_link_element_get_hreflang ( dom_html_link_element * ele ,
 **Форма вызова [`dom_html_link_element_get_hreflang`](../document.lm2#L30235):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
+document.dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 ```
 
 **Реализация через макрос:** [html_link_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-216) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -12944,7 +12944,7 @@ dom_exception dom_html_link_element_get_media ( dom_html_link_element * ele , do
 **Форма вызова [`dom_html_link_element_get_media`](../document.lm2#L30246):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
+document.dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 ```
 
 **Реализация через макрос:** [html_link_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-217) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -12975,7 +12975,7 @@ dom_exception dom_html_link_element_get_rel ( dom_html_link_element * ele , dom_
 **Форма вызова [`dom_html_link_element_get_rel`](../document.lm2#L30257):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
+document.dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 ```
 
 **Реализация через макрос:** [html_link_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-218) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13006,7 +13006,7 @@ dom_exception dom_html_link_element_get_rev ( dom_html_link_element * ele , dom_
 **Форма вызова [`dom_html_link_element_get_rev`](../document.lm2#L30268):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
+document.dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 ```
 
 **Реализация через макрос:** [html_link_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-219) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13037,7 +13037,7 @@ dom_exception dom_html_link_element_get_target ( dom_html_link_element * ele , d
 **Форма вызова [`dom_html_link_element_get_target`](../document.lm2#L30279):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
+document.dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 ```
 
 **Реализация через макрос:** [html_link_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-220) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13068,7 +13068,7 @@ dom_exception dom_html_link_element_get_type ( dom_html_link_element * ele , dom
 **Форма вызова [`dom_html_link_element_get_type`](../document.lm2#L30290):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_link_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-221) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13099,7 +13099,7 @@ dom_exception dom_html_link_element_set_charset ( dom_html_link_element * ele , 
 **Форма вызова [`dom_html_link_element_set_charset`](../document.lm2#L30110):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
+document.dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 ```
 
 **Реализация через макрос:** [html_link_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-214) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13132,7 +13132,7 @@ dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele ,
 **Форма вызова [`dom_html_link_element_set_disabled`](../document.lm2#L30098):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_link_element.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-109)
@@ -13163,7 +13163,7 @@ dom_exception dom_html_link_element_set_href ( dom_html_link_element * ele , dom
 **Форма вызова [`dom_html_link_element_set_href`](../document.lm2#L30121):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
+document.dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 ```
 
 **Реализация через макрос:** [html_link_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-215) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13194,7 +13194,7 @@ dom_exception dom_html_link_element_set_hreflang ( dom_html_link_element * ele ,
 **Форма вызова [`dom_html_link_element_set_hreflang`](../document.lm2#L30132):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
+document.dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 ```
 
 **Реализация через макрос:** [html_link_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-216) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13225,7 +13225,7 @@ dom_exception dom_html_link_element_set_media ( dom_html_link_element * ele , do
 **Форма вызова [`dom_html_link_element_set_media`](../document.lm2#L30143):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
+document.dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 ```
 
 **Реализация через макрос:** [html_link_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-217) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13256,7 +13256,7 @@ dom_exception dom_html_link_element_set_rel ( dom_html_link_element * ele , dom_
 **Форма вызова [`dom_html_link_element_set_rel`](../document.lm2#L30154):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
+document.dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 ```
 
 **Реализация через макрос:** [html_link_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-218) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13287,7 +13287,7 @@ dom_exception dom_html_link_element_set_rev ( dom_html_link_element * ele , dom_
 **Форма вызова [`dom_html_link_element_set_rev`](../document.lm2#L30165):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
+document.dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 ```
 
 **Реализация через макрос:** [html_link_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-219) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13318,7 +13318,7 @@ dom_exception dom_html_link_element_set_target ( dom_html_link_element * ele , d
 **Форма вызова [`dom_html_link_element_set_target`](../document.lm2#L30176):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
+document.dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 ```
 
 **Реализация через макрос:** [html_link_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-220) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13349,7 +13349,7 @@ dom_exception dom_html_link_element_set_type ( dom_html_link_element * ele , dom
 **Форма вызова [`dom_html_link_element_set_type`](../document.lm2#L30187):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_link_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-221) · [тело макроса: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=ru#line-179)
@@ -13382,7 +13382,7 @@ dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_
 **Форма вызова [`dom_html_map_element_get_areas`](../document.lm2#L30316):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
+document.dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 ```
 
 **Реализация C:** [html_map_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-213)
@@ -13413,7 +13413,7 @@ dom_exception dom_html_map_element_get_name ( dom_html_map_element * ele , dom_s
 **Форма вызова [`dom_html_map_element_get_name`](../document.lm2#L30328):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 ```
 
 **Реализация через макрос:** [html_map_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-190) · [тело макроса: html_map_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-153)
@@ -13444,7 +13444,7 @@ dom_exception dom_html_map_element_set_name ( dom_html_map_element * ele , dom_s
 **Форма вызова [`dom_html_map_element_set_name`](../document.lm2#L30302):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 ```
 
 **Реализация через макрос:** [html_map_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-190) · [тело макроса: html_map_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=ru#line-170)
@@ -13477,7 +13477,7 @@ dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , 
 **Форма вызова [`dom_html_menu_element_get_compact`](../document.lm2#L30356):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_menu_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=ru#line-94)
@@ -13510,7 +13510,7 @@ dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , 
 **Форма вызова [`dom_html_menu_element_set_compact`](../document.lm2#L30342):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_menu_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=ru#line-108)
@@ -13541,7 +13541,7 @@ dom_exception dom_html_meta_element_get_content ( dom_html_meta_element * ele , 
 **Форма вызова [`dom_html_meta_element_get_content`](../document.lm2#L30413):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
+document.dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-181) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13572,7 +13572,7 @@ dom_exception dom_html_meta_element_get_http_equiv ( dom_html_meta_element * ele
 **Форма вызова [`dom_html_meta_element_get_http_equiv`](../document.lm2#L30424):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
+document.dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-182) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13603,7 +13603,7 @@ dom_exception dom_html_meta_element_get_name ( dom_html_meta_element * ele , dom
 **Форма вызова [`dom_html_meta_element_get_name`](../document.lm2#L30435):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-183) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13634,7 +13634,7 @@ dom_exception dom_html_meta_element_get_scheme ( dom_html_meta_element * ele , d
 **Форма вызова [`dom_html_meta_element_get_scheme`](../document.lm2#L30446):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
+document.dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-184) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13665,7 +13665,7 @@ dom_exception dom_html_meta_element_set_content ( dom_html_meta_element * ele , 
 **Форма вызова [`dom_html_meta_element_set_content`](../document.lm2#L30368):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
+document.dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-181) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13696,7 +13696,7 @@ dom_exception dom_html_meta_element_set_http_equiv ( dom_html_meta_element * ele
 **Форма вызова [`dom_html_meta_element_set_http_equiv`](../document.lm2#L30379):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
+document.dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-182) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13727,7 +13727,7 @@ dom_exception dom_html_meta_element_set_name ( dom_html_meta_element * ele , dom
 **Форма вызова [`dom_html_meta_element_set_name`](../document.lm2#L30390):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-183) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13758,7 +13758,7 @@ dom_exception dom_html_meta_element_set_scheme ( dom_html_meta_element * ele , d
 **Форма вызова [`dom_html_meta_element_set_scheme`](../document.lm2#L30401):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
+document.dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 ```
 
 **Реализация через макрос:** [html_meta_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-184) · [тело макроса: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=ru#line-146)
@@ -13789,7 +13789,7 @@ dom_exception dom_html_mod_element_get_cite ( dom_html_mod_element * ele , dom_s
 **Форма вызова [`dom_html_mod_element_get_cite`](../document.lm2#L30481):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
+document.dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 ```
 
 **Реализация через макрос:** [html_mod_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-188) · [тело макроса: html_mod_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-151)
@@ -13820,7 +13820,7 @@ dom_exception dom_html_mod_element_get_date_time ( dom_html_mod_element * ele , 
 **Форма вызова [`dom_html_mod_element_get_date_time`](../document.lm2#L30492):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
+document.dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
 ```
 
 **Реализация через макрос:** [html_mod_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-189) · [тело макроса: html_mod_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-151)
@@ -13851,7 +13851,7 @@ dom_exception dom_html_mod_element_set_cite ( dom_html_mod_element * ele , dom_s
 **Форма вызова [`dom_html_mod_element_set_cite`](../document.lm2#L30458):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
+document.dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 ```
 
 **Реализация через макрос:** [html_mod_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-188) · [тело макроса: html_mod_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-168)
@@ -13882,7 +13882,7 @@ dom_exception dom_html_mod_element_set_date_time ( dom_html_mod_element * ele , 
 **Форма вызова [`dom_html_mod_element_set_date_time`](../document.lm2#L30469):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
+document.dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
 ```
 
 **Реализация через макрос:** [html_mod_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-189) · [тело макроса: html_mod_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=ru#line-168)
@@ -13913,7 +13913,7 @@ dom_exception dom_html_object_element_get_align ( dom_html_object_element * obje
 **Форма вызова [`dom_html_object_element_get_align`](../document.lm2#L30731):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
+document.dom\libdom\dom_html_object_element_get_align(input_object input_align)
 ```
 
 **Реализация через макрос:** [html_object_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-191) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -13944,7 +13944,7 @@ dom_exception dom_html_object_element_get_archive ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_get_archive`](../document.lm2#L30742):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
+document.dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
 ```
 
 **Реализация через макрос:** [html_object_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-192) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -13975,7 +13975,7 @@ dom_exception dom_html_object_element_get_border ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_get_border`](../document.lm2#L30753):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_border(input_object input_border)
+document.dom\libdom\dom_html_object_element_get_border(input_object input_border)
 ```
 
 **Реализация через макрос:** [html_object_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-193) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14006,7 +14006,7 @@ dom_exception dom_html_object_element_get_code ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_get_code`](../document.lm2#L30775):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
+document.dom\libdom\dom_html_object_element_get_code(input_object input_code)
 ```
 
 **Реализация через макрос:** [html_object_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-190) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14037,7 +14037,7 @@ dom_exception dom_html_object_element_get_code_base ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_get_code_base`](../document.lm2#L30764):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
+document.dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
 ```
 
 **Реализация через макрос:** [html_object_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-194) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14068,7 +14068,7 @@ dom_exception dom_html_object_element_get_code_type ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_get_code_type`](../document.lm2#L30786):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
+document.dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
 ```
 
 **Реализация через макрос:** [html_object_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-195) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14099,7 +14099,7 @@ dom_exception dom_html_object_element_get_content_document ( dom_html_object_ele
 **Форма вызова [`dom_html_object_element_get_content_document`](../document.lm2#L30707):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
+document.dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
 ```
 
 **Реализация C:** [html_object_element.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-286)
@@ -14130,7 +14130,7 @@ dom_exception dom_html_object_element_get_data ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_get_data`](../document.lm2#L30797):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
+document.dom\libdom\dom_html_object_element_get_data(input_object input_data)
 ```
 
 **Реализация через макрос:** [html_object_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-196) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14161,7 +14161,7 @@ dom_exception dom_html_object_element_get_declare ( dom_html_object_element * el
 **Форма вызова [`dom_html_object_element_get_declare`](../document.lm2#L30694):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
+document.dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 ```
 
 **Реализация C:** [html_object_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-246)
@@ -14192,7 +14192,7 @@ dom_exception dom_html_object_element_get_form ( dom_html_object_element * ele ,
 **Форма вызова [`dom_html_object_element_get_form`](../document.lm2#L30719):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 ```
 
 **Реализация C:** [html_object_element.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-260)
@@ -14223,7 +14223,7 @@ dom_exception dom_html_object_element_get_height ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_get_height`](../document.lm2#L30808):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_height(input_object input_height)
+document.dom\libdom\dom_html_object_element_get_height(input_object input_height)
 ```
 
 **Реализация через макрос:** [html_object_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-197) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14254,7 +14254,7 @@ dom_exception dom_html_object_element_get_hspace ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_get_hspace`](../document.lm2#L30660):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
+document.dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
 ```
 
 **Реализация C:** [html_object_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-204)
@@ -14285,7 +14285,7 @@ dom_exception dom_html_object_element_get_name ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_get_name`](../document.lm2#L30819):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
+document.dom\libdom\dom_html_object_element_get_name(input_object input_name)
 ```
 
 **Реализация через макрос:** [html_object_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-198) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14316,7 +14316,7 @@ dom_exception dom_html_object_element_get_standby ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_get_standby`](../document.lm2#L30830):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
+document.dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
 ```
 
 **Реализация через макрос:** [html_object_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-199) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14347,7 +14347,7 @@ dom_exception dom_html_object_element_get_tab_index ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_get_tab_index`](../document.lm2#L30671):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
+document.dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
 ```
 
 **Реализация C:** [html_object_element.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-232)
@@ -14378,7 +14378,7 @@ dom_exception dom_html_object_element_get_type ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_get_type`](../document.lm2#L30841):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
+document.dom\libdom\dom_html_object_element_get_type(input_object input_type)
 ```
 
 **Реализация через макрос:** [html_object_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-200) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14409,7 +14409,7 @@ dom_exception dom_html_object_element_get_use_map ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_get_use_map`](../document.lm2#L30852):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
+document.dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
 ```
 
 **Реализация через макрос:** [html_object_element.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-201) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14440,7 +14440,7 @@ dom_exception dom_html_object_element_get_vspace ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_get_vspace`](../document.lm2#L30682):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
+document.dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
 ```
 
 **Реализация C:** [html_object_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-218)
@@ -14471,7 +14471,7 @@ dom_exception dom_html_object_element_get_width ( dom_html_object_element * obje
 **Форма вызова [`dom_html_object_element_get_width`](../document.lm2#L30863):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
+document.dom\libdom\dom_html_object_element_get_width(input_object input_width)
 ```
 
 **Реализация через макрос:** [html_object_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-202) · [тело макроса: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-153)
@@ -14502,7 +14502,7 @@ dom_exception dom_html_object_element_set_align ( dom_html_object_element * obje
 **Форма вызова [`dom_html_object_element_set_align`](../document.lm2#L30516):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
+document.dom\libdom\dom_html_object_element_set_align(input_object input_align)
 ```
 
 **Реализация через макрос:** [html_object_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-191) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14533,7 +14533,7 @@ dom_exception dom_html_object_element_set_archive ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_set_archive`](../document.lm2#L30527):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
+document.dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
 ```
 
 **Реализация через макрос:** [html_object_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-192) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14564,7 +14564,7 @@ dom_exception dom_html_object_element_set_border ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_set_border`](../document.lm2#L30538):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_border(input_object input_border)
+document.dom\libdom\dom_html_object_element_set_border(input_object input_border)
 ```
 
 **Реализация через макрос:** [html_object_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-193) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14595,7 +14595,7 @@ dom_exception dom_html_object_element_set_code ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_set_code`](../document.lm2#L30560):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
+document.dom\libdom\dom_html_object_element_set_code(input_object input_code)
 ```
 
 **Реализация через макрос:** [html_object_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-190) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14626,7 +14626,7 @@ dom_exception dom_html_object_element_set_code_base ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_set_code_base`](../document.lm2#L30549):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
+document.dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
 ```
 
 **Реализация через макрос:** [html_object_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-194) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14657,7 +14657,7 @@ dom_exception dom_html_object_element_set_code_type ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_set_code_type`](../document.lm2#L30571):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
+document.dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
 ```
 
 **Реализация через макрос:** [html_object_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-195) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14688,7 +14688,7 @@ dom_exception dom_html_object_element_set_data ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_set_data`](../document.lm2#L30582):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
+document.dom\libdom\dom_html_object_element_set_data(input_object input_data)
 ```
 
 **Реализация через макрос:** [html_object_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-196) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14719,7 +14719,7 @@ dom_exception dom_html_object_element_set_declare ( dom_html_object_element * el
 **Форма вызова [`dom_html_object_element_set_declare`](../document.lm2#L30504):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
+document.dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 ```
 
 **Реализация C:** [html_object_element.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-253)
@@ -14750,7 +14750,7 @@ dom_exception dom_html_object_element_set_height ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_set_height`](../document.lm2#L30593):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_height(input_object input_height)
+document.dom\libdom\dom_html_object_element_set_height(input_object input_height)
 ```
 
 **Реализация через макрос:** [html_object_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-197) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14781,7 +14781,7 @@ dom_exception dom_html_object_element_set_hspace ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_set_hspace`](../document.lm2#L30875):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
+document.dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
 ```
 
 **Реализация C:** [html_object_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-211)
@@ -14812,7 +14812,7 @@ dom_exception dom_html_object_element_set_name ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_set_name`](../document.lm2#L30604):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
+document.dom\libdom\dom_html_object_element_set_name(input_object input_name)
 ```
 
 **Реализация через макрос:** [html_object_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-198) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14843,7 +14843,7 @@ dom_exception dom_html_object_element_set_standby ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_set_standby`](../document.lm2#L30615):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
+document.dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
 ```
 
 **Реализация через макрос:** [html_object_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-199) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14874,7 +14874,7 @@ dom_exception dom_html_object_element_set_tab_index ( dom_html_object_element * 
 **Форма вызова [`dom_html_object_element_set_tab_index`](../document.lm2#L30886):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
+document.dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
 ```
 
 **Реализация C:** [html_object_element.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-239)
@@ -14905,7 +14905,7 @@ dom_exception dom_html_object_element_set_type ( dom_html_object_element * objec
 **Форма вызова [`dom_html_object_element_set_type`](../document.lm2#L30626):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
+document.dom\libdom\dom_html_object_element_set_type(input_object input_type)
 ```
 
 **Реализация через макрос:** [html_object_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-200) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14936,7 +14936,7 @@ dom_exception dom_html_object_element_set_use_map ( dom_html_object_element * ob
 **Форма вызова [`dom_html_object_element_set_use_map`](../document.lm2#L30637):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
+document.dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
 ```
 
 **Реализация через макрос:** [html_object_element.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-201) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -14967,7 +14967,7 @@ dom_exception dom_html_object_element_set_vspace ( dom_html_object_element * obj
 **Форма вызова [`dom_html_object_element_set_vspace`](../document.lm2#L30897):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
+document.dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
 ```
 
 **Реализация C:** [html_object_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-225)
@@ -14998,7 +14998,7 @@ dom_exception dom_html_object_element_set_width ( dom_html_object_element * obje
 **Форма вызова [`dom_html_object_element_set_width`](../document.lm2#L30648):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
+document.dom\libdom\dom_html_object_element_set_width(input_object input_width)
 ```
 
 **Реализация через макрос:** [html_object_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-202) · [тело макроса: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=ru#line-170)
@@ -15031,7 +15031,7 @@ dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele 
 **Форма вызова [`dom_html_olist_element_get_compact`](../document.lm2#L30961):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_olist_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-92)
@@ -15064,7 +15064,7 @@ dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , 
 **Форма вызова [`dom_html_olist_element_get_start`](../document.lm2#L30936):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
+document.dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 ```
 
 **Реализация C:** [html_olist_element.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-116)
@@ -15095,7 +15095,7 @@ dom_exception dom_html_olist_element_get_type ( dom_html_olist_element * ele , d
 **Форма вызова [`dom_html_olist_element_get_type`](../document.lm2#L30973):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_olist_element.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-235) · [тело макроса: html_olist_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-198)
@@ -15128,7 +15128,7 @@ dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele 
 **Форма вызова [`dom_html_olist_element_set_compact`](../document.lm2#L30923):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_olist_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-104)
@@ -15161,7 +15161,7 @@ dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , 
 **Форма вызова [`dom_html_olist_element_set_start`](../document.lm2#L30910):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
+document.dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 ```
 
 **Реализация C:** [html_olist_element.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-128)
@@ -15192,7 +15192,7 @@ dom_exception dom_html_olist_element_set_type ( dom_html_olist_element * ele , d
 **Форма вызова [`dom_html_olist_element_set_type`](../document.lm2#L30948):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_olist_element.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-235) · [тело макроса: html_olist_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=ru#line-215)
@@ -15225,7 +15225,7 @@ dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_eleme
 **Форма вызова [`dom_html_opt_group_element_get_disabled`](../document.lm2#L31013):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
+document.dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
 ```
 
 **Реализация C:** [html_opt_group_element.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-97)
@@ -15281,7 +15281,7 @@ dom_exception dom_html_opt_group_element_get_label ( dom_html_opt_group_element 
 **Форма вызова [`dom_html_opt_group_element_get_label`](../document.lm2#L31025):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
+document.dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
 ```
 
 **Реализация через макрос:** [html_opt_group_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-218) · [тело макроса: html_opt_group_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-181)
@@ -15314,7 +15314,7 @@ dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_eleme
 **Форма вызова [`dom_html_opt_group_element_set_disabled`](../document.lm2#L30987):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
+document.dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
 ```
 
 **Реализация C:** [html_opt_group_element.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-111)
@@ -15345,7 +15345,7 @@ dom_exception dom_html_opt_group_element_set_label ( dom_html_opt_group_element 
 **Форма вызова [`dom_html_opt_group_element_set_label`](../document.lm2#L30999):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
+document.dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
 ```
 
 **Реализация через макрос:** [html_opt_group_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-218) · [тело макроса: html_opt_group_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=ru#line-198)
@@ -15378,7 +15378,7 @@ dom_exception dom_html_option_element_get_default_selected ( dom_html_option_ele
 **Форма вызова [`dom_html_option_element_get_default_selected`](../document.lm2#L31120):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
+document.dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
 ```
 
 **Реализация C:** [html_option_element.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-130)
@@ -15411,7 +15411,7 @@ dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * o
 **Форма вызова [`dom_html_option_element_get_disabled`](../document.lm2#L31133):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
+document.dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
 ```
 
 **Реализация C:** [html_option_element.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-281)
@@ -15444,7 +15444,7 @@ dom_exception dom_html_option_element_get_form ( dom_html_option_element * optio
 **Форма вызова [`dom_html_option_element_get_form`](../document.lm2#L31159):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
+document.dom\libdom\dom_html_option_element_get_form(input_option input_form)
 ```
 
 **Реализация C:** [html_option_element.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-95)
@@ -15477,7 +15477,7 @@ dom_exception dom_html_option_element_get_index ( dom_html_option_element * opti
 **Форма вызова [`dom_html_option_element_get_index`](../document.lm2#L31106):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
+document.dom\libdom\dom_html_option_element_get_index(input_option input_index)
 ```
 
 **Реализация C:** [html_option_element.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-255)
@@ -15510,7 +15510,7 @@ dom_exception dom_html_option_element_get_label ( dom_html_option_element * opti
 **Форма вызова [`dom_html_option_element_get_label`](../document.lm2#L31173):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
+document.dom\libdom\dom_html_option_element_get_label(input_option input_label)
 ```
 
 **Реализация C:** [html_option_element.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-309)
@@ -15543,7 +15543,7 @@ dom_exception dom_html_option_element_get_selected ( dom_html_option_element * o
 **Форма вызова [`dom_html_option_element_get_selected`](../document.lm2#L31146):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
+document.dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
 ```
 
 **Реализация C:** [html_option_element.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-345)
@@ -15576,7 +15576,7 @@ dom_exception dom_html_option_element_get_text ( dom_html_option_element * optio
 **Форма вызова [`dom_html_option_element_get_text`](../document.lm2#L31186):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
+document.dom\libdom\dom_html_option_element_get_text(input_option input_text)
 ```
 
 **Реализация C:** [html_option_element.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-241)
@@ -15609,7 +15609,7 @@ dom_exception dom_html_option_element_get_value ( dom_html_option_element * opti
 **Форма вызова [`dom_html_option_element_get_value`](../document.lm2#L31199):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
+document.dom\libdom\dom_html_option_element_get_value(input_option input_value)
 ```
 
 **Реализация C:** [html_option_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-373)
@@ -15642,7 +15642,7 @@ dom_exception dom_html_option_element_set_default_selected ( dom_html_option_ele
 **Форма вызова [`dom_html_option_element_set_default_selected`](../document.lm2#L31039):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
+document.dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
 ```
 
 **Реализация C:** [html_option_element.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-145)
@@ -15675,7 +15675,7 @@ dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * o
 **Форма вызова [`dom_html_option_element_set_disabled`](../document.lm2#L31052):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
+document.dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
 ```
 
 **Реализация C:** [html_option_element.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-295)
@@ -15708,7 +15708,7 @@ dom_exception dom_html_option_element_set_label ( dom_html_option_element * opti
 **Форма вызова [`dom_html_option_element_set_label`](../document.lm2#L31079):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
+document.dom\libdom\dom_html_option_element_set_label(input_option input_label)
 ```
 
 **Реализация C:** [html_option_element.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-327)
@@ -15741,7 +15741,7 @@ dom_exception dom_html_option_element_set_selected ( dom_html_option_element * o
 **Форма вызова [`dom_html_option_element_set_selected`](../document.lm2#L31065):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
+document.dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
 ```
 
 **Реализация C:** [html_option_element.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-359)
@@ -15774,7 +15774,7 @@ dom_exception dom_html_option_element_set_value ( dom_html_option_element * opti
 **Форма вызова [`dom_html_option_element_set_value`](../document.lm2#L31092):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
+document.dom\libdom\dom_html_option_element_set_value(input_option input_value)
 ```
 
 **Реализация C:** [html_option_element.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=ru#line-402)
@@ -15807,7 +15807,7 @@ dom_exception dom_html_options_collection_get_length ( dom_html_options_collecti
 **Форма вызова [`dom_html_options_collection_get_length`](../document.lm2#L31229):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
+document.dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 ```
 
 **Реализация C:** [html_options_collection.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-97)
@@ -15841,7 +15841,7 @@ dom_exception dom_html_options_collection_item ( dom_html_options_collection * c
 **Форма вызова [`dom_html_options_collection_item`](../document.lm2#L31259):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
+document.dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
 ```
 
 **Реализация C:** [html_options_collection.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-128)
@@ -15875,7 +15875,7 @@ dom_exception dom_html_options_collection_named_item ( dom_html_options_collecti
 **Форма вызова [`dom_html_options_collection_named_item`](../document.lm2#L31215):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
+document.dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
 ```
 
 **Реализация C:** [html_options_collection.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-142)
@@ -15905,7 +15905,7 @@ void dom_html_options_collection_ref ( dom_html_options_collection * col )
 **Форма вызова [`dom_html_options_collection_ref`](../document.lm2#L35775):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_ref(input_col)
+document.dom\libdom\dom_html_options_collection_ref(input_col)
 ```
 
 <details>
@@ -15945,7 +15945,7 @@ dom_exception dom_html_options_collection_set_length ( dom_html_options_collecti
 **Форма вызова [`dom_html_options_collection_set_length`](../document.lm2#L31243):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
+document.dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 ```
 
 **Реализация C:** [html_options_collection.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-110)
@@ -15975,7 +15975,7 @@ void dom_html_options_collection_unref ( dom_html_options_collection * col )
 **Форма вызова [`dom_html_options_collection_unref`](../document.lm2#L35781):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_unref(input_col)
+document.dom\libdom\dom_html_options_collection_unref(input_col)
 ```
 
 <details>
@@ -16013,7 +16013,7 @@ dom_exception dom_html_paragraph_element_get_align ( dom_html_paragraph_element 
 **Форма вызова [`dom_html_paragraph_element_get_align`](../document.lm2#L31283):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_paragraph_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=ru#line-187) · [тело макроса: html_paragraph_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=ru#line-150)
@@ -16044,7 +16044,7 @@ dom_exception dom_html_paragraph_element_set_align ( dom_html_paragraph_element 
 **Форма вызова [`dom_html_paragraph_element_set_align`](../document.lm2#L31271):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_paragraph_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=ru#line-187) · [тело макроса: html_paragraph_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=ru#line-167)
@@ -16075,7 +16075,7 @@ dom_exception dom_html_param_element_get_name ( dom_html_param_element * element
 **Форма вызова [`dom_html_param_element_get_name`](../document.lm2#L31362):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_param_element_get_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_param_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-186) · [тело макроса: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
@@ -16106,7 +16106,7 @@ dom_exception dom_html_param_element_get_type ( dom_html_param_element * element
 **Форма вызова [`dom_html_param_element_get_type`](../document.lm2#L31373):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
+document.dom\libdom\dom_html_param_element_get_type(input_element input_type)
 ```
 
 **Реализация через макрос:** [html_param_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-187) · [тело макроса: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
@@ -16137,7 +16137,7 @@ dom_exception dom_html_param_element_get_value ( dom_html_param_element * ele , 
 **Форма вызова [`dom_html_param_element_get_value`](../document.lm2#L31340):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 ```
 
 **Реализация через макрос:** [html_param_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-188) · [тело макроса: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
@@ -16168,7 +16168,7 @@ dom_exception dom_html_param_element_get_value_type ( dom_html_param_element * e
 **Форма вызова [`dom_html_param_element_get_value_type`](../document.lm2#L31351):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
+document.dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
 ```
 
 **Реализация через макрос:** [html_param_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-189) · [тело макроса: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-150)
@@ -16199,7 +16199,7 @@ dom_exception dom_html_param_element_set_name ( dom_html_param_element * element
 **Форма вызова [`dom_html_param_element_set_name`](../document.lm2#L31328):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_param_element_set_name(input_element input_name)
 ```
 
 **Реализация через макрос:** [html_param_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-186) · [тело макроса: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
@@ -16230,7 +16230,7 @@ dom_exception dom_html_param_element_set_type ( dom_html_param_element * ele , d
 **Форма вызова [`dom_html_param_element_set_type`](../document.lm2#L31295):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_param_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-187) · [тело макроса: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
@@ -16261,7 +16261,7 @@ dom_exception dom_html_param_element_set_value ( dom_html_param_element * ele , 
 **Форма вызова [`dom_html_param_element_set_value`](../document.lm2#L31306):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 ```
 
 **Реализация через макрос:** [html_param_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-188) · [тело макроса: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
@@ -16292,7 +16292,7 @@ dom_exception dom_html_param_element_set_value_type ( dom_html_param_element * e
 **Форма вызова [`dom_html_param_element_set_value_type`](../document.lm2#L31317):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
+document.dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
 ```
 
 **Реализация через макрос:** [html_param_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-189) · [тело макроса: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=ru#line-167)
@@ -16325,7 +16325,7 @@ dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , 
 **Форма вызова [`dom_html_pre_element_get_width`](../document.lm2#L31399):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
+document.dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 ```
 
 **Реализация C:** [html_pre_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=ru#line-92)
@@ -16358,7 +16358,7 @@ dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , 
 **Форма вызова [`dom_html_pre_element_set_width`](../document.lm2#L31386):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
+document.dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 ```
 
 **Реализация C:** [html_pre_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=ru#line-104)
@@ -16389,7 +16389,7 @@ dom_exception dom_html_quote_element_get_cite ( dom_html_quote_element * element
 **Форма вызова [`dom_html_quote_element_get_cite`](../document.lm2#L31423):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
+document.dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 ```
 
 **Реализация через макрос:** [html_quote_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=ru#line-187) · [тело макроса: html_quote_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=ru#line-150)
@@ -16420,7 +16420,7 @@ dom_exception dom_html_quote_element_set_cite ( dom_html_quote_element * element
 **Форма вызова [`dom_html_quote_element_set_cite`](../document.lm2#L31411):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
+document.dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 ```
 
 **Реализация через макрос:** [html_quote_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=ru#line-187) · [тело макроса: html_quote_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=ru#line-167)
@@ -16453,7 +16453,7 @@ dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_get_async`](../document.lm2#L31561):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
+document.dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 ```
 
 **Реализация C:** [html_script_element.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-230)
@@ -16484,7 +16484,7 @@ dom_exception dom_html_script_element_get_charset ( dom_html_script_element * el
 **Форма вызова [`dom_html_script_element_get_charset`](../document.lm2#L31586):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
+document.dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 ```
 
 **Реализация через макрос:** [html_script_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-191) · [тело макроса: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
@@ -16517,7 +16517,7 @@ dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_get_defer`](../document.lm2#L31574):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
+document.dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 ```
 
 **Реализация C:** [html_script_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-202)
@@ -16548,7 +16548,7 @@ dom_exception dom_html_script_element_get_event ( dom_html_script_element * elem
 **Форма вызова [`dom_html_script_element_get_event`](../document.lm2#L31619):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
+document.dom\libdom\dom_html_script_element_get_event(input_element input_event)
 ```
 
 **Реализация через макрос:** [html_script_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-190) · [тело макроса: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
@@ -16581,7 +16581,7 @@ dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_get_flags`](../document.lm2#L31478):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
+document.dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 ```
 
 **Реализация C:** [html_script_element.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-286)
@@ -16612,7 +16612,7 @@ dom_exception dom_html_script_element_get_html_for ( dom_html_script_element * e
 **Форма вызова [`dom_html_script_element_get_html_for`](../document.lm2#L31630):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
+document.dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
 ```
 
 **Реализация через макрос:** [html_script_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-189) · [тело макроса: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
@@ -16643,7 +16643,7 @@ dom_exception dom_html_script_element_get_src ( dom_html_script_element * ele , 
 **Форма вызова [`dom_html_script_element_get_src`](../document.lm2#L31597):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
+document.dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 ```
 
 **Реализация через макрос:** [html_script_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-192) · [тело макроса: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
@@ -16676,7 +16676,7 @@ dom_exception dom_html_script_element_get_text ( dom_html_script_element * eleme
 **Форма вызова [`dom_html_script_element_get_text`](../document.lm2#L31643):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
+document.dom\libdom\dom_html_script_element_get_text(input_element input_text)
 ```
 
 **Реализация C:** [html_script_element.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-258)
@@ -16707,7 +16707,7 @@ dom_exception dom_html_script_element_get_type ( dom_html_script_element * ele ,
 **Форма вызова [`dom_html_script_element_get_type`](../document.lm2#L31608):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_script_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-193) · [тело макроса: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-152)
@@ -16740,7 +16740,7 @@ dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_set_async`](../document.lm2#L31451):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
+document.dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 ```
 
 **Реализация C:** [html_script_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-244)
@@ -16771,7 +16771,7 @@ dom_exception dom_html_script_element_set_charset ( dom_html_script_element * el
 **Форма вызова [`dom_html_script_element_set_charset`](../document.lm2#L31490):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
+document.dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 ```
 
 **Реализация через макрос:** [html_script_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-191) · [тело макроса: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
@@ -16804,7 +16804,7 @@ dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_set_defer`](../document.lm2#L31464):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
+document.dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 ```
 
 **Реализация C:** [html_script_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-216)
@@ -16835,7 +16835,7 @@ dom_exception dom_html_script_element_set_event ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_set_event`](../document.lm2#L31501):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
+document.dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 ```
 
 **Реализация через макрос:** [html_script_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-190) · [тело макроса: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
@@ -16868,7 +16868,7 @@ dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele 
 **Форма вызова [`dom_html_script_element_set_flags`](../document.lm2#L31437):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
+document.dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 ```
 
 **Реализация C:** [html_script_element.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-305)
@@ -16899,7 +16899,7 @@ dom_exception dom_html_script_element_set_html_for ( dom_html_script_element * e
 **Форма вызова [`dom_html_script_element_set_html_for`](../document.lm2#L31534):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
+document.dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
 ```
 
 **Реализация через макрос:** [html_script_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-189) · [тело макроса: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
@@ -16930,7 +16930,7 @@ dom_exception dom_html_script_element_set_src ( dom_html_script_element * ele , 
 **Форма вызова [`dom_html_script_element_set_src`](../document.lm2#L31512):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
+document.dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 ```
 
 **Реализация через макрос:** [html_script_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-192) · [тело макроса: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
@@ -16963,7 +16963,7 @@ dom_exception dom_html_script_element_set_text ( dom_html_script_element * eleme
 **Форма вызова [`dom_html_script_element_set_text`](../document.lm2#L31547):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
+document.dom\libdom\dom_html_script_element_set_text(input_element input_text)
 ```
 
 **Реализация C:** [html_script_element.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-272)
@@ -16994,7 +16994,7 @@ dom_exception dom_html_script_element_set_type ( dom_html_script_element * ele ,
 **Форма вызова [`dom_html_script_element_set_type`](../document.lm2#L31523):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_script_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-193) · [тело макроса: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=ru#line-169)
@@ -17026,7 +17026,7 @@ dom_exception dom_html_select_element_blur ( struct dom_html_select_element * el
 **Форма вызова [`dom_html_select_element_blur`](../document.lm2#L35975):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_blur(input_ele)
+document.dom\libdom\dom_html_select_element_blur(input_ele)
 ```
 
 **Реализация C:** [html_select_element.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-693)
@@ -17058,7 +17058,7 @@ dom_exception dom_html_select_element_focus ( struct dom_html_select_element * e
 **Форма вызова [`dom_html_select_element_focus`](../document.lm2#L35982):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_focus(input_ele)
+document.dom\libdom\dom_html_select_element_focus(input_ele)
 ```
 
 **Реализация C:** [html_select_element.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-713)
@@ -17091,7 +17091,7 @@ dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * e
 **Форма вызова [`dom_html_select_element_get_disabled`](../document.lm2#L31797):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_select_element.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-497)
@@ -17124,7 +17124,7 @@ dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_get_form`](../document.lm2#L31824):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 ```
 
 **Реализация C:** [html_select_element.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-465)
@@ -17157,7 +17157,7 @@ dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele
 **Форма вызова [`dom_html_select_element_get_length`](../document.lm2#L31907):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
+document.dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 ```
 
 **Реализация C:** [html_select_element.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-423)
@@ -17190,7 +17190,7 @@ dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * e
 **Форма вызова [`dom_html_select_element_get_multiple`](../document.lm2#L31810):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
+document.dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
 ```
 
 **Реализация C:** [html_select_element.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-525)
@@ -17223,7 +17223,7 @@ dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_get_name`](../document.lm2#L31838):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 ```
 
 **Реализация C:** [html_select_element.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-553)
@@ -17256,7 +17256,7 @@ dom_exception dom_html_select_element_get_selected_index ( dom_html_select_eleme
 **Форма вызова [`dom_html_select_element_get_selected_index`](../document.lm2#L31757):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
+document.dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
 ```
 
 **Реализация C:** [html_select_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-206)
@@ -17289,7 +17289,7 @@ dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_get_size`](../document.lm2#L31770):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
+document.dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 ```
 
 **Реализация C:** [html_select_element.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-586)
@@ -17322,7 +17322,7 @@ dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * 
 **Форма вызова [`dom_html_select_element_get_tab_index`](../document.lm2#L31783):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
+document.dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
 ```
 
 **Реализация C:** [html_select_element.c:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-614)
@@ -17355,7 +17355,7 @@ dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_get_type`](../document.lm2#L31851):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 ```
 
 **Реализация C:** [html_select_element.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-180)
@@ -17388,7 +17388,7 @@ dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele 
 **Форма вызова [`dom_html_select_element_get_value`](../document.lm2#L31864):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 ```
 
 **Реализация C:** [html_select_element.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-303)
@@ -17419,7 +17419,7 @@ dom_exception dom_html_select_element_remove ( dom_html_select_element * ele , i
 **Форма вызова [`dom_html_select_element_remove`](../document.lm2#L31655):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
+document.dom\libdom\dom_html_select_element_remove(input_ele input_index)
 ```
 
 **Реализация C:** [html_select_element.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-650)
@@ -17452,7 +17452,7 @@ dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * e
 **Форма вызова [`dom_html_select_element_set_disabled`](../document.lm2#L31703):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_select_element.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-511)
@@ -17487,7 +17487,7 @@ todo: как быть с установкой длины object дочерних
 **Форма вызова [`dom_html_select_element_set_length`](../document.lm2#L31921):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
+document.dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 ```
 
 **Реализация C:** [html_select_element.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-449)
@@ -17520,7 +17520,7 @@ dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * e
 **Форма вызова [`dom_html_select_element_set_multiple`](../document.lm2#L31716):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
+document.dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
 ```
 
 **Реализация C:** [html_select_element.c:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-539)
@@ -17553,7 +17553,7 @@ dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_set_name`](../document.lm2#L31730):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 ```
 
 **Реализация C:** [html_select_element.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-569)
@@ -17586,7 +17586,7 @@ dom_exception dom_html_select_element_set_selected_index ( dom_html_select_eleme
 **Форма вызова [`dom_html_select_element_set_selected_index`](../document.lm2#L31663):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
+document.dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
 ```
 
 **Реализация C:** [html_select_element.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-264)
@@ -17619,7 +17619,7 @@ dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele ,
 **Форма вызова [`dom_html_select_element_set_size`](../document.lm2#L31676):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 ```
 
 <a id="worked-capi_3d4d14ddae1d214d"></a>
@@ -17628,7 +17628,7 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 Вызовем `dom_html_select_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_select_element_set_size(ele size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_select_element_set_size(ele size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -17664,7 +17664,7 @@ dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * 
 **Форма вызова [`dom_html_select_element_set_tab_index`](../document.lm2#L31689):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
+document.dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
 ```
 
 **Реализация C:** [html_select_element.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-628)
@@ -17697,7 +17697,7 @@ dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele 
 **Форма вызова [`dom_html_select_element_set_value`](../document.lm2#L31743):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 ```
 
 **Реализация C:** [html_select_element.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=ru#line-363)
@@ -17730,7 +17730,7 @@ dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele
 **Форма вызова [`dom_html_style_element_get_disabled`](../document.lm2#L31972):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_style_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-193)
@@ -17761,7 +17761,7 @@ dom_exception dom_html_style_element_get_media ( dom_html_style_element * ele , 
 **Форма вызова [`dom_html_style_element_get_media`](../document.lm2#L31984):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
+document.dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 ```
 
 **Реализация через макрос:** [html_style_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-184) · [тело макроса: html_style_element.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-147)
@@ -17792,7 +17792,7 @@ dom_exception dom_html_style_element_get_type ( dom_html_style_element * ele , d
 **Форма вызова [`dom_html_style_element_get_type`](../document.lm2#L31995):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_style_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-183) · [тело макроса: html_style_element.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-147)
@@ -17825,7 +17825,7 @@ dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele
 **Форма вызова [`dom_html_style_element_set_disabled`](../document.lm2#L31935):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
 ```
 
 **Реализация C:** [html_style_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-207)
@@ -17856,7 +17856,7 @@ dom_exception dom_html_style_element_set_media ( dom_html_style_element * ele , 
 **Форма вызова [`dom_html_style_element_set_media`](../document.lm2#L31947):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
+document.dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 ```
 
 **Реализация через макрос:** [html_style_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-184) · [тело макроса: html_style_element.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-164)
@@ -17887,7 +17887,7 @@ dom_exception dom_html_style_element_set_type ( dom_html_style_element * ele , d
 **Форма вызова [`dom_html_style_element_set_type`](../document.lm2#L31958):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_style_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-183) · [тело макроса: html_style_element.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=ru#line-164)
@@ -17918,7 +17918,7 @@ dom_exception dom_html_table_caption_element_get_align ( dom_html_table_caption_
 **Форма вызова [`dom_html_table_caption_element_get_align`](../document.lm2#L32019):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_tablecaption_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-186) · [тело макроса: html_tablecaption_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-150)
@@ -17949,7 +17949,7 @@ dom_exception dom_html_table_caption_element_set_align ( dom_html_table_caption_
 **Форма вызова [`dom_html_table_caption_element_set_align`](../document.lm2#L32007):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
 ```
 
 **Реализация через макрос:** [html_tablecaption_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-186) · [тело макроса: html_tablecaption_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-167)
@@ -17980,7 +17980,7 @@ dom_exception dom_html_table_cell_element_get_abbr ( dom_html_table_cell_element
 **Форма вызова [`dom_html_table_cell_element_get_abbr`](../document.lm2#L32249):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
+document.dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-188) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18011,7 +18011,7 @@ dom_exception dom_html_table_cell_element_get_align ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_get_align`](../document.lm2#L32260):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
+document.dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-189) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18042,7 +18042,7 @@ dom_exception dom_html_table_cell_element_get_axis ( dom_html_table_cell_element
 **Форма вызова [`dom_html_table_cell_element_get_axis`](../document.lm2#L32271):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
+document.dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-190) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18073,7 +18073,7 @@ dom_exception dom_html_table_cell_element_get_bg_color ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_get_bg_color`](../document.lm2#L32282):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
+document.dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-191) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18106,7 +18106,7 @@ dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_e
 **Форма вызова [`dom_html_table_cell_element_get_cell_index`](../document.lm2#L32074):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
+document.dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
 ```
 
 **Реализация C:** [html_tablecell_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-207)
@@ -18137,7 +18137,7 @@ dom_exception dom_html_table_cell_element_get_ch ( dom_html_table_cell_element *
 **Форма вызова [`dom_html_table_cell_element_get_ch`](../document.lm2#L32304):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
+document.dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-192) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18168,7 +18168,7 @@ dom_exception dom_html_table_cell_element_get_ch_off ( dom_html_table_cell_eleme
 **Форма вызова [`dom_html_table_cell_element_get_ch_off`](../document.lm2#L32293):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
+document.dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-193) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18201,7 +18201,7 @@ dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_get_col_span`](../document.lm2#L32210):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
+document.dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
 ```
 
 **Реализация C:** [html_tablecell_element.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-266)
@@ -18232,7 +18232,7 @@ dom_exception dom_html_table_cell_element_get_headers ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_get_headers`](../document.lm2#L32315):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
+document.dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-194) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18263,7 +18263,7 @@ dom_exception dom_html_table_cell_element_get_height ( dom_html_table_cell_eleme
 **Форма вызова [`dom_html_table_cell_element_get_height`](../document.lm2#L32326):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
+document.dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-195) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18296,7 +18296,7 @@ dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../document.lm2#L32237):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
+document.dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
 ```
 
 **Реализация C:** [html_tablecell_element.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-322)
@@ -18329,7 +18329,7 @@ dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_get_row_span`](../document.lm2#L32223):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
+document.dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
 ```
 
 **Реализация C:** [html_tablecell_element.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-294)
@@ -18360,7 +18360,7 @@ dom_exception dom_html_table_cell_element_get_scope ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_get_scope`](../document.lm2#L32337):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
+document.dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-196) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18391,7 +18391,7 @@ dom_exception dom_html_table_cell_element_get_v_align ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_get_v_align`](../document.lm2#L32348):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
+document.dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-197) · [тело макроса: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -18422,7 +18422,7 @@ dom_exception dom_html_table_cell_element_get_width ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_get_width`](../document.lm2#L32359):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
+document.dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
 ```
 
 <a id="worked-capi_86a09224c66186af"></a>
@@ -18431,7 +18431,7 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 Вызовем `dom_html_table_cell_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -18465,7 +18465,7 @@ dom_exception dom_html_table_cell_element_set_abbr ( dom_html_table_cell_element
 **Форма вызова [`dom_html_table_cell_element_set_abbr`](../document.lm2#L32086):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
+document.dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-188) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18496,7 +18496,7 @@ dom_exception dom_html_table_cell_element_set_align ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_set_align`](../document.lm2#L32097):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
+document.dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-189) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18527,7 +18527,7 @@ dom_exception dom_html_table_cell_element_set_axis ( dom_html_table_cell_element
 **Форма вызова [`dom_html_table_cell_element_set_axis`](../document.lm2#L32108):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
+document.dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-190) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18558,7 +18558,7 @@ dom_exception dom_html_table_cell_element_set_bg_color ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_set_bg_color`](../document.lm2#L32119):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
+document.dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-191) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18589,7 +18589,7 @@ dom_exception dom_html_table_cell_element_set_ch ( dom_html_table_cell_element *
 **Форма вызова [`dom_html_table_cell_element_set_ch`](../document.lm2#L32141):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
+document.dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-192) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18620,7 +18620,7 @@ dom_exception dom_html_table_cell_element_set_ch_off ( dom_html_table_cell_eleme
 **Форма вызова [`dom_html_table_cell_element_set_ch_off`](../document.lm2#L32130):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
+document.dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-193) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18653,7 +18653,7 @@ dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_set_col_span`](../document.lm2#L32033):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
+document.dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
 ```
 
 **Реализация C:** [html_tablecell_element.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-280)
@@ -18684,7 +18684,7 @@ dom_exception dom_html_table_cell_element_set_headers ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_set_headers`](../document.lm2#L32152):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
+document.dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-194) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18715,7 +18715,7 @@ dom_exception dom_html_table_cell_element_set_height ( dom_html_table_cell_eleme
 **Форма вызова [`dom_html_table_cell_element_set_height`](../document.lm2#L32163):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
+document.dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-195) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18748,7 +18748,7 @@ dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../document.lm2#L32060):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
+document.dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
 ```
 
 **Реализация C:** [html_tablecell_element.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-336)
@@ -18781,7 +18781,7 @@ dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_ele
 **Форма вызова [`dom_html_table_cell_element_set_row_span`](../document.lm2#L32046):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
+document.dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
 ```
 
 **Реализация C:** [html_tablecell_element.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-308)
@@ -18812,7 +18812,7 @@ dom_exception dom_html_table_cell_element_set_scope ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_set_scope`](../document.lm2#L32174):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
+document.dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-196) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18843,7 +18843,7 @@ dom_exception dom_html_table_cell_element_set_v_align ( dom_html_table_cell_elem
 **Форма вызова [`dom_html_table_cell_element_set_v_align`](../document.lm2#L32185):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
+document.dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-197) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18874,7 +18874,7 @@ dom_exception dom_html_table_cell_element_set_width ( dom_html_table_cell_elemen
 **Форма вызова [`dom_html_table_cell_element_set_width`](../document.lm2#L32196):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
+document.dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
 ```
 
 **Реализация через макрос:** [html_tablecell_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-198) · [тело макроса: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -18905,7 +18905,7 @@ dom_exception dom_html_table_col_element_get_align ( dom_html_table_col_element 
 **Форма вызова [`dom_html_table_col_element_get_align`](../document.lm2#L32440):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
+document.dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-210) · [тело макроса: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -18936,7 +18936,7 @@ dom_exception dom_html_table_col_element_get_ch ( dom_html_table_col_element * t
 **Форма вызова [`dom_html_table_col_element_get_ch`](../document.lm2#L32462):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
+document.dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-211) · [тело макроса: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -18967,7 +18967,7 @@ dom_exception dom_html_table_col_element_get_ch_off ( dom_html_table_col_element
 **Форма вызова [`dom_html_table_col_element_get_ch_off`](../document.lm2#L32451):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
+document.dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-212) · [тело макроса: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -19000,7 +19000,7 @@ dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element *
 **Форма вызова [`dom_html_table_col_element_get_span`](../document.lm2#L32428):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
+document.dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
 ```
 
 **Реализация C:** [html_tablecol_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-92)
@@ -19031,7 +19031,7 @@ dom_exception dom_html_table_col_element_get_v_align ( dom_html_table_col_elemen
 **Форма вызова [`dom_html_table_col_element_get_v_align`](../document.lm2#L32473):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
+document.dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-213) · [тело макроса: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -19062,7 +19062,7 @@ dom_exception dom_html_table_col_element_get_width ( dom_html_table_col_element 
 **Форма вызова [`dom_html_table_col_element_get_width`](../document.lm2#L32484):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
+document.dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
 ```
 
 <a id="worked-capi_08845ddee151fd97"></a>
@@ -19071,7 +19071,7 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 Вызовем `dom_html_table_col_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_col_element_get_width(table_col width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -19105,7 +19105,7 @@ dom_exception dom_html_table_col_element_set_align ( dom_html_table_col_element 
 **Форма вызова [`dom_html_table_col_element_set_align`](../document.lm2#L32371):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
+document.dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-210) · [тело макроса: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -19136,7 +19136,7 @@ dom_exception dom_html_table_col_element_set_ch ( dom_html_table_col_element * t
 **Форма вызова [`dom_html_table_col_element_set_ch`](../document.lm2#L32393):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
+document.dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-211) · [тело макроса: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -19167,7 +19167,7 @@ dom_exception dom_html_table_col_element_set_ch_off ( dom_html_table_col_element
 **Форма вызова [`dom_html_table_col_element_set_ch_off`](../document.lm2#L32382):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
+document.dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-212) · [тело макроса: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -19200,7 +19200,7 @@ dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element *
 **Форма вызова [`dom_html_table_col_element_set_span`](../document.lm2#L32497):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
+document.dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
 ```
 
 **Реализация C:** [html_tablecol_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-104)
@@ -19231,7 +19231,7 @@ dom_exception dom_html_table_col_element_set_v_align ( dom_html_table_col_elemen
 **Форма вызова [`dom_html_table_col_element_set_v_align`](../document.lm2#L32404):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
+document.dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-213) · [тело макроса: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -19262,7 +19262,7 @@ dom_exception dom_html_table_col_element_set_width ( dom_html_table_col_element 
 **Форма вызова [`dom_html_table_col_element_set_width`](../document.lm2#L32415):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
+document.dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
 ```
 
 **Реализация через макрос:** [html_tablecol_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-214) · [тело макроса: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -19295,7 +19295,7 @@ dom_exception dom_html_table_element_create_caption ( dom_html_table_element * e
 **Форма вызова [`dom_html_table_element_create_caption`](../document.lm2#L32706):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
 ```
 
 **Реализация C:** [html_table_element.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-452)
@@ -19328,7 +19328,7 @@ dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * el
 **Форма вызова [`dom_html_table_element_create_t_foot`](../document.lm2#L32719):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
 ```
 
 **Реализация C:** [html_table_element.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-525)
@@ -19361,7 +19361,7 @@ dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * el
 **Форма вызова [`dom_html_table_element_create_t_head`](../document.lm2#L32732):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
 ```
 
 **Реализация C:** [html_table_element.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-601)
@@ -19393,7 +19393,7 @@ dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * e
 **Форма вызова [`dom_html_table_element_delete_caption`](../document.lm2#L35793):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_caption(input_element)
+document.dom\libdom\dom_html_table_element_delete_caption(input_element)
 ```
 
 **Реализация C:** [html_table_element.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-497)
@@ -19426,7 +19426,7 @@ dom_exception dom_html_table_element_delete_row ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_delete_row`](../document.lm2#L32511):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
+document.dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 ```
 
 **Реализация C:** [html_table_element.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-909)
@@ -19458,7 +19458,7 @@ dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * el
 **Форма вызова [`dom_html_table_element_delete_t_foot`](../document.lm2#L35800):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
+document.dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 ```
 
 **Реализация C:** [html_table_element.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-573)
@@ -19490,7 +19490,7 @@ dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * el
 **Форма вызова [`dom_html_table_element_delete_t_head`](../document.lm2#L35807):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
+document.dom\libdom\dom_html_table_element_delete_t_head(input_element)
 ```
 
 **Реализация C:** [html_table_element.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-650)
@@ -19521,7 +19521,7 @@ dom_exception dom_html_table_element_get_align ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_get_align`](../document.lm2#L32782):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
+document.dom\libdom\dom_html_table_element_get_align(input_table input_align)
 ```
 
 **Реализация через макрос:** [html_table_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-190) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19552,7 +19552,7 @@ dom_exception dom_html_table_element_get_bg_color ( dom_html_table_element * tab
 **Форма вызова [`dom_html_table_element_get_bg_color`](../document.lm2#L32793):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
 ```
 
 **Реализация через макрос:** [html_table_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-191) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19583,7 +19583,7 @@ dom_exception dom_html_table_element_get_border ( dom_html_table_element * table
 **Форма вызова [`dom_html_table_element_get_border`](../document.lm2#L32804):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
+document.dom\libdom\dom_html_table_element_get_border(input_table input_border)
 ```
 
 **Реализация через макрос:** [html_table_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-192) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19616,7 +19616,7 @@ dom_exception dom_html_table_element_get_caption ( dom_html_table_element * elem
 **Форма вызова [`dom_html_table_element_get_caption`](../document.lm2#L32745):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
 ```
 
 **Реализация C:** [html_table_element.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-205)
@@ -19647,7 +19647,7 @@ dom_exception dom_html_table_element_get_cell_padding ( dom_html_table_element *
 **Форма вызова [`dom_html_table_element_get_cell_padding`](../document.lm2#L32815):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
+document.dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
 ```
 
 **Реализация через макрос:** [html_table_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-193) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19678,7 +19678,7 @@ dom_exception dom_html_table_element_get_cell_spacing ( dom_html_table_element *
 **Форма вызова [`dom_html_table_element_get_cell_spacing`](../document.lm2#L32826):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
+document.dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
 ```
 
 **Реализация через макрос:** [html_table_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-194) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19709,7 +19709,7 @@ dom_exception dom_html_table_element_get_frame ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_get_frame`](../document.lm2#L32837):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
+document.dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 ```
 
 **Реализация через макрос:** [html_table_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-195) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19742,7 +19742,7 @@ dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element
 **Форма вызова [`dom_html_table_element_get_rows`](../document.lm2#L32679):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
+document.dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 ```
 
 <a id="worked-capi_35a323ac58e0482d"></a>
@@ -19751,7 +19751,7 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 Вызовем `dom_html_table_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_element_get_rows(element rows)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_element_get_rows(element rows)
 matched :int (observed = expectedStatus)
 ```
 
@@ -19785,7 +19785,7 @@ dom_exception dom_html_table_element_get_rules ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_get_rules`](../document.lm2#L32848):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
+document.dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 ```
 
 **Реализация через макрос:** [html_table_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-196) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19816,7 +19816,7 @@ dom_exception dom_html_table_element_get_summary ( dom_html_table_element * tabl
 **Форма вызова [`dom_html_table_element_get_summary`](../document.lm2#L32859):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
+document.dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
 ```
 
 **Реализация через макрос:** [html_table_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-197) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19849,7 +19849,7 @@ dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * ele
 **Форма вызова [`dom_html_table_element_get_t_bodies`](../document.lm2#L32692):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
+document.dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
 ```
 
 **Реализация C:** [html_table_element.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-436)
@@ -19882,7 +19882,7 @@ dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_get_t_foot`](../document.lm2#L32758):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
 ```
 
 **Реализация C:** [html_table_element.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-322)
@@ -19915,7 +19915,7 @@ dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_get_t_head`](../document.lm2#L32770):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
 ```
 
 **Реализация C:** [html_table_element.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-264)
@@ -19946,7 +19946,7 @@ dom_exception dom_html_table_element_get_width ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_get_width`](../document.lm2#L32870):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
+document.dom\libdom\dom_html_table_element_get_width(input_table input_width)
 ```
 
 **Реализация через макрос:** [html_table_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-198) · [тело макроса: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -19980,7 +19980,7 @@ dom_exception dom_html_table_element_insert_row ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_insert_row`](../document.lm2#L32527):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
+document.dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
 ```
 
 **Реализация C:** [html_table_element.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-737)
@@ -20011,7 +20011,7 @@ dom_exception dom_html_table_element_set_align ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_set_align`](../document.lm2#L32577):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
+document.dom\libdom\dom_html_table_element_set_align(input_table input_align)
 ```
 
 **Реализация через макрос:** [html_table_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-190) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20042,7 +20042,7 @@ dom_exception dom_html_table_element_set_bg_color ( dom_html_table_element * tab
 **Форма вызова [`dom_html_table_element_set_bg_color`](../document.lm2#L32588):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
 ```
 
 **Реализация через макрос:** [html_table_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-191) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20073,7 +20073,7 @@ dom_exception dom_html_table_element_set_border ( dom_html_table_element * table
 **Форма вызова [`dom_html_table_element_set_border`](../document.lm2#L32599):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
+document.dom\libdom\dom_html_table_element_set_border(input_table input_border)
 ```
 
 **Реализация через макрос:** [html_table_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-192) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20106,7 +20106,7 @@ dom_exception dom_html_table_element_set_caption ( dom_html_table_element * elem
 **Форма вызова [`dom_html_table_element_set_caption`](../document.lm2#L32540):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
 ```
 
 **Реализация C:** [html_table_element.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-233)
@@ -20137,7 +20137,7 @@ dom_exception dom_html_table_element_set_cell_padding ( dom_html_table_element *
 **Форма вызова [`dom_html_table_element_set_cell_padding`](../document.lm2#L32610):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
+document.dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
 ```
 
 **Реализация через макрос:** [html_table_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-193) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20168,7 +20168,7 @@ dom_exception dom_html_table_element_set_cell_spacing ( dom_html_table_element *
 **Форма вызова [`dom_html_table_element_set_cell_spacing`](../document.lm2#L32621):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
+document.dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
 ```
 
 **Реализация через макрос:** [html_table_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-194) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20199,7 +20199,7 @@ dom_exception dom_html_table_element_set_frame ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_set_frame`](../document.lm2#L32632):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
+document.dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 ```
 
 **Реализация через макрос:** [html_table_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-195) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20230,7 +20230,7 @@ dom_exception dom_html_table_element_set_rules ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_set_rules`](../document.lm2#L32643):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
+document.dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 ```
 
 **Реализация через макрос:** [html_table_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-196) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20261,7 +20261,7 @@ dom_exception dom_html_table_element_set_summary ( dom_html_table_element * tabl
 **Форма вызова [`dom_html_table_element_set_summary`](../document.lm2#L32654):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
+document.dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
 ```
 
 **Реализация через макрос:** [html_table_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-197) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20294,7 +20294,7 @@ dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_set_t_foot`](../document.lm2#L32553):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
 ```
 
 **Реализация C:** [html_table_element.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-349)
@@ -20327,7 +20327,7 @@ dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * eleme
 **Форма вызова [`dom_html_table_element_set_t_head`](../document.lm2#L32565):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
 ```
 
 **Реализация C:** [html_table_element.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-291)
@@ -20358,7 +20358,7 @@ dom_exception dom_html_table_element_set_width ( dom_html_table_element * table 
 **Форма вызова [`dom_html_table_element_set_width`](../document.lm2#L32665):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
+document.dom\libdom\dom_html_table_element_set_width(input_table input_width)
 ```
 
 **Реализация через макрос:** [html_table_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-198) · [тело макроса: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -20391,7 +20391,7 @@ dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_elemen
 **Форма вызова [`dom_html_table_row_element_delete_cell`](../document.lm2#L32884):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
+document.dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
 ```
 
 **Реализация C:** [html_tablerow_element.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-433)
@@ -20422,7 +20422,7 @@ dom_exception dom_html_table_row_element_get_align ( dom_html_table_row_element 
 **Форма вызова [`dom_html_table_row_element_get_align`](../document.lm2#L33009):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
+document.dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-190) · [тело макроса: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -20453,7 +20453,7 @@ dom_exception dom_html_table_row_element_get_bg_color ( dom_html_table_row_eleme
 **Форма вызова [`dom_html_table_row_element_get_bg_color`](../document.lm2#L33020):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-191) · [тело макроса: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -20486,7 +20486,7 @@ dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element 
 **Форма вызова [`dom_html_table_row_element_get_cells`](../document.lm2#L32997):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
+document.dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
 ```
 
 <a id="worked-capi_163e0611e5cfed46"></a>
@@ -20495,7 +20495,7 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 Вызовем `dom_html_table_row_element_get_cells` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_row_element_get_cells(element cells)
 matched :int (observed = expectedStatus)
 ```
 
@@ -20529,7 +20529,7 @@ dom_exception dom_html_table_row_element_get_ch ( dom_html_table_row_element * t
 **Форма вызова [`dom_html_table_row_element_get_ch`](../document.lm2#L33042):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
+document.dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-192) · [тело макроса: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -20560,7 +20560,7 @@ dom_exception dom_html_table_row_element_get_ch_off ( dom_html_table_row_element
 **Форма вызова [`dom_html_table_row_element_get_ch_off`](../document.lm2#L33031):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
+document.dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-193) · [тело макроса: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -20593,7 +20593,7 @@ dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_elem
 **Форма вызова [`dom_html_table_row_element_get_row_index`](../document.lm2#L32970):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
+document.dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
 ```
 
 **Реализация C:** [html_tablerow_element.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-203)
@@ -20626,7 +20626,7 @@ dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_
 **Форма вызова [`dom_html_table_row_element_get_section_row_index`](../document.lm2#L32983):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
+document.dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
 ```
 
 **Реализация C:** [html_tablerow_element.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-300)
@@ -20657,7 +20657,7 @@ dom_exception dom_html_table_row_element_get_v_align ( dom_html_table_row_elemen
 **Форма вызова [`dom_html_table_row_element_get_v_align`](../document.lm2#L33053):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
+document.dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-194) · [тело макроса: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -20691,7 +20691,7 @@ dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_elemen
 **Форма вызова [`dom_html_table_row_element_insert_cell`](../document.lm2#L32900):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
+document.dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
 ```
 
 **Реализация C:** [html_tablerow_element.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-366)
@@ -20722,7 +20722,7 @@ dom_exception dom_html_table_row_element_set_align ( dom_html_table_row_element 
 **Форма вызова [`dom_html_table_row_element_set_align`](../document.lm2#L32912):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
+document.dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-190) · [тело макроса: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -20753,7 +20753,7 @@ dom_exception dom_html_table_row_element_set_bg_color ( dom_html_table_row_eleme
 **Форма вызова [`dom_html_table_row_element_set_bg_color`](../document.lm2#L32923):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-191) · [тело макроса: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -20784,7 +20784,7 @@ dom_exception dom_html_table_row_element_set_ch ( dom_html_table_row_element * t
 **Форма вызова [`dom_html_table_row_element_set_ch`](../document.lm2#L32945):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
+document.dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-192) · [тело макроса: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -20815,7 +20815,7 @@ dom_exception dom_html_table_row_element_set_ch_off ( dom_html_table_row_element
 **Форма вызова [`dom_html_table_row_element_set_ch_off`](../document.lm2#L32934):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
+document.dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-193) · [тело макроса: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -20846,7 +20846,7 @@ dom_exception dom_html_table_row_element_set_v_align ( dom_html_table_row_elemen
 **Форма вызова [`dom_html_table_row_element_set_v_align`](../document.lm2#L32956):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
+document.dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablerow_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-194) · [тело макроса: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -20879,7 +20879,7 @@ dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section
 **Форма вызова [`dom_html_table_section_element_delete_row`](../document.lm2#L33067):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
+document.dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
 ```
 
 **Реализация C:** [html_tablesection_element.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-297)
@@ -20910,7 +20910,7 @@ dom_exception dom_html_table_section_element_get_align ( dom_html_table_section_
 **Форма вызова [`dom_html_table_section_element_get_align`](../document.lm2#L33154):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
+document.dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-190) · [тело макроса: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -20941,7 +20941,7 @@ dom_exception dom_html_table_section_element_get_ch ( dom_html_table_section_ele
 **Форма вызова [`dom_html_table_section_element_get_ch`](../document.lm2#L33176):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
+document.dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-191) · [тело макроса: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -20972,7 +20972,7 @@ dom_exception dom_html_table_section_element_get_ch_off ( dom_html_table_section
 **Форма вызова [`dom_html_table_section_element_get_ch_off`](../document.lm2#L33165):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
+document.dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-192) · [тело макроса: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -21005,7 +21005,7 @@ dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_e
 **Форма вызова [`dom_html_table_section_element_get_rows`](../document.lm2#L33142):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
+document.dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
 ```
 
 **Реализация C:** [html_tablesection_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-214)
@@ -21036,7 +21036,7 @@ dom_exception dom_html_table_section_element_get_v_align ( dom_html_table_sectio
 **Форма вызова [`dom_html_table_section_element_get_v_align`](../document.lm2#L33187):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
+document.dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-193) · [тело макроса: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -21070,7 +21070,7 @@ dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section
 **Форма вызова [`dom_html_table_section_element_insert_row`](../document.lm2#L33083):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
+document.dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
 ```
 
 **Реализация C:** [html_tablesection_element.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-230)
@@ -21101,7 +21101,7 @@ dom_exception dom_html_table_section_element_set_align ( dom_html_table_section_
 **Форма вызова [`dom_html_table_section_element_set_align`](../document.lm2#L33095):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
+document.dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-190) · [тело макроса: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -21132,7 +21132,7 @@ dom_exception dom_html_table_section_element_set_ch ( dom_html_table_section_ele
 **Форма вызова [`dom_html_table_section_element_set_ch`](../document.lm2#L33117):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
+document.dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-191) · [тело макроса: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -21163,7 +21163,7 @@ dom_exception dom_html_table_section_element_set_ch_off ( dom_html_table_section
 **Форма вызова [`dom_html_table_section_element_set_ch_off`](../document.lm2#L33106):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
+document.dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-192) · [тело макроса: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -21194,7 +21194,7 @@ dom_exception dom_html_table_section_element_set_v_align ( dom_html_table_sectio
 **Форма вызова [`dom_html_table_section_element_set_v_align`](../document.lm2#L33128):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
+document.dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
 ```
 
 **Реализация через макрос:** [html_tablesection_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-193) · [тело макроса: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -21226,7 +21226,7 @@ dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele
 **Форма вызова [`dom_html_text_area_element_blur`](../document.lm2#L35819):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_blur(input_ele)
+document.dom\libdom\dom_html_text_area_element_blur(input_ele)
 ```
 
 **Реализация C:** [html_text_area_element.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-470)
@@ -21258,7 +21258,7 @@ dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * el
 **Форма вызова [`dom_html_text_area_element_focus`](../document.lm2#L35826):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_focus(input_ele)
+document.dom\libdom\dom_html_text_area_element_focus(input_ele)
 ```
 
 **Реализация C:** [html_text_area_element.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-490)
@@ -21289,7 +21289,7 @@ dom_exception dom_html_text_area_element_get_access_key ( dom_html_text_area_ele
 **Форма вызова [`dom_html_text_area_element_get_access_key`](../document.lm2#L33348):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
+document.dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
 ```
 
 **Реализация через макрос:** [html_text_area_element.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-388) · [тело макроса: html_text_area_element.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-351)
@@ -21320,7 +21320,7 @@ dom_exception dom_html_text_area_element_get_cols ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_get_cols`](../document.lm2#L33275):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
+document.dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
 ```
 
 **Реализация C:** [html_text_area_element.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-417)
@@ -21353,7 +21353,7 @@ dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_
 **Форма вызова [`dom_html_text_area_element_get_default_value`](../document.lm2#L33361):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
+document.dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
 ```
 
 **Реализация C:** [html_text_area_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-171)
@@ -21386,7 +21386,7 @@ dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_eleme
 **Форма вызова [`dom_html_text_area_element_get_disabled`](../document.lm2#L33311):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
+document.dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
 ```
 
 **Реализация C:** [html_text_area_element.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-115)
@@ -21417,7 +21417,7 @@ dom_exception dom_html_text_area_element_get_form ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_get_form`](../document.lm2#L33336):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
+document.dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
 ```
 
 **Реализация C:** [html_text_area_element.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-445)
@@ -21448,7 +21448,7 @@ dom_exception dom_html_text_area_element_get_name ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_get_name`](../document.lm2#L33372):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
+document.dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
 ```
 
 **Реализация через макрос:** [html_text_area_element.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-389) · [тело макроса: html_text_area_element.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-351)
@@ -21481,7 +21481,7 @@ dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_elem
 **Форма вызова [`dom_html_text_area_element_get_read_only`](../document.lm2#L33324):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
+document.dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
 ```
 
 **Реализация C:** [html_text_area_element.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-143)
@@ -21512,7 +21512,7 @@ dom_exception dom_html_text_area_element_get_rows ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_get_rows`](../document.lm2#L33286):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
+document.dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
 ```
 
 <a id="worked-capi_f87ca8e1ec325103"></a>
@@ -21521,7 +21521,7 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 Вызовем `dom_html_text_area_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
 matched :int (observed = expectedStatus)
 ```
 
@@ -21555,7 +21555,7 @@ dom_exception dom_html_text_area_element_get_tab_index ( dom_html_text_area_elem
 **Форма вызова [`dom_html_text_area_element_get_tab_index`](../document.lm2#L33297):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
+document.dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
 ```
 
 **Реализация C:** [html_text_area_element.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-403)
@@ -21586,7 +21586,7 @@ dom_exception dom_html_text_area_element_get_type ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_get_type`](../document.lm2#L33383):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
+document.dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
 ```
 
 **Реализация C:** [html_text_area_element.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-391)
@@ -21619,7 +21619,7 @@ dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element 
 **Форма вызова [`dom_html_text_area_element_get_value`](../document.lm2#L33396):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
+document.dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
 ```
 
 **Реализация C:** [html_text_area_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-221)
@@ -21651,7 +21651,7 @@ dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * e
 **Форма вызова [`dom_html_text_area_element_select`](../document.lm2#L35833):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_select(input_ele)
+document.dom\libdom\dom_html_text_area_element_select(input_ele)
 ```
 
 **Реализация C:** [html_text_area_element.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-510)
@@ -21682,7 +21682,7 @@ dom_exception dom_html_text_area_element_set_access_key ( dom_html_text_area_ele
 **Форма вызова [`dom_html_text_area_element_set_access_key`](../document.lm2#L33226):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
+document.dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
 ```
 
 **Реализация через макрос:** [html_text_area_element.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-388) · [тело макроса: html_text_area_element.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-368)
@@ -21713,7 +21713,7 @@ dom_exception dom_html_text_area_element_set_cols ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_set_cols`](../document.lm2#L33408):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
+document.dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
 ```
 
 **Реализация C:** [html_text_area_element.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-424)
@@ -21746,7 +21746,7 @@ dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_
 **Форма вызова [`dom_html_text_area_element_set_default_value`](../document.lm2#L33239):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
+document.dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
 ```
 
 **Реализация C:** [html_text_area_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-199)
@@ -21779,7 +21779,7 @@ dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_eleme
 **Форма вызова [`dom_html_text_area_element_set_disabled`](../document.lm2#L33201):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
+document.dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
 ```
 
 **Реализация C:** [html_text_area_element.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-129)
@@ -21810,7 +21810,7 @@ dom_exception dom_html_text_area_element_set_name ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_set_name`](../document.lm2#L33250):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
+document.dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
 ```
 
 **Реализация через макрос:** [html_text_area_element.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-389) · [тело макроса: html_text_area_element.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-368)
@@ -21843,7 +21843,7 @@ dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_elem
 **Форма вызова [`dom_html_text_area_element_set_read_only`](../document.lm2#L33214):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
+document.dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
 ```
 
 **Реализация C:** [html_text_area_element.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-157)
@@ -21874,7 +21874,7 @@ dom_exception dom_html_text_area_element_set_rows ( dom_html_text_area_element *
 **Форма вызова [`dom_html_text_area_element_set_rows`](../document.lm2#L33419):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
+document.dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
 ```
 
 **Реализация C:** [html_text_area_element.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-438)
@@ -21905,7 +21905,7 @@ dom_exception dom_html_text_area_element_set_tab_index ( dom_html_text_area_elem
 **Форма вызова [`dom_html_text_area_element_set_tab_index`](../document.lm2#L33430):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
+document.dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
 ```
 
 **Реализация C:** [html_text_area_element.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-410)
@@ -21938,7 +21938,7 @@ dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element 
 **Форма вызова [`dom_html_text_area_element_set_value`](../document.lm2#L33263):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
+document.dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
 ```
 
 **Реализация C:** [html_text_area_element.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=ru#line-254)
@@ -21971,7 +21971,7 @@ dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , d
 **Форма вызова [`dom_html_title_element_get_text`](../document.lm2#L33458):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
+document.dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 ```
 
 **Реализация C:** [html_title_element.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=ru#line-157)
@@ -22004,7 +22004,7 @@ dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , d
 **Форма вызова [`dom_html_title_element_set_text`](../document.lm2#L33444):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
+document.dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 ```
 
 **Реализация C:** [html_title_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=ru#line-170)
@@ -22037,7 +22037,7 @@ dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * el
 **Форма вызова [`dom_html_u_list_element_get_compact`](../document.lm2#L33496):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_ulist_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-92)
@@ -22068,7 +22068,7 @@ dom_exception dom_html_u_list_element_get_type ( dom_html_u_list_element * ele ,
 **Форма вызова [`dom_html_u_list_element_get_type`](../document.lm2#L33508):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_ulist_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-211) · [тело макроса: html_ulist_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-174)
@@ -22101,7 +22101,7 @@ dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * el
 **Форма вызова [`dom_html_u_list_element_set_compact`](../document.lm2#L33471):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 ```
 
 **Реализация C:** [html_ulist_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-104)
@@ -22132,7 +22132,7 @@ dom_exception dom_html_u_list_element_set_type ( dom_html_u_list_element * ele ,
 **Форма вызова [`dom_html_u_list_element_set_type`](../document.lm2#L33483):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 ```
 
 **Реализация через макрос:** [html_ulist_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-211) · [тело макроса: html_ulist_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=ru#line-191)
@@ -22167,7 +22167,7 @@ dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * 
 **Форма вызова [`dom_hubbub_fragment_parser_create`](../document.lm2#L33570):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
+document.dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
 ```
 
 <details>
@@ -22206,7 +22206,7 @@ dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
 **Форма вызова [`dom_hubbub_parser_completed`](../document.lm2#L35846):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_completed(input_parser)
+document.dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```
 
 <details>
@@ -22247,7 +22247,7 @@ dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , 
 **Форма вызова [`dom_hubbub_parser_create`](../document.lm2#L33586):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
+document.dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
 ```
 
 **Реализация C:** [parser.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-750)
@@ -22277,7 +22277,7 @@ void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
 **Форма вызова [`dom_hubbub_parser_destroy`](../document.lm2#L35855):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
+document.dom\libdom\dom_hubbub_parser_destroy(input_parser)
 ```
 
 **Реализация C:** [parser.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-997)
@@ -22310,7 +22310,7 @@ const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_h
 **Форма вызова [`dom_hubbub_parser_get_encoding`](../document.lm2#L33600):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
+document.dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```
 
 <details>
@@ -22351,7 +22351,7 @@ dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , c
 **Форма вызова [`dom_hubbub_parser_insert_chunk`](../document.lm2#L33538):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
+document.dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
 ```
 
 **Реализация C:** [parser.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-982)
@@ -22385,7 +22385,7 @@ dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , co
 **Форма вызова [`dom_hubbub_parser_parse_chunk`](../document.lm2#L33524):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
+document.dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 <details>
@@ -22425,7 +22425,7 @@ dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pau
 **Форма вызова [`dom_hubbub_parser_pause`](../document.lm2#L33552):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
+document.dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 ```
 
 **Реализация C:** [parser.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1079)
@@ -22466,7 +22466,7 @@ DOM_WRONG_DOCUMENT_ERR    if ::doctype уже используется в док
 **Форма вызова [`dom_implementation_create_document`](../document.lm2#L35573):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
+document.dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
 ```
 
 **Реализация C:** [implementation.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=ru#line-153)
@@ -22503,7 +22503,7 @@ dom_exception dom_implementation_create_document_type ( const char * qname , con
 **Форма вызова [`dom_implementation_create_document_type`](../document.lm2#L26510):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
+document.dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
 ```
 
 **Реализация C:** [implementation.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=ru#line-60)
@@ -22539,7 +22539,7 @@ dom_exception dom_implementation_get_feature ( const char * feature , const char
 **Форма вызова [`dom_implementation_get_feature`](../document.lm2#L26560):**
 
 ```lm2
-document\dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
+document.dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
 ```
 
 **Реализация C:** [implementation.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=ru#line-286)
@@ -22573,7 +22573,7 @@ dom_exception dom_implementation_has_feature ( const char * feature , const char
 **Форма вызова [`dom_implementation_has_feature`](../document.lm2#L26544):**
 
 ```lm2
-document\dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
+document.dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
 ```
 
 **Реализация C:** [implementation.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=ru#line-30)
@@ -22604,7 +22604,7 @@ dom_exception dom_namednodemap_get_length ( struct dom_namednodemap * map , dom_
 **Форма вызова [`dom_namednodemap_get_length`](../document.lm2#L34970):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
+document.dom\libdom\dom_namednodemap_get_length(input_map input_length)
 ```
 
 <a id="worked-capi_a47c62e8957481e9"></a>
@@ -22613,7 +22613,7 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 Вызовем `dom_namednodemap_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_namednodemap_get_length(map length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_namednodemap_get_length(map length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -22644,7 +22644,7 @@ void dom_namednodemap_ref ( struct dom_namednodemap * map )
 **Форма вызова [`dom_namednodemap_ref`](../document.lm2#L35991):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_ref(input_map)
+document.dom\libdom\dom_namednodemap_ref(input_map)
 ```
 
 **Реализация C:** [namednodemap.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=ru#line-84)
@@ -22672,7 +22672,7 @@ void dom_namednodemap_unref ( struct dom_namednodemap * map )
 **Форма вызова [`dom_namednodemap_unref`](../document.lm2#L35996):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_unref(input_map)
+document.dom\libdom\dom_namednodemap_unref(input_map)
 ```
 
 **Реализация C:** [namednodemap.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=ru#line-98)
@@ -22702,7 +22702,7 @@ extern dom_exception dom_namespace_finalise ( void )
 **Форма вызова [`dom_namespace_finalise`](../document.lm2#L35584):**
 
 ```lm2
-document\dom\libdom\dom_namespace_finalise()
+document.dom\libdom\dom_namespace_finalise()
 ```
 
 <details>
@@ -22741,10 +22741,10 @@ static inline dom_exception dom_node_append_child ( struct dom_node * node , str
 **Форма вызова [`dom_node_append_child`](../document.lm2#L35342):**
 
 ```lm2
-document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
+document.dom\libdom\dom_node_append_child(input_node input_new_child input_result)
 ```
 
-**Реализация в заголовке:** [node.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35331)
+**Реализация в заголовке:** [node.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-368) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35331)
 
 Источник: [node.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-368) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35331) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35331)
 
@@ -22773,10 +22773,10 @@ static inline dom_exception dom_node_clone_node ( struct dom_node * node , bool 
 **Форма вызова [`dom_node_clone_node`](../document.lm2#L34986):**
 
 ```lm2
-document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
+document.dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 ```
 
-**Реализация в заголовке:** [node.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-389) · [Адаптер LMX: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34975)
+**Реализация в заголовке:** [node.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-389) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34975)
 
 Источник: [node.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-389) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34975) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34975)
 
@@ -22805,10 +22805,10 @@ static inline dom_exception dom_node_compare_document_position ( struct dom_node
 **Форма вызова [`dom_node_compare_document_position`](../document.lm2#L35408):**
 
 ```lm2
-document\dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
+document.dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
 ```
 
-**Реализация в заголовке:** [node.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35397)
+**Реализация в заголовке:** [node.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-466) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35397)
 
 Источник: [node.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-466) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35397) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35397)
 
@@ -22836,10 +22836,10 @@ static inline dom_exception dom_node_get_attributes ( struct dom_node * node , s
 **Форма вызова [`dom_node_get_attributes`](../document.lm2#L35289):**
 
 ```lm2
-document\dom\libdom\dom_node_get_attributes(input_node input_result)
+document.dom\libdom\dom_node_get_attributes(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35281)
+**Реализация в заголовке:** [node.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-310) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35281)
 
 Источник: [node.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-310) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35281) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35281)
 
@@ -22867,10 +22867,10 @@ static inline dom_exception dom_node_get_base ( struct dom_node * node , dom_str
 **Форма вызова [`dom_node_get_base`](../document.lm2#L35219):**
 
 ```lm2
-document\dom\libdom\dom_node_get_base(input_node input_result)
+document.dom\libdom\dom_node_get_base(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-458) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-458) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -22898,10 +22898,10 @@ static inline dom_exception dom_node_get_child_nodes ( struct dom_node * node , 
 **Форма вызова [`dom_node_get_child_nodes`](../document.lm2#L35302):**
 
 ```lm2
-document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
+document.dom\libdom\dom_node_get_child_nodes(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-260) · [Адаптер LMX: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35294)
+**Реализация в заголовке:** [node.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-260) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35294)
 
 Источник: [node.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-260) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35294) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35294)
 
@@ -22931,10 +22931,10 @@ static inline dom_exception dom_node_get_feature ( struct dom_node * node , dom_
 **Форма вызова [`dom_node_get_feature`](../document.lm2#L35092):**
 
 ```lm2
-document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
+document.dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
 ```
 
-**Реализация в заголовке:** [node.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-548) · [Адаптер LMX: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35079)
+**Реализация в заголовке:** [node.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-548) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35079)
 
 Источник: [node.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-548) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35079) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35079)
 
@@ -22962,10 +22962,10 @@ static inline dom_exception dom_node_get_first_child ( struct dom_node * node , 
 **Форма вызова [`dom_node_get_first_child`](../document.lm2#L35174):**
 
 ```lm2
-document\dom\libdom\dom_node_get_first_child(input_node input_result)
+document.dom\libdom\dom_node_get_first_child(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
+**Реализация в заголовке:** [node.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-269) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
 Источник: [node.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-269) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
@@ -22993,10 +22993,10 @@ static inline dom_exception dom_node_get_last_child ( struct dom_node * node , d
 **Форма вызова [`dom_node_get_last_child`](../document.lm2#L35182):**
 
 ```lm2
-document\dom\libdom\dom_node_get_last_child(input_node input_result)
+document.dom\libdom\dom_node_get_last_child(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-279) · [Адаптер LMX: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
+**Реализация в заголовке:** [node.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-279) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
 Источник: [node.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-279) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
@@ -23024,10 +23024,10 @@ static inline dom_exception dom_node_get_local_name ( struct dom_node * node , d
 **Форма вызова [`dom_node_get_local_name`](../document.lm2#L35226):**
 
 ```lm2
-document\dom\libdom\dom_node_get_local_name(input_node input_result)
+document.dom\libdom\dom_node_get_local_name(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-441) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-441) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-441) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23055,10 +23055,10 @@ static inline dom_exception dom_node_get_namespace ( struct dom_node * node , do
 **Форма вызова [`dom_node_get_namespace`](../document.lm2#L35233):**
 
 ```lm2
-document\dom\libdom\dom_node_get_namespace(input_node input_result)
+document.dom\libdom\dom_node_get_namespace(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-417) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-417) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-417) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23086,10 +23086,10 @@ static inline dom_exception dom_node_get_next_sibling ( struct dom_node * node ,
 **Форма вызова [`dom_node_get_next_sibling`](../document.lm2#L35190):**
 
 ```lm2
-document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
+document.dom\libdom\dom_node_get_next_sibling(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
+**Реализация в заголовке:** [node.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-300) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
 Источник: [node.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-300) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
@@ -23119,10 +23119,10 @@ static inline dom_exception dom_node_get_node_name ( struct dom_node * node , do
 **Форма вызова [`dom_node_get_node_name`](../document.lm2#L35241):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_name(input_node input_result)
+document.dom\libdom\dom_node_get_node_name(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-215) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-213) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-215) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23150,10 +23150,10 @@ static inline dom_exception dom_node_get_node_type ( struct dom_node * node , do
 **Форма вызова [`dom_node_get_node_type`](../document.lm2#L34999):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_type(input_node input_result)
+document.dom\libdom\dom_node_get_node_type(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34991)
+**Реализация в заголовке:** [node.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-241) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34991)
 
 Источник: [node.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-241) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34991) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-34991)
 
@@ -23181,10 +23181,10 @@ static inline dom_exception dom_node_get_node_value ( struct dom_node * node , d
 **Форма вызова [`dom_node_get_node_value`](../document.lm2#L35248):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_value(input_node input_result)
+document.dom\libdom\dom_node_get_node_value(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-223) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-223) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23212,10 +23212,10 @@ static inline dom_exception dom_node_get_owner_document ( struct dom_node * node
 **Форма вызова [`dom_node_get_owner_document`](../document.lm2#L35276):**
 
 ```lm2
-document\dom\libdom\dom_node_get_owner_document(input_node input_result)
+document.dom\libdom\dom_node_get_owner_document(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35267)
+**Реализация в заголовке:** [node.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-319) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35267)
 
 Источник: [node.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-319) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35267) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35267) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=ru#line-39) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35267)
 
@@ -23243,10 +23243,10 @@ static inline dom_exception dom_node_get_parent_node ( struct dom_node * node , 
 **Форма вызова [`dom_node_get_parent_node`](../document.lm2#L35198):**
 
 ```lm2
-document\dom\libdom\dom_node_get_parent_node(input_node input_result)
+document.dom\libdom\dom_node_get_parent_node(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
+**Реализация в заголовке:** [node.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-250) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
 Источник: [node.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-250) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
@@ -23274,10 +23274,10 @@ static inline dom_exception dom_node_get_prefix ( struct dom_node * node , dom_s
 **Форма вызова [`dom_node_get_prefix`](../document.lm2#L35255):**
 
 ```lm2
-document\dom\libdom\dom_node_get_prefix(input_node input_result)
+document.dom\libdom\dom_node_get_prefix(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-425) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-425) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23305,10 +23305,10 @@ static inline dom_exception dom_node_get_previous_sibling ( struct dom_node * no
 **Форма вызова [`dom_node_get_previous_sibling`](../document.lm2#L35206):**
 
 ```lm2
-document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
+document.dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
+**Реализация в заголовке:** [node.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-289) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
 Источник: [node.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-289) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35165)
 
@@ -23336,10 +23336,10 @@ static inline dom_exception dom_node_get_text_content ( struct dom_node * node ,
 **Форма вызова [`dom_node_get_text_content`](../document.lm2#L35262):**
 
 ```lm2
-document\dom\libdom\dom_node_get_text_content(input_node input_result)
+document.dom\libdom\dom_node_get_text_content(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
+**Реализация в заголовке:** [node.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-479) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
 Источник: [node.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-479) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35211)
 
@@ -23368,10 +23368,10 @@ static inline dom_exception dom_node_get_user_data ( const struct dom_node * nod
 **Форма вызова [`dom_node_get_user_data`](../document.lm2#L26674):**
 
 ```lm2
-document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
+document.dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 ```
 
-**Реализация в заголовке:** [node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-570) · [Адаптер LMX: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26663)
+**Реализация в заголовке:** [node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-570) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26663)
 
 Источник: [node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-570) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26663) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26663)
 
@@ -23399,10 +23399,10 @@ static inline dom_exception dom_node_has_attributes ( struct dom_node * node , b
 **Форма вызова [`dom_node_has_attributes`](../document.lm2#L35153):**
 
 ```lm2
-document\dom\libdom\dom_node_has_attributes(input_node input_result)
+document.dom\libdom\dom_node_has_attributes(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
+**Реализация в заголовке:** [node.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-449) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
 
 Источник: [node.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-449) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
 
@@ -23430,10 +23430,10 @@ static inline dom_exception dom_node_has_child_nodes ( struct dom_node * node , 
 **Форма вызова [`dom_node_has_child_nodes`](../document.lm2#L35160):**
 
 ```lm2
-document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
+document.dom\libdom\dom_node_has_child_nodes(input_node input_result)
 ```
 
-**Реализация в заголовке:** [node.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
+**Реализация в заголовке:** [node.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-380) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
 
 Источник: [node.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-380) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35145)
 
@@ -23463,10 +23463,10 @@ static inline dom_exception dom_node_insert_before ( struct dom_node * node , st
 **Форма вызова [`dom_node_insert_before`](../document.lm2#L35392):**
 
 ```lm2
-document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
+document.dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
 ```
 
-**Реализация в заголовке:** [node.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35379)
+**Реализация в заголовке:** [node.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-328) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35379)
 
 Источник: [node.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-328) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35379) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35379)
 
@@ -23495,10 +23495,10 @@ static inline dom_exception dom_node_is_default_namespace ( struct dom_node * no
 **Форма вызова [`dom_node_is_default_namespace`](../document.lm2#L35108):**
 
 ```lm2
-document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
+document.dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
 ```
 
-**Реализация в заголовке:** [node.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35097)
+**Реализация в заголовке:** [node.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-517) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35097)
 
 Источник: [node.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-517) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35097) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35097)
 
@@ -23527,10 +23527,10 @@ static inline dom_exception dom_node_is_equal ( struct dom_node * node , struct 
 **Форма вызова [`dom_node_is_equal`](../document.lm2#L35317):**
 
 ```lm2
-document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
+document.dom\libdom\dom_node_is_equal(input_node input_other input_result)
 ```
 
-**Реализация в заголовке:** [node.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-537) · [Адаптер LMX: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
+**Реализация в заголовке:** [node.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-537) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
 
 Источник: [node.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-537) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
 
@@ -23559,10 +23559,10 @@ static inline dom_exception dom_node_is_same ( struct dom_node * node , struct d
 **Форма вызова [`dom_node_is_same`](../document.lm2#L35326):**
 
 ```lm2
-document\dom\libdom\dom_node_is_same(input_node input_other input_result)
+document.dom\libdom\dom_node_is_same(input_node input_other input_result)
 ```
 
-**Реализация в заголовке:** [node.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-497) · [Адаптер LMX: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
+**Реализация в заголовке:** [node.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-497) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
 
 Источник: [node.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-497) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35307)
 
@@ -23592,10 +23592,10 @@ static inline dom_exception dom_node_is_supported ( struct dom_node * node , dom
 **Форма вызова [`dom_node_is_supported`](../document.lm2#L35074):**
 
 ```lm2
-document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
+document.dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
 ```
 
-**Реализация в заголовке:** [node.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35061)
+**Реализация в заголовке:** [node.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-406) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35061)
 
 Источник: [node.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-406) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35061) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35061)
 
@@ -23624,10 +23624,10 @@ static inline dom_exception dom_node_lookup_namespace ( struct dom_node * node ,
 **Форма вызова [`dom_node_lookup_namespace`](../document.lm2#L35140):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
+document.dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
 ```
 
-**Реализация в заголовке:** [node.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35129)
+**Реализация в заголовке:** [node.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-528) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35129)
 
 Источник: [node.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-528) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35129) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35129) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -23656,10 +23656,10 @@ static inline dom_exception dom_node_lookup_prefix ( struct dom_node * node , do
 **Форма вызова [`dom_node_lookup_prefix`](../document.lm2#L35125):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
+document.dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
 ```
 
-**Реализация в заголовке:** [node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-508) · [Адаптер LMX: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35113)
+**Реализация в заголовке:** [node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-508) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35113)
 
 Источник: [node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-508) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35113) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35113)
 
@@ -23686,10 +23686,10 @@ static inline dom_exception dom_node_normalize ( struct dom_node * node )
 **Форма вызова [`dom_node_normalize`](../document.lm2#L36007):**
 
 ```lm2
-document\dom\libdom\dom_node_normalize(input_node)
+document.dom\libdom\dom_node_normalize(input_node)
 ```
 
-**Реализация в заголовке:** [node.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36001)
+**Реализация в заголовке:** [node.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-399) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36001)
 
 Источник: [node.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-399) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36001) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-36001)
 
@@ -23718,10 +23718,10 @@ static inline dom_node * dom_node_ref ( dom_node * node )
 **Форма вызова [`dom_node_ref`](../document.lm2#L35867):**
 
 ```lm2
-document\dom\libdom\dom_node_ref(input_node)
+document.dom\libdom\dom_node_ref(input_node)
 ```
 
-**Реализация в заголовке:** [node.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35860)
+**Реализация в заголовке:** [node.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-178) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35860)
 
 Источник: [node.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-176) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35860) · [node.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-178) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35860) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35860)
 
@@ -23750,10 +23750,10 @@ static inline dom_exception dom_node_remove_child ( struct dom_node * node , str
 **Форма вызова [`dom_node_remove_child`](../document.lm2#L35357):**
 
 ```lm2
-document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
+document.dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
 ```
 
-**Реализация в заголовке:** [node.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-356) · [Адаптер LMX: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35346)
+**Реализация в заголовке:** [node.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-356) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35346)
 
 Источник: [node.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-356) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35346) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35346)
 
@@ -23783,10 +23783,10 @@ static inline dom_exception dom_node_replace_child ( struct dom_node * node , st
 **Форма вызова [`dom_node_replace_child`](../document.lm2#L35375):**
 
 ```lm2
-document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
+document.dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
 ```
 
-**Реализация в заголовке:** [node.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35362)
+**Реализация в заголовке:** [node.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-342) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35362)
 
 Источник: [node.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-342) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35362) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35362)
 
@@ -23814,10 +23814,10 @@ static inline dom_exception dom_node_set_node_value ( struct dom_node * node , d
 **Форма вызова [`dom_node_set_node_value`](../document.lm2#L35036):**
 
 ```lm2
-document\dom\libdom\dom_node_set_node_value(input_node input_value)
+document.dom\libdom\dom_node_set_node_value(input_node input_value)
 ```
 
-**Реализация в заголовке:** [node.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-232) · [Адаптер LMX: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35028)
+**Реализация в заголовке:** [node.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-232) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35028)
 
 Источник: [node.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-232) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35028) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35028)
 
@@ -23845,10 +23845,10 @@ static inline dom_exception dom_node_set_prefix ( struct dom_node * node , dom_s
 **Форма вызова [`dom_node_set_prefix`](../document.lm2#L35024):**
 
 ```lm2
-document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
+document.dom\libdom\dom_node_set_prefix(input_node input_prefix)
 ```
 
-**Реализация в заголовке:** [node.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35016)
+**Реализация в заголовке:** [node.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-433) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35016)
 
 Источник: [node.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-433) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35016) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35016)
 
@@ -23876,10 +23876,10 @@ static inline dom_exception dom_node_set_text_content ( struct dom_node * node ,
 **Форма вызова [`dom_node_set_text_content`](../document.lm2#L35012):**
 
 ```lm2
-document\dom\libdom\dom_node_set_text_content(input_node input_content)
+document.dom\libdom\dom_node_set_text_content(input_node input_content)
 ```
 
-**Реализация в заголовке:** [node.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35004)
+**Реализация в заголовке:** [node.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-488) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35004)
 
 Источник: [node.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-488) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35004) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35004)
 
@@ -23910,10 +23910,10 @@ static inline dom_exception dom_node_set_user_data ( struct dom_node * node , do
 **Форма вызова [`dom_node_set_user_data`](../document.lm2#L35056):**
 
 ```lm2
-document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
+document.dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
 ```
 
-**Реализация в заголовке:** [node.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-558) · [Адаптер LMX: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35041)
+**Реализация в заголовке:** [node.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-558) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35041)
 
 Источник: [node.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-558) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35041) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35041)
 
@@ -23940,10 +23940,10 @@ static inline dom_exception dom_node_try_destroy ( dom_node * node )
 **Форма вызова [`dom_node_try_destroy`](../document.lm2#L35877):**
 
 ```lm2
-document\dom\libdom\dom_node_try_destroy(input_node)
+document.dom\libdom\dom_node_try_destroy(input_node)
 ```
 
-**Реализация в заголовке:** [node.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35871)
+**Реализация в заголовке:** [node.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-188) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35871)
 
 Источник: [node.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-188) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35871) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35871)
 
@@ -23968,10 +23968,10 @@ static inline void dom_node_unref ( dom_node * node )
 **Форма вызова [`dom_node_unref`](../document.lm2#L35886):**
 
 ```lm2
-document\dom\libdom\dom_node_unref(input_node)
+document.dom\libdom\dom_node_unref(input_node)
 ```
 
-**Реализация в заголовке:** [node.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35881)
+**Реализация в заголовке:** [node.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-195) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35881)
 
 Источник: [node.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=ru#line-195) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35881) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=ru#line-50) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35881)
 
@@ -23999,7 +23999,7 @@ dom_exception dom_nodelist_get_length ( struct dom_nodelist * list , uint32_t * 
 **Форма вызова [`dom_nodelist_get_length`](../document.lm2#L35420):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_get_length(input_list input_length)
+document.dom\libdom\dom_nodelist_get_length(input_list input_length)
 ```
 
 <a id="worked-capi_b5511ea8dacd187f"></a>
@@ -24008,7 +24008,7 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 Вызовем `dom_nodelist_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_nodelist_get_length(list length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_nodelist_get_length(list length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -24039,7 +24039,7 @@ void dom_nodelist_ref ( struct dom_nodelist * list )
 **Форма вызова [`dom_nodelist_ref`](../document.lm2#L36016):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_ref(input_list)
+document.dom\libdom\dom_nodelist_ref(input_list)
 ```
 
 **Реализация C:** [nodelist.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=ru#line-138)
@@ -24067,7 +24067,7 @@ void dom_nodelist_unref ( struct dom_nodelist * list )
 **Форма вызова [`dom_nodelist_unref`](../document.lm2#L36021):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_unref(input_list)
+document.dom\libdom\dom_nodelist_unref(input_list)
 ```
 
 **Реализация C:** [nodelist.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=ru#line-152)
@@ -24101,7 +24101,7 @@ dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch 
 **Форма вызова [`dom_string_at`](../document.lm2#L33738):**
 
 ```lm2
-document\dom\libdom\dom_string_at(input_str input_index input_ch)
+document.dom\libdom\dom_string_at(input_str input_index input_ch)
 ```
 
 <details>
@@ -24140,7 +24140,7 @@ size_t dom_string_byte_length ( const dom_string * str )
 **Форма вызова [`dom_string_byte_length`](../document.lm2#L35626):**
 
 ```lm2
-document\dom\libdom\dom_string_byte_length(input_str)
+document.dom\libdom\dom_string_byte_length(input_str)
 ```
 
 **Реализация C:** [string.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-910)
@@ -24173,7 +24173,7 @@ bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2
 **Форма вызова [`dom_string_caseless_isequal`](../document.lm2#L35597):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 ```
 
 **Реализация C:** [string.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-254)
@@ -24208,7 +24208,7 @@ bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 **Форма вызова [`dom_string_caseless_lwc_isequal`](../document.lm2#L26637):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```
 
 <details>
@@ -24251,7 +24251,7 @@ dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string
 **Форма вызова [`dom_string_concat`](../document.lm2#L33647):**
 
 ```lm2
-document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
+document.dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 ```
 
 **Реализация C:** [string.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-544)
@@ -24273,15 +24273,15 @@ include: "../bindings/extensions/netsurf_extra_libdom.lm2"
 DomUnicodeString:
     return: int
     run:
-        @document\dom\libdom\dom_string: first second joined
-        Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_length(joined) = 5 && document\dom\dom_string_byte_length(joined) = 6)
-        Standard\assert(Standard\memcmp(document\dom\dom_string_data(joined), "αbeta", 6) = 0)
-        document\dom\dom_string_unref(joined)
-        document\dom\dom_string_unref(second)
-        document\dom\dom_string_unref(first)
+        @document.dom\libdom\dom_string: first second joined
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
+        Standard\assert(Standard\memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
+        document.dom\dom_string_unref(joined)
+        document.dom\dom_string_unref(second)
+        document.dom\dom_string_unref(first)
         Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
         return: 0
 ```
@@ -24319,7 +24319,7 @@ dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string 
 **Форма вызова [`dom_string_create`](../document.lm2#L26578):**
 
 ```lm2
-document\dom\libdom\dom_string_create(input_ptr input_len input_str)
+document.dom\libdom\dom_string_create(input_ptr input_len input_str)
 ```
 
 **Реализация C:** [string.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-89)
@@ -24357,7 +24357,7 @@ dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , do
 **Форма вызова [`dom_string_create_interned`](../document.lm2#L26589):**
 
 ```lm2
-document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
+document.dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 ```
 
 **Реализация C:** [string.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-137)
@@ -24389,7 +24389,7 @@ const char * dom_string_data ( const dom_string * str )
 **Форма вызова [`dom_string_data`](../document.lm2#L35616):**
 
 ```lm2
-document\dom\libdom\dom_string_data(input_str)
+document.dom\libdom\dom_string_data(input_str)
 ```
 
 **Реализация C:** [string.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-896)
@@ -24419,7 +24419,7 @@ void dom_string_destroy ( dom_string * str )
 **Форма вызова [`dom_string_destroy`](../document.lm2#L35924):**
 
 ```lm2
-document\dom\libdom\dom_string_destroy(input_str)
+document.dom\libdom\dom_string_destroy(input_str)
 ```
 
 **Реализация C:** [string.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-57)
@@ -24451,7 +24451,7 @@ uint32_t dom_string_hash ( dom_string * str )
 **Форма вызова [`dom_string_hash`](../document.lm2#L35908):**
 
 ```lm2
-document\dom\libdom\dom_string_hash(input_str)
+document.dom\libdom\dom_string_hash(input_str)
 ```
 
 **Реализация C:** [string.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-850)
@@ -24484,7 +24484,7 @@ uint32_t dom_string_index ( dom_string * str , uint32_t chr )
 **Форма вызова [`dom_string_index`](../document.lm2#L33713):**
 
 ```lm2
-document\dom\libdom\dom_string_index(input_str input_chr)
+document.dom\libdom\dom_string_index(input_str input_chr)
 ```
 
 **Реализация C:** [string.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-391)
@@ -24521,7 +24521,7 @@ dom_exception dom_string_insert ( dom_string * target , dom_string * source , ui
 **Форма вызова [`dom_string_insert`](../document.lm2#L33666):**
 
 ```lm2
-document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
+document.dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
 ```
 
 **Реализация C:** [string.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-661)
@@ -24554,7 +24554,7 @@ dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwc
 **Форма вызова [`dom_string_intern`](../document.lm2#L33699):**
 
 ```lm2
-document\dom\libdom\dom_string_intern(input_str input_lwcstr)
+document.dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```
 
 <details>
@@ -24594,7 +24594,7 @@ bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
 **Форма вызова [`dom_string_isequal`](../document.lm2#L35605):**
 
 ```lm2
-document\dom\libdom\dom_string_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_isequal(input_s1 input_s2)
 ```
 
 **Реализация C:** [string.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-207)
@@ -24626,7 +24626,7 @@ uint32_t dom_string_length ( dom_string * str )
 **Форма вызова [`dom_string_length`](../document.lm2#L35915):**
 
 ```lm2
-document\dom\libdom\dom_string_length(input_str)
+document.dom\libdom\dom_string_length(input_str)
 ```
 
 <a id="worked-capi_5d0f532024de640c"></a>
@@ -24635,7 +24635,7 @@ document\dom\libdom\dom_string_length(input_str)
 Сравним результат `dom_string_length` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint32_t document\dom\libdom\dom_string_length(str)
+measured :uint32_t document.dom\libdom\dom_string_length(str)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -24673,7 +24673,7 @@ bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 **Форма вызова [`dom_string_lwc_isequal`](../document.lm2#L26645):**
 
 ```lm2
-document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```
 
 <details>
@@ -24712,10 +24712,10 @@ static inline dom_string * dom_string_ref ( dom_string * str )
 **Форма вызова [`dom_string_ref`](../document.lm2#L35897):**
 
 ```lm2
-document\dom\libdom\dom_string_ref(input_str)
+document.dom\libdom\dom_string_ref(input_str)
 ```
 
-**Реализация в заголовке:** [string.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [Адаптер LMX: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891)
+**Реализация в заголовке:** [string.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891)
 
 Источник: [string.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-24) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891) · [string.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-25) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35891) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -24750,7 +24750,7 @@ dom_exception dom_string_replace ( dom_string * target , dom_string * source , u
 **Форма вызова [`dom_string_replace`](../document.lm2#L33685):**
 
 ```lm2
-document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
+document.dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
 ```
 
 **Реализация C:** [string.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-754)
@@ -24783,7 +24783,7 @@ uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
 **Форма вызова [`dom_string_rindex`](../document.lm2#L33721):**
 
 ```lm2
-document\dom\libdom\dom_string_rindex(input_str input_chr)
+document.dom\libdom\dom_string_rindex(input_str input_chr)
 ```
 
 **Реализация C:** [string.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-428)
@@ -24820,7 +24820,7 @@ dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 ,
 **Форма вызова [`dom_string_substr`](../document.lm2#L33756):**
 
 ```lm2
-document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
+document.dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 ```
 
 **Реализация C:** [string.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-600)
@@ -24854,7 +24854,7 @@ dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_s
 **Форма вызова [`dom_string_tolower`](../document.lm2#L33616):**
 
 ```lm2
-document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
+document.dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
 ```
 
 <details>
@@ -24897,7 +24897,7 @@ dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_s
 **Форма вызова [`dom_string_toupper`](../document.lm2#L33631):**
 
 ```lm2
-document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
+document.dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
 ```
 
 <details>
@@ -24936,10 +24936,10 @@ static inline void dom_string_unref ( dom_string * str )
 **Форма вызова [`dom_string_unref`](../document.lm2#L35930):**
 
 ```lm2
-document\dom\libdom\dom_string_unref(input_str)
+document.dom\libdom\dom_string_unref(input_str)
 ```
 
-**Реализация в заголовке:** [string.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [Адаптер LMX: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919)
+**Реализация в заголовке:** [string.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919)
 
 Источник: [string.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-35) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919) · [string.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35919) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -24967,10 +24967,10 @@ static inline dom_exception dom_text_get_is_element_content_whitespace ( struct 
 **Форма вызова [`dom_text_get_is_element_content_whitespace`](../document.lm2#L35449):**
 
 ```lm2
-document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
+document.dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
 ```
 
-**Реализация в заголовке:** [text.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:35441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35441)
+**Реализация в заголовке:** [text.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-42) · [LMX adapter: document.lm2:35441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35441)
 
 Источник: [text.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-42) · [LMX adapter: document.lm2:35441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35441)
 
@@ -24998,10 +24998,10 @@ static inline dom_exception dom_text_get_whole_text ( struct dom_text * text , d
 **Форма вызова [`dom_text_get_whole_text`](../document.lm2#L35462):**
 
 ```lm2
-document\dom\libdom\dom_text_get_whole_text(input_text input_result)
+document.dom\libdom\dom_text_get_whole_text(input_text input_result)
 ```
 
-**Реализация в заголовке:** [text.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:35454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35454)
+**Реализация в заголовке:** [text.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-53) · [LMX adapter: document.lm2:35454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35454)
 
 Источник: [text.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-53) · [LMX adapter: document.lm2:35454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35454)
 
@@ -25030,10 +25030,10 @@ static inline dom_exception dom_text_replace_whole_text ( struct dom_text * text
 **Форма вызова [`dom_text_replace_whole_text`](../document.lm2#L35436):**
 
 ```lm2
-document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
+document.dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
 ```
 
-**Реализация в заголовке:** [text.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-61) · [Адаптер LMX: document.lm2:35425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35425)
+**Реализация в заголовке:** [text.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-61) · [LMX adapter: document.lm2:35425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35425)
 
 Источник: [text.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-61) · [LMX adapter: document.lm2:35425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35425) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-32)
 
@@ -25062,10 +25062,10 @@ static inline dom_exception dom_text_split_text ( struct dom_text * text , uint3
 **Форма вызова [`dom_text_split_text`](../document.lm2#L35477):**
 
 ```lm2
-document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
+document.dom\libdom\dom_text_split_text(input_text input_offset input_result)
 ```
 
-**Реализация в заголовке:** [text.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:35467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35467)
+**Реализация в заголовке:** [text.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-33) · [LMX adapter: document.lm2:35467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35467)
 
 Источник: [text.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=ru#line-33) · [LMX adapter: document.lm2:35467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-35467)
 
@@ -25093,7 +25093,7 @@ dom_exception dom_tokenlist_add ( struct dom_tokenlist * list , struct dom_strin
 **Форма вызова [`dom_tokenlist_add`](../document.lm2#L35502):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_add(input_list input_value)
+document.dom\libdom\dom_tokenlist_add(input_list input_value)
 ```
 
 **Реализация C:** [tokenlist.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-490)
@@ -25125,7 +25125,7 @@ dom_exception dom_tokenlist_contains ( struct dom_tokenlist * list , struct dom_
 **Форма вызова [`dom_tokenlist_contains`](../document.lm2#L35530):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
+document.dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
 ```
 
 **Реализация C:** [tokenlist.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-460)
@@ -25157,7 +25157,7 @@ dom_exception dom_tokenlist_create ( struct dom_element * ele , struct dom_strin
 **Форма вызова [`dom_tokenlist_create`](../document.lm2#L34788):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
+document.dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 ```
 
 **Реализация C:** [tokenlist.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-284)
@@ -25188,7 +25188,7 @@ dom_exception dom_tokenlist_get_length ( struct dom_tokenlist * list , uint32_t 
 **Форма вызова [`dom_tokenlist_get_length`](../document.lm2#L35542):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
+document.dom\libdom\dom_tokenlist_get_length(input_list input_length)
 ```
 
 **Реализация C:** [tokenlist.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-381)
@@ -25219,7 +25219,7 @@ dom_exception dom_tokenlist_get_value ( struct dom_tokenlist * list , struct dom
 **Форма вызова [`dom_tokenlist_get_value`](../document.lm2#L35489):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
+document.dom\libdom\dom_tokenlist_get_value(input_list input_value)
 ```
 
 **Реализация C:** [tokenlist.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-429)
@@ -25247,7 +25247,7 @@ void dom_tokenlist_ref ( struct dom_tokenlist * list )
 **Форма вызова [`dom_tokenlist_ref`](../document.lm2#L36030):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_ref(input_list)
+document.dom\libdom\dom_tokenlist_ref(input_list)
 ```
 
 **Реализация C:** [tokenlist.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-331)
@@ -25278,7 +25278,7 @@ dom_exception dom_tokenlist_remove ( struct dom_tokenlist * list , struct dom_st
 **Форма вызова [`dom_tokenlist_remove`](../document.lm2#L35509):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_remove(input_list input_value)
+document.dom\libdom\dom_tokenlist_remove(input_list input_value)
 ```
 
 **Реализация C:** [tokenlist.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-522)
@@ -25309,7 +25309,7 @@ dom_exception dom_tokenlist_set_value ( struct dom_tokenlist * list , struct dom
 **Форма вызова [`dom_tokenlist_set_value`](../document.lm2#L35515):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
+document.dom\libdom\dom_tokenlist_set_value(input_list input_value)
 ```
 
 **Реализация C:** [tokenlist.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-444)
@@ -25337,7 +25337,7 @@ void dom_tokenlist_unref ( struct dom_tokenlist * list )
 **Форма вызова [`dom_tokenlist_unref`](../document.lm2#L36035):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_unref(input_list)
+document.dom\libdom\dom_tokenlist_unref(input_list)
 ```
 
 **Реализация C:** [tokenlist.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=ru#line-344)
@@ -25371,7 +25371,7 @@ dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
 **Форма вызова [`dom_xml_parser_completed`](../document.lm2#L35943):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_completed(input_parser)
+document.dom\libdom\dom_xml_parser_completed(input_parser)
 ```
 
 <a id="worked-capi_76fc9df448c63c6b"></a>
@@ -25381,10 +25381,10 @@ document\dom\libdom\dom_xml_parser_completed(input_parser)
 
 ```lm2
 ReadDomXmlParserCompleted:
-    parser :@document\dom\libdom\dom_xml_parser
-    return: document\dom\libdom\dom_xml_error
+    parser :@document.dom\libdom\dom_xml_parser
+    return: document.dom\libdom\dom_xml_error
     run:
-        return: document\dom\libdom\dom_xml_parser_completed(parser)
+        return: document.dom\libdom\dom_xml_parser_completed(parser)
 ```
 
 При вызове `run` получим значение типа `dom_xml_error`. Его можно передать следующему методу с таким же типом входа.
@@ -25424,7 +25424,7 @@ int_enc игнорируется, поскольку он сделан из пч
 **Форма вызова [`dom_xml_parser_create`](../document.lm2#L26529):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
+document.dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
 ```
 
 **Реализация C:** [expat_xmlparser.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-479)
@@ -25454,7 +25454,7 @@ void dom_xml_parser_destroy ( dom_xml_parser * parser )
 **Форма вызова [`dom_xml_parser_destroy`](../document.lm2#L35952):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_destroy(input_parser)
+document.dom\libdom\dom_xml_parser_destroy(input_parser)
 ```
 
 **Реализация C:** [expat_xmlparser.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-566)
@@ -25488,7 +25488,7 @@ dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * d
 **Форма вызова [`dom_xml_parser_parse_chunk`](../document.lm2#L33772):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
+document.dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 **Реализация C:** [expat_xmlparser.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=ru#line-584)
@@ -25523,7 +25523,7 @@ dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom
 **Форма вызова [`libdom_treewalk`](../document.lm2#L26607):**
 
 ```lm2
-document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
+document.dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 ```
 
 <details>

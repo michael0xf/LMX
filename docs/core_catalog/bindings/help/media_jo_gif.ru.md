@@ -10,14 +10,14 @@
 ```lm2
 CreateSmallGif:
     const: filename :@char
-    return: image\jo_gif\jo_gif_t
+    return: image.jo_gif\jo_gif_t
     run:
         short:
             width := 16
             height := 16
             repeat := 0
         colors :int 32
-        return: image\jo_gif\jo_gif_start(filename width height repeat colors)
+        return: image.jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
 Результат хранит состояние записи. Проверьте поле `fp`, затем добавьте кадр через `jo_gif_frame` и завершите файл вызовом `jo_gif_end`.
@@ -56,7 +56,7 @@ extern void jo_gif_end ( jo_gif_t * gif )
 **Форма вызова [`jo_gif_end`](../image.lm2#L64179):**
 
 ```lm2
-image\jo_gif\jo_gif_end(input_gif)
+image.jo_gif\jo_gif_end(input_gif)
 ```
 
 Источник: [jo_gif.cpp:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-46) · [jo_gif.cpp:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-47)
@@ -87,7 +87,7 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 **Форма вызова [`jo_gif_frame`](../image.lm2#L64169):**
 
 ```lm2
-image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
+image.jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
 
 Источник: [jo_gif.cpp:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-40) · [jo_gif.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-44)
@@ -121,7 +121,7 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 **Форма вызова [`jo_gif_start`](../image.lm2#L64150):**
 
 ```lm2
-image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
+image.jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
 
 Источник: [jo_gif.cpp:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-35) · [jo_gif.cpp:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-38)
@@ -148,21 +148,21 @@ MoreSystemsJoGifFile:
             pixels[4 * i + 2] := 0
             pixels[4 * i + 3] := 255
             i += 1
-        writer :image\jo_gif\jo_gif_t image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+        writer :image.jo_gif\jo_gif_t image.jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
         Standard\assert(writer\fp != 0)
-        image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
-        image\jo_gif\jo_gif_end(@writer)
-        reader :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("palette.gif")
+        image.jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
+        image.jo_gif\jo_gif_end(@writer)
+        reader :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("palette.gif")
         Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
-        Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+        Standard\assert(image.gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
         rgb :[48]uchar
-        image\gifdec\gd_render_frame(reader @rgb[0])
+        image.gifdec\gd_render_frame(reader @rgb[0])
         i := 0
         while: i < 16
             Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
             i += 1
-        Standard\assert(image\gifdec\gd_get_frame(reader) = 0)
-        image\gifdec\gd_close_gif(reader)
+        Standard\assert(image.gifdec\gd_get_frame(reader) = 0)
+        image.gifdec\gd_close_gif(reader)
         Standard\assert(Standard\remove("palette.gif") = 0)
         Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
         return: 0

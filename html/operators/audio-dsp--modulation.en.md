@@ -6,7 +6,7 @@ Modulation and demodulation — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 A modulator turns symbols into signal samples; a demodulator estimates symbols from received samples. Select a scheme and its parameters when creating the object; separate methods return hard decisions or soft information for a decoder.
 
@@ -29,14 +29,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_mod_index`, `_type`, `_suppressed_carrier` | AM index/type and suppressed-carrier flag. |
 | `_x`, `_y`, `_m`, `_r`, `_s`, `_n` | Real message and complex radio signal; modulate converts message to signal, demodulate reverses this. Block forms process `_n` samples. |
 
-- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083)
+- [`audio.dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083)
 
   create ampmodem object _m : modulation index
 
   **Call shape [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
+  audio.dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
   <details>
@@ -56,14 +56,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975)
+- [`audio.dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975)
 
   demodulate a single sample
 
   **Call shape [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
+  audio.dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
   ```
 
   **C implementation:** [ampmodem.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-233)
@@ -76,14 +76,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009)
+- [`audio.dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009)
 
   demodulate a block of samples
 
   **Call shape [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
+  audio.dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   **C implementation:** [ampmodem.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-246)
@@ -96,14 +96,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178)
+- [`audio.dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178)
 
   destroy ampmodem object
 
   **Call shape [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
+  audio.dsp\liquid_dsp\ampmodem_destroy(input__q)
   ```
 
   **C implementation:** [ampmodem.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-123)
@@ -116,14 +116,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200)
+- [`audio.dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200)
 
   get delay from demodulation operation
 
   **Call shape [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
+  audio.dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
   ```
 
   **C implementation:** [ampmodem.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-178)
@@ -136,14 +136,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206)
+- [`audio.dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206)
 
   get delay from modulation operation
 
   **Call shape [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
+  audio.dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
   ```
 
   <a id="worked-capi_abf1ece6d24e7bbf"></a>
@@ -152,7 +152,7 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `ampmodem_get_delay_mod` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+  observed :uint audio.dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
   matches :int (observed = expected)
   ```
 
@@ -175,14 +175,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960)
+- [`audio.dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960)
 
   modulate a single sample
 
   **Call shape [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
+  audio.dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
   ```
 
   **C implementation:** [ampmodem.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-192)
@@ -195,14 +195,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992)
+- [`audio.dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992)
 
   modulate block of samples
 
   **Call shape [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
+  audio.dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
   ```
 
   **C implementation:** [ampmodem.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-220)
@@ -215,14 +215,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184)
+- [`audio.dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184)
 
   print ampmodem object internals
 
   **Call shape [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_print(input__q)
+  audio.dsp\liquid_dsp\ampmodem_print(input__q)
   ```
 
   **C implementation:** [ampmodem.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-137)
@@ -235,14 +235,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190)
+- [`audio.dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190)
 
   reset ampmodem object state
 
   **Call shape [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_reset(input__q)
+  audio.dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
 
   <details>
@@ -271,14 +271,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_bps`, `_h`, `_k`, `_m`, `_beta`, `_type`, `_BT` | Bits per symbol, CPFSK index, samples per symbol, filter delay in symbols, pulse roll-off/type; `_BT` is MSK bandwidth–time. |
 | `_s`, `_y` | Symbol index and buffer of `_k` samples: the modulator writes the buffer, the demodulator reads it. |
 
-- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912)
+- [`audio.dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912)
 
   Copy object including all internal objects and state
 
   **Call shape [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_copy(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-161)
@@ -291,14 +291,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779)
+- [`audio.dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779)
 
   create demodulator object
 
   **Call shape [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **C implementation:** [cpfskdem.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-103)
@@ -311,14 +311,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698)
+- [`audio.dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698)
 
   create demodulator object for Gauss minimum-shift keying
 
   **Call shape [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
   ```
 
   **C implementation:** [cpfskdem.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-195)
@@ -331,14 +331,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726)
+- [`audio.dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726)
 
   create demodulator object for minimum-shift keying
 
   **Call shape [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
+  audio.dsp\liquid_dsp\cpfskdem_create_msk(input__k)
   ```
 
   **C implementation:** [cpfskdem.proto.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-186)
@@ -351,14 +351,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805)
+- [`audio.dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805)
 
   demodulate array of samples, assuming perfect timing
 
   **Call shape [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
+  audio.dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
   ```
 
   **C implementation:** [cpfskdem.proto.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-459)
@@ -371,14 +371,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938)
+- [`audio.dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938)
 
   Destroy demodulator object, freeing all internal memory
 
   **Call shape [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_destroy(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-267)
@@ -391,14 +391,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922)
+- [`audio.dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922)
 
   Get demodulator's bandwidth parameter
 
   **Call shape [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_beta(input__q)
   ```
 
   <a id="worked-capi_2d9b4ceed7cbc221"></a>
@@ -408,7 +408,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+      observed := audio.dsp\liquid_dsp\cpfskdem_get_beta(_q)
       difference := observed - reference
   ```
 
@@ -424,14 +424,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966)
+- [`audio.dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966)
 
   Get demodulator's number of bits per symbol
 
   **Call shape [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-325)
@@ -444,14 +444,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972)
+- [`audio.dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972)
 
   Get demodulator's transmit delay [symbols]
 
   **Call shape [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_delay(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-343)
@@ -464,14 +464,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928)
+- [`audio.dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928)
 
   Get demodulator's modulation index
 
   **Call shape [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-331)
@@ -484,14 +484,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978)
+- [`audio.dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978)
 
   Get demodulator's number of samples per symbol
 
   **Call shape [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-337)
@@ -504,14 +504,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944)
+- [`audio.dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944)
 
   Get demodulator's filter type
 
   **Call shape [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_type(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-355)
@@ -524,14 +524,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950)
+- [`audio.dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950)
 
   Print demodulator object internals
 
   **Call shape [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_print(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_print(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-289)
@@ -544,14 +544,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956)
+- [`audio.dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956)
 
   Reset object's internal state
 
   **Call shape [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_reset(input__q)
   ```
 
   **C implementation:** [cpfskdem.proto.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=en#line-305)
@@ -564,14 +564,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989)
+- [`audio.dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989)
 
   Copy object including all internal objects and state
 
   **Call shape [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_copy(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-178)
@@ -584,14 +584,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798)
+- [`audio.dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798)
 
   create cpfskmod object (frequency modulator)
 
   **Call shape [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **C implementation:** [cpfskmod.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-68)
@@ -604,14 +604,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711)
+- [`audio.dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711)
 
   create modulator object for Gauss minimum-shift keying
 
   **Call shape [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
   ```
 
   **C implementation:** [cpfskmod.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-170)
@@ -624,14 +624,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736)
+- [`audio.dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736)
 
   create modulator object for minimum-shift keying
 
   **Call shape [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
+  audio.dsp\liquid_dsp\cpfskmod_create_msk(input__k)
   ```
 
   **C implementation:** [cpfskmod.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-161)
@@ -644,14 +644,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015)
+- [`audio.dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015)
 
   Destroy modulator object, freeing all allocate memory
 
   **Call shape [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_destroy(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-198)
@@ -664,14 +664,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999)
+- [`audio.dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999)
 
   Get modulator's bandwidth parameter
 
   **Call shape [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_beta(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-263)
@@ -684,14 +684,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043)
+- [`audio.dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043)
 
   Get modulator's number of bits per symbol
 
   **Call shape [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-239)
@@ -704,14 +704,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049)
+- [`audio.dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049)
 
   Get modulator's filter delay [symbols]
 
   **Call shape [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_delay(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-257)
@@ -724,14 +724,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005)
+- [`audio.dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005)
 
   Get modulator's modulation index
 
   **Call shape [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-245)
@@ -744,14 +744,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055)
+- [`audio.dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055)
 
   Get modulator's number of samples per symbol
 
   **Call shape [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-251)
@@ -764,14 +764,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021)
+- [`audio.dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021)
 
   Get modulator's filter type
 
   **Call shape [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_type(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-269)
@@ -784,14 +784,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821)
+- [`audio.dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821)
 
   Modulate an input symbol into a series of output samples, taking into account the current state of the modulator's internal filter
 
   **Call shape [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
   ```
 
   **C implementation:** [cpfskmod.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-279)
@@ -804,14 +804,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027)
+- [`audio.dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027)
 
   Print modulator status to stdout
 
   **Call shape [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_print(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_print(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-211)
@@ -824,14 +824,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033)
+- [`audio.dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033)
 
   Reset internal state of modulator object
 
   **Call shape [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_reset(input__q)
   ```
 
   **C implementation:** [cpfskmod.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=en#line-227)
@@ -853,14 +853,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_kf` | FM frequency-deviation factor. |
 | `_m`, `_s`, `_r`, `_n` | Real message and complex signal; direction follows modulate/demodulate, with `_n` samples per block. |
 
-- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036)
+- [`audio.dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036)
 
   Create freqdem object (frequency demodulator)
 
   **Call shape [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_create(input__kf)
+  audio.dsp\liquid_dsp\freqdem_create(input__kf)
   ```
 
   **C implementation:** [freqdem.proto.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=en#line-44)
@@ -873,14 +873,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383)
+- [`audio.dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383)
 
   Demodulate complex input sample and resulting real-valued
 
   **Call shape [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
+  audio.dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
   ```
 
   **C implementation:** [freqdem.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=en#line-93)
@@ -893,14 +893,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400)
+- [`audio.dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400)
 
   Demodulate block of samples
 
   **Call shape [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
+  audio.dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   **C implementation:** [freqdem.proto.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=en#line-110)
@@ -913,14 +913,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593)
+- [`audio.dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593)
 
   Destroy freqdem object
 
   **Call shape [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_destroy(input__q)
+  audio.dsp\liquid_dsp\freqdem_destroy(input__q)
   ```
 
   **C implementation:** [freqdem.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=en#line-67)
@@ -933,14 +933,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600)
+- [`audio.dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600)
 
   Print freqdem object internals
 
   **Call shape [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_print(input__q)
+  audio.dsp\liquid_dsp\freqdem_print(input__q)
   ```
 
   <a id="worked-capi_8e4d6576c3f7fbd8"></a>
@@ -949,7 +949,7 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `freqdem_print` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -964,14 +964,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607)
+- [`audio.dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607)
 
   Reset object's internal state
 
   **Call shape [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_reset(input__q)
+  audio.dsp\liquid_dsp\freqdem_reset(input__q)
   ```
 
   **C implementation:** [freqdem.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=en#line-82)
@@ -984,14 +984,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046)
+- [`audio.dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046)
 
   Create freqmod object with a particular modulation factor
 
   **Call shape [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_create(input__kf)
+  audio.dsp\liquid_dsp\freqmod_create(input__kf)
   ```
 
   **C implementation:** [freqmod.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-47)
@@ -1004,14 +1004,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619)
+- [`audio.dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619)
 
   Destroy freqmod object, freeing all internal memory
 
   **Call shape [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_destroy(input__q)
+  audio.dsp\liquid_dsp\freqmod_destroy(input__q)
   ```
 
   **C implementation:** [freqmod.proto.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-76)
@@ -1024,14 +1024,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415)
+- [`audio.dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415)
 
   Modulate single sample, producing single output sample at complex baseband.
 
   **Call shape [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
+  audio.dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
   ```
 
   **C implementation:** [freqmod.proto.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-108)
@@ -1044,14 +1044,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432)
+- [`audio.dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432)
 
   Modulate block of samples
 
   **Call shape [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
+  audio.dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
   ```
 
   **C implementation:** [freqmod.proto.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-132)
@@ -1064,14 +1064,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626)
+- [`audio.dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626)
 
   Print freqmod object internals to stdout
 
   **Call shape [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_print(input__q)
+  audio.dsp\liquid_dsp\freqmod_print(input__q)
   ```
 
   **C implementation:** [freqmod.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-87)
@@ -1084,14 +1084,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633)
+- [`audio.dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633)
 
   Reset object's internal state
 
   **Call shape [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_reset(input__q)
+  audio.dsp\liquid_dsp\freqmod_reset(input__q)
   ```
 
   **C implementation:** [freqmod.proto.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=en#line-97)
@@ -1115,14 +1115,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_header`, `_payload`, `_payload_len` | Header bytes, payload and payload byte length for a frame. |
 | `_callback`, `_userdata` | Frame-reception callback and user data. |
 
-- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644)
+- [`audio.dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_copy(input__q)
+  audio.dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
   <details>
@@ -1142,14 +1142,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763)
+- [`audio.dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763)
 
   create fskdem object (frequency demodulator)
 
   **Call shape [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
+  audio.dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
 
   <details>
@@ -1169,14 +1169,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445)
+- [`audio.dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445)
 
   demodulate symbol, assuming perfect symbol timing
 
   **Call shape [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
+  audio.dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
   ```
 
   **C implementation:** [fskdem.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-208)
@@ -1189,14 +1189,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664)
+- [`audio.dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664)
 
   destroy fskdem object
 
   **Call shape [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\fskdem_destroy(input__q)
   ```
 
   **C implementation:** [fskdem.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-166)
@@ -1209,14 +1209,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654)
+- [`audio.dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654)
 
   get demodulator frequency error
 
   **Call shape [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
+  audio.dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
   ```
 
   **C implementation:** [fskdem.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-238)
@@ -1229,14 +1229,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460)
+- [`audio.dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460)
 
   get energy for a particular symbol within a certain range
 
   **Call shape [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
+  audio.dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
   ```
 
   **C implementation:** [fskdem.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-259)
@@ -1249,14 +1249,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670)
+- [`audio.dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670)
 
   print fskdem object internals
 
   **Call shape [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_print(input__q)
+  audio.dsp\liquid_dsp\fskdem_print(input__q)
   ```
 
   **C implementation:** [fskdem.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-180)
@@ -1269,14 +1269,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676)
+- [`audio.dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676)
 
   Reset object's internal state
 
   **Call shape [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_reset(input__q)
+  audio.dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
   <details>
@@ -1296,14 +1296,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491)
+- [`audio.dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491)
 
   Assemble payload for FSK frame
 
   **Call shape [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
+  audio.dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   <details>
@@ -1326,7 +1326,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ff1994caa455be)
+- [`audio.dsp\fskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ff1994caa455be)
 
   Create M-FSK frame generator
 
@@ -1342,14 +1342,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687)
+- [`audio.dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687)
 
   Destroy FSK frame generator, freeing all internal memory
 
   **Call shape [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
   <details>
@@ -1369,14 +1369,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709)
+- [`audio.dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709)
 
   Get length of assembled frame (number of samples)
 
   **Call shape [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\fskframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_0401516ed6cbcebc"></a>
@@ -1385,7 +1385,7 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `fskframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\fskframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1408,14 +1408,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693)
+- [`audio.dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693)
 
   Print FSK frame generator internals to stdout
 
   **Call shape [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_print(input__q)
+  audio.dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
   <details>
@@ -1435,14 +1435,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699)
+- [`audio.dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699)
 
   Reset FSK frame generator
 
   **Call shape [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_reset(input__q)
+  audio.dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
 
   <details>
@@ -1462,14 +1462,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475)
+- [`audio.dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475)
 
   Write a block of samples to an output buffer
 
   **Call shape [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [fskframegen.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-286)
@@ -1482,14 +1482,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356)
+- [`audio.dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356)
 
   Create M-FSK frame synchronizer
 
   **Call shape [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
 
   <details>
@@ -1509,14 +1509,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720)
+- [`audio.dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720)
 
   Disable debugging for frame synchronizer object
 
   **Call shape [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\fskframesync_debug_disable(input__q)
   ```
 
   **C implementation:** [fskframesync.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-650)
@@ -1529,14 +1529,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726)
+- [`audio.dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726)
 
   Enable debugging for frame synchronizer object
 
   **Call shape [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\fskframesync_debug_enable(input__q)
   ```
 
   **C implementation:** [fskframesync.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-633)
@@ -1549,14 +1549,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504)
+- [`audio.dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504)
 
   Export debugging info for frame synchronizer object to file
 
   **Call shape [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
+  audio.dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
   ```
 
   **C implementation:** [fskframesync.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-660)
@@ -1569,14 +1569,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732)
+- [`audio.dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732)
 
   Destroy frame synchronizer object, freeing all internal memory
 
   **Call shape [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
   <details>
@@ -1596,14 +1596,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517)
+- [`audio.dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517)
 
   Run frame synchronizer on single input sample
 
   **Call shape [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
+  audio.dsp\liquid_dsp\fskframesync_execute(input__q input__x)
   ```
 
   **C implementation:** [fskframesync.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-298)
@@ -1616,14 +1616,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532)
+- [`audio.dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532)
 
   Run frame synchronizer on a block of samples
 
   **Call shape [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [fskframesync.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-320)
@@ -1636,14 +1636,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738)
+- [`audio.dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738)
 
   Print frame synchronizer to stdout
 
   **Call shape [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_print(input__q)
+  audio.dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
   <details>
@@ -1663,14 +1663,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744)
+- [`audio.dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744)
 
   Reset FSK frame synchronizer
 
   **Call shape [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_reset(input__q)
+  audio.dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
 
   <details>
@@ -1690,14 +1690,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755)
+- [`audio.dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_copy(input__q)
+  audio.dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
   <details>
@@ -1717,14 +1717,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776)
+- [`audio.dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776)
 
   Create fskmod object (frequency modulator)
 
   **Call shape [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
+  audio.dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
   <details>
@@ -1744,14 +1744,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765)
+- [`audio.dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765)
 
   Destroy fskmod object
 
   **Call shape [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
 
   <details>
@@ -1771,14 +1771,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547)
+- [`audio.dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547)
 
   Modulate a single input sample to an output buffer
 
   **Call shape [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
+  audio.dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
   ```
 
   **C implementation:** [fskmod.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-133)
@@ -1791,14 +1791,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771)
+- [`audio.dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771)
 
   Print fskmod object internals to stdout
 
   **Call shape [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_print(input__q)
+  audio.dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
   <details>
@@ -1818,14 +1818,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777)
+- [`audio.dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777)
 
   Reset object's internal state
 
   **Call shape [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_reset(input__q)
+  audio.dsp\liquid_dsp\fskmod_reset(input__q)
   ```
 
   <details>
@@ -1856,14 +1856,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_header`, `_payload`, `_payload_len`, `_check`, `_fec0`, `_fec1` | Header, payload bytes, length, integrity check and two FEC stages. |
 | `_callback`, `_userdata` | Received-frame callback and user data. |
 
-- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811)
+- [`audio.dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_copy(input__q)
+  audio.dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
 
   <details>
@@ -1883,14 +1883,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724)
+- [`audio.dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724)
 
   create gmskdem object
 
   **Call shape [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
   ```
 
   **C implementation:** [gmskdem.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-69)
@@ -1903,14 +1903,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671)
+- [`audio.dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671)
 
   demodulate symbol, assuming perfect symbol timing _buf : input sample buffer, [size: _k x 1]
 
   **Call shape [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
+  audio.dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
   ```
 
   **C implementation:** [gmskdem.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-220)
@@ -1923,14 +1923,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821)
+- [`audio.dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821)
 
   Destroy demodulator, freeing all internal memory
 
   **Call shape [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskdem_destroy(input__q)
   ```
 
   **C implementation:** [gmskdem.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-148)
@@ -1943,14 +1943,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827)
+- [`audio.dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827)
 
   Print demodulator object to stdout
 
   **Call shape [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_print(input__q)
+  audio.dsp\liquid_dsp\gmskdem_print(input__q)
   ```
 
   **C implementation:** [gmskdem.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-173)
@@ -1963,14 +1963,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833)
+- [`audio.dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833)
 
   Reset demodulator object's internal state
 
   **Call shape [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_reset(input__q)
+  audio.dsp\liquid_dsp\gmskdem_reset(input__q)
   ```
 
   **C implementation:** [gmskdem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-186)
@@ -1983,14 +1983,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656)
+- [`audio.dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656)
 
   Set demodulator equalization bandwidth
 
   **Call shape [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
+  audio.dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
   <details>
@@ -2010,14 +2010,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692)
+- [`audio.dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692)
 
   assemble frame
 
   **Call shape [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
   ```
 
   **C implementation:** [gmskframegen.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-262)
@@ -2030,14 +2030,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744)
+- [`audio.dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744)
 
   assemble default frame with a particular size payload
 
   **Call shape [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
+  audio.dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
   ```
 
   **C implementation:** [gmskframegen.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-313)
@@ -2050,7 +2050,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f3abeb49679e027)
+- [`audio.dsp\gmskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f3abeb49679e027)
 
   create default GMSK frame generator (k=2, m=3, BT=0.5)
 
@@ -2066,14 +2066,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737)
+- [`audio.dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737)
 
   create GMSK frame generator with specific parameters
 
   **Call shape [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
 
   <details>
@@ -2093,14 +2093,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844)
+- [`audio.dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844)
 
   destroy gmskframegen object
 
   **Call shape [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_destroy(input__q)
   ```
 
   **C implementation:** [gmskframegen.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-157)
@@ -2113,14 +2113,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872)
+- [`audio.dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872)
 
   get frame length (number of samples)
 
   **Call shape [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_f204da8518f14a33"></a>
@@ -2129,7 +2129,7 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `gmskframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\gmskframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2145,14 +2145,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850)
+- [`audio.dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850)
 
   is frame assembled?
 
   **Call shape [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
   ```
 
   **C implementation:** [gmskframegen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-199)
@@ -2165,14 +2165,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856)
+- [`audio.dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856)
 
   print gmskframegen object internals
 
   **Call shape [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_print(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_print(input__q)
   ```
 
   **C implementation:** [gmskframegen.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-205)
@@ -2185,14 +2185,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862)
+- [`audio.dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862)
 
   reset frame generator object
 
   **Call shape [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_reset(input__q)
   ```
 
   **C implementation:** [gmskframegen.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-183)
@@ -2205,12 +2205,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732)
+- [`audio.dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732)
 
   **Call shape [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [gmskframegen.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-229)
@@ -2223,14 +2223,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720)
+- [`audio.dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720)
 
   write samples of assembled frame
 
   **Call shape [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [gmskframegen.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-365)
@@ -2243,14 +2243,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705)
+- [`audio.dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705)
 
   write samples of assembled frame
 
   **Call shape [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
+  audio.dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
   ```
 
   **C implementation:** [gmskframegen.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-384)
@@ -2263,14 +2263,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368)
+- [`audio.dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368)
 
   create GMSK frame synchronizer with default parameters (k=2, m=3, BT=0.5)
 
   **Call shape [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
   <details>
@@ -2290,14 +2290,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017)
+- [`audio.dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017)
 
   create GMSK frame synchronizer
 
   **Call shape [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
+  audio.dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
   ```
 
   **C implementation:** [gmskframesync.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-147)
@@ -2310,14 +2310,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
+- [`audio.dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
 
   DEPRECATED
 
   **Call shape [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-404)
@@ -2330,14 +2330,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
+- [`audio.dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
 
   debug methods
 
   **Call shape [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
 
   <details>
@@ -2357,14 +2357,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757)
+- [`audio.dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757)
 
   DEPRECATED
 
   **Call shape [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
   ```
 
   **C implementation:** [gmskframesync.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-410)
@@ -2377,14 +2377,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
+- [`audio.dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
 
   destroy frame synchronizer object, freeing all internal memory
 
   **Call shape [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_destroy(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-249)
@@ -2397,12 +2397,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771)
+- [`audio.dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771)
 
   **Call shape [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [gmskframesync.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-365)
@@ -2415,14 +2415,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883)
+- [`audio.dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883)
 
   retrieve frame data statistics
 
   **Call shape [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-392)
@@ -2435,12 +2435,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910)
+- [`audio.dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910)
 
   **Call shape [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-342)
@@ -2453,14 +2453,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916)
+- [`audio.dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916)
 
   print frame synchronizer object internals
 
   **Call shape [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_print(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_print(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-282)
@@ -2473,14 +2473,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922)
+- [`audio.dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922)
 
   reset frame synchronizer object
 
   **Call shape [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_reset(input__q)
   ```
 
   **C implementation:** [gmskframesync.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-314)
@@ -2493,14 +2493,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928)
+- [`audio.dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928)
 
   frame data statistics
 
   **Call shape [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
   <details>
@@ -2520,12 +2520,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783)
+- [`audio.dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783)
 
   **Call shape [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [gmskframesync.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-288)
@@ -2538,14 +2538,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939)
+- [`audio.dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_copy(input__q)
+  audio.dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
   <details>
@@ -2565,14 +2565,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750)
+- [`audio.dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750)
 
   Create gmskmod object
 
   **Call shape [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
 
   <details>
@@ -2592,14 +2592,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949)
+- [`audio.dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949)
 
   Destroy modulator, freeing all internal memory
 
   **Call shape [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskmod_destroy(input__q)
   ```
 
   **C implementation:** [gmskmod.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-109)
@@ -2612,14 +2612,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798)
+- [`audio.dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798)
 
   Modulate a single sample to an output buffer
 
   **Call shape [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
+  audio.dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
   ```
 
   **C implementation:** [gmskmod.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-143)
@@ -2632,14 +2632,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955)
+- [`audio.dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955)
 
   Print modulator object to stdout
 
   **Call shape [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_print(input__q)
+  audio.dsp\liquid_dsp\gmskmod_print(input__q)
   ```
 
   **C implementation:** [gmskmod.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-122)
@@ -2652,14 +2652,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961)
+- [`audio.dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961)
 
   Reset modulator object's internal state
 
   **Call shape [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_reset(input__q)
+  audio.dsp\liquid_dsp\gmskmod_reset(input__q)
   ```
 
   **C implementation:** [gmskmod.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-133)
@@ -2682,12 +2682,12 @@ Convert symbols to signals and recover symbols from received signals.
 | `_s`, `_x`, `_y` | Integer symbol index and complex sample: modulate produces the sample, demodulate recovers the index. |
 | `_soft_bits`, `_x_hat` | Soft bit decisions and the estimated nearest constellation point. |
 
-- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825)
+- [`audio.dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825)
 
   **Call shape [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
   ```
 
   **C implementation:** [modem_utilities.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-225)
@@ -2700,12 +2700,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830)
+- [`audio.dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830)
 
   **Call shape [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
   ```
 
   **C implementation:** [modem_utilities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-186)
@@ -2718,12 +2718,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835)
+- [`audio.dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835)
 
   **Call shape [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
   ```
 
   **C implementation:** [modem_utilities.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-166)
@@ -2736,14 +2736,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841)
+- [`audio.dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841)
 
   query basic modulation types
 
   **Call shape [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
   ```
 
   <a id="worked-capi_d52bd1f818c3b6eb"></a>
@@ -2752,7 +2752,7 @@ Convert symbols to signals and recover symbols from received signals.
   Record the answer from `liquid_modem_is_psk` and count true results.
 
   ```lm2
-  int: matches := 0, flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```
@@ -2769,12 +2769,12 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846)
+- [`audio.dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846)
 
   **Call shape [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
   ```
 
   **C implementation:** [modem_utilities.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-206)
@@ -2787,7 +2787,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_copy`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77bf02802b8b9abe)
+- [`audio.dsp\modem_copy`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77bf02802b8b9abe)
 
   Copy object including all internal objects and state
 
@@ -2801,14 +2801,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857)
+- [`audio.dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857)
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
   **Call shape [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create(input__scheme)
+  audio.dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
   <details>
@@ -2828,14 +2828,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038)
+- [`audio.dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038)
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
   **Call shape [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
+  audio.dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
   ```
 
   **C implementation:** [modem.shim.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-33)
@@ -2848,14 +2848,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692)
+- [`audio.dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692)
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
 
   **Call shape [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
+  audio.dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
 
   <details>
@@ -2875,14 +2875,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710)
+- [`audio.dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710)
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
   **Call shape [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
+  audio.dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   **C implementation:** [modem.shim.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-63)
@@ -2895,14 +2895,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700)
+- [`audio.dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700)
 
   Destroy modem object, freeing all allocated memory
 
   **Call shape [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_destroy(input__q)
+  audio.dsp\liquid_dsp\modem_destroy(input__q)
   ```
 
   **C implementation:** [modem.shim.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-39)
@@ -2915,14 +2915,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739)
+- [`audio.dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739)
 
   Get number of bits per symbol (bps) of modem object
 
   **Call shape [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_bps(input__q)
+  audio.dsp\liquid_dsp\modem_get_bps(input__q)
   ```
 
   **C implementation:** [modem.shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-51)
@@ -2935,14 +2935,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684)
+- [`audio.dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684)
 
   Get demodulator error vector magnitude
 
   **Call shape [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
   ```
 
   **C implementation:** [modem.shim.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-73)
@@ -2955,14 +2955,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690)
+- [`audio.dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690)
 
   Get demodulator phase error
 
   **Call shape [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
   ```
 
   **C implementation:** [modem.shim.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-70)
@@ -2975,14 +2975,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737)
+- [`audio.dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737)
 
   Get demodulator's estimated transmit sample
 
   **Call shape [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
+  audio.dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
   ```
 
   **C implementation:** [modem.shim.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-67)
@@ -2995,14 +2995,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723)
+- [`audio.dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723)
 
   Get modulation scheme of modem object
 
   **Call shape [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_scheme(input__q)
+  audio.dsp\liquid_dsp\modem_get_scheme(input__q)
   ```
 
   **C implementation:** [modem.shim.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-54)
@@ -3015,14 +3015,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752)
+- [`audio.dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752)
 
   Modulate input symbol (bits) and generate output complex sample
 
   **Call shape [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
   ```
 
   **C implementation:** [modem.shim.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-57)
@@ -3035,14 +3035,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706)
+- [`audio.dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706)
 
   Print modem status to stdout
 
   **Call shape [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_print(input__q)
+  audio.dsp\liquid_dsp\modem_print(input__q)
   ```
 
   **C implementation:** [modem.shim.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-42)
@@ -3055,14 +3055,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723)
+- [`audio.dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723)
 
   Recreate modulation scheme, re-allocating memory as necessary
 
   **Call shape [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
+  audio.dsp\liquid_dsp\modem_recreate(input__q input__scheme)
   ```
 
   **C implementation:** [modem.shim.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-36)
@@ -3075,14 +3075,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713)
+- [`audio.dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713)
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
   **Call shape [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_reset(input__q)
+  audio.dsp\liquid_dsp\modem_reset(input__q)
   ```
 
   **C implementation:** [modem.shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-45)
@@ -3095,14 +3095,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750)
+- [`audio.dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750)
 
   Copy object including all internal objects and state
 
   **Call shape [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_copy(input__q)
+  audio.dsp\liquid_dsp\modemcf_copy(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-234)
@@ -3115,14 +3115,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868)
+- [`audio.dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868)
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
   **Call shape [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create(input__scheme)
+  audio.dsp\liquid_dsp\modemcf_create(input__scheme)
   ```
 
   **C implementation:** [modem_common.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-139)
@@ -3135,14 +3135,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051)
+- [`audio.dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051)
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
   **Call shape [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
+  audio.dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
   ```
 
   **C implementation:** [modem_arb.proto.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_arb.proto.c&lang=en#line-28)
@@ -3155,14 +3155,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770)
+- [`audio.dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770)
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
 
   **Call shape [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
+  audio.dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
 
   <details>
@@ -3182,14 +3182,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788)
+- [`audio.dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788)
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
   **Call shape [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
+  audio.dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   **C implementation:** [modem_common.proto.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-431)
@@ -3202,14 +3202,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776)
+- [`audio.dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776)
 
   Destroy modem object, freeing all allocated memory
 
   **Call shape [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_destroy(input__q)
+  audio.dsp\liquid_dsp\modemcf_destroy(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-276)
@@ -3222,14 +3222,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815)
+- [`audio.dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815)
 
   Get number of bits per symbol (bps) of modem object
 
   **Call shape [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_bps(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-373)
@@ -3242,14 +3242,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760)
+- [`audio.dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760)
 
   Get demodulator error vector magnitude
 
   **Call shape [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-573)
@@ -3262,14 +3262,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766)
+- [`audio.dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766)
 
   Get demodulator phase error
 
   **Call shape [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-567)
@@ -3282,14 +3282,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815)
+- [`audio.dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815)
 
   Get demodulator's estimated transmit sample
 
   **Call shape [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
   ```
 
   **C implementation:** [modem_common.proto.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-559)
@@ -3302,14 +3302,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799)
+- [`audio.dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799)
 
   Get modulation scheme of modem object
 
   **Call shape [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_scheme(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-379)
@@ -3322,14 +3322,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830)
+- [`audio.dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830)
 
   Modulate input symbol (bits) and generate output complex sample
 
   **Call shape [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
   ```
 
   **C implementation:** [modem_common.proto.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-388)
@@ -3342,14 +3342,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782)
+- [`audio.dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782)
 
   Print modem status to stdout
 
   **Call shape [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_print(input__q)
+  audio.dsp\liquid_dsp\modemcf_print(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-301)
@@ -3362,14 +3362,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801)
+- [`audio.dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801)
 
   Recreate modulation scheme, re-allocating memory as necessary
 
   **Call shape [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
+  audio.dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
   ```
 
   **C implementation:** [modem_common.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-219)
@@ -3382,14 +3382,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789)
+- [`audio.dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789)
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
   **Call shape [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_reset(input__q)
+  audio.dsp\liquid_dsp\modemcf_reset(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-309)
@@ -3411,14 +3411,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_k`, `_m`, `_beta`, `_bps`, `_h`, `_type`, `_ftype`, `_cpfsk_type` | Reference-shaping parameters: samples per symbol, delay, roll-off, bit width and modulation type. |
 | `_callback`, `_context` | Detection callback and user data. |
 
-- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026)
+- [`audio.dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026)
 
   create detector from sequence of CP-FSK symbols (assuming one bit/symbol)
 
   **Call shape [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **C implementation:** [qdetector.proto.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqdetector.proto.c&lang=en#line-228)
@@ -3431,14 +3431,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064)
+- [`audio.dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064)
 
   create detector from sequence of GMSK symbols
 
   **Call shape [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
+  audio.dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
   ```
 
   <a id="worked-capi_dca768f913b14233"></a>
@@ -3451,9 +3451,9 @@ Convert symbols to signals and recover symbols from received signals.
       _sequence :@uchar
       uint: _sequence_len _k _m
       _beta :float
-      return: audio\dsp\liquid_dsp\qdetector_cccf
+      return: audio.dsp\liquid_dsp\qdetector_cccf
       run:
-          return: audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence _sequence_len _k _m _beta)
+          return: audio.dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence _sequence_len _k _m _beta)
   ```
 
   Calling `run` yields a `qdetector_cccf` value that another method of the same input type can receive.
@@ -3468,14 +3468,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859)
+- [`audio.dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859)
 
   create detector with sequence of CP-FSK symbols
 
   **Call shape [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
+  audio.dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
   ```
 
   **C implementation:** [qdsync.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqdsync.proto.c&lang=en#line-135)
@@ -3498,14 +3498,14 @@ Convert symbols to signals and recover symbols from received signals.
 | `_frame`, `_syms`, `_bits`, `_symbol` | Encoded frame, symbol array or bits for the selected processing stage. |
 | `_check`, `_fec0`, `_fec1`, `_ms` | Integrity check, inner/outer FEC and modulation scheme. |
 
-- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136)
+- [`audio.dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136)
 
   Configure object with particular parameters LIQUID_FEC_GOLAY2412
 
   **Call shape [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
+  audio.dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-149)
@@ -3518,14 +3518,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149)
+- [`audio.dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149)
 
   Copy object including all internal objects and state
 
   **Call shape [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_copy(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-89)
@@ -3538,7 +3538,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
+- [`audio.dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
 
   **Call form `qpacketmodem_create`:** C99 f() does not establish the argument contract
 
@@ -3552,14 +3552,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065)
+- [`audio.dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065)
 
   decode packet from modulated frame samples, returning flag if CRC passed using hard-decision decoding _return : flag indicating if data integrity check passed
 
   **Call shape [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-308)
@@ -3572,14 +3572,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102)
+- [`audio.dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102)
 
   decode packet from demodulated frame bits (soft-decision decoding)
 
   **Call shape [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-278)
@@ -3592,14 +3592,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074)
+- [`audio.dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074)
 
   decode packet from modulated frame samples, returning flag if CRC passed using soft-decision decoding _return : flag indicating if data integrity check passed
 
   **Call shape [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-345)
@@ -3612,14 +3612,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088)
+- [`audio.dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088)
 
   Decode entire packet, assuming that entire frame has been received. _return : flag indicating if data integrity check passed
 
   **Call shape [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-386)
@@ -3632,14 +3632,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049)
+- [`audio.dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049)
 
   decode symbol from modulated frame samples, returning flag if all symbols received _return : flag indicating if all symbols were received
 
   **Call shape [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-377)
@@ -3652,14 +3652,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116)
+- [`audio.dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116)
 
   decode packet from demodulated frame symbol indices (hard-decision decoding) [size: frame_len x 1] _return : flag indicating if data integrity check passed
 
   **Call shape [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-259)
@@ -3672,14 +3672,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175)
+- [`audio.dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175)
 
   Destroy object, freeing all allocated memory
 
   **Call shape [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_destroy(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-112)
@@ -3692,14 +3692,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020)
+- [`audio.dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020)
 
   encode and modulate packet into modulated frame samples
 
   **Call shape [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
+  audio.dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-290)
@@ -3712,14 +3712,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035)
+- [`audio.dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035)
 
   encode packet into un-modulated frame symbol indices
 
   **Call shape [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
+  audio.dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-234)
@@ -3732,14 +3732,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197)
+- [`audio.dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197)
 
   Get data integrity check, e.g. LIQUID_CRC_32
 
   **Call shape [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-200)
@@ -3752,14 +3752,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159)
+- [`audio.dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159)
 
   Get demodulator error-vector magnitude after frame was received
 
   **Call shape [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-225)
@@ -3772,14 +3772,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165)
+- [`audio.dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165)
 
   Get demodulator phase error (instantaneous) [radians]
 
   **Call shape [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-220)
@@ -3792,14 +3792,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203)
+- [`audio.dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203)
 
   Get inner forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
   **Call shape [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-205)
@@ -3812,14 +3812,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209)
+- [`audio.dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209)
 
   Get outer forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
   **Call shape [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-210)
@@ -3832,14 +3832,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215)
+- [`audio.dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215)
 
   Get length of encoded frame in symbols
 
   **Call shape [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
   ```
 
   <a id="worked-capi_3c8337971b91aafc"></a>
@@ -3848,7 +3848,7 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `qpacketmodem_get_frame_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+  measured :uint audio.dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3864,14 +3864,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221)
+- [`audio.dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221)
 
   Get modulation scheme, e.g. LIQUID_MODEM_QPSK
 
   **Call shape [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-215)
@@ -3884,14 +3884,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227)
+- [`audio.dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227)
 
   Get unencoded/decoded payload length (bytes)
 
   **Call shape [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-194)
@@ -3904,14 +3904,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181)
+- [`audio.dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181)
 
   Print modem status to stdout
 
   **Call shape [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_print(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-133)
@@ -3924,14 +3924,14 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187)
+- [`audio.dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187)
 
   Reset internal state of modem object
 
   **Call shape [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_reset(input__q)
   ```
 
   **C implementation:** [qpacketmodem.proto.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=en#line-127)

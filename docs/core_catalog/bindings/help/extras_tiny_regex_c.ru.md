@@ -14,7 +14,7 @@ FindRun:
     matchLength :@int
     return: int
     run:
-        return: text\tiny_regex_c\re_match(pattern subject matchLength)
+        return: text.tiny_regex_c\re_match(pattern subject matchLength)
 ```
 
 Функция возвращает смещение 1 и записывает в `matchLength` длину 3. Искомый участок — `aaa`.
@@ -56,7 +56,7 @@ re_t re_compile ( const char * pattern )
 **Форма вызова [`re_compile`](../text.lm2#L9339):**
 
 ```lm2
-text\tiny_regex_c\re_compile(input_pattern)
+text.tiny_regex_c\re_compile(input_pattern)
 ```
 
 **Реализация C:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
@@ -90,7 +90,7 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 **Форма вызова [`re_match`](../text.lm2#L9353):**
 
 ```lm2
-text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
+text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
 
 <details>
@@ -124,7 +124,7 @@ RegexExtractPrice:
         const: input :@char @inputBytes[0]
         int:
             length := 0
-            offset := text\re_match(@pricePattern[0], input, @length)
+            offset := text.re_match(@pricePattern[0], input, @length)
         Standard\assert(offset = 7 && length = 5)
         Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
         Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
@@ -161,7 +161,7 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 **Форма вызова [`re_matchp`](../text.lm2#L9368):**
 
 ```lm2
-text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
+text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
 
 **Реализация C:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
@@ -188,13 +188,13 @@ RegexReusePattern:
             secondCode := "ZX-009\0"
             lowercaseCode := "ab-123\0"
             extendedCode := "AB-123x\0"
-        pattern :text\tiny_regex_c\re_t text\re_compile(@codePattern[0])
+        pattern :text.tiny_regex_c\re_t text.re_compile(@codePattern[0])
         length :int 0
         Standard\assert(pattern != 0)
-        Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-        Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-        Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-        Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+        Standard\assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        Standard\assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        Standard\assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        Standard\assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
         Standard\puts("codes: 2 accepted, 2 rejected")
         return: 0
 ```

@@ -713,6 +713,11 @@ at a later step. A control cell belongs to the Message mechanism and is not a lo
 ([one owner, one active turn](../../html/LMX_semantics.en.md#messages)). Kernel code does not wait for an OS
 thread with a join.
 
+No separate wake-up mechanism exists beside the mail. A child marks its control cell at the parent
+periodically and cannot sleep long: at the end of its turn it sleeps only briefly, so nobody needs to wake it.
+Faster exchange of information will use other means
+([the author's words, 17 December 2026](../../LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md)).
+
 *Sources of this paragraph.* The cell is the source book's `handoff_safe`
 (`provenance/semantics-sources/l1.txt`, `struct LmxMsg`; the book records that the author confirmed the flag on
 15 September 2026): «1 is written by the Message itself when it has left its last turn and nothing native uses its

@@ -704,7 +704,10 @@ the parent's scheduler checks the control state of its direct children
 ([completion and supervision](../../html/LMX_semantics.en.md#lifecycle)); it sends no Message to read that
 state and does not wait synchronously. `running` and `success` do not prove the end. The cell for settling is
 `handoff_ready`: the child's Message writes 1 itself, as the last action of the lane that ran its last turn,
-when nothing native uses its arena any more. That write follows every other use of the arena (release
+when nothing native uses its arena any more. Where no turn of the child runs, the same write is the last action
+concerning the child of what drove it: the driver that stops an inline child and gives it back, or the Message
+when it drops a queued turn that no lane took. Nothing reads or writes the child after that write except the
+settle of the parent. That write follows every other use of the arena (release
 order), and the parent's read sees everything before it (acquire order); a child that is not ready is settled
 at a later step. A control cell belongs to the Message mechanism and is not a lock
 ([one owner, one active turn](../../html/LMX_semantics.en.md#messages)). Kernel code does not wait for an OS

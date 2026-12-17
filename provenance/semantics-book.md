@@ -1127,6 +1127,8 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 
 Когда примитивное значение в присваивании, инициализаторе или передаваемом аргументе уже определено, построитель графа сохраняет его в записи `{type value}` с TYPE принимающей роли. Это не означает, что каждый числовой атом заранее превращается в готовое машинное значение: написание неразрешённого числового операнда сохраняется по правилу ниже. Общий группировщик устанавливает границы операндов и порядок операций. Построитель знает все встроенные операторы ядра, включая записанные буквами, и вычисляет известный результат определённой операции при построении. Это общее правило для DATA и CODE, включая вложенные выражения, счётчики типов, элементы массивов и возвращаемые значения.
 
+**Как вычисляет построитель.** Построитель вычисляет выражение тем же группировщиком и по тем же правилам операций, что и интерпретатор. Результат тот же, что даёт это выражение после трансляции, скомпилированное как C99, а не как скопированный текст. Поэтому TYPE результата даёт само выражение, и отдельного выбора представления для него нет. Число, записанное без суффикса, не имеет своего TYPE, пока его не даст роль. Операция только над такими числами вычисляется в самом точном числовом типе языка, который точно держит её операнды и результат: машинные целые и типы с плавающей точкой, `bigint`, `decimal` и `real` ([числовые типы](#mathematics)). Один тип на все случаи не выбирается. Принимающая роль затем берёт результат обычным преобразованием.
+
 | Написано | Что получает граф | Что остаётся выполнить |
 |---|---|---|
 | `x :int (2 + 2)` | Непосредственный лист `x` с записью `{int 4}` | Использовать значение при потреблении объявления |
@@ -1856,6 +1858,8 @@ The graph contains declarations, finished values and code still to be run. The p
 ### Finished primitive values throughout the tree
 
 When a primitive value in an assignment, initializer or supplied argument is determined, the graph builder stores it in a `{type value}` record with the receiving role's TYPE. This does not mean every numeric atom is turned in advance into a ready machine value: an unresolved numeric operand retains its spelling under the rule below. The common grouper establishes operand boundaries and operation order. The builder knows every kernel operator, including operators spelled with letters, and computes a known result of a defined operation during construction. This rule applies throughout DATA and CODE, including nested expressions, type counters, Array elements and return values.
+
+**How the builder computes.** The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its result is the one that the same expression gives after translation, compiled as C99, not as copied text. The TYPE of a result is therefore the TYPE the expression gives, and no separate choice of a representation is made for it. A number written without a suffix has no TYPE of its own until a role gives it one. An operation of such numbers only is computed in the most precise numeric type of the language that holds its operands and its result exactly: machine integers and floating-point types, `bigint`, `decimal` and `real` ([numeric types](#mathematics)). No single type is chosen for every case. The receiving role then takes the result by its ordinary conversion.
 
 | Written form | Graph contents | Work left for execution |
 |---|---|---|

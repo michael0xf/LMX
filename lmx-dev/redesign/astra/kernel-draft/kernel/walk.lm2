@@ -1045,14 +1045,10 @@ Walk:
             if: length(holder) != 2U || Printer\arena_place\field(arena operands) != Printer\field\group
                 return: Walk\state_form_to_int\note(state "cast")
             wrapped :@KernelLmx (cast: (@KernelLmx) operands@)
-            if: length(wrapped) != 1U || Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) != Printer\field\atom
+            if: length(wrapped) != 1U
                 return: Walk\state_form_to_int\note(state "cast")
-            head :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
-            status :int 0
-            made :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
-            if: made = 0 && status = 0
-                made := Walk\state_head_to_ref_lmx\pointed(state head)
-            if: made = 0 || status != 0
+            made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
+            if: made = 0
                 return: Walk\state_form_to_int\note(state "cast")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -1465,31 +1461,11 @@ Walk:
                         if: length(wrapped) != 1U
                             state\stepped := 1
                             return: 0
-                        described :@@ (cast: (@@) wrapped\storage)
-                        runs :size_t 0U
-                        while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena described) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena described) "@") != 0
-                            under :@KernelLmx (cast: (@KernelLmx) described@)
-                            described := (cast: (@@) under\storage)
-                            runs := runs + 1U
-                        if: Printer\arena_place\field(arena described) != Printer\field\atom
+                        # the result description is read at the place of the group
+                        type :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) group)
+                        if: type = 0
                             state\stepped := 1
                             return: 0
-                        head :@KernelLmx Names\arena_slot\lookup(arena described)
-                        status :int 0
-                        type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
-                        if: type = 0 && status = 0
-                            # the result description is read at the place of the group
-                            state\origin := group
-                            if: runs != 0U
-                                type := Walk\state_head_to_ref_lmx\structure(state head)
-                            else:
-                                type := Walk\state_head_to_ref_lmx\pointed(state head)
-                            state\origin := 0
-                        if: type = 0 || status != 0
-                            state\stepped := 1
-                            return: 0
-                        if: runs != 0U
-                            type := Builder\arena_type_count\pointers(arena type runs 0)
                         return: type
                 at := at + 1U
             return: 0
@@ -1581,6 +1557,40 @@ Walk:
             state\found := 0
             Walk\state_container_limit_to_int\scan(state group (cast: (size_t) -1))
             return: (cast: (int) (state\hits = 1))
+    ---
+    state_slot_origin_to_ref_lmx:
+        state :@WalkState
+        slot :@@
+        origin :@KernelLmx
+        return: @KernelLmx
+        # the TYPE that the cell at slot writes as a head: a word of the closed set, or a pointer to a Structure of the source, and a run of @ over either (the reader writes `@x` as the prefix operation
+        # @ over the word x, so `return: @KernelLmx` and `cast: (@KernelLmx) p` hold a run of @ over a word); the Structure is looked up from the place origin upward (the place of a declaration, #reference-atoms;
+        # 0 = the method); 0 where it is none of these
+        head:
+            arena :@KernelArena state\arena
+            described :@@ slot
+            runs :size_t 0U
+            while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena described) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena described) "@") != 0
+                under :@KernelLmx (cast: (@KernelLmx) described@)
+                described := (cast: (@@) under\storage)
+                runs := runs + 1U
+            if: Printer\arena_place\field(arena described) != Printer\field\atom
+                return: 0
+            word :@KernelLmx Names\arena_slot\lookup(arena described)
+            status :int 0
+            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena word @status 0 0)
+            if: type = 0 && status = 0
+                state\origin := origin
+                if: runs != 0U
+                    type := Walk\state_head_to_ref_lmx\structure(state word)
+                else:
+                    type := Walk\state_head_to_ref_lmx\pointed(state word)
+                state\origin := 0
+            if: type = 0 || status != 0
+                return: 0
+            if: runs != 0U
+                return: Builder\arena_type_count\pointers(arena type runs 0)
+            return: type
     ---
     state_operands_which_assign_to_ref_lmx:
         state :@WalkState

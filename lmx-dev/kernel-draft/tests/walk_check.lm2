@@ -127,6 +127,9 @@ WalkCheck:
                     if: lines = 2U
                         tree_end := at
                 at := at + 1U
+            # a record that holds other lists after its tree (`list frame`, `list square`, `list group`: the notation of the old path for actuals, squares and groups) is compared by its tree alone
+            if: lines > 2U && Memory\left_right_count\compare(expected + tree_end + 1U "list " 5U) = 0
+                lines := 2U
             if: (lines != 2U && lines != 3U) || expected_bytes < 14U || Memory\left_right_count\compare(expected "list code\n  " 12U) != 0
                 stats[4] := stats[4] + 1U
                 return: 0
@@ -458,7 +461,7 @@ WalkCheck:
             list :@KernelLmx method
             slot :@@ ((cast: (@@) method\storage) + (length(method) - 1U))
             held :@@ WalkCheck\state_slot_to_ref_slot\declared(state slot)
-            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
+            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && Binding\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
                 if: held != 0
                     slot := held
                 list := (cast: (@KernelLmx) slot@)

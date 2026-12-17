@@ -15,7 +15,7 @@ include: "<stddef.h>"
 # operand for the signs of one operand) and whose NAME is its canonical spelling, the digits with a minus where it is negative and the suffix of the TYPE, so that the walk and the printers
 # write it as it is. Static says what is defined: an overflow, a division by zero, a bad shift, a value that the TYPE of the operation does not hold, and an operand that a conversion would
 # change are not, and such an operation stays as it was read. An operand that is not known (a word, a call, a floating number as written, a string) leaves its operation as it is, and the
-# operations inside it that are known are folded all the same. A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group
+# operations inside it that are known are folded all the same, and so are those inside an operation of a sign that Static does not know (`x := 2 + 2`). A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group
 # at a root, or an actual, stays. Integers are folded here; the floating numbers and the conditional come in the next step.
 Fold:
     list_to_int:
@@ -62,18 +62,19 @@ Fold:
                 return: 1
             if: Operations\list_name_to_ref_sign\row(list name) = 0
                 return: 0
+            # the operands of any operation of the table are done from their leaves, whatever the sign is (`x := 2 + 2`, `a ? 1 + 1 : 2`, `n += 2 * 3`); the operation itself is folded where Static knows its sign
             use :int Operations\list_node_to_int\usage(list holder)
             count :size_t length(holder)
-            if: (use != 1 || count != 2U) && (use != 2 || count != 1U)
-                return: 0
-            if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
-                return: 0
             cells :@@ (cast: (@@) holder\storage)
             at :size_t 0U
             while: at < count
                 if: Fold\list_values_slot_operand_to_int\folded(list values cells + at 1) < 0
                     return: -1
                 at := at + 1U
+            if: (use != 1 || count != 2U) && (use != 2 || count != 1U)
+                return: 0
+            if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
+                return: 0
             return: computed()
         # the value of the operation at slot, whose operands were done: its operands read as integers (Fold list_slot_value_to_int known), its TYPE the one C99 gives it, Static's value of it, and
         # then the finished record put in the cell; 1 where it was, 0 where the operation stays (an operand is not an integer, or the value is not defined), -1 where memory is short

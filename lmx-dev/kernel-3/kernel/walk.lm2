@@ -403,13 +403,12 @@ Walk:
                 right\type := Literal\arena_spelled\system(arena "double")
             return: 0
         # the right operand of an assignment `:=` goes to a place, and the place gives the precision: a floating number as written with no suffix is read in the precision of a floating place (03, numeric
-        # operand: `g :float 0.1` and `g := 0.1` are one value), and is the operand of nothing; for any other place it is decided as an operand (double beside an integer). 0
+        # operand: `g :float 0.1` and `g := 0.1` are one value). It is the operand of nothing, so for any other place (an integer one, whose admission is exact: R137) it stands alone, as the widest,
+        # ldouble, and no double rounds its digits first (FABLE-WALK-READ-4-1217). 0
         placed:
             arena :@KernelArena state\arena
             if: right\open != 0 && left\type != 0 && Types\item_to_ref_lmx\numeric(left\type) = Types\arena_to_ref_lmx\floating_class(arena)
                 right\type := left\type
-                return: 0
-            decide()
             return: 0
         # the integer 0 as written beside a pointer in a comparison for equality is a null pointer constant, a pointer of the TYPE of the one beside it (C99 6.5.9). 0
         nulled:

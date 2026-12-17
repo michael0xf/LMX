@@ -83,6 +83,7 @@ ReaderCheck:
                         equal := equal + 1U
                     if: answer = 1
                         unwritten := unwritten + 1U
+                        Platform\text_code\line("  not yet written, record" (cast: (int) record))
                     if: answer = 3
                         operations := operations + 1U
                     if: answer = 2

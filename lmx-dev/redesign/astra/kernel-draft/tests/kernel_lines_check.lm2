@@ -255,8 +255,8 @@ KernelLinesCheck:
                             allowed := 1
                         if: count = 1U && (prefix != 0 || suffix != 0)
                             allowed := 1
-                        # a Frame headed `@:` (`@: context place`) is no operation: its fields are not operands of the sign
-                        if: name = at_sign && count >= 2U
+                        # a Frame headed `@:` (`@: context place`, or alone) is no operation: its fields, none or several, are not operands of the sign
+                        if: name = at_sign && count != 1U
                             allowed := 1
                 if: allowed = 0
                     return: 3

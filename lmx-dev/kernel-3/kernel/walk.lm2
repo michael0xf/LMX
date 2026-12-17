@@ -1111,7 +1111,14 @@ Walk:
                 digits := Names\arena_address\lookup(arena (cast: (@) record))
             if: digits = 0
                 return: 2
-            made :@byte Literal\arena_type_text_count_negate\written(arena type (cast: (@char) digits\storage) length(digits) 0)
+            # the name of a negative result of the fold (`-0.5`) holds its minus: the digits after it are read, negated (a number word has no sign)
+            first :@char (cast: (@char) digits\storage)
+            skip :size_t 0U
+            negative :int 0
+            if: first[0] = '-'
+                skip := 1U
+                negative := 1
+            made :@byte Literal\arena_type_text_count_negate\written(arena type first + skip length(digits) - skip negative)
             if: made = 0
                 return: 2
             cell :@byte made

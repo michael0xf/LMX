@@ -780,13 +780,13 @@
       "target": "lmx-dev/kernel-draft/tests/walk-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/walk-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "227459f60280b8358e6c0c5ee8966549ebcf03365635acc7de7752bb31fe2a88"
+      "sha256": "629f8f5ceab30b29e3e5981c8f9f6d17e65c6bc0d76a3dfbdfc85c3f68c835e4"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/walk_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "c9aecb4bbf54e6e61d7da3575bf26d486a62e5c10514acc67e3c759bcee196ae"
+      "sha256": "e2bd126b2e52f3e563527c32225b75edde75af5778a72a90cfe19bb0db2ef168"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/walk_shadow.lm2",
@@ -1337,7 +1337,7 @@
       "target": "lmx-dev/kernel-draft/tests/typing-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/typing-reference.txt",
       "previousActiveSha256": "383b5cda7273611f417dbe608ad74a0b32f7b122ded25c384359131eb1be3e6c",
-      "sha256": "7de73fb627af2920181eea098dcba2d4710e27203c0cd0e62b119b5d6820a052"
+      "sha256": "654af04871d0812b38be61bc04f20fdd9374d3ae7cf70c3eaf51aac12dc96c2e"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/typing.lm2",
@@ -2135,13 +2135,13 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/walk-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "227459f60280b8358e6c0c5ee8966549ebcf03365635acc7de7752bb31fe2a88"
+      "sha256": "629f8f5ceab30b29e3e5981c8f9f6d17e65c6bc0d76a3dfbdfc85c3f68c835e4"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "c9aecb4bbf54e6e61d7da3575bf26d486a62e5c10514acc67e3c759bcee196ae"
+      "sha256": "e2bd126b2e52f3e563527c32225b75edde75af5778a72a90cfe19bb0db2ef168"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_shadow.lm2",
@@ -2692,7 +2692,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/typing-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/typing-reference.txt",
       "previousActiveSha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
-      "sha256": "7de73fb627af2920181eea098dcba2d4710e27203c0cd0e62b119b5d6820a052"
+      "sha256": "654af04871d0812b38be61bc04f20fdd9374d3ae7cf70c3eaf51aac12dc96c2e"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/typing.lm2",

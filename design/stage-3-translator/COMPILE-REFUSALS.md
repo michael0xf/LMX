@@ -20,7 +20,7 @@ Historical rule for these records (8 Dec): a dot inside a word was retained as a
 
 Fourteen records: 350, 351, 353 to 357, 360, 361, 364 to 366, 453, and 470. Record 470 (`pyx.abs(1)`) is a dotted word, not a door: `pyx.` is not a prefix of the parser. Records 358 and 359 (number rule) and 352 (code 18) are not here.
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 350 | `depth_joined_name_refused.lmx` | `x: a.b` | 6@1:5 | D049 | 8 декабря: отказ при компиляции; запись переписана в дерево |
 | 351 | `depth_joined_path_refused.lmx` | `x: a.b.c` | 6@1:5 | D049 | 8 декабря: отказ при компиляции; запись переписана в дерево |
@@ -43,7 +43,7 @@ Rule: The parser has no `c.`/`py.` doors: `c.` and `py.` are ordinary bytes of t
 
 Fourteen records 455 to 468: the empty door forms. The former P0 says D036 for each. The duplicates 474 to 480 are left out: they never refused (Opus, 8 Dec).
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 455 | `foreign_empty_eof_c.lmx` | `x: c.` | 6@1:6 | D036 | 8 декабря: отказ при компиляции; запись переписана в дерево |
 | 456 | `foreign_empty_eof_py.lmx` | `x: py.` | 6@1:7 | D036 | 8 декабря: отказ при компиляции; запись переписана в дерево |
@@ -66,7 +66,7 @@ Rule: The modifier `.(E)` is never refused by the parser (html/LMX_grammar.en.md
 
 D049 is stated by DIAGNOSTICS for 341 to 349; the former P0 says D049 for 362 and 363 as well (a shorthand at a field start and after an indent).
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 341 | `depth_short_plus_refused.lmx` | `a .+ b` | 6@1:3 | D049 | 8 декабря: отказ при компиляции; запись переписана в дерево |
 | 342 | `depth_short_power_refused.lmx` | `a .** b` | 6@1:3 | D049 | 8 декабря: отказ при компиляции; запись переписана в дерево |
@@ -86,7 +86,7 @@ Rule: The conditional is read without pairing (html/LMX_grammar.en.md#conditiona
 
 The former P0 names the message of each: 270 D115, 271 D111, 272 D114.
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 270 | `conditional_missing_colon.lmx` | `return: a ? b` | 6@1:11 | D115 | 8 декабря: отказ при компиляции; запись переписана в дерево |
 | 271 | `conditional_missing_then.lmx` | `return: a ? : b` | 6@1:13 | D111 | 8 декабря: отказ при компиляции; запись переписана в дерево |
@@ -98,7 +98,7 @@ Rule: A square after a word is the head `word[` with the square as its body (722
 
 275: the third slice separator, D037 (classified compile-time on 8 Dec). 276, 277 and 279: D115, a conditional question without its colon. 278: D109 and D112, which have the same message text in DIAGNOSTICS.
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 275 | `slice_too_many_separators.lmx` | `r: values[1:2:3:4]` | 6@1:16 | D037 | not marked in DIAGNOSTICS (D037 classified compile-time on 8 Dec); the square rule moved it |
 | 276 | `slice_cannot_close_outer_conditional.lmx` | `r: flag ? values[2:6]` | 6@1:9 | D115 | 8 декабря: отказ при компиляции; запись переписана в дерево |
@@ -110,7 +110,7 @@ Rule: A square after a word is the head `word[` with the square as its body (722
 
 These records changed to trees, but the reason is a parser rule or an author's decision, not a compile-time refusal of this list. The D050 note applies to 268 and 425.
 
-| record | name | minimal source | former refusal (P0 run) | D-code (P0 message) | DIAGNOSTICS status |
+| record | name | minimal source | former refusal (P0 run) | D-code (код прежнего P0, его сообщение) | DIAGNOSTICS status |
 | --- | --- | --- | --- | --- | --- |
 | 167 | `double_colon_three_refused.lmx` | `Name ::: A` | 6@1:6 | D066 | rule A (8 Dec): a colon with no head is an atom; the parser reads it, so the tree is the parser's rule |
 | 415 | `assign_colon_space_equal_refused.lmx` | `(a b c) : = f()` | 6@1:9 | D066 | rule A (8 Dec): a colon with no head is an atom; the parser reads it, so the tree is the parser's rule |
@@ -151,8 +151,8 @@ These records changed to trees, but the reason is a parser rule or an author's d
 
 | row | kind | minimal source | source | status |
 | --- | --- | --- | --- | --- |
-| S1 | compile-time refusal: a string head inside the tree of compiled methods | a quoted head such as `"s": 1` inside a method that `sys\compile` compiles | `html/LMX_grammar.en.md:168`: "The compiler keeps its earlier rules: a name there takes the portable form, so it refuses such a head inside the tree of compiled methods."; commit `b2919a586` | no record yet; stage 3 writes the test; the parser and the graph keep the head |
-| S2 | stage-3 rule, not a refusal: the index reading of a free square after `)` or `]` | `m[i][j]` (the same graph as `m[i] [j]`), `f(a)[i]` (the same graph as `f(a) [i]`) | `html/LMX_grammar.en.md:431`: "Whether such a square indexes the item before it is decided by the translator, in the context where an index is wanted."; the author's words in `LMX_blog/2026-12-08-square-meaning-at-compile.md:255` | a rule of the translator; no refusal row; the graph has no `][` or `)[` |
+| S1 | compile-time refusal: a string head inside the tree of compiled methods | a quoted head such as `"s": 1` inside a method that `sys\compile` compiles | `docs/spec/LMX_grammar.en.md:205`: "Ordinary variable and structure names **without backticks** in the tree of compiled methods use the portable form `[A-Za-z_][A-Za-z0-9_]*`… The compiler checks this restriction." (17 December: the sentence quoted here before is no longer in `html/LMX_grammar.en.md`); commit `b2919a586` | no record yet; stage 3 writes the test; the parser and the graph keep the head |
+| S2 | stage-3 rule, not a refusal: the index reading of a free square after `)` or `]` | `m[i][j]` (the same graph as `m[i] [j]`), `f(a)[i]` (the same graph as `f(a) [i]`) | the author's words in `LMX_blog/2026-12-08-square-meaning-at-compile.md:19`: «Имя структуры "[" -- ЭТО ВСЕ ЧТО ВАМ НУЖНО В ПАРСЕРЕ, ОСТАЛЬНОЕ -- СЕМАНТИЧЕСКИ _ПРИЧЕМ ДАЖЕ НЕ ПРИ ПОСТРОЕНИИ ГРАФА А ПРИ КОММПИЛЯЦИИ-ИНТЕРПРЕТИРОВАНИИ!!!!_»; and on 17 December (`LMX_blog/2026-12-17-graph-and-expressions-without-translation.md`): «"остальное в трансляторе" подразумевается: постритель чистого графа с разборщиком выражений а потом только транслятор», «граф должен строится и выражения разбираться и без трансляции -- это разные задачи» (the grammar sentence quoted here before is no longer in `html/LMX_grammar.en.md`) | a rule after the parser: the clean-graph builder with its expression parser, which works without translation, then the translator; no refusal row; the graph has no `][` or `)[` |
 | S3 | compile-time refusal: the literal fits no TYPE or names no number | `99999999999999999999`, `1e999`, `'\x100'`, `08`, `0x`, `1.2.foo` where a method that `sys\compile` compiles uses them | the builder keeps a literal that no TYPE holds as its spelling, a leaf of the TYPE of a literal spelling (Opus, 8 Dec; `lmx-dev/kernel-draft/kernel/literal.lm2`) | no record yet; stage 3 writes the test; the parser and the graph keep the leaf |
 | S4 | compile-time refusal, a translator gap: a negative number as a pointer's address | `@int: p -1` | decision 7 (`design/stage-2-parser/PORT.md`): an address is non-negative; the builder keeps the tree, while the bootstrap translator takes it (Opus, 8 Dec) | stage 3 writes the test |
 | S5 | compile-time refusal, a translator gap: an inexact floating literal into an integer TYPE | `int: x 5.5` | R137, the integer contract: an inexact result is refused; the builder keeps the tree, while the bootstrap translator takes it | stage 3 writes the test |
@@ -177,7 +177,7 @@ role/selection details are not settled by retaining those rows.
 | --- | --- | --- | --- | --- |
 | B1 | compile-time refusal: the first word of a reference is visible nowhere and is no root of the program | `x := absent + 1`, `[absent + 1]int: z` (a word in a square of a head is a reference, bound from where the Frame stands) | `html/LMX_semantics.en.md#reference-atoms` (7.1): "A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors. … An unresolved word does not retroactively become a reference because a matching declaration later appears." | written by P3a (`tests/binding-reference.txt`) |
 | B2 | historical occurrence details pending revision for `(i)name`; a path naming no member of its owner; a step written with an occurrence names it with a constant that is beyond the same-named members or that is no nonnegative integer | `Owner\missing`; `s\[3]f` with one `f`, `s\[1 + 2]f` with three; `s\[-1]f`, `s\[1.5]f` (K50, 12 Dec: the constant that is no occurrence refuses too, and the quiet «step without result» is abolished) | `html/LMX_semantics.en.md` 13.1: "`object\field\nested` follows fields of selected graph objects. … Each step is checked under the selected object's ordinary type, bounds, access, and execution-mode rules."; `html/LMX_semantics.en.md` 13.1: "Numbering starts at zero. The index can be any expression returning `size_t`; it is evaluated once."; the bracket contract, [Rejections by position](BRACKET_SUBPARSER.en.md#square-rejections): "A zero slice stride, an invalid occurrence number or an invalid extent is rejected by the consumer." — the constant is judged at compile; `docs/spec/BRACKET_SUBPARSER.en.md#square-acceptance`: "`D\[6]field` is absent even though physical slot 6 exists." | written by P3b (`tests/binding-reference.txt`, cases `path_*`); the occurrence constants by S5a (the cases `path_occurrence_missing`, `path_occurrence_beyond`, `path_occurrence_structure_beyond`, `refuse_negative`, `refuse_floating`) |
-| B3 | compile-time refusal: a step through a value that is neither a Structure nor a pointer to one, or through a pointer deeper than one level without an explicit `\` | `i\x` with `int: i`; `pp\x` with `@@Rec: pp` | `docs/spec/L2_L3_CODING_INSTRUCTION.md`: "Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations."; `html/LMX_semantics.en.md` 11.4: "Pointer levels are not removed to make an argument fit." | written by P3b (`tests/binding-reference.txt`, cases `path_*`) |
+| B3 | compile-time refusal: a step through a value that is neither a Structure nor a pointer to one, or through a pointer deeper than one level without an explicit `\` | `i\x` with `int: i`; `pp\x` with `@@Rec: pp` | `docs/spec/L2_L3_CODING_INSTRUCTION.md`: "Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations."; `html/LMX_semantics.en.md` 11.4: "Pointer levels are not removed merely to fit an argument type." | written by P3b (`tests/binding-reference.txt`, cases `path_*`) |
 | B4 | historical refusal of repeated variables at one lexical level; superseded by the 13 Dec rule allowing repeats | the old DATA/CODE duplicate fixtures | old P3a contract; do not treat its old quotation as the current rule | historical implementation and receipts only |
 | B5 | ambiguous reference without an explicit occurrence when the relevant set has multiple same-named declarations | a repeated name used without `(i)` | author clarification, 13 Dec; see [P3](P3-BINDING.md#31-видимость-первого-слова) | old P3b tests cover the former square spelling, not the new general rule |
 | B6 | compile-time refusal: the head of a call is not callable | `x(1)` with `int: x`; `Rec(1)` with a layout record | `html/LMX_semantics.en.md` 5.4: "A number or null pointer cannot be a call head."; `docs/spec/kernel-implementation.en.md` 3.4: "a bare atom is a `lmx` link, not an implicit call." | written by P3c (`tests/binding-reference.txt`, cases `call_*`) |

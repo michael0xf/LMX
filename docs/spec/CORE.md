@@ -713,6 +713,15 @@ at a later step. A control cell belongs to the Message mechanism and is not a lo
 ([one owner, one active turn](../../html/LMX_semantics.en.md#messages)). Kernel code does not wait for an OS
 thread with a join.
 
+*Sources of this paragraph.* The cell is the source book's `handoff_safe`
+(`provenance/semantics-sources/l1.txt`, `struct LmxMsg`; the book records that the author confirmed the flag on
+15 September 2026): «1 is written by the Message itself when it has left its last turn and nothing native uses its
+arena: the arena may be attached». The semantics adds that one flag such as `running` «does not prove that storage is
+safe to hand off» ([completion and supervision](../../html/LMX_semantics.en.md#lifecycle)). The other sentences — the
+last action, the settle as the only later access, the release and acquire order, the inline driver, the later step and
+the absence of waits — are derived from that cell and from the rule that mail is the only synchronization; they are
+design, not quotations.
+
 Collection follows the live graph, Message/Thread state, mail targets, and the
 single children collection. Its ownership unit is an arena chunk. Retained
 `independent: immutable` branches stay in their owner's arena. Adoption must

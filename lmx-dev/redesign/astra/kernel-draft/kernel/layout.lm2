@@ -953,8 +953,6 @@ layout:
         first_place :int
         # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
         block :int, first_block :int
-        # the TYPE that the node about to be written in a tree is to show: an open number shows the one its operation gave it (tests/walk_check.lm2 tree)
-        forced :@KernelLmx
         cells :@WalkType
         top :size_t, room :size_t
         form :@char

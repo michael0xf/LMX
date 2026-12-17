@@ -59,6 +59,15 @@ Reader:
                 return: document
             if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
                 document\root := Reader\state_to_ref_lmx\root(state)
+            # what the rules of the operations still hold (the lists that a refusal left open) and the table of the signs are given back
+            left :@ReadList state\open
+            while: left != 0
+                if: left\ops != 0
+                    Operations\list_to_int\release(left\ops)
+                    left\ops := 0
+                left := left\below
+            Operations\list_to_int\release(state\template)
+            Memory\address\free(signs)
             if: state\code = 0 && document\root != 0
                 return: document
             # refused: the line and the column are counted from the place once, here

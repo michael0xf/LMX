@@ -55,9 +55,10 @@ ProcessDeadline:
                 return: 0
             @: handle := (cast: (@) (fields\thread)@), callback := (cast: (@) (fields\callback)@)
             Memory\flag_value\release(fields\signaled 1)
-            if: Platform\carrier\join(handle) != 0
-                return: 1
-            Platform\callback_release\release(callback)
+            # the watcher ends on the signal, and its OS thread finishes the packet later: the release waits for done (acquire), so a
+            # disarm that comes first returns deferred (2) and the owner's retry does the release (CORE §7: nothing joins the thread)
+            if: Platform\callback_release\done(callback) = 0 || Platform\callback_release\release(callback) != 0
+                return: 2
             Memory\address\free(handle),
             (fields\thread)@ := 0,
             (fields\callback)@ := 0,

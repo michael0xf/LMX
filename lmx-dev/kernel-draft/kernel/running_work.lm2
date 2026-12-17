@@ -2,6 +2,10 @@ RunningWork:
     import: @layout
     Call :: @(RunningWork\arguments)
     Bridge :: @(RunningWork\payload)
+    status:
+        ok :int 0
+        invalid :int 1
+        deferred :int 2
     arguments:
         argument :@
         return: int
@@ -53,7 +57,10 @@ RunningWork:
             # the child, which the payload keeps; the handle keeps no child
             if: (cast: (@KernelLmx) (fields\payload)@) != 0
                 work :@KernelLmx (cast: (@KernelLmx) (fields\payload)@)
-                if: RunningWork\item\join(work) != 0
+                payload_outcome :int RunningWork\item\join(work)
+                if: payload_outcome = RunningWork\status\deferred
+                    return: RunningWork\status\deferred
+                if: payload_outcome != 0
                     return: 1
                 work_fields :@RunningWorkFields (cast: (@RunningWorkFields) work\storage)
                 replied :int 0
@@ -89,10 +96,11 @@ RunningWork:
             if: handle = 0 && callback = 0
                 return: 0
             if: (fields\started)@ != 0
-                if: Platform\carrier\join(handle) != 0
-                    return: 1
+                # the carrier is detached at its start: the join waits for the packet to be done, never for the OS thread
+                if: RunningWork\item\thread_done(item) = 0
+                    return: RunningWork\status\deferred
                 ---
-                # joined: a refused release below keeps the carrier, the packet and the handle, and a repeat of join does only the release
+                # done: a refused release below keeps the packet and the handle, and a repeat of join does only the release
                 (fields\started)@ := 0
             # invariant (K3-ITEM3-NATIVE): the RunningWork packet holds no execution roots, and its OS thread sets done before it returns,
             # so after a successful carrier join, or when no carrier was started, this release cannot refuse. If a carrier ever holds

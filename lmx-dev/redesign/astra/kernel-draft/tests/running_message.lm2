@@ -19,6 +19,10 @@ RunningMessageCheck:
         fields :@MessageFields Message\item_to_ref_MessageFields\fields(message)
         if: fields = 0 || (fields\graph)@ != work
             return: 5
-        if: RunningWork\item\join(work) != 0
+        message_join :int RunningWork\item\join(work)
+        while: message_join = RunningWork\status\deferred
+            Platform\ms\milliseconds(1U)
+            message_join := RunningWork\item\join(work)
+        if: message_join != 0
             return: 6
         return: 0

@@ -66,14 +66,16 @@ RunningManager:
             while: owner != 0 && index < Thread\item_to_size_t\count(owner)
                 @KernelLmx:
                     child := Thread\item_index\at(owner index)
-                    schedule := Thread\item_to_ref_lmx\schedule(child)
-                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
-                if: slot = 0
-                    return: Manager\status\invalid
-                if: RunningLane\arena_schedule\start((cast: (@KernelArena) (slot\arena)@) schedule) != Manager\status\ok
-                    return: Manager\status\invalid
-                if: RunningLane\schedule\reap(schedule) != Manager\status\ok
-                    return: Manager\status\invalid
+                # only a child this manager steps is started here: a child on its lane and a retired one are settled by settle, and this step reads none of
+                # their cells (the entry is the parent's data, written in the parent's step)
+                if: Service\service_target\state(Thread\item_to_ref_lmx\service(owner) child) = Service\member\stepped
+                    @KernelLmx:
+                        schedule := Thread\item_to_ref_lmx\schedule(child)
+                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                    if: slot = 0
+                        return: Manager\status\invalid
+                    if: RunningLane\arena_schedule\start((cast: (@KernelArena) (slot\arena)@) schedule) != Manager\status\ok
+                        return: Manager\status\invalid
                 index += 1U
             return: Manager\status\ok
         ---

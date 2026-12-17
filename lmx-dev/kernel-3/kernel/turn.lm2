@@ -57,7 +57,6 @@ Turn:
                     if: slot != 0 && (slot\limit)@ != 0U
                         if: Clock\stamp_now\read((cast: (ulong) mark) now) >= (slot\limit)@
                             Memory\flag_value\store(fields\running 0)
-                            Memory\flag_value\store(fields\handoff_ready 1)
                         ---
                     ---
                 ---

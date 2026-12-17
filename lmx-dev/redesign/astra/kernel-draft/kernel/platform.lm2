@@ -163,21 +163,11 @@ Platform:
                     if: created = 0
                         c.lmx_callback_disarm(callback)
                     ---
+                    # the thread is detached at its start: the kernel never joins it, and its handle is closed here (the thread runs on)
+                    if: created != 0
+                        c.CloseHandle(slot@)
+                    ---
                     return: (cast: (int) (created = 0))
-                ---
-            carrier:
-                carrier :@
-                return: int
-                join:
-                    slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
-                    ulong:
-                        waited := (cast: (ulong) c.WaitForSingleObject(slot@ c.INFINITE))
-                        done := (cast: (ulong) c.WAIT_OBJECT_0)
-                    if: waited != done
-                        return: 1
-                    c.CloseHandle(slot@)
-                    Memory\destination_value_count\fill(carrier 0 sizeof(c.HANDLE))
-                    return: 0
                 ---
             buffer_size:
                 buffer :@char
@@ -231,17 +221,14 @@ Platform:
                     handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
                     c.lmx_callback_arm(callback)
                     status :int c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
+                    # the thread is detached at its start: the kernel never joins it (CORE §7, mail-only-synchronization)
+                    if: status = 0
+                        c.pthread_detach(handle@)
+                    ---
                     if: status != 0
                         c.lmx_callback_disarm(callback)
                     ---
                     return: status
-                ---
-            carrier:
-                carrier :@
-                return: int
-                join:
-                    handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
-                    return: c.pthread_join(handle@ c.NULL)
                 ---
             buffer_size:
                 buffer :@char

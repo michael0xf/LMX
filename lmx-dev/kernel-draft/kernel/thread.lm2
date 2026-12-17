@@ -434,6 +434,20 @@ Thread:
                 parent_child\remove(previous child)
             return: arena_parent_child_row\append(arena parent child row)
         ---
+    item_value_to_int:
+        item :@KernelLmx
+        value :int
+        return: int
+        # the parent's entry of the child takes the value (stepped, lane or retired): the entry is the parent's data, written in the parent's
+        # step only; a top-level thread has no parent and no entry, and nothing is written for it
+        member:
+            parent :@KernelLmx item_to_ref_lmx\parent(item)
+            if: parent = 0
+                return: status\ok
+            registry :@KernelLmx item_to_ref_lmx\service(parent)
+            if: registry = 0 || Service\service_target_value_to_int\set_state(registry item value) != Service\status\ok
+                return: status\invalid
+            return: status\ok
     item_to_int:
         item :@KernelLmx
         return: int
@@ -470,8 +484,73 @@ Thread:
                 Thread\item\make_current((cast: (@KernelLmx) (fields\entered_from)@))
             (fields\entered_from)@ := 0
             if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
-                Memory\flag_value\store(fields\handoff_ready 1)
                 Memory\flag_value\store(fields\running 0)
+            return: status\ok
+        # the parent's entry of a child that has ended takes the facts of the end (state done, body status, success, overdue) and is retired;
+        # the facts are copied before the child is given back, so the parent reads them in the entry and never the child (CORE §7)
+        retire:
+            parent :@KernelLmx item_to_ref_lmx\parent(item)
+            if: parent = 0
+                return: status\ok
+            registry :@KernelLmx item_to_ref_lmx\service(parent)
+            if: registry = 0
+                return: status\invalid
+            row :@KernelLmx Service\service_address_to_ref_lmx\row(registry item)
+            if: row = 0
+                return: status\invalid
+            entry :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            (entry\ended)@ := 1
+            (entry\body)@ := (fields\body_status)@
+            (entry\success)@ := Memory\flag\load(fields\success)
+            (entry\overdue)@ := 0
+            schedule :@KernelLmx item_to_ref_lmx\schedule(item)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\overdue
+                (entry\overdue)@ := 1
+            return: item_value_to_int\member(item Service\member\retired)
+        # the one writer of handoff_ready: the last act concerning the child, after the parent's entry is retired (CORE §7,
+        # child-end-control-cells); nothing after it reads the child
+        relinquish:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            Memory\flag_value\release(fields\handoff_ready 1)
+            return: status\ok
+        # a stopped inline child (its parent's deadline or close stopped it, and no turn of it runs): the driver is the parent's step that stopped it,
+        # so the parent's entry is retired, then the child is given back, as for a drop
+        give_back:
+            parent :@KernelLmx item_to_ref_lmx\parent(item)
+            if: parent = 0
+                return: status\ok
+            registry :@KernelLmx item_to_ref_lmx\service(parent)
+            if: registry = 0 || Service\service_target\state(registry item) != Service\member\stepped
+                return: status\ok
+            # a child whose turn still runs on a lane is not given back by its stopping parent: that parent is not its driver now;
+            # the lane's end relinquishes it, and the parent settles it at a later step (CORE §7)
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            if: (fields\state)@ = state\turn
+                return: status\ok
+            if: item_to_int\retire(item) != status\ok || item_to_int\relinquish(item) != status\ok
+                return: status\invalid
+            return: status\ok
+        # the driver that stopped the children gives the stopped ones back, after its stop, as its last acts concerning them: grandchildren first
+        give_back_stopped:
+            size_t: count index
+            count := item_to_size_t\count(item)
+            index := 0U
+            while: index < count
+                child :@KernelLmx item_index\at(item index)
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+                if: fields = 0
+                    return: status\invalid
+                if: (fields\stopped)@ != 0U && item_to_int\give_back(child) != status\ok
+                    return: status\invalid
+                index += 1U
             return: status\ok
         lane_ended:
             fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
@@ -529,13 +608,8 @@ Thread:
             fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
-            if: (fields\stopped)@ = 0U
-                return: status\ok
-            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
-            if: slot != 0 && (slot\limit)@ != 0U
-                if: Clock\stamp_now\read((fields\stopped)@ now) >= (slot\limit)@
-                    Memory\flag_value\store(fields\handoff_ready 1)
-                ---
+            # close writes no control cell (CORE §7, child-end-control-cells): an overdue child's lane may still run native code.
+            # handoff_ready is written only at a lane end, by the lane that ran the last turn (leave, and the timed end in finish)
             return: status\ok
         poll_children:
             owner :@KernelLmx item
@@ -652,12 +726,18 @@ Thread:
                             return: status\invalid
                         ---
                     ---
+                    # the queued turn is dropped here, before any lane took it: the parent's entry of the child is retired, then the child is given back
+                    if: item_to_int\retire(current) != status\ok || item_to_int\relinquish(current) != status\ok
+                        return: status\invalid
                 return: entered
             body :int item_entry\dispatch(current action)
             (fields\body_status)@ := body
             item_to_int\leave(current)
             boundary :int Turn\item_now_body_status\finish(current stamp body)
             if: boundary != 0 || body != 0
+                return: status\invalid
+            # the driver that ended the child gives back its stopped children after the finish (its last acts concerning them)
+            if: item_to_int\give_back_stopped(current) != status\ok
                 return: status\invalid
             return: status\ok
         ---
@@ -708,9 +788,11 @@ Thread:
         children:
             owner :@KernelLmx item
             reading :ulong now
-            if: Manager\item_ticks_now\round(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
-                return: status\invalid
+            # the orphans are maintained before the round: an orphan that becomes ready in this round (its own lane ends it, and that
+            # end relinquishes it) is reclaimed by the owner at a later step, as a child that becomes ready is settled at a later step (CORE §7)
             if: Orphan\owner_now\maintain(owner reading) != Orphan\status\ok
+                return: status\invalid
+            if: Manager\item_ticks_now\round(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
                 return: status\invalid
             # the top of the supervision tree has no supervising parent and does not settle in its step: its exit settles them
             if: item_to_ref_lmx\parent(owner) = 0

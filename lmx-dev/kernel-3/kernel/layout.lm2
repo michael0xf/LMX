@@ -423,7 +423,7 @@ layout:
         entries :@@
         count :@size_t
     ServiceEntryFields:
-        address :@@, target :@@, arena :@@, service :@@
+        address :@@, target :@@, arena :@@, service :@@, state :@int, ended :@int, body :@int, success :@int, overdue :@int
     DeliverServiceFields:
         postman :@@, registry :@@, api :@@
     CheckpointFields:

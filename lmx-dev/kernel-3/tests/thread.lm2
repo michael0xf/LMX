@@ -149,7 +149,12 @@ ThreadCheck:
                 return: 27
             if: Thread\item_now\close(child 154U) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 28
-            if: Thread\item_now\close(child 155U) != 0 || Settle\item\ready(child) = 0
+            # close writes no control cell: after it the child is not ready; it is ready only once its lane has ended (leave)
+            if: Thread\item_now\close(child 155U) != 0 || Settle\item\ready(child) != 0
+                return: 29
+            Thread\item_to_int\leave(child)
+            # leave publishes nothing: the child is ready only once its driver has given it back, as the lane's last act
+            if: Settle\item\ready(child) != 0 || Thread\item_to_int\relinquish(child) != 0 || Settle\item\ready(child) = 0
                 return: 29
             if: Memory\flag\load(fields\success) != 0
                 return: 30
@@ -174,7 +179,12 @@ ThreadCheck:
                 return: 74
             if: Thread\item_now\close(child 20U) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 75
-            if: Thread\item_now\close(child 21U) != 0 || Settle\item\ready(child) = 0
+            # close writes no control cell: after it the child is not ready; it is ready only once its lane has ended (leave)
+            if: Thread\item_now\close(child 21U) != 0 || Settle\item\ready(child) != 0
+                return: 76
+            Thread\item_to_int\leave(child)
+            # leave publishes nothing: the child is ready only once its driver has given it back, as the lane's last act
+            if: Settle\item\ready(child) != 0 || Thread\item_to_int\relinquish(child) != 0 || Settle\item\ready(child) = 0
                 return: 76
             if: Thread\parent_child\remove(parent child) != 0 || arena_item\close(child_arena child) != 0 || arena_item\close(parent_arena parent) != 0
                 return: 77
@@ -197,14 +207,19 @@ ThreadCheck:
                 return: 61
             if: Thread\item_to_int\running(child) = 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 62
-            if: Turn\item_now_body_status\finish(child 120U 0) != 0 || Thread\item_to_int\running(child) != 0 || Memory\flag\load(fields\success) != 0 || Memory\flag\load(fields\handoff_ready) != 1
+            if: Turn\item_now_body_status\finish(child 120U 0) != 0 || Thread\item_to_int\running(child) != 0 || Memory\flag\load(fields\success) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 63
+            # the stop gives nothing back: the stopped child's nested children are given back by the driver after its stop, as its last acts
+            # concerning them (CORE §7), so the cell is 0 here
             if: Thread\item_to_int\running(grandchild) != 0 || (nested\stopped)@ != 120U || Memory\flag\load(nested\handoff_ready) != 0
                 return: 64
             if: Thread\item_entry_now\turn(child 0 120U) != Thread\status\stopped || Thread\item_to_size_t\count(child) != 0U
                 return: 65
             if: Arena\arena_address\owns_value(child_arena, (cast: (@byte) grandchild)) = 0 || Thread\item_to_ref_KernelArena\arena(grandchild) != 0
                 return: 66
+            # the driver's last acts concerning its stopped children, grandchildren first: retire, then relinquish (give_back)
+            if: Thread\item_to_int\give_back(grandchild) != 0 || Thread\item_to_int\give_back(child) != 0
+                return: 69
             if: Settle\item_arena_now\children(parent parent_arena 125U) != 0 || Thread\item_to_size_t\count(parent) != 0U
                 return: 67
             if: Arena\arena_address\owns_value(parent_arena, (cast: (@byte) child)) = 0 || Arena\arena_address\owns_value(parent_arena, (cast: (@byte) grandchild)) = 0 || Thread\item_to_ref_KernelArena\arena(child) != 0
@@ -222,7 +237,7 @@ ThreadCheck:
                 return: 42
             if: (fields\turn)@ != 1U || (fields\body_status)@ != 0 || Thread\ref_lmx\current() != 0
                 return: 43
-            if: Thread\item_entry_now\turn(item bindings\success 2U) != 0 || Settle\item\ready(item) = 0
+            if: Thread\item_entry_now\turn(item bindings\success 2U) != 0 || Thread\item_to_int\relinquish(item) != 0 || Settle\item\ready(item) = 0
                 return: 44
             if: Memory\flag\load(fields\success) != 1 || Thread\item_to_int\running(item) != 0
                 return: 45
@@ -240,6 +255,9 @@ ThreadCheck:
             fields := Thread\item_to_ref_ThreadFields\fields(item)
             if: Thread\item_entry_now\turn(item 0 3U) != Thread\status\invalid
                 return: 49
+            # the test runs the turn without its lane: the lane's last act concerning the item is its give-back (relinquish), which writes its cell (CORE §7)
+            if: Thread\item_to_int\relinquish(item) != 0
+                return: 78
             written :@int (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
             if: written@ != 91 || (fields\body_status)@ != 17 || Settle\item\ready(item) = 0 || Memory\flag\load(fields\success) != 0
                 return: 50

@@ -20,7 +20,11 @@ RunningLoopCheck:
         looped :uint 0U
         while: looped < 3U
             work :@KernelLmx RunningWork\arena_entry\start(root_arena @(RunningCheck\argument\run))
-            if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
+            loop_join :int RunningWork\item\join(work)
+            while: loop_join = RunningWork\status\deferred
+                Platform\ms\milliseconds(1U)
+                loop_join := RunningWork\item\join(work)
+            if: work = 0 || loop_join != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
                 return: 4
             looped += 1U
         if: Thread\count\value\run(5) != arenas_before

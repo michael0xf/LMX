@@ -104,7 +104,7 @@
       "api",
       "mail_api"
     ],
-    "message_flags": "running, success and handoff_ready are independent atomics; relaxed access does not order graph or other flags.",
+    "message_flags": "running and success are independent relaxed atomics; handoff_ready is the release/acquire pair that orders the arena: the lane that ran the last turn writes it with release as its last action, and the parent reads it with acquire (CORE \u00a77, child-end-control-cells).",
     "supervision": "Thread.parent and the unique Array Thread.children. No child counter in the arena root.",
     "execution_roots": "Ordinary KernelLinkFields tokens for explicit native locals and continuations; active roots prohibit owner attach/release. The token list is a collector root, separate from Message.graph."
   },
@@ -2603,7 +2603,7 @@
         "ProcessDeadline\\item\\disarm",
         "ProcessDeadline\\payload\\watch"
       ],
-      "note": "Monotonic native wait с отдельной disarm/join; политика deadline написана на LMX. Повторный запрос не перезапускает исходный отсчёт.",
+      "note": "Monotonic native wait; disarm — отложенное освобождение (deferred release): сигнал, затем освобождение, когда пакет завершён; политика deadline написана на LMX. Повторный запрос не перезапускает исходный отсчёт.",
       "module": "lmx_process_deadline.lm2",
       "tree_path": "src/l2src/lmx_process_deadline.lm2",
       "source_sha256": "ebd2c806207f666bba04752c20e7f2fca8a6096df15e046ce12137bf9c1ded5f",

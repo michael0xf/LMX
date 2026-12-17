@@ -33,6 +33,7 @@ ReaderCheck:
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-own-reference.txt" @count)
         if: reference = 0
             return: 8
+        Platform\text_code\line("bytes of reader-own-reference.txt" (cast: (int) count))
         if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own") != 0
             result := 7
         Memory\address\free(reference)

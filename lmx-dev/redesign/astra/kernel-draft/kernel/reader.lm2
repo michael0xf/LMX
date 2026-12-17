@@ -735,7 +735,7 @@ Reader:
             before :char 32
             if: at != 0U
                 before := text[at - 1U]
-            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && (before != ']' || text[at] != '[')
+            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
             head :@KernelLmx 0
             closing :char ')'
@@ -992,6 +992,15 @@ Reader:
             after :size_t at + n
             behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(text after stop)
+            # a run of @ with a colon glued after it and a space after the colon is the head of a Frame, as a word with a colon is (`@: p Model`, `@@: slots := x`)
+            if: behind = 0 && after < stop && text[after] = ':' && (after + 1U >= stop || (text[after + 1U] != ':' && text[after + 1U] != '='))
+                marks :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at n)
+                if: marks = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body marks state\open\level + 1U) = 0
+                    return: 1
+                state\at := after + 1U
+                return: 0
             if: behind != 0 && ahead != 0
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an @ glued on both sides")
             if: behind = 0 && ahead = 0
@@ -1036,7 +1045,7 @@ Reader:
                 i := i + 1U
             i := at + 1U
             while: quote = '"' && i + 1U < past
-                if: text[i] = '{'
+                if: text[i] = '{' && Reader\text_index_stop_to_int\closed_after(text i past) != 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix mark inside a string")
                 i := i + 1U
             if: past < stop && Text\value\is_field_space(text[past]) = 0 && text[past] != ',' && text[past] != ';' && text[past] != ')' && text[past] != ']' && text[past] != '}'
@@ -1086,6 +1095,12 @@ Reader:
         index :size_t
         stop :size_t
         return: int
+        # whether a } stands after the { at index in the text that ends at stop (a quoted text: its closing quote is the last byte): a { with none after it is no mark
+        closed_after:
+            size_t: ender := index + 1U
+            while: ender + 1U < stop && text[ender] != '}'
+                ender := ender + 1U
+            return: ender + 1U < stop
         # whether what stands at `index` is glued to what is before it: that is no space, separator, opening bracket or colon, which are what lets a sign be a prefix (grammar 3.2)
         glued_before:
             if: index = 0U

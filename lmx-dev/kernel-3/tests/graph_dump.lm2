@@ -620,6 +620,14 @@ GraphDump:
                 target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
                 if: target = 0
                     target := (cast: (@KernelLmx) (type_fields\target)@)
+                # a number of the decimal family that has a name is written as its name says: the fold of the reader names an open result by its digits (`2147483648`), and C gives such digits the first TYPE of int,
+                # long and long long that holds them, which is the TYPE of the record, so no suffix is written where the name has none; a number that is typed from its text has no name
+                if: type_fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                    named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) literal))
+                    if: named != 0 && length(named) != 0U
+                        last :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
+                        if: last >= '0' && last <= '9'
+                            return
                 spelling :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena, target)
                 if: name_word\equals(spelling "uint")
                     word\add("U")

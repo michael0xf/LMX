@@ -2325,7 +2325,7 @@ probe:
 list code
   (= p<@int> n<size_t>)<?>
 text refused
-== refuse_equality_of_a_pointer_and_a_number_that_a_fold_made 648 51
+== equality_of_a_pointer_and_a_number_that_a_fold_made 648 58
 Rec:
     m :int 1
     wide :long 2L
@@ -2370,8 +2370,8 @@ probe:
     run:
         p = 4 * 4096
 list code
-  (= p<@int> 16384<int>)<?>
-text refused
+  (= p<@int> 16384<@int>)<int>
+text nyw address
 == an_address_beside_a_plus_is_an_offset 645 41
 Rec:
     m :int 1

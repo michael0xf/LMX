@@ -635,8 +635,7 @@ Walk:
                 return: 2
             state\found := type
             return: 1
-        # whether the cell at slot is a method: a Frame that is no sign, no door, no word of a statement and no block that declares (a head that is a TYPE of the system), and that holds a statement of its
-        # own, which a call (whose cells are operands) never does: a declaration, a record that is no literal, a Frame of a word of a statement (the same test as WalkShadow state_slot_to_int method)
+        # whether the cell at slot is callable: a Frame that is no sign, no door, no word of a statement and no block that declares (a head that is a TYPE of the system)
         callable:
             arena :@KernelArena state\arena
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
@@ -649,19 +648,8 @@ Walk:
             status :int 0
             if: Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0) != 0 || Binding\arena_name_to_int\door(arena name) != 0
                 return: 0
-            inner :@KernelLmx (cast: (@KernelLmx) slot@)
-            members :@@ (cast: (@@) inner\storage)
-            j :size_t 0U
-            while: j < length(inner)
-                kind :int Printer\arena_place\field(arena members + j)
-                if: kind = Printer\field\declaration
-                    return: 1
-                if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
-                    return: 1
-                if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os") != 0
-                    return: 1
-                j := j + 1U
-            return: 0
+            # «A callable is an ordinary Structure selected for execution» (semantics): whatever its body holds, a body of calls alone included (Memory\address\free)
+            return: 1
         # whether the cell at slot holds a floating number as written with no suffix, whose precision is the operation's to give
         open_number:
             arena :@KernelArena state\arena
@@ -1452,20 +1440,34 @@ Walk:
                     label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
                     if: label != 0 && Printer\arena_name_word\equals(arena label "return") != 0
                         wrapped :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                        if: length(wrapped) != 1U || Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) != Printer\field\atom
+                        if: length(wrapped) != 1U
                             state\stepped := 1
                             return: 0
-                        head :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                        described :@@ (cast: (@@) wrapped\storage)
+                        runs :size_t 0U
+                        while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena described) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena described) "@") != 0
+                            under :@KernelLmx (cast: (@KernelLmx) described@)
+                            described := (cast: (@@) under\storage)
+                            runs := runs + 1U
+                        if: Printer\arena_place\field(arena described) != Printer\field\atom
+                            state\stepped := 1
+                            return: 0
+                        head :@KernelLmx Names\arena_slot\lookup(arena described)
                         status :int 0
                         type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
                         if: type = 0 && status = 0
                             # the result description is read at the place of the group
                             state\origin := group
-                            type := Walk\state_head_to_ref_lmx\pointed(state head)
+                            if: runs != 0U
+                                type := Walk\state_head_to_ref_lmx\structure(state head)
+                            else:
+                                type := Walk\state_head_to_ref_lmx\pointed(state head)
                             state\origin := 0
                         if: type = 0 || status != 0
                             state\stepped := 1
                             return: 0
+                        if: runs != 0U
+                            type := Builder\arena_type_count\pointers(arena type runs 0)
                         return: type
                 at := at + 1U
             return: 0

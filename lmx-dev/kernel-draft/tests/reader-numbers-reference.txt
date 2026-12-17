@@ -448,10 +448,10 @@ structure fields=1
 'a' + 'b'
 structure fields=1
   atom "195"
-== fold_the_declared_value_beyond_an_int_is_exact 24 99 2
-x :llong 2147483647 + 1
+== fold_the_declared_value_beyond_an_int_is_exact 27 102 2
+x :longlong 2147483647 + 1
 structure fields=1
-  frame head="llong" body=structure fields=2
+  frame head="longlong" body=structure fields=2
     atom "x"
     atom "2147483648"
 == fold_a_shift_right_of_a_negative_open_number_rounds_down 8 31 2

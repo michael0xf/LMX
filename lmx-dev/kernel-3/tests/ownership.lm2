@@ -325,8 +325,17 @@ OwnershipCheck:
             if: Names\arena_slot_bytes_count\bind(source @child_slots[0] "shared" 6U) != 0 || Calls\arena_graph_body\put(source child @(arena_lexical_result\run)) != 0
                 return: 105
             copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination child 0)
-            if: copied = 0 || copied = child || copied\parent = 0 || copied\parent = parent || child\parent != parent
-                return: 106
+            # one check with five conditions: each has its own code (1301 to 1305), so a run names the condition that fails
+            if: copied = 0
+                return: 1301
+            if: copied = child
+                return: 1302
+            if: copied\parent = 0
+                return: 1303
+            if: copied\parent = parent
+                return: 1304
+            if: child\parent != parent
+                return: 1305
             copied_parent :@KernelLmx copied\parent
             @@: outer := (cast: (@@) copied_parent\storage), inner := (cast: (@@) copied\storage)
             if: outer[0] != copied || outer[1] != inner[0] || inner[0] = scalar

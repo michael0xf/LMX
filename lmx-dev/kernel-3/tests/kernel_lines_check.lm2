@@ -3,7 +3,8 @@ include: "<stddef.h>"
 # The new reader over every line of the kernel's own sources (the modules of kernel/ and tests/ that the environment names, as the census takes them): each line is read alone,
 # without its indent, in an arena of its own for the file, so that what a line needs of the forms shows apart from the levels. A line that is only a comment or a fence of dashes
 # is passed over. The answer is how many lines the reader reads, and, for each refusal (its code and its words), how many lines it refuses and the first four of them with their
-# place. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet): there are four in the kernel.
+# place. A line that the reader reads is checked as a tree: each Structure inside another has it as its parent, an operation (a Structure named by a sign of the table) has no
+# empty operand and the number of operands that its sign allows. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet).
 KernelLinesCheck:
     return: int
     run:
@@ -13,11 +14,11 @@ KernelLinesCheck:
             return: 1
         table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
         texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
-        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(4U sizeof(size_t)))
+        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(12U sizeof(size_t)))
         if: table = 0 || texts = 0 || stats = 0
             return: 2
         Memory\destination_value_count\fill(table 0 96U * sizeof(size_t))
-        Memory\destination_value_count\fill(stats 0 4U * sizeof(size_t))
+        Memory\destination_value_count\fill(stats 0 12U * sizeof(size_t))
         size_t: at := 0U, files := 0U
         while: modules[at] != 0
             end :size_t at
@@ -43,6 +44,11 @@ KernelLinesCheck:
         Platform\text_code\line("lines read alone" (cast: (int) stats[0]))
         Platform\text_code\line("read" (cast: (int) stats[1]))
         Platform\text_code\line("refused" (cast: (int) (stats[0] - stats[1])))
+        Platform\text_code\line("trees checked, sound" (cast: (int) stats[4]))
+        Platform\text_code\line("trees with a Structure that is not its parent's child" (cast: (int) stats[5]))
+        Platform\text_code\line("trees with an empty operand in an operation" (cast: (int) stats[6]))
+        Platform\text_code\line("trees with an operation of a number of operands its sign does not allow" (cast: (int) stats[7]))
+        Platform\text_code\line("nodes checked" (cast: (int) stats[8]))
         size_t: key := 0U
         while: key < stats[2]
             Platform\text_code\line(texts[key] (cast: (int) table[key]))
@@ -63,7 +69,11 @@ KernelLinesCheck:
             own :@KernelArena Arena\chunk_size\create(4096U)
             if: own = 0 || Types\arena_to_int\start(own) != 0
                 return: 2
-            size_t: i := 0U, number := 0U
+            size_t: i := 0U, number := 0U, sign_count := 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(own @sign_count)
+            if: signs = 0
+                return: 2
+            stats[3] := sign_count
             while: i < size
                 e :size_t i
                 while: e < size && source[e] != '\n'
@@ -81,13 +91,14 @@ KernelLinesCheck:
                     counted := 0
                 if: counted != 0
                     stats[0] := stats[0] + 1U
-                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_to_int\one(own source from stop path number table texts stats) != 0
+                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_signs_to_int\one(own source from stop path number table texts stats signs) != 0
                         return: 4
                 i := e + 1U
+            Memory\address\free(signs)
             Arena\arena\release(own)
             return: 0
     ---
-    own_source_from_stop_path_number_table_texts_stats_to_int:
+    own_source_from_stop_path_number_table_texts_stats_signs_to_int:
         own :@KernelArena
         source :@char
         size_t: from stop
@@ -96,6 +107,7 @@ KernelLinesCheck:
         table :@size_t
         texts :@@char
         stats :@size_t
+        signs :@ExpressionSign
         return: int
         # one line read alone: counted as read, or under its refusal (the code and the words); the first four of each kind are printed with the file and the line
         one:
@@ -104,6 +116,20 @@ KernelLinesCheck:
                 return: 5
             if: document\code = 0
                 stats[1] := stats[1] + 1U
+                kind :int KernelLinesCheck\arena_value_signs_stats_to_int\check(own document\root signs stats)
+                if: kind = 0
+                    stats[4] := stats[4] + 1U
+                else:
+                    stats[4U + kind] := stats[4U + kind] + 1U
+                    if: stats[4U + kind] <= 4U
+                        Platform\text_code\line("tree violation" kind)
+                        Platform\text_code\line(path (cast: (int) number))
+                        seen :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                        if: seen != 0
+                            Memory\destination_source_count\copy(seen source + from stop - from)
+                            seen[stop - from] := 0
+                            Platform\text\line(seen)
+                            Memory\address\free(seen)
                 Parser\document\close(document)
                 return: 0
             key :size_t 0U
@@ -138,4 +164,59 @@ KernelLinesCheck:
                     Platform\text\line(shown)
                     Memory\address\free(shown)
             Parser\document\close(document)
+            return: 0
+    ---
+    arena_value_signs_stats_to_int:
+        arena :@KernelArena
+        value :@KernelLmx
+        signs :@ExpressionSign
+        stats :@size_t
+        return: int
+        # a tree that the reader wrote, checked: 1 where a Structure inside another has not it as its parent, 2 where an operation (a Structure named by a sign of the table) has an
+        # empty operand, 3 where it has a number of operands its sign does not allow (an infix sign takes two, a prefix-only sign one, a sign with both uses one or two, the
+        # question mark three, the step one or more); 0 where the tree is sound
+        check:
+            stats[8] := stats[8] + 1U
+            slots :@@ (cast: (@@) value\storage)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            row :@ExpressionSign 0
+            size_t: k := 0U, i := 0U
+            while: name != 0 && k < stats[3]
+                if: signs[k]\name = name
+                    row := signs + k
+                k := k + 1U
+            count :size_t length(value)
+            absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+            question :@KernelLmx Names\arena_bytes_count\intern(arena "?" 1U)
+            step :@KernelLmx Names\arena_bytes_count\intern(arena "\\" 1U)
+            if: row != 0
+                allowed :int 0
+                if: name = question
+                    allowed := count = 3U
+                else:
+                    if: name = step
+                        allowed := count >= 1U
+                    else:
+                        infix :int ((row\uses & 1) != 0)
+                        prefix :int ((row\uses & 2) != 0)
+                        suffix :int ((row\uses & 4) != 0)
+                        if: count = 2U && infix != 0
+                            allowed := 1
+                        if: count = 1U && (prefix != 0 || suffix != 0)
+                            allowed := 1
+                if: allowed = 0
+                    return: 3
+            while: i < count
+                item :@ slots[i]
+                if: row != 0 && Records\value\type_of((cast: (@byte) item)) = absent
+                    return: 2
+                if: Records\value\type_of((cast: (@byte) item)) = structure
+                    child :@KernelLmx (cast: (@KernelLmx) item)
+                    if: child\parent != value
+                        return: 1
+                    result :int KernelLinesCheck\arena_value_signs_stats_to_int\check(arena child signs stats)
+                    if: result != 0
+                        return: result
+                i := i + 1U
             return: 0

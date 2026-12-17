@@ -1,0 +1,227 @@
+include: "<stddef.h>"
+
+# The fold of the one-pass reader. docs/spec/CORE.md 2.1: «The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression
+# whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `x :int (2 + 2)` yields a leaf `x` holding
+# `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`... In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at
+# execution», and «A built-in computation can give its ready result a canonical name, such as `4` for `2 + 2`»; LMX_semantics.en.md #primitive-graph-values: «computes a known result of a
+# defined operation during construction... throughout DATA and CODE, including nested expressions, type counters, Array elements and return values... A side effect cannot run at graph
+# construction and an undefined result cannot be assigned an invented value».
+#
+# It runs where the operations of a list are done (Reader state_list_to_ref_lmx made, after Operations list_to_int close), over the roots of the list, each operation from its leaves (the
+# lists inside it, the groups and the calls, were closed before it and have done their own). An operation of the table of the signs whose sign Static knows and whose operands are all
+# known integers (a number as written, read as C99 6.4.4.1 reads it, a character constant, a number that a fold has made, a group that wraps one of them) is replaced, in its place, by the
+# finished record of its value: a number of the decimal family (the TYPE the old Builder gives a number it types, which every consumer of the old graph reads) whose TYPE is the one C99
+# gives the operation (the usual arithmetic conversions of the two operands, the promoted left side for a shift, an int for a comparison, the logical signs and the negation, the promoted
+# operand for the signs of one operand) and whose NAME is its canonical spelling, the digits with a minus where it is negative and the suffix of the TYPE, so that the walk and the printers
+# write it as it is. Static says what is defined: an overflow, a division by zero, a bad shift, a value that the TYPE of the operation does not hold, and an operand that a conversion would
+# change are not, and such an operation stays as it was read. An operand that is not known (a word, a call, a floating number as written, a string) leaves its operation as it is, and the
+# operations inside it that are known are folded all the same. A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group
+# at a root, or an actual, stays. Integers are folded here; the floating numbers and the conditional come in the next step.
+Fold:
+    list_to_int:
+        list :@OperationList
+        return: int
+        # every root of the list is done, from its leaves (Fold list_values_slot_operand_to_int folded); 0, or -1 where memory is short
+        run:
+            values :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(3U sizeof(StaticValue)))
+            if: values = 0
+                return: -1
+            Memory\destination_value_count\fill(values 0 3U * sizeof(StaticValue))
+            at :size_t 0U
+            while: at < list\root_count
+                if: Fold\list_values_slot_operand_to_int\folded(list values list\roots + at 0) < 0
+                    Memory\address\free(values)
+                    return: -1
+                at := at + 1U
+            Memory\address\free(values)
+            return: 0
+    ---
+    list_values_slot_operand_to_int:
+        list :@OperationList
+        values :@StaticValue
+        slot :@@
+        operand :int
+        return: int
+        # the cell at slot, `operand` saying that it is an operand of an operation: 1 where it now holds a finished number in place of what it held, 0 where it is as it was, -1 where memory is short.
+        # An operation of one operand or of two, whose sign Static knows, has its operands done first, from their leaves, and then its value (computed); a group of one expression, as an operand,
+        # is that expression where the expression was folded; anything else is no operation of integers
+        folded:
+            arena :@KernelArena list\arena
+            held :@byte (cast: (@byte) slot@)
+            if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            holder :@KernelLmx (cast: (@KernelLmx) held)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+            if: name = 0
+                if: operand = 0 || length(holder) != 1U
+                    return: 0
+                inside :@@ (cast: (@@) holder\storage)
+                if: Admission\arena_value\number(arena (cast: (@byte) inside@)) = 0
+                    return: 0
+                slot@ := inside@
+                return: 1
+            if: Operations\list_name_to_ref_sign\row(list name) = 0
+                return: 0
+            use :int Operations\list_node_to_int\usage(list holder)
+            count :size_t length(holder)
+            if: (use != 1 || count != 2U) && (use != 2 || count != 1U)
+                return: 0
+            if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
+                return: 0
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < count
+                if: Fold\list_values_slot_operand_to_int\folded(list values cells + at 1) < 0
+                    return: -1
+                at := at + 1U
+            return: computed()
+        # the value of the operation at slot, whose operands were done: its operands read as integers (Fold list_slot_value_to_int known), its TYPE the one C99 gives it, Static's value of it, and
+        # then the finished record put in the cell; 1 where it was, 0 where the operation stays (an operand is not an integer, or the value is not defined), -1 where memory is short
+        computed:
+            arena :@KernelArena list\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            code :int Static\arena_name_to_int\operator(arena Names\arena_address\lookup(arena (cast: (@) holder)))
+            cells :@@ (cast: (@@) holder\storage)
+            first :@StaticValue values
+            second :@StaticValue values + 1U
+            result :@StaticValue values + 2U
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\type := 0
+            if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
+                return: 0
+            # a wchar_t is promoted by the rank on some targets and by the width on others, which Static does not say: the operation stays
+            wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
+            if: first\type = wide
+                return: 0
+            if: length(holder) = 1U
+                result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                if: code = Static\operators\negation
+                    result\type := Types\arena_to_ref_lmx\integer(arena)
+                Static\arena_code_operand_result_to_int\unary(arena code first result)
+            else:
+                if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
+                    return: 0
+                # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
+                result\type := Types\arena_to_ref_lmx\integer(arena)
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                    result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                    result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
+                Static\arena_code_left_right_result_to_int\binary(arena code first second result)
+            if: result\state != Static\states\known
+                return: 0
+            made :@byte Fold\arena_value_to_ref_byte\finished(arena result)
+            if: made = 0
+                return: -1
+            slot@ := made
+            return: 1
+    ---
+    list_slot_value_to_int:
+        list :@OperationList
+        slot :@@
+        value :@StaticValue
+        return: int
+        # the integer that the cell at slot is, in value, and its state (Static states): a number as written reads as C99 6.4.4.1 reads it (the first TYPE of its suffix and its radix that holds
+        # it; a floating number, a number that no TYPE holds and the digits that are not a number are none), a number or a character constant that is a record holds its value, and a group of one
+        # expression is the integer that the expression is; none for anything else
+        known:
+            arena :@KernelArena list\arena
+            value\state := Static\states\none
+            value\negative := 0
+            value\magnitude := 0ULL
+            value\type := 0
+            held :@byte (cast: (@byte) slot@)
+            if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                spelling :@@ (cast: (@@) held)
+                digits :@KernelLmx (cast: (@KernelLmx) spelling@)
+                text :@char (cast: (@char) digits\storage)
+                count :size_t length(digits)
+                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) != 0
+                    return: value\state
+                radix :uint 0U
+                read :ulonglong 0ULL
+                ending :int 0
+                if: Literal\text_count_radix_value_suffix\integer(text count @radix @read @ending) != 1
+                    return: value\state
+                value\type := Literal\arena_radix_value_suffix\target(arena radix read ending)
+                if: value\type = 0
+                    return: value\state
+                value\magnitude := read
+                value\state := Static\states\known
+                return: value\state
+            if: Admission\arena_value\number(arena held) != 0
+                Static\arena_record_result_to_int\literal(arena held value)
+                return: value\state
+            if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\structure(arena)
+                return: value\state
+            holder :@KernelLmx (cast: (@KernelLmx) held)
+            if: Names\arena_address\lookup(arena (cast: (@) holder)) != 0 || length(holder) != 1U
+                return: value\state
+            return: Fold\list_slot_value_to_int\known(list (cast: (@@) holder\storage) value)
+    ---
+    arena_value_to_ref_byte:
+        arena :@KernelArena
+        value :@StaticValue
+        return: @byte
+        # the finished record of a static integer: a number of the decimal family whose target is the TYPE of the value, which the old graph reads as a typed literal (the printers, Admission, Static,
+        # the walk), holding the integer in the bytes of the TYPE, and named by its canonical spelling; 0 where the value is none or its TYPE does not hold it, or memory is short
+        finished:
+            plain :@byte Static\arena_value_to_ref_byte\record(arena value)
+            if: plain = 0
+                return: 0
+            typed :@byte Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) value\type (cast: (@) plain))
+            if: typed = 0
+                return: 0
+            spelling :@KernelLmx Fold\arena_value_to_ref_lmx\spelled(arena value)
+            if: spelling = 0 || Names\arena_address_record\bind(arena typed spelling) != 0
+                return: 0
+            return: typed
+    ---
+    arena_value_to_ref_lmx:
+        arena :@KernelArena
+        value :@StaticValue
+        return: @KernelLmx
+        # the canonical name of a finished integer: its digits, a minus before them where it is negative, and the suffix that the printers write for a literal of its TYPE (`4` for `2 + 2`, `-5`,
+        # `3U`, `1L`); 0 where memory is short
+        spelled:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
+            if: buffer = 0
+                return: 0
+            at :size_t 48U
+            suffix :@char "ULL"
+            size :size_t 0U
+            if: value\type = Literal\arena_spelled\system(arena "uint")
+                suffix := "U"
+                size := 1U
+            if: value\type = Literal\arena_spelled\system(arena "long")
+                suffix := "L"
+                size := 1U
+            if: value\type = Literal\arena_spelled\system(arena "ulong")
+                suffix := "UL"
+                size := 2U
+            if: value\type = Literal\arena_spelled\system(arena "longlong")
+                suffix := "LL"
+                size := 2U
+            if: value\type = Literal\arena_spelled\system(arena "ulonglong")
+                suffix := "ULL"
+                size := 3U
+            if: size != 0U
+                at := at - size
+                Memory\destination_source_count\copy(buffer + at suffix size)
+            left :ulonglong value\magnitude
+            if: left = 0ULL
+                at := at - 1U
+                buffer[at] := '0'
+            while: left != 0ULL
+                at := at - 1U
+                buffer[at] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
+                left := left / 10ULL
+            if: value\negative != 0 && value\magnitude != 0ULL
+                at := at - 1U
+                buffer[at] := '-'
+            spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer + at 48U - at)
+            Memory\address\free(buffer)
+            return: spelling
+end: Fold

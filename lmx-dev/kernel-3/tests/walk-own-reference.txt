@@ -1858,7 +1858,7 @@ probe:
         p < p
 list code
   (< p<@int> p<@int>)<int>
-== equality_of_a_pointer_and_the_address_zero 641 37
+== compare_pointer 641 37
 Rec:
     m :int 1
     wide :long 2L
@@ -2138,7 +2138,7 @@ probe:
 list code
   (< p<@int> 16384<@int>)<int>
 text nyw address
-== conditional_of_a_pointer_and_the_address_zero 645 45
+== conditional_pointer_or_number_is_none 645 45
 Rec:
     m :int 1
     wide :long 2L

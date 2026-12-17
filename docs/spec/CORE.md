@@ -774,7 +774,9 @@ operand; a postfix sign wraps the last operand in place; a binary sign descends 
 expression while the operation there has a lower priority (also an equal one for a right-associative sign)
 and wraps what it reached as its left operand; a comma or the end of the list closes the expression. `:T`
 after a name finds `T` back and up and writes `{T value}` at once; a user operator is resolved through the
-operator table, filled before the expressions that use it are translated; an operation of finished records and a built-in sign becomes its value when it closes. One walk
+operator table; its operators are registered and compiled before the graph that uses them is built, so a
+definition never serves the build it stands in (the author, 17 December:
+[the graph and the expressions without translation](../../LMX_blog/2026-12-17-graph-and-expressions-without-translation.md)); an operation of finished records and a built-in sign becomes its value when it closes. One walk
 over the finished graph then writes a method, looking names up back and up and returning each node's TYPE to
 its caller. There is no working graph, no log beside the graph, no second grouping, and no code that writes
 code that builds the graph. Checks are elementary: the reader refuses only what it cannot read, the walk only

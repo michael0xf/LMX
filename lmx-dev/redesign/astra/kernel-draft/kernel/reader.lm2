@@ -76,6 +76,14 @@ Reader:
             if: state\code != 1
                 Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\fault 1U 1U @line @column)
             Parser\document_code_line_column_message\set_diagnostic(document state\code line column state\message)
+            # a blank line inside a bracket: the message goes on with where the bracket opened
+            if: state\code = 5 && state\opener != 0U
+                size_t: opened_line := 0U, opened_column := 0U
+                Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\opener - 1U 1U 1U @opened_line @opened_column)
+                Parser\document_number\append(document opened_line)
+                Parser\document_written\append(document ":")
+                Parser\document_number\append(document opened_column)
+                Parser\document_written\append(document ")")
             return: document
     ---
     state_code_at_message:
@@ -102,6 +110,9 @@ Reader:
                     return: 1
             if: state\code != 0
                 return: 1
+            pending :@ReadList Reader\state_to_ref_list\bracket(state)
+            if: pending != 0
+                return: Reader\state_list_seen_to_int\unfinished(state pending Reader\shape\ended)
             return: 0
         # One line. The comment lines before it are passed over first, and the line after them gives the level they stand at no shallower than (grammar 2.4, 2.7); a blank
         # line or the end counts as level 0, and a blank line closes the lists down to the root
@@ -114,12 +125,43 @@ Reader:
                     state\at := Reader\state_end_to_size_t\next(state end)
             if: seen = Reader\shape\item
                 return: Reader\state_run_first_indent_stop_end_to_int\item(state began first indent stop end)
+            pending :@ReadList Reader\state_to_ref_list\bracket(state)
+            if: pending != 0
+                return: Reader\state_list_seen_to_int\unfinished(state pending seen)
             if: Reader\state_run_limit_level_first_fenced_to_int\place(state began state\at 0U 0U 0) != 0
                 return: 1
             if: seen = Reader\shape\ended
                 state\at := state\end
                 return: 0
             return: Reader\state_end_to_int\blank(state end)
+    ---
+    state_to_ref_list:
+        state :@ReadState
+        return: @ReadList
+        # the innermost bracket that is open, 0 where none is
+        bracket:
+            list :@ReadList state\open
+            while: list != 0 && list\kind != Reader\kind\bracket
+                list := list\below
+            return: list
+    ---
+    state_list_seen_to_int:
+        state :@ReadState
+        list :@ReadList
+        seen :int
+        return: int
+        # A bracket is open where the form ends: a blank line (grammar 14: the block completes up to the root, and an unclosed bounded form is an error at that boundary: code 5 at the
+        # blank line, which names the opening sign), a line that is not deeper than the line the bracket opened on, or the end of the text (code 5 at its opening sign). A Mix mark that
+        # holds fields is read over one line only: that is not written yet.
+        unfinished:
+            if: list\closer = '}'
+                return: Reader\state_code_at_message\refuse(state 99 list\opened "form not written yet")
+            if: seen = Reader\shape\blank
+                state\opener := list\opened + 1U
+                return: Reader\state_code_at_message\refuse(state 5 state\at "blank line inside an unclosed form (the opening delimiter is at ")
+            if: list\closer = ']'
+                return: Reader\state_code_at_message\refuse(state 5 list\opened "unclosed index bracket form")
+            return: Reader\state_code_at_message\refuse(state 5 list\opened "unclosed parenthesized form")
     ---
     state_list_to_int:
         state :@ReadState
@@ -536,9 +578,29 @@ Reader:
         state :@ReadState
         size_t: run first indent stop end
         return: int
-        # the level of the line's indent, or -1 where it stands at no column (a deeper indent makes the next level)
+        # The level of the line's indent, or -1 where it stands at no column (a deeper indent makes the next level). Inside a bracket the lines stay deeper than the line the bracket
+        # opened on (grammar 14; one that does not leaves the form unclosed: code 5 at its opening sign), and none stands left of the first of them, which gives the bracket's own
+        # column (code 13); a line that begins with the closer of the bracket stands at the bracket's own level whatever its indent, if that is not left of the opening line's column
+        # (it ends the bracket, and with it the lists the bracket holds).
         level_of:
+            bracket :@ReadList Reader\state_to_ref_list\bracket(state)
+            if: bracket != 0
+                if: bracket\closer = '}'
+                    Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                    return: -1
+                opening :size_t state\columns[bracket\level - 1U]
+                if: state\text[first] = bracket\closer && indent >= opening
+                    return: (cast: (int) bracket\level)
+                if: indent <= opening
+                    if: state\text[first] = bracket\closer
+                        Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                        return: -1
+                    Reader\state_list_seen_to_int\unfinished(state bracket Reader\shape\item)
+                    return: -1
             level :size_t Reader\state_indent_to_size_t\level_at(state indent)
+            if: bracket != 0 && level < bracket\level
+                Reader\state_code_at_message\refuse(state 13 first "bounded form continuation must stay inside the form")
+                return: -1
             if: level < state\column_count && state\columns[level] != indent
                 Reader\state_code_at_message\refuse(state 17 first "unindent does not match any outer indentation level")
                 return: -1
@@ -583,13 +645,8 @@ Reader:
             state\at := first
             if: Reader\state_stop_to_int\elements(state stop) != 0
                 return: 1
-            # a bracket that the line leaves open goes on over the next lines: a form that is not written yet
+            # a bracket that the line leaves open goes on over the next lines; the short forms that this line opened above it tell whether they had fields
             list :@ReadList state\open
-            while: list\kind != Reader\kind\root
-                if: list\kind = Reader\kind\bracket
-                    return: Reader\state_code_at_message\refuse(state 99 end "form not written yet")
-                list := list\below
-            list := state\open
             while: list\kind = Reader\kind\body && list\line = state\line
                 list\tail := list\ops\root_count != 0U
                 list := list\below
@@ -668,6 +725,7 @@ Reader:
             if: list = 0
                 return: 1
             list\closer := closing
+            list\opened := at
             # a Mix mark that begins its line: the rest of the line goes with it (the old reader makes one anonymous Structure of them), which is not written yet
             size_t: k := at
             while: k > 0U && Text\value\is_horizontal_space(text[k - 1U]) != 0
@@ -677,8 +735,8 @@ Reader:
             state\at := at + 1U
             return: 0
         # A ) or a ] or a }: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
-        # at its place (the old reader's code, in a head position, in a list and at the end of an item alike). A ] that ends a Square while a ( stands open inside it is the
-        # old reader's code 5 (an unclosed parenthesized form, at a place it finds by the extent of the Square): that is not written yet
+        # at its place (the old reader's code, in a head position, in a list and at the end of an item alike). A ] that ends a Square while a ( stands open inside it leaves the Square
+        # unclosed: code 5 at the Square's opening sign
         shut:
             text :@char state\text
             list :@ReadList state\open
@@ -691,7 +749,7 @@ Reader:
                     outer :@ReadList list\below
                     while: outer != 0
                         if: outer\kind = Reader\kind\bracket && outer\closer = ']'
-                            return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                            return: Reader\state_code_at_message\refuse(state 5 outer\opened "unclosed index bracket form")
                         outer := outer\below
                 if: state\text[at] = ')'
                     return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing parenthesis")
@@ -754,6 +812,7 @@ Reader:
                 if: held = 0
                     if: Reader\state_list_event_to_int\note(state below position * 2U + 1U) != 0
                         return: 1
+                below\mark := 0
                 state\at := at + 1U
                 return: 0
             outcome :int Operations\list_to_int\split(top\ops)
@@ -1034,6 +1093,7 @@ Reader:
             if: list = 0
                 return: 1
             list\closer := sign
+            list\opened := past
             state\at := past + 1U
             return: 0
         # One written word. A number keeps its spelling, as a record of a literal spelling named by it, which the builder types; any other word is an atom named by its

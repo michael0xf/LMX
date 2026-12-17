@@ -264,6 +264,8 @@ layout:
         hold :@KernelLmx
         columns :@size_t, column_count :size_t, column_room :size_t
         code :int, fault :size_t, message :@char
+        # where the opening sign of the bracket that a refusal names stands, plus one (a blank line inside a bracket points at the blank line and names that sign), 0 where none
+        opener :size_t
     # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
     # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
     # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
@@ -275,6 +277,8 @@ layout:
         kind :int, closer :char
         head :@KernelLmx
         level :size_t
+        # of a bracket, where its opening sign stands (the later lines of the bracket stay deeper than the line it opened on, which the sign's place gives back)
+        opened :size_t
         ops :@OperationList
         place :@, pholder :@KernelLmx, pindex :size_t
         line :size_t

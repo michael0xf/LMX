@@ -50,6 +50,13 @@ Reader:
             state\columns := columns
             state\column_count := 1U
             state\column_room := 8U
+            size_t: signs_count := 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+            state\template := Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+            state\hold := Graph\arena_parent_count\create(arena 0 0U)
+            if: signs = 0 || state\template = 0 || state\hold = 0
+                Parser\document_to_int\out_of_memory(document)
+                return: document
             if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
                 document\root := Reader\state_to_ref_lmx\root(state)
             if: state\code = 0 && document\root != 0
@@ -115,19 +122,38 @@ Reader:
             below :@ReadList list\below
             state\open := below
             # an anonymous list that a line opened and that got no field writes nothing: its place goes
-            if: list\kind = Reader\kind\anon && list\count = 0U
-                at :size_t list\slot
-                while: at + 1U < below\count
-                    below\values[at] := below\values[at + 1U]
-                    at := at + 1U
-                below\count := below\count - 1U
-                return: 0
+            if: list\kind = Reader\kind\anon && list\ops\root_count = 0U
+                return: drop()
             made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
             if: made = 0
                 return: 1
-            below\values[list\slot] := (cast: (@byte) made)
+            # the Structure takes the place kept for it: among the roots of the list below, or in the operation that holds that place
+            if: list\pholder = 0
+                below\ops\roots[list\pindex] := (cast: (@) made)
+            else:
+                held :@@ (cast: (@@) list\pholder\storage)
+                held[list\pindex] := (cast: (@) made)
+            made\parent := list\pholder
+            if: below\ops\last = list\place
+                below\ops\last := (cast: (@) made)
             if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            return: 0
+        # the place of an anonymous list that got no field leaves the list below, and what stands after it (comments) moves up. The place was a root of that list: nothing waits
+        # at a line that opens an anonymous list
+        drop:
+            ops :@OperationList list\below\ops
+            at :size_t list\pindex
+            while: at + 1U < ops\root_count
+                ops\roots[at] := ops\roots[at + 1U]
+                at := at + 1U
+            ops\root_count := ops\root_count - 1U
+            if: ops\last = list\place
+                ops\last := 0
+                ops\holder := 0
+                ops\index := 0U
+            Operations\list_to_int\release(list\ops)
+            list\ops := 0
             return: 0
     ---
     state_to_ref_lmx:
@@ -144,22 +170,30 @@ Reader:
         state :@ReadState
         list :@ReadList
         return: @KernelLmx
-        # the Structure of a list as it closes: its slots, itself the parent of the Structures and the Arrays in them (the names are bound to the values already)
+        # the Structure of a list as it closes: its roots, itself the parent of the Structures and the Arrays in them (the names are bound to the values already). What the
+        # rules refuse of the last expression (a question mark that no colon closed, an operand that waits) is refused here
         made:
             arena :@KernelArena state\arena
-            made :@KernelLmx Graph\arena_parent_count\create(arena 0 list\count)
+            ops :@OperationList list\ops
+            outcome :int Operations\list_to_int\close(ops)
+            if: outcome != 0
+                Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
+                return: 0
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 ops\root_count)
             if: made = 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
             slots :@@ (cast: (@@) made\storage)
             i :size_t 0U
-            while: i < list\count
-                slots[i] := list\values[i]
-                type :@KernelLmx Records\value\type_of(list\values[i])
+            while: i < ops\root_count
+                slots[i] := ops\roots[i]
+                type :@KernelLmx Records\value\type_of((cast: (@byte) ops\roots[i]))
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\structure(arena) || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                    sys.changeParent((cast: (@KernelLmx) list\values[i]) made)
+                    sys.changeParent((cast: (@KernelLmx) ops\roots[i]) made)
                 i := i + 1U
+            Operations\list_to_int\release(ops)
+            list\ops := 0
             return: made
     ---
     state_kind_head_level_to_ref_list:
@@ -168,7 +202,8 @@ Reader:
         head :@KernelLmx
         level :size_t
         return: @ReadList
-        # a new list on top of the stack; where there is a list below, the place of its Structure is kept in it at once
+        # a new list on top of the stack; where there is a list below, the place of its Structure is kept in it at once, by the one empty Structure that stands for it as an
+        # operand of the list below until the list closes
         push:
             made :@ReadList (cast: (@ReadList) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadList) sys.alignof(ReadList)))
             if: made = 0
@@ -180,10 +215,16 @@ Reader:
             made\head := head
             made\level := level
             made\line := state\line
+            made\ops := Operations\list_to_ref_list\fresh(state\template)
+            if: made\ops = 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
             if: made\below != 0
-                if: Reader\state_list_value_to_int\append(state made\below 0) != 0
+                if: Reader\state_list_value_to_int\append(state made\below (cast: (@byte) state\hold)) != 0
                     return: 0
-                made\slot := made\below\count - 1U
+                made\place := (cast: (@) state\hold)
+                made\pholder := made\below\ops\holder
+                made\pindex := made\below\ops\index
             state\open := made
             return: made
     ---
@@ -192,19 +233,13 @@ Reader:
         list :@ReadList
         value :@byte
         return: int
-        # a value at the end of the list
+        # a value goes where the expression of the list puts it: into the one operand that waits, or as the root of the next expression; what the rules refuse is the answer
         append:
-            if: list\count = list\room
-                room :size_t (2U * list\room + 4U)
-                grown :@@byte (cast: (@@byte) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(@) sys.alignof(@)))
-                if: grown = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                if: list\count != 0U
-                    Memory\destination_source_count\copy(grown list\values list\count * sizeof(@))
-                list\values := grown
-                list\room := room
-            list\values[list\count] := value
-            list\count := list\count + 1U
+            outcome :int Operations\list_item_to_int\value(list\ops (cast: (@) value))
+            if: outcome < 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: outcome != 0
+                return: Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
             list\mark := 1
             return: 0
     ---
@@ -220,10 +255,8 @@ Reader:
             mark :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
             if: written = 0 || mark = 0 || Names\arena_address_record\bind(state\arena written mark) != 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            kept :int list\mark
-            if: Reader\state_list_value_to_int\append(state list written) != 0
-                return: 1
-            list\mark := kept
+            if: Operations\list_item_to_int\note(list\ops (cast: (@) written)) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             return: 0
     ---
     state_end_to_size_t:
@@ -322,7 +355,7 @@ Reader:
                 own :size_t Reader\state_indent_to_size_t\level_at(state cindent)
                 if: own > level
                     # a list deeper than the line after the comment closes with that line: one that is anonymous and still empty gets no field, so it closes first
-                    while: state\open\level > own || (state\open\level > level && state\open\kind = Reader\kind\anon && state\open\count = 0U)
+                    while: state\open\level > own || (state\open\level > level && state\open\kind = Reader\kind\anon && state\open\ops\root_count = 0U)
                         if: Reader\state_list_to_int\close(state state\open) != 0
                             return: 1
                 else:
@@ -452,7 +485,7 @@ Reader:
                 list := list\below
             list := state\open
             while: list\kind = Reader\kind\body && list\line = state\line
-                list\tail := list\count != 0U
+                list\tail := list\ops\root_count != 0U
                 list := list\below
             state\at := Reader\state_end_to_size_t\next(state end)
             return: 0

@@ -80,6 +80,8 @@ Orphan:
             # owner once appended, and its schedule is valid because its arena was read from it)
             if: Thread\parent_child\removable(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
                 return: status\invalid
+            # the state of the child in its previous parent's registry is read before the first change: the owner's registration keeps it (repair 5)
+            carried :int Service\service_target\state(Thread\item_to_ref_lmx\service(previous) child)
             # the first change is made of what the adoption allocates: the room in the owner with the record of the registration, made
             # whole, and the capacity row of the previous parent's Array; it changes no membership
             row :@KernelLmx Thread\arena_parent_child_to_ref_lmx\prepare(arena owner child)
@@ -88,6 +90,7 @@ Orphan:
             # the changes have no checks and no rollback
             Thread\parent_child\remove(previous child)
             Thread\arena_parent_child_row\append(arena owner child row)
+            Service\service_target_value_to_int\set_state(Thread\item_to_ref_lmx\service(owner) child carried)
             schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
             Schedule\item_now\wait(schedule now)
             Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule),

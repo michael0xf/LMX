@@ -583,7 +583,7 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. A registration takes effect from its place onward: the reader uses only registrations already encountered, back and up, as the walker uses only declarations already encountered; before it the word is an ordinary name, so `a plus b` there is three values. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 
@@ -2305,7 +2305,7 @@ The literal var in those method names denotes the argument slot; it is not a loo
 
 The compound operations are `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `|=` and `**=`. Each computes with the old value and RHS, then stores to the same destination under `:=`'s rules. `a += b` has the value behavior of `a := a + b`, but that description is not a textual macro that repeats destination effects. `^` remains bitwise XOR; power uses `**`.
 
-Numeric typing applies to all numeric types. The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so int `2147483647 + 1` gives `-2147483648`. Native L2 uses its machine contract. Powers, negative or fractional exponents, `0 ** 0`, numerical failures and write atomicity follow the selected numeric and write contracts.
+Numeric typing applies to all numeric types. The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647` the sum `a + 1` is `-2147483648`. Native L2 uses its machine contract. Powers, negative or fractional exponents, `0 ** 0`, numerical failures and write atomicity follow the selected numeric and write contracts.
 
 <a id="group-assign"></a>
 For `(a b c) := (c d a)`, the grouper passes one left group and one right group to assignment. The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. Earlier evaluation effects are not rolled back. Matching is positional, independent of field names, and each destination occurrence is resolved once.

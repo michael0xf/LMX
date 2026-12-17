@@ -190,6 +190,7 @@ KernelLinesCheck:
             structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
             question :@KernelLmx Names\arena_bytes_count\intern(arena "?" 1U)
             step :@KernelLmx Names\arena_bytes_count\intern(arena "\\" 1U)
+            at_sign :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
             if: row != 0
                 allowed :int 0
                 if: name = question
@@ -204,6 +205,9 @@ KernelLinesCheck:
                         if: count = 2U && infix != 0
                             allowed := 1
                         if: count = 1U && (prefix != 0 || suffix != 0)
+                            allowed := 1
+                        # a Frame headed `@:` (`@: context place`) is no operation: its fields are not operands of the sign
+                        if: name = at_sign && count >= 2U
                             allowed := 1
                 if: allowed = 0
                     return: 3

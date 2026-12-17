@@ -1689,7 +1689,10 @@ Walk:
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
+            # the first operand of a path is written with the Structures known, as the TYPE walk walked it (a pointer to a Structure is a TYPE of a word only there)
+            state\structures := Walk\state_slot_to_int\base(state operands)
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
+            state\structures := 0
             if: outcome != 0
                 return: outcome
             if: wrap != 0 && LowerOut\text_char_to_int\put(text ')') != 0

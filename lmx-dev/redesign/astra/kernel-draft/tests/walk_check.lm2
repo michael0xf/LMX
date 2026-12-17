@@ -26,10 +26,9 @@ WalkCheck:
             space :size_t (at + 3U)
             while: reference[space] != ' '
                 space := space + 1U
-            size_t:
-                next := space + 1U
-                source_bytes := BindingCheck\reference_cursor\number(reference @next)
-                expected_bytes := BindingCheck\reference_cursor\number(reference @next)
+            next :size_t (space + 1U)
+            source_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
+            expected_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
             reference[space] := 0
             if: WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts) != 0
                 return: 4
@@ -73,7 +72,8 @@ WalkCheck:
             if: expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0
                 stats[1] := stats[1] + 1U
                 return: 0
-            size_t: lines := 0U, at := 0U
+            lines :size_t 0U
+            at :size_t 0U
             while: at < expected_bytes
                 if: expected[at] = '\n'
                     lines := lines + 1U
@@ -155,7 +155,7 @@ WalkCheck:
             Platform\text\line("different:")
             Platform\text\line(name)
             last :size_t 0U
-            size_t: at := 0U
+            at :size_t 0U
             while: at + 4U <= source_bytes
                 if: Memory\left_right_count\compare(source + at "run:" 4U) = 0
                     last := at
@@ -176,7 +176,8 @@ WalkCheck:
         return: int
         # one more expression that holds the form: counted by its text; 1 where the table is full
         note:
-            size_t: row := 0U, size := Memory\text\measure(form)
+            row :size_t 0U
+            size :size_t Memory\text\measure(form)
             while: row < stats[15] && (Memory\text\measure((cast: (@char) forms[row])) != size || Memory\left_right_count\compare((cast: (@char) forms[row]) form size) != 0)
                 row := row + 1U
             if: row >= stats[15]

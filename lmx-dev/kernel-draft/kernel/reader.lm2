@@ -572,6 +572,17 @@ Reader:
             top :@ReadList state\open
             if: top\level < level && level != top\level + 1U
                 return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
+            # the comment that ends the fence line stands in the body of its level
+            text :@char state\text
+            size_t: from := first, lend := Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
+            while: from < lend && text[from] = '-'
+                from := from + 1U
+            while: from < lend && Text\value\is_horizontal_space(text[from]) != 0
+                from := from + 1U
+            content :size_t Scan\text_end_index_start_to_size_t\trimmed_end(text lend from)
+            if: from < content && Scan\text_end_index_start_to_int\comment_at(text content from) != 0
+                if: Reader\state_list_text_count_to_int\comment(state top text + (from + 1U) content - from - 1U) != 0
+                    return: 1
             return: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 level + 1U) = 0
     ---
     state_run_first_indent_stop_end_to_int:
@@ -605,8 +616,8 @@ Reader:
                 Reader\state_code_at_message\refuse(state 17 first "unindent does not match any outer indentation level")
                 return: -1
             return: (cast: (int) level)
-        # whether the line is a fence of dashes, a marker (grammar 16): 3 to 80 dashes and nothing after them (1); 0 where it is not one; -1 where dashes have more after
-        # them, a comment or a mark, or are too many, which is not written yet
+        # whether the line is a fence of dashes, a marker (grammar 16): 3 to 80 dashes, then spaces and perhaps a comment (1); 0 where it is not one; -1 where it is refused: more than
+        # 80 dashes (code 25), text after the dashes (code 26: only the fence, spaces and a comment may stand on the line), or a Mix mark after them (not written yet)
         fence:
             text :@char state\text
             size_t: i := first
@@ -614,9 +625,17 @@ Reader:
                 i := i + 1U
             if: i - first < 3U
                 return: 0
-            if: i != stop || i - first > 80U
+            if: i - first > 80U
+                Reader\state_code_at_message\refuse(state 25 first "dash delimiter fence length exceeds 80 characters")
                 return: -1
-            return: 1
+            while: i < stop && Text\value\is_horizontal_space(text[i]) != 0
+                i := i + 1U
+            if: i >= stop || Scan\text_end_index_start_to_int\comment_at(text stop i) != 0
+                return: 1
+            if: text[i] = '{'
+                return: -1
+            Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
+            return: -1
         # A line with fields: its level, the comment lines before it, the lists it closes and opens, its fields. A Frame it opened with fields on its line takes the later
         # lines in one anonymous Structure, which is told here, where the line ends. A marker line has no fields: it acts where it stands.
         item:

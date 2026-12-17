@@ -5,6 +5,9 @@ include: "<stddef.h>"
 # operands in brackets, the TYPE of each node after it between < and >). The records whose expected text is the one tree of one expression are compared; the others hold lists of groups, frames or
 # squares, or a refusal, which the walk does not write yet, and are counted as such. An expression that holds a form the walk does not write yet is counted by that form. Every record that differs is
 # written with its source, what the reference says, what the walk says and the rule of Typing that the walk applied last. The program is a measure: its exit is 0 while nothing differs.
+# A record of the own reference (walk-own-reference.txt, written from the rules) may say `nyw FORM` where the tree stands: the walk must not write the expression and must name that form first
+# (a name refused as ambiguous, an Array, a user Structure whose TYPE it does not know); and a last line `text TEXT` says the text that the walk writes for the expression, `refused` where it refuses
+# the operation, or `nyw FORM`. The expression that a record is about is the last of its method run, down through the blocks and the bodies it ends with.
 WalkCheck:
     return: int
     run:
@@ -49,11 +52,13 @@ WalkCheck:
             Platform\text_code\line("records" (cast: (int) stats[0]))
             Platform\text_code\line("refusals that the reference expects, not walked" (cast: (int) stats[1]))
             Platform\text_code\line("sources that the reader refuses" (cast: (int) stats[2]))
-            Platform\text_code\line("sources with no group probe or no method run of one statement" (cast: (int) stats[3]))
+            Platform\text_code\line("sources with no group probe or no method run" (cast: (int) stats[3]))
             Platform\text_code\line("expected texts that hold lists, not compared" (cast: (int) stats[4]))
             Platform\text_code\line("expressions that hold a form not written yet" (cast: (int) stats[5]))
             Platform\text_code\line("compared, equal" (cast: (int) stats[6]))
             Platform\text_code\line("compared, different" (cast: (int) stats[7]))
+            Platform\text_code\line("texts compared, equal" (cast: (int) stats[8]))
+            Platform\text_code\line("texts compared, different" (cast: (int) stats[9]))
             row :size_t 0U
             while: row < stats[15]
                 Platform\text\line("form not written yet:")
@@ -61,7 +66,7 @@ WalkCheck:
                 Platform\text_code\line("  expressions" (cast: (int) counts[row]))
                 row := row + 1U
             result :int 0
-            if: stats[7] != 0U
+            if: stats[7] != 0U || stats[9] != 0U
                 result := 5
             Memory\address\free(reference)
             Memory\address\free(stats)
@@ -86,13 +91,17 @@ WalkCheck:
             if: expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0
                 stats[1] := stats[1] + 1U
                 return: 0
-            lines :size_t 0U
-            at :size_t 0U
+            size_t: lines := 0U, tree_end := 0U, at := 0U
             while: at < expected_bytes
                 if: expected[at] = '\n'
                     lines := lines + 1U
+                    if: lines = 2U
+                        tree_end := at
                 at := at + 1U
-            if: lines != 2U || expected_bytes < 14U || Memory\left_right_count\compare(expected "list code\n  " 12U) != 0
+            if: (lines != 2U && lines != 3U) || expected_bytes < 14U || Memory\left_right_count\compare(expected "list code\n  " 12U) != 0
+                stats[4] := stats[4] + 1U
+                return: 0
+            if: lines = 3U && Memory\left_right_count\compare(expected + tree_end + 1U "text " 5U) != 0
                 stats[4] := stats[4] + 1U
                 return: 0
             own :@KernelArena Arena\chunk_size\create(4096U)
@@ -115,7 +124,7 @@ WalkCheck:
             method :@KernelLmx 0
             if: probe != 0
                 method := WalkCheck\arena_lmx_text_to_ref_lmx\named(own probe "run")
-            if: method = 0 || length(method) != 1U
+            if: method = 0 || length(method) = 0U
                 stats[3] := stats[3] + 1U
                 Parser\document\close(document)
                 Arena\arena\release(own)
@@ -124,36 +133,50 @@ WalkCheck:
             written :@char (cast: (@char) Memory\count_size\allocate(2048U 1U))
             if: state = 0 || written = 0
                 return: 1
-            state\list := method
-            state\index := 0U
             state\method := method
             state\group := probe
-            slots :@@ (cast: (@@) method\storage)
+            slot :@@ WalkCheck\state_method_to_ref_slot\leaf(state method)
             cell :@WalkType Walk\state_to_ref_type\cell(state)
-            outcome :int Walk\state_slot_out_to_int\type(state slots cell)
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             state\top := 0U
-            if: outcome != 0
-                stats[5] := stats[5] + 1U
-                if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form) != 0
-                    return: 1
-            else:
-                used :size_t WalkCheck\state_slot_written_used_to_size_t\tree(state slots written 0U)
-                written[used] := 0
-                shown :@char (expected + 12U)
-                shown_bytes :size_t (expected_bytes - 13U)
-                if: used = shown_bytes && Memory\left_right_count\compare(written shown shown_bytes) = 0
+            # the tree of the record: where the reference says the expression is not written (`nyw FORM`), the form that the walk names first is compared; else the tree is
+            shown :@char (expected + 12U)
+            shown_bytes :size_t (tree_end - 12U)
+            says_nyw :int (cast: (int) (shown_bytes >= 4U && Memory\left_right_count\compare(shown "nyw " 4U) = 0))
+            if: says_nyw != 0
+                if: outcome != 0 && state\form != 0 && Memory\text\measure(state\form) = shown_bytes - 4U && Memory\left_right_count\compare(state\form shown + 4U shown_bytes - 4U) = 0
                     stats[6] := stats[6] + 1U
                 else:
                     stats[7] := stats[7] + 1U
                     if: stats[7] <= 60U
                         WalkCheck\source_bytes_name_to_int\differ(source source_bytes name)
-                        Platform\text\line("  expected:")
-                        Platform\text\line(shown)
-                        Platform\text\line("  walk says:")
-                        Platform\text\line(written)
-                        Platform\text\line("  rule applied last:")
-                        if: state\rule != 0
-                            Platform\text\line(state\rule)
+                        Platform\text\line("  expected: not written, the form")
+                        Platform\text_code\line("  the walk gave an outcome" outcome)
+                        if: state\form != 0
+                            Platform\text\line(state\form)
+            else:
+                if: outcome != 0
+                    stats[5] := stats[5] + 1U
+                    if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form) != 0
+                        return: 1
+                else:
+                    used :size_t WalkCheck\state_slot_written_used_to_size_t\tree(state slot written 0U)
+                    written[used] := 0
+                    if: used = shown_bytes && Memory\left_right_count\compare(written shown shown_bytes) = 0
+                        stats[6] := stats[6] + 1U
+                        if: lines = 3U
+                            WalkCheck\state_slot_text_name_stats_to_int\compared(state slot expected + tree_end + 6U expected_bytes - tree_end - 7U name stats)
+                    else:
+                        stats[7] := stats[7] + 1U
+                        if: stats[7] <= 60U
+                            WalkCheck\source_bytes_name_to_int\differ(source source_bytes name)
+                            Platform\text\line("  expected:")
+                            WalkCheck\text_bytes_to_int\line(shown shown_bytes)
+                            Platform\text\line("  walk says:")
+                            Platform\text\line(written)
+                            Platform\text\line("  rule applied last:")
+                            if: state\rule != 0
+                                Platform\text\line(state\rule)
             Memory\address\free(written)
             Walk\state_to_int\release(state)
             Parser\document\close(document)
@@ -271,4 +294,82 @@ WalkCheck:
             used := used + 1U
             state\top := state\top - 1U
             return: used
+    ---
+    text_bytes_to_int:
+        text :@char
+        bytes :size_t
+        return: int
+        # the bytes of a text that is not ended by a zero, written as one line
+        line:
+            copy :@char (cast: (@char) Memory\count_size\allocate(bytes + 1U 1U))
+            if: copy = 0
+                return: 1
+            Memory\destination_source_count\copy(copy text bytes)
+            copy[bytes] := 0
+            Platform\text\line(copy)
+            Memory\address\free(copy)
+            return: 0
+    ---
+    state_method_to_ref_slot:
+        state :@WalkState
+        method :@KernelLmx
+        return: @@
+        # the expression that a record is about: the last cell of the method, and where that cell is a Frame that is no sign of the table (an if, a block that declares) or a group (a body), its last cell
+        # in turn, down to an operation, a word or a literal; the list it stands in and its place in it are put in state list and index
+        leaf:
+            arena :@KernelArena state\arena
+            list :@KernelLmx method
+            slot :@@ ((cast: (@@) method\storage) + (length(method) - 1U))
+            while: (Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U
+                list := (cast: (@KernelLmx) slot@)
+                slot := (cast: (@@) list\storage) + (length(list) - 1U)
+            state\list := list
+            state\index := Binding\arena_list_slot_to_size_t\index(arena list slot)
+            return: slot
+    ---
+    state_slot_text_name_stats_to_int:
+        state :@WalkState
+        slot :@@
+        expected :@char
+        bytes :size_t
+        name :@char
+        stats :@size_t
+        return: int
+        # the text that the walk writes for the expression, against the text of the record: the text itself, `refused` where the writer refuses the operation, or `nyw FORM` where a form of it is not
+        # written yet; counted, and where it differs written with what the record says; 0, or 1 where memory is short
+        compared:
+            text :@LowerText LowerOut\to_ref_text\new()
+            got :@char (cast: (@char) Memory\count_size\allocate(1024U 1U))
+            if: text = 0 || got = 0
+                return: 1
+            state\form := 0
+            state\top := 0U
+            outcome :int Walk\state_slot_text_to_int\written(state slot text)
+            used :size_t 0U
+            if: outcome = 0
+                used := text\used
+                if: used > 1000U
+                    used := 1000U
+                Memory\destination_source_count\copy(got text\bytes used)
+            if: outcome = 1 && state\form != 0
+                if: Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "refused" 7U) = 0
+                    used := ExpressionCheck\written_used_text\add(got used "refused")
+                else:
+                    used := ExpressionCheck\written_used_text\add(got used "nyw ")
+                    used := ExpressionCheck\written_used_text\add(got used state\form)
+            got[used] := 0
+            if: used = bytes && Memory\left_right_count\compare(got expected bytes) = 0
+                stats[8] := stats[8] + 1U
+            else:
+                stats[9] := stats[9] + 1U
+                if: stats[9] <= 60U
+                    Platform\text\line("text different:")
+                    Platform\text\line(name)
+                    Platform\text\line("  expected:")
+                    WalkCheck\text_bytes_to_int\line(expected bytes)
+                    Platform\text\line("  walk says:")
+                    Platform\text\line(got)
+            LowerOut\text_to_int\release(text)
+            Memory\address\free(got)
+            return: 0
 end: WalkCheck

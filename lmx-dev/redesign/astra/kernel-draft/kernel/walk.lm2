@@ -1492,6 +1492,20 @@ Walk:
                 if: state\container != 0
                     inner :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\container name)
                     if: state\named != 1
+                        # no Structure of that name in the one the path has reached: the step may be a record declared in it, a member that the path selects with the TYPE of its declaration
+                        if: state\named = 0
+                            state\hits := 0
+                            state\unknown := 0
+                            state\level := 2
+                            state\block := 0
+                            state\found := 0
+                            state\first := 0
+                            Walk\state_container_limit_to_int\scan(state state\container (cast: (size_t) -1))
+                            if: state\hits = 1 && state\unknown = 0 && state\first != 0
+                                state\pathtype := state\first
+                                state\steptype := state\first
+                                state\container := 0
+                                return: 0
                         return: Walk\state_form_to_int\note(state "path")
                     state\container := inner
                     return: 0

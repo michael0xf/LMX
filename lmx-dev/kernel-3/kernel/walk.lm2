@@ -85,12 +85,12 @@ Walk:
             bytes :@char (cast: (@char) name\storage)
             at :size_t 0U
             while: text[at] != 0
-                end :size_t at
-                while: text[end] != 0 && text[end] != ' '
-                    end := end + 1U
-                if: end - at = length(name) && Memory\left_right_count\compare(bytes text + at end - at) = 0
+                stop :size_t at
+                while: text[stop] != 0 && text[stop] != ' '
+                    stop := stop + 1U
+                if: stop - at = length(name) && Memory\left_right_count\compare(bytes text + at stop - at) = 0
                     return: 1
-                at := end
+                at := stop
                 if: text[at] = ' '
                     at := at + 1U
             return: 0

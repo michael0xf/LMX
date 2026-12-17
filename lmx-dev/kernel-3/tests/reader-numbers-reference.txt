@@ -53,9 +53,9 @@ structure fields=1
       atom "2"
       atom "3"
       atom "4"
-== number_floating_for_an_integer_place_keeps_every_digit 31 110 2
+== number_floating_for_an_integer_place_keeps_every_digit 31 108 2
 x :longlong 9007199254740993.0
 structure fields=1
   frame head="longlong" body=structure fields=2
     atom "x"
-    atom "9007199254740993LL"
+    atom "9007199254740993"

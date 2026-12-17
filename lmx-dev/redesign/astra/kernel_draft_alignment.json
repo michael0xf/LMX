@@ -744,7 +744,7 @@
       "target": "lmx-dev/kernel-draft/tests/onepass_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/onepass_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "57f35a0c7a4deb7e29e21bf2ada680b47fee27b6b964794aac16dbea95c2cd3c"
+      "sha256": "c33e3d921c4f8dbf02973a74357eff0791b867e8e09ef84ca4aaad0418032738"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/reader-own-reference.txt",
@@ -2063,7 +2063,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/onepass_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/onepass_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "57f35a0c7a4deb7e29e21bf2ada680b47fee27b6b964794aac16dbea95c2cd3c"
+      "sha256": "c33e3d921c4f8dbf02973a74357eff0791b867e8e09ef84ca4aaad0418032738"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-own-reference.txt",

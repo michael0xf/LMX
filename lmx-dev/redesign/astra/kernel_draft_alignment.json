@@ -857,7 +857,7 @@
       "target": "lmx-dev/kernel-draft/tests/graph_tables.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/graph_tables.lm2",
       "previousActiveSha256": "cda2aa5ed12a2d7657b062a3c8224d2e711fbca7a7a5cde4fa5dfe2bff0c6442",
-      "sha256": "7ca6f21178962dff1babe4ecf9cd1f2fcd5f0fd31ff234a7569bbf275c136576"
+      "sha256": "1c6e8cdba3a394c699e6863f39f3468aaf86c407416ecda7b0a55322e08b5d92"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/header-p0-expected.txt",
@@ -2224,7 +2224,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/graph_tables.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/graph_tables.lm2",
       "previousActiveSha256": "aa3862aed00dc1bf113c3a4a28a79814186383e75d3ef34c2249b9f7645b6742",
-      "sha256": "7ca6f21178962dff1babe4ecf9cd1f2fcd5f0fd31ff234a7569bbf275c136576"
+      "sha256": "1c6e8cdba3a394c699e6863f39f3468aaf86c407416ecda7b0a55322e08b5d92"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/header-p0-expected.txt",

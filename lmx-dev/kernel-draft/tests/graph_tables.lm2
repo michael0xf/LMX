@@ -30,12 +30,14 @@ GraphTablesCheck:
             return: 4
         if: Names\arena_slot_bytes_count\bind(arena @slots[0] "zero" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @slots[1] "one" 3U) != 0
             return: 5
-        original_name :@KernelLmx Names\arena_slot\lookup(arena @slots[1])
+        # KI 843: a Structure field's name follows the value its slot holds. The copy below makes slot 1 hold
+        # the value of slot 0, so slot 1 must be named as slot 0 is.
+        zero_name :@KernelLmx Names\arena_slot\lookup(arena @slots[0])
         if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena data 0U data 1U 3U) != 0
             return: 6
         if: slots[0] != first || slots[1] != first || slots[2] != second || slots[3] != scalar
             return: 7
-        if: parent(first) != data || parent(second) != data || Names\arena_slot\lookup(arena @slots[1]) != original_name
+        if: parent(first) != data || parent(second) != data || Names\arena_slot\lookup(arena @slots[1]) != zero_name
             return: 8
         if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena data 3U data 0U 2U) = 0 || Graph\arena_owner_index_value\put(arena data 4U scalar) = 0
             return: 9

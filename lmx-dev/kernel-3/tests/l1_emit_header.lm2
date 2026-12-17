@@ -19,6 +19,7 @@ include: "<stddef.h>"
 # node, both written into the caller's records; the cycle and the field have their rule texts checked as well.
 # Each failed check returns its own code.
 L1EmitHeaderCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

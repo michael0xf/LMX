@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationServiceCheck:
+    import: @layout
     arena_roots_keep_value_to_int:
         arena :@KernelArena
         @KernelLmx: roots keep value

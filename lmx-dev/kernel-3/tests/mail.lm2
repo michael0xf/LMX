@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 MailCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(8192U)

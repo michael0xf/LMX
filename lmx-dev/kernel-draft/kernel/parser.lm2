@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # Nothing stands beside the graph. The parser reads a data grammar and knows no TYPE: sys\fromLmx runs Builder over its
 # graph, value or tree.
 Parser:
+    import: @layout
     arena_source_count:
         arena :@KernelArena
         const: source :@char

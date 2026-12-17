@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # the context; a refused source gives 0 and its reply the place of the refusal; many requests are answered in turn. The
 # close takes the parser with the tree.
 ParserServiceCheck:
+    import: @layout
     Host :: @(ParserServiceCheck\lexical)
     bindings:
         asking :@Host @(ParserServiceCheck\lexical\asking)

@@ -1,6 +1,7 @@
 # Constructors for the repaired graph contract. The reader/grouper supplies
 # already selected operands; it never flattens an LMX stream into one expression.
 SyntaxGraph:
+    import: @layout
     arena_parent_name_left_right_count:
         arena :@KernelArena
         @KernelLmx: parent name

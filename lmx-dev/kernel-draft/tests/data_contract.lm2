@@ -9,6 +9,7 @@ include: "<stddef.h>"
 # The result of a DATA, the TYPE its field return writes, is told the same by the contract (BindingData result_kind, result_owner, result_levels): a system TYPE, a record, a model, a signature, and
 # a Structure that only the target of a call holds. A named signature tells its alias too, the declaration its head names: two aliases of one template are two identities.
 DataContractCheck:
+    import: @layout
     return: int
     run:
         # places of every shape: a bare NAME, a record, a one-cell declaration, the NAMEs of a group with values; the result is written

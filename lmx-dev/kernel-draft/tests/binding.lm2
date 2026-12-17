@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # order it was bound: the noun it was bound as, its text, and `-> kind place path`, the path being the numbers of the fields from the
 # root of the source to the slot the word denotes; or the line of a refusal, `refused RULE path`, the path that of its slot.
 BindingCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

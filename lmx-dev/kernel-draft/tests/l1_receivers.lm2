@@ -3,6 +3,7 @@
 # assertions of their foreign scalars; the wrong registries are refused with their rules and their nodes. Each failed check returns
 # its own code.
 L1ReceiversCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

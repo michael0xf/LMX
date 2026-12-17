@@ -5,6 +5,7 @@ include: "<string.h>"
 # and name rows without interning again, so a name is identified by its spelling address (switch).
 # Each check opens its own parent arena, so a failure in one check does not hide the others.
 NameIdentityCheck:
+    import: @layout
     return: int
     arena_plain:
         canonical :@KernelArena

@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # Runtime controls for an isolated dynamic attempt. These do not claim the public Expression/sys path.
 ActualAttemptCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Message\chunk_size\open(4096U)

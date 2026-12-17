@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # Standalone process entry with fresh Counts TLS. A checked call must not leave
 # a caller's stack address in DATA; the original five-input find stays usable.
 BindingFindCompatCheck:
+    import: @layout
     return: int
     run:
         if: Thread\ref_lmx\current() != 0

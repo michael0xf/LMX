@@ -4,6 +4,7 @@ include: "<stddef.h>"
 # their names, the test of a disabled cell, the active fields, the pointer depth and the head of two typed declarations
 # give what the former L1 writer read through P0. Each failed check returns its own code.
 L1GraphCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

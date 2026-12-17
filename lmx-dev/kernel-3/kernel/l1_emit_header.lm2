@@ -8,6 +8,7 @@
 # it refuses are written into the caller's records (refused_rule and refused_node, as L1EmitDecl does), and the result is 0.
 # The unit prints nothing.
 L1EmitHeader:
+    import: @layout
     arena :@KernelArena
     unit :@KernelLmx
     source :@char

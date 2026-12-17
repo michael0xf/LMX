@@ -9,6 +9,7 @@ include: "<string.h>"
 # the rows from the newest would not (arena_stride_to_int verify checks it).
 # Native L2 bodies never call Names as implicit variable-access machinery.
 Names:
+    import: @layout
     arena_address:
         arena :@KernelArena
         address :@

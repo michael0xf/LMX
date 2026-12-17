@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationMap:
+    import: @layout
     arena_to_int:
         arena :@KernelArena
         return: int

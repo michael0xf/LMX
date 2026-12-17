@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # P2's internal L1 control statements, checked both as a statement block and
 # as complete C units. This does not assert P5 exception or cleanup semantics.
 L1ControlFlowCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

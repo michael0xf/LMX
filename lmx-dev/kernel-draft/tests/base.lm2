@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 DraftChecks:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(512U)

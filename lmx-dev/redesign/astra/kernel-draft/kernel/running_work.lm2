@@ -1,4 +1,5 @@
 RunningWork:
+    import: @layout
     Call :: @(RunningWork\arguments)
     Bridge :: @(RunningWork\payload)
     arguments:

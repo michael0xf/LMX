@@ -8,6 +8,7 @@ include: "<stddef.h>"
 # given back where the call made the frame. A value that is read before a later call of the statement is kept in a variable before the call,
 # so that the call cannot change it first (the order of evaluation is the written one, every operand once).
 LowerCall:
+    import: @layout
     # The zero state of a concrete F cell is absent, never a ready value.
     # A null fcell pointer means that the formal place itself is ready.
     fcell_state:

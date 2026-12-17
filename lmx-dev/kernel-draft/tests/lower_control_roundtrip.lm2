@@ -5,6 +5,7 @@ include: "<string.h>"
 # bytes, the opt-in L1 Binding walk resolves ordinary CODE, and P2 emits C.
 # No cleanup/finally or public L2 goto semantics are asserted here.
 LowerControlRoundtripCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

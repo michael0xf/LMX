@@ -6,6 +6,7 @@
 # the number of leading @ signs, and the type is the rest. The graph keeps no spacing and no spelling of a string, so the
 # former tests of adjacent spans and of raw or block strings have no counterpart here: a string is its value.
 L1Graph:
+    import: @layout
     read:
         text :@KernelLmx
         return: @KernelLmx

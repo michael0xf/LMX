@@ -12,6 +12,7 @@ include: "<stddef.h>"
 # the operation, or `nyw FORM`. The expression that a record is about is the last of its method run, down through the blocks and the bodies it ends with. A record of the own reference that expects a
 # tree and whose expression the walk cannot write is a difference; only the typing reference counts such an expression as not written yet.
 WalkCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

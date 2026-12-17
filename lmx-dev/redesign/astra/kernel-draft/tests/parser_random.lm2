@@ -12,6 +12,7 @@ include: "<stddef.h>"
 # One family per source: source i has the family 1 + i mod 13 (the families numbered in the comments below) and the base
 # constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

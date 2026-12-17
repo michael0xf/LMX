@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # same values, Structure by Structure. printer-sources.txt holds sources of the square forms, each after ==, continued
 # on its =+ lines.
 PrinterCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

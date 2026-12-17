@@ -1,4 +1,5 @@
 Manager:
+    import: @layout
     Init :: @(Manager\item_to_int)
     Pair :: @(Manager\item_schedule)
     Take :: @(Manager\item_to_ref_lmx)

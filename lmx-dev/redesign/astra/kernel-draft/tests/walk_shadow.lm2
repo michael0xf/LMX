@@ -9,6 +9,7 @@ include: "<stddef.h>"
 # The old Lowerer writes T|module|group|method|TYPE|text for each expression it writes, where the environment names LMX_LOWER_TRACE (lower.lm2 job_start_before_to_int traced); a script of the
 # analysis matches the two by module, group, method and text. The program is a measure: its exit is 0.
 WalkShadow:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

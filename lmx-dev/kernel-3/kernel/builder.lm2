@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # that TYPE admits becomes the record of its value under the declared name, and other structures keep their original
 # slots. A link to the parent suffices for an unambiguous reverse lookup. The parser itself knows no TYPE.
 Builder:
+    import: @layout
     arena_root:
         arena :@KernelArena
         root :@KernelLmx

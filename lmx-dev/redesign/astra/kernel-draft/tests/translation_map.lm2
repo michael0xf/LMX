@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationMapCheck:
+    import: @layout
     return: int
     run:
         source :@KernelArena Message\chunk_size\open(4096U)

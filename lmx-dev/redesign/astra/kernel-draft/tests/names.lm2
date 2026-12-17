@@ -1,6 +1,7 @@
 # New semantic assertions. Their source is current; runtime execution is
 # PENDING_KERNEL3 until the new graph frontend and native ABI are integrated.
 NamesCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(128U)

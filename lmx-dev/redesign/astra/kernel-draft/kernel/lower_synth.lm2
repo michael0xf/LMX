@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # actual into a variable of its own, of the TYPE of the place it fills; the places in the order of their declaration; the call with the context
 # and the frame; and the cell given back where the call made the frame. It is written at the indent of the line where the form stands.
 LowerSynth:
+    import: @layout
     # the Structure that a path names, the words of the path separated by backslashes: the first word names a Structure at the root of a module (the roots hold
     # the document of each module), each next word a field of the one before; 0 where there is none
     arena_roots_text_to_ref_lmx:

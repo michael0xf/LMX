@@ -11,6 +11,7 @@
 # returns 0. The innermost part names the rule and the node; an outer part adds a node only while none is recorded. A language
 # Array has no C header form (L1_spec section 20).
 L1EmitDecl:
+    import: @layout
     arena :@KernelArena
     body :@KernelLmx
     # the name of the method signature_text spells; its DATA is body (named actuals of the caller, as for block_text)

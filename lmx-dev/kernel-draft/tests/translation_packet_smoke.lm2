@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # Small control for a bounded packet. The full source-map cases have a separate test.
 TranslationPacketSmokeCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Message\chunk_size\open(4096U)

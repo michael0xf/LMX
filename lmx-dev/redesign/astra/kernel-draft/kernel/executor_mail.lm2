@@ -3,6 +3,7 @@ include: "<stdlib.h>"
 include: "<string.h>"
 
 ExecutorMail:
+    import: @layout
     arena_parent_bytes_count:
         arena :@KernelArena
         parent :@KernelLmx

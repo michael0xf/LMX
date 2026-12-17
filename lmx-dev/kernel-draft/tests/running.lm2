@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 RunningCheck:
+    import: @layout
     isolation :int 5
     argument:
         argument :@

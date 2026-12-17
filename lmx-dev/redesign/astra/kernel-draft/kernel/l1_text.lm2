@@ -4,6 +4,7 @@
 # TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a text with its count, and a string is its value, written as a C99
 # string. A diagnostic is a path and a message; its line and column come from the bytes.
 L1Text:
+    import: @layout
     words:
         equals:
             bytes :@char

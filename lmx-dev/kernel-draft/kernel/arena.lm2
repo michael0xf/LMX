@@ -2,6 +2,7 @@ include: "<stdlib.h>"
 include: "<stdint.h>"
 
 Arena:
+    import: @layout
     chunk_size:
         chunk_size :size_t
         return: @KernelArena

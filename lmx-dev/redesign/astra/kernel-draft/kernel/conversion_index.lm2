@@ -2,6 +2,7 @@ include: "<stdint.h>"
 
 # Prepared primitive-conversion index. Never a name or slot-name table.
 ConversionIndex:
+    import: @layout
     # a new row of a key record and its value, newest of its rows, into its bucket
     arena_head_index_key_value:
         arena :@KernelArena

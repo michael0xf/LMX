@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationResult:
+    import: @layout
     arena_job_container_index_occurrence_to_ref_lmx:
         arena :@KernelArena
         job :@TranslationJob

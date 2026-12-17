@@ -1,6 +1,7 @@
 include: "<string.h>"
 
 Arrays:
+    import: @layout
     arena_description_product_unknown:
         arena :@KernelArena
         description :@KernelLmx

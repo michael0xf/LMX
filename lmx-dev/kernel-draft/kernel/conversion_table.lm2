@@ -10,6 +10,7 @@
 # record of its from and to descriptors, its receiver, whether the pair is forbidden and the older record of the same from; the
 # general index keeps one row per from, by the address of the from, and that row holds the newest record of the from.
 ConversionTable:
+    import: @layout
     add:
         arena :@KernelArena
         @char: from to

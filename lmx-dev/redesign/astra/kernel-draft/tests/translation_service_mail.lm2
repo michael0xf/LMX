@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationServiceMailCheck:
+    import: @layout
     arena_service_asker_number:
         arena :@KernelArena
         @KernelLmx: service asker

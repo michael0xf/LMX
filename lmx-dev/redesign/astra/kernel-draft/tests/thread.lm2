@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 ThreadCheck:
+    import: @layout
     Host :: @(ThreadCheck\lexical)
     Body :: @(ThreadCheck\arena_lexical_result)
     bindings:

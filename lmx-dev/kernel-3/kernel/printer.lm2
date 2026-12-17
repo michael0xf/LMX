@@ -7,6 +7,7 @@ include: "<string.h>"
 # in their brackets, a square as it is: what it means is read at compilation, not here. What is still to write waits as jobs on a stack, so that no depth of the graph
 # takes depth of the C stack.
 Printer:
+    import: @layout
     job:
         lines :int 0
         inline :int 1

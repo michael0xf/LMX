@@ -29,6 +29,7 @@ include: "<stddef.h>"
 # 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
 # whose condition is a known number is its selected arm, as it is, with its own value and TYPE (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
 Fold:
+    import: @layout
     list_to_int:
         list :@OperationList
         return: int

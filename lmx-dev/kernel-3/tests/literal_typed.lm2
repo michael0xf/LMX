@@ -2,6 +2,7 @@
 # Only Literal is asked here: no parser, builder or printer. The source is current; its execution waits for the native
 # kernel-3 run of the gate that takes this step.
 LiteralTypedCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(1024U)

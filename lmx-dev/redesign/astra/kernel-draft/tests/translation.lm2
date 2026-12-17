@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # Two entry addresses in the same clean graph. Only one reaches the duplicate declarations.
 TranslationCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

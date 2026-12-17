@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # A bounded owner-local materialization. It does not implement the lazy provider or accept foreign mutable arenas.
 TranslationPacket:
+    import: @layout
     packet:
         packet :@TranslationPacketState
         return: int

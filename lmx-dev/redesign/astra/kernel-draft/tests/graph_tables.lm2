@@ -1,4 +1,5 @@
 GraphTablesCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Arena\chunk_size\create(128U)

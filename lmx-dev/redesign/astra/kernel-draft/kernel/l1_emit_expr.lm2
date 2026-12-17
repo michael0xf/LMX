@@ -12,6 +12,7 @@ include: "<stdint.h>"
 # The walk is iterative: a stack of the streams open, one job each, as in the printer, so no depth of the graph takes depth
 # of the C stack.
 L1EmitExpr:
+    import: @layout
     arena :@KernelArena
     body :@KernelLmx
     refused_rule :@@char 0

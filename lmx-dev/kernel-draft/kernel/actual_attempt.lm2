@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # supplies an owner-validated handle; the reader must revalidate that handle before any live access. No global slot ID
 # or mutation detector is implied. This is not wired to Expression, sys, or the public language call path.
 ActualAttempt:
+    import: @layout
     status:
         ok :int 0
         invalid :int 1

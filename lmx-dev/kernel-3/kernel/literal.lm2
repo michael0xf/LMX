@@ -10,6 +10,7 @@ include: "<stdint.h>"
 # its spelling, which compilation refuses where it is used. Every TYPE taken here stands in the canonical context from
 # its start.
 Literal:
+    import: @layout
     text_count:
         const: text :@char
         count :size_t

@@ -1,4 +1,5 @@
 Tables:
+    import: @layout
     arena_key_body:
         arena :@KernelArena
         key :@

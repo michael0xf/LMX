@@ -4,6 +4,7 @@
 # for the TYPE of its place (queue item 1, step 1), so that `x :ldouble 0.1` holds the ldouble nearest 0.1 and no double stands between the digits and
 # the place. What the TYPE does not admit stays a tree, its literals typed as the walk would have typed them.
 BuilderPairCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

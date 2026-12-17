@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # it), and the groups the lowering writes at no node of the source for each method that @M names: its bridge, and the function that puts its row into the table
 # of an arena.
 LowerRef:
+    import: @layout
     # the DATA group that the signature named by the TYPE of the variable declared at slot describes, where that TYPE is a pointer to a named signature (the
     # variable holds a reference): the template its alias names; 0 where the TYPE is none such. What the TYPE is, a word of the Frame or a path of words before
     # it, is told by Binding (shape), the one binding

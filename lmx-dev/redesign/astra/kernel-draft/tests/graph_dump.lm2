@@ -7,6 +7,7 @@ include: "<stdio.h>"
 # STEP2-PLAN 5), or shown as comment "T" where print_comments asks, and a number that stays as written with a mark after it where print_marked asks. The answer is a new string,
 # freed by the caller.
 GraphDump:
+    import: @layout
     arena_structure:
         arena :@KernelArena
         structure :@KernelLmx

@@ -1,4 +1,5 @@
 ThreadMail:
+    import: @layout
     Accept :: @(ThreadMail\arena_item_target_donor_queue)
     Take :: @(ThreadMail\item_queue_to_ref_lmx)
     Count :: @(ThreadMail\item_queue_to_size_t)

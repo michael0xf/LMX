@@ -2,6 +2,7 @@
 # The unit must reject two definitions while allowing their prototypes.
 # The group LmEntry_<cname> that the lowerer writes for a target stands against a door-declared C name of the same spelling too: L1 refuses it (the case entry).
 DefinitionCollisionCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

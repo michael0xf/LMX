@@ -1,4 +1,5 @@
 ThreadLeaveCheck:
+    import: @layout
     return: int
     run:
         # the check makes its own R0 current first; a Thread entered and left gives R0 back. The check goes on whatever the current

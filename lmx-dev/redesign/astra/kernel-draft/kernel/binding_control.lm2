@@ -4,6 +4,7 @@ include: "<stddef.h>"
 # not bind a result, visit CODE, add work, or mutate the supplied walk. The
 # scratch walk owns its arrays and copies live frames only at the Binding seam.
 BindingControl:
+    import: @layout
     walk_code_list_slot_name_live_to_int:
         original :@BindingWalk
         @KernelLmx: code list

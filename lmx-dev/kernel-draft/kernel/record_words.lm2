@@ -4,6 +4,7 @@
 # module is the only place where the spellings of these words are compared: the binder registers the spellings through
 # RecordWords\spellings, and the expression walk, the typing and the lowerer ask RecordWords\RecordWord\code for the code of a word.
 RecordWords:
+    import: @layout
     absent :int 0
     parent_word :int 1
     length_word :int 2

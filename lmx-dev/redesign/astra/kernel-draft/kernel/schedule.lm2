@@ -1,4 +1,5 @@
 Schedule:
+    import: @layout
     state:
         idle :int 0
         waiting :int 1

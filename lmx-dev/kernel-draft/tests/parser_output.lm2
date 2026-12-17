@@ -6,6 +6,7 @@ include: "<stdint.h>"
 # P0's tree and compared with parser-output-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py);
 # then the records, the names and the refusals are checked on the graph itself.
 ParserOutputCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

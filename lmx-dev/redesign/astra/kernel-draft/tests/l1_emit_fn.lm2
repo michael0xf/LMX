@@ -7,6 +7,7 @@ include: "<stddef.h>"
 # not exported takes the path name with the static prefix. The checks call the flat entries of the module, which take their
 # inputs as named actuals. Each failed check returns its own code.
 L1EmitFnCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

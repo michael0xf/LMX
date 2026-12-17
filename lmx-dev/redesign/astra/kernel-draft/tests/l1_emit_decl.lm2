@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # its L1 text and compared byte for byte with the C lines of lm1/build/l1src/p0.lm1.h, the reference output of the same
 # declarations in l1src/p0.h.lm1. Each failed check returns its own code.
 L1EmitDeclCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

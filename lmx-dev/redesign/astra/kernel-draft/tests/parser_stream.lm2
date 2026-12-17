@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # split at every place; each reading prints as the former P0 printed the tree, or as its refusal. Then the places where
 # a reading waits, and files.
 ParserStreamCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

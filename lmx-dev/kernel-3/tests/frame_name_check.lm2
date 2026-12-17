@@ -1,6 +1,7 @@
 # The naming step of D1. Build one physical owner with two methods and check
 # owner-derived Frame/FrameMeta and method-derived Storage names independently.
 FrameNameCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

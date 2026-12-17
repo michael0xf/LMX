@@ -15,6 +15,7 @@ include: "<stddef.h>"
 # list_node_to_int, and nowhere else. The refusals are the rules of Expression: 1 a question mark that no colon closes (E1), 2 a question mark without a condition
 # (E2), 3 an empty first arm (E3), 4 an empty second arm (E4), 5 a colon that closes none (E5), 7 a sign with no operand where it stands (E7); -1 where memory is short.
 Operations:
+    import: @layout
     arena_signs_count_to_ref_list:
         arena :@KernelArena
         signs :@ExpressionSign

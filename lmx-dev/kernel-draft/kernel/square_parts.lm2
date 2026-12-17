@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # These operations do not decide whether the containing occurrence is a TYPE,
 # a path step, an expression, or another use of the square.
 SquareParts:
+    import: @layout
     status:
         absent :int 0
         present :int 1

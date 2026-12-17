@@ -131,6 +131,50 @@ Executor:
                 return: 0
             return: item
         ---
+    root_end:
+        thread :@KernelLmx
+        return: int
+        # the facts of R0's end live in the stub's entry of R0 once R0 is given back (retire copied them before the give-back, and nothing
+        # reads R0 after it); while R0 is live, its own cells are read
+        done:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) ((facts\ended)@ != 0 || (facts\body)@ != 0 || (facts\overdue)@ != 0))
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: (root\state)@ = Thread\state\done || (root\body_status)@ != 0
+                return: 1
+            return: (cast: (int) (Schedule\item_to_int\read(Thread\item_to_ref_lmx\schedule(thread)) = Schedule\state\overdue))
+        running:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                return: 0
+            return: Thread\item_to_int\running(thread)
+        success:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) (facts\success)@)
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            return: Memory\flag\load(root\success)
+        body:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) (facts\body)@)
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            return: (root\body_status)@
+    thread_to_ref_lmx:
+        thread :@KernelLmx
+        return: @KernelLmx
+        entry:
+            parent :@KernelLmx Thread\item_to_ref_lmx\parent(thread)
+            if: parent = 0
+                return: 0
+            registry :@KernelLmx Thread\item_to_ref_lmx\service(parent)
+            if: registry = 0 || Service\service_target\state(registry thread) != Service\member\retired
+                return: 0
+            return: Service\service_address_to_ref_lmx\row(registry thread)
     item_entry_ticks_now:
         item :@KernelLmx
         entry :@Calls\Host
@@ -146,11 +190,9 @@ Executor:
                 return: status\invalid
             # the stub has an empty graph and no parent, so its step answers the mark of R0 and steps R0 through its manager
             outcome :int Thread\item_ticks_now\step((cast: (@KernelLmx) (fields\parent)@) ticks now)
-            # R0 had ended before this step, failed its turn or waited out its limit: the run is done and the exit closes it
-            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-            if: (root\state)@ = Thread\state\done || (root\body_status)@ != 0
-                return: status\done
-            if: Schedule\item_to_int\read(Thread\item_to_ref_lmx\schedule(thread)) = Schedule\state\overdue
+            # R0 had ended before this step, failed its turn or waited out its limit: the run is done and the exit closes it; R0's end is read from
+            # its entry once R0 is given back, and from R0 only while it is live
+            if: Executor\root_end\done(thread) != 0
                 return: status\done
             if: outcome != Thread\status\ok
                 return: status\invalid
@@ -175,11 +217,10 @@ Executor:
             if: fields = 0 || (fields\state)@ != state\opened
                 return: status\invalid
             thread :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
-            thread_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
             # the executor's own loop is R0's work: R0 is current while the loop runs, and the previous Thread is restored after it
             previous :@KernelLmx Thread\ref_lmx\current()
             Thread\item\make_current(thread)
-            while: Thread\item_to_int\running(thread) != 0 && Memory\flag\load(thread_fields\success) = 0
+            while: Executor\root_end\running(thread) != 0 && Executor\root_end\success(thread) = 0
                 outcome :int item_entry_ticks_now\step(item entry 1U Clock\ulong\now())
                 if: outcome = status\done
                     break
@@ -190,7 +231,7 @@ Executor:
                 Platform\ms\milliseconds(1U)
             Thread\item\make_current(previous)
             # a refused turn of R0 refuses the run
-            if: (thread_fields\body_status)@ != 0
+            if: Executor\root_end\body(thread) != 0
                 return: status\invalid
             return: status\ok
         ---
@@ -218,8 +259,8 @@ Executor:
         keep :int 2
         levels :int 4
         mail_parent :int 8
-        mail_thread :int 16
-        removed :int 32
+        retired :int 16
+        settled :int 32
     item_to_int:
         item :@KernelLmx
         return: int
@@ -282,20 +323,19 @@ Executor:
                     if: level_outcome != 0
                         return: 1
                     (fields\progress)@ := (fields\progress)@ + bit\levels
-                # the mailbox closes: the preflight checked them; each one that runs reports its status
+                # the mailbox of the stub closes: the preflight checked it
                 if: ((fields\progress)@ & bit\mail_parent) = 0
                     if: (parent_fields\mail)@ != 0 && ThreadMail\arena_item\shut(parent_arena parent) != Post\status\ok
                         return: 1
                     (fields\progress)@ := (fields\progress)@ + bit\mail_parent
-                if: ((fields\progress)@ & bit\mail_thread) = 0
-                    if: (thread_fields\mail)@ != 0 && ThreadMail\arena_item\shut(arena thread) != Post\status\ok
-                        return: 1
-                    (fields\progress)@ := (fields\progress)@ + bit\mail_thread
-                # leaving the stub also takes R0 out of the stub's registry; the refusal of remove is reported
-                if: ((fields\progress)@ & bit\removed) = 0
-                    if: Thread\parent_child\remove(parent thread) != Thread\status\ok
-                        return: 1
-                    (fields\progress)@ := (fields\progress)@ + bit\removed
+                # R0 is given back: its entry takes the facts of R0's end and is retired, then R0 is given back; nothing after this touches R0 except the
+                # the settle of R0 is the close's last act, after R0 is ready and the watchdog is disarmed (see close)
+                if: ((fields\progress)@ & bit\retired) = 0
+                    # an entry retired by an earlier step (its driver gave R0 back) is not read again
+                    if: Executor\thread_to_ref_lmx\entry(thread) = 0
+                        if: Thread\item_to_int\retire(thread) != Thread\status\ok || Thread\item_to_int\relinquish(thread) != Thread\status\ok
+                            return: 1
+                    (fields\progress)@ := (fields\progress)@ + bit\retired
                 return: 0
             ---
         close:
@@ -310,6 +350,7 @@ Executor:
                 arena := (cast: (@KernelArena) (fields\arena)@)
                 parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
                 canonical := (cast: (@KernelArena) (fields\canonical)@)
+            @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
             if: stage = state\opened
                 if: Executor\fields\releasable(fields) = 0
                     return: 1
@@ -335,33 +376,49 @@ Executor:
                     (fields\state)@ := state\refused_armed
                     return: outcome
                 (fields\state)@ := state\awaiting_watchdog
-            # the watchdog is disarmed only once the stages have completed
+            # R0's readiness comes first, while the watchdog is still armed: readiness is monotonic, and reading it touches no arena. While R0
+            # is not ready (its lane has not ended, or its OS thread has not finished) the close answers 1 and the watchdog keeps its absolute
+            # deadline over a lane that never ends; the caller's retry repeats the check. CORE §7: nothing waits here.
             if: (fields\state)@ = state\awaiting_watchdog
-                # a refused join keeps the same watchdog, deadline and arenas for the retry; no stage runs again
+                if: Settle\item\ready(thread) = 0 || Thread\item_to_int\lane_ended(thread) = 0
+                    return: 1
+                thread_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                thread_schedule :@KernelLmx (cast: (@KernelLmx) (thread_fields\slot)@)
+                lane_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(thread_schedule)
+                if: lane_slot != 0 && (lane_slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (lane_slot\lane)@)) = 0
+                    return: 1
+                # R0 is ready: the watchdog is disarmed; a deferred disarm returns 1 and the caller's retry repeats it
                 if: ProcessDeadline\item\disarm((cast: (@KernelLmx) (fields\watchdog)@)) != 0
                     return: 1
                 (fields\watchdog)@ := 0
                 (fields\state)@ := state\awaiting_release
                 ---
-            # A caller can retain an arena value between close attempts, even after the watchdog has joined.
-            if: Executor\fields\releasable(fields) = 0
-                return: 1
-            token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
-            if: token != 0
-                # the root token is kept until its release succeeds; a refused release leaves the state for the retry
-                if: ExecutionRoots\arena_token\release(arena token) != 0
+            # the settle of R0 is the close's last act with R0: with R0 ready it succeeds; a refusal changes nothing and the caller's retry
+            # repeats it. A successful settle releases R0's arena (or hands it over): after it nothing of R0 or of the record is read
+            if: (fields\state)@ = state\awaiting_release
+                if: Executor\fields\releasable(fields) = 0
                     return: 1
-            (fields\root_token)@ := 0
-            (fields\state)@ := state\closed
-            @KernelRootFields:
-                roots := (cast: (@KernelRootFields) arena\root\storage)
-                parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
-                context_roots := (cast: (@KernelRootFields) canonical\root\storage)
-            (roots\opened)@ := 0,
-            (parent_roots\opened)@ := 0,
-            (context_roots\opened)@ := 0
-            Arena\arena\release(arena)
-            Arena\arena\release(parent_arena)
-            Arena\arena\release(canonical)
-            return: 0
+                token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+                if: token != 0 && ExecutionRoots\arena_token\release(arena token) != 0
+                    return: 1
+                (fields\root_token)@ := 0
+                @KernelRootFields:
+                    settled_roots := (cast: (@KernelRootFields) arena\root\storage)
+                (settled_roots\opened)@ := 0
+                if: Settle\item\ready(thread) = 0
+                    return: 1
+                settle_outcome :int Settle\parent_parent_arena_child_now\one(parent parent_arena thread Clock\ulong\now())
+                if: settle_outcome = Settle\status\overdue
+                    return: settle_outcome
+                if: settle_outcome != 0
+                    return: 1
+                @KernelRootFields:
+                    parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
+                    context_roots := (cast: (@KernelRootFields) canonical\root\storage)
+                (parent_roots\opened)@ := 0,
+                (context_roots\opened)@ := 0
+                Arena\arena\release(parent_arena)
+                Arena\arena\release(canonical)
+                return: 0
+            return: 1
         ---

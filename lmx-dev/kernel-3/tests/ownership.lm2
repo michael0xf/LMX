@@ -677,7 +677,7 @@ OwnershipCheck:
             registry :@KernelLmx Thread\item_to_ref_lmx\service(owner)
             if: Orphan\ledger_to_size_t\count(ledger) != 1U || Orphan\ledger_to_size_t\reclaimed(ledger) != 0U || Service\service_address_to_ref_lmx\find(registry child) != child || Service\service_to_size_t\count(Thread\item_to_ref_lmx\service(previous)) != 0U
                 return: 705
-            if: Thread\item_now_deadline\request(child 101U 0U) != 0 || Thread\item_to_int\leave(child) != 0
+            if: Thread\item_now_deadline\request(child 101U 0U) != 0 || Thread\item_to_int\leave(child) != 0 || Thread\item_to_int\relinquish(child) != 0
                 return: 706
             child_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
             if: Settle\item\ready(child) = 0 || Memory\flag\load(child_fields\success) != 0

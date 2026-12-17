@@ -181,7 +181,16 @@ ExecutorMailCheck:
             return: 27
         Memory\address\free(verdict_text)
         Platform\stream\close(verdict)
-        if: Collection\arena_thread\collect(parent_arena parent) != 0 || Executor\item_to_int\close(launch) != 0
+        if: Collection\arena_thread\collect(parent_arena parent) != 0
+            return: 22
+        # the watchdog's disarm is deferred (1) while its OS thread has not finished: the close is repeated, with no stage, until it ends (bounded)
+        close_result :int Executor\item_to_int\close(launch)
+        close_tries :int 0
+        while: close_result = 1 && close_tries < 5000
+            Platform\ms\milliseconds(1U)
+            close_result := Executor\item_to_int\close(launch)
+            close_tries := close_tries + 1
+        if: close_result != 0
             return: 22
         Platform\text\line("kernel executor mail: settings, typed exit, output bytes and receipt PASS")
         return: 0

@@ -4,6 +4,7 @@ Orphan:
         ok :int 0
         invalid :int 1
         owner_refused :int 2
+        deferred :int 3
     arena_owner:
         arena :@KernelArena
         owner :@KernelLmx
@@ -101,13 +102,23 @@ Orphan:
         return: int
         owner_child:
             @KernelLmx: owner child
+            ulong: now
             return: int
             reclaim:
                 thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0 || (thread\orphaned)@ = 0
                     return: status\invalid
-                if: Thread\item_to_size_t\count(child) != 0U || Thread\item_to_int\lane_ended(child) = 0
-                    return: status\invalid
+                # not yet, not refused: the lane of the orphan has not ended, or its own children are not settled; the owner tries on a later step
+                if: Thread\item_to_int\lane_ended(child) = 0
+                    return: status\deferred
+                if: Thread\item_to_size_t\count(child) != 0U
+                    # the children of the orphan settle by their closing pass, as those of any closing Thread do
+                    closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+                    if: closed = Settle\status\deferred
+                        return: status\deferred
+                    if: closed != Settle\status\ok
+                        return: status\invalid
+                ---
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
                 if: arena = 0
                     return: status\invalid
@@ -119,7 +130,10 @@ Orphan:
                     return: status\invalid
                 # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
                 schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
-                if: RunningLane\schedule\join(schedule) != 0
+                join_outcome :int RunningLane\schedule\join(schedule)
+                if: join_outcome = Manager\status\deferred
+                    return: status\deferred
+                if: join_outcome != 0
                     return: status\invalid
                 if: (thread\mail)@ != 0
                     if: ThreadMail\arena_item\close(arena child) != 0
@@ -145,14 +159,25 @@ Orphan:
                         return: status\invalid
                     if: Settle\item\ready(child) != 0
                         if: Memory\flag\load(thread\success) != 0 || Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
-                            if: owner_child\reclaim(owner child) != 0
+                            reclaim_outcome :int owner_child\reclaim(owner child now)
+                            if: reclaim_outcome != status\ok && reclaim_outcome != status\deferred
                                 return: status\invalid
-                            reclaimed := 1
+                            if: reclaim_outcome = status\ok
+                                reclaimed := 1
                         ---
                     else:
                         if: Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
                             if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
                                 return: status\invalid
+                            # the orphan is given back only once its children are settled (CORE §7, child-end-control-cells): the closing pass
+                            # settles them; while one stays unsettled the orphan keeps handoff_ready 0 and is given back at a later step
+                            closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+                            if: closed != Settle\status\ok && closed != Settle\status\deferred
+                                return: status\invalid
+                            if: closed = Settle\status\ok
+                                if: Thread\item_to_int\give_back(child) != Thread\status\ok
+                                    return: status\invalid
+                                ---
                             ---
                         ---
                     ---

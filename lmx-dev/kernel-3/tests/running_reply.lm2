@@ -66,7 +66,11 @@ RunningReplyCheck:
             return: 8
         if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
             return: 9
-        if: RunningWork\item\join(work) != 0
+        reply_join :int RunningWork\item\join(work)
+        while: reply_join = RunningWork\status\deferred
+            Platform\ms\milliseconds(1U)
+            reply_join := RunningWork\item\join(work)
+        if: reply_join != 0
             return: 10
         if: RunningWork\item\result(work) != 23 || RunningWork\item\running(work) != 0
             return: 11
@@ -94,11 +98,19 @@ RunningReplyCheck:
         Memory\flag_value\release(first_gate 1)
         if: RunningReplyCheck\waiting\done(first) = 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 2U
             return: 16
-        if: RunningWork\item\join(first) != 0 || RunningWork\item\result(first) != 23
+        first_reply :int RunningWork\item\join(first)
+        while: first_reply = RunningWork\status\deferred
+            Platform\ms\milliseconds(1U)
+            first_reply := RunningWork\item\join(first)
+        if: first_reply != 0 || RunningWork\item\result(first) != 23
             return: 17
         if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
             return: 18
-        if: RunningWork\item\join(second) != 0 || RunningWork\item\result(second) != 24
+        second_reply :int RunningWork\item\join(second)
+        while: second_reply = RunningWork\status\deferred
+            Platform\ms\milliseconds(1U)
+            second_reply := RunningWork\item\join(second)
+        if: second_reply != 0 || RunningWork\item\result(second) != 24
             return: 19
         if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 0U
             return: 20

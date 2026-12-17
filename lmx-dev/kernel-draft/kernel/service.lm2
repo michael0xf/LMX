@@ -3,6 +3,11 @@ include: "<stdint.h>"
 
 Service:
     import: @layout
+    member:
+        stepped :int 0
+        lane :int 1
+        retired :int 2
+        missing :int 3
     status:
         ok :int 0
         invalid :int 1
@@ -218,6 +223,11 @@ Service:
             entry\target := RuntimeRecords\arena_value_to_ref_ref\make(arena target)
             entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena target_arena)
             entry\service := RuntimeRecords\arena_value_to_ref_ref\make(arena service)
+            entry\state := RuntimeRecords\arena_value_to_ref_int\make(arena member\stepped)
+            entry\ended := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            entry\body := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            entry\success := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            entry\overdue := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             if: RuntimeRecords\item\complete(row) = 0
                 return: 0
             return: row
@@ -236,9 +246,26 @@ Service:
             slots[at] := row,
             (fields\count)@ := (fields\count)@ + 1U
         ---
+    service_target_value_to_int:
+        @KernelLmx: service target
+        value :int
+        return: int
+        set_state:
+            row :@KernelLmx service_address_to_ref_lmx\row(service target)
+            if: row = 0
+                return: status\missing
+            entry :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+            (entry\state)@ := value
+            return: status\ok
     service_target:
         @KernelLmx: service target
         return: int
+        state:
+            row :@KernelLmx service_address_to_ref_lmx\row(service target)
+            if: row = 0
+                return: member\missing
+            entry :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+            return: (entry\state)@
         unregister:
             fields :@ServiceFields service_to_ref_ServiceFields\fields(service)
             if: fields = 0 || target = 0

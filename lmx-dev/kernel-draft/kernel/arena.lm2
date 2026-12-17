@@ -1,5 +1,6 @@
 include: "<stdlib.h>"
 include: "<stdint.h>"
+include: "<string.h>"
 
 Arena:
     import: @layout
@@ -244,9 +245,16 @@ Arena:
     chunk:
         chunk :@KernelChunk
         release:
-            # a chain of chunks goes back to the heap
+            # a chain of chunks goes back to the heap. The debug switch LMX_POISON_FREED (off by default) overwrites the bytes of each
+            # released chunk with 0xAA before the free, so that a read or a write after a release shows in a run (the executor's close
+            # touched a freed arena that way until the repair of 17 December)
+            poison :int 0
+            if: Platform\name\environment("LMX_POISON_FREED") != 0
+                poison := 1
             while: chunk != 0
                 next_chunk :@KernelChunk chunk\next
+                if: poison != 0
+                    c.memset(chunk\bytes 170 chunk\capacity)
                 Memory\address\free(chunk\bytes)
                 Memory\address\free(chunk)
                 chunk := next_chunk

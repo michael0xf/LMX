@@ -86,6 +86,9 @@ ExecutorCheck:
         Memory\flag_value\store(child_fields\success 1)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child, base + 11U, 0) != 0
             Platform\code\exit(213)
+        # the lane's last act concerning the child: relinquish writes its cell, with release (the only writer of handoff_ready on the chain)
+        if: Thread\item_to_int\relinquish(child) != 0
+            Platform\code\exit(226)
         if: Settle\item_arena_now\children(item, arena, base + 12U) != 0 || Thread\item_to_size_t\count(item) != 1U || result@ != 0
             Platform\code\exit(214)
         if: Service\service_to_size_t\count(own) != 1U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
@@ -102,6 +105,8 @@ ExecutorCheck:
         Memory\flag_value\store(child_fields\running 0)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child, base + 21U, 17) != 0
             Platform\code\exit(218)
+        if: Thread\item_to_int\relinquish(child) != 0
+            Platform\code\exit(227)
         if: Settle\item_arena_now\children(item, arena, base + 22U) != 0 || Thread\item_to_size_t\count(item) != 1U || result@ != child
             Platform\code\exit(219)
         if: Service\service_to_size_t\count(own) != 1U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
@@ -141,7 +146,14 @@ ExecutorCheck:
             Platform\code\exit(245)
         if: ExecutionRoots\arena_token\release(parent_arena held_token) != 0
             Platform\code\exit(249)
-        if: Executor\item_to_int\close(launch) != 0
+        # the watchdog's disarm is deferred (1) while its OS thread has not finished: the close is repeated, with no stage, until it ends (bounded)
+        close_result :int Executor\item_to_int\close(launch)
+        close_tries :int 0
+        while: close_result = 1 && close_tries < 5000
+            Platform\ms\milliseconds(1U)
+            close_result := Executor\item_to_int\close(launch)
+            close_tries := close_tries + 1
+        if: close_result != 0
             Platform\code\exit(223)
         tree()
         orphaned()
@@ -190,12 +202,19 @@ ExecutorCheck:
             Platform\code\exit(108)
         if: Executor\item_entry_ticks_now\step(launch 0 1U base + 4U) != 0 || Thread\item_to_size_t\count(child) != 0U || grand_result@ != 0 || Thread\item_to_size_t\count(item) != 2U
             Platform\code\exit(109)
-        if: Executor\item_to_int\close(launch) != 0
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_1 :int Executor\item_to_int\close(launch)
+        close_tries_1 :int 0
+        while: close_result_1 = 1 && close_tries_1 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_1 := Executor\item_to_int\close(launch)
+            close_tries_1 := close_tries_1 + 1
+        if: close_result_1 != 0
             Platform\code\exit(110)
         ---
     orphaned:
-        # an orphan held by a child of R0 is served in that child's step: the orphan's limit stops it, its own limit makes it ready
-        # and the next step reclaims it
+        # an orphan held by a child of R0 is served in that child's step: the orphan's limit stops it, the stop gives it back (ready, still
+        # held by its owner), and the owner reclaims it at a later step (the timeline is checked below)
         launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
         if: launch = 0
             Platform\code\exit(111)
@@ -234,11 +253,57 @@ ExecutorCheck:
         orphan_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(orphan)
         if: Thread\item_ticks_now\step(owner, 1U, base + 15U) != 0 || Thread\item_to_int\running(orphan) != 0 || Thread\item_to_size_t\count(owner) != 1U
             Platform\code\exit(118)
-        if: Thread\item_ticks_now\step(owner, 1U, base + 115U) != 0 || Memory\flag\load(orphan_fields\handoff_ready) != 1 || Thread\item_to_size_t\count(owner) != 1U
+        # The orphan's timeline follows the orphan policy and the control cells. CORE §7 (docs/spec/CORE.md): "Where no turn of the
+        # child runs, the same write is the last action concerning the child of what drove it: the driver that stops an inline child
+        # and gives it back, or the Message when it drops a queued turn that no lane took." The orphan policy
+        # (docs/spec/LMX_semantics.en.md): "A participant that loses its parent closes under an orphan policy: successful completion
+        # releases it, while failure history may remain until an explicit deadline."
+        # So the stop at base+15 and its give-back by the driver that stopped it are one step: the orphan is ready after base+15 while
+        # its owner still holds it (count 1). The owner reclaims it at base+16, a later step than its readiness.
+        if: Memory\flag\load(orphan_fields\handoff_ready) != 1 || Thread\item_to_size_t\count(owner) != 1U
             Platform\code\exit(119)
-        if: Thread\item_ticks_now\step(owner, 1U, base + 116U) != 0 || Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U
+        if: Thread\item_ticks_now\step(owner, 1U, base + 16U) != 0 || Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U
             Platform\code\exit(120)
-        if: Executor\item_to_int\close(launch) != 0
+        # repairs 2 and 6: an orphan whose own child is not settled is not reclaimed (the reclaim answers deferred, so the owner keeps it and
+        # does not fail), and the child settles by the closing pass of its orphan; the reclaim then completes at a later step
+        if: Thread\item_to_int\enter(previous) != 0
+            Platform\code\exit(251)
+        two_arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        orphan_two :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(previous previous_arena two_arena 0 previous_graph 0 100U)
+        if: orphan_two = 0 || Thread\item_to_int\leave(previous) != 0 || Turn\item_now_body_status\finish(previous, base + 20U, 0) != 0
+            Platform\code\exit(252)
+        two_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(orphan_two)
+        two_graph :@KernelLmx (cast: (@KernelLmx) (two_fields\graph)@)
+        grand_arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: Thread\item_to_int\enter(orphan_two) != 0
+            Platform\code\exit(253)
+        grand :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(orphan_two two_arena grand_arena 0 two_graph 0 100U)
+        if: grand = 0 || Thread\item_to_int\leave(orphan_two) != 0 || Turn\item_now_body_status\finish(orphan_two, base + 21U, 0) != 0
+            Platform\code\exit(254)
+        if: Orphan\ledger_child_now_limit\adopt(ledger, orphan_two, base + 20U, 10U) != 0
+            Platform\code\exit(255)
+        # CORE §7 (child-end-control-cells): the orphan's handoff_ready is 1 only when it holds no child, so it is not given back while its child is
+        # unsettled; the closing pass settles the child once the child is given back by its driver, and the orphan is then given back and reclaimed
+        if: Thread\item_ticks_now\step(owner, 1U, base + 30U) != 0 || Thread\item_to_size_t\count(owner) != 1U
+            Platform\code\exit(256)
+        if: Thread\item_to_size_t\count(orphan_two) != 0U && Memory\flag\load(two_fields\handoff_ready) != 0
+            Platform\code\exit(257)
+        # the observed timeline (Haiku, 17 December; probe 273 = bits 1 and 2 at base+31): the closing pass settles the grandchild in the step
+        # at base+30 and the orphan is given back in that step (handoff_ready 1, no child left); the next step reclaims it, as the policy gives
+        if: Thread\item_to_size_t\count(orphan_two) != 0U || Memory\flag\load(two_fields\handoff_ready) != 1
+            Platform\code\exit(264)
+        if: Thread\item_ticks_now\step(owner, 1U, base + 31U) != 0
+            Platform\code\exit(258)
+        if: Thread\item_to_size_t\count(owner) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U
+            Platform\code\exit(263)
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_2 :int Executor\item_to_int\close(launch)
+        close_tries_2 :int 0
+        while: close_result_2 = 1 && close_tries_2 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_2 := Executor\item_to_int\close(launch)
+            close_tries_2 := close_tries_2 + 1
+        if: close_result_2 != 0
             Platform\code\exit(121)
         ---
     unanswered:
@@ -254,7 +319,14 @@ ExecutorCheck:
             Platform\code\exit(123)
         if: Thread\item_ticks_now\step(item, 1U, base + 1001U) != 0 || Thread\item_to_int\running(item) != 0
             Platform\code\exit(124)
-        if: Executor\item_to_int\close(launch) != 0
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_3 :int Executor\item_to_int\close(launch)
+        close_tries_3 :int 0
+        while: close_result_3 = 1 && close_tries_3 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_3 := Executor\item_to_int\close(launch)
+            close_tries_3 := close_tries_3 + 1
+        if: close_result_3 != 0
             Platform\code\exit(125)
         ---
     driven:
@@ -269,7 +341,14 @@ ExecutorCheck:
             Platform\code\exit(127)
         if: Memory\flag\load(root\success) != 1 || (root\turn)@ < 2U || (root\turn)@ > 100U
             Platform\code\exit(128)
-        if: Executor\item_to_int\close(launch) != 0
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_4 :int Executor\item_to_int\close(launch)
+        close_tries_4 :int 0
+        while: close_result_4 = 1 && close_tries_4 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_4 := Executor\item_to_int\close(launch)
+            close_tries_4 := close_tries_4 + 1
+        if: close_result_4 != 0
             Platform\code\exit(129)
         ---
     refused:
@@ -284,7 +363,14 @@ ExecutorCheck:
             Platform\code\exit(131)
         if: Executor\item_entry\run(launch 0) != Executor\status\invalid || (root\body_status)@ != 17 || (root\turn)@ != 1U
             Platform\code\exit(132)
-        if: Executor\item_to_int\close(launch) != 0
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_5 :int Executor\item_to_int\close(launch)
+        close_tries_5 :int 0
+        while: close_result_5 = 1 && close_tries_5 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_5 := Executor\item_to_int\close(launch)
+            close_tries_5 := close_tries_5 + 1
+        if: close_result_5 != 0
             Platform\code\exit(133)
         ---
     renewed:
@@ -308,7 +394,14 @@ ExecutorCheck:
             Platform\code\exit(138)
         if: Executor\item_entry_ticks_now\step(launch 0 1U base + 1900U) != Executor\status\done
             Platform\code\exit(139)
-        if: Executor\item_to_int\close(launch) != 0
+        # a deferred disarm (1) is repeated with no stage until its OS thread has finished (bounded), as the executor mail test does
+        close_result_6 :int Executor\item_to_int\close(launch)
+        close_tries_6 :int 0
+        while: close_result_6 = 1 && close_tries_6 < 5000
+            Platform\ms\milliseconds(1U)
+            close_result_6 := Executor\item_to_int\close(launch)
+            close_tries_6 := close_tries_6 + 1
+        if: close_result_6 != 0
             Platform\code\exit(140)
         ---
     # Link this entry with the Linux watchdog_join fixture to inject one join refusal.
@@ -325,7 +418,12 @@ ExecutorCheck:
             parent :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
             arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
             before :size_t Clock\size_t\now()
-            if: Executor\item_to_int\close(launch) != 1
+            # the first close ends with the disarm deferred (1) while the watcher's OS thread has not finished, or completed (0): both
+            # are right; a completed close has released the arenas, so nothing after it is read
+            first_close :int Executor\item_to_int\close(launch)
+            if: first_close = 0
+                return: 0
+            if: first_close != 1
                 return: 2
             if: (fields\state)@ != Executor\state\awaiting_watchdog || (fields\close_outcome)@ != 0
                 return: 3
@@ -350,7 +448,20 @@ ExecutorCheck:
             extra :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) live))
             if: live = 0 || extra = 0
                 return: 9
-            if: Executor\item_to_int\close(launch) != 1
+            # the retry does the disarm of the same record: while the watcher's OS thread has not finished, the disarm is deferred (1) and
+            # the retry is repeated with no stage; the bound makes a watcher that never ends a failure, not a hang
+            retried :int Executor\item_to_int\close(launch)
+            tries :int 0
+            while: (fields\state)@ = Executor\state\awaiting_watchdog && tries < 5000
+                Platform\ms\milliseconds(1U)
+                retried := Executor\item_to_int\close(launch)
+                tries := tries + 1
+            if: (fields\state)@ != Executor\state\awaiting_release
+                return: 10
+            # the release happened once: a further disarm of the same record finds it no longer armed, and does nothing
+            if: ProcessDeadline\item\disarm(watchdog) != 0
+                return: 16
+            if: retried != 1
                 return: 10
             # the retry performed the disarm of the same record: it is no longer armed, and its thread and callback are released
             if: (fields\state)@ != Executor\state\awaiting_release || (fields\watchdog)@ != 0 || (watch\armed)@ != 0 || (watch\thread)@ != 0 || (watch\callback)@ != 0

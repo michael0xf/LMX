@@ -191,7 +191,11 @@ RunningCheck:
                 return: 11
             Platform\ms\milliseconds(1U)
         # after the lane joins, the current Thread is run's R0 again: the invariant keeps some Thread current in kernel code
-        if: RunningLane\schedule\join(schedule) != 0 || Thread\ref_lmx\current() != root
+        lane_join :int RunningLane\schedule\join(schedule)
+        while: lane_join = Manager\status\deferred
+            Platform\ms\milliseconds(1U)
+            lane_join := RunningLane\schedule\join(schedule)
+        if: lane_join != 0 || Thread\ref_lmx\current() != root
             return: 12
         fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
         if: Memory\flag\load(fields\running) != 0 || Memory\flag\load(fields\success) != 1
@@ -199,7 +203,14 @@ RunningCheck:
         if: Memory\flag\load(fields\handoff_ready) != 1
             return: 14
         watch :@KernelLmx ProcessDeadline\arena_deadline\arm(arena, Clock\size_t\now() + 50U)
-        if: watch = 0 || ProcessDeadline\item\disarm(watch) != 0 || ProcessDeadline\item\disarm(watch) != 0
+        if: watch = 0
+            return: 15
+        # the disarm is deferred (2) while the watcher's OS thread has not finished: it is repeated until it completes
+        watch_disarm :int ProcessDeadline\item\disarm(watch)
+        while: watch_disarm = 2
+            Platform\ms\milliseconds(1U)
+            watch_disarm := ProcessDeadline\item\disarm(watch)
+        if: watch_disarm != 0 || ProcessDeadline\item\disarm(watch) != 0
             return: 15
         # the watcher of an armed item keeps the absolute deadline the executor gave (A6): after a delay the deadline reads
         # the same, the item is still armed and disarms cleanly, and the deadline has not passed
@@ -211,13 +222,23 @@ RunningCheck:
         if: (late_fields\deadline)@ != due
             return: 41
         Platform\ms\milliseconds(300U)
-        if: (late_fields\deadline)@ != due || ProcessDeadline\item\disarm(late_deadline) != 0
+        if: (late_fields\deadline)@ != due
+            return: 42
+        late_disarm :int ProcessDeadline\item\disarm(late_deadline)
+        while: late_disarm = 2
+            Platform\ms\milliseconds(1U)
+            late_disarm := ProcessDeadline\item\disarm(late_deadline)
+        if: late_disarm != 0
             return: 42
         if: Clock\deadline_now_to_int\passed(due Clock\size_t\now()) != 0
             return: 43
         Platform\ms\milliseconds(75U)
         work :@KernelLmx RunningWork\arena_entry\start(arena @(RunningCheck\argument\run))
-        if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
+        first_join :int RunningWork\item\join(work)
+        while: first_join = RunningWork\status\deferred
+            Platform\ms\milliseconds(1U)
+            first_join := RunningWork\item\join(work)
+        if: work = 0 || first_join != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
             return: 17
         # probe (c) of K3-ITEM3-NATIVE: a repeated join changes nothing; it gives 0 and the result stays 23
         if: RunningWork\item\join(work) != 0 || RunningWork\item\result(work) != 23
@@ -227,7 +248,11 @@ RunningCheck:
         looped :uint 0U
         while: looped < 3U
             round :@KernelLmx RunningWork\arena_entry\start(arena @(RunningCheck\argument\run))
-            if: round = 0 || RunningWork\item\join(round) != 0 || RunningWork\item\running(round) != 0 || RunningWork\item\result(round) != 23
+            round_join :int RunningWork\item\join(round)
+            while: round_join = RunningWork\status\deferred
+                Platform\ms\milliseconds(1U)
+                round_join := RunningWork\item\join(round)
+            if: round = 0 || round_join != 0 || RunningWork\item\running(round) != 0 || RunningWork\item\result(round) != 23
                 return: 96
             looped += 1U
         if: Thread\count\value\run(5) != arenas_before
@@ -323,7 +348,11 @@ RunningCheck:
                 return: 34
             Platform\ms\milliseconds(1U)
         # the join makes the writes of the lane visible here
-        if: RunningLane\schedule\join(schedule) != 0
+        lane_join :int RunningLane\schedule\join(schedule)
+        while: lane_join = Manager\status\deferred
+            Platform\ms\milliseconds(1U)
+            lane_join := RunningLane\schedule\join(schedule)
+        if: lane_join != 0
             return: 35
         fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
         if: Memory\flag\load(fields\success) != 1 || Thread\item_to_size_t\count(child) != 0U || (fields\turn)@ < 2U

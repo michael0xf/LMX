@@ -13,7 +13,7 @@ Settle:
             fields :@MessageFields Message\item_to_ref_MessageFields\fields(item)
             if: fields = 0
                 return: 0
-            return: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\handoff_ready) != 0
+            return: Memory\flag\load(fields\running) = 0 && Memory\flag\acquire(fields\handoff_ready) != 0
         ---
     item_arena_deadline:
         item :@KernelLmx
@@ -51,7 +51,7 @@ Settle:
                         child_outcome :int item_arena_deadline\one_level(child child_arena inherited)
                         if: child_outcome != 0
                             return: child_outcome
-                        Memory\flag_value\store(child_fields\handoff_ready 1)
+                        # the parent writes no control cell of a child: the lane end of the child does (CORE §7, child-end-control-cells)
                     else:
                         # the child's own limit bounds this wait, read on every pass of the loop: a lane that has not ended once its limit has
                         # passed since its stop refuses the level stage with overdue; the close's absolute deadline is not part of this test
@@ -60,6 +60,8 @@ Settle:
                         if: child_slot != 0 && (child_fields\stopped)@ != 0U && (child_slot\limit)@ != 0U && Clock\stamp_now\read((child_fields\stopped)@ Clock\ulong\now()) >= (child_slot\limit)@
                             return: status\overdue
                         live := 1
+                    if: Thread\item_to_int\give_back(child) != Thread\status\ok
+                        return: status\invalid
                     index += 1U
                 manager :@KernelLmx Thread\item_to_ref_lmx\manager(subject)
                 if: manager != 0
@@ -104,16 +106,16 @@ Settle:
                 if: (fields\stopped)@ != 0U && (lane_slot\limit)@ != 0U && Clock\stamp_now\read((fields\stopped)@ reading) >= (lane_slot\limit)@
                     return: status\overdue
                 return: status\deferred
-            if: RunningLane\schedule\join(schedule) != 0
+            lane_join :int RunningLane\schedule\join(schedule)
+            if: lane_join = Manager\status\deferred
+                return: status\deferred
+            if: lane_join != 0
                 return: status\invalid
             if: Thread\item_to_size_t\count(target) != 0U
-                children_outcome :int item_arena_now\children(target child_arena reading)
-                if: children_outcome != 0
-                    return: children_outcome
-                if: Thread\item_to_size_t\count(target) != 0U
-                    deadline :size_t Thread\item_to_size_t\read(target)
-                    Thread\item_now_deadline\children(target reading deadline)
-                    return: status\deferred
+                # the children of the target settle by its closing pass: a closing Thread ends the orphan policy of its children
+                closed :int item_arena_now\closing_children(target child_arena reading)
+                if: closed != status\ok
+                    return: closed
                 ---
             success :int Memory\flag\load(fields\success)
             # checks of every step after the mail close, nothing changes: the membership and registration to remove, then the release
@@ -176,4 +178,25 @@ Settle:
                         ---
                     ---
                 ---
+            return: status\ok
+        closing_children:
+            owner :@KernelLmx item
+            owner_arena :@KernelArena arena
+            reading :ulong now
+            if: owner = 0 || owner_arena = 0
+                return: status\invalid
+            # a closing Thread ends the orphan policy of its children (as one_level does): they settle by this pass, so that no later step
+            # of an owner that no longer runs is needed for them
+            if: Orphan\owner\release(owner) != 0
+                return: status\invalid
+            children_outcome :int item_arena_now\children(owner owner_arena reading)
+            if: children_outcome != 0
+                return: children_outcome
+            if: Thread\item_to_size_t\count(owner) != 0U
+                deadline :size_t Thread\item_to_size_t\read(owner)
+                Thread\item_now_deadline\children(owner reading deadline)
+                if: Thread\item_to_int\give_back_stopped(owner) != Thread\status\ok
+                    return: status\invalid
+                return: status\deferred
+            ---
             return: status\ok

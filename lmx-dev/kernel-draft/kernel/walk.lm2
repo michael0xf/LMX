@@ -204,6 +204,10 @@ Walk:
                 return: 0
             class :@KernelLmx Types\item_to_ref_lmx\numeric(type)
             return: (cast: (int) (class != 0 && (class = Types\arena_to_ref_lmx\signed_class(arena) || class = Types\arena_to_ref_lmx\unsigned_class(arena) || class = Types\arena_to_ref_lmx\logical_class(arena))))
+        # whether it is the TYPE lmx, a link to an LMX Structure: two links are compared by = and !=, and any other operation over one is a form that is not written yet, not a refusal (the book
+        # reads a bare link otherwise: the contents of the linked Array are grouped within their own region; LMX_semantics.en.md `lmx` is a typed pointer to an LMX Structure, `@link@ = link`)
+        link:
+            return: (cast: (int) (type != 0 && type = Types\arena_to_ref_lmx\structure(arena)))
         # whether it is an Array, of the family characters: an operation over one is elementwise, which the walk does not write yet
         array:
             if: type = 0
@@ -247,9 +251,12 @@ Walk:
         @KernelLmx: left right
         return: int
         # whether the operands of a comparison are ones that C takes (C99 6.5.8, 6.5.9): two numbers, or two pointers to compatible TYPEs (Admission: one TYPE, or a pointer to nothing or to lmx on
-        # either side); a pointer and the integer 0 as written, for = and != only, are made two pointers before (Walk state_left_right_to_int nulled). 1 where they are, 0 where not
+        # either side), or two links (lmx; = and != only, any other sign over one is not written yet: Walk state_slot_out_to_int infix); an integer as written beside a pointer is made a pointer before
+        # (Walk state_left_right_to_int nulled). 1 where they are, 0 where not
         comparable:
             if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
+                return: 1
+            if: Walk\arena_type_to_int\link(arena left) != 0 && Walk\arena_type_to_int\link(arena right) != 0
                 return: 1
             if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0
                 return: (cast: (int) (Admission\arena_into_from_to_int\admitted(arena left right) != 0 || Admission\arena_into_from_to_int\admitted(arena right left) != 0))
@@ -335,7 +342,7 @@ Walk:
                 return: Types\arena_to_ref_lmx\integer(arena)
             if: kind = Expression\kinds\comparison
                 if: Walk\arena_left_right_to_int\comparable(arena left right) = 0
-                    state\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; for = and != a pointer and the integer 0 as written too (C99 6.5.8, 6.5.9)"
+                    state\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; two links by = and !=; a pointer and an integer as written too (LMX_semantics: contextual literal conversion; C99 6.5.8, 6.5.9)"
                     return: 0
                 state\rule := "a comparison is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
@@ -386,7 +393,12 @@ Walk:
             if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                 state\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
                 return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
-            state\rule := "a conditional whose branches differ and are not both numbers has no TYPE"
+            if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && (Walk\arena_type_to_ref_lmx\target(arena left) = 0 || Walk\arena_type_to_ref_lmx\target(arena right) = 0)
+                state\rule := "a pointer and a bare @ make a conditional of the bare @ (C99 6.5.15)"
+                if: Walk\arena_type_to_ref_lmx\target(arena left) = 0
+                    return: left
+                return: right
+            state\rule := "a conditional whose branches differ and are not both numbers has no TYPE of its own"
             return: 0
     ---
     state_cell_pointer_to_int:
@@ -743,9 +755,8 @@ Walk:
                 return: Walk\state_form_to_int\note(state "operand_form")
             out\type := Literal\arena_radix_value_suffix\target(arena radix digits ending)
             state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
-            if: digits = 0ULL || ending = 0
-                out\integer := 1
-                out\magnitude := digits
+            out\integer := 1
+            out\magnitude := digits
             return: 0
         # a word: a variable is of the TYPE it was declared with, looked for level by level (Walk find); a name that more than one declaration of one level holds is refused (B5), any other word (a TYPE, a
         # method, a group) is a form that is not written yet
@@ -811,6 +822,9 @@ Walk:
                 outcome := Walk\state_slot_out_to_int\type(state operands + 1U right)
             if: outcome = 0 && (Walk\arena_type_to_int\array(arena left\type) != 0 || Walk\arena_type_to_int\array(arena right\type) != 0)
                 outcome := Walk\state_form_to_int\note(state "array")
+            if: outcome = 0 && (Walk\arena_type_to_int\link(arena left\type) != 0 || Walk\arena_type_to_int\link(arena right\type) != 0)
+                if: kind != Expression\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || Walk\arena_type_to_int\link(arena left\type) = 0 || Walk\arena_type_to_int\link(arena right\type) = 0
+                    outcome := Walk\state_form_to_int\note(state "lmx")
             if: outcome = 0
                 if: Walk\lmx_text_to_int\among(name ":=") != 0
                     Walk\state_left_right_to_int\placed(state left right)
@@ -826,6 +840,19 @@ Walk:
                 if: kind = Expression\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
                     out\type := 0
                     state\rule := "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C99 6.5.16)"
+                # a compound assignment `a op= b` has a TYPE where `a op b` has one and the place takes it (html #compound-assign: it computes with the old value and the right side, then stores
+                # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
+                if: kind = Expression\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+                    if: Walk\lmx_text_to_int\among(name ".: **= ::") != 0
+                        outcome := Walk\state_form_to_int\note(state "sign")
+                    else:
+                        base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+                        made :@KernelLmx 0
+                        if: base != 0
+                            made := Walk\state_name_left_right_to_ref_lmx\infix(state base left\type right\type)
+                        if: made = 0 || (Walk\arena_type_to_int\pointer(arena made) != 0 && Walk\arena_type_to_int\pointer(arena left\type) = 0)
+                            out\type := 0
+                            state\rule := "a compound assignment has a TYPE where its operation has one and the place takes it (html #compound-assign; C99 6.5.16.2)"
             state\top := state\top - 2U
             return: outcome
         # an operation of one operand before it: a sign, a complement, a negation, an address or an increment; the prefix backslash is a form that is not written yet. A sign over a number open to the
@@ -846,6 +873,8 @@ Walk:
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
             if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0
                 outcome := Walk\state_form_to_int\note(state "array")
+            if: outcome = 0 && Walk\arena_type_to_int\link(arena held\type) != 0 && (kind = Expression\kinds\arithmetic || kind = Expression\kinds\bitwise || kind = Expression\kinds\logical)
+                outcome := Walk\state_form_to_int\note(state "lmx")
             if: outcome = 0
                 out\sort := Expression\sorts\value
                 out\type := Walk\state_kind_held_to_ref_lmx\prefixed(state kind held\type)
@@ -896,6 +925,8 @@ Walk:
                 outcome := Walk\state_slot_out_to_int\type(state operands + 2U other)
             if: outcome = 0 && (Walk\arena_type_to_int\array(arena tested\type) != 0 || Walk\arena_type_to_int\array(arena first\type) != 0 || Walk\arena_type_to_int\array(arena other\type) != 0)
                 outcome := Walk\state_form_to_int\note(state "array")
+            if: outcome = 0 && Walk\arena_type_to_int\link(arena tested\type) != 0
+                outcome := Walk\state_form_to_int\note(state "lmx")
             if: outcome = 0
                 Walk\state_left_right_to_int\decide(state first other)
                 Walk\state_left_right_to_int\nulled(state first other)
@@ -907,6 +938,10 @@ Walk:
                 if: tested\type != 0 && Walk\arena_type_to_int\number(arena tested\type) = 0 && Walk\arena_type_to_int\pointer(arena tested\type) = 0
                     out\type := 0
                     state\rule := "the first operand of ?: has a scalar TYPE (C99 6.5.15)"
+                # arms of two TYPEs that no rule joins have no TYPE of their own and are not refused: the receiving place admits the result, and each arm is admitted by it (TERNARY_AND_SLICES §1:
+                # «differing arm types do not silently become int or double»); a form not written yet, until the place of an assignment is written
+                if: out\type = 0 && first\type != 0 && other\type != 0 && Walk\arena_left_right_to_int\scalars(arena tested\type tested\type) != 0
+                    outcome := Walk\state_form_to_int\note(state "arms")
             state\top := state\top - 3U
             return: outcome
     ---

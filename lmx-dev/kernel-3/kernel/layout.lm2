@@ -932,7 +932,7 @@ layout:
         sort :int
         # 1 where the cell holds a floating number as written with no suffix, whose precision the operation that takes it gives (it stands as ldouble, the widest, until then)
         open :int
-        # 1 where the cell holds an integer number as written, with no suffix or the number 0 with any, and its value in magnitude: beside an ordinary pointer, in a comparison or in the branches of
+        # 1 where the cell holds an integer number as written, with a suffix or with none, and its value in magnitude: beside an ordinary pointer, in a comparison or in the branches of
         # a conditional, LMX reads it as an address and gives it the TYPE of the pointer (html LMX_semantics: the common type is determined from the operands by the ordinary rules, including
         # contextual literal conversion; #pointer-assignment: the number is checked as an address candidate for the receiving pointer type)
         integer :int

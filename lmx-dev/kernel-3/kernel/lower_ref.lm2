@@ -1447,8 +1447,8 @@ LowerRef:
             return: 0
     ---
     # the groups of the references met since the last call, written out of the lowering of the method that met them (the bridge and the row of each, and the work
-    # their calls bring): 0 written, 1 where it is refused, 2 where memory is short. A group of its own: the groups of the bootstrap keep one frame, and the method
-    # it calls releases a job of the group job_to_int, which would take the place of this one
+    # their calls bring): 0 written, 1 where it is refused, 2 where memory is short. A group of its own, apart from the group job_to_int: the method it calls
+    # releases a job of that group, and this one stands on the job it was given
     job_to_int_pending:
         job :@LowerJob
         return: int

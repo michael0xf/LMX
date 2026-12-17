@@ -233,7 +233,8 @@ ReaderCheck:
                 return: 1
             if: record >= 1071U && record <= 1074U
                 return: 1
-            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U
+            # the two records of the backslash glued to what is before it only (`a\ b`, `x: a\ [i] b`): E7 by FABLE-BACKSLASH-1217, written as own cases
+            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
     ---
     source_size_comments_exact_expected_bytes_show:
         source :@char

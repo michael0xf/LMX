@@ -952,8 +952,18 @@ Reader:
                 i := i + 1U
             if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
-            if: past < stop && (text[past] = '\\' || text[past] = '.')
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path")
+            # the TYPE may be a path: `:@Calls\Host`. The old reader names the Frame by the first word of the head and writes the steps as atoms in its body (a `\` atom, then the
+            # word atom of each step); only plain words are steps here, and a bracket, a colon, an @, a Mix mark or a dot after the path is not written yet
+            limit :size_t past
+            while: limit < stop && text[limit] = '\\' && limit + 1U < stop && Scan\character\is_word_start_byte(text[limit + 1U]) != 0
+                size_t: step := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop limit + 1U), j := limit + 1U
+                while: j < step && text[j] != '@' && text[j] != '{'
+                    j := j + 1U
+                if: j < step
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path with an @ or a Mix mark in a step")
+                limit := step
+            if: limit < stop && (text[limit] = '(' || text[limit] = '[' || text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -962,7 +972,15 @@ Reader:
             if: made = 0
                 return: 1
             made\declared := 1
-            state\at := past
+            size_t: cursor := past
+            while: cursor < limit
+                if: Reader\state_at_past_to_int\word(state cursor cursor + 1U) != 0
+                    return: 1
+                steps_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop cursor + 1U)
+                if: Reader\state_at_past_to_int\word(state cursor + 1U steps_end) != 0
+                    return: 1
+                cursor := steps_end
+            state\at := limit
             return: 0
         # A run of @ where a piece begins. Glued to the operand after it, it is the address, a prefix operation for each @, and the operand is read next; glued to the one before
         # it, it is the dereference, a suffix operation for each; spaced on both sides it is the TYPE @, an atom (`sizeof(@)`). Glued on both sides it is not written yet.

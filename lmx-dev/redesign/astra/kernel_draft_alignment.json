@@ -1151,7 +1151,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser_service.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_service.lm2",
       "previousActiveSha256": "5c66d1d91488b4132564be9acbb53f6190155de95b00e89642b8a50f84794eaf",
-      "sha256": "200a9c3478fc354e0f988cd27b938da6bdd62b3ed3c4322d9cea760c0955f3fe"
+      "sha256": "70fd184cb931c0975f65ab73c581ebd15c6badd4ec9650774aa5d75dcac66ea6"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/parser_set.lm2",
@@ -1337,7 +1337,7 @@
       "target": "lmx-dev/kernel-draft/tests/translation_service_start.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/translation_service_start.lm2",
       "previousActiveSha256": "9841341105e3b4baf149730412099ff110ea9eff8b17bb80dd65aa00b6f917f9",
-      "sha256": "168ec401bf0582f63c3ba0ded0e7b4d72826e2f92b9f4f1e88e0e9eb6df6de93"
+      "sha256": "d0d1ef67c1361ff686d5ff46344cb2ab5768d1884c8cc1fa5702ac717d282af1"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/translation_worker.lm2",
@@ -2518,7 +2518,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_service.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_service.lm2",
       "previousActiveSha256": "9e828f8a79b8c9d6e64f5be5eb51d66078629785af319df3df5743692a47a06c",
-      "sha256": "200a9c3478fc354e0f988cd27b938da6bdd62b3ed3c4322d9cea760c0955f3fe"
+      "sha256": "70fd184cb931c0975f65ab73c581ebd15c6badd4ec9650774aa5d75dcac66ea6"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_set.lm2",
@@ -2704,7 +2704,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/translation_service_start.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/translation_service_start.lm2",
       "previousActiveSha256": "17519dcb065160709f323fe5b841dbc7b3100bcc168008ce41d8e06eab0145a0",
-      "sha256": "168ec401bf0582f63c3ba0ded0e7b4d72826e2f92b9f4f1e88e0e9eb6df6de93"
+      "sha256": "d0d1ef67c1361ff686d5ff46344cb2ab5768d1884c8cc1fa5702ac717d282af1"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/translation_worker.lm2",

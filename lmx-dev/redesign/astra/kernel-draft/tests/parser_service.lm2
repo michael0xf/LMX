@@ -24,7 +24,14 @@ ParserServiceCheck:
         # the collection that ends R0's turn takes the arenas of the replies as R0's own
         if: Executor\item_entry\run(launch ParserServiceCheck\bindings\asking) != Executor\status\ok
             return: 3
-        if: Executor\item_to_int\close(launch) != 0
+        # the close is repeated while it answers 1 (deferred: R0's watchdog or lane has not finished), as the executor test does
+        close_result :int Executor\item_to_int\close(launch)
+        close_tries :int 0
+        while: close_result = 1 && close_tries < 5000
+            Platform\ms\milliseconds(1U)
+            close_result := Executor\item_to_int\close(launch)
+            close_tries := close_tries + 1
+        if: close_result != 0
             return: 4
         Platform\text\line("kernel parser service: PASS")
         return: 0

@@ -11,9 +11,15 @@ TranslationServiceStartCheck:
         launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 10000U 10000U)
         if: launch = 0
             return: 1
+        tries :int 0
         int:
             started := Executor\item_entry\run(launch TranslationServiceStartCheck\bindings\starting)
             closed := Executor\item_to_int\close(launch)
+        # the close is repeated while it answers 1 (deferred), as the executor test does
+        while: closed = 1 && tries < 5000
+            Platform\ms\milliseconds(1U)
+            closed := Executor\item_to_int\close(launch)
+            tries := tries + 1
         if: started != Executor\status\ok || closed != 0
             return: 2
         Platform\text\line("translation service start: PASS")

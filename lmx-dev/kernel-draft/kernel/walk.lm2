@@ -619,7 +619,7 @@ Walk:
             characters :@KernelLmx (cast: (@KernelLmx) held@)
             text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
-            if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) = 0
+            if: Numbers\text_count_to_int\floating(text count) = 0
                 return: 0
             last :char text[count - 1U]
             return: (cast: (int) (last != 'f' && last != 'F' && last != 'l' && last != 'L'))
@@ -755,9 +755,10 @@ Walk:
             text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
             out\sort := Expression\sorts\value
-            if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+            row :int Numbers\text_count_to_int\row(text count)
+            if: row < 1 || row > 6
                 return: Walk\state_form_to_int\note(state "operand_form")
-            if: Literal\text_count\floating_form(text count) != 0
+            if: row >= 4
                 big :ldouble 0
                 scanned :int Literal\text_count_value\floating(text count @big)
                 if: scanned != 1

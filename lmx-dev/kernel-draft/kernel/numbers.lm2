@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# The table of the spellings of bare numbers (dev/k3-frames/sonnet/NUMBER-TABLE-1217.md; html/LMX_semantics.en.md #primitive-graph-values, «How the builder computes»): each spelling written without a suffix has
+# a row, and each row an automatically assigned type that holds the spelling exactly; the grouper computes by the standard conversion rules of those types, and the translator converts the assigned type to the type
+# the place requires. This module is the one place that tells which row a spelling is; the builder, the TYPE walk, the fold of the reader and the Printer ask it and no longer look at the digits themselves.
+#
+#   row  spelling                 examples                      assigned type (the first that holds the value exactly)
+#   1    decimal integer          0 123 2147483648              int, long, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+#   2    octal integer            0123                          int, uint, long, ulong, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+#   3    hexadecimal integer      0x7B 0xFFFFFFFF               as row 2
+#   4    decimal fraction         0.5 .25 1. 0.1                decimal (the exact fold, 64 bits of coefficient; beyond it not written)
+#   5    decimal exponent form    1e9 1.25e-3                   decimal as row 4; a power of ten beyond its exponent: real (not written)
+#   6    hexadecimal floating     0x1.8p+2 0x1p-4               ldouble where it is exact, else real (not written)
+#   7    character constant       'a' '\n' L'w'                 int (a character constant of C99), wchar_t for L'w'
+#   0    anything else            08 0x 1e abc                  none: it stays a spelling (08 and 0x are number words that name no number: the integer reader refuses them)
+#
+# A suffix (f F l L u ll ...) names a machine type, so a spelling with a suffix is typed and stays outside the table; the row says how the digits are written, the suffix is read by the callers that have one.
+Numbers:
+    text_count_to_int:
+        const: text :@char
+        count :size_t
+        return: int
+        # the row of the table of the spelling, 0 where it is none
+        row:
+            if: count = 0U
+                return: 0
+            if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                if: text[count - 1U] = '\''
+                    return: 7
+                return: 0
+            hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
+            if: Literal\text_count\floating_form(text count) != 0
+                if: hex != 0
+                    return: 6
+                at :size_t 0U
+                while: at < count
+                    if: text[at] = 'e' || text[at] = 'E'
+                        return: 5
+                    at := at + 1U
+                return: 4
+            if: hex != 0
+                return: 3
+            if: count > 1U && text[0] = '0'
+                return: 2
+            return: 1
+        # whether the spelling is a floating number, a row from 4 to 6
+        floating:
+            kind :int Numbers\text_count_to_int\row(text count)
+            return: (cast: (int) (kind >= 4 && kind <= 6))
+end: Numbers

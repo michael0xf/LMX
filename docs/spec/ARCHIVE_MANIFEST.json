@@ -93,13 +93,13 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 51487,
-      "sha256": "34467aa8ef99bc8cee5423bbe27805fb63a7cba6bc49829b411a3519f58ade63"
+      "bytes": 51531,
+      "sha256": "afb2b5d861f4ed2d6225f89ef25e336b50edafef939de1299e753ce26ecfc9ad"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
-      "bytes": 24910,
-      "sha256": "43665f3d769900da71e393ec7096b3f94e8868e3769891c339601ffa701ea56e"
+      "bytes": 24659,
+      "sha256": "73ea8d44952f4b49582973096a58999ba65afeff47c618a2d295aef6c8303ae2"
     },
     {
       "path": "FABLE_CLARIFICATIONS.md",
@@ -283,13 +283,13 @@
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",
-      "bytes": 21480,
-      "sha256": "02e94573fb09fe3686d2520b053b4ca0ac80edb0ab62242ac4fc5443da47645f"
+      "bytes": 21471,
+      "sha256": "3cd55461f957a5d0ae842a22f7cca405b4ef709fc4154742de8d9988f7f1390d"
     },
     {
       "path": "TERNARY_AND_SLICES.ru.md",
-      "bytes": 36954,
-      "sha256": "06c44bc11a72b1451be44d82c8e9cef25881bbf2028ca62c2849c7bf067fee88"
+      "bytes": 36784,
+      "sha256": "e1ba5a0c828898a6696c50f883ad357023abb9c3c1a5ca97095c0a41cb5e38a1"
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",

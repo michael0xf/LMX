@@ -776,7 +776,7 @@ A question mark and a colon belong to one conditional form:
 condition ? first() : second()
 ```
 
-In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. A **separate colon** divides the alternatives. It pairs with the nearest unmatched `?` at the same level. Nested groups, Mix marks and literals have their own boundaries.
+In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. In the graph it is one Structure with three operands: the condition and the two branches. A **separate colon** divides the alternatives. It pairs with the nearest unmatched `?` at the same level. Nested groups, Mix marks and literals have their own boundaries.
 
 Remove the space before the colon. In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete.
 

@@ -54,7 +54,7 @@ Walk:
         # level holds one declaration of it, its TYPE in state found and where it stands in state place (1 a local: a cell of a list of the CODE of the method, looked at back from the statement; 2 a place of
         # the DATA: any cell of the group that holds the method); 2 where the nearest level declares it and the walk knows no TYPE for it; 3 where the nearest level holds more than one declaration of it, a
         # name that is ambiguous without an occurrence (B5). The method's own list and the DATA of its group are ONE level; a list nested in it is a level of its own that shadows the outer ones, and a
-        # block that declares is read for its own names as the list that holds them (LMX semantics, declaration visibility and declaration levels)
+        # block that declares is read for its own names as the list that holds them; the groups that hold the group are the outer levels (LMX semantics, declaration visibility and declaration levels)
         find:
             arena :@KernelArena state\arena
             cur :@KernelLmx state\list
@@ -73,6 +73,13 @@ Walk:
                 if: last != 0
                     state\level := 2
                     Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
+                    # the groups that hold the group are outer levels, each shadowed by the one inside it
+                    outer :@KernelLmx 0
+                    if: state\group != 0
+                        outer := state\group\parent
+                    while: state\hits = 0 && outer != 0
+                        Walk\state_container_limit_to_int\scan(state outer (cast: (size_t) -1))
+                        outer := outer\parent
                 if: state\hits != 0
                     break
                 if: last != 0
@@ -472,7 +479,7 @@ Walk:
         # whether the cell at slot holds a floating number as written with no suffix, whose precision is the operation's to give
         open_number:
             arena :@KernelArena state\arena
-            if: Printer\arena_place\field(arena slot) != Printer\field\record
+            if: Printer\arena_place\field(arena slot) != Printer\field\record && Printer\arena_place\field(arena slot) != Printer\field\literal
                 return: 0
             record :@byte (cast: (@byte) slot@)
             if: Records\value\type_of(record) != Types\arena_to_ref_lmx\literal_spelling(arena)

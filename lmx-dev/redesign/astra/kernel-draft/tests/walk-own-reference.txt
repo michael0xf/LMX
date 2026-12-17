@@ -275,7 +275,7 @@ probe:
         0.5
 list code
   0.5<ldouble>
-== floating_beside_int_is_double 643 72
+== floating_beside_int_is_double 643 71
 Rec:
     m :int 1
     wide :long 2L
@@ -320,9 +320,9 @@ probe:
     run:
         a + 0.5
 list code
-  (+ a<int> 0.5<ldouble>)<double>
+  (+ a<int> 0.5<double>)<double>
 text nyw floating_precision
-== floating_beside_double 643 47
+== floating_beside_double 643 46
 Rec:
     m :int 1
     wide :long 2L
@@ -367,8 +367,8 @@ probe:
     run:
         r + 0.5
 list code
-  (+ r<double> 0.5<ldouble>)<double>
-== floating_beside_float_is_double 643 46
+  (+ r<double> 0.5<double>)<double>
+== floating_beside_float_is_double 643 45
 Rec:
     m :int 1
     wide :long 2L
@@ -413,7 +413,7 @@ probe:
     run:
         g + 0.5
 list code
-  (+ g<float> 0.5<ldouble>)<double>
+  (+ g<float> 0.5<double>)<double>
 == floating_beside_ldouble_is_ldouble 644 50
 Rec:
     m :int 1
@@ -598,7 +598,7 @@ probe:
         r + 0.5L
 list code
   (+ r<double> 0.5L<ldouble>)<ldouble>
-== floating_under_a_sign_stays_open 644 61
+== floating_under_a_sign_stays_open 644 59
 Rec:
     m :int 1
     wide :long 2L
@@ -643,8 +643,8 @@ probe:
     run:
         a + -0.5
 list code
-  (+ a<int> (pre - 0.5<ldouble>)<ldouble>)<double>
-== floating_exponent 643 47
+  (+ a<int> (pre - 0.5<double>)<double>)<double>
+== floating_exponent 643 46
 Rec:
     m :int 1
     wide :long 2L
@@ -689,7 +689,7 @@ probe:
     run:
         r * 1e3
 list code
-  (* r<double> 1e3<ldouble>)<double>
+  (* r<double> 1e3<double>)<double>
 == name_nested_declaration_shadows_the_outer 680 35
 Rec:
     m :int 1

@@ -43,3 +43,13 @@ structure fields=1
   frame head="=" body=structure fields=2
     atom "a"
     atom "'x'"
+== number_elements_of_an_array_literal_are_read_for_the_element_type 25 172 2
+rows :[][]int [1 2; 3 4]
+structure fields=1
+  frame head="[][]int" body=structure fields=2
+    atom "rows"
+    Square structure fields=4
+      atom "1"
+      atom "2"
+      atom "3"
+      atom "4"

@@ -256,7 +256,7 @@ probe:
         5ULL
 list code
   5ULL<ulonglong>
-== lit_double 584 24
+== lit_double 584 25
 Rec:
     m :int 1
     wide :long 2L
@@ -298,7 +298,7 @@ probe:
     run:
         1.5
 list code
-  1.5<double>
+  1.5<ldouble>
 == lit_float 585 24
 Rec:
     m :int 1
@@ -1202,7 +1202,7 @@ probe:
         q
 list code
   q<@Rec>
-== word_address 583 21
+== word_address 583 33
 Rec:
     m :int 1
     wide :long 2L
@@ -1244,8 +1244,8 @@ probe:
     run:
         @a
 list code
-  @a<@int>
-== word_address_of_pointer 583 22
+  (pre @ a<int>)<@int>
+== word_address_of_pointer 583 35
 Rec:
     m :int 1
     wide :long 2L
@@ -1287,7 +1287,7 @@ probe:
     run:
         @p
 list code
-  @p<@@int>
+  (pre @ p<@int>)<@@int>
 == add_int 586 35
 Rec:
     m :int 1
@@ -10007,7 +10007,7 @@ list code
 list frame m
   x<int> => a
   3.5<double> => d
-== deref_word 583 20
+== deref_word 583 34
 Rec:
     m :int 1
     wide :long 2L
@@ -10049,7 +10049,7 @@ probe:
     run:
         p@
 list code
-  p@<int>
+  (post @ p<@int>)<int>
 == deref_group 585 57
 Rec:
     m :int 1
@@ -10095,7 +10095,7 @@ list code
   (post @ (p)<@int>)<int>
 list group
   p<@int>
-== deref_address_word 584 21
+== deref_address_word 584 47
 Rec:
     m :int 1
     wide :long 2L
@@ -10137,8 +10137,8 @@ probe:
     run:
         @a@
 list code
-  @a@<int>
-== deref_pointer_pointer 584 22
+  (post @ (pre @ a<int>)<@int>)<int>
+== deref_pointer_pointer 584 37
 Rec:
     m :int 1
     wide :long 2L
@@ -10180,8 +10180,8 @@ probe:
     run:
         pp@
 list code
-  pp@<@int>
-== deref_word_of_a_number_is_none 583 18
+  (post @ pp<@@int>)<@int>
+== deref_word_of_a_number_is_none 583 31
 Rec:
     m :int 1
     wide :long 2L
@@ -10223,8 +10223,8 @@ probe:
     run:
         a@
 list code
-  a@<?>
-== deref_char_pointer 585 23
+  (post @ a<int>)<?>
+== deref_char_pointer 585 38
 Rec:
     m :int 1
     wide :long 2L
@@ -10266,7 +10266,7 @@ probe:
     run:
         str@
 list code
-  str@<char>
+  (post @ str<@char>)<char>
 == path_address_apart 591 18
 Rec:
     m :int 1

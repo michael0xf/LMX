@@ -98,7 +98,7 @@ Reader:
                     state\at := Reader\state_end_to_size_t\next(state end)
             if: seen = Reader\shape\item
                 return: Reader\state_run_first_indent_stop_end_to_int\item(state began first indent stop end)
-            if: Reader\state_run_limit_level_first_to_int\place(state began state\at 0U 0U) != 0
+            if: Reader\state_run_limit_level_first_fenced_to_int\place(state began state\at 0U 0U 0) != 0
                 return: 1
             if: seen = Reader\shape\ended
                 state\at := state\end
@@ -307,9 +307,10 @@ Reader:
                     return: i
             return: 0U
     ---
-    state_run_limit_level_first_to_int:
+    state_run_limit_level_first_fenced_to_int:
         state :@ReadState
         size_t: run limit level first
+        fenced :int
         return: int
         # The comment lines from `run` to `limit` each stand at their own level, but no shallower than the line after them (`level`; a blank line and the end count as 0).
         # One deeper than that line closes the lists deeper than itself and goes into the one on top; the others enter that level as the line itself will (`first` is where
@@ -320,12 +321,17 @@ Reader:
                 Reader\state_at_first_indent_stop_end_to_int\look(state at @cfirst @cindent @cstop @cend)
                 own :size_t Reader\state_indent_to_size_t\level_at(state cindent)
                 if: own > level
-                    while: state\open\level > own
+                    # a list deeper than the line after the comment closes with that line: one that is anonymous and still empty gets no field, so it closes first
+                    while: state\open\level > own || (state\open\level > level && state\open\kind = Reader\kind\anon && state\open\count = 0U)
                         if: Reader\state_list_to_int\close(state state\open) != 0
                             return: 1
                 else:
-                    if: Reader\state_level_first_to_int\enter(state level first) != 0
-                        return: 1
+                    if: fenced != 0
+                        if: Reader\state_level_first_to_int\reach(state level first) != 0
+                            return: 1
+                    else:
+                        if: Reader\state_level_first_to_int\enter(state level first) != 0
+                            return: 1
                 if: Reader\state_list_text_count_to_int\comment(state state\open state\text + (cfirst + 1U) cstop - cfirst - 1U) != 0
                     return: 1
                 at := Reader\state_end_to_size_t\after(state cend)
@@ -356,9 +362,8 @@ Reader:
         state :@ReadState
         size_t: level first
         return: int
-        # The lists above the line's level close. A Frame that had fields on its line takes the later lines in one anonymous Structure, and a line one level deeper than
-        # the list on top opens an anonymous Structure; more than one level deeper is refused (grammar 2.4).
-        enter:
+        # The lists above the line's level close. A Frame that had fields on its line takes the later lines in one anonymous Structure.
+        reach:
             while: state\open\level > level
                 if: Reader\state_list_to_int\close(state state\open) != 0
                     return: 1
@@ -367,12 +372,26 @@ Reader:
                 top\tail := 0
                 if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 top\level) = 0
                     return: 1
-                top := state\open
+            return: 0
+        # A line one level deeper than the list on top opens an anonymous Structure; more than one level deeper is refused (grammar 2.4).
+        enter:
+            if: reach() != 0
+                return: 1
+            top :@ReadList state\open
             if: top\level < level
                 if: level != top\level + 1U
                     return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
                 return: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 level) = 0
             return: 0
+        # A marker at the level K (a fence of dashes; grammar 16) closes the lists deeper than K and stands in the body of the level one above it, with no Structure around it:
+        # the anonymous Structure it opens takes the lines at K + 1. One more than a level below the deepest open one is refused (a level cannot be skipped).
+        marker:
+            if: reach() != 0
+                return: 1
+            top :@ReadList state\open
+            if: top\level < level && level != top\level + 1U
+                return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
+            return: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 level + 1U) = 0
     ---
     state_run_first_indent_stop_end_to_int:
         state :@ReadState
@@ -385,18 +404,41 @@ Reader:
                 Reader\state_code_at_message\refuse(state 17 first "unindent does not match any outer indentation level")
                 return: -1
             return: (cast: (int) level)
+        # whether the line is a fence of dashes, a marker (grammar 16): 3 to 80 dashes and nothing after them (1); 0 where it is not one; -1 where dashes have more after
+        # them, a comment or a mark, or are too many, which is not written yet
+        fence:
+            text :@char state\text
+            size_t: i := first
+            while: i < stop && text[i] = '-'
+                i := i + 1U
+            if: i - first < 3U
+                return: 0
+            if: i != stop || i - first > 80U
+                return: -1
+            return: 1
         # A line with fields: its level, the comment lines before it, the lists it closes and opens, its fields. A Frame it opened with fields on its line takes the later
-        # lines in one anonymous Structure, which is told here, where the line ends.
+        # lines in one anonymous Structure, which is told here, where the line ends. A marker line has no fields: it acts where it stands.
         item:
             if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop first) != 0
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+            fenced :int fence()
+            if: fenced < 0
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+            # a line that begins with a Mix mark goes on with the line above it (the references mix_waits, mix_end, mix_leading): that is read only where nothing is open
+            if: state\text[first] = '{' && (indent != 0U || state\open\kind != Reader\kind\root)
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
             level :int level_of()
             if: level < 0
                 return: 1
-            if: Reader\state_run_limit_level_first_to_int\place(state run state\at (cast: (size_t) level) first) != 0
+            if: Reader\state_run_limit_level_first_fenced_to_int\place(state run state\at (cast: (size_t) level) first fenced) != 0
                 return: 1
             if: Reader\state_level_indent_to_int\settle(state (cast: (size_t) level) indent) != 0
                 return: 1
+            if: fenced != 0
+                if: Reader\state_level_first_to_int\marker(state (cast: (size_t) level) first) != 0
+                    return: 1
+                state\at := Reader\state_end_to_size_t\next(state end)
+                return: 0
             if: Reader\state_level_first_to_int\enter(state (cast: (size_t) level) first) != 0
                 return: 1
             state\at := first
@@ -446,25 +488,32 @@ Reader:
         # what stands at the position: a bracket, a closer, a separator, or a piece
         element:
             c :char state\text[at]
-            if: c = '(' || c = '['
+            if: c = '(' || c = '[' || c = '{'
                 return: open()
-            if: c = ')' || c = ']'
+            if: c = ')' || c = ']' || c = '}'
                 return: shut()
             if: c = ',' || c = ';'
                 return: separator()
             return: piece()
-        # A ( or a [ where a field starts (after a space, a separator, a colon or another bracket): a group, or the Structure named [. A [ after a ] is a Square of its own
-        # (a[i][j] is the index a[ and then the Square [j]). One glued to a word is the call or the index of that word, which `piece` reads; a ( glued to anything else
-        # and a [ glued to anything else are forms that are not written yet.
+        # A ( or a [ or a { where a field starts (after a space, a separator, a colon or another bracket): a group, the Structure named [, or the Structure named { (a Mix
+        # mark that holds fields; one that is a comment, `{#`, is not written yet). A [ after a ] is a Square of its own (a[i][j] is the index a[ and then the Square [j]).
+        # One glued to a word is the call or the index of that word, which `piece` reads; a bracket glued to anything else is a form that is not written yet.
         open:
             text :@char state\text
             before :char 32
             if: at != 0U
                 before := text[at - 1U]
-            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != ':' && (before != ']' || text[at] != '[')
+            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && (before != ']' || text[at] != '[')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
             head :@KernelLmx 0
             sign :char ')'
+            if: text[at] = '{'
+                if: at + 1U < stop && text[at + 1U] = '#'
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                head := Names\arena_bytes_count\intern(state\arena "{" 1U)
+                sign := '}'
+                if: head = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: text[at] = '['
                 head := Names\arena_bytes_count\intern(state\arena "[" 1U)
                 sign := ']'
@@ -476,8 +525,9 @@ Reader:
             list\closer := sign
             state\at := at + 1U
             return: 0
-        # A ) or a ]: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
-        # at its place (the old reader's code, in a head position, in a list and at the end of an item alike)
+        # A ) or a ] or a }: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
+        # at its place (the old reader's code, in a head position, in a list and at the end of an item alike). A ] that ends a Square while a ( stands open inside it is the
+        # old reader's code 5 (an unclosed parenthesized form, at a place it finds by the extent of the Square): that is not written yet
         shut:
             list :@ReadList state\open
             while: list\kind = Reader\kind\body && list\line = state\line
@@ -485,8 +535,16 @@ Reader:
                     return: 1
                 list := state\open
             if: list\kind != Reader\kind\bracket || list\closer != state\text[at]
+                if: state\text[at] = ']' && list\kind = Reader\kind\bracket
+                    outer :@ReadList list\below
+                    while: outer != 0
+                        if: outer\kind = Reader\kind\bracket && outer\closer = ']'
+                            return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                        outer := outer\below
                 if: state\text[at] = ')'
                     return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing parenthesis")
+                if: state\text[at] = '}'
+                    return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing brace")
                 return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing bracket")
             if: state\column_count > list\level
                 state\column_count := list\level

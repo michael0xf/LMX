@@ -19,15 +19,22 @@ ReaderCheck:
         reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
         if: reference = 0
             return: 3
+        # the three files are all read, whatever one of them says: what is wrong in each shows in the one run
         result :int arena_root_reference_count\cases(arena root reference count)
         Memory\address\free(reference)
-        if: result != 0
-            return: result
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
         if: reference = 0
             return: 6
-        result := ReaderCheck\arena_reference_count\cases(arena reference count)
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U "stream") != 0
+            result := 7
+        Memory\address\free(reference)
+        count := 0U
+        reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-own-reference.txt" @count)
+        if: reference = 0
+            return: 8
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own") != 0
+            result := 7
         Memory\address\free(reference)
         return: result
     arena_root_reference_count:
@@ -99,12 +106,15 @@ ReaderCheck:
                 cursor@ := cursor@ + 1U
                 return: value
     ---
-    arena_reference_count:
+    arena_reference_count_least_title:
         arena :@KernelArena
         reference :@char
         count :size_t
+        least :size_t
+        const: title :@char
         return: int
-        # each case of the stream file: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source whole
+        # each case of a file in the stream format: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source
+        # whole. The file of the stream, and the file of the cases that no reference of the old reader pins (reader-own-reference.txt)
         cases:
             size_t:
                 at := 0U
@@ -139,11 +149,12 @@ ReaderCheck:
                 Memory\address\free(source)
                 at := next + source_bytes + tree_bytes
                 found := found + 1U
-            Platform\text_code\line("stream cases" (cast: (int) found))
-            Platform\text_code\line("stream equal" (cast: (int) equal))
-            Platform\text_code\line("stream not yet written" (cast: (int) unwritten))
-            Platform\text_code\line("stream wrong" (cast: (int) wrong))
-            if: found < 80U
+            Platform\text\line((cast: (@char) title))
+            Platform\text_code\line("cases" (cast: (int) found))
+            Platform\text_code\line("equal" (cast: (int) equal))
+            Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("wrong" (cast: (int) wrong))
+            if: found < least
                 return: 9
             if: wrong != 0U
                 return: 7

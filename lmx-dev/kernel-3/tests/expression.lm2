@@ -429,6 +429,9 @@ ExpressionCheck:
                 return: BindingCheck\written_at_lmx\copy(written used internal_name)
             current :@KernelLmx type
             while: current != 0
+                # a Structure of the source is the description of what a pointer to it points to, and it is written by its name
+                if: Walk\arena_type_to_int\structure(arena current) != 0
+                    return: BindingCheck\written_at_lmx\copy(written used Names\arena_address\lookup(arena (cast: (@) current)))
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
                 if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     written[used] := '@'

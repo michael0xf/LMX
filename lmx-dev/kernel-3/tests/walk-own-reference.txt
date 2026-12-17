@@ -5408,6 +5408,101 @@ probe:
 list code
   (+= (\ q<@Rec> m<int>)<int> 2<int>)<int>
 text <place>\m += 2
+== path_through_a_member_that_points_to_a_structure 659 67
+Rec:
+    m :int 1
+    wide :long 2L
+    link :@Rec
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\link\m
+list code
+  (\ q<@Rec> link<@Rec> m<int>)<int>
+text <place>\link\m
+== path_ending_in_a_pointer_to_a_structure_is_not_written_yet 657 26
+Rec:
+    m :int 1
+    wide :long 2L
+    link :@Rec
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\link
+list code
+  nyw structure
 == member_of_a_structure_that_an_import_exposes 673 51
 Lay:
     Rec:

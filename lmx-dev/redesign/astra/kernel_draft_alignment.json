@@ -12,7 +12,7 @@
       "target": "lmx-dev/kernel-draft/kernel/admission.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/admission.lm2",
       "previousActiveSha256": "f85f05aab700e04b5d7a51bcfaac6ded78a01a16d9acac2054d632238b75ef5b",
-      "sha256": "1cf8ce454d73d86ed6c667cb7cc70f9643a4d36fbd5a08647a88bc390d722a91"
+      "sha256": "92445c35782696824d6457452b3ad82f6b14f4180d680c4320d3005467fd3583"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/arena.lm2",
@@ -1367,7 +1367,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/admission.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/admission.lm2",
       "previousActiveSha256": "2ba0ffa84aaf9aa4082db2e1123f6e2312bc1cd55c0867367db1b75300bcc826",
-      "sha256": "1cf8ce454d73d86ed6c667cb7cc70f9643a4d36fbd5a08647a88bc390d722a91"
+      "sha256": "92445c35782696824d6457452b3ad82f6b14f4180d680c4320d3005467fd3583"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/arena.lm2",

@@ -2825,7 +2825,7 @@
       "target": "lmx-dev/kernel-3/tests/conversion_table.lm2",
       "sourceSha256": "2943550aa324e47f8b8e98e9d09a53228a3269833ced5d0a55a3556ba9edd383",
       "action": "copied_for_migration",
-      "activeSha256": "f29ea5e508b2065f09964646319b437e6eaa58714c239556c5e157f4dae0c904",
+      "activeSha256": "f28c44bf8276ac2b1be1456e184013edf56244a34cbed452c8ba38ade90da17d",
       "activeDiffersFromArchive": true
     },
     {
@@ -3369,7 +3369,7 @@
       "target": "lmx-dev/kernel-3/tests/static-reference.txt",
       "sourceSha256": "4b6a6eda2585042cd6f624fa0541f511cd1fdd3a6b2fcb35eb0ee03e7cf7208e",
       "action": "copied_for_migration",
-      "activeSha256": "34efec0e0ecb1ff6309e733214b4579ced815255432d95b5b9a659d6ad773c99",
+      "activeSha256": "0658580ef634aaacc3664a7d2f2c5a238037e57b0848b12f8d40b21d1b08b6fa",
       "activeDiffersFromArchive": true
     },
     {
@@ -3521,7 +3521,7 @@
       "target": "lmx-dev/kernel-3/tests/typing-reference.txt",
       "sourceSha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
       "action": "copied_for_migration",
-      "activeSha256": "f00d9327b95bef495105255a6327ba8e7fe368e853a4b259d8d152d39b6b9869",
+      "activeSha256": "cd05e6a8ca70a0f56cf213973a32736a15de328be429c76a38c156fcaf7d823a",
       "activeDiffersFromArchive": true
     },
     {
@@ -4513,7 +4513,7 @@
       "target": "lmx-dev/kernel-draft/tests/conversion_table.lm2",
       "sourceSha256": "65f909ae43f91d151807725bcc018bdac863ddec54a7a949e125044b2cacfb90",
       "action": "copied_for_migration",
-      "activeSha256": "f29ea5e508b2065f09964646319b437e6eaa58714c239556c5e157f4dae0c904",
+      "activeSha256": "f28c44bf8276ac2b1be1456e184013edf56244a34cbed452c8ba38ade90da17d",
       "activeDiffersFromArchive": true
     },
     {
@@ -5065,7 +5065,7 @@
       "target": "lmx-dev/kernel-draft/tests/static-reference.txt",
       "sourceSha256": "36ccfa27df3068ea4b035964703ec5e7df2a81cd39ee5cfd5210f35f127f6c34",
       "action": "copied_for_migration",
-      "activeSha256": "34efec0e0ecb1ff6309e733214b4579ced815255432d95b5b9a659d6ad773c99",
+      "activeSha256": "0658580ef634aaacc3664a7d2f2c5a238037e57b0848b12f8d40b21d1b08b6fa",
       "activeDiffersFromArchive": true
     },
     {
@@ -5217,7 +5217,7 @@
       "target": "lmx-dev/kernel-draft/tests/typing-reference.txt",
       "sourceSha256": "383b5cda7273611f417dbe608ad74a0b32f7b122ded25c384359131eb1be3e6c",
       "action": "copied_for_migration",
-      "activeSha256": "f00d9327b95bef495105255a6327ba8e7fe368e853a4b259d8d152d39b6b9869",
+      "activeSha256": "cd05e6a8ca70a0f56cf213973a32736a15de328be429c76a38c156fcaf7d823a",
       "activeDiffersFromArchive": true
     },
     {
@@ -6305,7 +6305,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/conversion_table.lm2",
       "sourceSha256": "2943550aa324e47f8b8e98e9d09a53228a3269833ced5d0a55a3556ba9edd383",
       "action": "copied_for_migration",
-      "activeSha256": "f29ea5e508b2065f09964646319b437e6eaa58714c239556c5e157f4dae0c904",
+      "activeSha256": "f28c44bf8276ac2b1be1456e184013edf56244a34cbed452c8ba38ade90da17d",
       "activeDiffersFromArchive": true
     },
     {
@@ -6857,7 +6857,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/static-reference.txt",
       "sourceSha256": "4b6a6eda2585042cd6f624fa0541f511cd1fdd3a6b2fcb35eb0ee03e7cf7208e",
       "action": "copied_for_migration",
-      "activeSha256": "34efec0e0ecb1ff6309e733214b4579ced815255432d95b5b9a659d6ad773c99",
+      "activeSha256": "0658580ef634aaacc3664a7d2f2c5a238037e57b0848b12f8d40b21d1b08b6fa",
       "activeDiffersFromArchive": true
     },
     {
@@ -7009,7 +7009,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/typing-reference.txt",
       "sourceSha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
       "action": "copied_for_migration",
-      "activeSha256": "f00d9327b95bef495105255a6327ba8e7fe368e853a4b259d8d152d39b6b9869",
+      "activeSha256": "cd05e6a8ca70a0f56cf213973a32736a15de328be429c76a38c156fcaf7d823a",
       "activeDiffersFromArchive": true
     },
     {

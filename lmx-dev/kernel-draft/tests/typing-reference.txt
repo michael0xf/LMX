@@ -5573,7 +5573,7 @@ probe:
     run:
         z :@char p
 refused E16 1 22 0 1
-== take_declared_range_keeps_the_low_bits 595 23
+== take_declared_range_keeps_the_low_bits 595 36
 Rec:
     m :int 1
     wide :long 2L
@@ -5615,7 +5615,7 @@ probe:
     run:
         z :uint8_t 300
 list code
-  z<uint8_t>
+  z :uint8_t 44U<uint8_t>
 == refuse_declared_inexact 591 21
 Rec:
     m :int 1
@@ -5658,7 +5658,7 @@ probe:
     run:
         z :int 5.5
 refused E16 1 22 0 1
-== take_declared_negative_address 591 20
+== take_declared_negative_address 591 47
 Rec:
     m :int 1
     wide :long 2L
@@ -5700,7 +5700,7 @@ probe:
     run:
         z :@int -1
 list code
-  z<@int>
+  z :@int 18446744073709551615<@int>
 == take_assigned_unsigned 587 37
 Rec:
     m :int 1
@@ -7226,7 +7226,7 @@ probe:
     run:
         [1 << 99]int: z
 refused E18 1 22 0
-== extent_of_an_overflowing_sum 603 154
+== extent_of_an_overflowing_sum 603 146
 Rec:
     m :int 1
     wide :long 2L
@@ -7268,11 +7268,11 @@ probe:
     run:
         [2147483647 + 1]int: z
 list code
-  [2147483647 + 1]int:<[2147483647 + 1]int>
+  [2147483647 + 1]int:<[2147483648]int>
 list head
   (+ 2147483647<int> 1<int>)<int>
 list frame [2147483647 + 1]int
-  z<[2147483647 + 1]int>
+  z<[2147483648]int>
 == refuse_extent_second_axis 597 19
 Rec:
     m :int 1

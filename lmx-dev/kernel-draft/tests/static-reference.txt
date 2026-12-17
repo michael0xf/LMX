@@ -6826,7 +6826,7 @@ probe:
     run:
         sk3
 refused E18 1 21
-== s8_shift_by_the_width_is_refused 606 17
+== s8_shift_by_the_width_of_an_int_is_an_extent 606 36
 Rec:
     m :int 1
     wide :long 2L
@@ -6868,6 +6868,50 @@ probe:
     return: int
     run:
         sk4
+list code
+  sk4<[1099511627776]int>
+== s8_shift_by_the_count_of_64_is_refused 608 17
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [1 << 64]int: sk4b
+    return: int
+    run:
+        sk4b
 refused E18 1 21
 == s8_overflow_is_an_extent 613 33
 Rec:

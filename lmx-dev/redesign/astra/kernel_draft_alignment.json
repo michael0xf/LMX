@@ -744,7 +744,7 @@
       "target": "lmx-dev/kernel-draft/tests/conversion_table.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/conversion_table.lm2",
       "previousActiveSha256": "1e9f53407b3b8b8ead4ec81eb01b19d06d8a29b8c87b867f72bcc6e2c7ba158d",
-      "sha256": "f29ea5e508b2065f09964646319b437e6eaa58714c239556c5e157f4dae0c904"
+      "sha256": "f28c44bf8276ac2b1be1456e184013edf56244a34cbed452c8ba38ade90da17d"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/executor.lm2",
@@ -1229,7 +1229,7 @@
       "target": "lmx-dev/kernel-draft/tests/static-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/static-reference.txt",
       "previousActiveSha256": "36ccfa27df3068ea4b035964703ec5e7df2a81cd39ee5cfd5210f35f127f6c34",
-      "sha256": "34efec0e0ecb1ff6309e733214b4579ced815255432d95b5b9a659d6ad773c99"
+      "sha256": "0658580ef634aaacc3664a7d2f2c5a238037e57b0848b12f8d40b21d1b08b6fa"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/static.lm2",
@@ -1343,7 +1343,7 @@
       "target": "lmx-dev/kernel-draft/tests/typing-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/typing-reference.txt",
       "previousActiveSha256": "383b5cda7273611f417dbe608ad74a0b32f7b122ded25c384359131eb1be3e6c",
-      "sha256": "f00d9327b95bef495105255a6327ba8e7fe368e853a4b259d8d152d39b6b9869"
+      "sha256": "cd05e6a8ca70a0f56cf213973a32736a15de328be429c76a38c156fcaf7d823a"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/typing.lm2",
@@ -2105,7 +2105,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/conversion_table.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/conversion_table.lm2",
       "previousActiveSha256": "a3921b1f09c55bfcaa754dc77a28ce132068c37fa1b6221e427ae85673dcf144",
-      "sha256": "f29ea5e508b2065f09964646319b437e6eaa58714c239556c5e157f4dae0c904"
+      "sha256": "f28c44bf8276ac2b1be1456e184013edf56244a34cbed452c8ba38ade90da17d"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/executor.lm2",
@@ -2590,7 +2590,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/static-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/static-reference.txt",
       "previousActiveSha256": "4b6a6eda2585042cd6f624fa0541f511cd1fdd3a6b2fcb35eb0ee03e7cf7208e",
-      "sha256": "34efec0e0ecb1ff6309e733214b4579ced815255432d95b5b9a659d6ad773c99"
+      "sha256": "0658580ef634aaacc3664a7d2f2c5a238037e57b0848b12f8d40b21d1b08b6fa"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/static.lm2",
@@ -2704,7 +2704,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/typing-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/typing-reference.txt",
       "previousActiveSha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
-      "sha256": "f00d9327b95bef495105255a6327ba8e7fe368e853a4b259d8d152d39b6b9869"
+      "sha256": "cd05e6a8ca70a0f56cf213973a32736a15de328be429c76a38c156fcaf7d823a"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/typing.lm2",

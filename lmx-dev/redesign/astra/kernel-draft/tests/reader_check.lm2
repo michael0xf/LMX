@@ -74,7 +74,7 @@ ReaderCheck:
                     Platform\text\line(path)
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
-                if: mode != 2U
+                if: mode != 2U && ReaderCheck\record_to_int\rewritten(record) = 0
                     answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 3U || operations < 6U))
                     if: answer = 0
                         equal := equal + 1U
@@ -204,6 +204,16 @@ ReaderCheck:
                     made := made + 1U
                     i := i + 1U
                 return: made
+    ---
+    record_to_int:
+        record :size_t
+        return: int
+        # the records of the parser-set file that the ruling on the semicolon changes (FABLE-SEMICOLON-1216: the wrapper around what follows a short form its own semicolon closed
+        # goes): not compared with the old text. Nine of them have no sign and are written from the rule in reader-own-reference.txt; four have one (operations).
+        rewritten:
+            if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
+                return: 1
+            return: record = 927U || record = 952U || record = 1096U || record = 1099U
     ---
     source_size_comments_exact_expected_bytes_show:
         source :@char

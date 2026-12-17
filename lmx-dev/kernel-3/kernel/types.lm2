@@ -1545,7 +1545,10 @@ Types:
                 if: alignment = 0U || (alignment & (alignment - 1U)) != 0U
                     return: 0
                 literal :int (family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical))
-                if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
+                if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical) && family != arena_to_ref_lmx\structure(canonical)
+                    return: 0
+                # the description of a Structure of the source: a row of the family of lmx whose target is the Structure (a user Structure is the description of its values, semantics), the size and the alignment of a link
+                if: family = arena_to_ref_lmx\structure(canonical) && (target = 0 || shape != 0 || bytes != sizeof(KernelLmx) || alignment != sys.alignof(KernelLmx))
                     return: 0
                 if: literal != 0
                     if: Types\arena_type_to_int\scalar(canonical target) = 0 || bytes != Types\item\bytes(target) || alignment != Types\item\alignment(target) || shape != 0

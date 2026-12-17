@@ -624,7 +624,7 @@ Within f's argument, v selects that call's input. The assignments in the table t
 
 **Consumer** is the expression using the supplied value. `satisfies` checks the used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor’s conversion table. It then runs the specified `test`, the analytical part of the check.
 
-The `satisfies` result is cached. A check completed during compilation is already in that cache. Compiled L2 calls `satisfies` afterwards only when user code explicitly requests it; the interpreter and L3 perform the full checks. [§9.2](#admission-stages) gives the execution order.
+The `satisfies` result is cached. A check completed during compilation is already in that cache. Compiled L2 calls `satisfies` afterwards only when user code explicitly requests it; the interpreter and compiled L3 check within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). [§9.2](#admission-stages) gives the execution order.
 
 <a id="callable-admission"></a>
 ### 5.1 Checking the fields in use

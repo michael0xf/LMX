@@ -651,28 +651,28 @@ Reader:
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && (before != ']' || text[at] != '[')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
             head :@KernelLmx 0
-            sign :char ')'
+            closing :char ')'
             if: text[at] = '{'
                 if: at + 1U < stop && text[at + 1U] = '#'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
                 head := Names\arena_bytes_count\intern(state\arena "{" 1U)
-                sign := '}'
+                closing := '}'
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: text[at] = '['
                 head := Names\arena_bytes_count\intern(state\arena "[" 1U)
-                sign := ']'
+                closing := ']'
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
             if: list = 0
                 return: 1
-            list\closer := sign
+            list\closer := closing
             # a Mix mark that begins its line: the rest of the line goes with it (the old reader makes one anonymous Structure of them), which is not written yet
             size_t: k := at
             while: k > 0U && Text\value\is_horizontal_space(text[k - 1U]) != 0
                 k := k - 1U
-            if: sign = '}' && (k = 0U || Text\value\is_line_break(text[k - 1U]) != 0)
+            if: closing = '}' && (k = 0U || Text\value\is_line_break(text[k - 1U]) != 0)
                 list\tail := 1
             state\at := at + 1U
             return: 0

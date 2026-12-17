@@ -1,3 +1,4 @@
+# The old path labels an unsuffixed literal by C99 first-fit (`70000<int>`, `2147483647<int>`); its values and verdicts follow the open-number rule (OPEN-NUMBER-1217); the one walk is the authority (walk-own-reference.txt); the old path is deleted after F6.
 == lit_int 582 19
 Rec:
     m :int 1
@@ -5438,7 +5439,7 @@ list code
 list frame z
   :@int<?>
   a<int>
-== refuse_declared_int_into_uchar 591 21
+== take_declared_int_into_uchar 591 64
 Rec:
     m :int 1
     wide :long 2L
@@ -5479,8 +5480,12 @@ probe:
     return: int
     run:
         z :uchar a
-refused E16 1 22 0 1
-== refuse_declared_pointer_into_int 589 21
+list code
+  z :uchar a<uchar>
+list frame z
+  :uchar<?>
+  a<int>
+== take_declared_pointer_into_int 589 59
 Rec:
     m :int 1
     wide :long 2L
@@ -5521,7 +5526,11 @@ probe:
     return: int
     run:
         z :int p
-refused E16 1 22 0 1
+list code
+  z :int p<int>
+list frame z
+  :int<?>
+  p<@int>
 == refuse_declared_other_pointer 591 21
 Rec:
     m :int 1
@@ -5564,7 +5573,7 @@ probe:
     run:
         z :@char p
 refused E16 1 22 0 1
-== refuse_declared_range 595 21
+== take_declared_range_keeps_the_low_bits 595 23
 Rec:
     m :int 1
     wide :long 2L
@@ -5605,7 +5614,8 @@ probe:
     return: int
     run:
         z :uint8_t 300
-refused E16 1 22 0 1
+list code
+  z<uint8_t>
 == refuse_declared_inexact 591 21
 Rec:
     m :int 1
@@ -5648,7 +5658,7 @@ probe:
     run:
         z :int 5.5
 refused E16 1 22 0 1
-== refuse_declared_negative_address 591 21
+== take_declared_negative_address 591 20
 Rec:
     m :int 1
     wide :long 2L
@@ -5689,7 +5699,8 @@ probe:
     return: int
     run:
         z :@int -1
-refused E16 1 22 0 1
+list code
+  z<@int>
 == take_assigned_unsigned 587 37
 Rec:
     m :int 1
@@ -5948,7 +5959,7 @@ probe:
         str := "abc"
 list code
   (:= str<@char> "abc"<[]char>)<@char>
-== refuse_assigned_int_into_uchar 587 19
+== take_assigned_int_into_uchar 587 40
 Rec:
     m :int 1
     wide :long 2L
@@ -5989,8 +6000,9 @@ probe:
     return: int
     run:
         k := a
-refused E16 1 22 2
-== refuse_assigned_pointer_into_int 587 19
+list code
+  (:= k<uchar> a<int>)<uchar>
+== take_assigned_pointer_into_int 587 37
 Rec:
     m :int 1
     wide :long 2L
@@ -6031,7 +6043,8 @@ probe:
     return: int
     run:
         a := p
-refused E16 1 22 2
+list code
+  (:= a<int> p<@int>)<int>
 == refuse_assigned_other_pointer 589 19
 Rec:
     m :int 1
@@ -6074,7 +6087,7 @@ probe:
     run:
         p := str
 refused E16 1 22 2
-== refuse_assigned_negative_address 588 19
+== take_assigned_negative_address 588 51
 Rec:
     m :int 1
     wide :long 2L
@@ -6115,7 +6128,8 @@ probe:
     return: int
     run:
         p := -1
-refused E16 1 22 2
+list code
+  (:= p<@int> (pre - 1<int>)<int>)<@int>
 == refuse_assigned_inexact 589 19
 Rec:
     m :int 1
@@ -6158,7 +6172,7 @@ probe:
     run:
         a := 5.5
 refused E16 1 22 2
-== refuse_assigned_range 591 19
+== take_assigned_range_keeps_the_low_bits 591 46
 Rec:
     m :int 1
     wide :long 2L
@@ -6199,7 +6213,8 @@ probe:
     return: int
     run:
         h := 70000
-refused E16 1 22 2
+list code
+  (:= h<ushort> 70000<int>)<ushort>
 == refuse_assigned_string_into_int 591 19
 Rec:
     m :int 1
@@ -6288,7 +6303,7 @@ list code
 list frame go
   r<double> => s
   b<int> => t
-== refuse_actual_pointer 592 21
+== take_actual_pointer_into_int 592 80
 Rec:
     m :int 1
     wide :long 2L
@@ -6329,7 +6344,11 @@ probe:
     return: int
     run:
         two\go(p b)
-refused E16 1 22 2 0
+list code
+  (\ two<?> go:<int>)<int>
+list frame go
+  p<@int> => s
+  b<int> => t
 == refuse_actual_inexact 594 21
 Rec:
     m :int 1
@@ -6372,7 +6391,7 @@ probe:
     run:
         two\go(a 5.5)
 refused E16 1 22 2 1
-== refuse_returned_pointer 590 21
+== take_returned_pointer_into_int 590 51
 Rec:
     m :int 1
     wide :long 2L
@@ -6413,7 +6432,10 @@ probe:
     return: int
     run:
         return: p
-refused E16 1 22 0 0
+list code
+  return:<?>
+list frame return
+  p<@int>
 == take_declared_string_into_bare_pointer 591 63
 Rec:
     m :int 1
@@ -6722,7 +6744,7 @@ probe:
         n := x32
 list code
   (:= n<size_t> x32<uint32_t>)<size_t>
-== refuse_other_width_assigned 587 19
+== take_other_width_assigned 587 43
 Rec:
     m :int 1
     wide :long 2L
@@ -6763,8 +6785,9 @@ probe:
     return: int
     run:
         n := u
-refused E16 1 22 2
-== refuse_other_width_declared 592 21
+list code
+  (:= n<size_t> u<uint>)<size_t>
+== take_other_width_declared 592 68
 Rec:
     m :int 1
     wide :long 2L
@@ -6805,7 +6828,11 @@ probe:
     return: int
     run:
         z :size_t u
-refused E16 1 22 0 1
+list code
+  z :size_t u<size_t>
+list frame z
+  :size_t<?>
+  u<uint>
 == refuse_other_width_pointer 594 21
 Rec:
     m :int 1
@@ -6848,7 +6875,7 @@ probe:
     run:
         z :@size_t pu
 refused E16 1 22 0 1
-== refuse_character_is_no_integer 588 19
+== take_character_from_an_unsigned_character 588 41
 Rec:
     m :int 1
     wide :long 2L
@@ -6889,7 +6916,8 @@ probe:
     return: int
     run:
         ch := k
-refused E16 1 22 2
+list code
+  (:= ch<char> k<uchar>)<char>
 == take_int_into_long_declared 590 61
 Rec:
     m :int 1
@@ -7068,7 +7096,7 @@ probe:
         q\wide := a
 list code
   (:= (\ q<@Rec> wide<long>)<long> a<int>)<long>
-== refuse_uint_into_long 590 21
+== take_uint_into_long 590 62
 Rec:
     m :int 1
     wide :long 2L
@@ -7109,7 +7137,11 @@ probe:
     return: int
     run:
         z :long u
-refused E16 1 22 0 1
+list code
+  z :long u<long>
+list frame z
+  :long<?>
+  u<uint>
 == refuse_extent_division_by_zero 594 19
 Rec:
     m :int 1
@@ -7194,7 +7226,7 @@ probe:
     run:
         [1 << 99]int: z
 refused E18 1 22 0
-== refuse_extent_overflow 603 19
+== extent_of_an_overflowing_sum 603 154
 Rec:
     m :int 1
     wide :long 2L
@@ -7235,7 +7267,12 @@ probe:
     return: int
     run:
         [2147483647 + 1]int: z
-refused E18 1 22 0
+list code
+  [2147483647 + 1]int:<[2147483647 + 1]int>
+list head
+  (+ 2147483647<int> 1<int>)<int>
+list frame [2147483647 + 1]int
+  z<[2147483647 + 1]int>
 == refuse_extent_second_axis 597 19
 Rec:
     m :int 1
@@ -8198,7 +8235,7 @@ list code
 list frame add
   r<double> => a
   b<int> => b
-== refuse_signature_actual_pointer 789 20
+== take_signature_actual_pointer_into_int 789 85
 Rec:
     m :int 1
     wide :long 2L
@@ -8249,7 +8286,11 @@ probe:
     return: int
     run:
         api\add(p b)
-refused B7 1 33 2 0
+list code
+  (\ api<@API> add:<int>)<int>
+list frame add
+  p<@int> => a
+  b<int> => b
 == refuse_signature_second_actual_inexact 791 20
 Rec:
     m :int 1
@@ -8510,7 +8551,7 @@ probe:
     run:
         api\add(a b a)
 refused E12 1 33 2 2
-== refuse_method_actual_stays_e16 788 21
+== take_method_actual_pointer_into_int 788 80
 Rec:
     m :int 1
     wide :long 2L
@@ -8561,7 +8602,11 @@ probe:
     return: int
     run:
         two\go(p b)
-refused E16 1 33 2 0
+list code
+  (\ two<?> go:<int>)<int>
+list frame go
+  p<@int> => s
+  b<int> => t
 == extent_of_an_int 594 109
 Rec:
     m :int 1

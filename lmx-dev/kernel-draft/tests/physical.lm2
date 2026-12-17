@@ -353,11 +353,15 @@ PhysicalCheck:
             @byte: five := integer\literal(5), minus_five := word_record_negate\admitted("int" five 1)
             if: minus_five = 0 || (cast: (@int) minus_five)@ != -5
                 return: 100
+            # an integer TYPE holds the low bits of a number (LMX_semantics 2.6, «The built-in conversion between integer types keeps the low bits of the value and does not fail»): 300 in a char is 44 and
+            # -1 in a uint is the greatest uint; a flag holds 0 and 1 only, which is no integer conversion
             @byte:
                 three_hundred := integer\literal(300)
                 one := integer\literal(1)
                 two := integer\literal(2)
-            if: word_record_negate\admitted("char" three_hundred 0) != 0 || word_record_negate\admitted("uint" one 1) != 0 || word_record_negate\admitted("bool" two 0) != 0
+                kept_char := word_record_negate\admitted("char" three_hundred 0)
+                kept_uint := word_record_negate\admitted("uint" one 1)
+            if: kept_char = 0 || (cast: (int) (cast: (@char) kept_char)@) != 44 || kept_uint = 0 || (cast: (@uint) kept_uint)@ != 4294967295U || word_record_negate\admitted("bool" two 0) != 0
                 return: 101
             @byte:
                 truth := word_record_negate\admitted("bool" one 0)
@@ -385,7 +389,8 @@ PhysicalCheck:
             quoted :@byte Records\arena_description_source\write(arena quoted_literal @high)
             if: word_record_negate\admitted("char" quoted 0) = 0
                 return: 106
-            if: (cast: (int) high) < 0 && word_record_negate\admitted("uchar" quoted 0) != 0
+            kept_high :@byte word_record_negate\admitted("uchar" quoted 0)
+            if: kept_high = 0 || (cast: (int) (cast: (@uchar) kept_high)@) != 255
                 return: 107
             return: 0
         spelled:

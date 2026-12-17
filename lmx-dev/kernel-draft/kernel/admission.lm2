@@ -32,7 +32,8 @@ Admission:
         # a value of a numeric TYPE as the translator admits it: exact in an integer one (R137), rounded in a floating one
         number:
             return: Types\arena_type_record_negate\admitted(arena type literal negate)
-        # a non-negative integer literal that fits the bytes of the pointer is its address (decision 7)
+        # an integer literal into a pointer is its address (decision 7): the number goes to the pointer by the row size_t → @ of the table, so it is a size_t, which keeps the low bits of the integer (a negative
+        # one is the address of its two's complement, -1 the greatest one) and does not fail (LMX_semantics 2.6); a pointer narrower than the integer holds its low bytes. A floating number is none
         address:
             given :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
             if: given = 0 || Types\item_to_ref_lmx\numeric(given) = Types\arena_to_ref_lmx\floating_class(arena)
@@ -42,8 +43,6 @@ Admission:
                 return: 0
             address :ulonglong (cast: (@ulonglong) whole)@
             bytes :size_t Types\item\bytes(type)
-            if: bytes < sizeof(ulonglong) && (address >> (8U * bytes)) != 0ULL
-                return: 0
             narrow :uint (cast: (uint) address)
             source :@ @address
             if: bytes = sizeof(uint)
@@ -510,11 +509,12 @@ Admission:
         @KernelLmx: into from
         return: int
         # whether a place of the TYPE into takes a value of the TYPE from, by the descriptions alone (design/stage-3-translator/
-        # P4-EXPRESSIONS.md 7.2): the same TYPE, which is one description by its fields (Admission\arena_left_right_to_int\same); a number
-        # into a number where the table of conversions has the pair and does not forbid it; a pointer into a pointer that points to the same TYPE, to one that points to nothing or lmx, or from one; a number into a
+        # P4-EXPRESSIONS.md 7.2): the same TYPE, which is one description by its fields (Admission\arena_left_right_to_int\same); an integer
+        # into an integer, a character among them, by the built-in conversion, which keeps the low bits and does not fail (LMX_semantics 2.6) and needs no row; any other number into a
+        # number where the table of conversions has the pair and does not forbid it; a pointer into a pointer that points to the same TYPE, to one that points to nothing or lmx, or from one; a number into a
         # pointer, an address; an Array into a pointer to its element, or to nothing, as a string is the pointer to its first character
-        # (the rule of the builder for the declaration of one); a pointer into a number never. What the rules do not name is taken, so that
-        # a refusal is one a rule makes: 1 where it is taken, 0 where it is not. A number written as a literal is judged by
+        # (the rule of the builder for the declaration of one); a pointer into a number where the table has the row of the address into that number (@ → int, @ → size_t), else never. What the rules do not
+        # name is taken, so that a refusal is one a rule makes: 1 where it is taken, 0 where it is not. A number written as a literal is judged by
         # Admission\arena_type_literal_negate\record, by what the TYPE of its place admits of its value
         admitted:
             if: into = 0 || from = 0 || Admission\arena_left_right_to_int\same(arena into from) != 0
@@ -526,9 +526,11 @@ Admission:
                 number_into := (cast: (int) (Types\item_to_ref_lmx\numeric(into) != 0))
                 number_from := (cast: (int) (Types\item_to_ref_lmx\numeric(from) != 0))
             if: number_into != 0 && number_from != 0
+                if: Types\arena_type_to_int\integral(arena into) != 0 && Types\arena_type_to_int\integral(arena from) != 0
+                    return: 1
                 return: ConversionTable\admits\allowed(arena from into)
             if: number_into != 0 && given\family = Types\arena_to_ref_lmx\pointer(arena)
-                return: 0
+                return: Admission\arena_type_to_int\addressed(arena into)
             if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\characters(arena)
                 place_aim :@KernelLmx (cast: (@KernelLmx) (wanted\target)@)
                 if: place_aim = 0 || place_aim = Types\arena_to_ref_lmx\structure(arena)
@@ -543,6 +545,23 @@ Admission:
                 return: 0
             return: 1
     ---
+    arena_type_to_int:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: int
+        # whether the table has the row of an address into the number TYPE (@ → int, @ → size_t): the bare pointer stands for every pointer, and a TYPE of the fields of one that a row names is that TYPE
+        addressed:
+            if: type = 0
+                return: 0
+            bare :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+            if: ConversionTable\admits\allowed(arena bare type) != 0
+                return: 1
+            counted :@KernelLmx Literal\arena_spelled\system(arena "int")
+            if: Admission\arena_left_right_to_int\same(arena type counted) != 0 && ConversionTable\admits\allowed(arena bare counted) != 0
+                return: 1
+            sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")
+            return: (cast: (int) (Admission\arena_left_right_to_int\same(arena type sized) != 0 && ConversionTable\admits\allowed(arena bare sized) != 0))
+    ---
     arena_left_right_to_int:
         arena :@KernelArena
         @KernelLmx: left right
@@ -551,7 +570,8 @@ Admission:
         # description (the book, admission): the same description; two pointers that point to one TYPE; two numbers of one kind (signed,
         # unsigned, logical or floating, a character, a wide character), of one width. So uint and uint32_t are one TYPE, as are float
         # and a 32-bit float spelled another way, and size_t and uint64_t where both are 64 bits; int and long are one on a target whose
-        # long is 32 bits and two where it is 64, char and schar are two (a character is no integer), uint and size_t are two
+        # long is 32 bits and two where it is 64, char and schar are two TYPES, as in C99 (the identity is one thing, the conversion between
+        # them another: they convert by the built-in conversion), uint and size_t are two
         same:
             @KernelLmx: one := left, other := right
             while: one != other

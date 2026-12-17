@@ -19,8 +19,6 @@ TranslationResult:
             if: result = 0
                 return: 0
             fields :@@ (cast: (@@) result\storage)
-            if: Names\arena_slot_bytes_count\bind(arena @fields[0] "l1" 2U) != 0 || Names\arena_slot_bytes_count\bind(arena @fields[1] "errors" 6U) != 0
-                return: 0
             errors_count :size_t 0U
             if: job\failed != 0
                 errors_count := 1U
@@ -28,6 +26,9 @@ TranslationResult:
             if: errors = 0
                 return: 0
             fields[1] := errors
+            # KI 843: a builder binds the name of the record it stores, after the store (kernel-implementation.en.md:843)
+            if: Names\arena_slot_bytes_count\bind(arena @fields[1] "errors" 6U) != 0
+                return: 0
             if: job\failed = 0
                 @LowerText: declarations := job\unit\declarations, methods := job\unit\methods_text
                 if: declarations = 0 || methods = 0 || declarations\used > (cast: (size_t) -1) - methods\used || declarations\used + methods\used > (cast: (size_t) -1) - 4U
@@ -44,13 +45,16 @@ TranslationResult:
                 if: text = 0
                     return: 0
                 fields[0] := text
+                if: Names\arena_slot_bytes_count\bind(arena @fields[0] "l1" 2U) != 0
+                    return: 0
                 return: result
+            # the absent field 0 of a failed result keeps its name (kernel-implementation.en.md:843)
+            if: Names\arena_slot_bytes_count\bind(arena @fields[0] "l1" 2U) != 0
+                return: 0
             diagnostic :@KernelLmx Graph\arena_parent_count\create(arena errors 4U)
             if: diagnostic = 0
                 return: 0
             details :@@ (cast: (@@) diagnostic\storage)
-            if: Names\arena_slot_bytes_count\bind(arena @details[0] "rule" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[1] "container" 9U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[2] "index" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[3] "occurrence" 10U) != 0
-                return: 0
             rule :@char job\refusal\rule
             if: rule = 0
                 rule := "translation_failed"
@@ -59,6 +63,9 @@ TranslationResult:
             details[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @index)
             details[3] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @occurrence)
             if: details[0] = 0 || details[1] = 0 || details[2] = 0 || details[3] = 0
+                return: 0
+            # the names of the details follow their stores (kernel-implementation.en.md:843)
+            if: Names\arena_slot_bytes_count\bind(arena @details[0] "rule" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[1] "container" 9U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[2] "index" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[3] "occurrence" 10U) != 0
                 return: 0
             rows :@@ (cast: (@@) errors\storage)
             rows[0] := diagnostic

@@ -1908,6 +1908,374 @@ probe:
         !p
 list code
   (pre ! p<@int>)<int>
+== lit_double 639 25
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1.5
+list code
+  1.5<ldouble>
+== word_address 638 33
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @a
+list code
+  (pre @ a<int>)<@int>
+== word_address_of_pointer 638 35
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @p
+list code
+  (pre @ p<@int>)<@@int>
+== deref_word 638 34
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p@
+list code
+  (post @ p<@int>)<int>
+== deref_address_word 639 47
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @a@
+list code
+  (post @ (pre @ a<int>)<@int>)<int>
+== deref_pointer_pointer 639 37
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        pp@
+list code
+  (post @ pp<@@int>)<@int>
+== deref_word_of_a_number_is_none 638 31
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a@
+list code
+  (post @ a<int>)<?>
+== deref_char_pointer 640 38
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        str@
+list code
+  (post @ str<@char>)<char>
 == not_of_a_floating_number_is_int 638 35
 Rec:
     m :int 1

@@ -549,6 +549,13 @@ Builder:
                 written_name := Names\arena_slot\lookup(arena @slots[written])
             ---
             tail :@byte (cast: (@byte) slots[written])
+            # the minus that the one-pass reader builds as an operation (`-5`) holds its literal: the literal, negated
+            if: count = 1U
+                operand :@byte Admission\arena_value_name_to_ref_byte\negated(arena tail written_name)
+                if: operand != 0
+                    negate := 1
+                    tail := operand
+                    written_name := Names\arena_address\lookup(arena (cast: (@) operand))
             if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
                 held :@@ (cast: (@@) tail)
                 digits :@KernelLmx (cast: (@KernelLmx) held@)

@@ -184,6 +184,13 @@ Admission:
                         return: (cast: (size_t) -1)
                     item := (cast: (@byte) slots[row\next])
                     name := Names\arena_slot\lookup(walk\arena @slots[row\next])
+                # the minus that the one-pass reader builds as an operation holds its literal
+                if: negate = 0
+                    operand :@byte Admission\arena_value_name_to_ref_byte\negated(walk\arena item name)
+                    if: operand != 0
+                        negate := 1
+                        item := operand
+                        name := Names\arena_address\lookup(walk\arena (cast: (@) operand))
                 if: Admission\arena_value\number(walk\arena item) = 0 && (name != 0 || Admission\arena_value\string(walk\arena item) = 0)
                     return: (cast: (size_t) -1)
                 if: walk\made != 0 && Admission\walk_item_negate_count\put(walk item negate placed) != 0
@@ -412,6 +419,24 @@ Admission:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: length(name) = 1U && ((cast: (@char) name\storage))@ = '['
+    ---
+    arena_value_name_to_ref_byte:
+        arena :@KernelArena
+        value :@byte
+        name :@KernelLmx
+        return: @byte
+        # the operand of a minus that the one-pass reader builds as an operation (`-5`, the elements of `[1 -2]`): a Structure named - that holds one operand; 0 where value is no
+        # such Structure (the old reader's minus is the atom `minus` above, which this does not touch)
+        negated:
+            if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: length(name) != 1U || ((cast: (@char) name\storage))@ != '-'
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) value)
+            if: length(body) != 1U
+                return: 0
+            only :@@ (cast: (@@) body\storage)
+            return: (cast: (@byte) only[0])
     ---
     arena_into_from_to_int:
         arena :@KernelArena

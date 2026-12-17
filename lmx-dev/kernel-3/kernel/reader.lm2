@@ -359,6 +359,11 @@ Reader:
             if: outcome != 0
                 Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
                 return: 0
+            # the fold (kernel/fold.lm2; CORE 2.1: the graph builder folds every subexpression whose operands are known and whose built-in operations give a defined result): each operation of the
+            # roots whose operands are integers that are known is the finished record of its value, from the leaves, before the roots are parted by their semicolons
+            if: Fold\list_to_int\run(ops) != 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
             if: list\mark_count != 0U
                 if: part() != 0
                     return: 0

@@ -618,13 +618,17 @@ Walk:
                 return: 0
             last :char text[count - 1U]
             return: (cast: (int) (last != 'f' && last != 'F' && last != 'l' && last != 'L'))
-        # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe
+        # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe, or with a minus and a digit where it is a finished negative
+        # number (the fold of the reader: a number that an operation of known integers made, named by its canonical spelling, `-5`)
         spelled:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0 || length(name) = 0U
                 return: 0
             first :int (cast: (int) (((cast: (@char) name\storage))@))
+            if: first = 45 && length(name) > 1U
+                second :int (cast: (int) (((cast: (@char) name\storage) + 1U)@))
+                return: (cast: (int) (second >= 48 && second <= 57))
             return: (cast: (int) (first = 34 || first = 39 || (first >= 48 && first <= 57)))
         # how tightly the node at slot binds, which says where the text of an expression needs a bracket (lower.lm2 job_number_to_int strength): an operand never needs one (1000), a prefix
         # operation binds as the unary operations of C (170), a suffix one as the suffixes (160), a conditional 15, an operation of two by the priority of its sign
@@ -981,6 +985,13 @@ Walk:
                 return: Walk\state_form_to_int\note(state "declaration")
             if: Walk\state_slot_to_int\open_number(state slot) != 0
                 return: Walk\state_form_to_int\note(state "floating_precision")
+            # a finished number that is negative (the fold of the reader) is written by its name, the canonical spelling it was given, `-5`: the old Printer writes the literals the parser read, which are
+            # never negative
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: ((cast: (@char) name\storage))@ = '-'
+                if: LowerOut\text_lmx_to_int\add(text name) != 0
+                    return: 2
+                return: 0
             shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2

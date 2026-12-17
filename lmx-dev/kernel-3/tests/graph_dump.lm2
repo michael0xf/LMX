@@ -605,6 +605,10 @@ GraphDump:
                             word\add("0")
                         value_radix\digits(value 8)
                     else:
+                        # a finished number that the fold of the reader made negative holds its two's complement in the bytes of its TYPE: its minus, then its magnitude
+                        if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(literal bytes) != 0
+                            word\add("-")
+                            value := ((cast: (ulonglong) 0) - value) & ((cast: (ulonglong) -1) >> (64U - 8U * bytes))
                         decimal\add(value)
                     ---
                 suffix()

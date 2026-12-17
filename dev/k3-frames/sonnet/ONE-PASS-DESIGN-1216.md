@@ -182,10 +182,11 @@ after a group, a call, an element, an exact name or `++`/`--` (rule A, unchanged
   context below (`Fields ended`/`hand`). A square **glued to the expression before it** is its index (`arr[`, `f(a)[i]`, `m[i][j]`);
   a separated square is a value of its own (`a [i]` and `f(a) [i]` are two values; grammar 2.5). `f(x)` and `.(E)` (a depth modifier
   waits in `wait_depth` for the operation after it; none follows: E9) keep the shapes the parser gives them.
-* **User operators** (fable_pc, from semantics line 1504: "The walker uses only declarations already encountered"): a registration is an
-  ordinary declaration, effective from its place onward, in its list and below. A use before it is an ordinary name: `a plus b` is
-  three values, and the reader refuses nothing. No kernel module uses one; only `tests/registry_check.lm2` does, so they are the
-  last form (F6).
+* **User operators** (CORE section 8; the author, 17 December, [the graph and the expressions without translation](../../../LMX_blog/2026-12-17-graph-and-expressions-without-translation.md)):
+  a user operator is resolved through the operator table; its operators are registered and compiled before the graph that uses them is built, so the
+  reader finds the registered sign in the table and a definition never serves the build it stands in. (The sentence that stood here, «a registration is an
+  ordinary declaration, effective from its place onward», came from a letter of fable_pc and is withdrawn: CORE does not say it.) No kernel module uses
+  one; only `tests/registry_check.lm2` does, so they are the last form (F6).
 * **Comma, semicolon, blank line, `;`**: as today (`Fields separator`, `commaed`): they close the expression and are never stored.
 
 ### 2.5 Closing and folding
@@ -363,7 +364,7 @@ references of the parser stay (stage 1). The census must time at a fraction of t
 * **Adjacency** is only as good as what the contexts keep of it. Today a glued prefix and its word are ONE field with a composite
   name; the reader must see the sign and the word separately at read time (it sees the characters), and `Flatten` must rebuild the
   composite for the old path.
-* **User operators**: a use before the registration is an ordinary name (ruled), so a forward use is no problem of the one pass.
+* **User operators**: found in the operator table, registered and compiled before the graph that uses them is built (CORE section 8): no problem of the one pass.
 * **Time**: the old path and the walk run together during stages 2 and 3, so the census is slower than today until stage 4.
 
 ## 8. Rulings, and what is open
@@ -374,10 +375,9 @@ zero differences per form over the whole corpus, lower_run values unchanged and 
 operators (F6) come last; window Q first.
 
 fable_pc (FABLE-ONE-PASS-RULINGS-1216): (1) fixity from adjacency alone, with the four exceptions of 2.3; (2) the
-conditional of three positions (the condition and the two branches, final after FABLE-CONDITIONAL-1216) and the path as ONE `\` Structure (rules §1, §6); (3) a user operator's registration is an ordinary declaration effective from its place
-onward; (4) a forward TYPE: the record where `T` is visible back and up, else the cell, and the walk decides by the role; (5) E22
+conditional of three positions (the condition and the two branches, final after FABLE-CONDITIONAL-1216) and the path as ONE `\` Structure (rules §1, §6); (3) a user operator is registered and compiled before the graph that uses it is built, and the reader finds it in the operator table (CORE section 8; the first reading of this letter, «an ordinary declaration effective from its place onward», is withdrawn); (4) a forward TYPE: the record where `T` is visible back and up, else the cell, and the walk decides by the role; (5) E22
 refused for a direct call; (6) E8, E15, E16 are translation refusals because "the translator rejects known incompatibility"
-means every translation, E16 by the conversion table, a literal out of its TYPE by the reader. Corrections A to E are in the text:
+means every translation, E16 by the conversion table for the pairs it names; between integer TYPEs, and for a literal out of its TYPE, there is no E16 any more: the built-in conversion keeps the low bits (LMX_semantics 2.6, OPEN-NUMBER-1217). Corrections A to E are in the text:
 a separated square is not an index (2.4); the prefix `\` is no dereference and the doubled backslash is gone (2.1, 2.3); Builder's
 pass goes (4, stage 1b); the walk is plain recursion (3.1); `Flatten` is removed at stage 4 as a condition of acceptance.
 

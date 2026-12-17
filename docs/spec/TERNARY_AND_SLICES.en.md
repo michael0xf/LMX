@@ -20,12 +20,12 @@ return: flag ? (x := first) : (x := second)
 return: `?:`(flag first second)
 ```
 
-The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The infix operand has one left condition occurrence and **one right argument: a group containing the two RAW arms**. The built-in contract retains the condition and branch group; user registration does not introduce a DATA separator. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
+The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. In the graph it is one Structure headed by `?:` with **three operands: the condition and the two RAW arms**. User registration does not introduce a DATA separator. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
 
 <a id="colon-contexts"></a>
 ## 2. Colon contexts and graph boundaries
 
-P0 preserves written occurrences and pairs delimiters by structural nesting, without resolving names or obtaining values. A colon that closes a pending question at the same level does not create a `yes:` Frame. Nested bounded forms and already formed Frames have their own level. Pair a colon with the nearest unmatched question at its level; nested conditionals in either arm remain unambiguous.
+P0 preserves written occurrences and pairs delimiters by structural nesting, without resolving names or obtaining values. Only a separate colon divides the arms: in `flag ? a: b` the form `a: b` is a Frame headed by `a`, and the question mark has no partner. Nested bounded forms and already formed Frames have their own level. Pair a colon with the nearest unmatched question at its level; nested conditionals in either arm remain unambiguous.
 
 | Spelling | Role |
 | --- | --- |
@@ -40,7 +40,7 @@ P0 preserves written occurrences and pairs delimiters by structural nesting, wit
 
 At the current level of an index suffix, `::` supplies two slice separators, not a signature token. A nested group has its ordinary context, including `::`. Outside an index suffix the signature token is unchanged. Strings and exact identifiers still shield their contents. Longest-token recognition preserves `.:`, `:=` and other compound operator tokens before structural single-colon handling. Ordinary `=` is elementwise comparison; a generic dotted `.=` form is not introduced. `.:` has the separate slice-broadcast assignment contract below.
 
-A short colon receiver inside an arm must be bounded, as in `flag ? (f: x) : (g: y)`, or written compactly as `flag ? f(x) : g(y)`. Otherwise a colon at that level already closes the conditional arm. Unmatched questions, absent arms and surplus delimiters fail preparation before effects. P0 handles source punctuation. The Expression grouper receives graph boundaries and source references, never searches for textual parentheses, and accepts equivalent graph-created applications.
+A short colon receiver inside an arm must be bounded, as in `flag ? (f: x) : (g: y)`, or written compactly as `flag ? f(x) : g(y)`. Otherwise the short form takes the rest of the line into its body, the colon of the arms included, and the question mark has no partner. Unmatched questions, absent arms and surplus delimiters fail preparation before effects. P0 handles source punctuation. The Expression grouper receives graph boundaries and source references, never searches for textual parentheses, and accepts equivalent graph-created applications.
 
 <a id="slice-contract"></a>
 ## 3. `[start:stop:step]`
@@ -143,7 +143,7 @@ Native L2 adds no automatic bounds check. This does not make an invalid index va
 L2:
     values :[]int [10 20 30]
     p :@int @values[1]
-    previous :int \(p - 1)
+    previous :int (p - 1)@
 ```
 
 `p - 1` reaches the preceding element within the same valid backing; it is not `values[-1]`. This distinction also matters because interpreted L2 still checks Array bounds. A pointer grants no permission to leave the allocation or violate alignment, lifetime or protection.
@@ -183,8 +183,7 @@ condition ? yes : no
 `?:`(condition yes no)
 ```
 
-The method receives RAW occurrences: one condition through `left` and two
-arms together as one group in `right` in the infix form; the receiver supplies the same roles.
+The method receives three RAW occurrences: the condition and the two arms; the receiver supplies the same roles.
 It obtains the condition once in its original context, admits it under the
 ordinary `if` contract, then obtains only the selected arm in that arm's
 original context. The selected value keeps its identity. Neither grouping,

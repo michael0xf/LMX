@@ -47,3 +47,177 @@ structure fields=1
   structure fields=2
     comment " c"
     atom "x"
+== semi_short_tail 173 1253 0
+WithComma:
+    f: a, b
+WithSemicolon:
+    f: a; b
+    f: a; g: b
+f(a; b)
+(print: a b c; D E f;)
+(print: a b c; D E f)
+(log: print: a b c; D E f;)
+(log: print: a b c; D E f)
+structure fields=7
+  frame head="WithComma" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      atom "b"
+  frame head="WithSemicolon" body=structure fields=4
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "b"
+    frame head="f" body=structure fields=1
+      atom "a"
+    frame head="g" body=structure fields=1
+      atom "b"
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      atom "b"
+  structure fields=2
+    frame head="print" body=structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    structure fields=3
+      atom "D"
+      atom "E"
+      atom "f"
+  structure fields=4
+    frame head="print" body=structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    atom "D"
+    atom "E"
+    atom "f"
+  structure fields=1
+    frame head="log" body=structure fields=4
+      frame head="print" body=structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      atom "D"
+      atom "E"
+      atom "f"
+  structure fields=1
+    frame head="log" body=structure fields=4
+      frame head="print" body=structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      atom "D"
+      atom "E"
+      atom "f"
+== semi_spacing_1 8 84 0
+x: a; b
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  atom "b"
+== semi_spacing_2 7 84 0
+x: a;b
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  atom "b"
+== semi_spacing_3 9 84 0
+x: a ; b
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  atom "b"
+== semi_spacing_4 9 84 0
+x: a;  b
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  atom "b"
+== semi_short_form_pair 67 367 0
+commaShort: a, b, c
+semicolonShort: a; b
+call(int: a, b; ret: int)
+structure fields=4
+  frame head="commaShort" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+  frame head="semicolonShort" body=structure fields=1
+    atom "a"
+  atom "b"
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+== semi_print_ab_c 14 101 0
+print: a b; c
+structure fields=2
+  frame head="print" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+== semi_two_declarations 20 158 0
+x :int 5; y :int 10
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+  frame head="int" body=structure fields=2
+    atom "y"
+    atom "10"
+== semi_head_arg 17 93 0
+head: arg0; arg1
+structure fields=2
+  frame head="head" body=structure fields=1
+    atom "arg0"
+  atom "arg1"
+== semi_blocks_after_short 13 154 0
+x: a; b c; d
+structure fields=3
+  frame head="x" body=structure fields=1
+    atom "a"
+  structure fields=2
+    atom "b"
+    atom "c"
+  structure fields=1
+    atom "d"
+== semi_group_two_short_then_atoms 22 171 0
+(print: a b c; D E f)
+structure fields=1
+  structure fields=4
+    frame head="print" body=structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    atom "D"
+    atom "E"
+    atom "f"
+== semi_group_trailing 23 200 0
+(print: a b c; D E f;)
+structure fields=1
+  structure fields=2
+    frame head="print" body=structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    structure fields=3
+      atom "D"
+      atom "E"
+      atom "f"
+== semi_blocks_before_first 17 227 0
+(a b x: 1; c; d)
+structure fields=1
+  structure fields=4
+    structure fields=2
+      atom "a"
+      atom "b"
+    frame head="x" body=structure fields=1
+      atom "1"
+    structure fields=1
+      atom "c"
+    structure fields=1
+      atom "d"

@@ -366,6 +366,7 @@ Walk:
                 field :int Printer\arena_place\field(arena cell)
                 if: (field = Printer\field\record || field = Printer\field\declaration) && Names\arena_slot\lookup(arena cell) = state\wanted
                     seen :int Walk\state_slot_to_int\kept(state cell)
+                    state\block := 0
                     Walk\state_known_to_int\hit(state seen)
                 if: field = Printer\field\frame
                     Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
@@ -381,6 +382,7 @@ Walk:
             if: state\hits = 0
                 state\first := state\found
                 state\first_place := state\level
+                state\first_block := state\block
                 state\unknown := (cast: (int) (known = 2))
             state\hits := state\hits + 1
             return: 0
@@ -436,6 +438,7 @@ Walk:
                     state\found := 0
                     if: known = 1
                         state\found := type
+                    state\block := 1
                     Walk\state_known_to_int\hit(state known)
                 at := at + 1U
             return: 0
@@ -769,7 +772,8 @@ Walk:
                 return: 2
             return: 0
         # a word: a local is written by its word; a place of the DATA of the method is written as a step of its frame, `lm_s\formal_3` or `lm_x2\formal_0`, which is the frame's and not the walk's
-        # yet: it is written as `<place>`, and the analysis puts the same word where the old text has a step of a frame
+        # yet: it is written as `<place>`, and the analysis puts the same word where the old text has a step of a frame; a local that a block declares (`int: a b`), which the old Lowerer keeps in a field of a frame
+        # of the group (`lm_gp<N>\item_<K>`), as `<local>`
         word:
             arena :@KernelArena state\arena
             state\wanted := Names\arena_slot\lookup(arena slot)
@@ -780,6 +784,10 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
                 if: LowerOut\text_word_to_int\add(text "<place>") != 0
+                    return: 2
+                return: 0
+            if: state\first_block != 0
+                if: LowerOut\text_word_to_int\add(text "<local>") != 0
                     return: 2
                 return: 0
             if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0

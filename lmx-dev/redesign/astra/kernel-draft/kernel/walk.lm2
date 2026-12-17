@@ -1497,6 +1497,7 @@ Walk:
             if: field != Printer\field\frame || state\container = 0
                 return: Walk\state_form_to_int\note(state "path")
             group :@KernelLmx state\container
+            state\wanted := name
             callee :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state group name)
             if: state\named != 1
                 return: Walk\state_form_to_int\note(state "call_method")

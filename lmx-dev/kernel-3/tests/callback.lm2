@@ -186,11 +186,13 @@ CallbackCheck:
             c.lmx_callback_disarm(context\packet)
             released :int Arena\arena\release_attached(arena)
             ThreadMail\arena_item\close(arena owner)
+            # the context is read before the release: the release frees the arena's record, so a read after it is a use after free
+            last_context :@KernelContext arena\context
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
             if: refuse_status != 1 || kept = 0
                 return: 5
-            if: released != 0 || arena\context != 0
+            if: released != 0 || last_context != 0
                 return: 6
             return: 0
         ---

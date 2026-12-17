@@ -178,6 +178,8 @@ In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, 
 
 For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. The common grouper establishes operand boundaries and operation order. The builder knows every kernel operator, including operators spelled with letters. When their operands are known and the result is defined, it computes that result during construction. This rule applies throughout DATA and CODE, including nested expressions, type counters, Array elements and return values.
 
+**How the builder computes.** The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its result is the one that the same expression gives after translation, compiled as C99, not as copied text. The TYPE of a result is therefore the TYPE the expression gives, and no separate choice of a representation is made for it. A number written without a suffix has no TYPE of its own until a role gives it one. An operation of such numbers only is computed in the most precise numeric type of the language that holds its operands and its result exactly: machine integers and floating-point types, `bigint`, `decimal` and `real` ([numeric types](#mathematics)). No single type is chosen for every case. The receiving role then takes the result by its ordinary conversion.
+
 | Written form | Graph contents | Work left for execution |
 |---|---|---|
 | `x :int (2 + 2)` | A directly named leaf `x` with record `{int 4}` | Use the value when consuming the declaration |

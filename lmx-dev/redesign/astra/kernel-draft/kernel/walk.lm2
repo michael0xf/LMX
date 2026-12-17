@@ -389,6 +389,22 @@ Walk:
             state\rule := "a conditional whose branches differ and are not both numbers has no TYPE"
             return: 0
     ---
+    state_cell_pointer_to_int:
+        state :@WalkState
+        cell :@WalkType
+        pointer :@KernelLmx
+        return: int
+        # 1 where the cell holds an integer as written whose value fits the bytes of the pointer TYPE, so that LMX reads it as an address of that TYPE (admission, address); 0 where it does not: a number of
+        # a chosen TYPE, a variable, a minus before a number, a floating number, an operation hold no integer as written, and a pointer is none
+        takes:
+            arena :@KernelArena state\arena
+            if: cell\integer = 0 || Walk\arena_type_to_int\pointer(arena pointer) = 0
+                return: 0
+            bytes :size_t Types\item\bytes(pointer)
+            if: bytes < sizeof(ulonglong) && (cell\magnitude >> (8U * bytes)) != 0ULL
+                return: 0
+            return: 1
+    ---
     state_left_right_to_int:
         state :@WalkState
         @WalkType: left right
@@ -410,12 +426,18 @@ Walk:
             if: right\open != 0 && left\type != 0 && Types\item_to_ref_lmx\numeric(left\type) = Types\arena_to_ref_lmx\floating_class(arena)
                 right\type := left\type
             return: 0
-        # the integer 0 as written beside a pointer in a comparison for equality is a null pointer constant, a pointer of the TYPE of the one beside it (C99 6.5.9). 0
+        # an integer as written beside an ordinary pointer, in the six comparisons and in the two branches of a conditional, is read as an address and takes the TYPE of the pointer (LMX_semantics.en.md
+        # the common type is determined from the operands by the ordinary rules, including contextual literal conversion; #pointer-assignment: the number is checked as an address candidate for the
+        # receiving pointer type, and address zero is admitted as null through the same mechanism, so 0 has no rule of its own; the author, 2 December: nothing but the address is checked). It is
+        # not done for + and -, where the number is an offset, and a number of a chosen TYPE, a minus before a number, a floating number and an operation get no conversion. 0
         nulled:
-            arena :@KernelArena state\arena
-            if: left\zero != 0 && Walk\arena_type_to_int\pointer(arena right\type) != 0
+            if: Walk\state_cell_pointer_to_int\takes(state left right\type) != 0
+                if: left\magnitude != 0ULL
+                    state\addressed := 1
                 left\type := right\type
-            if: right\zero != 0 && Walk\arena_type_to_int\pointer(arena left\type) != 0
+            if: Walk\state_cell_pointer_to_int\takes(state right left\type) != 0
+                if: right\magnitude != 0ULL
+                    state\addressed := 1
                 right\type := left\type
             return: 0
     ---
@@ -645,7 +667,8 @@ Walk:
             out\type := 0
             out\sort := 0
             out\open := 0
-            out\zero := 0
+            out\integer := 0
+            out\magnitude := 0ULL
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\literal || field = Printer\field\record
                 return: literal()
@@ -720,8 +743,9 @@ Walk:
                 return: Walk\state_form_to_int\note(state "operand_form")
             out\type := Literal\arena_radix_value_suffix\target(arena radix digits ending)
             state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
-            if: digits = 0
-                out\zero := 1
+            if: digits = 0ULL || ending = 0
+                out\integer := 1
+                out\magnitude := digits
             return: 0
         # a word: a variable is of the TYPE it was declared with, looked for level by level (Walk find); a name that more than one declaration of one level holds is refused (B5), any other word (a TYPE, a
         # method, a group) is a form that is not written yet
@@ -792,7 +816,7 @@ Walk:
                     Walk\state_left_right_to_int\placed(state left right)
                 else:
                     Walk\state_left_right_to_int\decide(state left right)
-                if: Walk\lmx_text_to_int\among(name "= !=") != 0
+                if: kind = Expression\kinds\comparison
                     Walk\state_left_right_to_int\nulled(state left right)
                 out\type := Walk\state_name_left_right_to_ref_lmx\infix(state name left\type right\type)
                 out\sort := Expression\sorts\value
@@ -874,6 +898,7 @@ Walk:
                 outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
                 Walk\state_left_right_to_int\decide(state first other)
+                Walk\state_left_right_to_int\nulled(state first other)
                 out\type := Walk\state_name_left_right_to_ref_lmx\conditional(state 0 first\type other\type)
                 out\sort := Expression\sorts\value
                 if: tested\type = 0 || first\type = 0 || other\type = 0
@@ -891,12 +916,15 @@ Walk:
         text :@LowerText
         return: int
         # the text of the node at slot as the old Lowerer writes the expression (lower.lm2 job_node_to_int expression), into text: 0 where it is written; 1 where a form of it is not written yet, which state form
-        # says (the conditional, which the old Lowerer refuses), or where the TYPE walk gives it no TYPE. The TYPE walk is made ONCE, over the whole node, here: an operation whose operand has no TYPE has
+        # says (the conditional, which the old Lowerer refuses; an integer taken as an address, which is written with a cast to the TYPE of the pointer, not yet), or where the TYPE walk gives it no TYPE. The TYPE walk is made ONCE, over the whole node, here: an operation whose operand has no TYPE has
         # none, so the TYPE of the root says whether anything in it is refused, and the nodes are written below it without a walk of their own (node)
         written:
+            state\addressed := 0
             checked :int typed()
             if: checked != 0
                 return: checked
+            if: state\addressed != 0
+                return: Walk\state_form_to_int\note(state "address")
             return: node()
         # a node of the expression, written
         node:

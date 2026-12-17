@@ -211,7 +211,7 @@ The `context` modifier requires a typed declaration. In `context: x :int` the ty
 
 In the actual parent's DATA, `x` occupies an input position. In CODE it declares a local place. Signature matching, reflection and `partial` preserve the input position and its type requirement. [Types and binding](LMX_semantics.en.md#context-binding).
 
-Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
+Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 
 An explicit actual fills an own input first. On omission, use the available value from an active frame for the same lexical declaration, then a ready value or retained initializer. If still unfilled, permitted contextual lookup can supply a value. Otherwise ordinary uninitialized-state checks apply.
 
@@ -225,7 +225,7 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 
 Writes to own formals or locals remain their own. Explicit paths and explicitly passed references use ordinary write rules without requiring source `context`. Lookup retains the selected place; it does not create a fallback copy to bypass a restriction.
 
-`S\x := v` changes a clean-graph field's value while preserving its declared type. Assignment to a frame variable changes only its working place. A physical write `S[n] := v` follows the Array rules of the selected execution mode. The translator, interpreter, and native L3 check type admission through `satisfies`.
+`S\x := v` changes a clean-graph field's value while preserving its declared type. Assignment to a frame variable changes only its working place. A physical write `S[n] := v` follows the Array rules of the selected execution mode. The translator checks type admission through `satisfies` once, when the code is compiled; the interpreter checks it on reaching the operation ([limit of automatic checks](LMX_semantics.en.md#automatic-check-limit)).
 
 <a id="private-binding"></a>
 The former `private` receiver is removed. This anchor is retained only for migration; the current contract is [receiving `context`](LMX_semantics.en.md#context-binding). Remove old wrappers and adjust their graph paths rather than replacing them mechanically with `context`.

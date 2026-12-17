@@ -246,7 +246,7 @@ context as another source, and separate operations do not share an implicit comb
 <a id="l3-status"></a>
 ## 4. Interpreter and admission
 
-`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. After compilation, native L2 executes `satisfies` only when explicitly called in user code. The interpreter and native L3 perform maximal checks at reached operations.
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. After compilation, native L2 executes `satisfies` only when explicitly called in user code. The interpreter and native L3 check reached operations within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit).
 
 The interpreter consumes the current source graph under the ordinary role and namespace rules;
 it does not depend on saved translator preparation. Construction establishes known candidate

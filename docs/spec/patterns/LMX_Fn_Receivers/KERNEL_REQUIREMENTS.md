@@ -2,7 +2,7 @@
 
 **Typed context.** `context: int: x` and `context: T: x` (given `lmx: T`) permit caller lookup. An explicit type is required. Preserve the declared type and position of each input. A plain caller field may supply a value. Direct writes into a selected caller place also require `context` there and the ordinary write permissions. See [binding](../../LMX_semantics.en.md#context-binding).
 
-An adapter keeps the resolved requirement and the actual value for ordinary admission. A known failure can be rejected at translation. The interpreter and native L3 check the remaining obligations when reached. Native L2 performs only explicit admission checks.
+An adapter keeps the resolved requirement and the actual value for ordinary admission. A known failure can be rejected at translation. The interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](../../LMX_semantics.en.md#automatic-check-limit). Native L2 performs only explicit admission checks.
 
 **Integration source, not a completed runtime.** The archive contains LMX algorithms and internal bridge contracts. It contains no implementation repository for the LMX kernel. The real kernel must supply or expose the ordinary mechanisms below and execute the acceptance matrix. An interface declaration is not an implementation of that interface.
 

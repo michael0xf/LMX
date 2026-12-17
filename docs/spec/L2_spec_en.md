@@ -304,9 +304,9 @@ equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capa
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
-`A := B` copies elements into A's existing storage. Exact shape and element admission are checked first; the necessary right-side values are retained before the first write. The destination's header, parent, TypeRef, length, and storage address remain in place. Resizing is separate; passing the Array itself by reference uses a pointer.
+`A := B` copies elements into A's existing storage. L3 and interpreted L2 check exact shape and element admission first; native L2 does not check them. The necessary right-side values are retained before the first write. The destination's header, parent, TypeRef, length, and storage address remain in place. Resizing is separate; passing the Array itself by reference uses a pointer.
 
-A pointer supports its target's admitted operations. Assignment obtains the right side once, then uses its actual type to determine the action. A pointer value assigns the pointer; a number is treated as an address. Bare `@` admits every numeric address; a typed pointer checks the target through conversions and `satisfies`. The target TypeRef is stored before its value at a stable address.
+A pointer supports its target's admitted operations. Assignment obtains the right side once, then uses its actual type to determine the action. A pointer value assigns the pointer; a number is treated as an address. Bare `@` admits every numeric address. In L3 and interpreted L2 a typed pointer checks the target through conversions and `satisfies`; native L2 stores the address as it is. The target TypeRef is stored before its value at a stable address.
 
 Zero passes the same address admission and resets the pointer. Failure does not become an attempt to store the number in the target value. If the right side is an Array value, its elements are copied into the target Array's existing storage. A pointer on the right is not dereferenced to find another interpretation.
 
@@ -538,7 +538,7 @@ Unmarked inputs keep their ordinary optional, default, and binding rules. Type a
 
 Writes to own formals or locals remain their own. Explicit paths and explicitly passed references use ordinary write rules without requiring source `context`. Lookup retains the selected place; it does not create a fallback copy to bypass a restriction.
 
-`S\x := v` changes a clean-graph field's value while preserving its declared type. Assignment to a frame variable changes only its working place. A physical write `S[n] := v` follows the Array rules of the selected execution mode. The translator, interpreter, and native L3 check type admission through `satisfies`.
+`S\x := v` changes a clean-graph field's value while preserving its declared type. Assignment to a frame variable changes only its working place. A physical write `S[n] := v` follows the Array rules of the selected execution mode. The translator checks type admission through `satisfies` once, when the code is compiled; the interpreter checks it on reaching the operation ([limit of automatic checks](LMX_semantics.en.md#automatic-check-limit)).
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -791,7 +791,7 @@ shallow field-copy operation. [Full composition rules](LMX_semantics.en.md#compo
 <a id="satisfies"></a>
 ## 14. satisfies
 
-`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. Native L2 does not call `satisfies` automatically after compilation, only explicitly from user code. The interpreter and native L3 perform maximal checks at reached operations.
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. Native L2 does not call `satisfies` automatically after compilation, only explicitly from user code. The interpreter and native L3 check reached operations within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit).
 
 An established correspondence maps required model fields to the candidate's actual physical fields,
 including differing field order. It belongs to the reception or traversal that obtained it and is
@@ -917,7 +917,7 @@ Reuse an addressable native result destination when its lifetime suffices. Other
 
 A reference field retains its exact pointer type; a primitive uses its typed cell. An ordinary graph slot physically holds void*; an alias through Lmx** does not replace that representation. Pointer depth is unrestricted; an evaluation temporary's address does not replace a ready place's own address.
 
-Prefix `\p` follows a reference. When `p\field` selects a field of the clean graph, an assignment to it is a write into the clean graph: the field receives the value and keeps its declared type; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. When `p` addresses an explicitly imported machine record, its ABI governs field access. `@array[i]` addresses an element of the array's backing storage. Native L2 adds no automatic index bounds check. L3 and interpreted L2 use checked access.
+Prefix `\p` follows a reference. When `p\field` selects a field of the clean graph, an assignment to it is a write into the clean graph: the field receives the value and keeps its declared type; the translator checks the value's type once, when the code is compiled, and the interpreter checks it on reaching the assignment ([limit of automatic checks](LMX_semantics.en.md#automatic-check-limit)); native L2 checks nothing. Such a store checks no modifiers. When `p` addresses an explicitly imported machine record, its ABI governs field access. `@array[i]` addresses an element of the array's backing storage. Native L2 adds no automatic index bounds check. L3 and interpreted L2 use checked access.
 
 Taking an address alone gives no lifetime guarantee outside the return rule. During execution, `const` protects a frame or namespace binding and `immutable` protects the value itself. A write to a protected execution place that is visible to the translator is refused at translation time. If such a write reaches native L2 execution, it is unchecked and its result is undefined. [Writing the clean graph](LMX_semantics.en.md#graph-fragment-assignment).
 

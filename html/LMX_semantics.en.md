@@ -79,7 +79,7 @@ For a processor, the translation stages are L3 → L2 → L1 → C99 → L0. A v
 
 L3 supports structural calls, graph changes, arrays, pointers, tables and local actors. L2 additionally provides direct machine interfaces, written as `c.*` under `L2:`.
 
-The interpreter for L2 and L3, and compiled L3, apply the maximum language checks. After compilation, compiled L2 runs `satisfies` only when the program calls it explicitly. See [`satisfies`](#admission) and [machine operations](#external-runtimes).
+The interpreter for L2 and L3, and compiled L3, check no more than the JVM does ([limit of automatic checks](#automatic-check-limit)). After compilation, compiled L2 runs `satisfies` only when the program calls it explicitly. See [`satisfies`](#admission) and [machine operations](#external-runtimes).
 
 ### 1.2. Interpretation and compilation
 

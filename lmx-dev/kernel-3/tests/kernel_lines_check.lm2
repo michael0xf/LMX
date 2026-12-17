@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # is passed over. The answer is how many lines the reader reads, and, for each refusal (its code and its words), how many lines it refuses and the first four of them with their
 # place. A line that the reader reads is checked as a tree: each Structure inside another has it as its parent, an operation (a Structure named by a sign of the table) has no
 # empty operand and the number of operands that its sign allows. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet).
+# After the lines of a file, the file is read whole, as the reader will read it: counted as read (and its tree checked), or refused, with the file, its code, its words and its place.
 KernelLinesCheck:
     return: int
     run:
@@ -14,11 +15,11 @@ KernelLinesCheck:
             return: 1
         table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
         texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
-        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(12U sizeof(size_t)))
+        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
         if: table = 0 || texts = 0 || stats = 0
             return: 2
         Memory\destination_value_count\fill(table 0 96U * sizeof(size_t))
-        Memory\destination_value_count\fill(stats 0 12U * sizeof(size_t))
+        Memory\destination_value_count\fill(stats 0 16U * sizeof(size_t))
         size_t: at := 0U, files := 0U
         while: modules[at] != 0
             end :size_t at
@@ -33,6 +34,8 @@ KernelLinesCheck:
             source :@char TestFile\root_path_out_count\read(root path @size)
             if: source != 0
                 if: KernelLinesCheck\source_size_path_table_texts_stats_to_int\file(source size path table texts stats) != 0
+                    return: 3
+                if: KernelLinesCheck\source_size_path_stats_to_int\whole(source size path stats) != 0
                     return: 3
                 Memory\address\free(source)
                 files := files + 1U
@@ -49,12 +52,58 @@ KernelLinesCheck:
         Platform\text_code\line("trees with an empty operand in an operation" (cast: (int) stats[6]))
         Platform\text_code\line("trees with an operation of a number of operands its sign does not allow" (cast: (int) stats[7]))
         Platform\text_code\line("nodes checked" (cast: (int) stats[8]))
+        Platform\text_code\line("files read whole" (cast: (int) stats[9]))
+        Platform\text_code\line("files refused whole" (cast: (int) stats[10]))
+        Platform\text_code\line("files read whole with a tree that is not sound" (cast: (int) stats[11]))
         size_t: key := 0U
         while: key < stats[2]
             Platform\text_code\line(texts[key] (cast: (int) table[key]))
             Platform\text_code\line("  lines refused so" (cast: (int) table[48U + key]))
             key := key + 1U
         return: 0
+    ---
+    source_size_path_stats_to_int:
+        source :@char
+        size :size_t
+        path :@char
+        stats :@size_t
+        return: int
+        # one file read whole in an arena of its own: counted as read, its tree checked as the lines' trees are, or refused: the file, the words and the code, the line and the column of
+        # the first eighty files refused
+        whole:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(own source size)
+            if: document = 0
+                return: 5
+            if: document\code = 0
+                stats[9] := stats[9] + 1U
+                size_t: sign_count := 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(own @sign_count)
+                counted :@size_t (cast: (@size_t) Memory\count_size\allocate(12U sizeof(size_t)))
+                if: signs = 0 || counted = 0
+                    return: 2
+                Memory\destination_value_count\fill(counted 0 12U * sizeof(size_t))
+                counted[3] := sign_count
+                kind :int KernelLinesCheck\arena_value_signs_stats_to_int\check(own document\root signs counted)
+                if: kind != 0
+                    stats[11] := stats[11] + 1U
+                    if: stats[11] <= 10U
+                        Platform\text_code\line("whole file, tree violation" kind)
+                        Platform\text\line(path)
+                Memory\address\free(counted)
+                Memory\address\free(signs)
+            else:
+                stats[10] := stats[10] + 1U
+                if: stats[10] <= 80U
+                    Platform\text_code\line("whole file refused" document\code)
+                    Platform\text\line(path)
+                    Platform\text_code\line(document\message (cast: (int) document\line))
+                    Platform\text_code\line("column" (cast: (int) document\column))
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            return: 0
     ---
     source_size_path_table_texts_stats_to_int:
         source :@char

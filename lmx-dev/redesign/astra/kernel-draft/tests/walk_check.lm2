@@ -337,7 +337,10 @@ WalkCheck:
                     pushed := 2U
                     Walk\state_slot_out_to_int\type(state inner + side lc)
                     Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
-                    Walk\state_left_right_to_int\decide(state lc rc)
+                    if: use = 1 && Walk\lmx_text_to_int\among(name ":=") != 0
+                        Walk\state_left_right_to_int\placed(state lc rc)
+                    else:
+                        Walk\state_left_right_to_int\decide(state lc rc)
                     if: lc\open != 0
                         first_shown := lc\type
                     if: rc\open != 0
@@ -417,8 +420,8 @@ WalkCheck:
         state :@WalkState
         slot :@@
         return: @@
-        # the block that a run of @ holds, where the Frame at slot is such a run (`@int: p := q`, which is the Frame @ over the Frame int): the slot of the block, which is a Frame headed by a TYPE
-        # and has cells; 0 where the Frame at slot is no run of @ over a block that declares (`@a`, `@a@`, `@(a + b)`)
+        # the block that a run of @ holds, where the Frame at slot is such a run (`@int: p := q`, which is the Frame @ over the Frame int; `@Rec: n := q`, where the TYPE is a Structure of the
+        # source): the slot of the block, which is a Frame that is no sign of the table and has cells; 0 where the Frame at slot is no run of @ over a block (`@a`, `@a@`, `@(a + b)`)
         declared:
             arena :@KernelArena state\arena
             above :@@ slot
@@ -428,8 +431,7 @@ WalkCheck:
                 inner := (cast: (@KernelLmx) above@)
             if: above = slot || Printer\arena_place\field(arena above) != Printer\field\frame || length(inner) = 0U
                 return: 0
-            status :int 0
-            if: Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena above) @status 0 0) = 0 || status != 0
+            if: Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena above)) != 0
                 return: 0
             return: above
     ---

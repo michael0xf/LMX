@@ -59,7 +59,7 @@ Binding: `diag outcome 0`, `diag refusal rule set 0`, `diag used 0`; строк 
 - Прочие правки Binding (квадратные шаги, написания TYPE, записи слов) не затронуты.
 
 ## Typing cases moved from typing-reference.txt (16 Dec, Opus)
-Opus, 16 Dec: the seven named and automatic-TYPE typing cases leave the old Typing reference. Binding, typing and their rules are carried into the one walk; each case keeps its source, its expected lines and its rule. The observed lines are the typing native of 69bf5dfe9 (rc 3, the seven failures). RULE: ruling B/C of Opus (a named automatic TYPE is taken by its label; an automatic input takes no position). The quotation at semantics section 6.1, line 605, was not found in docs/spec/LMX_semantics.en.md at origin main (line 605 is blank there, and the labels rule is fn-public-labels, lines 1783-1813), so the exact quotation is pending from Opus; no wording is invented here.
+Opus, 16 Dec: the seven named and automatic-TYPE typing cases leave the old Typing reference. Binding, typing and their rules are carried into the one walk; each case keeps its source, its expected lines and its rule. The observed lines are the typing native of 69bf5dfe9 (rc 3, the seven failures). RULE: ruling B/C of Opus (a named automatic TYPE is taken by its label; an automatic input takes no position). The quotation is in html/LMX_semantics.en.md, line 605 (checked on origin main at fe7c793f8): «An omitted input gives no type: if no argument fills an input of the type `T`, the call names it, `T := type(x)`. The automatic input takes no position in an ordinary call.»
 
 ### named_actuals_out_of_order
 

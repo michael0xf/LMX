@@ -744,7 +744,7 @@
       "target": "lmx-dev/kernel-draft/tests/kernel_lines_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/kernel_lines_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "52de3f00cb4cc300421f1c83d95c6cac7f0b828e44cf6a535695ddf1a5e7a492"
+      "sha256": "a835e92b628a6c0a1951e643c5d7f4aba532e39cc0a2a3d3f364aea25f0911a4"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/onepass_check.lm2",
@@ -2069,7 +2069,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/kernel_lines_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/kernel_lines_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "52de3f00cb4cc300421f1c83d95c6cac7f0b828e44cf6a535695ddf1a5e7a492"
+      "sha256": "a835e92b628a6c0a1951e643c5d7f4aba532e39cc0a2a3d3f364aea25f0911a4"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/onepass_check.lm2",

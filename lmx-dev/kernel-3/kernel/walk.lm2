@@ -414,18 +414,29 @@ Walk:
                 return: 0
             return: 1
     ---
+    state_other_to_ref_lmx:
+        state :@WalkState
+        other :@WalkType
+        return: @KernelLmx
+        # the TYPE that a bare floating number takes beside the typed operand other: its own where it is a floating TYPE, double beside any other (an integer one)
+        given:
+            arena :@KernelArena state\arena
+            if: other\type != 0 && Types\item_to_ref_lmx\numeric(other\type) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: other\type
+            return: Literal\arena_spelled\system(arena "double")
+    ---
     state_left_right_to_int:
         state :@WalkState
         @WalkType: left right
         return: int
-        # the two operands of an operation that takes them: a floating number as written, with no suffix, is open, and the operation gives it its TYPE (C99 6.4.4.2): double beside any TYPE but an ldouble, which
-        # is its own C TYPE, and ldouble beside an ldouble; two such numbers, or one alone, stand as the widest, ldouble. 0
+        # the two operands of an operation that takes them: a floating number as written, with no suffix, is open, and the operation gives it its TYPE (NUMBER-TABLE-1217 Q4, the author's rule: «автоматически
+        # присвоенный тип автоматически же приводится к реально требуемому»): the TYPE of a floating operand beside it, float, double or ldouble, and double beside an integer one, whose TYPE cannot hold the
+        # fraction (the standard conversion of the primitive types, as C99 does); two such numbers, or one alone, stand as the widest, ldouble. 0
         decide:
-            arena :@KernelArena state\arena
-            if: left\open != 0 && right\open = 0 && right\type != Literal\arena_spelled\system(arena "ldouble")
-                left\type := Literal\arena_spelled\system(arena "double")
-            if: right\open != 0 && left\open = 0 && left\type != Literal\arena_spelled\system(arena "ldouble")
-                right\type := Literal\arena_spelled\system(arena "double")
+            if: left\open != 0 && right\open = 0
+                left\type := Walk\state_other_to_ref_lmx\given(state right)
+            if: right\open != 0 && left\open = 0
+                right\type := Walk\state_other_to_ref_lmx\given(state left)
             return: 0
         # the right operand of an assignment `:=` goes to a place, and the place gives the precision: a floating number as written with no suffix is read in the precision of a floating place (03, numeric
         # operand: `g :float 0.1` and `g := 0.1` are one value). It is the operand of nothing, so for any other place (an integer one, whose admission is exact: R137) it stands alone, as the widest,

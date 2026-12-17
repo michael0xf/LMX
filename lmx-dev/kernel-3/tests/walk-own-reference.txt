@@ -369,7 +369,7 @@ probe:
 list code
   (+ r<double> 0.5<double>)<double>
 text <place> + 0.5
-== floating_beside_float_is_double 643 64
+== floating_beside_float_is_float 643 63
 Rec:
     m :int 1
     wide :long 2L
@@ -414,8 +414,52 @@ probe:
     run:
         g + 0.5
 list code
-  (+ g<float> 0.5<double>)<double>
-text <place> + 0.5
+  (+ g<float> 0.5<float>)<float>
+text <place> + 0.5f
+== add_floating_literal 588 63
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        g + 1.5
+list code
+  (+ g<float> 1.5<float>)<float>
+text <place> + 1.5f
 == floating_beside_ldouble_is_ldouble 644 70
 Rec:
     m :int 1
@@ -1449,7 +1493,7 @@ probe:
         a := 0.5
 list code
   (:= a<int> 0.5<ldouble>)<int>
-== compound_assignment_takes_the_number_as_an_operand 644 45
+== compound_assignment_takes_the_number_as_an_operand 644 44
 Rec:
     m :int 1
     wide :long 2L
@@ -1494,7 +1538,7 @@ probe:
     run:
         g += 0.1
 list code
-  (+= g<float> 0.1<double>)<float>
+  (+= g<float> 0.1<float>)<float>
 == refuse_a_comparison_over_a_refused_operation 645 63
 Rec:
     m :int 1

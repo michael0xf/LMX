@@ -15,7 +15,7 @@ Walk:
             state :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
             if: state = 0
                 return: 0
-            size_t: count := 0U
+            count :size_t 0U
             signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
             if: signs = 0
                 Memory\address\free(state)
@@ -27,7 +27,7 @@ Walk:
                 Memory\address\free(signs)
                 Memory\address\free(state)
                 return: 0
-            size_t: row := 0U
+            row :size_t 0U
             while: row < count
                 entry :@ExpressionSign (signs + row)
                 entry\kind := Walk\lmx_to_int\kind(entry\name)
@@ -162,9 +162,8 @@ Walk:
             if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise
                 state\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
                 return: 0
-            int:
-                plus := Walk\lmx_text_to_int\among(name "+")
-                minus := Walk\lmx_text_to_int\among(name "-")
+            plus :int Walk\lmx_text_to_int\among(name "+")
+            minus :int Walk\lmx_text_to_int\among(name "-")
             if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0 && (plus != 0 || minus != 0)
                 state\rule := "a pointer is moved by a number: the TYPE of the pointer"
                 return: left

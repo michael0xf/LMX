@@ -1,5 +1,7 @@
 # Design: the Message wake-up (16 December 2026) — not coded yet
 
+> Withdrawn by the author on 17 December 2026: «пока не надо лишних механизмов … ребенок должен дергать свой атом у родителя периодически -- он не может долго спать» (LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The wake-up design below is not to be built.
+
 Status: design only, sent to Opus before any code. The sleeps listed here are a known breach of the mail design
 in CORE §7 (docs/spec/CORE.md). Its lines that the sleeps breach, exactly as they stand (lines 693-699, 702-705, 713-714):
 

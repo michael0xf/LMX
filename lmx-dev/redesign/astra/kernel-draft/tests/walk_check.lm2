@@ -360,6 +360,13 @@ WalkCheck:
                         first_shown := lc\type
                     if: rc\open != 0 || rc\type != before_right
                         second_shown := rc\type
+                # a path: the first operand is walked, and each step after it is shown with the TYPE of the member it names in what the path has reached
+                walking :@KernelLmx 0
+                if: use = 5
+                    bc :@WalkType Walk\state_to_ref_type\cell(state)
+                    pushed := pushed + 1U
+                    Walk\state_slot_out_to_int\type(state inner bc)
+                    walking := bc\type
                 at :size_t 0U
                 while: at < length(holder)
                     written[used] := ' '
@@ -375,7 +382,20 @@ WalkCheck:
                         forcing := second_shown
                     if: use = 2 && cell\open != 0
                         forcing := cell\type
-                    used := WalkCheck\state_slot_written_used_given_to_size_t\tree(state inner + at written used forcing)
+                    if: use = 5 && at >= 1U
+                        walking := Walk\state_type_slot_to_ref_lmx\step(state walking inner + at)
+                        used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
+                        written[used] := '<'
+                        used := used + 1U
+                        if: walking != 0
+                            used := ExpressionCheck\arena_type_written_used\spelled(arena walking written used)
+                        else:
+                            written[used] := '?'
+                            used := used + 1U
+                        written[used] := '>'
+                        used := used + 1U
+                    else:
+                        used := WalkCheck\state_slot_written_used_given_to_size_t\tree(state inner + at written used forcing)
                     at := at + 1U
                 state\top := state\top - pushed
                 written[used] := ')'

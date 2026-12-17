@@ -208,6 +208,14 @@ Walk:
         # reads a bare link otherwise: the contents of the linked Array are grouped within their own region; LMX_semantics.en.md `lmx` is a typed pointer to an LMX Structure, `@link@ = link`)
         link:
             return: (cast: (int) (type != 0 && type = Types\arena_to_ref_lmx\structure(arena)))
+        # whether it is a Structure of the source, which serves as its own description («For a user Structure the Structure itself serves as that description», semantics): its cells are its declarations. It is
+        # no TYPE of the system, no pointer, no Array, not the TYPE lmx, and it has a parent in the graph and cells of its own
+        structure:
+            if: type = 0 || type = Types\arena_to_ref_lmx\structure(arena) || length(type) = 0U || type\parent = 0
+                return: 0
+            if: Types\arena_type_to_ref_lmx\system_name(arena type) != 0 || Walk\arena_type_to_int\pointer(arena type) != 0 || Walk\arena_type_to_int\array(arena type) != 0
+                return: 0
+            return: 1
         # whether it is an Array, of the family characters: an operation over one is elementwise, which the walk does not write yet
         array:
             if: type = 0
@@ -722,7 +730,10 @@ Walk:
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             if: name = 0 || row = 0
                 return: 0
-            return: (cast: (int) (row\kind = Expression\kinds\address && Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) slot@)) = 3))
+            use :int Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) slot@))
+            if: use = 5
+                return: 1
+            return: (cast: (int) (row\kind = Expression\kinds\address && use = 3))
     ---
     state_slot_out_to_int:
         state :@WalkState
@@ -879,7 +890,35 @@ Walk:
                 return: conditional()
             if: use = 3
                 return: suffix()
+            if: use = 5
+                return: path()
             return: Walk\state_form_to_int\note(state "path")
+        # a path of steps `a\b\c` (use 5): the first operand is walked, each step after it is the NAME of a member of what the walk has so far (state_type_slot_to_ref_lmx step), and the TYPE of the path is that
+        # of its last member (the semantics: «the whole path object\field\nested is one LMX Structure headed by `\`; its storage holds the steps in source order»). A step that is no word, a computation or an
+        # occurrence, is a form not written yet
+        path:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            operands :@@ (cast: (@@) holder\storage)
+            if: state\top + 1U > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            base :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state operands base)
+            current :@KernelLmx base\type
+            at :size_t 1U
+            while: outcome = 0 && at < length(holder)
+                if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                    outcome := Walk\state_form_to_int\note(state "path")
+                else:
+                    current := Walk\state_type_slot_to_ref_lmx\step(state current operands + at)
+                at := at + 1U
+            if: outcome = 0
+                out\sort := Expression\sorts\value
+                out\type := current
+                if: current = 0
+                    state\rule := "a member of a path has the TYPE of its declaration in the Structure that the path has reached (semantics, paths); where there is none the path has none"
+            state\top := state\top - 1U
+            return: outcome
         # an operation of two operands: both are walked, an Array operand is a form that is not written yet (an operation over Arrays is elementwise), a number open to the operation takes the TYPE
         # the other operand gives it, then the TYPE is made of the TYPEs of the two
         infix:
@@ -1022,6 +1061,32 @@ Walk:
                     outcome := Walk\state_form_to_int\note(state "arms")
             state\top := state\top - 3U
             return: outcome
+    ---
+    state_type_slot_to_ref_lmx:
+        state :@WalkState
+        current :@KernelLmx
+        slot :@@
+        return: @KernelLmx
+        # the TYPE of the member that the step at slot selects in a value of the TYPE current: the pointers that a path starts with are all followed («repeated backslashes do not specify dereference depth»,
+        # semantics, paths and computed steps), what is left must be a Structure of the source, and the member is the one declaration of the name among its cells; 0 where it is none of those: no TYPE, an
+        # Array or a link (not written yet), a name that is declared no time or more than once (an occurrence chosen by an expression is not written yet), or a member whose TYPE the walk does not know
+        step:
+            arena :@KernelArena state\arena
+            container :@KernelLmx current
+            while: Walk\arena_type_to_int\pointer(arena container) != 0
+                container := Walk\arena_type_to_ref_lmx\target(arena container)
+            if: Walk\arena_type_to_int\structure(arena container) = 0
+                return: 0
+            state\wanted := Names\arena_slot\lookup(arena slot)
+            state\hits := 0
+            state\unknown := 0
+            state\level := 2
+            state\block := 0
+            state\found := 0
+            Walk\state_container_limit_to_int\scan(state container (cast: (size_t) -1))
+            if: state\hits != 1 || state\unknown != 0
+                return: 0
+            return: state\first
     ---
     state_operands_which_assign_to_ref_lmx:
         state :@WalkState
@@ -1171,6 +1236,8 @@ Walk:
             use :int Operations\list_node_to_int\usage(state\ops holder)
             if: use = 4
                 return: Walk\state_form_to_int\note(state "conditional")
+            if: use = 5
+                return: path()
             if: use < 1 || use > 3
                 return: Walk\state_form_to_int\note(state "path")
             if: use = 1
@@ -1178,6 +1245,27 @@ Walk:
             if: use = 2
                 return: prefix()
             return: suffix()
+        # a path `a\b\c`: its first operand, in brackets where it binds less than a path does, then each step as a backslash and its name
+        path:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            operands :@@ (cast: (@@) holder\storage)
+            wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
+            if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome :int Walk\state_slot_text_to_int\node(state operands text)
+            if: outcome != 0
+                return: outcome
+            if: wrap != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            at :size_t 1U
+            while: at < length(holder)
+                if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                    return: Walk\state_form_to_int\note(state "path")
+                if: LowerOut\text_char_to_int\put(text '\\') != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena operands + at)) != 0
+                    return: 2
+                at := at + 1U
+            return: 0
         # whether the node can be written at all: the TYPE walk must give it a TYPE, which an operation whose operands C does not allow has not, nor has an operation over an operand that has none (its
         # text is refused: `no TYPE by the rules`); 0 where it has one; 1 where it has none or holds a form that is not written yet, which state form says
         typed:

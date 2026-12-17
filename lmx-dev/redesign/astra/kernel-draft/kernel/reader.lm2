@@ -686,8 +686,9 @@ Reader:
             state\at := past
             return: 0
         # A colon glued to a word and spaced from the word before it: the single declaration `x :T tail`. The word before it, which stands last among the fields of the list, is
-        # the head of a Frame whose body holds the atom `:T` first and then the tail of the line; a comma ends it. Where the word before it is no plain word that stands alone, or
-        # the TYPE is anything but a plain word (`@T`, `[n]T`, `(T)`), it is not written yet.
+        # the head of a Frame whose body holds the atom `:T` first and then the tail of the line; a comma ends it. T is a plain word, or a run of @ before a plain word or alone
+        # (`:@Node`, `:@@byte`, `:@@`), written as one atom with its colon; where the word before it is no plain word that stands alone, or T is anything else (`[n]T`, `(T)`), it is
+        # not written yet.
         declaration:
             text :@char state\text
             ops :@OperationList state\open\ops
@@ -703,9 +704,11 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
             size_t: i := at + 1U
+            while: i < past && text[i] = '@'
+                i := i + 1U
             while: i < past && text[i] != '@' && text[i] != '{'
                 i := i + 1U
-            if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '@' || text[past] = '{'))
+            if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
             # the word leaves the fields of the list and heads the Frame
             size_t: root := ops\index
@@ -739,6 +742,9 @@ Reader:
                 return: Reader\state_at_past_to_int\word(state at after)
             if: behind != 0
                 return: Reader\state_at_past_to_int\suffixes(state at after)
+            # @( and @[ glued: the call form, a Frame headed by the run of @, as a word glued to a bracket is (the old reader reads it so, and Expression lists its body apart)
+            if: text[after] = '(' || text[after] = '['
+                return: Reader\state_at_past_to_int\bracketed(state at after)
             return: Reader\state_at_past_to_int\prefixes(state at after)
         # A quoted text on the line: a string or a character of the C form, or an exact name between backquotes: one atom, spelled as written with its quotes. Where it does not
         # close on the line (a block of lines), holds a mark ({) in a string, stands glued to what is before it, or is followed by what makes it a head or a part of a run, it

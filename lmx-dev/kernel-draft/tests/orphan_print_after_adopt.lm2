@@ -37,4 +37,14 @@ OrphanPrintAfterAdoptCheck:
         if: Orphan\ledger_child_now_limit\adopt(ledger, orphan, base + 5U, 10U) != 0
             return: 64
         Platform\text\line("orphan print after adoption: one line")
+        # the close of the executor stops R0's tree and answers 0 only when every lane has ended: the test returns after that
+        # (a lane left alive read freed memory when the test returned, ASan on WSL, 17 December)
+        closed :int Executor\item_to_int\close(launch)
+        tries :int 0
+        while: closed = 1 && tries < 5000
+            Platform\ms\milliseconds(1U)
+            closed := Executor\item_to_int\close(launch)
+            tries := tries + 1
+        if: closed != 0
+            return: 90
         return: 0

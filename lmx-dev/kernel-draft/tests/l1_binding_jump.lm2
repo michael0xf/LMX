@@ -3,6 +3,7 @@ include: "<string.h>"
 
 # Exercises the generated-L1 Binding seam, not source-LMX goto or P5 exception delivery.
 L1BindingJumpCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

@@ -11,6 +11,7 @@
 # split of parts, and the graph of the PARSER is compared exactly (the Builder is not asked: BuilderPairCheck reads what it makes of the pair); a refusal by
 # its code and place. The readings before the rule are in p0-colon-before.txt, each under its label.
 P0ColonCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

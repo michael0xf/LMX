@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # is LowerUnit in layout.lm2; the lowering of one method into it is Lower\unit_grouping_to_int\method. Nothing here walks the graph of
 # a method: it holds what the methods leave, and writes it out in the order of the program, a group once with all the methods in it.
 LowerPlan:
+    import: @layout
     # a new unit over the roots of the program (the array of the documents that were read) and the target it is written for, the name of the branch an os
     # Structure takes (0 for none): 0 where memory is short
     to_ref_unit:

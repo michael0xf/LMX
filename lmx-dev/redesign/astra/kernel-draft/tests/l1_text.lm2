@@ -4,6 +4,7 @@ include: "<stddef.h>"
 # identifier writer, the C99 string writer and the C spelling of system TYPEs (ctype); the receivers sys\c are checked by
 # L1ReceiversCheck. Each failed check returns its own code.
 L1TextCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

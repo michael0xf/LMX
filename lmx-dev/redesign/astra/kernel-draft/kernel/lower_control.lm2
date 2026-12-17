@@ -4,6 +4,7 @@ include: "<stddef.h>"
 # P2 validates their definitions and references within each function. This
 # writes neither a source-language goto nor any P5-only side table for P2.
 LowerControl:
+    import: @layout
     text_number_indent_to_int:
         out :@LowerText
         size_t: number indent

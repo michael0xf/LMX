@@ -3,6 +3,7 @@
 # owner publishes it in its graph or an asynchronous caller releases it after joining. The native carrier/accessor is separate.
 
 Callback:
+    import: @layout
     Entry :: @(Callback\arguments)
     arguments:
         argument :@

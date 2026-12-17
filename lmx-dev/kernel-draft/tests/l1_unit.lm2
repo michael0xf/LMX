@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # refuses, and a methods root with a group that is no Structure, each make the unit 0 and write their rule. The hash of the path
 # Clock\ticks is computed apart (FNV-1a 64, the rule of section 7n). Each failed check returns its own code.
 L1UnitCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

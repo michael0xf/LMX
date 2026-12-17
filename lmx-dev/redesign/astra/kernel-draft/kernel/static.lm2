@@ -14,6 +14,7 @@ include: "<stddef.h>"
 # expression has names (Typing) or is made of records alone (Extent). Nothing here reads a name of the program, but the spelling of a number
 # that its record keeps for a name, which says whether the number was written with a suffix.
 Static:
+    import: @layout
     # what a static integer is: none, where it is not one known before the program runs, a value, or a constant expression whose
     # evaluation is not defined
     states:

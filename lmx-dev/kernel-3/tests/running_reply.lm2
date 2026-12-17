@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # ticket is its own from the inbox (the selective receive) and leaves every other reply there. The case is a program of its own,
 # with its own R0 Thread, as running_loop is.
 RunningReplyCheck:
+    import: @layout
     return: int
     gate:
         argument :@

@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # The refusal codes name a stage only. The squeezed cases do not establish that every refusal at either stage is OOM.
 ArraySnapshotReasonCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(32768U)

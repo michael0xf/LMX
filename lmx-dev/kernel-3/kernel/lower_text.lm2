@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # layout.lm2) that every writer takes as an actual, so that no writer holds state in its DATA; once memory runs short the text is
 # failed, and every writer after that refuses to write.
 LowerOut:
+    import: @layout
     # a new empty text; 0 where memory is short
     to_ref_text:
         return: @LowerText

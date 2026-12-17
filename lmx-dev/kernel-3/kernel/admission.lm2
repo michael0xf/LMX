@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # where the value is not admitted; the declaration then stays its tree, which is no error. The record keeps the TYPE,
 # the value and the name, not how they were written.
 Admission:
+    import: @layout
     arena_type_literal_negate:
         arena :@KernelArena
         type :@KernelLmx

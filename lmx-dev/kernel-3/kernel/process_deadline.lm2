@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 ProcessDeadline:
+    import: @layout
     Entry :: @(ProcessDeadline\payload)
     arena_deadline:
         arena :@KernelArena

@@ -6,6 +6,7 @@ include: "<stdint.h>"
 # type expression in that frame before passing extents here. There is no
 # spelling cache and no global interning of an evaluated type instance.
 FrameTypes:
+    import: @layout
     frame_arena_element_axes:
         frame_arena :@KernelArena
         @KernelLmx: element axes

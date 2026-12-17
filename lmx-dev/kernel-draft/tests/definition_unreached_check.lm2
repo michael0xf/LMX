@@ -1,6 +1,7 @@
 # An uncalled, unexported user definition is outside the emitted unit.  Its
 # spelling may equal the generated path without creating a C collision.
 DefinitionUnreachedCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

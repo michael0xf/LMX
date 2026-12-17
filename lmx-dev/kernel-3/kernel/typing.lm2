@@ -11,6 +11,7 @@ include: "<stddef.h>"
 # refuses nothing, and a place that takes a value judges only what both sides are known of. The typing is made once, over the nodes of
 # the walk, after every list is grouped and every contract is read.
 Typing:
+    import: @layout
     walk_to_int:
         walk :@ExpressionWalk
         return: int

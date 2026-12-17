@@ -1,6 +1,7 @@
 include: "<string.h>"
 
 GraphTransfer:
+    import: @layout
     arena_address:
         arena :@KernelArena
         address :@byte

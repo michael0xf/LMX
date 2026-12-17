@@ -10,6 +10,7 @@ include: "<stddef.h>"
 # reader does what it does as the lists close, except that it leaves a number as written where the number is an operand (its TYPE is for the operation or the place to give), which the
 # pass types: that is counted apart, and nothing else may change. The graphs on which it changes something else, or on which it fails, are counted, the first four of the lines with their place.
 KernelLinesCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

@@ -2,6 +2,7 @@ include: "<stddef.h>"
 
 # This control runs the service as a real child and sends two materialized donor requests through its mailbox.
 TranslationServiceStartCheck:
+    import: @layout
     Host :: @(TranslationServiceStartCheck\lexical)
     bindings:
         starting :@Host @(TranslationServiceStartCheck\lexical\starting)

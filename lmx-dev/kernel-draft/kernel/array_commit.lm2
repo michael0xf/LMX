@@ -3,6 +3,7 @@ include: "<stdint.h>"
 # Commit an already rooted snapshot into an existing owner-local Array. This bounded operation admits the same
 # canonical TYPE and at most one unknown axis; it does not create a snapshot or deliver a language failure.
 ArrayCommit:
+    import: @layout
     arena_item_to_int:
         arena :@KernelArena
         item :@KernelLmx

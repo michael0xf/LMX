@@ -2,6 +2,7 @@
 # spelled pairs are the same on every canonical arena (case 2 turned around); a child on the parent's canonical arena gives the
 # parent's answers (case 1); the Post of a child is its own (case 3). Each failing check returns its own code.
 ChildCheck:
+    import: @layout
     return: int
     run:
         parent :@KernelArena Message\chunk_size\open(4096U)

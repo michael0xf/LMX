@@ -4,6 +4,7 @@ include: "<stddef.h>"
 # heads, and the search for an L1 frame in sources read by L1Graph through the one parser. Each failed check returns its
 # own code.
 L1StateCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

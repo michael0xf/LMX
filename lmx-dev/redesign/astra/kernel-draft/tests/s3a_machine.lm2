@@ -9,6 +9,7 @@
 # descriptor (the address of a descriptor never proves a mismatch of recipes, nor does the same spelling prove one type) and, where both have a head, whether the two recipes are the same text;
 # the answer of Arrays\arena_description_product_unknown\read on the marker axis (mode 3). A placed declaration is a record item of the body, an unplaced one a frame; both are collected.
 S3aMachineCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

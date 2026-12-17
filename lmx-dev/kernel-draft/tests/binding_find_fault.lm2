@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # The interposer must refuse the first allocation for INITIAL/DECLARE/LOOKUP
 # and the second allocation for GROW. Without that interposer this test fails.
 BindingFindFaultCheck:
+    import: @layout
     return: int
     run:
         if: Platform\name\environment("LMX_BIND_FIND_FAULT") = 0 || Thread\ref_lmx\current() != 0

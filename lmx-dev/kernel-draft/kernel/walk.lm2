@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # reads the graph and never writes to it. The rules are those of Typing (walk_number_closed_to_int, its word and its literal), written for the operations that the reader builds: an
 # operation is a Structure named by its head, whose use Operations says, so that there is no table of nodes, no Operand class and no log of Binding.
 Walk:
+    import: @layout
     arena_to_ref_state:
         arena :@KernelArena
         return: @WalkState

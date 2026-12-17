@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # return with and without a value; the blocks if and while; nested blocks; and the refusals of a composite head, of a
 # block without its body, of a refused value, and of the limits of := (section 7m). Each failed check returns its own code.
 L1EmitStmtCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

@@ -3,6 +3,7 @@
 # in this order: allocations, growth, searches, name rows, live arenas. An increment with no record counts on the
 # diagnostic c.lmx_unattributed. Only this wrapper names the C variables.
 Counts:
+    import: @layout
     set:
         record :@KernelLmx
         return: int

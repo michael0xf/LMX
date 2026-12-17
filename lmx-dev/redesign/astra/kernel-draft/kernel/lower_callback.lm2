@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # Native callback doors used by the translated unit. The exported L1 methods
 # use the same call frames as its other methods.
 LowerCallback:
+    import: @layout
     release_state:
         needed :int 1, written :int 2
     ---

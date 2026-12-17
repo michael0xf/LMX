@@ -5,6 +5,7 @@
 # A kind is the word of the form itself (struct, enum, fnptr, foreign, type), never a numeric code. A check returns its
 # problem as a text, and 0 when the item is accepted. The state of the job is the record of L1State (job).
 L1Headers:
+    import: @layout
     heads:
         arena :@KernelArena
         head :@KernelLmx

@@ -3,6 +3,7 @@
 # like any other, bound, grouped and lowered into the unit; the lowering finds it by its path and adds it to the work of the unit where a form
 # needs it. A program that holds none of the forms does not call it.
 Lowered:
+    import: @layout
     # The translator has resolved the element. The same offset addresses the
     # process system types in every instance. The offset just past them denotes
     # the bare pointer root. No spelling crosses the native call boundary.

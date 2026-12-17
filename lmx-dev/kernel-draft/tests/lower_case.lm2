@@ -8,6 +8,7 @@ include: "<stddef.h>"
 # exit 3. The second step of the case (the C compiler and the run) is the manifest's; this program is its first. With no entry named it lowers nothing and
 # exits 0, which is what the manifest sees of it when it runs the case as a program.
 LowerCaseCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

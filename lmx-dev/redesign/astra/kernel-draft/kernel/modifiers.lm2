@@ -3,6 +3,7 @@
 # no modifier combinations in TYPE descriptors. This API is explicit graph
 # preparation/interpretation work, never injected into native loads/stores.
 Modifiers:
+    import: @layout
     head_address:
         head :@@
         address :@

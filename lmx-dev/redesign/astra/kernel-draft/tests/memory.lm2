@@ -2,6 +2,7 @@ include: "<stdio.h>"
 include: "<string.h>"
 
 MemoryCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(1024U)

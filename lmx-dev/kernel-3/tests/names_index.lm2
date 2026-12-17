@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # The derived tables of the names relation (Names): whatever was interned, bound, bound again, dropped and made again, a table answers as a walk of the
 # rows from the newest does. 3000 spellings and 3000 addresses, so that both tables are widened more than once (they start at 1024 slots, half full).
 NamesIndexCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

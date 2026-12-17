@@ -15,6 +15,7 @@ include: "<stddef.h>"
 # a sizeof and a length one, a return one at most, a declaration its NAME and one initializer, and an index one or the parts of a
 # slice (E17).
 Expression:
+    import: @layout
     # how a node of the tree of an expression is formed
     forms:
         operand :int 1

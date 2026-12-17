@@ -11,6 +11,7 @@ include: "<stddef.h>"
 # integer must be a value that a size_t holds. A square that is static and not defined (Static states) is none to the builder, and is
 # refused where a head is read with its extent (E18).
 Extent:
+    import: @layout
     arena_square_to_ref_byte:
         arena :@KernelArena
         square :@KernelLmx

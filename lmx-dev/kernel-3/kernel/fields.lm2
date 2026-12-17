@@ -7,6 +7,7 @@ include: "<stddef.h>"
 # (stream\nested). A comma is read in one place (separator) and never reaches the graph; := is an atom, and so is a :
 # with no head before it. Every [...] is read alike; its meaning is read at compilation or interpretation (html/LMX_grammar.en.md#array-rank-and-values, "5. Square regions and modifiers").
 Fields:
+    import: @layout
     kind:
         item :int 0
         list :int 1

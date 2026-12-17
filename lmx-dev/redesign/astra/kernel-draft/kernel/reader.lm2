@@ -10,6 +10,7 @@ include: "<stddef.h>"
 # It answers with the document of the old reader (Parser arena_source_count open), so that the tests and the printers of the old reader serve it: `root` is the Structure
 # of the text, or `code`, `line`, `column` and `message` say why it was refused.
 Reader:
+    import: @layout
     # how a list ends: the root with the end of the text, a head's body with a line at a shallower level, an anonymous Structure that a deeper line opened (or the one that
     # takes the later lines of a body that had fields on its line) the same way
     kind:

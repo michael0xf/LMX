@@ -4,6 +4,7 @@
 # and comes after the Structure (a call names its target this way). A Structure that is not under the root is refused. The text is
 # a new buffer that the caller frees; 0 where refused.
 L1Path:
+    import: @layout
     arena :@KernelArena
     @KernelLmx:
         unit_body := 0

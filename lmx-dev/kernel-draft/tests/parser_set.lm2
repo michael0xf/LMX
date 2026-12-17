@@ -8,6 +8,7 @@ include: "<stddef.h>"
 # service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
 # rule, .(E), the squares and heads give theirs.
 ParserSetCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

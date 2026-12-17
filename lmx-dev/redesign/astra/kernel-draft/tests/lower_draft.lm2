@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # unit. A method the lowering refuses is counted by its rule, and the first forty examples of each rule are written with the module, the group, the method and the word
 # the refusal stands at. The check is a census while refusals stand, and its exit is 0 with them counted: when none is left it is the gate of P5 and fails on one.
 LowerDraftCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

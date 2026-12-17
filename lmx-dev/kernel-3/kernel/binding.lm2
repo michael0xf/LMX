@@ -19,6 +19,7 @@ include: "<stddef.h>"
 # or no nonnegative integer, is refused (B2), and a number written as an expression is bound with the mark of the run-time selection (Binding
 # selections), which no consumer reads as a statically selected member. It executes nothing and keeps its own stack.
 Binding:
+    import: @layout
     # what a word denotes, and where a variable stands: the words of the kinds and of the places of the results
     denotes:
         variable :int 1

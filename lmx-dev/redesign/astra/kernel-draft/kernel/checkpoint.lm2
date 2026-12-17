@@ -1,6 +1,7 @@
 include: "<stdlib.h>"
 
 Checkpoint:
+    import: @layout
     scratch_arena:
         @KernelArena: scratch arena
         return: @KernelLmx

@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # the only synchronization. It writes nothing shared: the spellings it reads stay in the reply's own arena, which the
 # asker attaches, interns and builds into the clean graph.
 ParserService:
+    import: @layout
     # a request is {number, text}
     request_fields:
         number :size_t 0U

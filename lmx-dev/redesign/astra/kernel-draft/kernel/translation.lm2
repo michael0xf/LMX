@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # Lower the methods selected by address. The caller seeds work and owns the unit and refusal.
 # Binding and lowering append reached methods to the same queue, which deduplicates by address.
 Translation:
+    import: @layout
     arena_roots_target_entries_count_to_ref_job:
         arena :@KernelArena
         @KernelLmx: roots target

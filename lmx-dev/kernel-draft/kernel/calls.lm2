@@ -1,4 +1,5 @@
 Calls:
+    import: @layout
     Body :: @(Calls\body_data)
     Host :: @(Calls\host_data)
     body_data:

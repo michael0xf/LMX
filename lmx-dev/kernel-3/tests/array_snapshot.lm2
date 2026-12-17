@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 ArraySnapshotCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Message\chunk_size\open(4096U)

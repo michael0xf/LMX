@@ -1,6 +1,7 @@
 # One DATA header describes a method. Only a use in an expression has
 # a prefix, suffix or infix form. Built-in signs keep their own syntax.
 Operand:
+    import: @layout
     class:
         absent :int 0
         operation :int 1

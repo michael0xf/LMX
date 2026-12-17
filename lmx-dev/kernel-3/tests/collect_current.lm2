@@ -1,4 +1,5 @@
 CollectCurrentCheck:
+    import: @layout
     return: int
     run:
         # a Thread of an arena is made current; the arena is collected while it is current, and the next allocation counts on it.

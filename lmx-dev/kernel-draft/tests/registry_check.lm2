@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # observed category: operator, plain, refused with its rule, or setup failed. They are read by hand on the first run; nothing is
 # asserted here, and the expectations are written into the reference only after that review.
 RegistryCheck:
+    import: @layout
     return: int
     run:
         RegistryCheck\print_case\show("first: the registration groups the operator", 1, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")

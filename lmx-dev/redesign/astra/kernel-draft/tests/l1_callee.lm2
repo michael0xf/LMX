@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # path of that method is Clock\ulong\now. The hashes are the ones section 7n fixes (FNV-1a 64, computed apart). Each failed step
 # returns its own code.
 L1CalleeCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

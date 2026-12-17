@@ -2,6 +2,7 @@ include: "<string.h>"
 include: "<stdint.h>"
 
 Retention:
+    import: @layout
     arena_address_count:
         arena :@KernelArena
         address :@byte

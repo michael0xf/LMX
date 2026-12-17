@@ -3,6 +3,7 @@
 # while preparing the registry. The dispatch key is the actual method address.
 # This service belongs to translation/interpretation, never implicit L2 native.
 OperatorRegistry:
+    import: @layout
     arena_root_to_ref_mark:
         arena :@KernelArena
         root :@KernelLmx

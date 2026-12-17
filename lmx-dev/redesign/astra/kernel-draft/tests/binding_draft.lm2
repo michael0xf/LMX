@@ -11,6 +11,7 @@ include: "<stddef.h>"
 # translated and run by its method run) the groupings of the first target are written as lines for the comparison with the expression
 # parser of the seed (compare_seed.py in the same directory).
 BindingDraftCheck:
+    import: @layout
     return: int
     run:
         return: BindingDraftCheck\grouped_to_int\check(0)

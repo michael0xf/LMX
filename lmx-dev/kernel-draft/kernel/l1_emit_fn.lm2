@@ -6,6 +6,7 @@
 # The unit refuses one C name for different paths and a second definition of the same path. No header cell or G cell
 # is read. The names and the stack of a unit live in a record that unit_text creates at its start and releases at its end; the writers take it as a formal.
 L1EmitFn:
+    import: @layout
     arena :@KernelArena
     out :@char 0
     size_t: used := 0U, room := 0U

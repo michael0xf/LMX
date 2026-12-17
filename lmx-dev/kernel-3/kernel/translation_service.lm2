@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationService:
+    import: @layout
     request_fields:
         number :size_t 0U
         roots :size_t 1U

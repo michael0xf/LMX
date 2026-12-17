@@ -4,6 +4,7 @@
 # compiler is not carried, since C names reach L1 only through the doors c.* and the receivers sys\c\... (decision 9 of
 # the lead). The walks are explicit stacks, not recursion.
 L1State:
+    import: @layout
     types:
         system:
             arena :@KernelArena

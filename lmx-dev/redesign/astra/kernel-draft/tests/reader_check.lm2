@@ -7,6 +7,7 @@ include: "<stddef.h>"
 # source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
 # reading of text: the new reader has none, and what it writes is checked through the same printer.
 ReaderCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

@@ -1,4 +1,5 @@
 Turn:
+    import: @layout
     item_now_body_status:
         item :@KernelLmx
         now :ulong

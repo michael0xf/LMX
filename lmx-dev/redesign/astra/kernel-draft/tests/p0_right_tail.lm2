@@ -3,6 +3,7 @@ include: "<stddef.h>"
 # Source fixture for the editable right-tail P0 graph. This tests parsing and
 # printing, not whether any expression or TYPE is semantically admissible.
 P0RightTailCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

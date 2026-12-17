@@ -2,6 +2,7 @@ include: "<stdio.h>"
 include: "<string.h>"
 
 OwnershipCheck:
+    import: @layout
     arena_to_ref_lmx:
         arena :@KernelArena
         return: @KernelLmx

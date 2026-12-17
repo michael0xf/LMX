@@ -1,4 +1,5 @@
 Child:
+    import: @layout
     status:
         ok :int 0, invalid :int 1
     source_arena_child_arena_graph_eternal_roots_limit:

@@ -3,6 +3,7 @@ include: "<stddef.h>"
 include: "<stdint.h>"
 
 Types:
+    import: @layout
     arena_to_int:
         arena :@KernelArena
         return: int

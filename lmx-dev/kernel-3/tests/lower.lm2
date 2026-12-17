@@ -7,6 +7,7 @@ include: "<stddef.h>"
 # C, which must be a text (the printers of P2 refuse nothing of what the lowering wrote). The texts are read in the arena of the current
 # Thread, as the unit check of P2 reads its own.
 LowerCheck:
+    import: @layout
     return: int
     offsets:
         canonical :@KernelArena Message\chunk_size\open(4096U)

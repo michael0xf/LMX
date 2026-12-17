@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # back), and the unit is printed as C; the script of the scratchpad compiles each and runs it, and compares what it returns with what the norm gives, written
 # by hand in lower_run.py. Not registered in the manifest: it needs the two steps after the translator.
 LowerRunCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

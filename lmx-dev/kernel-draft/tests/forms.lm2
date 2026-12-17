@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # L1 unit. They are read back by L1Graph and written as C by L1Unit; the C must contain the expected text of the case. The texts are
 # read in the arena of the current Thread, as the lowering check reads its own.
 FormsCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

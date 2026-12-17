@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # dereference, address, cast and sizes), and the refusal of each form that waits for P4 (P2-C-BODIES section 7l). An expression
 # is read as the value of the statement x of its source. Each failed check returns its own code.
 L1EmitExprCheck:
+    import: @layout
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)

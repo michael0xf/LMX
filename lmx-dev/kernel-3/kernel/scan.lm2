@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # data grammar. A scanner reads no byte at or past end_index and answers where its token ends; an answer at start is
 # no token.
 Scan:
+    import: @layout
     character:
         character :char
         return: int

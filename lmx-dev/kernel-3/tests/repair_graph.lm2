@@ -1,5 +1,6 @@
 # Contract assertions for the new constructors, not a recorded execution.
 RepairGraphCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(256U)

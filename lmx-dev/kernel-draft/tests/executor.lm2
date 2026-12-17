@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 ExecutorCheck:
+    import: @layout
     Host :: @(ExecutorCheck\lexical)
     Body :: @(ExecutorCheck\arena_lexical_result)
     bindings:

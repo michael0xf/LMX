@@ -1,4 +1,5 @@
 RunningManager:
+    import: @layout
     API:
         init :@Manager\Init @(RunningManager\item_to_int\init)
         add :@Manager\Pair @(RunningManager\item_schedule\add)

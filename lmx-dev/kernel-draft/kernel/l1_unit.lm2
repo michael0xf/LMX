@@ -6,6 +6,7 @@
 # translation: declarations holds the declaration items only, and methods holds the groups of CODE methods only. A refused
 # part makes the whole unit 0; its rule and the graph name of the node it refuses are written into the caller's records.
 L1Unit:
+    import: @layout
     arena :@KernelArena
     @KernelLmx: declarations methods
     source :@char

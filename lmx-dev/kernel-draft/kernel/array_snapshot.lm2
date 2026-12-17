@@ -3,6 +3,7 @@ include: "<stdint.h>"
 # An owner-local, temporary snapshot of a typed Array. The returned token keeps
 # the snapshot and its pointer elements live until the caller releases it.
 ArraySnapshot:
+    import: @layout
     # Stage of refusal, not a diagnosis of OutOfMemory. The underlying root and Array constructors can each refuse for
     # more than one reason, so neither stage is by itself proof that allocation failed.
     status:

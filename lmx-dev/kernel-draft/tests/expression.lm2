@@ -11,6 +11,7 @@ include: "<stddef.h>"
 # and its value where that is not the expression written (a := value, or an expression a group wraps); or the line of a refusal,
 # `refused RULE path`, the path that of its slot.
 ExpressionCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

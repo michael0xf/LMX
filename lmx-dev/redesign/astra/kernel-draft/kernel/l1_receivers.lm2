@@ -8,6 +8,7 @@
 # the body of a foreign record, and it prints nothing for a record without a foreign item. A part that cannot be written is
 # refused: its rule and the graph name of its node are written into the caller's records while they are empty, and the text is 0.
 L1Receivers:
+    import: @layout
     arena :@KernelArena
     @KernelLmx: unit holder at_node
     refused_rule :@@char 0

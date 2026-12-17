@@ -1,4 +1,5 @@
 RunningLoopCheck:
+    import: @layout
     return: int
     run:
         # the case is a program of its own: its R0 Thread is made first and stays current for the whole run

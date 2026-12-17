@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
 TranslationWorkerCheck:
+    import: @layout
     arena_roots_entry_to_int:
         arena :@KernelArena
         @KernelLmx: roots entry

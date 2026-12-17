@@ -1,6 +1,7 @@
 include: "<string.h>"
 
 RuntimeRecords:
+    import: @layout
     arena_parent_count:
         arena :@KernelArena
         parent :@KernelLmx

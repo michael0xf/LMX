@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # composite TYPE forms (labels 5-8, the spaced variants, nested_pointer) and the
 # named occurrence square return with S3/S4.
 P0SquareTerminalCheck:
+    import: @layout
     return: int
     run:
         arena :@KernelArena Arena\chunk_size\create(4096U)

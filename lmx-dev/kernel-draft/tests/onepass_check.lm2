@@ -8,6 +8,7 @@ include: "<stddef.h>"
 # Operations does on the parents of the last operand where Expression does it on two stacks. The fixity of a sign, which Expression decides from the classes of its neighbours, is
 # the caller's here, and the next step takes it from the characters.
 OnePassCheck:
+    import: @layout
     return: int
     run:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")

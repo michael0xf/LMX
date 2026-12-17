@@ -802,7 +802,7 @@ or waive another Consumer's checks.
 
 The common kernel separately maintains the required table of completed directed TYPE-pair checks. Stable full
 requirements reuse their result under the applicable type/conversion context, including between calls. This table
-does not replace a current reception's field map or value-dependent, range, lifetime, or access checks.
+does not replace a current reception's field map or the checks that an operation makes of its own operands.
 
 Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
@@ -816,7 +816,7 @@ Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
 Target resolution does not run defaults, converters or tests speculatively
 to try alternative argument interpretations. Receiving a selected actual still applies the required conversion at actual
-consumption: `u16(256)` into `u8` can fail its range check. A primitive write does not acquire an
+consumption: the built-in conversion of `u16(256)` into `u8` keeps the low bits and gives 0. A primitive write does not acquire an
 extra automatic `satisfies` call or rerun all user tests merely because it changes a value.
 
 A variable declaration in a genuinely nested scope creates its own place and

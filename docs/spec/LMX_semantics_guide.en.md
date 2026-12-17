@@ -113,8 +113,8 @@ The flat formal `a :[]int` admits a `[2][3]int` matrix, and `length(a)` is 6. Se
 
 The common kernel maintains a separate table of completed directed TYPE-pair checks. Stable full
 requirements reuse their completed result under the applicable type/conversion context, including
-between calls. This does not preserve a concrete field/namespace map or replace value-dependent,
-range, lifetime, or access checks. An in-progress recursive pair is not a completed positive result.
+between calls. This does not preserve a concrete field/namespace map or replace the checks
+that an operation makes of its own operands. An in-progress recursive pair is not a completed positive result.
 
 <a id="callable-description"></a>
 ## Input description and composition

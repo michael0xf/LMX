@@ -255,7 +255,7 @@ invoke standard `satisfies`. Prepared machine code reuses established matches wi
 Reused admission facts remain within their established operation/reception scope, not a second
 persistent namespace or admission store.
 Candidate selection does not speculatively run assignments/defaults/converters/tests once per
-variant. A known interface does not waive a required receiving check or an actual-value range check.
+variant. A known interface does not waive a required receiving check.
 
 The separate build/test phase runs after clean-graph construction and L1/C generation and before machine compilation, in interpretation mode on the graph being accepted.
 `sys.compile` includes this phase: it may execute checkers and candidate calls required by the

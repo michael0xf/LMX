@@ -977,6 +977,9 @@ L1EmitExpr:
         start :size_t
         return: size_t
         of:
+            # the dotted operator sys.alignof(T) is one cell with that name: the same step as sys\alignof (binding.lm2:1440-1442)
+            if: named_cell\is(list start "sys.alignof") != 0
+                return: sys_call\at(list start)
             second :size_t 0U
             second := start + 1U
             if: named_cell\is(list start "sys") = 0 || named_cell\is(list second "\\") = 0
@@ -1028,7 +1031,7 @@ L1EmitExpr:
             size_t: third := 0U, fifth := 0U
             third := start + 2U
             fifth := start + 4U
-            if: named_cell\is(list third "alignof") != 0
+            if: named_cell\is(list call "alignof") != 0 || named_cell\is(list call "sys.alignof") != 0
                 if: type_argument\is(child_slot) = 0
                     return: 1
                 if: operand_begin\check(0) != 0

@@ -460,7 +460,7 @@ probe:
         ld + 0.5
 list code
   (+ ld<ldouble> 0.5<ldouble>)<ldouble>
-== floating_two_open_are_the_widest 646 52
+== floating_two_open_are_the_widest 646 26
 Rec:
     m :int 1
     wide :long 2L
@@ -505,7 +505,7 @@ probe:
     run:
         0.5 + 0.25
 list code
-  (+ 0.5<ldouble> 0.25<ldouble>)<ldouble>
+  0.75<ldouble>
 == floating_suffix_f_is_float 644 44
 Rec:
     m :int 1
@@ -598,7 +598,7 @@ probe:
         r + 0.5L
 list code
   (+ r<double> 0.5L<ldouble>)<ldouble>
-== floating_under_a_sign_stays_open 644 59
+== floating_under_a_sign_stays_open 644 44
 Rec:
     m :int 1
     wide :long 2L
@@ -643,7 +643,7 @@ probe:
     run:
         a + -0.5
 list code
-  (+ a<int> (pre - 0.5<double>)<double>)<double>
+  (+ a<int> -0.5<double>)<double>
 == floating_exponent 643 46
 Rec:
     m :int 1
@@ -5122,7 +5122,7 @@ probe:
         p := -1
 list code
   (:= p<@int> -1<size_t>)<@int>
-== fold_a_floating_operation_stays_for_the_next_step 646 52
+== fold_a_floating_operation_is_an_open_number 646 26
 Rec:
     m :int 1
     wide :long 2L
@@ -5167,7 +5167,191 @@ probe:
     run:
         0.5 + 0.25
 list code
-  (+ 0.5<ldouble> 0.25<ldouble>)<ldouble>
+  0.75<ldouble>
+== fold_a_floating_sum_takes_the_precision_of_the_place 651 45
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        g := 0.5 + 0.25
+list code
+  (:= g<float> 0.75<float>)<float>
+== fold_a_floating_product_beside_an_int_is_double 647 43
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a + 0.5 * 2
+list code
+  (+ a<int> 1.0<double>)<double>
+== fold_a_known_conditional_is_its_first_arm_with_its_own_type 645 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1 ? a : r
+list code
+  a<int>
+== fold_a_known_conditional_is_its_second_arm_with_its_own_type 645 22
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        0 ? a : r
+list code
+  r<double>
 == refuse_two_declarations_at_one_level 680 27
 Rec:
     m :int 1

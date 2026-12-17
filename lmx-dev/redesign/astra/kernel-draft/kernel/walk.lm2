@@ -726,6 +726,11 @@ Walk:
             held :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) slot@))
             if: held != 0
                 out\type := held
+                # a floating result of the fold (a record of the decimal family over ldouble, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
+                # or the place that takes it gives it its precision
+                if: family = Types\arena_to_ref_lmx\decimal(arena) && Types\item_to_ref_lmx\numeric(held) = Types\arena_to_ref_lmx\floating_class(arena)
+                    out\open := 1
+                    return: 0
                 # a result of the fold that no TYPE has chosen (a record of the decimal family, named by its digits) is an integer as one written would be (OPEN-NUMBER-1217): beside a pointer it is an address
                 if: family = Types\arena_to_ref_lmx\decimal(arena)
                     sign :int 0

@@ -221,3 +221,162 @@ structure fields=1
       atom "c"
     structure fields=1
       atom "d"
+== op_assign 7 87 0
+x := 5
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "5"
+== op_priority_mul 10 146 0
+a + b * c
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    frame head="*" body=structure fields=2
+      atom "b"
+      atom "c"
+== op_priority_mul_first 10 146 0
+a * b + c
+structure fields=1
+  frame head="+" body=structure fields=2
+    frame head="*" body=structure fields=2
+      atom "a"
+      atom "b"
+    atom "c"
+== op_left_associative 10 146 0
+a - b - c
+structure fields=1
+  frame head="-" body=structure fields=2
+    frame head="-" body=structure fields=2
+      atom "a"
+      atom "b"
+    atom "c"
+== op_power_right_associative 12 148 0
+a ** b ** c
+structure fields=1
+  frame head="**" body=structure fields=2
+    atom "a"
+    frame head="**" body=structure fields=2
+      atom "b"
+      atom "c"
+== op_assign_right_associative 12 148 0
+x := y := 1
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    frame head=":=" body=structure fields=2
+      atom "y"
+      atom "1"
+== op_prefix_minus 3 73 0
+-x
+structure fields=1
+  frame head="-" body=structure fields=1
+    atom "x"
+== op_prefix_after_space_is_a_field 5 84 0
+a -b
+structure fields=2
+  atom "a"
+  frame head="-" body=structure fields=1
+    atom "b"
+== op_prefix_in_a_call 8 131 0
+f(a -b)
+structure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="-" body=structure fields=1
+      atom "b"
+== op_comma_between_actuals 9 131 0
+f(a, -b)
+structure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="-" body=structure fields=1
+      atom "b"
+== op_not_binds_tighter 8 132 0
+!x && y
+structure fields=1
+  frame head="&&" body=structure fields=2
+    frame head="!" body=structure fields=1
+      atom "x"
+    atom "y"
+== op_address 3 73 0
+@x
+structure fields=1
+  frame head="@" body=structure fields=1
+    atom "x"
+== op_dereference 3 76 0
+x@
+structure fields=1
+  frame head="var@" body=structure fields=1
+    atom "x"
+== op_dereference_assign 8 135 0
+p@ := m
+structure fields=1
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== op_pre_increment 4 77 0
+++i
+structure fields=1
+  frame head="++var" body=structure fields=1
+    atom "i"
+== op_post_increment 4 77 0
+i++
+structure fields=1
+  frame head="var++" body=structure fields=1
+    atom "i"
+== op_path_two 5 86 0
+a\\b
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    atom "b"
+== op_path_three 8 99 0
+a\\b\\c
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+== op_conditional 10 99 0
+a ? b : c
+structure fields=1
+  frame head="?" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+== op_conditional_nested_second 18 174 0
+a ? b : c ? d : e
+structure fields=1
+  frame head="?" body=structure fields=3
+    atom "a"
+    atom "b"
+    frame head="?" body=structure fields=3
+      atom "c"
+      atom "d"
+      atom "e"
+== op_logic_priority 12 148 0
+a || b && c
+structure fields=1
+  frame head="||" body=structure fields=2
+    atom "a"
+    frame head="&&" body=structure fields=2
+      atom "b"
+      atom "c"
+== op_group_keeps_its_boundary 12 175 0
+(a + b) * c
+structure fields=1
+  frame head="*" body=structure fields=2
+    structure fields=1
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
+    atom "c"
+== op_comma_ends_the_expression 9 97 0
+a + b, c
+structure fields=2
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"

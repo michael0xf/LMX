@@ -605,3 +605,48 @@ What the first windows showed (S44, S45: 263 of 1100 parser-set records equal, c
 2. A Mix mark that stands inside an operation (`x := "a{m}"`) goes aside in the list as a comment does; at R2 it leaves the graph (FABLE-STRING-MARK-1216).
 3. The composite TYPE of a declaration whose base is not a system TYPE (`items :[5]T`): the old reader prints a one-cell Frame with an atom `]T` that is an artefact of its scan; the reader writes the same pair and Builder decides; whether that shape is to be reproduced or refused is for R2.
 4. The switch (R3) by file: the new reader first and the old one where it answers 99 would let the modules that the whole-file read of `kernel_lines_check` reads go first.
+
+## 11. Stage 2, the walk (17 December, after stage 1b): the first slice, as written, and the shadow that follows
+
+Stage 1b is closed (main `ff60f5a53`): the reader owns the records, and Builder's pass over its graph changes nothing on 62 164 lines and 196 modules. The walk reads that graph.
+
+### 11.1 What is written (the TYPE walk, form F1)
+
+`kernel/walk.lm2` (module `Walk`; records `WalkType {type, sort}` and `WalkState` in `layout.lm2`). **Plain recursion**: `Walk state_slot_out_to_int type(state slot out)` gives the TYPE of the node in the cell `slot` into the cell `out`; an operation takes two cells (three for a conditional) from a stack of cells in the state and gives them back, so that no TYPE is kept in a table of nodes and nothing is written to the graph. A form the walk does not write yet is **named** in `state form` (the first one met) and the walk goes no further in it; the check counts the expressions by that name.
+
+| node | how it is told | the TYPE (the rule of Typing, `walk_number_closed_to_int`) |
+| --- | --- | --- |
+| a literal | `Printer arena_place field` is `literal` or `record` and its name is a spelling | the record's TYPE: a number or a character constant of the TYPE its record holds (family decimal, hex, octal, quoted: the target), a string of its Array |
+| a word | `atom` | the TYPE it was declared with, looked for **back** along the cells of the list the statement stands in, then in the **whole group** that holds the method |
+| a group of one expression | unnamed Structure of length 1 | that expression |
+| an operation of two | a Structure named by a sign of the table, `Operations list_node_to_int usage` = 1 | an assignment is its left side; a comparison or a logical operation an int; a shift the promotion of its left side; any other operation of C what the usual arithmetic conversions make of its operands, a pointer moved by a number (or a number moving a pointer) being the TYPE of the pointer and two pointers told apart by a `ptrdiff_t` |
+| an operation of one | usage 2 | `-`, `+`, `~`: the promotion of the operand; `!`: an int |
+| a conditional | usage 4, three positions | the TYPE both branches have, or the usual conversions of two numbers, else none |
+
+The kind of a sign (arithmetic, bitwise, shift, comparison, logical, assignment, address, step, increment, other) is the one Expression gives the rows of its table; Operations' table leaves it 0 for the reader, so the walk fills it in its own copy of the table when it opens. A declaration is read as Typing reads it: a **record** under the name has the TYPE of the record (the target of its absence for a declaration with no value); the **one cell** of a declaration the TYPE did not admit has the TYPE its head `:T` writes (`Builder arena_place_declared_to_ref_lmx head`, then `classify`); a **block** `T: a b` (a Frame whose head is a TYPE of the system) declares its atoms of `T`; a run of `@` before it (`@int: p`) is, in the graph the reader writes, a prefix operation for each `@` that holds the block, and the walk puts one pointer over the TYPE for each. What is none of these (a Structure of the program, a method, a group, a TYPE written as an operand) is the form `name`.
+
+The forms **not written yet**, by the name the check prints: `frame` (a call, a block, a receiver, any named Structure that is no sign of the table), `declaration`, `square`, `path` (the step `\` of two or more), `suffix` (`var++`, `var--`, `var@`), `address` (`@x`), `dereference` (a prefix `\`), `increment` (`++var`, `--var`), `sign` (`->`, `**`, `?`), `group_of_many`, `name`, `depth`, `operand_form`. They are the forms F2 to F6 of section 5.
+
+### 11.2 How it is checked: the typing reference
+
+`tests/walk_check.lm2` reads each of the 240 records of `typing-reference.txt` with **the one-pass reader**, takes the statement of the method `run` of the group `probe`, walks it, writes the tree in the notation of the reference (a sign and its operands in brackets, `pre `/`post ` before a unary sign, the TYPE of each node between `<` and `>`) and compares it with the one tree the reference gives. The records whose expected text is a refusal (`E8`, `E15`, `E16`, `B7`... : 60), or holds the lists of a group, a frame or a square, are not compared. It prints the counts, the expressions not written yet **by form**, and, for every record that differs, the source, what the reference says, what the walk says and the rule of Typing that the walk applied last. The expectations are the reference's, which Opus wrote from the rules; a difference is decided from the rule, never by changing the walk to the output.
+
+### 11.3 The shadow beside the old Lowerer (next)
+
+**S59 (k3-walk `c66f0686`)**: of the 240 records, 62 expect a refusal, 2 are refused by the reader (`++ a` and `a ++`, E7 by the adjacency rule: the reference's sources are spaced and old), 5 hold several statements, 64 hold lists in their expected text; **83 are compared and 83 are equal, none differs**; 24 expressions are not written yet (path 7, dereference 5, suffix 5, name 4, address 2, operand_form 1).
+
+The reference is small. The measure that Opus asked for is the same on the kernel: **the number of expressions that the new walk writes equal to what the old Lowerer writes** (text and TYPE), the not-written-yet count per form, the census unchanged. What I learned from the old writer (`lower.lm2 job_node_to_int expression`) fixes the shape of it:
+
+* the text of an expression is written by one function of a stack of what is left to write; it is called once for each expression the statement writers need (condition, declared value, assignment, return, an actual of a call), and a call or a value written out before the line stands in the line as a variable (`r1`, `s1`): the forms with calls are F3;
+* an operation of two is `left sign right` with a space on each side of the sign, and a bracket round an operand whose strength is smaller than its own (equal and on the side the direction of the sign does not allow); strength is 1000 for an operand, 170 for a prefix, 160 for a suffix, 150 for a square or a place of the DATA, 15 for a conditional, the priority of the sign for an operation of two;
+* **a prefix operation is written `sign(operand)` with the brackets always**, a suffix `(operand)sign`;
+* **the conditional `?:` is not written** (the rule `expression_form`): the old path refuses the method that has it;
+* a local variable is written by its word; a place of the DATA of the method is written as a step of its frame (`f\a`, `lm_s\formal_0`...): the text of a name of the DATA is what the walk does not write yet (its TYPE it knows), until the frames are the walk's.
+
+The trace: the old path writes one line for each expression it writes when the environment names `LMX_LOWER_TRACE`: module, group, method, the TYPE as `arena_type_text_to_int spelled` says it, and the text; the walk writes the same line for each expression it can write, and the form for each it cannot; a script of the analysis matches the two **by module, group, method and text** (a text identifies its expression and no alignment of two walks is needed), and counts equal, different TYPE, text that the old path does not write, and expressions of the old path that the walk does not write yet. The old path is changed in one place, a wrapper of `expression` that is silent without the variable.
+
+### 11.4 Open points
+
+1. In the graph the reader writes, `@int: p` is a prefix `@` over the block `int: p` and `[]@char: names` is one block named by the squares: the first is what the unary rule gives (one operand); the walk reads both. Is that the form the kernel keeps for a block that declares pointers?
+2. The conditional `?:` is a form the old Lowerer refuses. The L1 it would write is the text `c ? a : b` with the brackets of its strength 15; I write nothing for it in the shadow (the old path writes nothing to compare), and it is the first form that the new walk writes and the old one does not.
+3. `Typing`'s `place` and `kind` (the `Binding kinds` of a node) are not carried: the walk keeps `type` and `sort` and will take `place` where the text of an assignment or an address needs it (F2).

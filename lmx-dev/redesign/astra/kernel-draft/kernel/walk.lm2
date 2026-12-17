@@ -65,8 +65,19 @@ Walk:
                 state\level := 1
                 above :@KernelLmx cur\parent
                 if: above != 0 && cur != state\method
-                    slots :@@ (cast: (@@) above\storage)
-                    position :size_t Binding\arena_list_child_to_size_t\position(arena above cur)
+                    # a block that declares may stand under a run of @ (`@char: s := p, t := s + 1`): headed is given the slot of the outermost @ that holds it, so that a name used inside the block that
+                    # declares it has the pointers of the head, as it has them after the block
+                    top :@KernelLmx cur
+                    holder :@KernelLmx above
+                    while: holder != 0 && holder != state\method && holder\parent != 0 && length(holder) = 1U
+                        holder_slots :@@ (cast: (@@) holder\parent\storage)
+                        holder_slot :@@ holder_slots + Binding\arena_list_child_to_size_t\position(arena holder\parent holder)
+                        if: Names\arena_slot\lookup(arena holder_slot) != state\ops\address
+                            break
+                        top := holder
+                        holder := holder\parent
+                    slots :@@ (cast: (@@) holder\storage)
+                    position :size_t Binding\arena_list_child_to_size_t\position(arena holder top)
                     Walk\state_slot_limit_to_int\headed(state slots + position limit)
                 Walk\state_container_limit_to_int\scan(state cur limit)
                 last :int (cast: (int) (cur = state\method || above = 0))

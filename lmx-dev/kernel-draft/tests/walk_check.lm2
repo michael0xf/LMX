@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # written with its source, what the reference says, what the walk says and the rule of Typing that the walk applied last. The program is a measure: its exit is 0 while nothing differs.
 # The typing reference is the reference of the old path as well (tests/typing.lm2 reads it and compares its text exactly), and stays as it is; a record that the old path writes in another notation than the
 # walk does, and that the own reference holds instead (the same name stands in both files), is not compared with the typing reference: it is counted, and the own reference says what the walk must write.
-# A record of the own reference (walk-own-reference.txt, written from the rules) may say `nyw FORM` where the tree stands: the walk must not write the expression and must name that form first
+# A record of the own reference (walk-own-reference.txt, written from the rules) is compared with no exception: the exit is 5 unless every one of its records is equal. It may say `nyw FORM` where the tree stands: the walk must not write the expression and must name that form first
 # (a name refused as ambiguous, an Array, a user Structure whose TYPE it does not know); and a last line `text TEXT` says the text that the walk writes for the expression, `refused` where it refuses
 # the operation, or `nyw FORM`. The expression that a record is about is the last of its method run, down through the blocks and the bodies it ends with. A record of the own reference that expects a
 # tree and whose expression the walk cannot write is a difference; only the typing reference counts such an expression as not written yet.
@@ -85,6 +85,10 @@ WalkCheck:
                 row := row + 1U
             result :int 0
             if: stats[7] != 0U || stats[9] != 0U
+                result := 5
+            # the own reference is written from the rules and every record of it is compared: one that the reader refuses, that has no method run, or that was left for any other reason is a failure
+            if: own != 0 && stats[6] != stats[0]
+                Platform\text_code\line("own records not compared equal" (cast: (int) (stats[0] - stats[6])))
                 result := 5
             Memory\address\free(reference)
             Memory\address\free(owned)

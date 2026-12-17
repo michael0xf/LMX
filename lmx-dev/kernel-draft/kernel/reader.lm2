@@ -612,6 +612,10 @@ Reader:
             list :@ReadList state\open
             if: state\text[at] = ';'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            while: list\kind = Reader\kind\body && list\declared != 0 && list\line = state\line
+                if: Reader\state_list_to_int\close(state list) != 0
+                    return: 1
+                list := state\open
             outcome :int Operations\list_to_int\split(list\ops)
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -640,6 +644,8 @@ Reader:
             ahead :int Reader\text_index_stop_to_int\glued_after(text past stop)
             ops :@OperationList state\open\ops
             outcome :int 0
+            if: size = 1U && text[at] = ':' && behind = 0 && ahead != 0
+                return: declaration()
             if: size = 1U && (text[at] = '?' || text[at] = ':')
                 if: behind != 0 || ahead != 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
@@ -679,6 +685,43 @@ Reader:
             state\open\mark := 1
             state\at := past
             return: 0
+        # A colon glued to a word and spaced from the word before it: the single declaration `x :T tail`. The word before it, which stands last among the fields of the list, is
+        # the head of a Frame whose body holds the atom `:T` first and then the tail of the line; a comma ends it. Where the word before it is no plain word that stands alone, or
+        # the TYPE is anything but a plain word (`@T`, `[n]T`, `(T)`), it is not written yet.
+        declaration:
+            text :@char state\text
+            ops :@OperationList state\open\ops
+            last :@byte (cast: (@byte) ops\last)
+            if: at = 0U || Text\value\is_horizontal_space(text[at - 1U]) = 0 || last = 0 || ops\waiting != 0 || ops\holder != 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            head :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) last))
+            if: head = 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: Scan\character\is_word_start_byte(text[at + 1U]) = 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
+            size_t: i := at + 1U
+            while: i < past && text[i] != '@' && text[i] != '{'
+                i := i + 1U
+            if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '@' || text[past] = '{'))
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            # the word leaves the fields of the list and heads the Frame
+            size_t: root := ops\index
+            while: root + 1U < ops\root_count
+                ops\roots[root] := ops\roots[root + 1U]
+                root := root + 1U
+            ops\root_count := ops\root_count - 1U
+            ops\last := 0
+            ops\holder := 0
+            ops\index := 0U
+            made :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U)
+            if: made = 0
+                return: 1
+            made\declared := 1
+            state\at := past
+            return: Reader\state_at_past_to_int\word(state at past)
         # A run of @ where a piece begins. Glued to the operand after it, it is the address, a prefix operation for each @, and the operand is read next; glued to the one before
         # it, it is the dereference, a suffix operation for each; spaced on both sides it is the TYPE @, an atom (`sizeof(@)`). Glued on both sides it is not written yet.
         address:

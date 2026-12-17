@@ -827,6 +827,8 @@ Reader:
             if: text[at] = '['
                 run_end :size_t Reader\state_at_stop_to_size_t\run(state at stop)
                 if: run_end > at && run_end < stop && text[run_end] = ':' && (run_end + 1U >= stop || (text[run_end + 1U] != ':' && text[run_end + 1U] != '='))
+                    if: text[run_end - 1U] = ']'
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a head of squares with no base word")
                     squares :@KernelLmx Reader\state_at_past_to_ref_lmx\parts(state at run_end)
                     if: squares = 0
                         return: 1
@@ -1059,6 +1061,9 @@ Reader:
                 runner :size_t Reader\state_at_stop_to_size_t\run(state at + 1U stop)
                 if: runner = at + 1U || (runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@'))
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
+                # squares with no base word (`:[]`, `:[][]`) are no TYPE head: P0 does not write them as one, and how it does is not read from the references yet
+                if: text[runner - 1U] = ']'
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose squares have no base word")
                 squares :@KernelLmx Reader\state_at_past_to_ref_lmx\parts(state at + 1U runner)
                 if: squares = 0
                     return: 1

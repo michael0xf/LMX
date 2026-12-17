@@ -1698,7 +1698,7 @@ ParserRandomCheck:
             vertical :size_t
             run:
                 # 1.3 and graph_dump.lm2: a number is a typed record, and the dump prints it in the printer's form (literal:
-                # the suffix of its TYPE, value_radix; floating_width). TYPE by the C99 model: an integer without a suffix is int
+                # the suffix of its TYPE, value_radix; floating_type). TYPE by the C99 model: an integer without a suffix is int
                 # when it fits; u is uint, UL ulong, ll longlong, ULL ulonglong; a floating constant is double without a suffix,
                 # float for f or F, long double for L or l. Forms derived here:
                 #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int);
@@ -1706,7 +1706,8 @@ ParserRandomCheck:
                 #   octal constant zero is spelled and printed 0 (C99; the printers print 00 today: a finding for toLmx, counted here);
                 #   hexadecimal integer: 0x and the lowercase digits of its value without leading zeros (0x0 for zero), no suffix;
                 #   floating constant: the %g form of its value with the fewest digits that read back (the digits of the literal
-                #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
+                #   without trailing zeros), `.0` appended to a form without a point or an exponent, then the suffix of its TYPE
+                #   (f for a float, L for a long double, none for a double: floatsuffix) as the Printer writes it;
                 #   a leading-dot constant .5 is written inside a line; the line-start forms .5, .25 and .5e3 are written by dotnumber (NS-46); 12e3 has no point.
                 # the number is a construct of family 5 in a family 5 source; in a family 1 source it is a dot-level construct, marked there
                 if: current_family = 5U
@@ -1787,9 +1788,11 @@ ParserRandomCheck:
                     expo_sum :long 0L
                     if: pick\value(2U) = 0U
                         expo_sum := expo\add()
+                    kind4 :size_t 0U
                     if: pick\value(3U) = 0U
-                        fsuffix\add()
+                        kind4 := fsuffix\add()
                     floatprint\add(mant, expo_sum - (cast: (long) f_digits))
+                    floatsuffix\add(kind4)
                 if: form = 5U && vertical = 0U
                     text_str\add(".")
                     f5 :size_t (1U + pick\value(3U))
@@ -1803,9 +1806,11 @@ ParserRandomCheck:
                     expo5 :long 0L
                     if: pick\value(2U) = 0U
                         expo5 := expo\add()
+                    kind5 :size_t 0U
                     if: pick\value(3U) = 0U
-                        fsuffix\add()
+                        kind5 := fsuffix\add()
                     floatprint\add(mant5, expo5 - (cast: (long) f5))
+                    floatsuffix\add(kind5)
                 if: form = 5U && vertical != 0U
                     plain_v :size_t pick\value(10000U)
                     if: pick\value(8U) = 0U
@@ -1816,9 +1821,11 @@ ParserRandomCheck:
                     jv :size_t pick\value(100U)
                     text_num\add(jv)
                     expo6 :long expo\add()
+                    kind6 :size_t 0U
                     if: pick\value(3U) = 0U
-                        fsuffix\add()
+                        kind6 := fsuffix\add()
                     floatprint\add((cast: (ulonglong) jv), expo6)
+                    floatsuffix\add(kind6)
                 if: form = 7U
                     text_str\add("0x")
                     h1 :size_t hexdigit\add()
@@ -1884,7 +1891,7 @@ ParserRandomCheck:
                     text_num\add(whole13)
                     text_str\add(".")
                     # 1.3 and graph_dump.lm2: a floating constant is printed as its %g form (floatprint, as the other floating forms):
-                    # 320. is 3.2e+02, and 5. stays 5.
+                    # 320. is 3.2e+02, and 5. is 5.0
                     floatprint\add((cast: (ulonglong) whole13), 0L)
                     num_end := 1U
                 if: form = 9U
@@ -1948,29 +1955,45 @@ ParserRandomCheck:
                 text_num\add(magnitude)
                 return: ev
         ---
+        # the suffix of a floating constant of the source, f F L l or none; 1 where its TYPE is a float, 2 where it is a long double, 0 where it is a double
         fsuffix:
+            return: size_t
             add:
                 which :size_t pick\value(5U)
                 if: which = 0U
                     text_str\add("f")
+                    return: 1U
                 if: which = 1U
                     text_str\add("F")
+                    return: 1U
                 if: which = 2U
                     text_str\add("L")
+                    return: 2U
                 if: which = 3U
                     text_str\add("l")
+                    return: 2U
+                return: 0U
+        ---
+        # the suffix that the dump writes after the digits of a floating constant: f for a float, L for a long double
+        floatsuffix:
+            kind :size_t
+            add:
+                if: kind = 1U
+                    dump_str\add("f")
+                if: kind = 2U
+                    dump_str\add("L")
         ---
         floatprint:
             mantissa :ulonglong
             exponent :long
             add:
-                # the %g form of mantissa times ten to the exponent (floating_width): the fewest significant digits that read
+                # the %g form of mantissa times ten to the exponent (graph_dump.lm2 floating_type): the fewest significant digits that read
                 # back, trailing zeros of the digits not significant; scientific below 1e-4 or from the tenth power of the digits;
-                # a point appended to a fixed form without a point
+                # `.0` appended to a fixed form without a point (the Printer writes `1.0`, not `1.`)
                 m :ulonglong mantissa
                 e :long exponent
                 if: m = 0ULL
-                    dump_str\add("0.")
+                    dump_str\add("0.0")
                     return
                 while: m % 10ULL = 0ULL
                     m := m / 10ULL
@@ -2018,7 +2041,7 @@ ParserRandomCheck:
                             dump_byte\add((cast: (char) (48U + digitat\digit(m, k, fw))))
                             fw := fw + 1U
                     if: whole_end + 1U >= k
-                        dump_str\add(".")
+                        dump_str\add(".0")
                 if: scientific = 0U && x < 0L
                     zeros :long (0L - x)
                     zeros := zeros - 1L

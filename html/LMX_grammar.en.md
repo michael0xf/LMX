@@ -385,6 +385,15 @@ head: arg0; arg1
 
 The first line gives `head` two fields. On the second line the semicolon ends the short `head` form before `arg1`. `f: a;` is the same as `f(a)`; what follows is read as after `f(a)`, with no Structure around it, so this line gives `head(arg0)` and the field `arg1`. The parenthesized example contains three anonymous child Structures with lengths 3, 2 and 2. A segment may span several nonblank lines at its level and ends at a semicolon or at its body's end.
 
+A semicolon closes only a short form opened on its own line; a line that a bracket continues is one line. On the lines below, the body of a Frame is vertical, and a semicolon divides it into segments. A separator that begins a line follows the last field above it; the Structure opened by a deeper line starts with that line's first field.
+
+```lmx
+f: a b
+    ; c d
+```
+
+The same tree as `f(a b; (c d))`.
+
 A compact Frame's body follows the same rule:
 
 ```lmx
@@ -398,7 +407,7 @@ In both cases the parenthesized region contains two anonymous Structures, `(1)` 
 
 Named arguments follow the same rule. Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`. The sign `:=` forms an assignment expression. A single colon opens a short form.
 
-Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
+Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form, on one line or over several; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
 
 **What a comma changes.** It ends the current expression (Expression). If that expression spans several fields, they form one anonymous Structure. A single field, including an entire Frame, stays as it is.
 

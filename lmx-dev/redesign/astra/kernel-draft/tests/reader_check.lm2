@@ -242,6 +242,8 @@ ReaderCheck:
                 Arena\arena\release(own)
                 return: 2
             if: document\code = 99
+                # the cause of every record that waits is told, one line each: the table of what to write next
+                Platform\text_code\line(document\message 99)
                 Parser\document\close(document)
                 Arena\arena\release(own)
                 return: 1

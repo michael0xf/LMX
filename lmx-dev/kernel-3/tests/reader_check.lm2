@@ -263,7 +263,15 @@ ReaderCheck:
                 Parser\document\close(document)
                 Arena\arena\release(own)
                 return: 1
-            printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
+            printed :@char 0
+            # where the environment says LMX_READER_BUILDER (any value), the graph is printed as the reader left it, with no pass of Builder after it (stage 1b: the reader writes the records)
+            if: Platform\name\environment("LMX_READER_BUILDER") != 0 && document\code = 0
+                if: comments != 0
+                    printed := GraphDump\arena_structure\print_comments(own document\root)
+                else:
+                    printed := GraphDump\arena_structure\print(own document\root)
+            else:
+                printed := ParserStreamCheck\arena_document_comments\rendered(own document comments)
             matched :int 0
             if: printed != 0 && exact != 0
                 matched := Memory\text\measure(printed) = bytes && Memory\left_right_count\compare(printed expected bytes) = 0

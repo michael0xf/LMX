@@ -572,9 +572,15 @@ Expression:
         return: int
         # a declaration of the TYPE kind, `T :lmx` (a declaration without a value, or a record with one), is an automatic input: it takes no position in an ordinary call
         automatic:
-            if: Printer\arena_place\field(arena slot) != Printer\field\record && Printer\arena_place\field(arena slot) != Printer\field\declaration
-                return: 0
-            head :@KernelLmx Printer\arena_value\head(arena (cast: (@byte) slot@))
+            head :@KernelLmx 0
+            declared :@KernelLmx 0
+            if: Printer\arena_place\field(arena slot) = Printer\field\declaration
+                # a declaration's TYPE is read by the shared reader of the Builder, as Binding reads it; a record's TYPE is the head of its value
+                head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared)
+            else:
+                if: Printer\arena_place\field(arena slot) != Printer\field\record
+                    return: 0
+                head := Printer\arena_value\head(arena (cast: (@byte) slot@))
             if: head = 0
                 return: 0
             return: Types\arena_word_lmx_to_int\test(arena head)

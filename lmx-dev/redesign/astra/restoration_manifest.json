@@ -2097,7 +2097,7 @@
       "target": "lmx-dev/kernel-3/kernel/expression.lm2",
       "sourceSha256": "4d60fba5a288a53e22b2792070bb7a6e3ef1a280f921db89a653c5b36b5c556a",
       "action": "copied_for_migration",
-      "activeSha256": "735a6026f075904b2dc50fda3d80084b925300289ec783a2fa3a0cc6bdb6b0b3",
+      "activeSha256": "8cb617102ad55d97558420ec9c1094fe35216367ddc05217d71e1afb320f6ba6",
       "activeDiffersFromArchive": true
     },
     {
@@ -3785,7 +3785,7 @@
       "target": "lmx-dev/kernel-draft/kernel/expression.lm2",
       "sourceSha256": "9be72174d20a16a4ecbadd0007a916d8bae8374c29dd161636ab4f8f1e4ff7d0",
       "action": "copied_for_migration",
-      "activeSha256": "735a6026f075904b2dc50fda3d80084b925300289ec783a2fa3a0cc6bdb6b0b3",
+      "activeSha256": "8cb617102ad55d97558420ec9c1094fe35216367ddc05217d71e1afb320f6ba6",
       "activeDiffersFromArchive": true
     },
     {
@@ -5577,7 +5577,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/expression.lm2",
       "sourceSha256": "4d60fba5a288a53e22b2792070bb7a6e3ef1a280f921db89a653c5b36b5c556a",
       "action": "copied_for_migration",
-      "activeSha256": "735a6026f075904b2dc50fda3d80084b925300289ec783a2fa3a0cc6bdb6b0b3",
+      "activeSha256": "8cb617102ad55d97558420ec9c1094fe35216367ddc05217d71e1afb320f6ba6",
       "activeDiffersFromArchive": true
     },
     {

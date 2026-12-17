@@ -1,0 +1,130 @@
+== address_of_a_word 82 33
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        @a
+list code
+  (pre @ a<int>)<@int>
+== address_of_a_pointer 82 35
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        @p
+list code
+  (pre @ p<@int>)<@@int>
+== dereference_of_a_pointer 82 34
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        p@
+list code
+  (post @ p<@int>)<int>
+== dereference_of_a_pointer_to_a_pointer 83 37
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        pp@
+list code
+  (post @ pp<@@int>)<@int>
+== dereference_of_a_number_is_none 82 31
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        a@
+list code
+  (post @ a<int>)<?>
+== increment_before 83 33
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        ++a
+list code
+  (pre ++ a<int>)<int>
+== increment_after 83 34
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        a++
+list code
+  (post ++ a<int>)<int>
+== decrement_before 83 33
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        --a
+list code
+  (pre -- a<int>)<int>
+== decrement_after 83 34
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        a--
+list code
+  (post -- a<int>)<int>
+== block_of_pointers 81 20
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        q
+list code
+  q<@int>
+== pointer_plus_number 85 37
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        q + a
+list code
+  (+ q<@int> a<int>)<@int>
+== conditional_with_its_head 89 42
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        a ? a : 1
+list code
+  (? a<int> a<int> 1<int>)<int>
+== address_in_a_sum_is_a_pointer_moved 86 50
+probe:
+    a :int 1
+    p :@int 0
+    pp :@@int 0
+    @int: q
+    run:
+        @a + a
+list code
+  (+ (pre @ a<int>)<@int> a<int>)<@int>

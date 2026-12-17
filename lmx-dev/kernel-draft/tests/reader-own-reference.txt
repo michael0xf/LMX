@@ -339,20 +339,20 @@ structure fields=1
     atom "a"
     atom "b"
     atom "c"
-== op_conditional 10 99 0
+== op_conditional 10 100 0
 a ? b : c
 structure fields=1
-  frame head="?" body=structure fields=3
+  frame head="?:" body=structure fields=3
     atom "a"
     atom "b"
     atom "c"
-== op_conditional_nested_second 18 174 0
+== op_conditional_nested_second 18 176 0
 a ? b : c ? d : e
 structure fields=1
-  frame head="?" body=structure fields=3
+  frame head="?:" body=structure fields=3
     atom "a"
     atom "b"
-    frame head="?" body=structure fields=3
+    frame head="?:" body=structure fields=3
       atom "c"
       atom "d"
       atom "e"

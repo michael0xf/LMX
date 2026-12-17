@@ -31,7 +31,7 @@ Operations:
             list\sign_count := count
             list\absent := Types\arena_to_ref_lmx\absent_pointer(arena)
             list\structure := Types\arena_to_ref_lmx\structure(arena)
-            list\question := Names\arena_bytes_count\intern(arena "?" 1U)
+            list\question := Names\arena_bytes_count\intern(arena "?:" 2U)
             list\step := Names\arena_bytes_count\intern(arena "\\" 1U)
             list\increment := Names\arena_bytes_count\intern(arena "++" 2U)
             list\decrement := Names\arena_bytes_count\intern(arena "--" 2U)
@@ -82,7 +82,7 @@ Operations:
             count@ := 0U
             refused :int 0
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
-            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?" Operand\uses\infix 15 1 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0)

@@ -10,7 +10,7 @@
 #        the pinned TinyCC at TCC below.
 #
 # Parts:
-#  1  the CASES of check_kernel_draft.py, one case per process, profile fast (the default and the only profile TinyCC accepts);
+#  1  the CASES of check_kernel_draft.py in ONE process (one analysis, one C program per case), profile fast (the default and the only profile TinyCC accepts);
 #     each exit code goes to OUT/summary.tsv (part "cases").
 #  2  NOT RUN: watchdog_join links with GNU ld --wrap, which TinyCC does not support (the checker refuses such a case with gnu-ld).
 #  3  the two probes that are not CASES, orphan_carry and orphan_print_after_adopt (both must exit 0): translated by the batch
@@ -38,25 +38,40 @@ printf 'part\tname\texit\tseconds\n' > "$SUM"
 printf 'started %s\ntree %s\ncommit %s\ncompiler %s\nnot run: watchdog_join (GNU ld --wrap is not supported by TinyCC)\n' \
   "$(date -u +%FT%TZ)" "$TREE" "$HEAD_SHORT" "$TCC_VERSION" > "$OUT/README.txt"
 
-# 1  the cases, one at a time
+# 1  the cases in ONE checker process: one analysis of the tree, one C program per case (the batch route, --translation batch)
 mkdir -p "$OUT/cases"
 "$PY" -c "import sys; sys.path.insert(0, 'lmx-dev/bootstrap'); import check_kernel_draft as c; print('\n'.join(c.CASES))" > "$OUT/cases.txt" || exit 2
+CASE_OPTS=--all-cases
 if [ -n "$CASEFILE" ]; then
   cp "$CASEFILE" "$OUT/cases.txt" || exit 2
   "$PY" -c "import sys; sys.path.insert(0, 'lmx-dev/bootstrap'); import check_kernel_draft as c; names=[l.strip() for l in open(sys.argv[1]) if l.strip()]; bad=[n for n in names if n not in c.CASES]; sys.exit(print('unknown case names:', bad) or 2) if bad else print(len(names), 'cases from', sys.argv[1])" "$OUT/cases.txt" || exit 2
+  CASE_OPTS=""
+  while IFS= read -r name; do
+    [ -n "$name" ] && CASE_OPTS="$CASE_OPTS --case $name"
+  done < "$OUT/cases.txt"
 fi
-while IFS= read -r name; do
-  [ -n "$name" ] || continue
-  t0=$(date +%s)
-  "$PY" lmx-dev/bootstrap/check_kernel_draft.py --tree-root lmx-dev/kernel-3 --config "$CFG" \
-    --case "$name" --profile fast --require-compiler-family tcc --target-os linux --data-model lp64 \
-    --cc "$TCC" --compiler-sha256 "$TCC_SHA" --compiler-arg=-B"$TCCLIB" \
-    --atomic-library "$ATOMIC" --atomic-library-sha256 "$ATOMIC_SHA" \
-    --cflag=-DLMX_USE_PTHREAD_TLS=1 --ldflag=-pthread --timeout 900 \
-    > "$OUT/cases/$name.log" 2>&1
-  rc=$?
-  printf 'cases\t%s\t%s\t%s\n' "$name" "$rc" "$(( $(date +%s) - t0 ))" >> "$SUM"
-done < "$OUT/cases.txt"
+t0=$(date +%s)
+"$PY" lmx-dev/bootstrap/check_kernel_draft.py --tree-root lmx-dev/kernel-3 --config "$CFG" $CASE_OPTS \
+  --profile fast --require-compiler-family tcc --target-os linux --data-model lp64 \
+  --cc "$TCC" --compiler-sha256 "$TCC_SHA" --compiler-arg=-B"$TCCLIB" \
+  --atomic-library "$ATOMIC" --atomic-library-sha256 "$ATOMIC_SHA" \
+  --cflag=-DLMX_USE_PTHREAD_TLS=1 --ldflag=-pthread --timeout 900 \
+  > "$OUT/cases.log" 2>&1
+rc=$?
+printf 'cases\tone-process\t%s\t%s\n' "$rc" "$(( $(date +%s) - t0 ))" >> "$SUM"
+REPORT=$(grep '^Report: ' "$OUT/cases.log" | tail -n 1 | sed 's/^Report: //')
+if [ -n "$REPORT" ] && [ -f "$REPORT" ]; then
+  cp "$REPORT" "$OUT/report.json"
+  "$PY" - "$REPORT" "$SUM" <<'PYEOF' || echo "could not read the report of the cases" >&2
+import json, sys
+report = json.load(open(sys.argv[1], encoding="utf-8"))
+with open(sys.argv[2], "a", encoding="utf-8") as out:
+    for case in report.get("cases", []):
+        out.write("cases\t%s\t%s\t-\n" % (case.get("case"), case.get("result")))
+PYEOF
+else
+  echo "no report named in $OUT/cases.log" >&2
+fi
 
 # 3  the two probes that are not CASES
 for probe in orphan_carry:OrphanCarryCheck orphan_print_after_adopt:OrphanPrintAfterAdoptCheck; do

@@ -840,7 +840,7 @@ Reader:
                 if: run_end > at && run_end < stop && text[run_end] = ':' && (run_end + 1U >= stop || (text[run_end + 1U] != ':' && text[run_end + 1U] != '='))
                     if: text[run_end - 1U] = ']'
                         return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a head of squares with no base word")
-                    squares :@KernelLmx Reader\state_at_past_to_ref_lmx\parts(state at run_end)
+                    squares :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at run_end 0)
                     if: squares = 0
                         return: 1
                     if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body squares state\open\level + 1U) = 0
@@ -1077,31 +1077,20 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration that no single name stands before")
             if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration after a value that is no name")
-            # a TYPE that begins with a square (`:[]@char`, `:[3]int`, `:[2][3]int`): P0 makes no pair of it; the Frame is named by the Structure of the squares and the declared name is
-            # the first field of its body (tests/p0_square_terminal.lm2). What goes on after the squares in another form is not written yet.
+            # a TYPE that begins with a square (`:[]@char`, `:[3]int`, `:[2][3]int`, and `:[]` with no base word): the pair of the plain TYPE (the name stays among the fields, the Frame the
+            # colon names follows it) whose name is the Structure of the parts, the colon alone first and then a Square for each `[...]`, which is the TYPE head that Builder reads
+            # (`coloned`, `head`, `classify`); what goes on after the squares in another form is not written yet
             if: at + 1U < stop && text[at + 1U] = '['
                 runner :size_t Reader\state_at_stop_to_size_t\run(state at + 1U stop)
                 if: runner = at + 1U || (runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@'))
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
-                # squares with no base word (`:[]`, `:[][]`) are no TYPE head: P0 does not write them as one, and how it does is not read from the references yet
-                if: text[runner - 1U] = ']'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose squares have no base word")
-                squares :@KernelLmx Reader\state_at_past_to_ref_lmx\parts(state at + 1U runner)
+                squares :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at + 1U runner 1)
                 if: squares = 0
                     return: 1
-                if: ops\root_count = 0U || ops\roots[ops\root_count - 1U] != ops\last
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose name is not the last root of its list")
-                outcome :int Operations\list_to_int\split(ops)
-                if: outcome < 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                if: outcome != 0
-                    return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
-                ops\root_count := ops\root_count - 1U
                 cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body squares state\open\level + 1U)
                 if: cell = 0
                     return: 1
-                if: Reader\state_list_value_to_int\append(state cell last) != 0
-                    return: 1
+                cell\declared := 1
                 state\at := runner
                 return: 0
             if: Scan\character\is_word_start_byte(text[at + 1U]) = 0
@@ -1321,13 +1310,15 @@ Reader:
                 return: 0
             return: record
     ---
-    state_at_past_to_ref_lmx:
+    state_at_past_colon_to_ref_lmx:
         state :@ReadState
         size_t: at past
+        colon :int
         return: @KernelLmx
-        # The Structure of the squares of a TYPE head that the run from `at` to `past` writes, as P0 writes it (tests/p0_square_terminal.lm2): a Structure of no parent that holds one
-        # Square for each `[...]`, a Structure named [ that has the head as its parent and holds what the square holds, a count in digits as a literal record, and, in the last one, the
-        # terminal atom that ends it where a run of word bytes is glued after its ] (`]int`, `]@char`, `]@`). No colon stands in it. 0 where no square stands from `at`.
+        # The Structure of the parts of a TYPE head that the run from `at` to `past` writes: a Structure of no parent that holds, where `colon` says that a colon stands before `at`, the
+        # atom of that colon alone, and then one Square for each `[...]`, a Structure named [ that has the head as its parent and holds what the square holds, a count in digits as a
+        # literal record, and, in the last one, the terminal atom that ends it where a run of word bytes is glued after its ] (`]int`, `]@char`, `]@`). That is the name that Builder
+        # reads as the TYPE of a declaration (`:` and the squares), and the name of a Frame headed by the run. 0 where no square stands from `at`.
         parts:
             text :@char state\text
             arena :@KernelArena state\arena
@@ -1340,12 +1331,20 @@ Reader:
                 i := j + 1U
             if: rank = 0U
                 return: 0
-            head :@KernelLmx Graph\arena_parent_count\create(arena 0 rank)
+            lead :size_t 0U
+            if: colon != 0
+                lead := 1U
+            head :@KernelLmx Graph\arena_parent_count\create(arena 0 lead + rank)
             square_name :@KernelLmx Names\arena_bytes_count\intern(arena "[" 1U)
             if: head = 0 || square_name = 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
             slots :@@ (cast: (@@) head\storage)
+            if: lead != 0U
+                alone :@byte Reader\state_at_past_to_ref_byte\atom(state at - 1U at)
+                if: alone = 0
+                    return: 0
+                slots[0] := (cast: (@) alone)
             size_t: turn := 0U, from := at
             while: turn < rank
                 shut_at :size_t from + 1U
@@ -1372,7 +1371,7 @@ Reader:
                     if: terminal = 0
                         return: 0
                     inside[holds] := (cast: (@) terminal)
-                slots[turn] := (cast: (@) square)
+                slots[lead + turn] := (cast: (@) square)
                 from := shut_at + 1U
                 turn := turn + 1U
             return: head

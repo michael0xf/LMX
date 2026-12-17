@@ -258,11 +258,16 @@ layout:
         at :size_t, line :size_t
         arena :@KernelArena, scratch :@KernelArena
         open :@ReadList
+        # the rules of the operations: one OperationList that holds the table of the signs, the names and the absent TYPE, copied for each list that opens, and the one empty
+        # Structure that stands for a list in the list below until the list closes
+        template :@OperationList
+        hold :@KernelLmx
         columns :@size_t, column_count :size_t, column_room :size_t
         code :int, fault :size_t, message :@char
-    # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the values it has read (a name is bound to its
-    # value when the value is made: the relation of names is keyed by the address of the value), where its Structure is to stand in the list below (a place kept when it
-    # opened, so that what a shallower line puts in the list below stands after it), the line it was opened on (a Frame opened on the line being read is a short form) and
+    # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
+    # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
+    # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
+    # value that stands for it, the operation that holds that place or none for a root, and the position in it), the line it was opened on (a Frame opened on the line being read is a short form) and
     # whether the line had fields after its colon (the later lines are then one anonymous Structure); of a bracket, the sign it waits for; and whether something stands
     # since the last separator (a comma where nothing does keeps a skipped position)
     ReadList:
@@ -270,9 +275,9 @@ layout:
         kind :int, closer :char
         head :@KernelLmx
         level :size_t
-        values :@@byte
-        count :size_t, room :size_t
-        slot :size_t, line :size_t
+        ops :@OperationList
+        place :@, pholder :@KernelLmx, pindex :size_t
+        line :size_t
         tail :int, mark :int
     KernelChunk:
         next :@KernelChunk
@@ -908,6 +913,7 @@ layout:
         pre_increment :@KernelLmx, post_increment :@KernelLmx, pre_decrement :@KernelLmx, post_decrement :@KernelLmx, post_address :@KernelLmx
         roots :@@
         root_count :size_t, root_room :size_t
+        root_index :size_t
         last :@
         holder :@KernelLmx
         index :size_t

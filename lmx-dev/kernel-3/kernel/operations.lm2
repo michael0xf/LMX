@@ -49,6 +49,96 @@ Operations:
                 return: 0
             return: list
     ---
+    list_to_ref_list:
+        template :@OperationList
+        return: @OperationList
+        # a list that has read nothing, with the table of the signs and the names of `template`; 0 where memory is short
+        fresh:
+            list :@OperationList (cast: (@OperationList) Memory\count_size\allocate(1U sizeof(OperationList)))
+            if: list = 0
+                return: 0
+            Memory\destination_source_count\copy(list template sizeof(OperationList))
+            list\roots := 0
+            list\root_count := 0U
+            list\root_room := 0U
+            list\root_index := 0U
+            list\last := 0
+            list\holder := 0
+            list\index := 0U
+            list\waiting := 0
+            list\slot := 0U
+            return: list
+    ---
+    arena_to_ref_sign:
+        arena :@KernelArena
+        count :@size_t
+        return: @ExpressionSign
+        # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
+        # Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory is short
+        table:
+            signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(64U sizeof(ExpressionSign)))
+            if: signs = 0
+                return: 0
+            count@ := 0U
+            refused :int 0
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?" Operand\uses\infix 15 1 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "|" Operand\uses\infix 40 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "^" Operand\uses\infix 50 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&" Operand\uses\infix 60 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "= !=" Operand\uses\infix 70 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "< <= > >=" Operand\uses\infix 80 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "<< >>" Operand\uses\infix 90 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "->" Operand\uses\infix 100 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "* / %" Operand\uses\infix 110 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "~" Operand\uses\prefix 0 0 130)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "!" Operand\uses\prefix 0 0 140)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140)
+            if: refused != 0
+                Memory\address\free(signs)
+                return: 0
+            return: signs
+    ---
+    arena_signs_count_text_uses_priority_rightward_threshold_to_int:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        count :@size_t
+        text :@char
+        int: uses priority rightward threshold
+        return: int
+        # the rows for the words of `text`, separated by one space, each with the uses, the priority, the direction and the threshold given (the suffix use of a sign that
+        # has one is added): 0, or 1 where memory is short
+        rows:
+            at :size_t 0U
+            while: text[at] != 0
+                end :size_t at
+                while: text[end] != 0 && text[end] != ' '
+                    end := end + 1U
+                name :@KernelLmx Names\arena_bytes_count\intern(arena text + at end - at)
+                if: name = 0
+                    return: 1
+                row :@ExpressionSign (signs + count@)
+                row\name := name
+                row\uses := uses
+                if: Operand\arena_name_to_int\suffix(arena name) != 0
+                    row\uses := row\uses | Operand\uses\suffix
+                row\priority := priority
+                row\rightward := rightward
+                row\threshold := threshold
+                row\kind := 0
+                count@ := count@ + 1U
+                at := end
+                if: text[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
     list_to_int:
         list :@OperationList
         return: int
@@ -286,7 +376,7 @@ Operations:
         position:
             outer :@KernelLmx node\parent
             if: outer = 0
-                return: list\root_count - 1U
+                return: list\root_index
             slots :@@ (cast: (@@) outer\storage)
             at :size_t 0U
             while: at < length(outer)
@@ -340,6 +430,13 @@ Operations:
         list :@OperationList
         item :@
         return: int
+        # a comment, which no rule sees: it goes to the end of the roots and nothing of the expression changes. -1 where memory is short
+        note:
+            if: Operations\list_to_int\room(list) != 0
+                return: -1
+            list\roots[list\root_count] := item
+            list\root_count := list\root_count + 1U
+            return: 0
         # the item goes where the empty operand waits, or at the end of the roots, where nothing waits; it is the last operand now. -1 where memory is short
         place:
             if: list\waiting != 0
@@ -354,6 +451,7 @@ Operations:
                 list\roots[list\root_count] := item
                 list\holder := 0
                 list\index := list\root_count
+                list\root_index := list\root_count
                 list\root_count := list\root_count + 1U
             list\last := item
             return: 0

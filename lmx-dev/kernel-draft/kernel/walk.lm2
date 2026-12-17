@@ -720,6 +720,13 @@ Walk:
             held :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) slot@))
             if: held != 0
                 out\type := held
+                # a result of the fold that no TYPE has chosen (a record of the decimal family, named by its digits) is an integer as one written would be (OPEN-NUMBER-1217): beside a pointer it is an address
+                if: family = Types\arena_to_ref_lmx\decimal(arena)
+                    sign :int 0
+                    greatness :ulonglong 0ULL
+                    if: Types\arena_record_to_int\integer(arena (cast: (@byte) slot@) @sign @greatness) = 0 && (sign = 0 || greatness = 0ULL)
+                        out\integer := 1
+                        out\magnitude := greatness
                 return: 0
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 out\type := written

@@ -316,6 +316,18 @@ structure fields=1
     frame head="var@" body=structure fields=1
       atom "p"
     atom "m"
+== op_dereference_of_a_group 5 101 0
+(p)@
+structure fields=1
+  frame head="var@" body=structure fields=1
+    structure fields=1
+      atom "p"
+== op_dereference_of_an_index 6 122 0
+a[i]@
+structure fields=1
+  frame head="var@" body=structure fields=1
+    frame head="a[" body=structure fields=1
+      atom "i"
 == op_pre_increment 4 77 0
 ++i
 structure fields=1

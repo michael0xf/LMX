@@ -9,15 +9,20 @@ include: "<stddef.h>"
 #
 # It runs where the operations of a list are done (Reader state_list_to_ref_lmx made, after Operations list_to_int close), over the roots of the list, each operation from its leaves (the
 # lists inside it, the groups and the calls, were closed before it and have done their own). An operation of the table of the signs whose sign Static knows and whose operands are all
-# known integers (a number as written, read as C99 6.4.4.1 reads it, a character constant, a number that a fold has made, a group that wraps one of them) is replaced, in its place, by the
-# finished record of its value: the plain `{type value}` record that Static makes, of the TYPE that C99 gives the operation (the usual arithmetic conversions of the two operands, the promoted
-# left side for a shift, an int for a comparison, the logical signs and the negation, the promoted operand for the signs of one operand), and NAMED by its canonical spelling, the digits with
-# a minus where it is negative and the suffix of the TYPE (03-KERNEL-3-ARCHITECTURE: «Результат свёртки встроенной операции заполняет `{int 4}` с именем `x`. Для самостоятельного
-# результата имя равно `4`»; the descriptor of a number written, decimal over int, says how a number is written, and a computed number was never written). Admission arena_value number takes
-# a record of a numeric TYPE whose name spells its value, so that the printers, Admission, Static and the walk read it as they read a number. Static says what is defined: an overflow, a division by zero, a bad shift, a value that the TYPE of the operation does not hold, and an operand that a conversion would
-# change are not, and such an operation stays as it was read. An operand that is not known (a word, a call, a floating number as written, a string) leaves its operation as it is, and the
-# operations inside it that are known are folded all the same, and so are those inside an operation of a sign that Static does not know (`x := 2 + 2`). A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group
-# at a root, or an actual, stays. Integers are folded here; the floating numbers and the conditional come in the next step.
+# known integers (a number as written, a character constant, a number that a fold has made, a group that wraps one of them) is replaced, in its place, by the finished record of its value.
+# OPEN-NUMBER-1217 says which record. A number that is written without a suffix, a character constant and a result of operations on such numbers are OPEN: no TYPE has chosen them, the author's
+# 22 November «Никаких привзок ни к какому int!», 14 December «брать самое большое и точное», `{typeDecimal value}` of 30 November (the number as it is written, not the TYPE that the receiver
+# declared). An operation of open numbers only is computed EXACTLY (Static exact: the sign and the 64-bit magnitude, no width), and its result is open: a record of the decimal family over the
+# first TYPE of int, long, long long (and unsigned long long above the greatest long long) that holds the value, by the widths of the target, the value as a number in its bytes, NAMED by its
+# canonical digits and a minus where it is negative (`4`, `2147483648`, `-5`); the TYPE comes from the role that receives it (the declaration, the assignment, the actual, the return) by the
+# conversion that keeps the low bits. Beside a typed operand (a suffix, a variable) an open number takes the TYPE that holds its value and the operation follows C99 (the usual arithmetic
+# conversions, the promoted left side of a shift, an int for a comparison and the logical signs and the negation); every conversion and every result keeps the low bits (Static wrapped), and the
+# result is the plain `{type value}` record that Static makes, NAMED by its canonical spelling with the suffix of its TYPE (`3U`, `1099511627776LL`; 03-KERNEL-3-ARCHITECTURE: «Результат свёртки
+# встроенной операции заполняет `{int 4}` с именем `x`. Для самостоятельного результата имя равно `4`»). What is not defined stays as it was read: a division by zero, a shift by a count that the
+# width does not allow, a result of more than 64 bits, a bit operation on a negative open number (not written yet), an operand that is not known (a word, a call, a floating number as written,
+# a string, a wide character constant). The operations inside such an operation that are known are folded all the same, and so are those inside an operation of a sign that Static does not know
+# (`x := 2 + 2`). A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group at a root, or an actual, stays. Integers are
+# folded here; the floating numbers and the conditional come in the next step.
 Fold:
     list_to_int:
         list :@OperationList
@@ -57,11 +62,11 @@ Fold:
                 if: operand = 0 || length(holder) != 1U
                     return: 0
                 inside :@@ (cast: (@@) holder\storage)
-                # a group goes where what it wraps was folded: a number that an operation made, which is a record of its numeric TYPE, not a number that was written (`x = ('a')` keeps its brackets,
-                # as `x = (5)` does)
+                # a group goes where what it wraps was folded: a number that an operation made, an open one (a record of the decimal family) or a typed one (a record of its numeric TYPE), not a number that
+                # was written (`x = ('a')` keeps its brackets, as `x = (5)` does)
                 kept :@byte (cast: (@byte) inside@)
                 family :@KernelLmx Types\value_to_ref_lmx\family(kept)
-                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                if: family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
                     return: 0
                 if: Admission\arena_value\number(arena kept) = 0
                     return: 0
@@ -83,8 +88,10 @@ Fold:
             if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
                 return: 0
             return: computed()
-        # the value of the operation at slot, whose operands were done: its operands read as integers (Fold list_slot_value_to_int known), its TYPE the one C99 gives it, Static's value of it, and
-        # then the finished record put in the cell; 1 where it was, 0 where the operation stays (an operand is not an integer, or the value is not defined), -1 where memory is short
+        # the value of the operation at slot, whose operands were done: its operands read as integers (Fold list_slot_value_to_int known). Two open numbers (a value of no TYPE) give an exact open value
+        # (Static exact); an open number beside a typed one takes the first TYPE that holds its value, and the operation is C99's, the TYPE the one that the usual arithmetic conversions give it, with
+        # every conversion and every result keeping the low bits (Static wrapped). Then the finished record is put in the cell; 1 where it was, 0 where the operation stays (an operand is not an
+        # integer, or the value is not defined), -1 where memory is short
         computed:
             arena :@KernelArena list\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -104,21 +111,37 @@ Fold:
             if: first\type = wide
                 return: 0
             if: length(holder) = 1U
-                result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
-                if: code = Static\operators\negation
-                    result\type := Types\arena_to_ref_lmx\integer(arena)
-                Static\arena_code_operand_result_to_int\unary(arena code first result)
+                if: first\type = 0
+                    Static\arena_code_operand_result_to_int\exact(arena code first result)
+                else:
+                    result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                    if: code = Static\operators\negation
+                        result\type := Types\arena_to_ref_lmx\integer(arena)
+                    Static\arena_code_operand_result_to_int\wrapped(arena code first result)
             else:
                 if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
                     return: 0
-                # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
-                result\type := Types\arena_to_ref_lmx\integer(arena)
-                if: code = Static\operators\shift_left || code = Static\operators\shift_right
-                    result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
-                if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
-                    result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
-                Static\arena_code_left_right_result_to_int\binary(arena code first second result)
+                if: first\type = 0 && second\type = 0
+                    Static\arena_code_left_right_result_to_int\exact(arena code first second result)
+                else:
+                    # an open number beside a typed one is of the first TYPE that holds its value
+                    if: first\type = 0
+                        first\type := Fold\arena_value_to_ref_lmx\carrier(arena first)
+                    if: second\type = 0
+                        second\type := Fold\arena_value_to_ref_lmx\carrier(arena second)
+                    if: first\type = 0 || second\type = 0
+                        return: 0
+                    # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
+                    result\type := Types\arena_to_ref_lmx\integer(arena)
+                    if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                        result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                    if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                        result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
+                    Static\arena_code_left_right_result_to_int\wrapped(arena code first second result)
             if: result\state != Static\states\known
+                return: 0
+            # an open value that no TYPE holds (a negative one below the least long long) stays as it was read
+            if: result\type = 0 && Fold\arena_value_to_ref_lmx\carrier(arena result) = 0
                 return: 0
             made :@byte Fold\arena_value_to_ref_byte\finished(arena result)
             if: made = 0
@@ -131,9 +154,9 @@ Fold:
         slot :@@
         value :@StaticValue
         return: int
-        # the integer that the cell at slot is, in value, and its state (Static states): a number as written reads as C99 6.4.4.1 reads it (the first TYPE of its suffix and its radix that holds
-        # it; a floating number, a number that no TYPE holds and the digits that are not a number are none), a number or a character constant that is a record holds its value, and a group of one
-        # expression is the integer that the expression is; none for anything else
+        # the integer that the cell at slot is, in value, and its state (Static states): a number as written without a suffix is open, of no TYPE (type 0), and one with a suffix has the TYPE that
+        # C99 6.4.4.1 gives it; a floating number and the digits that are not a number are none; a number that an operation made is a record of the decimal family (open) or of its numeric TYPE,
+        # a character constant is a record of the quoted family (open, a wide one none), and a group of one expression is the integer that the expression is; none for anything else
         known:
             arena :@KernelArena list\arena
             value\state := Static\states\none
@@ -153,14 +176,27 @@ Fold:
                 ending :int 0
                 if: Literal\text_count_radix_value_suffix\integer(text count @radix @read @ending) != 1
                     return: value\state
-                value\type := Literal\arena_radix_value_suffix\target(arena radix read ending)
-                if: value\type = 0
-                    return: value\state
+                # a number with no suffix is open, of no TYPE; one with a suffix has the TYPE its suffix and radix give (C99 6.4.4.1)
+                if: ending != 0
+                    value\type := Literal\arena_radix_value_suffix\target(arena radix read ending)
+                    if: value\type = 0
+                        return: value\state
                 value\magnitude := read
                 value\state := Static\states\known
                 return: value\state
             if: Admission\arena_value\number(arena held) != 0
                 Static\arena_record_result_to_int\literal(arena held value)
+                if: value\state != Static\states\known
+                    return: value\state
+                # a record of the decimal family is an open number that an operation made, and a character constant is a number as it is written: both are open; a wide character constant is not read
+                family :@KernelLmx Types\value_to_ref_lmx\family(held)
+                if: family = Types\arena_to_ref_lmx\decimal(arena)
+                    value\type := 0
+                if: family = Types\arena_to_ref_lmx\quoted(arena)
+                    if: value\type = Literal\arena_spelled\system(arena "wchar_t")
+                        value\state := Static\states\none
+                        return: value\state
+                    value\type := 0
                 return: value\state
             if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\structure(arena)
                 return: value\state
@@ -173,21 +209,34 @@ Fold:
         arena :@KernelArena
         value :@StaticValue
         return: @byte
-        # the finished record of a static integer: the plain `{type value}` record that Static makes, holding the integer in the bytes of its TYPE, named by its canonical spelling; 0 where the value is
-        # none or its TYPE does not hold it, or memory is short
+        # the finished record of a static integer, named by its canonical spelling; 0 where the value is none or no TYPE holds it, or memory is short. An open one (a value of no TYPE) is a record of the
+        # decimal family, which says how a number is written, over the first TYPE that holds its value (Fold arena_value_to_ref_lmx carrier), the value a number in the bytes of that TYPE, named by
+        # its digits and a minus; a typed one is the plain `{type value}` record that Static makes, with the suffix of its TYPE in the name
         finished:
-            plain :@byte Static\arena_value_to_ref_byte\record(arena value)
-            if: plain = 0
-                return: 0
             spelling :@KernelLmx Fold\arena_value_to_ref_lmx\spelled(arena value)
-            if: spelling = 0 || Names\arena_address_record\bind(arena plain spelling) != 0
+            if: spelling = 0
                 return: 0
-            return: plain
+            kept :@KernelLmx value\type
+            if: kept = 0
+                value\type := Fold\arena_value_to_ref_lmx\carrier(arena value)
+                if: value\type = 0
+                    return: 0
+            plain :@byte Static\arena_value_to_ref_byte\record(arena value)
+            result :@byte plain
+            if: plain != 0 && kept = 0
+                result := Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) value\type (cast: (@) plain))
+            value\type := kept
+            if: result = 0 || Names\arena_address_record\bind(arena result spelling) != 0
+                return: 0
+            return: result
     ---
     arena_value_to_ref_lmx:
         arena :@KernelArena
         value :@StaticValue
         return: @KernelLmx
+        # the TYPE that holds the value, as its digits give it in C (Static arena_negative_magnitude_to_ref_lmx holding): the TYPE of the record of an open number; 0 where none does
+        carrier:
+            return: Static\arena_negative_magnitude_to_ref_lmx\holding(arena value\negative value\magnitude)
         # the canonical name of a finished integer: its digits, a minus before them where it is negative, and the suffix that the printers write for a literal of its TYPE (`4` for `2 + 2`, `-5`,
         # `3U`, `1L`); 0 where memory is short
         spelled:

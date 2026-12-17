@@ -906,7 +906,8 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing bracket")
             # a word glued after a ) or a ] (`(1)x`, `S\(1)int\x`, `[n]int: z`) is read as another field of the list by the old reader: the form is not written yet, and the new reader refuses it as such
             # instead of reading it wrongly
-            if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && Text\value\is_word_byte(state\text[at + 1U]) != 0
+            # (the byte @ is a word byte of the scanner but no word: `(p)@` is the dereference of a group, a suffix sign)
+            if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
                 return: Reader\state_code_at_message\refuse(state 99 at + 1U "form not written yet: a word glued after a closing bracket")
             if: state\column_count > list\level
                 state\column_count := list\level

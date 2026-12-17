@@ -809,7 +809,7 @@ At a machine call, the physical lexical reference is passed as mandatory paramet
 
 Преобразователь — явно выбранное принимающее выражение. Ключ поступает из явных описаний и композиции без скрытого перебора чтений аргументов. Проверка пригодности не исполняет его; действие преобразования выполняет выбранный вызов. Граф хранит одноимённые вхождения по порядку. Их можно выбрать явным индексом. Повторные объявления переменных на одном уровне остаются раздельными; если имя встречается в рассматриваемом наборе несколько раз, при выборе требуется `(i)`, а имя без номера неоднозначно. Внутри одного merge поздняя допущенная замена поля модели записывает соответствующий слот модели. Явная политика выбора строк таблицы отличается от правил лексических объявлений. [Таблицы](#registries).
 
-Численное преобразование сохраняет контракт диапазона назначения: `u16(255) → u8` допустимо при наличии преобразователя, `u16(256) → u8` даёт ошибку диапазона, а не ноль. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
+Встроенное преобразование между целыми типами сохраняет младшие разряды значения и не отказывает, как в JVM: `u16(255) → u8` даёт 255, а `u16(256) → u8` даёт 0. Преобразователь программы может проверить диапазон и отказать. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
 [EN]
 An application description is passed as an argument or reference. A Structure has no second common descriptor. Names such as `class` and `class.range` belong to profile data.
 
@@ -839,7 +839,7 @@ Descriptions are composed with ordinary `merge` under the common [occurrence-ord
 
 A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and composition, without hidden search over argument readings. Suitability checking does not execute it; a conversion action performs the selected call. Same-named ordinary Structure definitions remain separate and require explicit occurrence selection; same-level declarations remain separate; when several candidates share a name, an explicit `(i)` is required and bare-name selection is ambiguous. Within one merge a later admitted model-field replacement writes the corresponding model slot. A table's explicit row-selection policy is separate from lexical declarations. [Tables](#registries).
 
-Numeric conversion preserves the destination-range contract: `u16(255) → u8` is admitted when the converter exists, while `u16(256) → u8` produces a range error, not zero. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
+The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
 
 @@ conversion-context | Общие типы и преобразования примитивов | Shared types and primitive conversions | 2.2.3; 2.2.4; 7; 19.16
 [RU]
@@ -856,7 +856,7 @@ Numeric conversion preserves the destination-range contract: `u16(255) → u8` i
 
 ### Преобразования при потреблении
 
-Достижимая таблица преобразований касается примитивных описаний, включая явно заданные семантические величины и единицы; это не каталог совместимости Structure. Иное примитивное описание допустимо только через преобразование из таблицы данного actor, разрешённое контрактом Consumer. Первая часть допуска — проверка пригодности — не исполняет преобразователь. При действительном потреблении он исполняется как обычное вызываемое выражение с проверками диапазона, представления, точности и семантических условий. Успех структурной проверки не разрешает переинтерпретировать примитивное хранилище без такого преобразования.
+Достижимая таблица преобразований касается примитивных описаний, включая явно заданные семантические величины и единицы; это не каталог совместимости Structure. Иное примитивное описание допустимо только через преобразование из таблицы данного actor, разрешённое контрактом Consumer. Первая часть допуска — проверка пригодности — не исполняет преобразователь. При действительном потреблении он исполняется как обычное вызываемое выражение и делает те проверки, которые сам задаёт: диапазона, представления, точности или семантических условий. Успех структурной проверки не разрешает переинтерпретировать примитивное хранилище без такого преобразования.
 
 Перед вызовом преобразованный фактический аргумент должен удовлетворять действительному дескриптору выбранного вызываемого выражения; после вызова результат отдельно приводится к требованию его Consumer. Отсутствующий в достижимом контексте преобразователь не заменяется скрытой цепочкой или поиском по процессу. Реализация вправе кэшировать выбранные преобразования, только сохраняя результат явного разрешения.
 
@@ -875,7 +875,7 @@ Each executing L3 Thread (actor) has a set of permitted primitive conversions. A
 
 ### Conversion at consumption
 
-The reachable conversion table concerns primitive descriptions, including explicitly supplied semantic quantities and units; it is not a Structure-compatibility catalog. Another primitive description is admissible only through a conversion in this actor's table and allowed by the Consumer's contract. The first part of admission, suitability checking, does not execute a converter. At actual consumption it executes as an ordinary callable with checks for range, representation, precision, and semantic conditions. Structural success does not permit reinterpretation of primitive storage without such a conversion.
+The reachable conversion table concerns primitive descriptions, including explicitly supplied semantic quantities and units; it is not a Structure-compatibility catalog. Another primitive description is admissible only through a conversion in this actor's table and allowed by the Consumer's contract. The first part of admission, suitability checking, does not execute a converter. At actual consumption it executes as an ordinary callable and makes the checks that it states itself: of range, representation, precision, or semantic conditions. Structural success does not permit reinterpretation of primitive storage without such a conversion.
 
 Before a call, each converted actual argument must satisfy the selected callable's actual descriptor; afterward its result is converted separately to the Consumer's requirement. A converter absent from the reachable context is not replaced by a hidden chain or process-wide search. An implementation may cache selected conversions only while preserving the result of explicit resolution.
 
@@ -893,7 +893,7 @@ See [the argument and result conversion example](LMX_semantics_guide.en.md#messa
 
 Транслятор проверяет статически известных кандидатов без исполнения их тел и вычисляемых инициализаторов. Результат `satisfies` с уже выполненными `test` кэшируется. Интерпретатор L2/L3 и нативный L3 проверяют достигнутые операции в [пределе автоматических проверок](#automatic-check-limit), повторно используя применимые результаты. Нативный L2 выполняет `satisfies` после компиляции только при явном вызове в программе. Явный `satisfies` может вернуть `0`. Для входов с [контекстным связыванием](#context-binding) действуют те же правила.
 
-Общее ядро ведёт обязательную таблицу завершённых направленных проверок пар TYPE: стабильные полные требования повторно используют результат в применимом контексте типов и преобразований, в том числе между вызовами. Эта таблица не заменяет карту полей текущего приёма, проверки диапазона, времени жизни или доступа. Результат `test`, зависящего от значения, относится к проверенному значению; одна запись пары TYPE не доказывает свойства других значений. Кэширование не добавляет автоматического отслеживания записи в граф. Подготовленные машинные входы меняются только через [явную компиляцию](#explicit-compilation).
+Общее ядро ведёт обязательную таблицу завершённых направленных проверок пар TYPE: стабильные полные требования повторно используют результат в применимом контексте типов и преобразований, в том числе между вызовами. Эта таблица не заменяет карту полей текущего приёма и проверки, которые операция делает над своими операндами. Результат `test`, зависящего от значения, относится к проверенному значению; одна запись пары TYPE не доказывает свойства других значений. Кэширование не добавляет автоматического отслеживания записи в граф. Подготовленные машинные входы меняются только через [явную компиляцию](#explicit-compilation).
 
 После построения чистого графа и порождения L1/C интерпретатор исполняет обязательные методы `test` сборки на принимаемом графе до машинной компиляции. Обычные контракты сборки и методов приводят к этим тестам; это не поиск, который исполняет произвольные формы `test` во вложенных DATA лишь потому, что они существуют. Неуспешный тест не допускает принятия и компиляции этой сборки. Эта фаза тестирования отлична от построения графа и от спекулятивного исполнения кода аргументов, умолчаний и test при перечислении кандидатов на вызов.
 
@@ -921,7 +921,7 @@ See [the argument and result conversion example](LMX_semantics_guide.en.md#messa
 
 Вызовы используют выбранное объявление и карту фактических аргументов в формальные; их требование к входу получается из фактического `parent(C)`, а ссылка с ограничением сигнатуры также применяет свою карту публичных меток и позиций. Интерпретатор проверяет допуск через стандартный механизм на достигнутой операции. Для машинного метода транслятор отклоняет установленное несоответствие.
 
-Преобразование отлично от проверки интерфейса. Приём числового значения всё так же подчиняется правилам диапазона целевого типа, поэтому допущенное преобразование `u16(256)` в `u8` может завершиться ошибкой из-за диапазона, а не молча обернуться. Установленная структурная карта адресов не отменяет приём нового фактического аргумента и не перезапускает каждый пользовательский тест при каждой записи. Обычные выбранные вызываемые, преобразователи и тесты разделяют исполнение и обработку отказов; будущие тела не исполняются спекулятивно, чтобы решить вызов.
+Преобразование отлично от проверки интерфейса. При приёме числового значения встроенное преобразование `u16(256)` в `u8` сохраняет младшие разряды и даёт 0, как в JVM; преобразователь программы может отказать. Установленная структурная карта адресов не отменяет приём нового фактического аргумента и не перезапускает каждый пользовательский тест при каждой записи. Обычные выбранные вызываемые, преобразователи и тесты разделяют исполнение и обработку отказов; будущие тела не исполняются спекулятивно, чтобы решить вызов.
 
 <a id="graph-tests"></a>
 ### Аналитическая часть test
@@ -951,7 +951,7 @@ A candidate type qualifies when its guarantees imply every requirement of the re
 
 The translator checks statically known candidates without running their bodies or computed initializers. The `satisfies` result, including completed `test` checks, is cached. The L2/L3 interpreter and native L3 check reached operations within the [limit of automatic checks](#automatic-check-limit), reusing applicable results. Native L2 runs `satisfies` after compilation only on an explicit call in the program. An explicit `satisfies` can return `0`. The same rules apply to inputs with [context binding](#context-binding).
 
-The common kernel maintains the required table of completed directed TYPE-pair checks: stable full requirements reuse their result under the applicable type/conversion context, including between calls. This table does not replace a current reception's field map, range, lifetime, or access checks. A value-dependent `test` result applies to the checked value; a TYPE-pair entry alone does not establish properties of other values. Caching adds no automatic graph-write tracking. Prepared machine entries change only through [explicit compilation](#explicit-compilation).
+The common kernel maintains the required table of completed directed TYPE-pair checks: stable full requirements reuse their result under the applicable type/conversion context, including between calls. This table does not replace a current reception's field map or the checks that an operation makes of its own operands. A value-dependent `test` result applies to the checked value; a TYPE-pair entry alone does not establish properties of other values. Caching adds no automatic graph-write tracking. Prepared machine entries change only through [explicit compilation](#explicit-compilation).
 
 After the clean graph is constructed and L1/C generated, the interpreter executes the build's required `test` methods on the graph being accepted, before machine compilation. The ordinary build and method contracts reach these tests; this is not a search that executes arbitrary `test` forms in nested DATA merely because they exist. A failed test prevents acceptance and compilation of that build.
 
@@ -979,7 +979,7 @@ Translation checks the signatures, argument assignments and obligations needed f
 
 Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and a signature-constrained reference also applies its public-label/position map. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
 
-Conversion is distinct from interface checking. Receiving a numeric value still obeys destination-range rules, so an admitted conversion of `u16(256)` to `u8` can fail for range rather than silently wrap. An established structural address map neither removes reception of a new actual nor reruns every user test on every write. Ordinary selected callables, converters and tests share execution and failure handling; future bodies are not speculatively run to decide a call.
+Conversion is distinct from interface checking. When a numeric value is received, the built-in conversion of `u16(256)` to `u8` keeps the low bits and gives 0, as on the JVM; a converter of the program can refuse the value. An established structural address map neither removes reception of a new actual nor reruns every user test on every write. Ordinary selected callables, converters and tests share execution and failure handling; future bodies are not speculatively run to decide a call.
 
 <a id="graph-tests"></a>
 ### Analytical part test
@@ -1049,7 +1049,7 @@ Structure использует общий механизм переменных 
 
 ### 12. Надёжное численное преобразование
 
-Преобразователь соблюдает диапазон назначения: `u16(256) → u8` не означает молчаливое обёртывание. Отказ обрабатывается обычным механизмом отказов.
+Укажите допустимый диапазон в `test` или выберите преобразователь, который его проверяет: встроенное преобразование сохраняет младшие разряды, и `u16(256) → u8` даёт 0. Отказ обрабатывается обычным механизмом отказов.
 
 ### 13. Значение широкой таблицы преобразователей
 
@@ -1107,7 +1107,7 @@ A Structure uses common variable-array resizing: sys.resize changes length and, 
 
 ### 12. Reliable numeric conversion
 
-A converter respects the destination range: `u16(256) → u8` is no silent wraparound. Refusal follows ordinary failure handling.
+State the allowed range in `test` or choose a converter that checks it: the built-in conversion keeps the low bits, so `u16(256) → u8` gives 0. Refusal follows ordinary failure handling.
 
 ### 13. What a broad converter table provides
 
@@ -1825,7 +1825,7 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 
 Группировка определяет, к какой операции относятся аргументы. Порядок достигнутых эффектов задаётся отдельно общими правилами LMX. Числовые типы, преобразования, отрицательные и дробные степени, `0 ** 0`, отказы и атомарность записи следуют выбранному числовому договору и договору присваивания.
 
-Интерпретируемая целочисленная операция отказывает, если точный результат не помещается в тип. Например, `2147483647 + 1` не помещается в `int`. Машинный профиль [L2](L2_spec_ru.md) использует машинный договор. Эти правила применяются к каждому соответствующему числовому типу; сходство группировки степени с Python не переносит в LMX остальные числовые правила Python.
+Интерпретатор и L3 не проверяют целочисленную операцию на переполнение, как не проверяет его и JVM: результат сохраняет младшие разряды, поэтому для int `2147483647 + 1` даёт `-2147483648`. Машинный профиль [L2](L2_spec_ru.md) использует машинный договор. Эти правила применяются к каждому целому типу; сходство группировки степени с Python не переносит в LMX остальные числовые правила Python.
 
 
 <a id="group-assign"></a>
@@ -2599,7 +2599,7 @@ The left side must already exist and satisfy the `:=` rules, including `satisfie
 
 Grouping determines which operation receives the arguments. The common LMX rules separately determine the order of reached effects. Numeric types, conversions, negative and fractional powers, `0 ** 0`, failures and write atomicity follow the selected numeric and assignment contracts.
 
-An interpreted integer operation fails when its exact result does not fit the type. For example, `2147483647 + 1` does not fit `int`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every applicable numeric type; power grouping shared with Python does not import Python's other numeric policies into LMX.
+The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so int `2147483647 + 1` gives `-2147483648`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every integer type; power grouping shared with Python does not import Python's other numeric policies into LMX.
 
 
 <a id="group-assign"></a>

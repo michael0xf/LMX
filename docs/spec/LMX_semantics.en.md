@@ -478,7 +478,7 @@ Descriptions are composed with ordinary `merge` under the common [occurrence-ord
 
 A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and composition, without hidden search over argument readings. Suitability checking does not execute it; a conversion action performs the selected call. Same-named ordinary Structure definitions remain separate and require explicit occurrence selection; same-level declarations remain separate; when several candidates share a name, an explicit `(i)` is required and bare-name selection is ambiguous. Within one merge a later admitted model-field replacement writes the corresponding model slot. A table's explicit row-selection policy is separate from lexical declarations. [Tables](#registries).
 
-Numeric conversion preserves the destination-range contract: `u16(255) → u8` is admitted when the converter exists, while `u16(256) → u8` produces a range error, not zero. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
+The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
 
 <a id="conversion-context"></a>
 ## 6. Shared types and primitive conversions
@@ -496,7 +496,7 @@ Each executing L3 Thread (actor) has a set of permitted primitive conversions. A
 
 ### Conversion at consumption
 
-The reachable conversion table concerns primitive descriptions, including explicitly supplied semantic quantities and units; it is not a Structure-compatibility catalog. Another primitive description is admissible only through a conversion in this actor's table and allowed by the Consumer's contract. The first part of admission, suitability checking, does not execute a converter. At actual consumption it executes as an ordinary callable with checks for range, representation, precision, and semantic conditions. Structural success does not permit reinterpretation of primitive storage without such a conversion.
+The reachable conversion table concerns primitive descriptions, including explicitly supplied semantic quantities and units; it is not a Structure-compatibility catalog. Another primitive description is admissible only through a conversion in this actor's table and allowed by the Consumer's contract. The first part of admission, suitability checking, does not execute a converter. At actual consumption it executes as an ordinary callable and makes the checks that it states itself: of range, representation, precision, or semantic conditions. Structural success does not permit reinterpretation of primitive storage without such a conversion.
 
 Before a call, each converted actual argument must satisfy the selected callable's actual descriptor; afterward its result is converted separately to the Consumer's requirement. A converter absent from the reachable context is not replaced by a hidden chain or process-wide search. An implementation may cache selected conversions only while preserving the result of explicit resolution.
 
@@ -515,7 +515,7 @@ A candidate type qualifies when its guarantees imply every requirement of the re
 
 The translator checks statically known candidates without running their bodies or computed initializers. The `satisfies` result, including completed `test` checks, is cached. The L2/L3 interpreter and native L3 check reached operations within the [limit of automatic checks](#automatic-check-limit), reusing applicable results. Native L2 runs `satisfies` after compilation only on an explicit call in the program. An explicit `satisfies` can return `0`. The same rules apply to inputs with [context binding](#context-binding).
 
-The common kernel maintains the required table of completed directed TYPE-pair checks: stable full requirements reuse their result under the applicable type/conversion context, including between calls. This table does not replace a current reception's field map, range, lifetime, or access checks. A value-dependent `test` result applies to the checked value; a TYPE-pair entry alone does not establish properties of other values. Caching adds no automatic graph-write tracking. Prepared machine entries change only through [explicit compilation](#explicit-compilation).
+The common kernel maintains the required table of completed directed TYPE-pair checks: stable full requirements reuse their result under the applicable type/conversion context, including between calls. This table does not replace a current reception's field map or the checks that an operation makes of its own operands. A value-dependent `test` result applies to the checked value; a TYPE-pair entry alone does not establish properties of other values. Caching adds no automatic graph-write tracking. Prepared machine entries change only through [explicit compilation](#explicit-compilation).
 
 After the clean graph is constructed and L1/C generated, the interpreter executes the build's required `test` methods on the graph being accepted, before machine compilation. The ordinary build and method contracts reach these tests; this is not a search that executes arbitrary `test` forms in nested DATA merely because they exist. A failed test prevents acceptance and compilation of that build.
 
@@ -543,7 +543,7 @@ Translation checks the signatures, argument assignments and obligations needed f
 
 Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and a signature-constrained reference also applies its public-label/position map. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
 
-Conversion is distinct from interface checking. Receiving a numeric value still obeys destination-range rules, so an admitted conversion of `u16(256)` to `u8` can fail for range rather than silently wrap. An established structural address map neither removes reception of a new actual nor reruns every user test on every write. Ordinary selected callables, converters and tests share execution and failure handling; future bodies are not speculatively run to decide a call.
+Conversion is distinct from interface checking. When a numeric value is received, the built-in conversion of `u16(256)` to `u8` keeps the low bits and gives 0, as on the JVM; a converter of the program can refuse the value. An established structural address map neither removes reception of a new actual nor reruns every user test on every write. Ordinary selected callables, converters and tests share execution and failure handling; future bodies are not speculatively run to decide a call.
 
 <a id="graph-tests"></a>
 ### Analytical part test
@@ -626,7 +626,7 @@ A Structure uses common variable-array resizing: sys.resize changes length and, 
 <a id="admission-case-12"></a>
 ### 12. Reliable numeric conversion
 
-A converter respects the destination range: `u16(256) → u8` is no silent wraparound. Refusal follows ordinary failure handling.
+State the allowed range in `test` or choose a converter that checks it: the built-in conversion keeps the low bits, so `u16(256) → u8` gives 0. Refusal follows ordinary failure handling.
 
 <a id="admission-case-13"></a>
 ### 13. What a broad converter table provides
@@ -1391,7 +1391,7 @@ The left side must already exist and satisfy the `:=` rules, including `satisfie
 
 Grouping determines which operation receives the arguments. The common LMX rules separately determine the order of reached effects. Numeric types, conversions, negative and fractional powers, `0 ** 0`, failures and write atomicity follow the selected numeric and assignment contracts.
 
-An interpreted integer operation fails when its exact result does not fit the type. For example, `2147483647 + 1` does not fit `int`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every applicable numeric type; power grouping shared with Python does not import Python's other numeric policies into LMX.
+The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so int `2147483647 + 1` gives `-2147483648`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every integer type; power grouping shared with Python does not import Python's other numeric policies into LMX.
 
 
 <a id="group-assign"></a>

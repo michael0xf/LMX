@@ -494,6 +494,8 @@ Reader:
                 return: shut()
             if: c = ',' || c = ';'
                 return: separator()
+            if: c = '"' || c = '\'' || c = '`'
+                return: quoted()
             return: piece()
         # A ( or a [ or a { where a field starts (after a space, a separator, a colon or another bracket): a group, the Structure named [, or the Structure named { (a Mix
         # mark that holds fields; one that is a comment, `{#`, is not written yet). A [ after a ] is a Square of its own (a[i][j] is the index a[ and then the Square [j]).
@@ -582,6 +584,39 @@ Reader:
             list\mark := 0
             state\at := at + 1U
             return: 0
+        # A quoted text on the line: a string or a character of the C form, or an exact name between backquotes: one atom, spelled as written with its quotes. Where it does not
+        # close on the line (a block of lines), holds a mark ({) in a string, stands glued to what is before it, or is followed by what makes it a head or a part of a run, it
+        # is not written yet.
+        quoted:
+            text :@char state\text
+            quote :char text[at]
+            before :char 32
+            if: at != 0U
+                before := text[at - 1U]
+            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':'
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: Text\text_byte_count_index\starts_multiline_quote(text stop at) != 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            past :size_t at + 1U
+            if: quote = '`'
+                while: past < stop && text[past] != '`'
+                    past := past + 1U
+                if: past >= stop
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                past := past + 1U
+            else:
+                past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop at)
+                if: past <= at + 1U
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            i :size_t at + 1U
+            while: quote = '"' && i + 1U < past
+                if: text[i] = '{'
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                i := i + 1U
+            if: past < stop && Text\value\is_field_space(text[past]) = 0 && text[past] != ',' && text[past] != ';' && text[past] != ')' && text[past] != ']' && text[past] != '}'
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            state\at := past
+            return: Reader\state_at_past_to_int\word(state at past)
         # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here; a ( or a [ glued
         # after a word makes it the head of a bracket. Any other byte, a sign, a quote, a `@` or a Mix mark inside a word, is a form that is not written yet.
         piece:

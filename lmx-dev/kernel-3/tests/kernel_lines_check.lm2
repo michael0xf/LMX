@@ -1,0 +1,141 @@
+include: "<stddef.h>"
+
+# The new reader over every line of the kernel's own sources (the modules of kernel/ and tests/ that the environment names, as the census takes them): each line is read alone,
+# without its indent, in an arena of its own for the file, so that what a line needs of the forms shows apart from the levels. A line that is only a comment or a fence of dashes
+# is passed over. The answer is how many lines the reader reads, and, for each refusal (its code and its words), how many lines it refuses and the first four of them with their
+# place. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet): there are four in the kernel.
+KernelLinesCheck:
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+        if: root = 0 || modules = 0
+            return: 1
+        table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
+        texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
+        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(4U sizeof(size_t)))
+        if: table = 0 || texts = 0 || stats = 0
+            return: 2
+        Memory\destination_value_count\fill(table 0 96U * sizeof(size_t))
+        Memory\destination_value_count\fill(stats 0 4U * sizeof(size_t))
+        size_t: at := 0U, files := 0U
+        while: modules[at] != 0
+            end :size_t at
+            while: modules[end] != 0 && modules[end] != ';'
+                end := end + 1U
+            path :@char (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+            if: path = 0
+                return: 2
+            Memory\destination_source_count\copy(path modules + at end - at)
+            path[end - at] := 0
+            size :size_t 0U
+            source :@char TestFile\root_path_out_count\read(root path @size)
+            if: source != 0
+                if: KernelLinesCheck\source_size_path_table_texts_stats_to_int\file(source size path table texts stats) != 0
+                    return: 3
+                Memory\address\free(source)
+                files := files + 1U
+            Memory\address\free(path)
+            at := end
+            if: modules[at] = ';'
+                at := at + 1U
+        Platform\text_code\line("files" (cast: (int) files))
+        Platform\text_code\line("lines read alone" (cast: (int) stats[0]))
+        Platform\text_code\line("read" (cast: (int) stats[1]))
+        Platform\text_code\line("refused" (cast: (int) (stats[0] - stats[1])))
+        size_t: key := 0U
+        while: key < stats[2]
+            Platform\text_code\line(texts[key] (cast: (int) table[key]))
+            Platform\text_code\line("  lines refused so" (cast: (int) table[48U + key]))
+            key := key + 1U
+        return: 0
+    ---
+    source_size_path_table_texts_stats_to_int:
+        source :@char
+        size :size_t
+        path :@char
+        table :@size_t
+        texts :@@char
+        stats :@size_t
+        return: int
+        # every line of one file
+        file:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 2
+            size_t: i := 0U, number := 0U
+            while: i < size
+                e :size_t i
+                while: e < size && source[e] != '\n'
+                    e := e + 1U
+                number := number + 1U
+                size_t: from := i, stop := e
+                while: from < stop && (source[from] = ' ' || source[from] = '\t')
+                    from := from + 1U
+                while: stop > from && (source[stop - 1U] = '\r' || source[stop - 1U] = ' ' || source[stop - 1U] = '\t')
+                    stop := stop - 1U
+                counted :int (from < stop)
+                if: counted != 0 && source[from] = '#' && (from + 1U = stop || source[from + 1U] = ' ' || source[from + 1U] = '\t')
+                    counted := 0
+                if: counted != 0 && stop - from >= 3U && source[from] = '-' && source[from + 1U] = '-' && source[from + 2U] = '-'
+                    counted := 0
+                if: counted != 0
+                    stats[0] := stats[0] + 1U
+                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_to_int\one(own source from stop path number table texts stats) != 0
+                        return: 4
+                i := e + 1U
+            Arena\arena\release(own)
+            return: 0
+    ---
+    own_source_from_stop_path_number_table_texts_stats_to_int:
+        own :@KernelArena
+        source :@char
+        size_t: from stop
+        path :@char
+        number :size_t
+        table :@size_t
+        texts :@@char
+        stats :@size_t
+        return: int
+        # one line read alone: counted as read, or under its refusal (the code and the words); the first four of each kind are printed with the file and the line
+        one:
+            document :@P0Document Reader\arena_source_count\read(own source + from stop - from)
+            if: document = 0
+                return: 5
+            if: document\code = 0
+                stats[1] := stats[1] + 1U
+                Parser\document\close(document)
+                return: 0
+            key :size_t 0U
+            found :int 0
+            while: key < stats[2] && found = 0
+                if: table[key] = (cast: (size_t) document\code) && Memory\text\measure(texts[key]) = Memory\text\measure(document\message) && Memory\left_right_count\compare(texts[key] document\message Memory\text\measure(document\message)) = 0
+                    found := 1
+                else:
+                    key := key + 1U
+            if: found = 0
+                if: stats[2] >= 48U
+                    Parser\document\close(document)
+                    return: 0
+                size :size_t Memory\text\measure(document\message)
+                copy :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
+                if: copy = 0
+                    return: 6
+                Memory\destination_source_count\copy(copy document\message size)
+                copy[size] := 0
+                table[stats[2]] := (cast: (size_t) document\code)
+                texts[stats[2]] := copy
+                key := stats[2]
+                stats[2] := stats[2] + 1U
+            table[48U + key] := table[48U + key] + 1U
+            if: table[48U + key] <= 4U
+                Platform\text_code\line(document\message document\code)
+                Platform\text_code\line(path (cast: (int) number))
+                shown :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                if: shown != 0
+                    Memory\destination_source_count\copy(shown source + from stop - from)
+                    shown[stop - from] := 0
+                    Platform\text\line(shown)
+                    Memory\address\free(shown)
+            Parser\document\close(document)
+            return: 0

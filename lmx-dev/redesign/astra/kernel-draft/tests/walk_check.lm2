@@ -311,7 +311,7 @@ WalkCheck:
             shown_type :@KernelLmx given
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
-            if: shown_type != 0 && cell\open != 0
+            if: shown_type != 0
                 cell\type := shown_type
             if: Printer\arena_place\field(arena slot) = Printer\field\frame && outcome = 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -328,7 +328,7 @@ WalkCheck:
                 else:
                     used := BindingCheck\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
                 inner :@@ (cast: (@@) holder\storage)
-                # an open number is shown with the TYPE that the operation gives it: the two operands of an operation of two, the two branches of a conditional, are walked and decided here, a sign over
+                # an open number, and an integer taken as an address, are shown with the TYPE that the operation gives them: the two operands of an operation of two, the two branches of a conditional, are walked and decided here, a sign over
                 # an open number shows the TYPE of its own node
                 first_shown :@KernelLmx 0
                 second_shown :@KernelLmx 0
@@ -342,13 +342,18 @@ WalkCheck:
                     pushed := 2U
                     Walk\state_slot_out_to_int\type(state inner + side lc)
                     Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
+                    before_left :@KernelLmx lc\type
+                    before_right :@KernelLmx rc\type
                     if: use = 1 && Walk\lmx_text_to_int\among(name ":=") != 0
                         Walk\state_left_right_to_int\placed(state lc rc)
                     else:
                         Walk\state_left_right_to_int\decide(state lc rc)
-                    if: lc\open != 0
+                    sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                    if: use = 4 || (use = 1 && sign != 0 && sign\kind = Expression\kinds\comparison)
+                        Walk\state_left_right_to_int\nulled(state lc rc)
+                    if: lc\open != 0 || lc\type != before_left
                         first_shown := lc\type
-                    if: rc\open != 0
+                    if: rc\open != 0 || rc\type != before_right
                         second_shown := rc\type
                 at :size_t 0U
                 while: at < length(holder)

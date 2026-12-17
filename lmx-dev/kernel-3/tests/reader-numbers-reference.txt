@@ -59,3 +59,9 @@ structure fields=1
   frame head="longlong" body=structure fields=2
     atom "x"
     atom "9007199254740993"
+== number_floating_for_the_largest_integer_place_keeps_every_digit 36 113 2
+x :ulonglong 18446744073709551615.0
+structure fields=1
+  frame head="ulonglong" body=structure fields=2
+    atom "x"
+    atom "18446744073709551615"

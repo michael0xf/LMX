@@ -932,8 +932,11 @@ layout:
         sort :int
         # 1 where the cell holds a floating number as written with no suffix, whose precision the operation that takes it gives (it stands as ldouble, the widest, until then)
         open :int
-        # 1 where the cell holds the integer constant 0 as written, a null pointer constant, which a comparison for equality takes for a pointer of the TYPE of the pointer beside it (C99 6.5.9)
-        zero :int
+        # 1 where the cell holds an integer number as written, with no suffix or the number 0 with any, and its value in magnitude: beside an ordinary pointer, in a comparison or in the branches of
+        # a conditional, LMX reads it as an address and gives it the TYPE of the pointer (html LMX_semantics: the common type is determined from the operands by the ordinary rules, including
+        # contextual literal conversion; #pointer-assignment: the number is checked as an address candidate for the receiving pointer type)
+        integer :int
+        magnitude :ulonglong
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
@@ -955,6 +958,8 @@ layout:
         first_place :int
         # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
         block :int, first_block :int
+        # 1 where an integer as written other than 0 took the TYPE of a pointer as an address in the expression walked: its text is not written yet (it is written with a cast to the TYPE)
+        addressed :int
         cells :@WalkType
         top :size_t, room :size_t
         form :@char

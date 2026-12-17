@@ -193,20 +193,24 @@ Admission:
                         name := Names\arena_address\lookup(walk\arena (cast: (@) operand))
                 # a number that the reader keeps as written (an element is no operand of an operation) is read from its digits for the TYPE of the place that takes it, as `x :ldouble 0.1`
                 # is (03, numeric operand: an element of a known TYPE in dense storage is filled the same way): a floating number with no suffix is read in the precision of the element. The
-                # record it makes is of the element TYPE already (a minus over it is carried in), and is copied into the Array as it is
+                # record it makes is of the element TYPE already (a minus over it is carried in), and is copied into the Array as it is. The elements are walked twice, to count and to write them: the
+                # digits are read, and a record made, only where they are written, and an element that the TYPE does not take is refused there (the count is not used then)
                 admitted :@byte 0
+                spelled :int 0
                 if: Records\value\type_of(item) = Types\arena_to_ref_lmx\literal_spelling(walk\arena)
                     spelling_cell :@@ (cast: (@@) item)
                     digits :@KernelLmx (cast: (@KernelLmx) spelling_cell@)
                     if: Scan\text_end_index_start_to_int\number_at((cast: (@char) digits\storage), length(digits), 0U) != 0
-                        admitted := Literal\arena_type_text_count_negate\written(walk\arena, walk\element, (cast: (@char) digits\storage), length(digits), negate)
-                        if: admitted = 0
-                            return: (cast: (size_t) -1)
-                if: admitted = 0 && Admission\arena_value\number(walk\arena item) = 0 && (name != 0 || Admission\arena_value\string(walk\arena item) = 0)
+                        spelled := 1
+                        if: walk\made != 0
+                            admitted := Literal\arena_type_text_count_negate\written(walk\arena, walk\element, (cast: (@char) digits\storage), length(digits), negate)
+                            if: admitted = 0
+                                return: (cast: (size_t) -1)
+                if: spelled = 0 && Admission\arena_value\number(walk\arena item) = 0 && (name != 0 || Admission\arena_value\string(walk\arena item) = 0)
                     return: (cast: (size_t) -1)
-                if: admitted != 0 && walk\made != 0 && Admission\walk_item_negate_count\copied(walk admitted 0 placed) != 0
+                if: admitted != 0 && Admission\walk_item_negate_count\copied(walk admitted 0 placed) != 0
                     return: (cast: (size_t) -1)
-                if: admitted = 0 && walk\made != 0 && Admission\walk_item_negate_count\put(walk item negate placed) != 0
+                if: spelled = 0 && walk\made != 0 && Admission\walk_item_negate_count\put(walk item negate placed) != 0
                     return: (cast: (size_t) -1)
                 placed := placed + 1U
                 row\count := row\count + 1U

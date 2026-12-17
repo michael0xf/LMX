@@ -1143,15 +1143,15 @@ Reader:
                 if: text[i] = 0
                     return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
                 i := i + 1U
-            i := at + 1U
-            while: quote = '"' && i + 1U < past
-                if: text[i] = '{' && Reader\text_index_stop_to_int\closed_after(text i past) != 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix mark inside a string")
-                i := i + 1U
             if: past < stop && Text\value\is_field_space(text[past]) = 0 && text[past] != ',' && text[past] != ';' && text[past] != ')' && text[past] != ']' && text[past] != '}'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what follows it")
             state\at := past
-            return: Reader\state_at_past_to_int\word(state at past)
+            if: Reader\state_at_past_to_int\word(state at past) != 0
+                return: 1
+            # the marks of a string follow its atom (grammar 2.8.3)
+            if: quote = '"'
+                return: Reader\state_at_past_to_int\marks(state at past)
+            return: 0
         # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here; a ( or a [ glued
         # after a word makes it the head of a bracket. Any other byte, a sign, a quote, a `@` or a Mix mark inside a word, is a form that is not written yet.
         piece:
@@ -1196,17 +1196,61 @@ Reader:
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
     ---
+    state_at_open_closed_to_int:
+        state :@ReadState
+        size_t: at open closed
+        return: int
+        # The mark of a string between the braces at `open` and `closed - 1`: its text is read by the reader again, and its Structure goes after the atom of the string, named { and the
+        # number of the characters of the token before the mark (the first byte of each counted), where it takes no part in the fields. A failure inside the mark gives it no tree and
+        # no diagnostic: the string goes on without it; a form that is not written yet is that of the whole read.
+        attach:
+            text :@char state\text
+            size_t: chars := 0U, k := at, from := open + 1U
+            while: k < open
+                if: ((cast: (uint) (cast: (uchar) text[k])) & 192U) != 128U
+                    chars := chars + 1U
+                k := k + 1U
+            count :size_t closed - open - 2U
+            while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
+                from := from + 1U
+                count := count - 1U
+            document :@P0Document Reader\arena_source_count\read(state\arena text + from count)
+            if: document = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            code :int document\code
+            tree :@KernelLmx document\root
+            Parser\document\close(document)
+            if: code = 1
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: code = 99
+                return: Reader\state_code_at_message\refuse(state 99 open "form not written yet: a form inside a mark of a string")
+            if: code != 0 || tree = 0
+                return: 0
+            spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 24U 1U))
+            if: spelled = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: digits := 1U, rest := chars / 10U
+            while: rest != 0U
+                digits := digits + 1U
+                rest := rest / 10U
+            spelled[0] := '{'
+            size_t: value := chars, cell := digits
+            while: cell != 0U
+                spelled[cell] := (cast: (char) ((cast: (size_t) '0') + value % 10U))
+                value := value / 10U
+                cell := cell - 1U
+            name :@KernelLmx Names\arena_bytes_count\intern(state\arena spelled digits + 1U)
+            if: name = 0 || Names\arena_address_record\bind(state\arena tree name) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: Operations\list_item_to_int\note(state\open\ops (cast: (@) tree)) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            return: 0
+    ---
     text_index_stop_to_int:
         text :@char
         index :size_t
         stop :size_t
         return: int
-        # whether a } stands after the { at index in the text that ends at stop (a quoted text: its closing quote is the last byte): a { with none after it is no mark
-        closed_after:
-            size_t: ender := index + 1U
-            while: ender + 1U < stop && text[ender] != '}'
-                ender := ender + 1U
-            return: ender + 1U < stop
         # whether what stands at `index` is glued to what is before it: that is no space, separator, opening bracket or colon, which are what lets a sign be a prefix (grammar 3.2)
         glued_before:
             if: index = 0U
@@ -1224,6 +1268,31 @@ Reader:
         state :@ReadState
         size_t: at past
         return: int
+        # The marks of the string whose token stands from `at` to `past` (its quotes included), as the old reader finds them (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside
+        # strings"): a { that finds no } is text and from then on the strings, characters, names and comments inside the text are passed whole; each other { starts a mark that ends
+        # at its balancing }, the strings, characters, names, comments, blocks and inner marks inside it passed whole; the mark is read, and the text goes on after its }
+        marks:
+            text :@char state\text
+            to :size_t past - 1U
+            size_t: i := at + 1U, passed := 0U
+            while: i < to
+                if: passed != 0U
+                    skipped :size_t Scan\text_end_index_start_to_size_t\protected_end(text to i)
+                    if: skipped > i
+                        i := skipped
+                        continue
+                if: text[i] != '{'
+                    i := i + 1U
+                    continue
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text to i)
+                if: closed = 0U
+                    passed := passed + 1U
+                    i := i + 1U
+                    continue
+                if: Reader\state_at_open_closed_to_int\attach(state at i closed) != 0
+                    return: 1
+                i := closed
+            return: 0
         # the @ that stand from `at` to `past`, each a suffix operation (the dereference) on the operand before them
         suffixes:
             name :@KernelLmx Names\arena_bytes_count\intern(state\arena "@" 1U)

@@ -940,8 +940,10 @@ layout:
         sign_count :size_t
         list :@KernelLmx
         index :size_t
-        group :@KernelLmx
+        method :@KernelLmx, group :@KernelLmx
         wanted :@KernelLmx, found :@KernelLmx
+        # where the name wanted was found: 1 in a list of the CODE of the method (a local), 2 in the group that holds it (a place of its DATA)
+        place :int
         cells :@WalkType
         top :size_t, room :size_t
         form :@char

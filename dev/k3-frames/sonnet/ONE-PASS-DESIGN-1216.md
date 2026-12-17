@@ -648,5 +648,5 @@ The trace: the old path writes one line for each expression it writes when the e
 ### 11.4 Open points
 
 1. In the graph the reader writes, `@int: p` is a prefix `@` over the block `int: p` and `[]@char: names` is one block named by the squares: the first is what the unary rule gives (one operand); the walk reads both. Is that the form the kernel keeps for a block that declares pointers?
-2. The conditional `?:` is a form the old Lowerer refuses. The L1 it would write is the text `c ? a : b` with the brackets of its strength 15; I write nothing for it in the shadow (the old path writes nothing to compare), and it is the first form that the new walk writes and the old one does not.
+2. The conditional `?:` is a form the old Lowerer refuses (`expression_form`). The text the new walk would write for it, `c ? a : b` with the brackets of its strength 15, is therefore a **new written form**: the shadow has nothing of the old path to compare it with, and its check is **a run of a method that uses it** (the lowered C executed and its result read), not the shadow. Until then the walk types it (the reference gives the TYPE) and says `conditional` for its text (a P line).
 3. `Typing`'s `place` and `kind` (the `Binding kinds` of a node) are not carried: the walk keeps `type` and `sort` and will take `place` where the text of an assignment or an address needs it (F2).

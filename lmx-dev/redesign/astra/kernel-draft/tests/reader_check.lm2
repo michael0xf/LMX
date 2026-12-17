@@ -251,12 +251,12 @@ ReaderCheck:
             while: matched = 0 && i < size
                 c :char source[i]
                 if: c = '-' || c = '=' || c = '*'
-                    size_t: run := 0U
-                    while: i + run < size && source[i + run] = c
-                        run := run + 1U
-                    if: run < 3U
+                    size_t: repeats := 0U
+                    while: i + repeats < size && source[i + repeats] = c
+                        repeats := repeats + 1U
+                    if: repeats < 3U
                         signs := 1
-                    i := i + run
+                    i := i + repeats
                     continue
                 if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
                     signs := 1

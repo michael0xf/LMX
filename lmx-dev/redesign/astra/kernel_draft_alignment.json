@@ -762,7 +762,7 @@
       "target": "lmx-dev/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "8df9c44a22bd6feeb195d637d343bc3eee38cebbff9a12506d84af7c92d52393"
+      "sha256": "e7b842d9b22f79248c65c882c48dd3f7400a1e2c16fc82b7c6cdaa32a51619ca"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/watchdog_join.c",
@@ -2087,7 +2087,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "8df9c44a22bd6feeb195d637d343bc3eee38cebbff9a12506d84af7c92d52393"
+      "sha256": "e7b842d9b22f79248c65c882c48dd3f7400a1e2c16fc82b7c6cdaa32a51619ca"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/watchdog_join.c",

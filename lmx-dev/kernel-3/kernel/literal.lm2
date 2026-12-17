@@ -325,10 +325,11 @@ Literal:
             if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
                 family := Types\arena_to_ref_lmx\hex(arena)
             return: Literal\arena_family_type_source\record(arena family type source)
-        # a floating number that writes no suffix, kept as the widest TYPE, ldouble, for a place that is no floating TYPE
+        # a floating number that writes no suffix, kept as the widest TYPE, ldouble, for a place that is no floating TYPE: its digits are read with the precision of an ldouble (2: text_count_precision_value
+        # floating; text_count_value floating reads by the suffix, and a number with none is read as a double)
         widest:
             value :ldouble 0
-            read :int Literal\text_count_value\floating(text count @value)
+            read :int Literal\text_count_precision_value\floating(text count 2 @value)
             if: read < 0
                 return: 0
             if: read != 1

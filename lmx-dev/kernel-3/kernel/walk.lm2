@@ -431,7 +431,18 @@ Walk:
                 if: levels != 0U
                     type := Builder\arena_type_count\pointers(arena type levels 0)
             inner :@@ (cast: (@@) block\storage)
+            # how many names the block declares: the old Lowerer keeps the names of a block of two or more in the fields of a frame it makes for the block (`lm_gp<N>\item_<K>`), and a block of one
+            # is a variable like any other
+            names :size_t 0U
             at :size_t 0U
+            while: at < length(block)
+                member :@@ (inner + at)
+                if: Printer\arena_place\field(arena member) = Printer\field\atom
+                    names := names + 1U
+                if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+                    names := names + 1U
+                at := at + 1U
+            at := 0U
             while: at < length(block) && at < limit
                 member :@@ (inner + at)
                 declared :@KernelLmx 0
@@ -445,7 +456,7 @@ Walk:
                     state\found := 0
                     if: known = 1
                         state\found := type
-                    state\block := 1
+                    state\block := (cast: (int) (names > 1U))
                     Walk\state_known_to_int\hit(state known)
                 at := at + 1U
             return: 0

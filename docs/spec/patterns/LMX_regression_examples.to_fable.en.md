@@ -1710,7 +1710,7 @@ Use one fresh visible counter per independent fixture. Instrument the existing b
 | Put a `test` record in an unconsumed nested DATA branch | Its mere presence causes no checker call and no recursive test-discovery pass |
 | Explicitly invoke the same direct checker twice | Count `2`: these are direct method calls, not requests to reuse a cached `satisfies` result |
 | Enter compiled L2 with no explicit `satisfies` call | No automatic runtime `satisfies` call |
-| Execute a reached native L3 operation | Maximal checks, reusing applicable cached `satisfies` results |
+| Execute a reached native L3 operation | Checks within the [limit of automatic checks](../LMX_semantics.en.md#automatic-check-limit), reusing applicable cached `satisfies` results |
 | Execute a reached interpreted call | Standard `satisfies` checks used fields at every nesting level explicitly accessed by Consumer |
 | An uncached receiving check has checkers returning `1`, then `0`, then `1` | Only the first two run; the receiving check fails |
 | Candidate advertises a different permissive checker | It does not replace the receiver's required checks |
@@ -2874,7 +2874,7 @@ This retained section ID now records the current phase contract. The older corpu
 | Build-test phase after L1/C generation and before machine compilation | The interpreter executes the build's reached tests; their results enter the `satisfies` cache, and a failed test prevents acceptance/compilation |
 | DATA namespace preparation | Root declarations and required stream receivers are interpreted; an arbitrary nested `test` record is not executed merely because it exists |
 | Compiled L2 execution | No automatic `satisfies` call; explicit user-code calls execute normally |
-| Native L3 execution | Maximal checks at reached operations, reusing applicable cached results |
+| Native L3 execution | Checks at reached operations within the [limit of automatic checks](../LMX_semantics.en.md#automatic-check-limit), reusing applicable cached results |
 | Reached interpreted operation | Standard `satisfies` checks used fields at every nesting level explicitly accessed by Consumer |
 | Uncached `satisfies` with `test` | After interface checking, the receiving expression's specified checkers execute; the first `0` stops the sequence, and the result is cached |
 | Calls made by a checker | Ordinary native/walker dispatch; no hidden forced-walker mode, rollback or mock candidate |
@@ -2897,7 +2897,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | A method declaration alone registers an operator | User notation requires `sys.operators`; P23 uses ordinary calls with an automatically supplied descriptor |
 | Grouping a copied stream forces its wrapper to be the source-root copy | The wrapper has new storage slots holding the original target addresses; target parent links and cycles are retained; G04/G13 |
 
-An explicit structural model checks used fields at every nesting level explicitly accessed by Consumer. A named `Name :: DATA` requirement compares ordered input types and the result. Both use the common `satisfies` mechanism, followed by a specified `test`; its result is cached. Compiled L2 runs subsequent `satisfies` only when explicitly called in user code; the interpreter and native L3 perform maximal checks.
+An explicit structural model checks used fields at every nesting level explicitly accessed by Consumer. A named `Name :: DATA` requirement compares ordered input types and the result. Both use the common `satisfies` mechanism, followed by a specified `test`; its result is cached. Compiled L2 runs subsequent `satisfies` only when explicitly called in user code; the interpreter and native L3 check within the [limit of automatic checks](../LMX_semantics.en.md#automatic-check-limit).
 
 ## Suggested implementation sequence and evidence
 

@@ -11,49 +11,63 @@ WalkCheck:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
         if: root = 0
             return: 1
-        count :size_t 0U
-        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/typing-reference.txt" @count)
-        if: reference = 0
-            return: 2
-        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
-        forms :@@ (cast: (@@) Memory\count_size\allocate(32U sizeof(@)))
-        counts :@size_t (cast: (@size_t) Memory\count_size\allocate(32U sizeof(size_t)))
-        if: stats = 0 || forms = 0 || counts = 0
-            return: 3
-        at :size_t 0U
-        while: at < count
-            # == name source-bytes expected-bytes
-            space :size_t (at + 3U)
-            while: reference[space] != ' '
-                space := space + 1U
-            next :size_t (space + 1U)
-            source_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
-            expected_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
-            reference[space] := 0
-            if: WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts) != 0
-                return: 4
-            at := next + source_bytes + expected_bytes
-        Platform\text_code\line("records" (cast: (int) stats[0]))
-        Platform\text_code\line("refusals that the reference expects, not walked" (cast: (int) stats[1]))
-        Platform\text_code\line("sources that the reader refuses" (cast: (int) stats[2]))
-        Platform\text_code\line("sources with no group probe or no method run of one statement" (cast: (int) stats[3]))
-        Platform\text_code\line("expected texts that hold lists, not compared" (cast: (int) stats[4]))
-        Platform\text_code\line("expressions that hold a form not written yet" (cast: (int) stats[5]))
-        Platform\text_code\line("compared, equal" (cast: (int) stats[6]))
-        Platform\text_code\line("compared, different" (cast: (int) stats[7]))
-        row :size_t 0U
-        while: row < stats[15]
-            Platform\text\line("form not written yet:")
-            Platform\text\line((cast: (@char) forms[row]))
-            Platform\text_code\line("  expressions" (cast: (int) counts[row]))
-            row := row + 1U
-        Memory\address\free(reference)
-        Memory\address\free(stats)
-        Memory\address\free(forms)
-        Memory\address\free(counts)
-        if: stats[7] != 0U
-            return: 5
-        return: 0
+        first :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/typing-reference.txt")
+        second :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/walk-own-reference.txt")
+        if: first != 0
+            return: first
+        return: second
+    ---
+    root_path_to_int:
+        root :@char
+        path :@char
+        return: int
+        # one reference file: each record is read, walked and compared; the totals are written after it; 0, or the code of what went wrong (5 where a record differs)
+        file:
+            Platform\text\line(path)
+            count :size_t 0U
+            reference :@char TestFile\root_path_out_count\read(root path @count)
+            if: reference = 0
+                return: 2
+            stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
+            forms :@@ (cast: (@@) Memory\count_size\allocate(32U sizeof(@)))
+            counts :@size_t (cast: (@size_t) Memory\count_size\allocate(32U sizeof(size_t)))
+            if: stats = 0 || forms = 0 || counts = 0
+                return: 3
+            at :size_t 0U
+            while: at < count
+                # == name source-bytes expected-bytes
+                space :size_t (at + 3U)
+                while: reference[space] != ' '
+                    space := space + 1U
+                next :size_t (space + 1U)
+                source_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
+                expected_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
+                reference[space] := 0
+                if: WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts) != 0
+                    return: 4
+                at := next + source_bytes + expected_bytes
+            Platform\text_code\line("records" (cast: (int) stats[0]))
+            Platform\text_code\line("refusals that the reference expects, not walked" (cast: (int) stats[1]))
+            Platform\text_code\line("sources that the reader refuses" (cast: (int) stats[2]))
+            Platform\text_code\line("sources with no group probe or no method run of one statement" (cast: (int) stats[3]))
+            Platform\text_code\line("expected texts that hold lists, not compared" (cast: (int) stats[4]))
+            Platform\text_code\line("expressions that hold a form not written yet" (cast: (int) stats[5]))
+            Platform\text_code\line("compared, equal" (cast: (int) stats[6]))
+            Platform\text_code\line("compared, different" (cast: (int) stats[7]))
+            row :size_t 0U
+            while: row < stats[15]
+                Platform\text\line("form not written yet:")
+                Platform\text\line((cast: (@char) forms[row]))
+                Platform\text_code\line("  expressions" (cast: (int) counts[row]))
+                row := row + 1U
+            result :int 0
+            if: stats[7] != 0U
+                result := 5
+            Memory\address\free(reference)
+            Memory\address\free(stats)
+            Memory\address\free(forms)
+            Memory\address\free(counts)
+            return: result
     ---
     source_expected_name_stats_to_int:
         source :@char
@@ -230,7 +244,10 @@ WalkCheck:
                     used := ExpressionCheck\written_used_text\add(written used "pre ")
                 if: use = 3
                     used := ExpressionCheck\written_used_text\add(written used "post ")
-                used := BindingCheck\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
+                if: use = 4
+                    used := ExpressionCheck\written_used_text\add(written used "?")
+                else:
+                    used := BindingCheck\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
                 inner :@@ (cast: (@@) holder\storage)
                 at :size_t 0U
                 while: at < length(holder)

@@ -142,7 +142,7 @@ Walk:
                 return: Expression\kinds\address
             if: Walk\lmx_text_to_int\among(name "++ --") != 0
                 return: Expression\kinds\increment
-            if: Walk\lmx_text_to_int\among(name "? : -> **") != 0
+            if: Walk\lmx_text_to_int\among(name "?: : -> **") != 0
                 return: Expression\kinds\other
             return: 0
     ---
@@ -159,6 +159,53 @@ Walk:
         # whether it is a number, an integer or a floating one
         number:
             return: (cast: (int) (type != 0 && Types\item_to_ref_lmx\numeric(type) != 0))
+    ---
+    arena_type_to_ref_lmx:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: @KernelLmx
+        # what a pointer points to: the target of its description; 0 where the TYPE is none or is no pointer
+        target:
+            if: type = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                return: 0
+            return: (cast: (@KernelLmx) (fields\target)@)
+        # a pointer to the TYPE; 0 where the TYPE is none
+        pointered:
+            if: type = 0
+                return: 0
+            return: Builder\arena_type_count\pointers(arena type 1U 0)
+    ---
+    state_kind_held_to_ref_lmx:
+        state :@WalkState
+        kind :int
+        held :@KernelLmx
+        return: @KernelLmx
+        # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix): a logical negation
+        # is an int, an address a pointer to what it takes, an increment what it increments, any other sign the promotion of its operand
+        prefixed:
+            arena :@KernelArena state\arena
+            if: kind = Expression\kinds\logical
+                state\rule := "a logical negation is an int"
+                return: Types\arena_to_ref_lmx\integer(arena)
+            if: kind = Expression\kinds\address
+                state\rule := "an address is a pointer to what it takes"
+                return: Walk\arena_type_to_ref_lmx\pointered(arena held)
+            if: kind = Expression\kinds\increment
+                state\rule := "an increment is of what it increments"
+                return: held
+            state\rule := "a sign or a complement is the promotion of its operand"
+            return: Static\arena_type_to_ref_lmx\promoted(arena held)
+        # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
+        suffixed:
+            arena :@KernelArena state\arena
+            if: kind = Expression\kinds\address
+                state\rule := "a dereference is what the pointer points to"
+                return: Walk\arena_type_to_ref_lmx\target(arena held)
+            state\rule := "an increment is of what it increments"
+            return: held
     ---
     state_name_left_right_to_ref_lmx:
         state :@WalkState
@@ -412,7 +459,7 @@ Walk:
             if: use = 4
                 return: conditional()
             if: use = 3
-                return: Walk\state_form_to_int\note(state "suffix")
+                return: suffix()
             return: Walk\state_form_to_int\note(state "path")
         # an operation of two operands: both are walked, then the TYPE is made of the TYPEs of the two
         infix:
@@ -436,20 +483,16 @@ Walk:
                 out\sort := Expression\sorts\value
             state\top := state\top - 2U
             return: outcome
-        # an operation of one operand before it: a sign, a complement or a negation; the address and the dereference and the increments are forms that are not written yet
+        # an operation of one operand before it: a sign, a complement, a negation, an address or an increment; the prefix backslash is a form that is not written yet
         prefix:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             kind :int row\kind
-            if: kind = Expression\kinds\address
-                return: Walk\state_form_to_int\note(state "address")
             if: kind = Expression\kinds\step
                 return: Walk\state_form_to_int\note(state "dereference")
-            if: kind = Expression\kinds\increment
-                return: Walk\state_form_to_int\note(state "increment")
-            if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise && kind != Expression\kinds\logical
+            if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise && kind != Expression\kinds\logical && kind != Expression\kinds\address && kind != Expression\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -457,12 +500,24 @@ Walk:
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
             if: outcome = 0
                 out\sort := Expression\sorts\value
-                if: kind = Expression\kinds\logical
-                    out\type := Types\arena_to_ref_lmx\integer(arena)
-                    state\rule := "a logical negation is an int"
-                else:
-                    out\type := Static\arena_type_to_ref_lmx\promoted(arena held\type)
-                    state\rule := "a sign or a complement is the promotion of its operand"
+                out\type := Walk\state_kind_held_to_ref_lmx\prefixed(state kind held\type)
+            state\top := state\top - 1U
+            return: outcome
+        # an operation of one operand after it: an increment, or the dereference `p@`; the operand is walked, then the TYPE is made of its TYPE
+        suffix:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+            kind :int row\kind
+            if: kind != Expression\kinds\address && kind != Expression\kinds\increment
+                return: Walk\state_form_to_int\note(state "sign")
+            if: state\top + 1U > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            held :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
+            if: outcome = 0
+                out\sort := Expression\sorts\value
+                out\type := Walk\state_kind_held_to_ref_lmx\suffixed(state kind held\type)
             state\top := state\top - 1U
             return: outcome
         # the conditional of three positions, the condition and the two branches: the three are walked, then the TYPE is that of the branches
@@ -554,7 +609,9 @@ Walk:
                 return: prefix()
             if: use = 4
                 return: Walk\state_form_to_int\note(state "conditional")
-            return: Walk\state_form_to_int\note(state "path_or_suffix")
+            if: use = 3
+                return: suffix()
+            return: Walk\state_form_to_int\note(state "path")
         # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the
         # direction of the sign does not allow
         infix:
@@ -589,12 +646,44 @@ Walk:
         prefix:
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             arena :@KernelArena state\arena
-            if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena slot)) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+            if: LowerOut\text_lmx_to_int\add(text Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
             outcome :int Walk\state_slot_text_to_int\written(state (cast: (@@) holder\storage) text)
             if: outcome != 0
                 return: outcome
             if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
+        # an operation of one after its operand: an increment is written `(operand)++`; the dereference `p@` is written `p[0]`, the groups that wrap one expression taken off it, a word standing
+        # bare and any other expression keeping its brackets, `(a + b)[0]`
+        suffix:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))
+            above :@@ (cast: (@@) holder\storage)
+            outcome :int 0
+            if: Walk\lmx_text_to_int\among(sign "@") = 0
+                if: LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                outcome := Walk\state_slot_text_to_int\written(state above text)
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\text_char_to_int\put(text ')') != 0 || LowerOut\text_lmx_to_int\add(text sign) != 0
+                    return: 2
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\group && length(inner) = 1U
+                above := (cast: (@@) inner\storage)
+                inner := (cast: (@KernelLmx) above@)
+            bare :int (cast: (int) (Printer\arena_place\field(arena above) = Printer\field\atom))
+            if: bare = 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome := Walk\state_slot_text_to_int\written(state above text)
+            if: outcome != 0
+                return: outcome
+            if: bare = 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(text "[0]") != 0
                 return: 2
             return: 0
 end: Walk

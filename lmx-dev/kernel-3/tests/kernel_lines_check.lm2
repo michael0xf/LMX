@@ -287,7 +287,7 @@ KernelLinesCheck:
             count :size_t length(value)
             absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
             structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
-            question :@KernelLmx Names\arena_bytes_count\intern(arena "?" 1U)
+            question :@KernelLmx Names\arena_bytes_count\intern(arena "?:" 2U)
             step :@KernelLmx Names\arena_bytes_count\intern(arena "\\" 1U)
             at_sign :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
             if: row != 0

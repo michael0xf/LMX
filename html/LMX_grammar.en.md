@@ -740,7 +740,7 @@ x := 5
 
 `a-b` and `x:=5` are errors. `1 +2` contains a separate `1` and unary `+2`, not addition. An exact name such as `` `a-b` `` stays one name, including its backticks.
 
-Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole. The operation head retains its name and its body retains one or two operands. Thus `counter++` has head `++` and one field `counter`. A group such as `(a b)` remains one operand.
+Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole. The operation head retains its name and its body retains one or two operands. Thus `counter++` has head `var++` and one field `counter`. A sign that has a prefix and a postfix form with one operand takes the name of its form as the head: `++var`, `var++`, `--var` and `var--`, as the update forms are named, and `var@` for the postfix dereference; prefix `@` keeps its sign. A group such as `(a b)` remains one operand.
 
 Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element, while `(@encoded)[i]` indexes the address already obtained. Prefix `@` binds before postfix `@`, which binds before path `\`. Thus `@ptr@` means `(@ptr)@` and yields the value of `ptr`. To address the complete path result, write `@(S\field)`. Paths also require adjacency. In `@make()[i()]`, both calls execute once; taking an address requires an addressable place.
 

@@ -5223,7 +5223,7 @@ probe:
 list code
   0.75<ldouble>
 text 0.75L
-== path_address 585 67
+== path_address 585 69
 Rec:
     m :int 1
     wide :long 2L
@@ -5266,7 +5266,7 @@ probe:
         @q\m
 list code
   (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
-text @<place>\m
+text @(<place>)\m
 == path_member_in_an_operation 648 105
 Rec:
     m :int 1
@@ -5314,7 +5314,7 @@ probe:
 list code
   (+ (\ q<@Rec> m<int>)<int> (\ q<@Rec> wide<long>)<long>)<long>
 text <place>\m + <place>\wide
-== path_member_is_a_place 647 84
+== path_member_is_a_place 647 83
 Rec:
     m :int 1
     wide :long 2L
@@ -5360,7 +5360,7 @@ probe:
         q\wide := 1
 list code
   (:= (\ q<@Rec> wide<long>)<long> 1<long>)<long>
-text <place>\wide := 1L
+text <place>\wide := 1
 == path_member_is_a_place_in_a_compound 644 73
 Rec:
     m :int 1

@@ -165,6 +165,27 @@ Reader:
             list\ops := 0
             return: 0
     ---
+    state_list_event_to_int:
+        state :@ReadState
+        list :@ReadList
+        event :size_t
+        return: int
+        # an event of the list, kept for where it closes: index * 2 + 1 says that the root at index stands by itself (a short form closed by its own semicolon, a skipped position),
+        # index * 2 that a semicolon ends a block after the first index roots
+        note:
+            if: list\mark_count = list\mark_room
+                room :size_t (2U * list\mark_room + 8U)
+                grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(size_t) sys.alignof(size_t)))
+                if: grown = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: list\mark_count != 0U
+                    Memory\destination_source_count\copy(grown list\marks list\mark_count * sizeof(size_t))
+                list\marks := grown
+                list\mark_room := room
+            list\marks[list\mark_count] := event
+            list\mark_count := list\mark_count + 1U
+            return: 0
+    ---
     state_to_ref_lmx:
         state :@ReadState
         return: @KernelLmx
@@ -179,6 +200,77 @@ Reader:
         state :@ReadState
         list :@ReadList
         return: @KernelLmx
+        # The list is parted where a root that is no standalone is followed by a semicolon (`lm_p0_group_segments` of the former parser, `grouped` of the old reader): every block
+        # of roots, the last one too, becomes an anonymous Structure; a root that stands by itself, and a comment, stand as they are between the blocks; a comment at the end of a
+        # block stays outside it. A list with no such semicolon stays as it is. 0 where it is done, 1 where it is refused.
+        part:
+            arena :@KernelArena state\arena
+            ops :@OperationList list\ops
+            count :size_t ops\root_count
+            hash :@KernelLmx Names\arena_bytes_count\intern(arena "#" 1U)
+            flags :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch (count + 1U) * sizeof(size_t) sys.alignof(size_t)))
+            out :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
+            if: hash = 0 || flags = 0 || out = 0
+                Memory\address\free(out)
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 1
+            Memory\destination_value_count\fill(flags 0 (count + 1U) * sizeof(size_t))
+            size_t: e := 0U, i := 0U, placed := 0U
+            while: e < list\mark_count
+                event :size_t list\marks[e]
+                position :size_t (event / 2U)
+                if: event % 2U = 1U
+                    flags[position] := flags[position] | 1
+                else:
+                    j :size_t position
+                    while: j > 0U && Names\arena_address\lookup(arena ops\roots[j - 1U]) = hash
+                        j := j - 1U
+                    if: j > 0U
+                        flags[j - 1U] := flags[j - 1U] | 2
+                e := e + 1U
+            parted :int 0
+            while: i < count
+                if: (flags[i] & 2) != 0 && (flags[i] & 1) = 0
+                    parted := 1
+                i := i + 1U
+            if: parted = 0
+                Memory\address\free(out)
+                return: 0
+            i := 0U
+            while: i < count
+                value :@ ops\roots[i]
+                if: (flags[i] & 1) != 0 || Names\arena_address\lookup(arena value) = hash
+                    out[placed] := value
+                    placed := placed + 1U
+                    i := i + 1U
+                    continue
+                last :size_t i
+                while: last + 1U < count && (flags[last] & 2) = 0 && (flags[last + 1U] & 1) = 0
+                    last := last + 1U
+                while: last > i && Names\arena_address\lookup(arena ops\roots[last]) = hash
+                    last := last - 1U
+                block :@KernelLmx Graph\arena_parent_count\create(arena 0 last - i + 1U)
+                if: block = 0
+                    Memory\address\free(out)
+                    Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    return: 1
+                slots :@@ (cast: (@@) block\storage)
+                size_t: k := 0U
+                while: k <= last - i
+                    slots[k] := ops\roots[i + k]
+                    type :@KernelLmx Records\value\type_of((cast: (@byte) ops\roots[i + k]))
+                    type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: type_fields\family = Types\arena_to_ref_lmx\structure(arena) || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        sys.changeParent((cast: (@KernelLmx) ops\roots[i + k]) block)
+                    k := k + 1U
+                out[placed] := (cast: (@) block)
+                placed := placed + 1U
+                i := last + 1U
+            Memory\address\free(ops\roots)
+            ops\roots := out
+            ops\root_count := placed
+            ops\root_room := count + 1U
+            return: 0
         # the Structure of a list as it closes: its roots, itself the parent of the Structures and the Arrays in them (the names are bound to the values already). What the
         # rules refuse of the last expression (a question mark that no colon closed, an operand that waits) is refused here
         made:
@@ -188,6 +280,9 @@ Reader:
             if: outcome != 0
                 Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
                 return: 0
+            if: list\mark_count != 0U
+                if: part() != 0
+                    return: 0
             made :@KernelLmx Graph\arena_parent_count\create(arena 0 ops\root_count)
             if: made = 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -620,7 +715,7 @@ Reader:
         separator:
             list :@ReadList state\open
             if: state\text[at] = ';'
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: semicolon()
             while: list\kind = Reader\kind\body && list\declared != 0 && list\line = state\line
                 if: Reader\state_list_to_int\close(state list) != 0
                     return: 1
@@ -636,7 +731,41 @@ Reader:
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 if: Reader\state_list_value_to_int\append(state list skip) != 0
                     return: 1
+                if: list\ops\holder = 0
+                    if: Reader\state_list_event_to_int\note(state list list\ops\index * 2U + 1U) != 0
+                        return: 1
             list\mark := 0
+            state\at := at + 1U
+            return: 0
+        # A semicolon (grammar: it closes an open short Frame at its current depth; with none open it collects the sections it separates into anonymous structures; the ruling
+        # of fable_pc, FABLE-SEMICOLON-1216). It closes the innermost short form that this line opened and that is still open (a colon Frame, a single declaration), and does nothing
+        # else: the Frame then stands by itself among the fields of the list below. With no short form open it ends the current block of the list: the expression ends, and the
+        # block that stands before the semicolon is told to the list, which is parted into blocks where it closes.
+        semicolon:
+            top :@ReadList state\open
+            if: top\kind = Reader\kind\body && top\line = state\line
+                below :@ReadList top\below
+                held :@KernelLmx top\pholder
+                position :size_t top\pindex
+                if: Reader\state_list_to_int\close(state top) != 0
+                    return: 1
+                if: held = 0
+                    if: Reader\state_list_event_to_int\note(state below position * 2U + 1U) != 0
+                        return: 1
+                state\at := at + 1U
+                return: 0
+            outcome :int Operations\list_to_int\split(top\ops)
+            if: outcome < 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: outcome != 0
+                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            hash :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
+            size_t: ended := top\ops\root_count
+            while: ended > 0U && Names\arena_address\lookup(state\arena top\ops\roots[ended - 1U]) = hash
+                ended := ended - 1U
+            if: Reader\state_list_event_to_int\note(state top ended * 2U) != 0
+                return: 1
+            top\mark := 0
             state\at := at + 1U
             return: 0
         # A sign: the token that the old scanner reads (`:=`, `**`, `->`, `<<=` whole), and its use told by the characters around it (grammar 3.2: a unary operation adjoins its

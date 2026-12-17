@@ -279,6 +279,8 @@ layout:
         place :@, pholder :@KernelLmx, pindex :size_t
         line :size_t
         tail :int, mark :int, declared :int
+        # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
+        marks :@size_t, mark_count :size_t, mark_room :size_t
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t

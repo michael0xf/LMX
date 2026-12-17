@@ -579,7 +579,9 @@ GraphDump:
                     array :@KernelLmx (cast: (@KernelLmx) literal)
                     string_count_element\add((cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                     return
-                target :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
+                target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
+                if: target = 0
+                    target := (cast: (@KernelLmx) (type_fields\target)@)
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
                     if: target = Types\arena_to_ref_lmx\character(arena)
                         word\add("'")
@@ -615,7 +617,10 @@ GraphDump:
             suffix:
                 type :@KernelLmx Records\value\type_of(literal)
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                spelling :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena, (cast: (@KernelLmx) (type_fields\target)@))
+                target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
+                if: target = 0
+                    target := (cast: (@KernelLmx) (type_fields\target)@)
+                spelling :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena, target)
                 if: name_word\equals(spelling "uint")
                     word\add("U")
                 if: name_word\equals(spelling "long")

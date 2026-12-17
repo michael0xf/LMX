@@ -349,6 +349,40 @@ return: -1
 structure fields=1
   frame head="return" body=structure fields=1
     atom "-1"
+== fold_a_logical_and_whose_right_side_is_a_call_stays_whole 10 133 2
+0 && f(x)
+structure fields=1
+  frame head="&&" body=structure fields=2
+    atom "0~"
+    frame head="f" body=structure fields=1
+      atom "x"
+== fold_a_logical_or_whose_right_side_is_a_call_stays_whole 10 133 2
+1 || f(x)
+structure fields=1
+  frame head="||" body=structure fields=2
+    atom "1~"
+    frame head="f" body=structure fields=1
+      atom "x"
+== fold_a_conditional_whose_arm_is_a_call_stays_whole 13 147 2
+1 ? 2 : f(x)
+structure fields=1
+  frame head="?:" body=structure fields=3
+    atom "1~"
+    atom "2~"
+    frame head="f" body=structure fields=1
+      atom "x"
+== fold_the_least_int 16 40 2
+-2147483647 - 1
+structure fields=1
+  atom "-2147483648"
+== fold_the_complement_that_is_the_least_int 12 40 2
+~0x7fffffff
+structure fields=1
+  atom "-2147483648"
+== fold_the_least_long_long 27 51 2
+-9223372036854775807LL - 1
+structure fields=1
+  atom "-9223372036854775808LL"
 == fold_a_block_condition_is_finished 10 74 2
 if: 1 + 1
 structure fields=1

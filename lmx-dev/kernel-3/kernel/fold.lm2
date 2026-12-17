@@ -10,10 +10,11 @@ include: "<stddef.h>"
 # It runs where the operations of a list are done (Reader state_list_to_ref_lmx made, after Operations list_to_int close), over the roots of the list, each operation from its leaves (the
 # lists inside it, the groups and the calls, were closed before it and have done their own). An operation of the table of the signs whose sign Static knows and whose operands are all
 # known integers (a number as written, read as C99 6.4.4.1 reads it, a character constant, a number that a fold has made, a group that wraps one of them) is replaced, in its place, by the
-# finished record of its value: a number of the decimal family (the TYPE the old Builder gives a number it types, which every consumer of the old graph reads) whose TYPE is the one C99
-# gives the operation (the usual arithmetic conversions of the two operands, the promoted left side for a shift, an int for a comparison, the logical signs and the negation, the promoted
-# operand for the signs of one operand) and whose NAME is its canonical spelling, the digits with a minus where it is negative and the suffix of the TYPE, so that the walk and the printers
-# write it as it is. Static says what is defined: an overflow, a division by zero, a bad shift, a value that the TYPE of the operation does not hold, and an operand that a conversion would
+# finished record of its value: the plain `{type value}` record that Static makes, of the TYPE that C99 gives the operation (the usual arithmetic conversions of the two operands, the promoted
+# left side for a shift, an int for a comparison, the logical signs and the negation, the promoted operand for the signs of one operand), and NAMED by its canonical spelling, the digits with
+# a minus where it is negative and the suffix of the TYPE (03-KERNEL-3-ARCHITECTURE: «Результат свёртки встроенной операции заполняет `{int 4}` с именем `x`. Для самостоятельного
+# результата имя равно `4`»; the descriptor of a number written, decimal over int, says how a number is written, and a computed number was never written). Admission arena_value number takes
+# a record of a numeric TYPE whose name spells its value, so that the printers, Admission, Static and the walk read it as they read a number. Static says what is defined: an overflow, a division by zero, a bad shift, a value that the TYPE of the operation does not hold, and an operand that a conversion would
 # change are not, and such an operation stays as it was read. An operand that is not known (a word, a call, a floating number as written, a string) leaves its operation as it is, and the
 # operations inside it that are known are folded all the same, and so are those inside an operation of a sign that Static does not know (`x := 2 + 2`). A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group
 # at a root, or an actual, stays. Integers are folded here; the floating numbers and the conditional come in the next step.
@@ -56,7 +57,13 @@ Fold:
                 if: operand = 0 || length(holder) != 1U
                     return: 0
                 inside :@@ (cast: (@@) holder\storage)
-                if: Admission\arena_value\number(arena (cast: (@byte) inside@)) = 0
+                # a group goes where what it wraps was folded: a number that an operation made, which is a record of its numeric TYPE, not a number that was written (`x = ('a')` keeps its brackets,
+                # as `x = (5)` does)
+                kept :@byte (cast: (@byte) inside@)
+                family :@KernelLmx Types\value_to_ref_lmx\family(kept)
+                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                    return: 0
+                if: Admission\arena_value\number(arena kept) = 0
                     return: 0
                 slot@ := inside@
                 return: 1
@@ -166,19 +173,16 @@ Fold:
         arena :@KernelArena
         value :@StaticValue
         return: @byte
-        # the finished record of a static integer: a number of the decimal family whose target is the TYPE of the value, which the old graph reads as a typed literal (the printers, Admission, Static,
-        # the walk), holding the integer in the bytes of the TYPE, and named by its canonical spelling; 0 where the value is none or its TYPE does not hold it, or memory is short
+        # the finished record of a static integer: the plain `{type value}` record that Static makes, holding the integer in the bytes of its TYPE, named by its canonical spelling; 0 where the value is
+        # none or its TYPE does not hold it, or memory is short
         finished:
             plain :@byte Static\arena_value_to_ref_byte\record(arena value)
             if: plain = 0
                 return: 0
-            typed :@byte Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) value\type (cast: (@) plain))
-            if: typed = 0
-                return: 0
             spelling :@KernelLmx Fold\arena_value_to_ref_lmx\spelled(arena value)
-            if: spelling = 0 || Names\arena_address_record\bind(arena typed spelling) != 0
+            if: spelling = 0 || Names\arena_address_record\bind(arena plain spelling) != 0
                 return: 0
-            return: typed
+            return: plain
     ---
     arena_value_to_ref_lmx:
         arena :@KernelArena

@@ -34,9 +34,8 @@ Admission:
             return: Types\arena_type_record_negate\admitted(arena type literal negate)
         # a non-negative integer literal that fits the bytes of the pointer is its address (decision 7)
         address:
-            written :@KernelLmx Records\value\type_of(literal)
-            written_fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
-            if: Types\item_to_ref_lmx\numeric((cast: (@KernelLmx) (written_fields\target)@)) = Types\arena_to_ref_lmx\floating_class(arena)
+            given :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
+            if: given = 0 || Types\item_to_ref_lmx\numeric(given) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: 0
             whole :@byte Types\arena_type_record_negate\admitted(arena, Literal\arena_spelled\system(arena "ulonglong"), literal, negate)
             if: whole = 0
@@ -401,12 +400,58 @@ Admission:
         arena :@KernelArena
         value :@byte
         return: int
-        # a number or a character constant
+        # a number or a character constant: one that was written, which the descriptor of a family says how, or one that an operation made (the fold of the reader: CORE 2.1, «A finished primitive
+        # occupies a `{type value}` record», «a ready result receives its canonical name: `2 + 2` is named `4`»), a record of a numeric TYPE whose name spells its value
         number:
             type :@KernelLmx Records\value\type_of(value)
             type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
             family :@KernelLmx type_fields\family
-            return: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                return: 1
+            return: spelled()
+        # whether the record of a numeric TYPE is named by the spelling of its value: the digits of an integer, a minus before them where it is negative, and the suffix its TYPE has (`U` for an
+        # uint, `L` for a long, `UL`, `LL`, `ULL`; none for an int), so that a leaf `"7" :int 5` is no number, and `"7" :int 7` is. The same reading as Printer arena_value_name matches, which
+        # leaves the minus to this one: a negative number is written from its value, never from its name
+        spelled:
+            type :@KernelLmx Records\value\type_of(value)
+            if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0 || Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            count :size_t length(name)
+            lead :size_t 0U
+            if: text[0] = '-'
+                lead := 1U
+            if: lead >= count || text[lead] < '0' || text[lead] > '9'
+                return: 0
+            radix :uint 0U
+            magnitude :ulonglong 0ULL
+            ending :int 0
+            if: Literal\text_count_radix_value_suffix\integer(text + lead count - lead @radix @magnitude @ending) != 1
+                return: 0
+            # the suffix the TYPE has: the first TYPE of a suffix, in the order of Literal arena_radix_value_suffix target
+            expected :int -1
+            if: type = Literal\arena_spelled\system(arena "int")
+                expected := 0
+            if: type = Literal\arena_spelled\system(arena "uint")
+                expected := 1
+            if: type = Literal\arena_spelled\system(arena "long")
+                expected := 2
+            if: type = Literal\arena_spelled\system(arena "ulong")
+                expected := 3
+            if: type = Literal\arena_spelled\system(arena "longlong")
+                expected := 4
+            if: type = Literal\arena_spelled\system(arena "ulonglong")
+                expected := 5
+            if: expected < 0 || ending != expected
+                return: 0
+            negative :int 0
+            held :ulonglong 0ULL
+            if: Types\arena_record_to_int\integer(arena value @negative @held) != 0
+                return: 0
+            return: (cast: (int) (held = magnitude && negative = (cast: (int) (lead != 0U && magnitude != 0ULL))))
         # the Array of a string: of char, or of wchar_t
         string:
             type :@KernelLmx Records\value\type_of(value)

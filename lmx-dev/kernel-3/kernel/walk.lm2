@@ -715,8 +715,11 @@ Walk:
             family :@KernelLmx fields\family
             out\sort := Expression\sorts\value
             state\rule := "a literal is of the TYPE it is written with: a number or a character constant of the TYPE its record holds, a string of its Array"
-            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
-                out\type := (cast: (@KernelLmx) (fields\target)@)
+            # a number that was written has the TYPE its family descriptor targets, a number that an operation made (the fold of the reader) is a record of its numeric TYPE (CORE 2.1: a ready value keeps
+            # its actual TYPE): Types arena_record_to_ref_lmx numeric answers for both
+            held :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) slot@))
+            if: held != 0
+                out\type := held
                 return: 0
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 out\type := written
@@ -985,13 +988,6 @@ Walk:
                 return: Walk\state_form_to_int\note(state "declaration")
             if: Walk\state_slot_to_int\open_number(state slot) != 0
                 return: Walk\state_form_to_int\note(state "floating_precision")
-            # a finished number that is negative (the fold of the reader) is written by its name, the canonical spelling it was given, `-5`: the old Printer writes the literals the parser read, which are
-            # never negative
-            name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: ((cast: (@char) name\storage))@ = '-'
-                if: LowerOut\text_lmx_to_int\add(text name) != 0
-                    return: 2
-                return: 0
             shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2

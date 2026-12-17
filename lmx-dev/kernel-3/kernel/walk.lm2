@@ -509,8 +509,8 @@ Walk:
             arena :@KernelArena state\arena
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
-            written :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
-            if: written = 0 || LowerOut\text_lmx_to_int\add(text written) != 0
+            shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+            if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2
             return: 0
         # a word: a local is written by its word; a place of the DATA of the method is written as a step of its frame, `lm_s\formal_3` or `lm_x2\formal_0`, which is the frame's and not the walk's

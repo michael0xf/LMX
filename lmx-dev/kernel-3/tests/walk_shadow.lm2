@@ -180,8 +180,15 @@ WalkShadow:
                 name :@KernelLmx Names\arena_slot\lookup(arena cell)
                 if: field = Printer\field\frame
                     if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
-                        if: WalkShadow\state_slot_key_to_int\root(state cell key) != 0
-                            return: 1
+                        statement :@KernelLmx (cast: (@KernelLmx) cell@)
+                        # an assignment that is a statement is written by the old Lowerer as two expressions, the head and the value, with ` := ` between them: they are the roots here
+                        if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(statement) = 2U
+                            operands :@@ (cast: (@@) statement\storage)
+                            if: WalkShadow\state_slot_key_to_int\root(state operands key) != 0 || WalkShadow\state_slot_key_to_int\root(state operands + 1U key) != 0
+                                return: 1
+                        else:
+                            if: WalkShadow\state_slot_key_to_int\root(state cell key) != 0
+                                return: 1
                     else:
                         inner :@KernelLmx (cast: (@KernelLmx) cell@)
                         if: WalkShadow\state_list_key_to_int\visit(state inner key 0U) != 0

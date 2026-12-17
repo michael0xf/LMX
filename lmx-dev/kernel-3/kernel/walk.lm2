@@ -244,17 +244,28 @@ Walk:
                 return: 2
             state\found := type
             return: 1
-        # the Frame at slot, where its head is a TYPE of the system and one of its atoms is the name wanted: that name is declared of that TYPE; 1 with the TYPE in state found, else 0
+        # the block at slot, a Frame whose head is a TYPE of the system and one of whose atoms is the name wanted: that name is declared of that TYPE; 1 with the TYPE in state found, else 0. A run
+        # of @ before the head (`@int: p`) is a prefix operation for each @ that holds the block, which puts a pointer over the TYPE for each
         headed:
             arena :@KernelArena state\arena
-            block :@KernelLmx (cast: (@KernelLmx) slot@)
-            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            above :@@ slot
+            levels :size_t 0U
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                levels := levels + 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena above)
             if: head = 0
                 return: 0
             status :int 0
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
             if: type = 0
                 return: 0
+            if: levels != 0U
+                type := Builder\arena_type_count\pointers(arena type levels 0)
             inner :@@ (cast: (@@) block\storage)
             at :size_t 0U
             while: at < length(block)

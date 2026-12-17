@@ -562,3 +562,46 @@ What the first windows showed (S44, S45: 263 of 1100 parser-set records equal, c
 7. **The check**: `onepass_check` (Operations against Expression on the 73 cases, a difference decided from the rule, quoted); `reader_check` gets `Flatten`, which prints the operations back as the atoms the old reader printed (a prefix glued to its atom, `\` and the signs as atoms between) and compares with the references whose old shape is a faithful token stream; every other record (the 232) and the refusals E are written from the rules, each with its quotation.
 
 **Open for the lead:** whether the code `200 + E` is wanted (the walk reports the same rules as `refusal\rule`), and whether R1 goes before `;` and the brackets over lines.
+
+### 10.8 The reader as written (17 December, after S54): the forms, the rulings, the measures, what is open
+
+**Where it stands.** `kernel/reader.lm2` (1 507 lines), `kernel/operations.lm2` (531) and the lists of `kernel/layout.lm2` are on `main`; the old reader (scan, parser, fields, Builder) stays until the trees are equal. The reader refuses a form it does not write **by the code 99 with its cause** (`form not written yet: ...`), never by a tree that differs; the refusals of the rules of the operations are 200 + the rule (201 `?` without a colon, 202 `?` without a condition, 203 and 204 an empty arm, 205 a colon that closes no `?`, 207 a sign without an operand); the codes of P0 (4 to 33) stay what P0 gave.
+
+**The forms written** (each one against the references before it was counted):
+
+| Form | Where in the reader | Note |
+| --- | --- | --- |
+| levels by indent, comment lines at their own level (no shallower than the line after them), blank line, a fence of dashes as a marker (25, 26 refused) | `line`, `item`, `place`, `level_of`, `blank`, `marker` | a blank line closes every list to the root, ends the expression in progress (E7 if a sign waits) and ends a fragment |
+| heads `word:` and `@:`, `@@:`, a head that is a run with squares and a colon (`[]@char:`) | `piece`, `address`, `open` | the last is a Frame named by the Structure of its parts |
+| brackets `( [ { `, calls, indexes, a Square after a group or a Square, brackets over several lines | `open`, `shut`, `level_of` | a closer closes the short forms and the anonymous Structures open inside its bracket, whichever line opened them; after a bracket over lines the bodies directly below it are on the line it ends on |
+| `,` and `;`, skipped positions, segments | `separator`, `semicolon`, `part` | `;` closes only a short form opened on its own line; a separator that begins a line follows the last field above it; a skipped position is kept in every list; a blank line ends a fragment that `part` parts on its own |
+| the single declaration `x :T tail` | `declaration` | the pair P0 writes (the name stays in the roots, the Frame named by the colon's word follows); T is a word, a run of `@` and a word, a path `@Calls\Host`, or a run with squares (`:[]@char`, `:[3]int`, `:@[]int`: the Structure of the parts, the colon taking the first word piece or standing alone before a square) |
+| signs: prefix, infix, suffix by the characters, `?` `:`, the step `\` | `sign`, `Operations` | adjacency (grammar 3.2); unary = one operand with its own head (`++var`, `var++`, `var@`) |
+| quoted texts of one line, characters, exact names, numbers as spelling records | `quoted`, `word` | NUL refused 30; a triple quote, a quote over lines, a prefixed quote: 99 |
+| the marks of a string | `marks`, `attach` | the old scan of the braces (`mark_end`, `protected_end`), each mark read by the reader again on its text; a failure inside gives no tree; the tree is named `{N` and noted aside after the atom (R0 shape, FABLE-STRING-MARK-1216: at R2 an anchor record beside the root, read only for a caller that asks, no 99 from a string) |
+
+**What is not written** (the causes of the 368 records of `parser-set` and the 69 of `parser-stream` that answer 99, S53): a dot that no word holds (65: `.(E)`, depth designators), level dots (59), block texts and raw comments `===` `***` (48), a Mix mark that begins a line or goes on over lines (36 + 16 + 2), a quote over several lines (30 + 8), a hash glued to what follows, the disabled Structures `#(` and `#head:` (22), a backslash spaced or glued on one side (20: the `spacing` records, which the grammar calls invalid, so their references are to be written from the rule with a code), a word with an `@` inside (17: `x@y` is one atom of the old reader), a glued `?` or `:` (16), a quote glued to what follows (14: the raw quotes of three or more), a TYPE that is a counted group (`@(N)int`), a bracket glued to what is no word (9), a Mix comment mark `{#` (9), a number that heads a Frame (3).
+
+**The rulings behind the code** (each quoted in its letter, each closed in the grammar by the lead):
+
+* FABLE-SEMICOLON-1216: `;` closes the innermost short Frame (a single declaration counts) and does nothing else; with none open it ends the block and the list is parted (every block, the last too, wrapped; closed short forms and skipped positions stand by themselves).
+* FABLE-SEMICOLON-LINE-1216: a `;` that begins a deeper line divides the body of the Frame above it, it does not close that Frame; `; ;` and `;; c` keep a skipped position as on one line (the 16 records 1023 to 1026, 1039 to 1042, 1055 to 1058, 1071 to 1074 are written from the rule in `reader-own-reference.txt`).
+* FABLE-READER-READ-1216: a closer on a deeper line (`(a` / `  b` / `    c)`), the name of a single declaration closed by its own `;`, an empty marker after a waiting sign (E7), and the blank line as a fragment end.
+* FABLE-STRING-MARK-1216: the Mix tree of a string belongs to the string and is no part of the graph; R0 keeps the shape the 40 references print.
+
+**The measures** (Windows; S52, S53 and the sanitizer run on Linux):
+
+| Window | tree | parser-set equal / unwritten / operations | stream equal | own cases | kernel lines read alone | census |
+| --- | --- | --- | --- | --- | --- | --- |
+| S51 | main 345c2e20c | 313 / (not kept) | 56 | 5 | not yet | 2450 / 85 |
+| S52 | `fc1d1c071` | 478 / 432 / 159 | 68 | 42 of 42 | 61 569 of 61 701 | 2475 / 85 |
+| S53 | `06ccc8a3b` (main) | 526 / 368 / 159 | 68 | 61 of 61 | 61 707 of 61 839 | 2478 / 85 |
+
+`wrong` is 0 in every window. The sanitizer run (AddressSanitizer and UBSan, gcc 11.4, the C regenerated for the Linux data model lp64) of `reader_check` at `06ccc8a3b` found nothing; it gave the same numbers as S53.
+
+**Open, for the lead and for fable_pc** (nothing here blocks the next window):
+
+1. The spaced or one-sided backslash, `a \ b`, `a\ b`, `a \b` (the `spacing4_paths` and `spacing5_path` records): the old reader prints three atoms for each; grammar 3.2 says the step adjoins on both sides. Which refusal code and which words does the new reader give, so that these references can be written from the rule?
+2. A Mix mark that stands inside an operation (`x := "a{m}"`) goes aside in the list as a comment does; at R2 it leaves the graph (FABLE-STRING-MARK-1216).
+3. The composite TYPE of a declaration whose base is not a system TYPE (`items :[5]T`): the old reader prints a one-cell Frame with an atom `]T` that is an artefact of its scan; the reader writes the same pair and Builder decides; whether that shape is to be reproduced or refused is for R2.
+4. The switch (R3) by file: the new reader first and the old one where it answers 99 would let the modules that the whole-file read of `kernel_lines_check` reads go first.

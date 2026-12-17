@@ -1080,7 +1080,7 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 `S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition.
 
-The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address.
+The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address. So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.
 
 Every kernel package separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.
 

@@ -402,7 +402,7 @@
       "target": "lmx-dev/kernel-draft/kernel/orphan.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/orphan.lm2",
       "previousActiveSha256": "7a7d301373e4698a7b524a67157f845bab888149b497e008571ef92ca04d5f38",
-      "sha256": "9cfb6f1de0b2ffb01005d0bb75c128fb3ca5faf14fede3ceb7347c9eeb05a19b"
+      "sha256": "4a81f3e8a4c41bba593192b9c0210f622d28a272cd2374f68804d103e8753552"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/ownership.lm2",
@@ -1769,7 +1769,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/orphan.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/orphan.lm2",
       "previousActiveSha256": "804126212161ea18f71e2a8aec82a38818a3497529a79c95163cab891a5a2327",
-      "sha256": "9cfb6f1de0b2ffb01005d0bb75c128fb3ca5faf14fede3ceb7347c9eeb05a19b"
+      "sha256": "4a81f3e8a4c41bba593192b9c0210f622d28a272cd2374f68804d103e8753552"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/ownership.lm2",

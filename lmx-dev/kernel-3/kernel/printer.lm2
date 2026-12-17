@@ -684,7 +684,9 @@ Printer:
                 array :@KernelLmx (cast: (@KernelLmx) value)
                 Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                 return
-            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+            if: target = 0
+                target := (cast: (@KernelLmx) (fields\target)@)
             if: family = Types\arena_to_ref_lmx\quoted(arena)
                 if: target != Types\arena_to_ref_lmx\character(arena)
                     Printer\state_word\write(state "L")
@@ -706,6 +708,19 @@ Printer:
                         Printer\state_word\write(state "0")
                     Printer\state_number_base\radix(state number 8ULL)
                 else:
+                    # a number that an operation made (the fold of the reader) holds its integer in the bytes of its TYPE: a negative one is written with its minus, and the least value of a signed TYPE
+                    # as `(-MAX - 1)`, which C reads in that TYPE (its digits alone are one TYPE wider in C: `-2147483648` is a long). A number that was written is never negative
+                    width :size_t Types\item\bytes(target)
+                    if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(arena) && (number >> (8U * width - 1U)) != 0ULL
+                        magnitude :ulonglong (((cast: (ulonglong) 0) - number) & ((cast: (ulonglong) -1) >> (64U - 8U * width)))
+                        if: magnitude = ((cast: (ulonglong) 1) << (8U * width - 1U))
+                            Printer\state_word\write(state "(-")
+                            Printer\state_number\decimal(state magnitude - 1ULL)
+                            Printer\state_value\suffix(state, (cast: (@byte) target))
+                            Printer\state_word\write(state " - 1)")
+                            return
+                        Printer\state_word\write(state "-")
+                        number := magnitude
                     Printer\state_number\decimal(state number)
                 ---
             Printer\state_value\suffix(state, (cast: (@byte) target))
@@ -1039,7 +1054,9 @@ Printer:
                 return: 0
             type :@KernelLmx Records\value\type_of(value)
             fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+            if: target = 0
+                return: 0
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
                 if: hex != (fields\family = Types\arena_to_ref_lmx\hex(arena))

@@ -5798,7 +5798,7 @@ probe:
         sys.alignof(int)
 list code
   sys.alignof:<size_t>
-== path_to_a_record_of_a_structure_level 672 38
+== path_to_a_record_of_a_structure_level 672 37
 Rec:
     m :int 1
     wide :long 2L
@@ -5845,7 +5845,54 @@ probe:
     run:
         inner\m
 list code
-  (\ inner<?> m:<int>)<int>
+  (\ inner<?> m<int>)<int>
+== path_step_with_an_index_of_a_pointer_member 660 41
+Rec:
+    m :int 1
+    wide :long 2L
+    link :@Rec
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\link[0]
+list code
+  (\ q<@Rec> link[:<Rec>)<Rec>
 == call_that_assigns_a_variable_of_the_caller_is_an_ordinary_actual 681 37
 Rec:
     m :int 1

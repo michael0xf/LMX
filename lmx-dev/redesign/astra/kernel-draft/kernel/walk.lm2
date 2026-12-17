@@ -1265,6 +1265,15 @@ Walk:
         # semantics, paths and computed steps), what is left must be a Structure of the source, and the member is the one declaration of the name among its cells; 0 where it is none of those: no TYPE, an
         # Array or a link (not written yet), a name that is declared no time or more than once (an occurrence chosen by an expression is not written yet), or a member whose TYPE the walk does not know
         step:
+            return: Walk\state_type_name_to_ref_lmx\member(state current Names\arena_slot\lookup(state\arena slot))
+    ---
+    state_type_name_to_ref_lmx:
+        state :@WalkState
+        current :@KernelLmx
+        name :@KernelLmx
+        return: @KernelLmx
+        # the TYPE of the member called name in a value of the TYPE current (the method that reads a step by its slot, and the step of an index `owners[i]`, which names its member by the head of its Frame)
+        member:
             arena :@KernelArena state\arena
             container :@KernelLmx current
             while: container != 0 && Walk\arena_type_to_int\pointer(arena container) != 0
@@ -1274,7 +1283,7 @@ Walk:
                 return: 0
             described_fields :@KernelTypeFields (cast: (@KernelTypeFields) container\storage)
             container := (cast: (@KernelLmx) (described_fields\target)@)
-            state\wanted := Names\arena_slot\lookup(arena slot)
+            state\wanted := name
             state\hits := 0
             state\unknown := 0
             state\level := 2
@@ -1512,6 +1521,8 @@ Walk:
                 state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
                 state\steptype := state\pathtype
                 return: 0
+            if: field = Printer\field\frame && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
+                return: indexed()
             if: field != Printer\field\frame || state\container = 0
                 return: Walk\state_form_to_int\note(state "path")
             group :@KernelLmx state\container
@@ -1547,6 +1558,46 @@ Walk:
             state\pathtype := result
             state\steptype := result
             return: outcome
+        # a step with an index, `owners[i]` (the head of its Frame is the member's name and its bracket): the member of that name is looked up in what the path has reached, and the step has the TYPE of
+        # an element of it (C99 6.5.2.1: «a[i] is *(a + i)»; LMX_semantics, paths: «Indexing `a[i]` selects an array element»): what a pointer member points to, or what an Array of one axis holds; the index is
+        # walked and must be an integer. A member that is none of these, or an Array of several axes, is a form that is not written yet
+        indexed:
+            arena :@KernelArena state\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena step)
+            holder :@KernelLmx (cast: (@KernelLmx) step@)
+            if: length(holder) != 1U
+                return: Walk\state_form_to_int\note(state "square")
+            member :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+            if: member = 0
+                return: Walk\state_form_to_int\note(state "path")
+            held :@KernelLmx Walk\state_type_name_to_ref_lmx\member(state state\pathtype member)
+            if: held = 0
+                return: Walk\state_form_to_int\note(state "path")
+            if: state\top + 1U > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            at :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
+            state\top := state\top - 1U
+            if: outcome != 0
+                return: outcome
+            if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
+                return: Walk\state_form_to_int\note(state "path")
+            element :@KernelLmx 0
+            if: Walk\arena_type_to_int\pointer(arena held) != 0
+                element := Walk\arena_type_to_ref_lmx\target(arena held)
+            else:
+                if: Walk\arena_type_to_int\array(arena held) = 0
+                    return: Walk\state_form_to_int\note(state "path")
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: shape = 0 || length(shape) != 1U
+                    return: Walk\state_form_to_int\note(state "square")
+                element := (cast: (@KernelLmx) (fields\target)@)
+            if: element = 0
+                return: Walk\state_form_to_int\note(state "path")
+            state\pathtype := element
+            state\steptype := element
+            return: 0
     ---
     state_slot_group_to_int:
         state :@WalkState

@@ -695,6 +695,15 @@ Printer:
                 Printer\state_word\write(state "'")
                 return
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name, with no suffix, so that it is open
+                # when read back (OPEN-FLOAT-TEXT-1217); a number typed from its text has no such name (a suffix `L` ends it in a letter, `widest` has none, an unsuffixed one is a double)
+                if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+                    named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+                    if: named != 0 && length(named) != 0U
+                        ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
+                        if: ending >= '0' && ending <= '9'
+                            Printer\state_bytes_count\write(state (cast: (@char) named\storage) length(named))
+                            return
                 Printer\state_place_type_hex\floating(state value target family = Types\arena_to_ref_lmx\hex(arena))
                 return
             number :ulonglong Printer\source_width\read(value Types\item\bytes(target))

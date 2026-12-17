@@ -275,7 +275,7 @@ probe:
         0.5
 list code
   0.5<ldouble>
-== floating_beside_int_is_double 643 71
+== floating_beside_int_is_double 643 62
 Rec:
     m :int 1
     wide :long 2L
@@ -321,8 +321,8 @@ probe:
         a + 0.5
 list code
   (+ a<int> 0.5<double>)<double>
-text nyw floating_precision
-== floating_beside_double 643 46
+text <place> + 0.5
+== floating_beside_double 643 65
 Rec:
     m :int 1
     wide :long 2L
@@ -368,7 +368,8 @@ probe:
         r + 0.5
 list code
   (+ r<double> 0.5<double>)<double>
-== floating_beside_float_is_double 643 45
+text <place> + 0.5
+== floating_beside_float_is_double 643 64
 Rec:
     m :int 1
     wide :long 2L
@@ -414,7 +415,8 @@ probe:
         g + 0.5
 list code
   (+ g<float> 0.5<double>)<double>
-== floating_beside_ldouble_is_ldouble 644 50
+text <place> + 0.5
+== floating_beside_ldouble_is_ldouble 644 70
 Rec:
     m :int 1
     wide :long 2L
@@ -460,7 +462,8 @@ probe:
         ld + 0.5
 list code
   (+ ld<ldouble> 0.5<ldouble>)<ldouble>
-== floating_two_open_are_the_widest 646 26
+text <place> + 0.5L
+== floating_two_open_are_the_widest 646 37
 Rec:
     m :int 1
     wide :long 2L
@@ -506,7 +509,8 @@ probe:
         0.5 + 0.25
 list code
   0.75<ldouble>
-== floating_suffix_f_is_float 644 44
+text 0.75L
+== floating_suffix_f_is_float 644 64
 Rec:
     m :int 1
     wide :long 2L
@@ -552,7 +556,8 @@ probe:
         g + 0.5f
 list code
   (+ g<float> 0.5f<float>)<float>
-== floating_suffix_l_is_ldouble 644 49
+text <place> + 0.5f
+== floating_suffix_l_is_ldouble 644 69
 Rec:
     m :int 1
     wide :long 2L
@@ -598,7 +603,8 @@ probe:
         r + 0.5L
 list code
   (+ r<double> 0.5L<ldouble>)<ldouble>
-== floating_under_a_sign_stays_open 644 44
+text <place> + 0.5L
+== floating_under_a_sign_stays_open 644 64
 Rec:
     m :int 1
     wide :long 2L
@@ -644,6 +650,7 @@ probe:
         a + -0.5
 list code
   (+ a<int> -0.5<double>)<double>
+text <place> + -0.5
 == floating_exponent 643 46
 Rec:
     m :int 1
@@ -1255,7 +1262,7 @@ probe:
             int: v := 5, v + 1
 list code
   nyw refused B5
-== assignment_of_a_floating_number_to_a_float_place_is_read_as_a_float 644 44
+== assignment_of_a_floating_number_to_a_float_place_is_read_as_a_float 644 65
 Rec:
     m :int 1
     wide :long 2L
@@ -1301,7 +1308,8 @@ probe:
         g := 0.1
 list code
   (:= g<float> 0.1<float>)<float>
-== assignment_of_a_floating_number_to_a_double_place 644 47
+text <place> := 0.1f
+== assignment_of_a_floating_number_to_a_double_place 644 67
 Rec:
     m :int 1
     wide :long 2L
@@ -1347,7 +1355,8 @@ probe:
         r := 0.1
 list code
   (:= r<double> 0.1<double>)<double>
-== assignment_of_a_floating_number_to_an_ldouble_place 645 51
+text <place> := 0.1
+== assignment_of_a_floating_number_to_an_ldouble_place 645 72
 Rec:
     m :int 1
     wide :long 2L
@@ -1393,6 +1402,7 @@ probe:
         ld := 0.1
 list code
   (:= ld<ldouble> 0.1<ldouble>)<ldouble>
+text <place> := 0.1L
 == assignment_of_a_floating_number_to_an_integer_place_stays_the_widest 644 42
 Rec:
     m :int 1
@@ -5122,7 +5132,7 @@ probe:
         p := -1
 list code
   (:= p<@int> -1<size_t>)<@int>
-== fold_a_floating_operation_is_an_open_number 646 26
+== fold_a_floating_operation_is_an_open_number 646 37
 Rec:
     m :int 1
     wide :long 2L
@@ -5168,6 +5178,242 @@ probe:
         0.5 + 0.25
 list code
   0.75<ldouble>
+text 0.75L
+== fold_result_beside_a_double_is_written_as_a_double 651 65
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        r + (0.1 + 0.2)
+list code
+  (+ r<double> 0.3<double>)<double>
+text <place> + 0.3
+== fold_result_beside_an_ldouble_takes_the_suffix_L 652 70
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        ld + (0.1 + 0.2)
+list code
+  (+ ld<ldouble> 0.3<ldouble>)<ldouble>
+text <place> + 0.3L
+== fold_result_in_a_float_place_takes_the_suffix_f 650 65
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        g := 0.1 + 0.2
+list code
+  (:= g<float> 0.3<float>)<float>
+text <place> := 0.3f
+== open_number_alone_is_an_ldouble 639 35
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        0.5
+list code
+  0.5<ldouble>
+text 0.5L
+== open_number_beside_an_int_is_a_double_in_the_text 643 35
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1 + 0.5
+list code
+  1.5<ldouble>
+text 1.5L
 == fold_a_floating_sum_takes_the_precision_of_the_place 651 45
 Rec:
     m :int 1

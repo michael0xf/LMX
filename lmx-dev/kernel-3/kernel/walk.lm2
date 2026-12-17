@@ -623,6 +623,43 @@ Walk:
                 return: 0
             last :char text[count - 1U]
             return: (cast: (int) (last != 'f' && last != 'F' && last != 'l' && last != 'L'))
+        # whether the cell at slot holds a floating result of the fold of the reader: a record, not a spelling, of the decimal family over ldouble, which has a name that ends in a digit (the criterion of
+        # Types arena_type_record_negate digits_to_int, of the Printer and of the dump); a number typed from its text is a double unless it has a suffix, which ends its name in a letter
+        fold_number:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field != Printer\field\record && field != Printer\field\literal
+                return: 0
+            record :@byte (cast: (@byte) slot@)
+            if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena) || Types\value_to_ref_lmx\family(record) != Types\arena_to_ref_lmx\decimal(arena)
+                return: 0
+            if: Types\arena_record_to_ref_lmx\numeric(arena record) != Literal\arena_spelled\system(arena "ldouble")
+                return: 0
+            named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+            if: named = 0 || length(named) = 0U
+                return: 0
+            ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
+            return: (cast: (int) (ending >= '0' && ending <= '9'))
+        # whether the node at slot is an open floating number as the text goes: one written without a suffix, a floating result of the fold, or a group of one or a prefix + - over one (OPEN-FLOAT-TEXT-1217)
+        open_operand:
+            arena :@KernelArena state\arena
+            if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
+                return: 1
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\group
+                inner :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(inner) != 1U
+                    return: 0
+                return: Walk\state_slot_to_int\open_operand(state (cast: (@@) inner\storage))
+            if: field = Printer\field\frame
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                    return: 0
+                if: Operations\list_node_to_int\usage(state\ops holder) != 2 || Walk\lmx_text_to_int\among(name "+ -") = 0
+                    return: 0
+                return: Walk\state_slot_to_int\open_operand(state (cast: (@@) holder\storage))
+            return: 0
         # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe, or with a minus and a digit where it is a finished negative
         # number (the fold of the reader: a number that an operation of known integers made, named by its canonical spelling, `-5`)
         spelled:
@@ -728,7 +765,7 @@ Walk:
                 out\type := held
                 # a floating result of the fold (a record of the decimal family over ldouble, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
                 # or the place that takes it gives it its precision
-                if: family = Types\arena_to_ref_lmx\decimal(arena) && Types\item_to_ref_lmx\numeric(held) = Types\arena_to_ref_lmx\floating_class(arena)
+                if: Walk\state_slot_to_int\fold_number(state slot) != 0
                     out\open := 1
                     return: 0
                 # a result of the fold that no TYPE has chosen (a record of the decimal family, named by its digits) is an integer as one written would be (OPEN-NUMBER-1217): beside a pointer it is an address
@@ -975,6 +1012,38 @@ Walk:
             state\top := state\top - 3U
             return: outcome
     ---
+    state_operands_which_assign_to_ref_lmx:
+        state :@WalkState
+        operands :@@
+        which :size_t
+        assign :int
+        return: @KernelLmx
+        # the TYPE that the operation whose two operands are at operands gives the open floating number that is the one at index which (OPEN-FLOAT-TEXT-1217): the TYPE walk of both operands and the decision of
+        # the TYPE walk of the operation, decide, or placed at `:=` (assign); 0 where the walk gives none, which the caller takes as ldouble, the widest
+        type:
+            left :@WalkType Walk\state_to_ref_type\cell(state)
+            if: left = 0
+                return: 0
+            right :@WalkType Walk\state_to_ref_type\cell(state)
+            if: right = 0
+                state\top := state\top - 1U
+                return: 0
+            outcome :int Walk\state_slot_out_to_int\type(state operands left)
+            if: outcome = 0
+                outcome := Walk\state_slot_out_to_int\type(state operands + 1U right)
+            result :@KernelLmx 0
+            if: outcome = 0
+                if: assign != 0
+                    Walk\state_left_right_to_int\placed(state left right)
+                else:
+                    Walk\state_left_right_to_int\decide(state left right)
+                if: which = 0U
+                    result := left\type
+                else:
+                    result := right\type
+            state\top := state\top - 2U
+            return: result
+    ---
     state_slot_text_to_int:
         state :@WalkState
         slot :@@
@@ -1009,9 +1078,33 @@ Walk:
             arena :@KernelArena state\arena
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
-            if: Walk\state_slot_to_int\open_number(state slot) != 0
-                return: Walk\state_form_to_int\note(state "floating_precision")
+            if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
+                return: open_text()
             shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+            if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
+                return: 2
+            return: 0
+        # an open floating number written as the TYPE that its operation or its place gave it (state open_type; ldouble where none is set, the number alone): its digits, the spelling or the name of a fold
+        # result, are read ONCE at the precision of that TYPE, as a declaration of that TYPE reads them, and the record is written by the Printer, as a record is: `0.5` for a double, `0.5f`, `0.5L`
+        open_text:
+            arena :@KernelArena state\arena
+            type :@KernelLmx state\open_type
+            if: type = 0
+                type := Literal\arena_spelled\system(arena "ldouble")
+            record :@byte (cast: (@byte) slot@)
+            digits :@KernelLmx 0
+            if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                held :@@ (cast: (@@) record)
+                digits := (cast: (@KernelLmx) held@)
+            else:
+                digits := Names\arena_address\lookup(arena (cast: (@) record))
+            if: digits = 0
+                return: 2
+            made :@byte Literal\arena_type_text_count_negate\written(arena type (cast: (@char) digits\storage) length(digits) 0)
+            if: made = 0
+                return: 2
+            cell :@byte made
+            shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena (cast: (@@) @cell))
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2
             return: 0
@@ -1096,7 +1189,12 @@ Walk:
             wrap_right :int (cast: (int) (held_right < own || (held_right = own && row\rightward = 0)))
             if: wrap_left != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
+            outer :@KernelLmx state\open_type
+            assigning :int Walk\lmx_text_to_int\among(name ":=")
+            if: Walk\state_slot_to_int\open_operand(state operands) != 0
+                state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 0U assigning)
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
+            state\open_type := outer
             if: outcome != 0
                 return: outcome
             if: wrap_left != 0 && LowerOut\text_char_to_int\put(text ')') != 0
@@ -1105,7 +1203,10 @@ Walk:
                 return: 2
             if: wrap_right != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
+            if: Walk\state_slot_to_int\open_operand(state operands + 1U) != 0
+                state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 1U assigning)
             outcome := Walk\state_slot_text_to_int\node(state operands + 1U text)
+            state\open_type := outer
             if: outcome != 0
                 return: outcome
             if: wrap_right != 0 && LowerOut\text_char_to_int\put(text ')') != 0

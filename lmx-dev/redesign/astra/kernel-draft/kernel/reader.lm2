@@ -144,6 +144,12 @@ Reader:
             while: list != 0 && list\kind != Reader\kind\bracket
                 list := list\below
             return: list
+        # the innermost Mix mark that is open (a bracket that waits for a }), 0 where none is
+        mark:
+            list :@ReadList state\open
+            while: list != 0 && (list\kind != Reader\kind\bracket || list\closer != '}')
+                list := list\below
+            return: list
     ---
     state_list_seen_to_int:
         state :@ReadState
@@ -154,8 +160,8 @@ Reader:
         # blank line, which names the opening sign), a line that is not deeper than the line the bracket opened on, or the end of the text (code 5 at its opening sign). A Mix mark that
         # holds fields is read over one line only: that is not written yet.
         unfinished:
-            if: list\closer = '}'
-                return: Reader\state_code_at_message\refuse(state 99 list\opened "form not written yet")
+            if: Reader\state_to_ref_list\mark(state) != 0
+                return: Reader\state_code_at_message\refuse(state 99 list\opened "form not written yet: a Mix mark that goes on over several lines")
             if: seen = Reader\shape\blank
                 state\opener := list\opened + 1U
                 return: Reader\state_code_at_message\refuse(state 5 state\at "blank line inside an unclosed form (the opening delimiter is at ")
@@ -596,15 +602,15 @@ Reader:
         level_of:
             bracket :@ReadList Reader\state_to_ref_list\bracket(state)
             if: bracket != 0
-                if: bracket\closer = '}'
-                    Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                if: Reader\state_to_ref_list\mark(state) != 0
+                    Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
                     return: -1
                 opening :size_t state\columns[bracket\level - 1U]
                 if: state\text[first] = bracket\closer && indent >= opening
                     return: (cast: (int) bracket\level)
                 if: indent <= opening
                     if: state\text[first] = bracket\closer
-                        Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                        Reader\state_code_at_message\refuse(state 99 first "form not written yet: a closer left of the line its bracket opened on")
                         return: -1
                     Reader\state_list_seen_to_int\unfinished(state bracket Reader\shape\item)
                     return: -1
@@ -640,13 +646,18 @@ Reader:
         # lines in one anonymous Structure, which is told here, where the line ends. A marker line has no fields: it acts where it stands.
         item:
             if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop first) != 0
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a level dot")
             fenced :int fence()
             if: fenced < 0
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a dash fence with a Mix mark after it")
+            # a run of three or more = or * that begins a line opens a block text or a raw comment (grammar 19, 2.7); a semicolon that begins a line goes on with the line above it
+            if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a block text or a raw comment")
+            if: state\text[first] = ';'
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a semicolon that begins a line")
             # a line that begins with a Mix mark goes on with the line above it (the references mix_waits, mix_end, mix_leading): that is read only where nothing is open
             if: state\text[first] = '{' && (indent != 0U || state\open\kind != Reader\kind\root)
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that begins a line")
             level :int level_of()
             if: level < 0
                 return: 1
@@ -725,12 +736,12 @@ Reader:
             if: at != 0U
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && (before != ']' || text[at] != '[')
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
             head :@KernelLmx 0
             closing :char ')'
             if: text[at] = '{'
                 if: at + 1U < stop && text[at + 1U] = '#'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix comment mark")
                 head := Names\arena_bytes_count\intern(state\arena "{" 1U)
                 closing := '}'
                 if: head = 0
@@ -785,7 +796,7 @@ Reader:
                 while: j < stop && Text\value\is_horizontal_space(text[j]) != 0
                     j := j + 1U
                 if: j < stop && Scan\text_end_index_start_to_int\comment_at(text stop j) = 0
-                    return: Reader\state_code_at_message\refuse(state 99 j "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 j "form not written yet: text after a Mix mark that begins its line")
             state\at := at + 1U
             return: 0
         # A comma parts the fields: it ends the expression in progress (and a single declaration), and where nothing stands since the last separator it keeps a skipped position in
@@ -839,6 +850,19 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
                 return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            # where nothing stands since the last separator a semicolon keeps a skipped position, as a comma does
+            if: top\mark = 0 && (top\kind = Reader\kind\bracket || (top\kind = Reader\kind\body && top\line = state\line))
+                skip :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\absent_pointer(state\arena))
+                if: skip = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_list_value_to_int\append(state top skip) != 0
+                    return: 1
+                if: top\ops\holder = 0
+                    if: Reader\state_list_event_to_int\note(state top top\ops\index * 2U + 1U) != 0
+                        return: 1
+                top\mark := 0
+                state\at := at + 1U
+                return: 0
             hash :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
             size_t: ended := top\ops\root_count
             while: ended > 0U && Names\arena_address\lookup(state\arena top\ops\roots[ended - 1U]) = hash
@@ -856,7 +880,7 @@ Reader:
             text :@char state\text
             past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at)
             if: past <= at
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign of no width")
             size :size_t past - at
             behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(text past stop)
@@ -866,11 +890,14 @@ Reader:
                 return: declaration()
             if: size = 1U && (text[at] = '?' || text[at] = ':')
                 if: behind != 0 || ahead != 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a question mark or a colon glued to what is next to it")
                 if: text[at] = '?'
                     outcome := Operations\list_to_int\question(ops)
                 else:
                     outcome := Operations\list_to_int\colon(ops)
+                    # in a Square a colon that closes no question mark parts a slice: not written yet
+                    if: outcome = 5 && state\open\kind = Reader\kind\bracket && state\open\closer = ']'
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a slice colon")
             else:
                 use :int 0
                 if: behind = 0 && ahead != 0
@@ -886,7 +913,7 @@ Reader:
                     if: behind = 0 && ahead != 0
                         use := 1
                 if: use = 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a backslash that is spaced or glued on one side only")
                 name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
                 if: name = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -912,11 +939,11 @@ Reader:
             ops :@OperationList state\open\ops
             last :@byte (cast: (@byte) ops\last)
             if: at = 0U || Text\value\is_horizontal_space(text[at - 1U]) = 0 || last = 0 || ops\waiting != 0 || ops\holder != 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration that no single name stands before")
             if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration after a value that is no name")
             if: Scan\character\is_word_start_byte(text[at + 1U]) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE does not begin with a word")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
             size_t: i := at + 1U
             while: i < past && text[i] = '@'
@@ -924,7 +951,9 @@ Reader:
             while: i < past && text[i] != '@' && text[i] != '{'
                 i := i + 1U
             if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
+            if: past < stop && (text[past] = '\\' || text[past] = '.')
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path")
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -946,7 +975,7 @@ Reader:
             behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(text after stop)
             if: behind != 0 && ahead != 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an @ glued on both sides")
             if: behind = 0 && ahead = 0
                 state\at := after
                 return: Reader\state_at_past_to_int\word(state at after)
@@ -966,27 +995,34 @@ Reader:
             if: at != 0U
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what is before it")
+            if: before = '.'
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued after a dot")
             if: Text\text_byte_count_index\starts_multiline_quote(text stop at) != 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text over several lines")
             past :size_t at + 1U
             if: quote = '`'
                 while: past < stop && text[past] != '`'
                     past := past + 1U
                 if: past >= stop
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an exact name that does not close on its line")
                 past := past + 1U
             else:
                 past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop at)
                 if: past <= at + 1U
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text that does not close on its line")
             i :size_t at + 1U
+            while: i < past
+                if: text[i] = 0
+                    return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
+                i := i + 1U
+            i := at + 1U
             while: quote = '"' && i + 1U < past
                 if: text[i] = '{'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix mark inside a string")
                 i := i + 1U
             if: past < stop && Text\value\is_field_space(text[past]) = 0 && text[past] != ',' && text[past] != ';' && text[past] != ')' && text[past] != ']' && text[past] != '}'
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what follows it")
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
         # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here; a ( or a [ glued
@@ -995,7 +1031,7 @@ Reader:
             text :@char state\text
             number :int Scan\text_end_index_start_to_int\number_at(text stop at)
             if: number = 0 && Scan\character\is_word_start_byte(text[at]) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a byte that no form reads")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at)
             core :size_t past
             while: core > at && text[core - 1U] = '@'
@@ -1004,11 +1040,11 @@ Reader:
             while: i < core && text[i] != '@' && text[i] != '{'
                 i := i + 1U
             if: past <= at || core <= at || i < core
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
             # a word with the dereference glued after it: the atom of the word, then one suffix operation for each @
             if: core < past
                 if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
                 if: Reader\state_at_past_to_int\word(state at core) != 0
                     return: 1
                 return: Reader\state_at_past_to_int\suffixes(state core past)
@@ -1016,7 +1052,7 @@ Reader:
                 return: Reader\state_at_past_to_int\bracketed(state at past)
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
                 head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")

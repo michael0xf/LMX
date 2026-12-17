@@ -412,6 +412,13 @@ WalkCheck:
             else:
                 if: Names\arena_slot\lookup(arena slot) != 0
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                # a group is written by its spelling, as the typing reference writes it: `(a + b)<int>`; the line end of the printer is not part of it
+                if: Printer\arena_place\field(arena slot) = Printer\field\group
+                    spelling :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+                    if: spelling != 0
+                        used := BindingCheck\written_at_lmx\copy(written used spelling)
+                        if: used > 0U && written[used - 1U] = '\n'
+                            used := used - 1U
                 # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
                     callname :@KernelLmx Names\arena_slot\lookup(arena slot)

@@ -1393,7 +1393,7 @@ probe:
         ld := 0.1
 list code
   (:= ld<ldouble> 0.1<ldouble>)<ldouble>
-== assignment_of_a_floating_number_to_an_integer_place_is_a_double 644 41
+== assignment_of_a_floating_number_to_an_integer_place_stays_the_widest 644 42
 Rec:
     m :int 1
     wide :long 2L
@@ -1438,7 +1438,7 @@ probe:
     run:
         a := 0.5
 list code
-  (:= a<int> 0.5<double>)<int>
+  (:= a<int> 0.5<ldouble>)<int>
 == compound_assignment_takes_the_number_as_an_operand 644 45
 Rec:
     m :int 1

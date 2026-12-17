@@ -325,6 +325,18 @@ Literal:
             if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
                 family := Types\arena_to_ref_lmx\hex(arena)
             return: Literal\arena_family_type_source\record(arena family type source)
+        # a floating number that writes no suffix, kept as the widest TYPE, ldouble, for a place that is no floating TYPE
+        widest:
+            value :ldouble 0
+            read :int Literal\text_count_value\floating(text count @value)
+            if: read < 0
+                return: 0
+            if: read != 1
+                return: literal
+            family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+                family := Types\arena_to_ref_lmx\hex(arena)
+            return: Literal\arena_family_type_source\record(arena family Literal\arena_spelled\system(arena "ldouble") @value)
         character:
             universal :int 0
             code :long Literal\text_count_universal\character(text count @universal)
@@ -371,10 +383,15 @@ Literal:
             if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
                 return: place()
             literal :@byte 0
-            if: real != 0
-                literal := Literal\arena_literal_text_count\floating(arena 0 text count)
+            if: real != 0 && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+                # a floating number that writes no suffix goes to a place that is no floating TYPE (an integer, a pointer) as the widest, ldouble, whose mantissa holds every digit that the exact admission
+                # of an integer must see: a double would round them first (`x :longlong 9007199254740993.0` is 9007199254740993, not 9007199254740992)
+                literal := Literal\arena_literal_text_count\widest(arena 0 text count)
             else:
-                literal := Literal\arena_literal_text_count\integer(arena 0 text count)
+                if: real != 0
+                    literal := Literal\arena_literal_text_count\floating(arena 0 text count)
+                else:
+                    literal := Literal\arena_literal_text_count\integer(arena 0 text count)
             if: literal = 0
                 return: 0
             return: Admission\arena_type_literal_negate\record(arena type literal negate)

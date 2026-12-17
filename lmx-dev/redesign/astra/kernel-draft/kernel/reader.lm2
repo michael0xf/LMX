@@ -337,6 +337,11 @@ Reader:
                     if: type_fields\family = Types\arena_to_ref_lmx\structure(arena) || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                         sys.changeParent((cast: (@KernelLmx) ops\roots[i + k]) block)
                     k := k + 1U
+                # the pass of Builder for this block, as for a list that closes (see made)
+                if: Builder\arena_structure\settle(arena block) != 0
+                    Memory\address\free(out)
+                    Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    return: 1
                 out[placed] := (cast: (@) block)
                 placed := placed + 1U
                 i := last + 1U
@@ -370,6 +375,12 @@ Reader:
                 if: type_fields\family = Types\arena_to_ref_lmx\structure(arena) || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     sys.changeParent((cast: (@KernelLmx) ops\roots[i]) made)
                 i := i + 1U
+            # Stage 1b: the pass of Builder over the graph is done here, for this list, the lists inside it being done: the single declaration `name :T value` that its TYPE admits
+            # becomes its record under the declared name, and what it does not admit becomes the one cell with its literals typed, as Builder reads them (the literals of any other
+            # list were typed as they were read)
+            if: Builder\arena_structure\settle(arena made) != 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
             Operations\list_to_int\release(ops)
             list\ops := 0
             return: made
@@ -1521,9 +1532,16 @@ Reader:
             list\opened := past
             state\at := past + 1U
             return: 0
-        # One written word, as a field of the list on top: its record (a number keeps its spelling, an atom is named by it), given to the list.
+        # One written word, as a field of the list on top: its record, given to the list. A number takes the record of its value as it is read (what Builder gave it after the read:
+        # the widest TYPE its digits fit), except in the body of a single declaration, where it stays as written until the declaration is settled: the TYPE of its place reads the digits.
         word:
             made :@byte Reader\state_at_past_to_ref_byte\value(state at past)
             if: made = 0
                 return: 1
+            if: state\open\declared = 0 && Records\value\type_of(made) = Types\arena_to_ref_lmx\literal_spelling(state\arena)
+                spelling :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) made))
+                typed :@byte Literal\arena_literal\typed(state\arena made)
+                if: typed = 0 || (spelling != 0 && Names\arena_address_record\bind(state\arena typed spelling) != 0)
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                made := typed
             return: Reader\state_list_value_to_int\append(state state\open made)

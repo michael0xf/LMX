@@ -1,0 +1,20 @@
+# A dev probe, not a case (not in CASES): the four steps of Message\chunk_size\open (lmx-dev/kernel-3/kernel/message.lm2, lines 3-21),
+# each with its own code. 30: the arena is not created (Arena\chunk_size\create). 31: the TYPE registry does not start
+# (Types\arena_to_int\start). 32: the graph record is not made (Graph\arena_parent_count\create). 33: the owner view is not made
+# (Message\arena_graph\plain). 0: all four steps pass. It changes no kernel file.
+LowerRunOpenProbe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 30
+        if: Types\arena_to_int\start(arena) != 0
+            return: 31
+        graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+        if: graph = 0
+            return: 32
+        owner :@KernelLmx Message\arena_graph\plain(arena graph)
+        if: owner = 0
+            return: 33
+        return: 0

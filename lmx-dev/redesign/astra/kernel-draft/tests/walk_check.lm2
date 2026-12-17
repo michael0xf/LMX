@@ -14,8 +14,8 @@ WalkCheck:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
         if: root = 0
             return: 1
-        first :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/typing-reference.txt")
-        second :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/walk-own-reference.txt")
+        first :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/typing-reference.txt" 0)
+        second :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/walk-own-reference.txt" 1)
         if: first != 0
             return: first
         return: second
@@ -23,8 +23,11 @@ WalkCheck:
     root_path_to_int:
         root :@char
         path :@char
+        own :int
         return: int
-        # one reference file: each record is read, walked and compared; the totals are written after it; 0, or the code of what went wrong (5 where a record differs)
+        # one reference file: each record is read, walked and compared; the totals are written after it; 0, or the code of what went wrong (5 where a record differs). In the typing reference
+        # (own 0) a record is one statement, the first cell of its method run, and the sources that write a call by juxtaposition (`8 Actions\accelerate 2.5`, which are several cells to the
+        # reader) are left; in the own reference (own 1) the expression of a record is the last of its method, down through the blocks and the bodies it ends with
         file:
             Platform\text\line(path)
             count :size_t 0U
@@ -36,6 +39,7 @@ WalkCheck:
             counts :@size_t (cast: (@size_t) Memory\count_size\allocate(32U sizeof(size_t)))
             if: stats = 0 || forms = 0 || counts = 0
                 return: 3
+            stats[14] := (cast: (size_t) own)
             at :size_t 0U
             while: at < count
                 # == name source-bytes expected-bytes
@@ -52,7 +56,7 @@ WalkCheck:
             Platform\text_code\line("records" (cast: (int) stats[0]))
             Platform\text_code\line("refusals that the reference expects, not walked" (cast: (int) stats[1]))
             Platform\text_code\line("sources that the reader refuses" (cast: (int) stats[2]))
-            Platform\text_code\line("sources with no group probe or no method run" (cast: (int) stats[3]))
+            Platform\text_code\line("sources with no group probe or no method run (or, in the typing reference, of several cells)" (cast: (int) stats[3]))
             Platform\text_code\line("expected texts that hold lists, not compared" (cast: (int) stats[4]))
             Platform\text_code\line("expressions that hold a form not written yet" (cast: (int) stats[5]))
             Platform\text_code\line("compared, equal" (cast: (int) stats[6]))
@@ -124,7 +128,7 @@ WalkCheck:
             method :@KernelLmx 0
             if: probe != 0
                 method := WalkCheck\arena_lmx_text_to_ref_lmx\named(own probe "run")
-            if: method = 0 || length(method) = 0U
+            if: method = 0 || length(method) = 0U || (stats[14] = 0U && length(method) != 1U)
                 stats[3] := stats[3] + 1U
                 Parser\document\close(document)
                 Arena\arena\release(own)
@@ -135,7 +139,11 @@ WalkCheck:
                 return: 1
             state\method := method
             state\group := probe
-            slot :@@ WalkCheck\state_method_to_ref_slot\leaf(state method)
+            slot :@@ (cast: (@@) method\storage)
+            state\list := method
+            state\index := 0U
+            if: stats[14] != 0U
+                slot := WalkCheck\state_method_to_ref_slot\leaf(state method)
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             state\top := 0U
@@ -255,8 +263,12 @@ WalkCheck:
         # a prefix or a suffix operation, and after each node the TYPE the walk gave it, between < and >; the cell of the node stays on the stack while its operands are written
         tree:
             arena :@KernelArena state\arena
+            shown_type :@KernelLmx state\forced
+            state\forced := 0
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            if: shown_type != 0 && cell\open != 0
+                cell\type := shown_type
             if: Printer\arena_place\field(arena slot) = Printer\field\frame && outcome = 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
@@ -272,12 +284,43 @@ WalkCheck:
                 else:
                     used := BindingCheck\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
                 inner :@@ (cast: (@@) holder\storage)
+                # an open number is shown with the TYPE that the operation gives it: the two operands of an operation of two, the two branches of a conditional, are walked and decided here, a sign over
+                # an open number shows the TYPE of its own node
+                first_shown :@KernelLmx 0
+                second_shown :@KernelLmx 0
+                pushed :size_t 0U
+                if: use = 1 || use = 4
+                    side :size_t 0U
+                    if: use = 4
+                        side := 1U
+                    lc :@WalkType Walk\state_to_ref_type\cell(state)
+                    rc :@WalkType Walk\state_to_ref_type\cell(state)
+                    pushed := 2U
+                    Walk\state_slot_out_to_int\type(state inner + side lc)
+                    Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
+                    Walk\state_left_right_to_int\decide(state lc rc)
+                    if: lc\open != 0
+                        first_shown := lc\type
+                    if: rc\open != 0
+                        second_shown := rc\type
                 at :size_t 0U
                 while: at < length(holder)
                     written[used] := ' '
                     used := used + 1U
+                    state\forced := 0
+                    if: use = 1 && at = 0U
+                        state\forced := first_shown
+                    if: use = 1 && at = 1U
+                        state\forced := second_shown
+                    if: use = 4 && at = 1U
+                        state\forced := first_shown
+                    if: use = 4 && at = 2U
+                        state\forced := second_shown
+                    if: use = 2 && cell\open != 0
+                        state\forced := cell\type
                     used := WalkCheck\state_slot_written_used_to_size_t\tree(state inner + at written used)
                     at := at + 1U
+                state\top := state\top - pushed
                 written[used] := ')'
                 used := used + 1U
             else:

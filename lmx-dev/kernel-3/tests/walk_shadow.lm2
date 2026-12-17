@@ -144,19 +144,80 @@ WalkShadow:
             while: at < length(holder)
                 name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
                 if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && WalkShadow\state_name_to_int\declares(state name) = 0
-                    made :@LowerText LowerOut\to_ref_text\new()
-                    if: made = 0
-                        return: 1
-                    LowerOut\text_word_to_int\add(made key\bytes)
-                    LowerOut\text_lmx_to_int\add(made name)
-                    code :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                    state\method := code
-                    state\group := holder
-                    outcome :int WalkShadow\state_list_key_to_int\visit(state code made\bytes 0U)
-                    LowerOut\text_to_int\release(made)
-                    if: outcome != 0
-                        return: outcome
+                    if: WalkShadow\state_slot_to_int\nested(state slots + at) != 0
+                        # a group inside the group: its methods are keyed by its own name, as the old Lowerer keys them, with the module of the key
+                        nested_key :@LowerText LowerOut\to_ref_text\new()
+                        if: nested_key = 0
+                            return: 1
+                        k :size_t 0U
+                        while: key\bytes[k] != 0 && key\bytes[k] != '|'
+                            LowerOut\text_char_to_int\put(nested_key key\bytes[k])
+                            k := k + 1U
+                        LowerOut\text_char_to_int\put(nested_key '|')
+                        LowerOut\text_lmx_to_int\add(nested_key name)
+                        LowerOut\text_char_to_int\put(nested_key '|')
+                        nested_outcome :int WalkShadow\state_holder_key_to_int\methods(state (cast: (@KernelLmx) (slots + at)@) nested_key)
+                        LowerOut\text_to_int\release(nested_key)
+                        if: nested_outcome != 0
+                            return: nested_outcome
+                    else:
+                        made :@LowerText LowerOut\to_ref_text\new()
+                        if: made = 0
+                            return: 1
+                        LowerOut\text_word_to_int\add(made key\bytes)
+                        LowerOut\text_lmx_to_int\add(made name)
+                        code :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                        state\method := code
+                        state\group := holder
+                        outcome :int WalkShadow\state_list_key_to_int\visit(state code made\bytes 0U)
+                        LowerOut\text_to_int\release(made)
+                        if: outcome != 0
+                            return: outcome
                 at := at + 1U
+            return: 0
+    ---
+    state_slot_to_int:
+        state :@WalkState
+        slot :@@
+        return: int
+        # whether the Frame at slot is a group that holds a group: it is no sign, no door, no word of a statement and no block that declares, and one of its cells is a method; the old Lowerer keys the
+        # methods of a group nested in a group by the name of the inner group
+        nested:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || WalkShadow\state_name_to_int\declares(state name) != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                return: 0
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            cells :@@ (cast: (@@) holder\storage)
+            i :size_t 0U
+            while: i < length(holder)
+                if: WalkShadow\state_slot_to_int\method(state cells + i) != 0
+                    return: 1
+                i := i + 1U
+            return: 0
+        # whether the Frame at slot is a method: it is no sign, no door, no word of a statement and no block that declares, and it holds a statement of its own, which a call (whose cells are operands) never
+        # does: a Frame of a word of a statement, a declaration, or a record that is no literal
+        method:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || WalkShadow\state_name_to_int\declares(state name) != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) slot@)
+            members :@@ (cast: (@@) inner\storage)
+            j :size_t 0U
+            while: j < length(inner)
+                kind :int Printer\arena_place\field(arena members + j)
+                if: kind = Printer\field\declaration
+                    return: 1
+                if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
+                    return: 1
+                if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os") != 0
+                    return: 1
+                j := j + 1U
             return: 0
     ---
     state_list_key_to_int:
@@ -196,7 +257,7 @@ WalkShadow:
             if: field = Printer\field\frame
                 if: WalkShadow\state_slot_key_to_int\declaring(state slot key) != 0
                     return: WalkShadow\state_slot_key_to_int\declared(state slot key)
-                if: name != 0 && Binding\arena_name_to_int\door(arena name) != 0
+                if: name != 0 && (Binding\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
                     return: 0
                 if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
                     statement :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -217,6 +278,8 @@ WalkShadow:
                 if: length(body) = 1U && WalkShadow\state_slot_key_to_int\value(state (cast: (@@) body\storage) key) != 0
                     return: WalkShadow\state_slot_key_to_int\root(state slot key)
                 return: WalkShadow\state_list_key_to_int\visit(state body key 0U)
+            if: field = Printer\field\atom && name != 0 && Walk\lmx_text_to_int\among(name "break continue return until end else") != 0
+                return: 0
             if: field = Printer\field\atom || field = Printer\field\literal || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state slot) != 0)
                 return: WalkShadow\state_slot_key_to_int\root(state slot key)
             return: 0
@@ -304,7 +367,8 @@ WalkShadow:
                 if: text = 0
                     return: 1
                 state\form := 0
-                state\top := 0U
+                # the cell of the root stays at the bottom of the stack: the writer checks the TYPE of a node by walking it into a cell above
+                state\top := 1U
                 written :int Walk\state_slot_text_to_int\written(state slot text)
                 if: written = 2
                     return: 1

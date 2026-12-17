@@ -16,6 +16,11 @@ WalkShadow:
         modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
         if: root = 0 || modules = 0
             return: 1
+        # the files form ONE lexical tree: the ruling of Opus of 17 December 2026, his derivation from the sentence «`include` inserts the named file into the current source» (grammar), so that the fields of the common
+        # root are the Structures of every module. A file that the reader accepts alone is joined to the others, one after another, and the joined source is read once; a file that it refuses is told by an R line and left out
+        whole :@LowerText LowerOut\to_ref_text\new()
+        if: whole = 0
+            return: 1
         at :size_t 0U
         while: modules[at] != 0
             stop :size_t at
@@ -25,20 +30,25 @@ WalkShadow:
             if: path = 0
                 return: 2
             Memory\destination_source_count\copy(path modules + at stop - at)
-            outcome :int WalkShadow\root_path_to_int\module(root path)
+            outcome :int WalkShadow\root_path_whole_to_int\module(root path whole)
             Memory\address\free(path)
             if: outcome != 0
                 return: 3
             at := stop
             if: modules[at] = ';'
                 at := at + 1U
+        joined :int WalkShadow\text_to_int\tree(whole)
+        LowerOut\text_to_int\release(whole)
+        if: joined != 0
+            return: 3
         return: 0
     ---
-    root_path_to_int:
+    root_path_whole_to_int:
         root :@char
         path :@char
+        whole :@LowerText
         return: int
-        # one file: read whole by the reader in an arena of its own, then each module of it; a file that the reader refuses is told by one R line; 1 where memory is short
+        # one file: read whole by the reader in an arena of its own; a file that the reader refuses is told by one R line, and one that it accepts is added to the source of the tree; 1 where memory is short
         module:
             size :size_t 0U
             source :@char TestFile\root_path_out_count\read(root path @size)
@@ -63,6 +73,36 @@ WalkShadow:
                 Platform\text\line(line\bytes)
                 LowerOut\text_to_int\release(line)
             else:
+                if: LowerOut\text_bytes_count_to_int\add(whole source size) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0
+                    return: 1
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            Memory\address\free(source)
+            return: 0
+    ---
+    text_to_int:
+        whole :@LowerText
+        return: int
+        # the source of the whole tree, read once in an arena of its own: the Structures of every module are the fields of its root, and each method of each group is walked in it; a source that the reader
+        # refuses is told by one R line; 0, or 1 where memory is short
+        tree:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own whole\bytes whole\used)
+            if: document = 0
+                return: 1
+            if: document\code != 0
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(line "R|the tree|")
+                LowerOut\text_number_to_int\write(line (cast: (size_t) document\code))
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_word_to_int\add(line document\message)
+                Platform\text\line(line\bytes)
+                LowerOut\text_to_int\release(line)
+            else:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
@@ -75,7 +115,6 @@ WalkShadow:
                 Walk\state_to_int\release(state)
             Parser\document\close(document)
             Arena\arena\release(own)
-            Memory\address\free(source)
             return: 0
     ---
     state_name_to_int:
@@ -88,7 +127,7 @@ WalkShadow:
             arena :@KernelArena state\arena
             if: Operations\list_name_to_ref_sign\row(state\ops name) != 0
                 return: 1
-            if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit") != 0
+            if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0
                 return: 1
             status :int 0
             return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0) != 0))

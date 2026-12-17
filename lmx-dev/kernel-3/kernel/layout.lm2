@@ -964,6 +964,10 @@ layout:
         first_place :int
         # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
         block :int, first_block :int
+        # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
+        named :int
+        # whether the TYPE head of the name wanted names two Structures of one level (a name that is ambiguous without an occurrence, B5)
+        ambiguous :int
         # 1 where an integer as written other than 0 took the TYPE of a pointer as an address in the expression walked: its text is not written yet (it is written with a cast to the TYPE)
         addressed :int
         # the TYPE that an open floating number below takes where the text of an operation writes it (OPEN-FLOAT-TEXT-1217); 0 where none is set (the number alone: ldouble)

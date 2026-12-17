@@ -468,7 +468,7 @@ WalkCheck:
             list :@KernelLmx method
             slot :@@ ((cast: (@@) method\storage) + (length(method) - 1U))
             held :@@ WalkCheck\state_slot_to_ref_slot\declared(state slot)
-            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && Binding\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
+            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && Binding\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0 && WalkCheck\state_slot_to_int\system_word(state slot) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
                 if: held != 0
                     slot := held
                 list := (cast: (@KernelLmx) slot@)
@@ -496,6 +496,18 @@ WalkCheck:
             if: Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena above)) != 0
                 return: 0
             return: above
+    ---
+    state_slot_to_int:
+        state :@WalkState
+        slot :@@
+        return: int
+        # whether the Frame at slot is a call of an operator of sys, whose head is the one word `sys.name`: the cells are its actuals, and it is the expression that a record is about
+        system_word:
+            arena :@KernelArena state\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) <= 4U
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "sys." 4U) = 0))
     ---
     state_slot_text_name_stats_to_int:
         state :@WalkState

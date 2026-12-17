@@ -6,6 +6,8 @@ include: "<stddef.h>"
 # place. A line that the reader reads is checked as a tree: each Structure inside another has it as its parent, an operation (a Structure named by a sign of the table) has no
 # empty operand and the number of operands that its sign allows. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet).
 # After the lines of a file, the file is read whole, as the reader will read it: counted as read (and its tree checked), or refused, with the file, its code, its words and its place.
+# Stage 1b: on every graph that is read and sound the pass of Builder is run after the reader, and the graph is printed before it and after it: the pass must change nothing, since the
+# reader does what it does as the lists close. The graphs on which it changes something, or on which it fails, are counted, the first four of the lines with their place.
 KernelLinesCheck:
     return: int
     run:
@@ -55,12 +57,41 @@ KernelLinesCheck:
         Platform\text_code\line("files read whole" (cast: (int) stats[9]))
         Platform\text_code\line("files refused whole" (cast: (int) stats[10]))
         Platform\text_code\line("files read whole with a tree that is not sound" (cast: (int) stats[11]))
+        Platform\text_code\line("lines on which a pass of Builder after the reader still changes the graph" (cast: (int) stats[12]))
+        Platform\text_code\line("lines on which that pass fails" (cast: (int) stats[13]))
+        Platform\text_code\line("files on which a pass of Builder after the reader still changes the graph" (cast: (int) stats[14]))
+        Platform\text_code\line("files on which that pass fails" (cast: (int) stats[15]))
         size_t: key := 0U
         while: key < stats[2]
             Platform\text_code\line(texts[key] (cast: (int) table[key]))
             Platform\text_code\line("  lines refused so" (cast: (int) table[48U + key]))
             key := key + 1U
         return: 0
+    ---
+    arena_structure_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        # Stage 1b: whether the pass of Builder over the graph that the reader left changes it: 0 where it changes nothing (the reader did what the pass does as its lists closed), 1
+        # where the printed graph is not the same after the pass, 2 where the pass or the printing fails. The graph is the pass's afterwards.
+        pass:
+            before :@char GraphDump\arena_structure\print(arena root)
+            if: before = 0
+                return: 2
+            if: Builder\arena_root\graph(arena root) != 0
+                Memory\address\free(before)
+                return: 2
+            after :@char GraphDump\arena_structure\print(arena root)
+            result :int 1
+            if: after = 0
+                result := 2
+            else:
+                size :size_t Memory\text\measure(before)
+                if: size = Memory\text\measure(after) && Memory\left_right_count\compare(before after size) = 0
+                    result := 0
+            Memory\address\free(before)
+            Memory\address\free(after)
+            return: result
     ---
     source_size_path_stats_to_int:
         source :@char
@@ -92,6 +123,13 @@ KernelLinesCheck:
                     if: stats[11] <= 10U
                         Platform\text_code\line("whole file, tree violation" kind)
                         Platform\text\line(path)
+                else:
+                    changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed != 0
+                        stats[13U + changed] := stats[13U + changed] + 1U
+                        if: stats[13U + changed] <= 4U
+                            Platform\text_code\line("whole file, a pass of Builder changes it or fails" changed)
+                            Platform\text\line(path)
                 Memory\address\free(counted)
                 Memory\address\free(signs)
             else:
@@ -168,6 +206,18 @@ KernelLinesCheck:
                 kind :int KernelLinesCheck\arena_value_signs_stats_to_int\check(own document\root signs stats)
                 if: kind = 0
                     stats[4] := stats[4] + 1U
+                    changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed != 0
+                        stats[11U + changed] := stats[11U + changed] + 1U
+                        if: stats[11U + changed] <= 4U
+                            Platform\text_code\line("a pass of Builder changes it or fails" changed)
+                            Platform\text_code\line(path (cast: (int) number))
+                            moved :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                            if: moved != 0
+                                Memory\destination_source_count\copy(moved source + from stop - from)
+                                moved[stop - from] := 0
+                                Platform\text\line(moved)
+                                Memory\address\free(moved)
                 else:
                     stats[4U + kind] := stats[4U + kind] + 1U
                     if: stats[4U + kind] <= 4U

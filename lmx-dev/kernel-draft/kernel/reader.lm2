@@ -823,6 +823,17 @@ Reader:
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
+            # a head that is a run of squares and words with a colon glued after it (`[]@char:`): the Frame of a Structure of the parts, whose body is on top from here
+            if: text[at] = '['
+                run_end :size_t Reader\state_at_stop_to_size_t\run(state at stop)
+                if: run_end > at && run_end < stop && text[run_end] = ':' && (run_end + 1U >= stop || (text[run_end + 1U] != ':' && text[run_end + 1U] != '='))
+                    parts :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at run_end 0)
+                    if: parts = 0
+                        return: 1
+                    if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U) = 0
+                        return: 1
+                    state\at := run_end + 1U
+                    return: 0
             head :@KernelLmx 0
             closing :char ')'
             if: text[at] = '{'
@@ -1042,6 +1053,23 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration that no single name stands before")
             if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration after a value that is no name")
+            # a TYPE that holds a square (`:[]@char`, `:[3]int`, `:@[]int`): the run of its pieces, and the Frame the colon names is headed by the Structure of the parts
+            runner :size_t Reader\state_at_stop_to_size_t\run(state at + 1U stop)
+            size_t: k := at + 1U
+            while: k < runner && text[k] != '['
+                k := k + 1U
+            if: k < runner
+                if: runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@')
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
+                composite :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at + 1U runner 1)
+                if: composite = 0
+                    return: 1
+                cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body composite state\open\level + 1U)
+                if: cell = 0
+                    return: 1
+                cell\declared := 1
+                state\at := runner
+                return: 0
             if: Scan\character\is_word_start_byte(text[at + 1U]) = 0
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE does not begin with a word")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
@@ -1195,6 +1223,105 @@ Reader:
                 return: 0
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
+    ---
+    state_at_stop_to_size_t:
+        state :@ReadState
+        size_t: at stop
+        return: size_t
+        # The end of the run of pieces that writes a TYPE with squares (`[]@char`, `[3]int`, `[2][3]int`, `@[]int`) from `at`: each piece glued to the one before is a square that holds
+        # nothing or a count in digits (`[]`, `[3]`), or a run of word bytes (`@`, `@@`, `int`, `@char`); `at` where no piece stands there. Anything else in a square ends the run.
+        run:
+            text :@char state\text
+            size_t: i := at
+            while: i < stop
+                if: text[i] = '['
+                    size_t: j := i + 1U
+                    while: j < stop && text[j] >= '0' && text[j] <= '9'
+                        j := j + 1U
+                    if: j >= stop || text[j] != ']'
+                        break
+                    i := j + 1U
+                    continue
+                if: Scan\character\is_word_start_byte(text[i]) = 0
+                    break
+                piece_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop i)
+                if: piece_end <= i
+                    break
+                i := piece_end
+            return: i
+    ---
+    state_at_past_to_ref_byte:
+        state :@ReadState
+        size_t: at past
+        return: @byte
+        # one atom that no list holds: a record named by its spelling, as a word is
+        atom:
+            spelling :@KernelLmx Names\arena_bytes_count\intern(state\arena state\text + at past - at)
+            record :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\name(state\arena))
+            if: spelling = 0 || record = 0 || Names\arena_address_record\bind(state\arena record spelling) != 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
+            return: record
+    ---
+    state_at_past_colon_to_ref_lmx:
+        state :@ReadState
+        size_t: at past
+        colon :int
+        return: @KernelLmx
+        # The Structure of the parts of the head that the run from `at` to `past` writes, the name of the Frame (html: a composite name): a square as it is written, a run of word
+        # bytes as it is. Where `colon` says that a colon stands before `at`, it takes the first piece when that is a run of word bytes (`:@a` of `:@a[1]`), and stands alone before a
+        # square (`:`, `[2]`, `int` of `:[2]int`).
+        parts:
+            text :@char state\text
+            bounds :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch 2U * (past - at + 2U) * sizeof(size_t) sys.alignof(size_t)))
+            if: bounds = 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
+            size_t: count := 0U, i := at
+            while: i < past
+                if: text[i] = '['
+                    size_t: j := i + 1U
+                    while: j < past && text[j] != ']'
+                        j := j + 1U
+                    bounds[2U * count] := i
+                    bounds[2U * count + 1U] := j + 1U
+                    count := count + 1U
+                    i := j + 1U
+                    continue
+                piece_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text past i)
+                if: piece_end <= i
+                    piece_end := i + 1U
+                bounds[2U * count] := i
+                bounds[2U * count + 1U] := piece_end
+                count := count + 1U
+                i := piece_end
+            alone :int (colon != 0 && (count = 0U || text[bounds[0]] = '['))
+            total :size_t count
+            if: alone != 0
+                total := count + 1U
+            made :@KernelLmx Graph\arena_parent_count\create(state\arena 0 total)
+            if: made = 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
+            slots :@@ (cast: (@@) made\storage)
+            size_t: out := 0U, k := 0U
+            if: alone != 0
+                first :@byte Reader\state_at_past_to_ref_byte\atom(state at - 1U at)
+                if: first = 0
+                    return: 0
+                slots[0] := (cast: (@) first)
+                out := 1U
+            while: k < count
+                from :size_t bounds[2U * k]
+                if: k = 0U && colon != 0 && alone = 0
+                    from := at - 1U
+                piece :@byte Reader\state_at_past_to_ref_byte\atom(state from bounds[2U * k + 1U])
+                if: piece = 0
+                    return: 0
+                slots[out] := (cast: (@) piece)
+                out := out + 1U
+                k := k + 1U
+            return: made
     ---
     state_at_open_closed_to_int:
         state :@ReadState

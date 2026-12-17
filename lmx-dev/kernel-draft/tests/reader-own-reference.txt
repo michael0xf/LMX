@@ -586,3 +586,39 @@ x := a +
 ---
 b
 REFUSED 207 2:1 an expression that the rules of the operations refuse
+== backslash_scope_value 8 87 0
+x := \\
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "\"
+== backslash_scope_argument 11 78 0
+parent(\\)
+structure fields=1
+  frame head="parent" body=structure fields=1
+    atom "\"
+== backslash_address_of_scope 9 132 0
+x := @\\
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    frame head="@" body=structure fields=1
+      atom "\"
+== backslash_scope_prefix 6 84 0
+a \\b
+structure fields=2
+  atom "a"
+  frame head="\" body=structure fields=1
+    atom "b"
+== backslash_glued_before_refused 6 70 0
+a\\ b
+REFUSED 207 1:2 an expression that the rules of the operations refuse
+== backslash_glued_before_field_refused 13 70 0
+x: a\\ [i] b
+REFUSED 207 1:5 an expression that the rules of the operations refuse
+== backslash_end_of_line_refused 4 70 0
+a\\
+REFUSED 207 1:2 an expression that the rules of the operations refuse
+== backslash_doubled_refused 9 70 0
+x: \\\\y
+REFUSED 207 1:5 an expression that the rules of the operations refuse

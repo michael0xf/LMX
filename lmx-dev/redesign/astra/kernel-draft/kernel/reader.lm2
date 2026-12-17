@@ -1025,8 +1025,19 @@ Reader:
                         use := 3
                     if: behind = 0 && ahead != 0
                         use := 1
+                    # A backslash that touches nothing after it is a value, the lexical scope, as the standalone @ is the TYPE @ (FABLE-BACKSLASH-1217): `a \ b` is three values, `p := \`,
+                    # `parent(\)`. Glued to what is before it only it is a step that no name follows: E7 at the backslash, except right after a waiting @, where it is the scope whose
+                    # address is taken (`@\`); after a waiting backslash it stays E7 (`\\`).
+                    if: ahead = 0
+                        scope :int (behind = 0)
+                        if: behind != 0 && ops\waiting != 0 && Names\arena_address\lookup(state\arena (cast: (@) ops\waiting)) = Names\arena_bytes_count\intern(state\arena "@" 1U)
+                            scope := 1
+                        if: scope = 0
+                            return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
+                        state\at := past
+                        return: Reader\state_at_past_to_int\word(state at past)
                 if: use = 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a backslash that is spaced or glued on one side only")
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign that no use is told of")
                 name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
                 if: name = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")

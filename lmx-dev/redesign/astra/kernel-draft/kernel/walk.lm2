@@ -34,6 +34,8 @@ Walk:
                 entry\kind := Walk\lmx_to_int\kind(entry\name)
                 row := row + 1U
             state\arena := arena
+            # a pointer to a Structure of the source is a TYPE everywhere: S92 (the shadow of kernel/ on the pinned TinyCC) found no TYPE that differs from the old path's and no crash with it, 4 887 more expressions written
+            state\flow := 1
             state\signs := signs
             state\sign_count := count
             state\ops := ops

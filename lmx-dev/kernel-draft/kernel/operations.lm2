@@ -179,6 +179,16 @@ Operations:
                     return: 1
                 return: 7
             return: unfinished()
+        # the expression that was read ends at a comma: what a list that ends refuses (an operand that waits, a question mark that no colon closed) is refused here, and the
+        # next value begins the next expression
+        split:
+            outcome :int close()
+            if: outcome != 0
+                return: outcome
+            list\last := 0
+            list\holder := 0
+            list\index := 0U
+            return: 0
         # a question mark: the condition is the last operand, and what holds its operands more tightly than a conditional is reduced into it; the conditional is the
         # Structure of three positions, the condition and the two branches, and waits for the first branch. An open conditional (its second branch empty) is closed by its colon
         # alone, which no sign reduces

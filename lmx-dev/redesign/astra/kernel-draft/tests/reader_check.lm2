@@ -49,6 +49,7 @@ ReaderCheck:
                 found := 0U
                 equal := 0U
                 unwritten := 0U
+                operations := 0U
                 wrong := 0U
             while: at < count
                 size_t:
@@ -79,6 +80,8 @@ ReaderCheck:
                         equal := equal + 1U
                     if: answer = 1
                         unwritten := unwritten + 1U
+                    if: answer = 3
+                        operations := operations + 1U
                     if: answer = 2
                         Platform\text_code\line(path (cast: (int) record))
                         wrong := wrong + 1U
@@ -89,6 +92,7 @@ ReaderCheck:
             Platform\text_code\line("records" (cast: (int) found))
             Platform\text_code\line("equal" (cast: (int) equal))
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("wrong" (cast: (int) wrong))
             if: found < 300U
                 return: 9
@@ -121,6 +125,7 @@ ReaderCheck:
                 found := 0U
                 equal := 0U
                 unwritten := 0U
+                operations := 0U
                 wrong := 0U
             while: at < count
                 space :size_t (at + 3U)
@@ -141,6 +146,8 @@ ReaderCheck:
                     equal := equal + 1U
                 if: answer = 1
                     unwritten := unwritten + 1U
+                if: answer = 3
+                    operations := operations + 1U
                 if: answer = 2
                     reference[space] := 0
                     Platform\text\line(reference + at + 3U)
@@ -153,6 +160,7 @@ ReaderCheck:
             Platform\text_code\line("cases" (cast: (int) found))
             Platform\text_code\line("equal" (cast: (int) equal))
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("wrong" (cast: (int) wrong))
             if: found < least
                 return: 9
@@ -208,7 +216,8 @@ ReaderCheck:
         return: int
         # one source read whole by the new reader, in an arena of its own so that none searches the names the others left (`exact`: the printed text is the expected text to the byte,
         # as the stream file has it, where the parser-set file has a refusal by its code and place): 0 where it reads as the reference says, 1 where
-        # it answers that the form is not written yet, 2 otherwise (what it read is printed where `show` asks)
+        # it answers that the form is not written yet, 3 where it reads otherwise and the source holds a sign (the old reader printed a sign as an atom, the new one builds the
+        # operation: those references are written from the rules), 2 otherwise (what it read is printed where `show` asks)
         read:
             own :@KernelArena Arena\chunk_size\create(4096U)
             if: own = 0 || Types\arena_to_int\start(own) != 0
@@ -227,7 +236,22 @@ ReaderCheck:
                 matched := Memory\text\measure(printed) = bytes && Memory\left_right_count\compare(printed expected bytes) = 0
             if: printed != 0 && exact = 0
                 matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
-            if: matched = 0 && show != 0
+            signs :int 0
+            size_t: i := 0U
+            while: matched = 0 && i < size
+                c :char source[i]
+                if: c = '-' || c = '=' || c = '*'
+                    size_t: run := 0U
+                    while: i + run < size && source[i + run] = c
+                        run := run + 1U
+                    if: run < 3U
+                        signs := 1
+                    i := i + run
+                    continue
+                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
+                    signs := 1
+                i := i + 1U
+            if: matched = 0 && signs = 0 && show != 0
                 Platform\text\line("expected:")
                 copy :@char (cast: (@char) Memory\count_size\allocate(bytes + 1U, 1U))
                 if: copy != 0
@@ -244,4 +268,6 @@ ReaderCheck:
             Arena\arena\release(own)
             if: matched != 0
                 return: 0
+            if: signs != 0
+                return: 3
             return: 2

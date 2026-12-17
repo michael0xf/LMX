@@ -383,7 +383,7 @@ head: arg0; arg1
 (a bc d; efgh sdf; ddg g)
 ```
 
-The first line gives `head` two fields. On the second line the semicolon ends the short `head` form before `arg1`. The parenthesized example contains three anonymous child Structures with lengths 3, 2 and 2. A segment may span several nonblank lines at its level and ends at a semicolon or at its body's end.
+The first line gives `head` two fields. On the second line the semicolon ends the short `head` form before `arg1`. `f: a;` is the same as `f(a)`; what follows is read as after `f(a)`, with no Structure around it, so this line gives `head(arg0)` and the field `arg1`. The parenthesized example contains three anonymous child Structures with lengths 3, 2 and 2. A segment may span several nonblank lines at its level and ends at a semicolon or at its body's end.
 
 A compact Frame's body follows the same rule:
 

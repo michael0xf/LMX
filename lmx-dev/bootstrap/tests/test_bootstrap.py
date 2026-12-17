@@ -1137,6 +1137,26 @@ int main(void) {
         self.assertFalse(output.exists(), "Failed translation published a C file")
 
 
+    # The `import` record in DATA (semantics 15.3.2, «Exposing constant declarations with `import`»: «an `import` record may be stored in DATA, but it acts
+    # only when reached by the consumer»). The bootstrap resolves the names of the kernel's layout by its own rule, so the record stays in the graph and
+    # changes no method; what it would expose is the root CONSTANTS of the source (Structures, const, `::` names), never an ordinary variable of it.
+
+    def test_an_import_record_in_data_is_accepted_and_changes_no_behaviour(self):
+        self.native([FIXTURES / "import_record_in_data.lm2", FIXTURES / "import_record_library.lm2"], {"result": 7})
+
+    def test_an_import_record_does_not_expose_a_variable_of_its_source(self):
+        output = self.work / "import_variable.c"
+        refused = self.translate([FIXTURES / "import_record_reads_variable.lm2", FIXTURES / "import_record_library.lm2"], output)
+        self.assertNotEqual(refused.returncode, 0, "a variable of the imported source was read by its bare name")
+        self.assertTrue(refused.stderr.strip(), "the refusal did not explain the failure")
+        self.assertFalse(output.exists(), "Failed translation published a C file")
+
+    def test_an_import_in_the_code_of_a_method_is_still_refused(self):
+        source = self.work / "import_in_code.lm2"
+        source.write_text("probe:\n    run:\n        import: @library\n", encoding="utf-8")
+        self.assert_rejected(source)
+
+
 def probe_test(stem, expected):
     def check(self):
         self.native([PROBES / f"{stem}.lm2"], expected)

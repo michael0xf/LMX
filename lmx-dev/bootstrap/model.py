@@ -765,6 +765,9 @@ def _reject_receiver(stmt: Statement, scope: Scope | None = None) -> None:
         # colon is not the old receiver head `prefix:`.
         return
     colon = _top_index(stmt.tokens, ":")
+    if colon == 1 and stmt.tokens[0].text == "import" and scope is not None and not scope.is_method:
+        # LMX_semantics 15.3.2: an `import` record may be stored in DATA; it acts only when reached by the consumer
+        return
     if colon == 1 and stmt.tokens[0].text in UNSUPPORTED_RECEIVERS:
         if scope is not None:
             try:

@@ -269,7 +269,7 @@ layout:
     # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
     # value that stands for it, the operation that holds that place or none for a root, and the position in it), the line it was opened on (a Frame opened on the line being read is a short form) and
     # whether the line had fields after its colon (the later lines are then one anonymous Structure); of a bracket, the sign it waits for; and whether something stands
-    # since the last separator (a comma where nothing does keeps a skipped position)
+    # since the last separator (a comma where nothing does keeps a skipped position); and whether the body is the tail of a single declaration (`x :int 5`), which a comma ends
     ReadList:
         below :@ReadList
         kind :int, closer :char
@@ -278,7 +278,7 @@ layout:
         ops :@OperationList
         place :@, pholder :@KernelLmx, pindex :size_t
         line :size_t
-        tail :int, mark :int
+        tail :int, mark :int, declared :int
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t

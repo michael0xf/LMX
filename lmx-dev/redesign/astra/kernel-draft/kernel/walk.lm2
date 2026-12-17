@@ -491,8 +491,7 @@ Walk:
         text :@LowerText
         return: int
         # the text of the node at slot as the old Lowerer writes the expression (lower.lm2 job_node_to_int expression), into text, once the node has its TYPE from Walk type: 0 where it is
-        # written; 1 where a form of it is not written yet, which state form says (a place of the DATA of the method, whose text is a step of its frame; the conditional, which the old Lowerer
-        # refuses); 2 where memory is short
+        # written; 1 where a form of it is not written yet, which state form says (the conditional, which the old Lowerer refuses); 2 where memory is short
         written:
             arena :@KernelArena state\arena
             field :int Printer\arena_place\field(arena slot)
@@ -505,22 +504,26 @@ Walk:
             if: field = Printer\field\frame
                 return: framed()
             return: Walk\state_form_to_int\note(state "operand_form")
-        # a literal is written as it is spelled
+        # a literal is written as the old Lowerer writes it, by the Printer from the record it holds (a number with the suffix of its TYPE, a character escaped)
         spelled:
             arena :@KernelArena state\arena
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
-            if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena slot)) != 0
+            written :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+            if: written = 0 || LowerOut\text_lmx_to_int\add(text written) != 0
                 return: 2
             return: 0
-        # a word: a local is written by its word; a place of the DATA of the method is written as a step of its frame, which is not written yet
+        # a word: a local is written by its word; a place of the DATA of the method is written as a step of its frame, `lm_s\formal_3` or `lm_x2\formal_0`, which is the frame's and not the walk's
+        # yet: it is written as `<place>`, and the analysis puts the same word where the old text has a step of a frame
         word:
             arena :@KernelArena state\arena
             state\wanted := Names\arena_slot\lookup(arena slot)
             if: Walk\state_to_int\find(state) != 1
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
-                return: Walk\state_form_to_int\note(state "place")
+                if: LowerOut\text_word_to_int\add(text "<place>") != 0
+                    return: 2
+                return: 0
             if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                 return: 2
             return: 0

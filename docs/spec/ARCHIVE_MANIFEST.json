@@ -68,8 +68,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 86058,
-      "sha256": "9de653ab30349c0470fa6499c62b9b504c93498142e3c2a71e55b6fa134bf54e"
+      "bytes": 86288,
+      "sha256": "1a91870220733148561a5077454e7887dcec8a81c0845f08be74be5ed7ea9c96"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -9068,8 +9068,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md",
-      "bytes": 12533,
-      "sha256": "d9b5a3ff25bc86e009a981d70bdee4eb475f41a5a0e8675a1283d25e3b0dca46"
+      "bytes": 12978,
+      "sha256": "b666ec73f9db7798e6b9d688ad96bb6fbf3e06ecef8b489c10f98f8a5caaeef0"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md",

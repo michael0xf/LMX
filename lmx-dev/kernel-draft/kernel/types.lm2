@@ -933,6 +933,13 @@ Types:
                 return: 0
             found :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(arena fields\family (fields\bytes)@ (fields\alignment)@ (cast: (@KernelLmx) (fields\target)@) (cast: (@KernelLmx) (fields\axes)@) 0 0 0)
             return: (cast: (int) (found = type))
+        # whether a TYPE is an integer one: a number of the signed or of the unsigned class, a character and a wide character among them (C99: char is an integer type, and so is the char of the JVM); a flag
+        # (the logical class) and a floating number are not
+        integral:
+            if: type = 0
+                return: 0
+            numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            return: (cast: (int) (numeric != 0 && (numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena))))
         # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
         # name, void and the literal families have no bytes
         scalar:
@@ -1034,6 +1041,22 @@ Types:
                 if: magnitude > greatest
                     return: 0
                 ---
+            return: stored()
+        # the record of the same integer where it is converted into the TYPE: an integer TYPE holds its low bits (LMX_semantics 2.6, «The built-in conversion between integer types keeps the low bits of the
+        # value and does not fail»: `u16(256) → u8` gives 0), a character and a wide character among them, since they are integer TYPES; a logical TYPE holds 0 and 1, a flag, which is no integer; 0 where
+        # type is none of them
+        kept:
+            if: type = 0
+                return: 0
+            numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            if: numeric = 0 || numeric = Types\arena_to_ref_lmx\floating_class(arena) || numeric = Types\arena_to_ref_lmx\opaque_class(arena)
+                return: 0
+            if: numeric = Types\arena_to_ref_lmx\logical_class(arena) && ((negative != 0 && magnitude != 0ULL) || magnitude > (cast: (ulonglong) 1))
+                return: 0
+            return: stored()
+        # the record of the integer in the width of the TYPE, which it fits or whose low bits it is taken to be
+        stored:
+            width :size_t Types\item\bytes(type)
             bits :ulonglong magnitude
             if: negative != 0
                 bits := (cast: (ulonglong) 0) - magnitude
@@ -1093,7 +1116,7 @@ Types:
                     if: negative != 0
                         value := -value
                     return: floating\written(value)
-                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
+                return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
         ---
         # The one writer of a floating record, for a finite value over a floating TYPE. Both negative_magnitude and number use it, so
         # neither calls the other: the writers form no cycle, which the flow analysis would otherwise follow through symbolic values.

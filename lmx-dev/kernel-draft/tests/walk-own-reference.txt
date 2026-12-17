@@ -4800,7 +4800,7 @@ probe:
 list code
   (+ a<int> -2147483647<int>)<int>
 text <place> + -2147483647
-== assignment_of_an_integer_as_written_to_a_pointer_place 646 42
+== assignment_of_an_integer_as_written_to_a_pointer_place 646 45
 Rec:
     m :int 1
     wide :long 2L
@@ -4845,8 +4845,8 @@ probe:
     run:
         p := 16384
 list code
-  (:= p<@int> 16384<int>)<@int>
-== assignment_of_a_finished_integer_to_a_pointer_place 649 42
+  (:= p<@int> 16384<size_t>)<@int>
+== assignment_of_a_finished_integer_to_a_pointer_place 649 45
 Rec:
     m :int 1
     wide :long 2L
@@ -4891,7 +4891,237 @@ probe:
     run:
         p := 4 * 4096
 list code
-  (:= p<@int> 16384<int>)<@int>
+  (:= p<@int> 16384<size_t>)<@int>
+== assign_pointer 642 41
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := 0
+list code
+  (:= p<@int> 0<size_t>)<@int>
+== take_assigned_zero_address 642 41
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := 0
+list code
+  (:= p<@int> 0<size_t>)<@int>
+== take_assigned_in_range 643 46
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        h := 70
+list code
+  (:= h<ushort> 70<ushort>)<ushort>
+== take_assigned_range_keeps_the_low_bits 646 49
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        h := 70000
+list code
+  (:= h<ushort> 70000<ushort>)<ushort>
+== take_assigned_negative_address 643 42
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := -1
+list code
+  (:= p<@int> -1<size_t>)<@int>
 == fold_a_floating_operation_stays_for_the_next_step 646 52
 Rec:
     m :int 1

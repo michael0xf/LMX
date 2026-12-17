@@ -937,6 +937,9 @@ layout:
         # contextual literal conversion; #pointer-assignment: the number is checked as an address candidate for the receiving pointer type)
         integer :int
         magnitude :ulonglong
+        # 1 where the cell holds an integer that no TYPE has chosen (OPEN-NUMBER-1217): a number written with no suffix, or a result of the fold of the reader that is named by its digits alone; the place
+        # that receives it gives it its TYPE (the right side of an assignment), as the operation that takes it gives it the first TYPE that holds its value
+        bare :int
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met

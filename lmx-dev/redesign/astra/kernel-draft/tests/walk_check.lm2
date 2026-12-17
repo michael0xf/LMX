@@ -49,6 +49,11 @@ WalkCheck:
             if: own = 0
                 owned := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/walk-own-reference.txt" @owned_count)
             at :size_t 0U
+            # the head of the file: the lines that start with # say what the reference is, and are no record
+            while: at < count && reference[at] = '#'
+                while: at < count && reference[at] != '\n'
+                    at := at + 1U
+                at := at + 1U
             while: at < count
                 # == name source-bytes expected-bytes
                 space :size_t (at + 3U)

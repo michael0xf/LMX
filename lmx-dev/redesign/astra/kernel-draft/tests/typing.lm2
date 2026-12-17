@@ -18,6 +18,11 @@ TypingCheck:
             at := 0U
             found := 0U
             failed := 0U
+        # the head of the file: the lines that start with # say what the reference is, and are no case
+        while: at < count && reference[at] = '#'
+            while: at < count && reference[at] != '\n'
+                at := at + 1U
+            at := at + 1U
         while: at < count
             # == name source-bytes expected-bytes
             space :size_t (at + 3U)

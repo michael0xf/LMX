@@ -3,8 +3,10 @@
 # (Text, DecimalText, Address, FILE, bigint, decimal, real, categoryFlag, None) is not authored, and a pair is written once. A row
 # names its from and to spellings, which add resolves once, while the system TYPEs of the arena exist: a spelling the set has not
 # is an error, which stops the table and the arena with it. A pair is admitted where it has a row that does not forbid it
-# (design/stage-3-translator/P4-EXPRESSIONS.md 7.2); the receiver of a row, the converter that checks a value at run time, is not
-# authored yet, since the first build prints a conversion as C and L3 and the interpreter need it (stage 4). A stored row is a
+# (design/stage-3-translator/P4-EXPRESSIONS.md 7.2); the receiver of a row, the converter that performs the conversion, is not
+# authored yet, since the first build prints a conversion as C and L3 and the interpreter need it (stage 4). The built-in conversion
+# between integer types keeps the low bits of the value and does not fail (LMX_semantics 2.6), so no row is needed for a pair of integers and
+# no converter checks the value; only a converter that the program supplies can check and refuse. A stored row is a
 # record of its from and to descriptors, its receiver, whether the pair is forbidden and the older record of the same from; the
 # general index keeps one row per from, by the address of the from, and that row holds the newest record of the from.
 ConversionTable:
@@ -31,6 +33,15 @@ ConversionTable:
                 target := Types\arena_spelled_description\get(arena to)
             if: source = 0 || target = 0
                 return: 1
+            return: ConversionTable\arena_source_target_forbidden_to_int\stored(arena source target forbidden)
+    ---
+    arena_source_target_forbidden_to_int:
+        arena :@KernelArena
+        @KernelLmx: source target
+        forbidden :int
+        return: int
+        # the row of a pair of descriptors: 0, or 1 where memory is short
+        stored:
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelConversionFields) / sizeof(@))
             if: record = 0
@@ -56,6 +67,24 @@ ConversionTable:
             fields\next := (cast: (@@) older_fields\value)
             older_fields\value := record
             return: 0
+    ---
+    arena_number_to_int:
+        arena :@KernelArena
+        @char: number
+        return: int
+        # the rows of an address, which the former table kept as its Address rows (an address into a size_t, a size_t into an address, an address into an int): written with the bare pointer of the closed set, which
+        # stands for every pointer, and the number TYPE of the set (the second spelling of the size, usize, is the same TYPE here and its row is the first one). 0, or 1 where a spelling is no TYPE of the set, or
+        # memory is short
+        from:
+            target :@KernelLmx Types\arena_spelled_description\get(arena number)
+            if: target = 0
+                return: 1
+            return: ConversionTable\arena_source_target_forbidden_to_int\stored(arena Types\arena_to_ref_lmx\pointer(arena) target 0)
+        into:
+            source :@KernelLmx Types\arena_spelled_description\get(arena number)
+            if: source = 0
+                return: 1
+            return: ConversionTable\arena_source_target_forbidden_to_int\stored(arena source Types\arena_to_ref_lmx\pointer(arena) 0)
     ---
     row:
         arena :@KernelArena
@@ -174,6 +203,9 @@ ConversionTable:
             refused := refused + ConversionTable\add\row(arena "bool" "int8_t")  # flag, lm_stg_convert_Boolean_i8
             refused := refused + ConversionTable\add\row(arena "int" "bool")  # flag, lm_stg_convert_int_Boolean
             refused := refused + ConversionTable\add\row(arena "int8_t" "bool")  # flag, lm_stg_convert_i8_Boolean
+            refused := refused + ConversionTable\arena_number_to_int\from(arena "size_t")  # addr, lm_stg_convert_address_size_t
+            refused := refused + ConversionTable\arena_number_to_int\into(arena "size_t")  # addr, lm_stg_convert_size_t_address
+            refused := refused + ConversionTable\arena_number_to_int\from(arena "int")  # addr, lm_stg_convert_address_int
             refused := refused + ConversionTable\add\forbidden(arena "void" "int")  # none, forbidden
             refused := refused + ConversionTable\add\forbidden(arena "void" "long")  # none, forbidden
             refused := refused + ConversionTable\add\forbidden(arena "void" "uint32_t")  # none, forbidden

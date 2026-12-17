@@ -406,14 +406,11 @@ Walk:
         cell :@WalkType
         pointer :@KernelLmx
         return: int
-        # 1 where the cell holds an integer as written whose value fits the bytes of the pointer TYPE, so that LMX reads it as an address of that TYPE (admission, address); 0 where it does not: a number of
-        # a chosen TYPE, a variable, a minus before a number, a floating number, an operation hold no integer as written, and a pointer is none
+        # 1 where the cell holds an integer as written, so that LMX reads it as an address of the pointer TYPE (admission, address: the number goes by the row size_t → @ of the table, which keeps the low bytes of the
+        # integer and does not fail); 0 where it does not: a variable, a minus before a number, a floating number, an operation hold no integer as written, and a pointer is none
         takes:
             arena :@KernelArena state\arena
             if: cell\integer = 0 || Walk\arena_type_to_int\pointer(arena pointer) = 0
-                return: 0
-            bytes :size_t Types\item\bytes(pointer)
-            if: bytes < sizeof(ulonglong) && (cell\magnitude >> (8U * bytes)) != 0ULL
                 return: 0
             return: 1
     ---
@@ -437,6 +434,14 @@ Walk:
             arena :@KernelArena state\arena
             if: right\open != 0 && left\type != 0 && Types\item_to_ref_lmx\numeric(left\type) = Types\arena_to_ref_lmx\floating_class(arena)
                 right\type := left\type
+            # an integer that no TYPE has chosen takes the TYPE of its role (OPEN-NUMBER-1217): the TYPE of a number that the place holds, the size_t of the row size_t → @ of the table where the place is a pointer; the value
+            # keeps its low bits in it, and the first TYPE that holds the value is what an operand with no role gets
+            if: right\bare != 0 && left\type != 0
+                if: Walk\arena_type_to_int\pointer(arena left\type) != 0
+                    right\type := Types\arena_to_ref_lmx\size(arena)
+                    return: 0
+                if: Types\arena_type_to_int\integral(arena left\type) != 0 || Types\item_to_ref_lmx\numeric(left\type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    right\type := left\type
             return: 0
         # an integer as written beside an ordinary pointer, in the six comparisons and in the two branches of a conditional, is read as an address and takes the TYPE of the pointer (LMX_semantics.en.md
         # the common type is determined from the operands by the ordinary rules, including contextual literal conversion; #pointer-assignment: the number is checked as an address candidate for the
@@ -685,6 +690,7 @@ Walk:
             out\open := 0
             out\integer := 0
             out\magnitude := 0ULL
+            out\bare := 0
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\literal || field = Printer\field\record
                 return: literal()
@@ -724,9 +730,11 @@ Walk:
                 if: family = Types\arena_to_ref_lmx\decimal(arena)
                     sign :int 0
                     greatness :ulonglong 0ULL
-                    if: Types\arena_record_to_int\integer(arena (cast: (@byte) slot@) @sign @greatness) = 0 && (sign = 0 || greatness = 0ULL)
-                        out\integer := 1
-                        out\magnitude := greatness
+                    if: Types\arena_record_to_int\integer(arena (cast: (@byte) slot@) @sign @greatness) = 0
+                        out\bare := 1
+                        if: sign = 0 || greatness = 0ULL
+                            out\integer := 1
+                            out\magnitude := greatness
                 return: 0
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 out\type := written
@@ -771,6 +779,8 @@ Walk:
             state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
             out\integer := 1
             out\magnitude := digits
+            if: ending = 0
+                out\bare := 1
             return: 0
         # a word: a variable is of the TYPE it was declared with, looked for level by level (Walk find); a name that more than one declaration of one level holds is refused (B5), any other word (a TYPE, a
         # method, a group) is a form that is not written yet

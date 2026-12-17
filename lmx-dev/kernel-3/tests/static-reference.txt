@@ -1245,7 +1245,7 @@ probe:
         a + 1 / 0
 list code
   (+ a<int> (/ 1<int 1> 0<int 0>)<int !>)<int>
-== overflow_int 595 59
+== overflow_int_is_exact 595 68
 Rec:
     m :int 1
     wide :long 2L
@@ -1287,7 +1287,7 @@ probe:
     run:
         2147483647 + 1
 list code
-  (+ 2147483647<int 2147483647> 1<int 1>)<int !>
+  (+ 2147483647<int 2147483647> 1<int 1>)<int 2147483648>
 == greatest_int_minus_one_more 596 94
 Rec:
     m :int 1
@@ -1331,7 +1331,7 @@ probe:
         -2147483647 - 1
 list code
   (- (pre - 2147483647<int 2147483647>)<int -2147483647> 1<int 1>)<int -2147483648>
-== overflow_below_int 596 84
+== overflow_below_int_is_exact 596 94
 Rec:
     m :int 1
     wide :long 2L
@@ -1373,8 +1373,8 @@ probe:
     run:
         -2147483647 - 2
 list code
-  (- (pre - 2147483647<int 2147483647>)<int -2147483647> 2<int 2>)<int !>
-== overflow_multiply 596 61
+  (- (pre - 2147483647<int 2147483647>)<int -2147483647> 2<int 2>)<int -2147483649>
+== overflow_multiply_is_exact 596 71
 Rec:
     m :int 1
     wide :long 2L
@@ -1416,7 +1416,7 @@ probe:
     run:
         100000 * 100000
 list code
-  (* 100000<int 100000> 100000<int 100000>)<int !>
+  (* 100000<int 100000> 100000<int 100000>)<int 10000000000>
 == multiply_wider 600 90
 Rec:
     m :int 1
@@ -1460,7 +1460,7 @@ probe:
         100000LL * 100000LL
 list code
   (* 100000LL<longlong 100000> 100000LL<longlong 100000>)<longlong 10000000000>
-== unsigned_below_zero 587 44
+== unsigned_below_zero_keeps_the_low_bits 587 53
 Rec:
     m :int 1
     wide :long 2L
@@ -1502,8 +1502,8 @@ probe:
     run:
         0U - 1
 list code
-  (- 0U<uint 0> 1<int 1>)<uint !>
-== unsigned_overflow 597 64
+  (- 0U<uint 0> 1<int 1>)<uint 4294967295>
+== unsigned_overflow_keeps_the_low_bits 597 64
 Rec:
     m :int 1
     wide :long 2L
@@ -1545,8 +1545,8 @@ probe:
     run:
         4294967295U + 1U
 list code
-  (+ 4294967295U<uint 4294967295> 1U<uint 1>)<uint !>
-== unsigned_longlong_overflow 608 94
+  (+ 4294967295U<uint 4294967295> 1U<uint 1>)<uint 0>
+== unsigned_longlong_overflow_keeps_the_low_bits 608 94
 Rec:
     m :int 1
     wide :long 2L
@@ -1588,7 +1588,7 @@ probe:
     run:
         18446744073709551615ULL + 1
 list code
-  (+ 18446744073709551615ULL<ulonglong 18446744073709551615> 1<int 1>)<ulonglong !>
+  (+ 18446744073709551615ULL<ulonglong 18446744073709551615> 1<int 1>)<ulonglong 0>
 == divide_by_zero 586 41
 Rec:
     m :int 1
@@ -1675,7 +1675,7 @@ probe:
         1 % 0
 list code
   (% 1<int 1> 0<int 0>)<int !>
-== least_int_by_minus_one 603 179
+== least_int_by_minus_one_is_exact 603 188
 Rec:
     m :int 1
     wide :long 2L
@@ -1717,7 +1717,7 @@ probe:
     run:
         (-2147483647 - 1) / -1
 list code
-  (/ (- 2147483647 - 1)<int -2147483648> (pre - 1<int 1>)<int -1>)<int !>
+  (/ (- 2147483647 - 1)<int -2147483648> (pre - 1<int 1>)<int -1>)<int 2147483648>
 list group
   (- (pre - 2147483647<int 2147483647>)<int -2147483647> 1<int 1>)<int -2147483648>
 == bit_and 588 45
@@ -1978,7 +1978,7 @@ probe:
         ~0U
 list code
   (pre ~ 0U<uint 0>)<uint 4294967295>
-== bit_and_negative 589 63
+== bit_and_negative_is_none 589 59
 Rec:
     m :int 1
     wide :long 2L
@@ -2020,7 +2020,7 @@ probe:
     run:
         -1 & 255
 list code
-  (& (pre - 1<int 1>)<int -1> 255<int 255>)<int 255>
+  (& (pre - 1<int 1>)<int -1> 255<int 255>)<int>
 == bit_and_unsigned_wide 595 61
 Rec:
     m :int 1
@@ -2107,7 +2107,7 @@ probe:
         1 | 2U
 list code
   (| 1<int 1> 2U<uint 2>)<uint 3>
-== bit_or_changed_operand_is_none 588 58
+== bit_or_changed_operand_keeps_the_low_bits 588 69
 Rec:
     m :int 1
     wide :long 2L
@@ -2149,7 +2149,7 @@ probe:
     run:
         -1 | 0U
 list code
-  (| (pre - 1<int 1>)<int -1> 0U<uint 0>)<uint>
+  (| (pre - 1<int 1>)<int -1> 0U<uint 0>)<uint 4294967295>
 == shift_left 587 43
 Rec:
     m :int 1
@@ -2193,7 +2193,7 @@ probe:
         1 << 4
 list code
   (<< 1<int 1> 4<int 4>)<int 16>
-== shift_left_into_the_sign 588 44
+== shift_left_into_the_sign_is_exact 588 53
 Rec:
     m :int 1
     wide :long 2L
@@ -2235,8 +2235,8 @@ probe:
     run:
         1 << 31
 list code
-  (<< 1<int 1> 31<int 31>)<int !>
-== shift_left_by_the_width 588 44
+  (<< 1<int 1> 31<int 31>)<int 2147483648>
+== shift_left_by_the_width_is_exact 588 53
 Rec:
     m :int 1
     wide :long 2L
@@ -2278,7 +2278,7 @@ probe:
     run:
         1 << 32
 list code
-  (<< 1<int 1> 32<int 32>)<int !>
+  (<< 1<int 1> 32<int 32>)<int 4294967296>
 == shift_left_unsigned 589 56
 Rec:
     m :int 1
@@ -2623,7 +2623,7 @@ probe:
         1 << -1
 list code
   (<< 1<int 1> (pre - 1<int 1>)<int -1>)<int !>
-== shift_right_by_the_width 588 44
+== shift_right_by_the_width_is_exact 588 44
 Rec:
     m :int 1
     wide :long 2L
@@ -2665,7 +2665,7 @@ probe:
     run:
         1 >> 32
 list code
-  (>> 1<int 1> 32<int 32>)<int !>
+  (>> 1<int 1> 32<int 32>)<int 0>
 == shift_promotes_the_left 589 48
 Rec:
     m :int 1
@@ -3010,7 +3010,7 @@ probe:
         1 < 2U
 list code
   (< 1<int 1> 2U<uint 2>)<int 1>
-== compare_negative_with_unsigned_is_none 588 57
+== compare_negative_with_unsigned_is_made_in_the_unsigned 588 59
 Rec:
     m :int 1
     wide :long 2L
@@ -3052,7 +3052,7 @@ probe:
     run:
         -1 < 0U
 list code
-  (< (pre - 1<int 1>)<int -1> 0U<uint 0>)<int>
+  (< (pre - 1<int 1>)<int -1> 0U<uint 0>)<int 0>
 == compare_wider 588 48
 Rec:
     m :int 1
@@ -3704,7 +3704,7 @@ probe:
         +5
 list code
   (pre + 5<int 5>)<int 5>
-== minus_unsigned_is_not_defined 584 39
+== minus_unsigned_keeps_the_low_bits 584 48
 Rec:
     m :int 1
     wide :long 2L
@@ -3746,7 +3746,7 @@ probe:
     run:
         -1U
 list code
-  (pre - 1U<uint 1>)<uint !>
+  (pre - 1U<uint 1>)<uint 4294967295>
 == minus_unsigned_zero 584 39
 Rec:
     m :int 1
@@ -4005,7 +4005,7 @@ probe:
         1 ? 2 : 3U
 list code
   (? 1<int 1> 2<int 2> 3U<uint 3>)<uint 2>
-== conditional_changed_arm_is_none 592 67
+== conditional_changed_arm_keeps_the_low_bits 592 78
 Rec:
     m :int 1
     wide :long 2L
@@ -4047,7 +4047,7 @@ probe:
     run:
         1 ? -1 : 1U
 list code
-  (? 1<int 1> (pre - 1<int 1>)<int -1> 1U<uint 1>)<uint>
+  (? 1<int 1> (pre - 1<int 1>)<int -1> 1U<uint 1>)<uint 4294967295>
 == conditional_unread_arm 596 98
 Rec:
     m :int 1
@@ -4949,7 +4949,7 @@ list frame cast
   200<int 200>
 list group
   uchar<TYPE uchar>
-== cast_out_of_range_is_none 598 109
+== cast_out_of_range_keeps_the_low_bits 598 112
 Rec:
     m :int 1
     wide :long 2L
@@ -4991,13 +4991,13 @@ probe:
     run:
         cast: (uchar) 300
 list code
-  cast:<uchar>
+  cast:<uchar 44>
 list frame cast
   (uchar)<TYPE uchar>
   300<int 300>
 list group
   uchar<TYPE uchar>
-== cast_negative_into_unsigned_is_none 596 116
+== cast_negative_into_unsigned_keeps_the_low_bits 596 127
 Rec:
     m :int 1
     wide :long 2L
@@ -5039,7 +5039,7 @@ probe:
     run:
         cast: (uint) -1
 list code
-  cast:<uint>
+  cast:<uint 4294967295>
 list frame cast
   (uint)<TYPE uint>
   (pre - 1<int 1>)<int -1>
@@ -6204,7 +6204,7 @@ probe:
         K * 2
 list code
   (* K<int 6> 2<int 2>)<int 12>
-== const_word_unsigned 610 44
+== const_word_unsigned_keeps_the_low_bits 610 53
 Rec:
     m :int 1
     wide :long 2L
@@ -6247,7 +6247,7 @@ probe:
     run:
         KU - 8
 list code
-  (- KU<uint 7> 8<int 8>)<uint !>
+  (- KU<uint 7> 8<int 8>)<uint 4294967295>
 == const_word_with_an_expression_is_none 626 19
 Rec:
     m :int 1
@@ -6869,7 +6869,7 @@ probe:
     run:
         sk4
 refused E18 1 21
-== s8_overflow_is_refused 613 17
+== s8_overflow_is_an_extent 613 33
 Rec:
     m :int 1
     wide :long 2L
@@ -6911,7 +6911,8 @@ probe:
     return: int
     run:
         sk8
-refused E18 1 21
+list code
+  sk8<[2147483648]int>
 == s8_second_axis_is_refused 607 17
 Rec:
     m :int 1

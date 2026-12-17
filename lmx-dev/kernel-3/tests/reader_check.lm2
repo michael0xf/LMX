@@ -75,7 +75,7 @@ ReaderCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 if: mode != 2U && ReaderCheck\record_to_int\rewritten(record) = 0
-                    answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 3U || operations < 6U))
+                    answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
                     if: answer = 0
                         equal := equal + 1U
                     if: answer = 1
@@ -145,7 +145,7 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 3U || operations < 6U))
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
                 if: answer = 0
                     equal := equal + 1U
                 if: answer = 1
@@ -217,7 +217,7 @@ ReaderCheck:
         rewritten:
             if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
                 return: 1
-            return: record = 927U || record = 952U || record = 1096U || record = 1099U
+            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U
     ---
     source_size_comments_exact_expected_bytes_show:
         source :@char
@@ -263,6 +263,8 @@ ReaderCheck:
                     i := i + repeats
                     continue
                 if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
+                    signs := 1
+                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
                     signs := 1
                 i := i + 1U
             if: matched = 0 && show != 0

@@ -141,6 +141,8 @@ ReaderCheck:
                     source_bytes := place\number(@next)
                     tree_bytes := place\number(@next)
                     comments := place\number(@next)
+                if: exactness = 2
+                    Platform\text_code\line("own case at byte" (cast: (int) at))
                 source :@char (cast: (@char) Memory\count_size\allocate(source_bytes + 1U, 1U))
                 if: source = 0
                     return: 4

@@ -7,7 +7,8 @@ include: "<stddef.h>"
 # empty operand and the number of operands that its sign allows. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet).
 # After the lines of a file, the file is read whole, as the reader will read it: counted as read (and its tree checked), or refused, with the file, its code, its words and its place.
 # Stage 1b: on every graph that is read and sound the pass of Builder is run after the reader, and the graph is printed before it and after it: the pass must change nothing, since the
-# reader does what it does as the lists close. The graphs on which it changes something, or on which it fails, are counted, the first four of the lines with their place.
+# reader does what it does as the lists close, except that it leaves a number as written where the number is an operand (its TYPE is for the operation or the place to give), which the
+# pass types: that is counted apart, and nothing else may change. The graphs on which it changes something else, or on which it fails, are counted, the first four of the lines with their place.
 KernelLinesCheck:
     return: int
     run:
@@ -17,11 +18,11 @@ KernelLinesCheck:
             return: 1
         table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
         texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
-        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
+        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(20U sizeof(size_t)))
         if: table = 0 || texts = 0 || stats = 0
             return: 2
         Memory\destination_value_count\fill(table 0 96U * sizeof(size_t))
-        Memory\destination_value_count\fill(stats 0 16U * sizeof(size_t))
+        Memory\destination_value_count\fill(stats 0 20U * sizeof(size_t))
         size_t: at := 0U, files := 0U
         while: modules[at] != 0
             end :size_t at
@@ -61,6 +62,8 @@ KernelLinesCheck:
         Platform\text_code\line("lines on which that pass fails" (cast: (int) stats[13]))
         Platform\text_code\line("files on which a pass of Builder after the reader still changes the graph" (cast: (int) stats[14]))
         Platform\text_code\line("files on which that pass fails" (cast: (int) stats[15]))
+        Platform\text_code\line("lines on which the pass of Builder types a number that the reader left as written, and changes nothing else" (cast: (int) stats[16]))
+        Platform\text_code\line("files on which the pass of Builder types a number that the reader left as written, and changes nothing else" (cast: (int) stats[17]))
         size_t: key := 0U
         while: key < stats[2]
             Platform\text_code\line(texts[key] (cast: (int) table[key]))
@@ -72,25 +75,35 @@ KernelLinesCheck:
         arena :@KernelArena
         root :@KernelLmx
         return: int
-        # Stage 1b: whether the pass of Builder over the graph that the reader left changes it: 0 where it changes nothing (the reader did what the pass does as its lists closed), 1
-        # where the printed graph is not the same after the pass, 2 where the pass or the printing fails. The graph is the pass's afterwards.
+        # Stage 1b: whether the pass of Builder over the graph that the reader left changes it: 0 where it changes nothing, 1 where the printed graph is not the same after the pass, 2 where the
+        # pass or the printing fails, 3 where the only change is that the pass types a number that the reader left as written (a number is an operand: the reader keeps its digits, and its TYPE
+        # is for the operation or the place to give). The graph is printed twice, as it is and with the marks of the numbers that stay as written, before the pass and after it; the first two
+        # must be the same (the old measure, which must stay 0), and where only the marked ones differ, a number was typed. The graph is the pass's afterwards.
         pass:
             before :@char GraphDump\arena_structure\print(arena root)
-            if: before = 0
+            marked :@char GraphDump\arena_structure\print_marked(arena root)
+            if: before = 0 || marked = 0
+                Memory\address\free(before)
+                Memory\address\free(marked)
                 return: 2
             if: Builder\arena_root\graph(arena root) != 0
                 Memory\address\free(before)
+                Memory\address\free(marked)
                 return: 2
             after :@char GraphDump\arena_structure\print(arena root)
+            marked_after :@char GraphDump\arena_structure\print_marked(arena root)
             result :int 1
-            if: after = 0
+            if: after = 0 || marked_after = 0
                 result := 2
             else:
-                size :size_t Memory\text\measure(before)
-                if: size = Memory\text\measure(after) && Memory\left_right_count\compare(before after size) = 0
+                if: Memory\text\measure(before) = Memory\text\measure(after) && Memory\left_right_count\compare(before after Memory\text\measure(before)) = 0
                     result := 0
+                    if: Memory\text\measure(marked) != Memory\text\measure(marked_after) || Memory\left_right_count\compare(marked marked_after Memory\text\measure(marked)) != 0
+                        result := 3
             Memory\address\free(before)
+            Memory\address\free(marked)
             Memory\address\free(after)
+            Memory\address\free(marked_after)
             return: result
     ---
     source_size_path_stats_to_int:
@@ -125,6 +138,9 @@ KernelLinesCheck:
                         Platform\text\line(path)
                 else:
                     changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed = 3
+                        stats[17] := stats[17] + 1U
+                        changed := 0
                     if: changed != 0
                         stats[13U + changed] := stats[13U + changed] + 1U
                         if: stats[13U + changed] <= 4U
@@ -207,6 +223,9 @@ KernelLinesCheck:
                 if: kind = 0
                     stats[4] := stats[4] + 1U
                     changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed = 3
+                        stats[16] := stats[16] + 1U
+                        changed := 0
                     if: changed != 0
                         stats[11U + changed] := stats[11U + changed] + 1U
                         if: stats[11U + changed] <= 4U

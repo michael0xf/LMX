@@ -4,7 +4,8 @@ include: "<stdio.h>"
 # The clean graph printed as the former P0 dumped its tree (structure fields=N, frame head="H" body=structure fields=N,
 # atom "T"), to compare the two: a declaration record is written out as its Frame, a composite name as its flat atoms,
 # a Mix mark as MIX structure, a % block as the Frame its name writes; a comment is left out (design stage-2-parser,
-# STEP2-PLAN 5), or shown as comment "T" where print_comments asks. The answer is a new string, freed by the caller.
+# STEP2-PLAN 5), or shown as comment "T" where print_comments asks, and a number that stays as written with a mark after it where print_marked asks. The answer is a new string,
+# freed by the caller.
 GraphDump:
     arena_structure:
         arena :@KernelArena
@@ -13,11 +14,19 @@ GraphDump:
         out :@char 0
         size_t: used := 0U, room := 0U
         comments :int 0
+        marks :int 0
         print:
             comments := 0
+            marks := 0
             return: whole()
         print_comments:
             comments := 1
+            marks := 0
+            return: whole()
+        # a number that stays as written, which the reader leaves in an operand, is told by a mark after it: `1U~`; the text of a number is the same typed or not
+        print_marked:
+            comments := 0
+            marks := 1
             return: whole()
         whole:
             used := 0U
@@ -545,7 +554,19 @@ GraphDump:
         # spelling the builder left
         literal:
             literal :@byte
+            # a number that stays as written is printed as the number its digits give, which is what its typed record prints (so that the text of a graph is the same whether the number is typed
+            # or not), with a mark after it where the marks are asked for
             add:
+                if: Records\value\type_of(literal) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                    written()
+                    return
+                typed :@byte Literal\arena_literal\typed(arena literal)
+                if: typed != 0 && typed != literal
+                    literal := typed
+                written()
+                if: marks != 0
+                    word\add("~")
+            written:
                 type :@KernelLmx Records\value\type_of(literal)
                 if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
                     held :@@ (cast: (@@) literal)
@@ -607,7 +628,7 @@ GraphDump:
                 type :@KernelLmx Records\value\type_of(literal)
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                    add()
+                    written()
                     return
                 typed_value\add(type literal)
         ---

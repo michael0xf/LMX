@@ -39,6 +39,13 @@ ReaderCheck:
         if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own") != 0
             result := 7
         Memory\address\free(reference)
+        count := 0U
+        reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-numbers-reference.txt" @count)
+        if: reference = 0
+            return: 9
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own numbers") != 0
+            result := 7
+        Memory\address\free(reference)
         return: result
     arena_root_reference_count:
         arena :@KernelArena
@@ -264,13 +271,16 @@ ReaderCheck:
                 Arena\arena\release(own)
                 return: 1
             printed :@char 0
-            # where the environment says LMX_READER_BUILDER (any value), the graph is printed as the reader left it, with no pass of Builder after it (stage 1b: the reader writes the records)
-            if: Platform\name\environment("LMX_READER_BUILDER") != 0 && document\code = 0
+            # where the environment says LMX_READER_BUILDER (any value), the graph is printed as the reader left it, with no pass of Builder after it (stage 1b: the reader writes the records);
+            # a case that asks for the marks (comments 2) is always printed so, the marks telling a number that stays as written
+            if: comments = 2 && document\code = 0
+                printed := GraphDump\arena_structure\print_marked(own document\root)
+            if: printed = 0 && Platform\name\environment("LMX_READER_BUILDER") != 0 && document\code = 0
                 if: comments != 0
                     printed := GraphDump\arena_structure\print_comments(own document\root)
                 else:
                     printed := GraphDump\arena_structure\print(own document\root)
-            else:
+            if: printed = 0 && (Platform\name\environment("LMX_READER_BUILDER") = 0 || document\code != 0)
                 printed := ParserStreamCheck\arena_document_comments\rendered(own document comments)
             matched :int 0
             if: printed != 0 && exact != 0

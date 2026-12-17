@@ -111,3 +111,5 @@ The following tests are required of the wake-up slice; the slice is not complete
 Two more required parts of the same R0-on-a-lane test (Opus, 17 December, from fable_pc's FABLE-HANDOFF-RULES-2-1217; details in RULES-3-5-CHAIN.md):
 - The close waits for R0's lane before stage `levels`: it answers 1 with the watchdog armed while `Thread\item_to_int\lane_ended(thread) = 0`.
 - R0's lane ending on its limit while R0 still runs calls the take-over of repair 4 (entry `lane`, lane ended, not ready: join, then `stepped`) from stage `retired`, before `give_back`.
+
+Repair 7 (17 December): two test sites added with the same retry as the executor test, both a pause between retries of the first close (`Platform\ms\milliseconds(1U)`): lmx-dev/kernel-3/tests/parser_service.lm2 (the close after the run of the parser service) and lmx-dev/kernel-3/tests/translation_service_start.lm2 (the close after the run of the translation service start, the loop outside its `int:` group). Both are replaced by the Message wake-up in the wake-up slice.

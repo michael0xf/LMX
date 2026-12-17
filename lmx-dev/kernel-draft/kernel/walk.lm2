@@ -951,6 +951,8 @@ Walk:
                 return: index()
             if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length") != 0
                 return: sized()
+            if: label != 0 && Binding\arena_name_to_int\door(arena label) != 0
+                return: foreign()
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                 return: converted()
             if: state\group = 0
@@ -1006,6 +1008,26 @@ Walk:
                     return: Walk\state_form_to_int\note(state "square")
                 out\type := (cast: (@KernelLmx) (fields\target)@)
                 state\rule := "an element of an Array of one axis is of the TYPE the Array holds"
+            return: 0
+        # a call of a C function through a door, `c.calloc(count size)`: «`c.name` selects a foreign C symbol; its adapter defines arguments, result, and ownership» (L2 specification), so the TYPE of the
+        # result is the adapter's and not the walk's: none, and the actuals are walked
+        foreign:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) holder\storage)
+            if: state\top + length(holder) > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            outcome :int 0
+            i :size_t 0U
+            while: outcome = 0 && i < length(holder)
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
+                i := i + 1U
+            state\top := state\top - i
+            if: outcome != 0
+                return: outcome
+            out\sort := Expression\sorts\value
+            out\type := 0
+            state\rule := "the TYPE of a call of a C function is the adapter's (L2 specification, c.name)"
             return: 0
         # sizeof and length: the size of a TYPE or of a value, and the length of an Array, are of the TYPE size_t (C99 6.5.3.4: «the value of the result is of the type size_t»); what they hold is not walked here
         sized:
@@ -1519,7 +1541,12 @@ Walk:
             i :size_t 0U
             while: outcome = 0 && i < length(invoked)
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
-                outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
+                target :@@ actuals + i
+                # a named actual gives its value to the input the label names: the value is walked, the label is no expression
+                if: Walk\state_slot_group_to_int\labelled(state target group) != 0
+                    pair :@KernelLmx (cast: (@KernelLmx) target@)
+                    target := (cast: (@@) pair\storage) + 1U
+                outcome := Walk\state_slot_out_to_int\type(state target shown)
                 i := i + 1U
             state\top := state\top - i
             if: outcome != 0
@@ -1528,6 +1555,32 @@ Walk:
             state\pathtype := result
             state\steptype := result
             return: outcome
+    ---
+    state_slot_group_to_int:
+        state :@WalkState
+        slot :@@
+        group :@KernelLmx
+        return: int
+        # whether the actual at slot is a named one, `name := value`, whose name is an input that the group declares: «`f(a := 10)` supplies the input `a`» (LMX_semantics, same-level repetition); the label
+        # names the place and is no value; 1 where it is, 0 where it is not (an assignment to a variable of the caller is an ordinary actual)
+        labelled:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: sign = 0 || Walk\lmx_text_to_int\among(sign ":=") = 0
+                return: 0
+            pair :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+                return: 0
+            state\wanted := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+            state\hits := 0
+            state\unknown := 0
+            state\level := 2
+            state\block := 0
+            state\found := 0
+            Walk\state_container_limit_to_int\scan(state group (cast: (size_t) -1))
+            return: (cast: (int) (state\hits = 1))
     ---
     state_operands_which_assign_to_ref_lmx:
         state :@WalkState

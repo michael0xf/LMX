@@ -884,7 +884,7 @@ probe:
             int: n := 5, n + 1
 list code
   (+ n<int> 1<int>)<int>
-== name_pointer_to_a_user_structure_declares_it_unknown 679 21
+== name_pointer_to_a_user_structure_has_that_pointer_type 679 37
 Rec:
     m :int 1
     wide :long 2L
@@ -931,7 +931,7 @@ probe:
             @Rec: n
             n + 1
 list code
-  nyw name
+  (+ n<@Rec> 1<int>)<@Rec>
 == name_modifier_holds_a_declaration 687 35
 Rec:
     m :int 1
@@ -1211,7 +1211,7 @@ probe:
         @Rec: n := q, n + 1
 list code
   nyw refused B5
-== name_block_of_an_unknown_structure_in_a_nested_list_shadows_and_is_not_known 673 21
+== name_block_of_a_user_structure_pointer_in_a_nested_list_shadows_and_is_known 673 37
 Rec:
     m :int 1
     wide :long 2L
@@ -1257,7 +1257,7 @@ probe:
         if: 1
             @Rec: n := q, n + 1
 list code
-  nyw name
+  (+ n<@Rec> 1<int>)<@Rec>
 == name_block_in_a_nested_list_and_a_declaration_of_that_list_are_ambiguous 693 27
 Rec:
     m :int 1

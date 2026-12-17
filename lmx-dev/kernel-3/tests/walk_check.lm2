@@ -319,7 +319,7 @@ WalkCheck:
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             if: shown_type != 0
                 cell\type := shown_type
-            if: Printer\arena_place\field(arena slot) = Printer\field\frame && outcome = 0
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame && outcome = 0 && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) != 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 use :int Operations\list_node_to_int\usage(state\ops holder)
@@ -361,13 +361,12 @@ WalkCheck:
                         first_shown := lc\type
                     if: rc\open != 0 || rc\type != before_right
                         second_shown := rc\type
-                # a path: the first operand is walked, and each step after it is shown with the TYPE of the member it names in what the path has reached
-                walking :@KernelLmx 0
+                # a path: the first operand is walked (a variable, or a Structure that a bare name selects), and each step after it is shown with the TYPE it has (a name: the member it selects; a call: the result description)
+                stepping :int 0
                 if: use = 5
                     bc :@WalkType Walk\state_to_ref_type\cell(state)
                     pushed := pushed + 1U
-                    Walk\state_slot_out_to_int\type(state inner bc)
-                    walking := bc\type
+                    stepping := Walk\state_slot_out_to_int\start(state inner bc)
                 at :size_t 0U
                 while: at < length(holder)
                     written[used] := ' '
@@ -384,12 +383,16 @@ WalkCheck:
                     if: use = 2 && cell\open != 0
                         forcing := cell\type
                     if: use = 5 && at >= 1U
-                        walking := Walk\state_type_slot_to_ref_lmx\step(state walking inner + at)
+                        if: stepping = 0
+                            stepping := Walk\state_step_to_int\advance(state inner + at)
                         used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
+                        if: Printer\arena_place\field(arena inner + at) = Printer\field\frame
+                            written[used] := ':'
+                            used := used + 1U
                         written[used] := '<'
                         used := used + 1U
-                        if: walking != 0
-                            used := ExpressionCheck\arena_type_written_used\spelled(arena walking written used)
+                        if: state\steptype != 0 && stepping = 0
+                            used := ExpressionCheck\arena_type_written_used\spelled(arena state\steptype written used)
                         else:
                             written[used] := '?'
                             used := used + 1U
@@ -398,12 +401,18 @@ WalkCheck:
                     else:
                         used := WalkCheck\state_slot_written_used_given_to_size_t\tree(state inner + at written used forcing)
                     at := at + 1U
+                if: use = 5
+                    state\structures := 0
                 state\top := state\top - pushed
                 written[used] := ')'
                 used := used + 1U
             else:
                 if: Names\arena_slot\lookup(arena slot) != 0
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                    written[used] := ':'
+                    used := used + 1U
             written[used] := '<'
             used := used + 1U
             if: cell\type != 0

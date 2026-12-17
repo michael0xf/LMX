@@ -744,7 +744,7 @@
       "target": "lmx-dev/kernel-draft/tests/onepass_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/onepass_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "82938c92616d8971be68378a38beac71e6d6832d439a15c53e1c7d0a512d89fc"
+      "sha256": "57f35a0c7a4deb7e29e21bf2ada680b47fee27b6b964794aac16dbea95c2cd3c"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/reader-own-reference.txt",
@@ -756,7 +756,7 @@
       "target": "lmx-dev/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "02807fb72be79bea4cf876a88c917f2ada6c1f18a9bef9f0c69a7408e924f5bc"
+      "sha256": "5b2b37cabcf704b6db78d83bb11ab6062224fe57372867185af8ec384cf55020"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/watchdog_join.c",
@@ -2063,7 +2063,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/onepass_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/onepass_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "82938c92616d8971be68378a38beac71e6d6832d439a15c53e1c7d0a512d89fc"
+      "sha256": "57f35a0c7a4deb7e29e21bf2ada680b47fee27b6b964794aac16dbea95c2cd3c"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-own-reference.txt",
@@ -2075,7 +2075,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "02807fb72be79bea4cf876a88c917f2ada6c1f18a9bef9f0c69a7408e924f5bc"
+      "sha256": "5b2b37cabcf704b6db78d83bb11ab6062224fe57372867185af8ec384cf55020"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/watchdog_join.c",

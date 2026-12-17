@@ -74,7 +74,7 @@ ReaderCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 if: mode != 2U
-                    answer :int ReaderCheck\source_size_comments_expected_bytes_show\read(source size 0 expected expected_bytes (wrong < 3U))
+                    answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 3U))
                     if: answer = 0
                         equal := equal + 1U
                     if: answer = 1
@@ -136,7 +136,7 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_expected_bytes_show\read(source size (cast: (int) comments) reference + next + source_bytes tree_bytes (wrong < 3U))
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) 1 reference + next + source_bytes tree_bytes (wrong < 3U))
                 if: answer = 0
                     equal := equal + 1U
                 if: answer = 1
@@ -197,15 +197,17 @@ ReaderCheck:
                     i := i + 1U
                 return: made
     ---
-    source_size_comments_expected_bytes_show:
+    source_size_comments_exact_expected_bytes_show:
         source :@char
         size :size_t
         comments :int
+        exact :int
         expected :@char
         bytes :size_t
         show :int
         return: int
-        # one source read whole by the new reader, in an arena of its own so that none searches the names the others left: 0 where it reads as the reference says, 1 where
+        # one source read whole by the new reader, in an arena of its own so that none searches the names the others left (`exact`: the printed text is the expected text to the byte,
+        # as the stream file has it, where the parser-set file has a refusal by its code and place): 0 where it reads as the reference says, 1 where
         # it answers that the form is not written yet, 2 otherwise (what it read is printed where `show` asks)
         read:
             own :@KernelArena Arena\chunk_size\create(4096U)
@@ -221,7 +223,9 @@ ReaderCheck:
                 return: 1
             printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
             matched :int 0
-            if: printed != 0
+            if: printed != 0 && exact != 0
+                matched := Memory\text\measure(printed) = bytes && Memory\left_right_count\compare(printed expected bytes) = 0
+            if: printed != 0 && exact = 0
                 matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
             if: matched = 0 && show != 0
                 Platform\text\line("expected:")

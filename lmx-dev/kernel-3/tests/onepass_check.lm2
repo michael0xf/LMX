@@ -145,6 +145,9 @@ OnePassCheck:
                     return: 0
                 if: Printer\arena_place\field(arena slot) = Printer\field\square
                     return: 0
+                # a Frame headed by a sign is the call form `@(x)`: Expression lists its body apart (`list frame @`) and writes `@:`, where Operations writes the one node
+                if: class != Operand\class\operation && Expression\walk_slot_to_ref_sign\of(grouping slot) != 0
+                    return: 0
                 if: class = Operand\class\operation
                     sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(grouping slot)
                     if: sign != 0 && sign\kind = Expression\kinds\word

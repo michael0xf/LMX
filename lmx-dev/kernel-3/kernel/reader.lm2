@@ -523,12 +523,19 @@ Reader:
             if: list = 0
                 return: 1
             list\closer := sign
+            # a Mix mark that begins its line: the rest of the line goes with it (the old reader makes one anonymous Structure of them), which is not written yet
+            size_t: k := at
+            while: k > 0U && Text\value\is_horizontal_space(text[k - 1U]) != 0
+                k := k - 1U
+            if: sign = '}' && (k = 0U || Text\value\is_line_break(text[k - 1U]) != 0)
+                list\tail := 1
             state\at := at + 1U
             return: 0
         # A ) or a ] or a }: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
         # at its place (the old reader's code, in a head position, in a list and at the end of an item alike). A ] that ends a Square while a ( stands open inside it is the
         # old reader's code 5 (an unclosed parenthesized form, at a place it finds by the extent of the Square): that is not written yet
         shut:
+            text :@char state\text
             list :@ReadList state\open
             while: list\kind = Reader\kind\body && list\line = state\line
                 if: Reader\state_list_to_int\close(state list) != 0
@@ -548,8 +555,15 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing bracket")
             if: state\column_count > list\level
                 state\column_count := list\level
+            lead :int (list\closer = '}' && list\tail != 0)
             if: Reader\state_list_to_int\close(state list) != 0
                 return: 1
+            if: lead != 0
+                size_t: j := at + 1U
+                while: j < stop && Text\value\is_horizontal_space(text[j]) != 0
+                    j := j + 1U
+                if: j < stop && Scan\text_end_index_start_to_int\comment_at(text stop j) = 0
+                    return: Reader\state_code_at_message\refuse(state 99 j "form not written yet")
             state\at := at + 1U
             return: 0
         # A comma parts the fields. Where nothing stands since the last separator it keeps a skipped position in a bracket and in the body of a short form (a list that

@@ -966,6 +966,8 @@ layout:
         block :int, first_block :int
         # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
         named :int
+        # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
+        structures :int
         # whether the TYPE head of the name wanted names two Structures of one level (a name that is ambiguous without an occurrence, B5)
         ambiguous :int
         # 1 where an integer as written other than 0 took the TYPE of a pointer as an address in the expression walked: its text is not written yet (it is written with a cast to the TYPE)

@@ -568,7 +568,10 @@ Walk:
             status :int 0
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
             if: type = 0 && status = 0
-                type := Walk\state_head_to_ref_lmx\structure(state head)
+                if: levels != 0U
+                    type := Walk\state_head_to_ref_lmx\structure(state head)
+                else:
+                    type := Walk\state_head_to_ref_lmx\pointed(state head)
             known :int 1
             if: type = 0 || status != 0
                 if: levels = 0U
@@ -627,7 +630,7 @@ Walk:
             status :int 0
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
             if: type = 0 && status = 0
-                type := Walk\state_head_to_ref_lmx\structure(state head)
+                type := Walk\state_head_to_ref_lmx\pointed(state head)
             if: type = 0 || status != 0
                 return: 2
             state\found := type
@@ -685,6 +688,29 @@ Walk:
                     return: 0
                 return: Walk\state_slot_to_int\open_operand(state (cast: (@@) holder\storage))
             return: 0
+        # whether the node at slot can be the base of a path that carries Structures: a word, the address of one or its dereference (`@q`, `p@`), or a group of one of those
+        base:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\atom
+                return: 1
+            if: field = Printer\field\group
+                held :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(held) != 1U
+                    return: 0
+                return: Walk\state_slot_to_int\base(state (cast: (@@) held\storage))
+            if: field != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            row :@ExpressionSign 0
+            if: name != 0
+                row := Operations\list_name_to_ref_sign\row(state\ops name)
+            if: row = 0 || row\kind != Expression\kinds\address
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(inner) != 1U
+                return: 0
+            return: Walk\state_slot_to_int\base(state (cast: (@@) inner\storage))
         # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe, or with a minus and a digit where it is a finished negative
         # number (the fold of the reader: a number that an operation of known integers made, named by its canonical spelling, `-5`)
         spelled:
@@ -909,6 +935,9 @@ Walk:
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
             base :@WalkType Walk\state_to_ref_type\cell(state)
+            # a pointer to a Structure of the source is a TYPE that this walk carries only as the base of a path: a word, or the address or the dereference of a word (the Types and Admission that the
+            # operations use read a Structure as the fields of a TYPE); the first operand of any other form has no such TYPE, and the word it holds is a name that is not found yet
+            state\structures := Walk\state_slot_to_int\base(state operands)
             outcome :int Walk\state_slot_out_to_int\type(state operands base)
             current :@KernelLmx base\type
             at :size_t 1U
@@ -918,6 +947,11 @@ Walk:
                 else:
                     current := Walk\state_type_slot_to_ref_lmx\step(state current operands + at)
                 at := at + 1U
+            # the members are read by their declarations, which may name a Structure too, so that the Structures stay known until the last step
+            state\structures := 0
+            # the TYPE of the path is that of its last member; where that is a pointer to a Structure, or one, the value goes on into an operation that this walk does not write yet
+            if: outcome = 0 && current != 0 && (Walk\arena_type_to_int\structure(arena current) != 0 || Walk\arena_type_to_int\structure(arena Walk\arena_type_to_ref_lmx\target(arena current)) != 0)
+                outcome := Walk\state_form_to_int\note(state "structure")
             if: outcome = 0
                 out\sort := Expression\sorts\value
                 out\type := current
@@ -1079,9 +1113,10 @@ Walk:
         step:
             arena :@KernelArena state\arena
             container :@KernelLmx current
-            while: Walk\arena_type_to_int\pointer(arena container) != 0
-                container := Walk\arena_type_to_ref_lmx\target(arena container)
-            if: Walk\arena_type_to_int\structure(arena container) = 0
+            while: container != 0 && Walk\arena_type_to_int\structure(arena container) = 0 && Walk\arena_type_to_int\pointer(arena container) != 0
+                pointer_fields :@KernelTypeFields (cast: (@KernelTypeFields) container\storage)
+                container := (cast: (@KernelLmx) (pointer_fields\target)@)
+            if: container = 0 || Walk\arena_type_to_int\structure(arena container) = 0
                 return: 0
             state\wanted := Names\arena_slot\lookup(arena slot)
             state\hits := 0
@@ -1204,7 +1239,7 @@ Walk:
         # (state_name_to_ref_lmx), a pointer to it for each @ the word starts with; 0 where the word names none
         structure:
             arena :@KernelArena state\arena
-            if: head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
+            if: state\structures = 0 || head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             ats :size_t Builder\word\ats(head)
             if: ats >= length(head)
@@ -1220,6 +1255,14 @@ Walk:
             if: found = 0 || ats = 0U
                 return: found
             return: Builder\arena_type_count\pointers(arena found ats 0)
+        # the same where the head word starts with @: only a pointer to a Structure is a TYPE that the walk carries (a value of a Structure, `x :Rec`, is F2c); a bare head word is a block that calls, which
+        # declares nothing («in CODE `Struct1: Struct2` calls `Struct1`», semantics, structural forms declare or call)
+        pointed:
+            if: head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(state\arena)
+                return: 0
+            if: Builder\word\ats(head) = 0U
+                return: 0
+            return: Walk\state_head_to_ref_lmx\structure(state head)
     ---
     state_operands_which_assign_to_ref_lmx:
         state :@WalkState

@@ -1,0 +1,13 @@
+diff --git a/lmx-dev/gate/gate.lm2 b/lmx-dev/gate/gate.lm2
+index 56a940711..2b562564d 100644
+--- a/lmx-dev/gate/gate.lm2
++++ b/lmx-dev/gate/gate.lm2
+@@ -48,7 +48,7 @@ Gate:
+                 entry := Platform\directory_to_ref_char\next_name(handle)
+             Platform\directory\close(handle)
+             # the walk below replaces the path of this group
+-            @char: here path
++            here :@char path
+             i :size_t 0U
+             while: i < names\count
+                 child :@char path_name\join(here names\items[i])

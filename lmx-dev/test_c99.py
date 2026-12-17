@@ -40,5 +40,29 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(output.read_bytes(), b"previous")
 
 
+class WrapFlagTests(unittest.TestCase):
+    """-fwrapv in every native profile of gcc, clang and zig; never in TinyCC. The rule: «The interpreter and L3 do not check an integer operation for overflow»; the author, 17 December 2026: «переполнение используется в алгоритмах везде»."""
+
+    @staticmethod
+    def compiler(family):
+        return c99.Compiler(family, family, (family,))
+
+    def test_gcc_clang_zig_wrap_in_every_profile(self):
+        for family in ("gcc", "clang", "zig"):
+            for profile in ("small", "fast"):
+                with self.subTest(family=family, profile=profile):
+                    self.assertIn("-fwrapv", c99.native_flags(self.compiler(family), profile))
+            with self.subTest(family=family, profile="checked"):
+                flags = c99.native_flags(self.compiler(family), "checked")
+                self.assertIn("-fwrapv", flags)
+                self.assertIn("-fno-sanitize=signed-integer-overflow", flags)
+                self.assertGreater(flags.index("-fno-sanitize=signed-integer-overflow"), flags.index("-fsanitize=address,undefined"))
+
+    def test_tcc_has_no_wrap_flag(self):
+        for profile in ("small", "fast"):
+            with self.subTest(profile=profile):
+                self.assertNotIn("-fwrapv", c99.native_flags(self.compiler("tcc"), profile))
+
+
 if __name__ == "__main__":
     unittest.main()

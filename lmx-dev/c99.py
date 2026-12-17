@@ -103,17 +103,22 @@ def native_compiler(profile: str, cc: str | None = None) -> Compiler:
     return Compiler(path, family, (path,))
 
 
+# -fwrapv: the rule is «The interpreter and L3 do not check an integer operation for overflow». Generated C therefore wraps, and the compiler
+# may not fold a comparison such as `a + 1 > a` to true. The author, 17 December 2026: «переполнение используется в алгоритмах везде».
+# The checked profile does not report the wrap as undefined behaviour: -fno-sanitize=signed-integer-overflow comes after -fsanitize.
+# TinyCC does no such folding and gets no flag.
 def native_flags(compiler: Compiler, profile: str) -> list[str]:
     if profile == "checked":
         if compiler.family == "tcc":
             raise ValueError("TinyCC does not implement AddressSanitizer and UBSan")
         return ["-std=c99", "-O0", "-g0", "-fsanitize=address,undefined",
-                "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
+                "-fno-sanitize-recover=all", "-fno-omit-frame-pointer", "-fwrapv",
+                "-fno-sanitize=signed-integer-overflow"]
     if profile not in ("small", "fast"):
         raise ValueError(f"Unknown build profile: {profile}")
     if compiler.family == "tcc":
         return ["-std=c99"]
-    return ["-std=c99", "-Os" if profile == "small" else "-O0"]
+    return ["-std=c99", "-Os" if profile == "small" else "-O0", "-fwrapv"]
 
 
 def android_clang(ndk: str | None) -> str:
@@ -148,9 +153,9 @@ def command(target: str, profile: str, cc: str | None, ndk: str | None, api: int
             raise ValueError("64-bit Android targets require API 21 or later")
         path = android_clang(ndk)
         triple = f"{ANDROID_TARGETS[target]}-linux-android{api}"
-        return [path, f"--target={triple}", "-std=c99", "-Os" if profile == "small" else "-O0"]
+        return [path, f"--target={triple}", "-std=c99", "-Os" if profile == "small" else "-O0", "-fwrapv"]
     path = executable(cc or os.environ.get("LMX_ZIG") or tool_settings().get("zig") or "zig")
-    flags = [path, "cc", "-target", ZIG_TARGETS[target], "-std=c99", "-Os" if profile == "small" else "-O0"]
+    flags = [path, "cc", "-target", ZIG_TARGETS[target], "-std=c99", "-Os" if profile == "small" else "-O0", "-fwrapv"]
     if target.startswith("linux-") or target == "riscv64-linux":
         flags.append("-static")
     if target == "riscv64-linux":

@@ -22,7 +22,12 @@ include: "<stddef.h>"
 # width does not allow, a result of more than 64 bits, a bit operation on a negative open number (not written yet), an operand that is not known (a word, a call, a floating number as written,
 # a string, a wide character constant). The operations inside such an operation that are known are folded all the same, and so are those inside an operation of a sign that Static does not know
 # (`x := 2 + 2`). A group that wraps a folded operand, as the operand of an operation, goes with it (a group is the expression it wraps); a group at a root, or an actual, stays. Integers are
-# folded here; the floating numbers and the conditional come in the next step.
+# folded here. FLOAT-FOLD-1217: a floating number written without a suffix is open as an integer is, and an operation of open numbers one of which is floating is computed EXACTLY as a decimal (a sign, a coefficient
+# of at most 64 bits, a decimal exponent), not in the long double of the host, which is not the same on every compiler that builds the kernel (the author, 14 December: «просто брать самое большое и точное чтобы
+# вычислять»): `+ - * /`, the prefix `+ -`, the six comparisons and `! && ||`. Its result is open: a record of the decimal family over ldouble, named by the exact decimal (`0.3`, `3.0`, `1e30`), whose value is that
+# spelling read at ldouble precision; a place reads the digits of the name at its own precision (Types arena_type_record_negate). A division by zero, a quotient that is no finite decimal (`1 / 3.0`), a coefficient beyond
+# 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
+# whose condition is a known number is its selected arm, as it is, with its own value and TYPE (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
 Fold:
     list_to_int:
         list :@OperationList
@@ -83,6 +88,8 @@ Fold:
                 if: Fold\list_values_slot_operand_to_int\folded(list values cells + at 1) < 0
                     return: -1
                 at := at + 1U
+            if: use = 4 && count = 3U
+                return: chosen()
             if: (use != 1 || count != 2U) && (use != 2 || count != 1U)
                 return: 0
             if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
@@ -110,6 +117,8 @@ Fold:
             wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
             if: first\type = wide
                 return: 0
+            if: first\floating != 0
+                return: real()
             if: length(holder) = 1U
                 if: first\type = 0
                     Static\arena_code_operand_result_to_int\exact(arena code first result)
@@ -121,6 +130,8 @@ Fold:
             else:
                 if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
                     return: 0
+                if: second\floating != 0
+                    return: real()
                 if: first\type = 0 && second\type = 0
                     Static\arena_code_left_right_result_to_int\exact(arena code first second result)
                 else:
@@ -148,6 +159,60 @@ Fold:
                 return: -1
             slot@ := made
             return: 1
+        # the value of the operation at slot when an operand is a floating number (FLOAT-FOLD-1217). Every operand must be an open number, a floating one or an integer with no TYPE; one with a suffix or a TYPE keeps the
+        # operation. + - * / and the prefix + - give an open floating number, a comparison and ! && || an open integer, 0 or 1; the others stay, and so does an operation that has no exact value (Fold
+        # code_left_right_result_to_int). 1 where the finished record is in the cell, 0 where the operation stays, -1 where memory is short
+        real:
+            arena :@KernelArena list\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            code :int Static\arena_name_to_int\operator(arena Names\arena_address\lookup(arena (cast: (@) holder)))
+            cells :@@ (cast: (@@) holder\storage)
+            first :@StaticValue values
+            second :@StaticValue values + 1U
+            result :@StaticValue values + 2U
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\floating := 0
+            result\exponent := 0
+            result\type := 0
+            if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known || first\type != 0
+                return: 0
+            Fold\value_to_int\decimal(first)
+            if: length(holder) = 1U
+                if: code = Static\operators\negation
+                    result\magnitude := (cast: (ulonglong) (first\magnitude = 0ULL))
+                    result\state := Static\states\known
+                if: code = Static\operators\add
+                    Memory\destination_source_count\copy(result first sizeof(StaticValue))
+                if: code = Static\operators\subtract && first\magnitude != 0ULL
+                    Memory\destination_source_count\copy(result first sizeof(StaticValue))
+                    result\negative := 1 - first\negative
+            else:
+                if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type != 0
+                    return: 0
+                Fold\value_to_int\decimal(second)
+                Fold\code_left_right_result_to_int\real(code first second result)
+            if: result\state != Static\states\known
+                return: 0
+            made :@byte Fold\arena_value_to_ref_byte\finished(arena result)
+            if: made = 0
+                return: 0
+            slot@ := made
+            return: 1
+        # a conditional of three positions whose condition is a known number is its selected arm as it is, with its own value and TYPE, whether the other arm is known or not; the arm that is not selected is not
+        # read (docs/spec/TERNARY_AND_SLICES.en.md). The condition is true where it is not zero. A condition that is not known keeps the conditional. 1 where the arm is in the cell, 0 where the conditional stays
+        chosen:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            cells :@@ (cast: (@@) holder\storage)
+            first :@StaticValue values
+            if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
+                return: 0
+            if: first\magnitude != 0ULL
+                slot@ := cells[1]
+            else:
+                slot@ := cells[2]
+            return: 1
     ---
     list_slot_value_to_int:
         list :@OperationList
@@ -163,14 +228,18 @@ Fold:
             value\negative := 0
             value\magnitude := 0ULL
             value\type := 0
+            value\floating := 0
+            value\exponent := 0
             held :@byte (cast: (@byte) slot@)
             if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
                 spelling :@@ (cast: (@@) held)
                 digits :@KernelLmx (cast: (@KernelLmx) spelling@)
                 text :@char (cast: (@char) digits\storage)
                 count :size_t length(digits)
-                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) != 0
+                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
                     return: value\state
+                if: Literal\text_count\floating_form(text count) != 0
+                    return: Fold\text_count_value_to_int\real(text count value)
                 radix :uint 0U
                 read :ulonglong 0ULL
                 ending :int 0
@@ -185,6 +254,13 @@ Fold:
                 value\state := Static\states\known
                 return: value\state
             if: Admission\arena_value\number(arena held) != 0
+                # a floating number that an operation made is a record of the decimal family over ldouble, named by its exact decimal; any other floating record has its TYPE chosen and is not known
+                counted :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena held)
+                if: counted != 0 && Types\item_to_ref_lmx\numeric(counted) = Types\arena_to_ref_lmx\floating_class(arena)
+                    named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) held))
+                    if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\decimal(arena) || named = 0
+                        return: value\state
+                    return: Fold\text_count_value_to_int\real((cast: (@char) named\storage) length(named) value)
                 Static\arena_record_result_to_int\literal(arena held value)
                 if: value\state != Static\states\known
                     return: value\state
@@ -205,6 +281,298 @@ Fold:
                 return: value\state
             return: Fold\list_slot_value_to_int\known(list (cast: (@@) holder\storage) value)
     ---
+    text_count_value_to_int:
+        const: text :@char
+        count :size_t
+        value :@StaticValue
+        return: int
+        # a floating number as written without a suffix, exactly (FLOAT-FOLD-1217): the decimal digits with a point or an exponent, as a sign, a coefficient of at most 64 bits whose last digit is no zero, and a decimal
+        # exponent (the value is ± coefficient × 10 to the exponent; zero is coefficient 0 and exponent 0); a minus before the digits is read too, for the name of a result that a fold made negative. The state of value is
+        # known where the text is one, none where it has a suffix, a hexadecimal form, no digit, a second point, or a coefficient or an exponent that does not fit
+        real:
+            value\state := Static\states\none
+            value\negative := 0
+            value\magnitude := 0ULL
+            value\floating := 0
+            value\exponent := 0
+            value\type := 0
+            at :size_t 0U
+            below :int 0
+            if: count > 0U && text[0] = '-'
+                below := 1
+                at := 1U
+            if: at >= count
+                return: value\state
+            if: count - at > 1U && text[at] = '0' && (text[at + 1U] = 'x' || text[at + 1U] = 'X')
+                return: value\state
+            ending :char text[count - 1U]
+            if: ending = 'f' || ending = 'F' || ending = 'l' || ending = 'L'
+                return: value\state
+            coefficient :ulonglong 0ULL
+            pending :int 0
+            fraction :int 0
+            seen :int 0
+            pointed :int 0
+            while: at < count && text[at] != 'e' && text[at] != 'E'
+                shown :char text[at]
+                at := at + 1U
+                if: shown = '.'
+                    if: pointed != 0
+                        return: value\state
+                    pointed := 1
+                    continue
+                if: shown < '0' || shown > '9'
+                    return: value\state
+                seen := seen + 1
+                if: pointed != 0
+                    fraction := fraction + 1
+                if: shown = '0'
+                    if: coefficient != 0ULL
+                        pending := pending + 1
+                    continue
+                while: pending > 0
+                    if: coefficient > (cast: (ulonglong) -1) / 10ULL
+                        return: value\state
+                    coefficient := coefficient * 10ULL
+                    pending := pending - 1
+                step :ulonglong (cast: (ulonglong) (shown - '0'))
+                if: coefficient > ((cast: (ulonglong) -1) - step) / 10ULL
+                    return: value\state
+                coefficient := coefficient * 10ULL + step
+            if: seen = 0
+                return: value\state
+            shift :int 0
+            if: at < count
+                at := at + 1U
+                direction :int 1
+                if: at < count && (text[at] = '+' || text[at] = '-')
+                    if: text[at] = '-'
+                        direction := -1
+                    at := at + 1U
+                if: at >= count || count - at > 6U
+                    return: value\state
+                while: at < count
+                    if: text[at] < '0' || text[at] > '9'
+                        return: value\state
+                    shift := shift * 10 + (cast: (int) (text[at] - '0'))
+                    at := at + 1U
+                shift := shift * direction
+            value\floating := 1
+            value\magnitude := coefficient
+            value\negative := below
+            value\exponent := shift - fraction + pending
+            Fold\value_to_int\normalized(value)
+            value\state := Static\states\known
+            return: value\state
+    ---
+    value_to_int:
+        value :@StaticValue
+        return: int
+        # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude, an exponent of 0, then the coefficient without its trailing zeros; a number that is floating already stays. 0
+        decimal:
+            if: value\floating != 0
+                return: 0
+            value\floating := 1
+            value\exponent := 0
+            return: normalized()
+        # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and exponent 0, with no sign. 0
+        normalized:
+            if: value\magnitude = 0ULL
+                value\exponent := 0
+                value\negative := 0
+                return: 0
+            while: value\magnitude % 10ULL = 0ULL
+                value\magnitude := value\magnitude / 10ULL
+                value\exponent := value\exponent + 1
+            return: 0
+    ---
+    magnitude_count_to_int:
+        magnitude :@ulonglong
+        count :int
+        return: int
+        # the magnitude times 10 to the count, in place: 0, or 1 where the product does not fit 64 bits
+        scaled:
+            left :int count
+            while: left > 0
+                if: magnitude@ > (cast: (ulonglong) -1) / 10ULL
+                    return: 1
+                magnitude@ := magnitude@ * 10ULL
+                left := left - 1
+            return: 0
+    ---
+    code_left_right_result_to_int:
+        code :int
+        @StaticValue: left right result
+        return: int
+        # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - * /,
+        # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation that is
+        # no operation of numbers: % << >> & ^ | ~), known where it has a value
+        real:
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\exponent := 0
+            result\floating := 1
+            result\type := 0
+            if: code = Static\operators\add || code = Static\operators\subtract
+                return: sum()
+            if: code = Static\operators\multiply
+                return: product()
+            if: code = Static\operators\divide
+                return: quotient()
+            result\floating := 0
+            if: code = Static\operators\logical_and
+                result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL && right\magnitude != 0ULL))
+                result\state := Static\states\known
+                return: result\state
+            if: code = Static\operators\logical_or
+                result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL || right\magnitude != 0ULL))
+                result\state := Static\states\known
+                return: result\state
+            if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                order :int ordered()
+                if: order = 2
+                    return: result\state
+                result\magnitude := (cast: (ulonglong) Static\code_order_to_int\holds(code order))
+                result\state := Static\states\known
+                return: result\state
+            return: result\state
+        # + and -: the number of the smaller exponent keeps its coefficient, the other is scaled to it, and the coefficients are added or taken from one another
+        sum:
+            one :ulonglong left\magnitude
+            other :ulonglong right\magnitude
+            one_negative :int left\negative
+            other_negative :int right\negative
+            if: code = Static\operators\subtract && other != 0ULL
+                other_negative := 1 - other_negative
+            if: one = 0ULL
+                result\magnitude := other
+                result\negative := other_negative
+                result\exponent := right\exponent
+                result\state := Static\states\known
+                return: result\state
+            if: other = 0ULL
+                result\magnitude := one
+                result\negative := one_negative
+                result\exponent := left\exponent
+                result\state := Static\states\known
+                return: result\state
+            exponent :int left\exponent
+            if: right\exponent < exponent
+                exponent := right\exponent
+            if: Fold\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Fold\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                return: result\state
+            if: one_negative = other_negative
+                if: one > (cast: (ulonglong) -1) - other
+                    return: result\state
+                result\magnitude := one + other
+                result\negative := one_negative
+            else:
+                if: one >= other
+                    result\magnitude := one - other
+                    result\negative := one_negative
+                else:
+                    result\magnitude := other - one
+                    result\negative := other_negative
+            result\exponent := exponent
+            Fold\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # *: the coefficients are multiplied, the exponents added
+        product:
+            if: left\magnitude = 0ULL || right\magnitude = 0ULL
+                result\state := Static\states\known
+                return: result\state
+            if: left\magnitude > (cast: (ulonglong) -1) / right\magnitude
+                return: result\state
+            result\magnitude := left\magnitude * right\magnitude
+            result\negative := (cast: (int) (left\negative != right\negative))
+            result\exponent := left\exponent + right\exponent
+            Fold\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times 2 and 5 to the
+        # powers that make the divisor a power of 10 (a quotient that is none, such as 1 / 3.0, stays as read)
+        quotient:
+            if: right\magnitude = 0ULL
+                return: result\state
+            if: left\magnitude = 0ULL
+                result\state := Static\states\known
+                return: result\state
+            numerator :ulonglong left\magnitude
+            denominator :ulonglong right\magnitude
+            a :ulonglong numerator
+            b :ulonglong denominator
+            while: b != 0ULL
+                rest :ulonglong a % b
+                a := b
+                b := rest
+            numerator := numerator / a
+            denominator := denominator / a
+            twos :int 0
+            fives :int 0
+            while: denominator % 2ULL = 0ULL
+                denominator := denominator / 2ULL
+                twos := twos + 1
+            while: denominator % 5ULL = 0ULL
+                denominator := denominator / 5ULL
+                fives := fives + 1
+            if: denominator != 1ULL
+                return: result\state
+            powers :int twos
+            if: fives > powers
+                powers := fives
+            made :ulonglong numerator
+            more :int powers - twos
+            while: more > 0
+                if: made > (cast: (ulonglong) -1) / 2ULL
+                    return: result\state
+                made := made * 2ULL
+                more := more - 1
+            more := powers - fives
+            while: more > 0
+                if: made > (cast: (ulonglong) -1) / 5ULL
+                    return: result\state
+                made := made * 5ULL
+                more := more - 1
+            result\magnitude := made
+            result\negative := (cast: (int) (left\negative != right\negative))
+            result\exponent := left\exponent - right\exponent - powers
+            Fold\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # the order of the two numbers, -1, 0 or 1; 2 where it is not told, because the coefficients scaled to one exponent do not fit 64 bits
+        ordered:
+            if: left\magnitude = 0ULL && right\magnitude = 0ULL
+                return: 0
+            if: left\magnitude = 0ULL
+                if: right\negative != 0
+                    return: 1
+                return: -1
+            if: right\magnitude = 0ULL
+                if: left\negative != 0
+                    return: -1
+                return: 1
+            if: left\negative != right\negative
+                if: left\negative != 0
+                    return: -1
+                return: 1
+            one :ulonglong left\magnitude
+            other :ulonglong right\magnitude
+            exponent :int left\exponent
+            if: right\exponent < exponent
+                exponent := right\exponent
+            if: Fold\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Fold\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                return: 2
+            order :int 0
+            if: one < other
+                order := -1
+            if: one > other
+                order := 1
+            if: left\negative != 0
+                order := 0 - order
+            return: order
+    ---
     arena_value_to_ref_byte:
         arena :@KernelArena
         value :@StaticValue
@@ -213,6 +581,8 @@ Fold:
         # decimal family, which says how a number is written, over the first TYPE that holds its value (Fold arena_value_to_ref_lmx carrier), the value a number in the bytes of that TYPE, named by
         # its digits and a minus; a typed one is the plain `{type value}` record that Static makes, with the suffix of its TYPE in the name
         finished:
+            if: value\floating != 0
+                return: real()
             spelling :@KernelLmx Fold\arena_value_to_ref_lmx\spelled(arena value)
             if: spelling = 0
                 return: 0
@@ -229,6 +599,21 @@ Fold:
             if: result = 0 || Names\arena_address_record\bind(arena result spelling) != 0
                 return: 0
             return: result
+        # the finished record of a floating number that no TYPE has chosen (FLOAT-FOLD-1217): a record of the decimal family over ldouble, whose value is the number read from its exact spelling at ldouble precision, named
+        # by that spelling; 0 where the number does not fit an ldouble (it is not finite, or it is not zero and reads as zero) or memory is short
+        real:
+            spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)
+            if: spelling = 0
+                return: 0
+            number :ldouble 0
+            if: Literal\text_count_precision_value\floating((cast: (@char) spelling\storage) length(spelling) 2 @number) != 1
+                return: 0
+            if: number = 0.0 && value\magnitude != 0ULL
+                return: 0
+            made :@byte Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) Literal\arena_spelled\system(arena "ldouble") @number)
+            if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
+                return: 0
+            return: made
     ---
     arena_value_to_ref_lmx:
         arena :@KernelArena
@@ -277,5 +662,92 @@ Fold:
                 buffer[at] := '-'
             spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer + at 48U - at)
             Memory\address\free(buffer)
+            return: spelling
+        # the canonical name of a floating number that no TYPE has chosen: its exact decimal, the digits of the coefficient with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an
+        # exponent where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it is negative, no suffix; 0 where memory is short
+        real_spelled:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+            digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
+            if: buffer = 0 || digits = 0
+                Memory\address\free(buffer)
+                Memory\address\free(digits)
+                return: 0
+            at :size_t 0U
+            count :size_t 0U
+            left :ulonglong value\magnitude
+            while: left != 0ULL
+                digits[23U - count] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
+                count := count + 1U
+                left := left / 10ULL
+            first :@char digits + (24U - count)
+            point :int (cast: (int) count) + value\exponent
+            if: value\negative != 0 && value\magnitude != 0ULL
+                buffer[at] := '-'
+                at := at + 1U
+            if: value\magnitude = 0ULL
+                buffer[at] := '0'
+                buffer[at + 1U] := '.'
+                buffer[at + 2U] := '0'
+                at := at + 3U
+            else:
+                if: value\exponent >= 0 && point <= 21
+                    Memory\destination_source_count\copy(buffer + at first count)
+                    at := at + count
+                    zeros :int value\exponent
+                    while: zeros > 0
+                        buffer[at] := '0'
+                        at := at + 1U
+                        zeros := zeros - 1
+                    buffer[at] := '.'
+                    buffer[at + 1U] := '0'
+                    at := at + 2U
+                else:
+                    if: value\exponent < 0 && point > 0
+                        Memory\destination_source_count\copy(buffer + at first (cast: (size_t) point))
+                        at := at + (cast: (size_t) point)
+                        buffer[at] := '.'
+                        at := at + 1U
+                        Memory\destination_source_count\copy(buffer + at first + (cast: (size_t) point) count - (cast: (size_t) point))
+                        at := at + count - (cast: (size_t) point)
+                    else:
+                        if: point <= 0 && point > -6
+                            buffer[at] := '0'
+                            buffer[at + 1U] := '.'
+                            at := at + 2U
+                            leading :int 0 - point
+                            while: leading > 0
+                                buffer[at] := '0'
+                                at := at + 1U
+                                leading := leading - 1
+                            Memory\destination_source_count\copy(buffer + at first count)
+                            at := at + count
+                        else:
+                            buffer[at] := first[0]
+                            at := at + 1U
+                            if: count > 1U
+                                buffer[at] := '.'
+                                at := at + 1U
+                                Memory\destination_source_count\copy(buffer + at first + 1U count - 1U)
+                                at := at + count - 1U
+                            buffer[at] := 'e'
+                            at := at + 1U
+                            ten :int point - 1
+                            if: ten < 0
+                                buffer[at] := '-'
+                                at := at + 1U
+                                ten := 0 - ten
+                            tail :size_t 0U
+                            reversed :ulonglong (cast: (ulonglong) ten)
+                            while: reversed != 0ULL
+                                digits[tail] := (cast: (char) ('0' + (cast: (int) (reversed % 10ULL))))
+                                tail := tail + 1U
+                                reversed := reversed / 10ULL
+                            while: tail != 0U
+                                tail := tail - 1U
+                                buffer[at] := digits[tail]
+                                at := at + 1U
+            spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer at)
+            Memory\address\free(buffer)
+            Memory\address\free(digits)
             return: spelling
 end: Fold

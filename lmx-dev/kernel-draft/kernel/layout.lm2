@@ -803,6 +803,9 @@ layout:
         type :@KernelLmx
         rule :@char
         slot :@@
+        # a floating number that no TYPE has chosen, held exactly as a decimal (FLOAT-FOLD-1217): where floating is 1 the value is ± magnitude × 10 to the exponent, the magnitude with no trailing zero; an
+        # integer has floating 0. The old path, which does not read them, leaves them as they are
+        floating :int, exponent :int
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Expression kinds)

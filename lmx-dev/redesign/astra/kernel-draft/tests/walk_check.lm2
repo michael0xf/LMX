@@ -112,6 +112,7 @@ WalkCheck:
                 return: 1
             state\list := method
             state\index := 0U
+            state\method := method
             state\group := probe
             slots :@@ (cast: (@@) method\storage)
             cell :@WalkType Walk\state_to_ref_type\cell(state)

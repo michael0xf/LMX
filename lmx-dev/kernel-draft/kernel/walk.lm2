@@ -50,6 +50,30 @@ Walk:
             Memory\address\free(state\cells)
             Memory\address\free(state)
             return: 0
+        # whether the name that state wanted is declared where the walk looks for it: 0 where it is not; 1 where it is, its TYPE in state found and the kind of its place in state place (1 a
+        # local: a cell of a list of the CODE of the method, looked at back from the statement and then in the lists above it up to the method; 2 a place of the DATA: any cell of the group that
+        # holds the method); 2 where it is and the walk knows no TYPE for it
+        find:
+            arena :@KernelArena state\arena
+            cur :@KernelLmx state\list
+            limit :size_t state\index
+            seen :int 0
+            while: cur != 0
+                seen := Walk\state_container_limit_to_int\scan(state cur limit)
+                if: seen != 0
+                    state\place := 1
+                    return: seen
+                if: cur = state\method
+                    break
+                above :@KernelLmx cur\parent
+                if: above = 0
+                    break
+                limit := Binding\arena_list_child_to_size_t\position(arena above cur)
+                cur := above
+            seen := Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
+            if: seen != 0
+                state\place := 2
+            return: seen
     ---
     state_to_ref_type:
         state :@WalkState
@@ -234,8 +258,8 @@ Walk:
                     written := (cast: (@KernelLmx) (fields\target)@)
                 state\found := written
                 return: 1
-            spelled :@KernelLmx 0
-            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @spelled)
+            declared_name :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
             if: head = 0
                 return: 2
             status :int 0
@@ -274,6 +298,35 @@ Walk:
                     return: 1
                 at := at + 1U
             return: 0
+        # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe
+        spelled:
+            arena :@KernelArena state\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            first :int (cast: (int) (((cast: (@char) name\storage))@))
+            return: (cast: (int) (first = 34 || first = 39 || (first >= 48 && first <= 57)))
+        # how tightly the node at slot binds, which says where the text of an expression needs a bracket (lower.lm2 job_number_to_int strength): an operand never needs one (1000), a prefix
+        # operation binds as the unary operations of C (170), a suffix one as the suffixes (160), a conditional 15, an operation of two by the priority of its sign
+        strength:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 1000
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            row :@ExpressionSign 0
+            if: name != 0
+                row := Operations\list_name_to_ref_sign\row(state\ops name)
+            if: row = 0
+                return: 1000
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            use :int Operations\list_node_to_int\usage(state\ops holder)
+            if: use = 2
+                return: 170
+            if: use = 3
+                return: 160
+            if: use = 4
+                return: 15
+            return: row\priority
     ---
     state_slot_out_to_int:
         state :@WalkState
@@ -307,8 +360,7 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0 || length(name) = 0U
                 return: Walk\state_form_to_int\note(state "operand_form")
-            first :int (cast: (int) (((cast: (@char) name\storage))@))
-            if: first != 34 && first != 39 && (first < 48 || first > 57)
+            if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
             fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
@@ -330,10 +382,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             state\wanted := name
             state\found := 0
-            seen :int Walk\state_container_limit_to_int\scan(state state\list state\index)
-            if: seen = 0
-                seen := Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
-            if: seen != 1
+            if: Walk\state_to_int\find(state) != 1
                 return: Walk\state_form_to_int\note(state "name")
             out\type := state\found
             out\sort := Expression\sorts\value
@@ -435,4 +484,114 @@ Walk:
                 out\sort := Expression\sorts\value
             state\top := state\top - 3U
             return: outcome
+    ---
+    state_slot_text_to_int:
+        state :@WalkState
+        slot :@@
+        text :@LowerText
+        return: int
+        # the text of the node at slot as the old Lowerer writes the expression (lower.lm2 job_node_to_int expression), into text, once the node has its TYPE from Walk type: 0 where it is
+        # written; 1 where a form of it is not written yet, which state form says (a place of the DATA of the method, whose text is a step of its frame; the conditional, which the old Lowerer
+        # refuses); 2 where memory is short
+        written:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\literal || field = Printer\field\record
+                return: spelled()
+            if: field = Printer\field\atom
+                return: word()
+            if: field = Printer\field\group
+                return: grouped()
+            if: field = Printer\field\frame
+                return: framed()
+            return: Walk\state_form_to_int\note(state "operand_form")
+        # a literal is written as it is spelled
+        spelled:
+            arena :@KernelArena state\arena
+            if: Walk\state_slot_to_int\spelled(state slot) = 0
+                return: Walk\state_form_to_int\note(state "declaration")
+            if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena slot)) != 0
+                return: 2
+            return: 0
+        # a word: a local is written by its word; a place of the DATA of the method is written as a step of its frame, which is not written yet
+        word:
+            arena :@KernelArena state\arena
+            state\wanted := Names\arena_slot\lookup(arena slot)
+            if: Walk\state_to_int\find(state) != 1
+                return: Walk\state_form_to_int\note(state "name")
+            if: state\place != 1
+                return: Walk\state_form_to_int\note(state "place")
+            if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
+                return: 2
+            return: 0
+        # a group that wraps one expression keeps its brackets
+        grouped:
+            inner :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(inner) != 1U
+                return: Walk\state_form_to_int\note(state "group_of_many")
+            if: LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome :int Walk\state_slot_text_to_int\written(state (cast: (@@) inner\storage) text)
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
+        # a named Structure: an operation of two or of one by its use; the conditional is not written by the old Lowerer, the rest are forms that are not written yet
+        framed:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                return: Walk\state_form_to_int\note(state "frame")
+            use :int Operations\list_node_to_int\usage(state\ops holder)
+            if: use = 1
+                return: infix()
+            if: use = 2
+                return: prefix()
+            if: use = 4
+                return: Walk\state_form_to_int\note(state "conditional")
+            return: Walk\state_form_to_int\note(state "path_or_suffix")
+        # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the
+        # direction of the sign does not allow
+        infix:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+            operands :@@ (cast: (@@) holder\storage)
+            own :int Walk\state_slot_to_int\strength(state slot)
+            held_left :int Walk\state_slot_to_int\strength(state operands)
+            held_right :int Walk\state_slot_to_int\strength(state operands + 1U)
+            wrap_left :int (cast: (int) (held_left < own || (held_left = own && row\rightward != 0)))
+            wrap_right :int (cast: (int) (held_right < own || (held_right = own && row\rightward = 0)))
+            if: wrap_left != 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome :int Walk\state_slot_text_to_int\written(state operands text)
+            if: outcome != 0
+                return: outcome
+            if: wrap_left != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                return: 2
+            if: wrap_right != 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome := Walk\state_slot_text_to_int\written(state operands + 1U text)
+            if: outcome != 0
+                return: outcome
+            if: wrap_right != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
+        # an operation of one before it: the sign, then the operand in brackets whatever it is, so that every unary sign stays adjacent to its operand
+        prefix:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            arena :@KernelArena state\arena
+            if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena slot)) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            outcome :int Walk\state_slot_text_to_int\written(state (cast: (@@) holder\storage) text)
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
 end: Walk

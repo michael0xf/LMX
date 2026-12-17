@@ -763,7 +763,17 @@ Lower:
         job :@LowerJob
         start :size_t
         return: int
+        # the expression written (below); and, where the environment names LMX_LOWER_TRACE, one line for it, which the shadow of the new walk (kernel/walk.lm2, tests/walk_shadow.lm2) matches with its
+        # own: the old Lowerer writes the same text and the same TYPE without the variable
         expression:
+            before :size_t job\body\used
+            outcome :int written()
+            if: outcome = 0 && Platform\name\environment("LMX_LOWER_TRACE") != 0
+                if: Lower\job_start_before_to_int\traced(job start before) != 0
+                    return: 2
+            return: outcome
+        # the text of the expression
+        written:
             grouping :@ExpressionWalk job\grouping
             arena :@KernelArena grouping\binding\arena
             out :@LowerText job\body
@@ -986,6 +996,40 @@ Lower:
                         return: 2
                     continue
                 return: Lower\job_slot_rule_to_int\refuse(job slot "expression_form")
+            return: 0
+    ---
+    job_start_before_to_int:
+        job :@LowerJob
+        start :size_t
+        before :size_t
+        return: int
+        # one line for an expression that was written, when the environment names LMX_LOWER_TRACE: T, the module, the group and the method that it stands in, the TYPE of its node as the head of a TYPE
+        # writes it (? where none is spelled) and its text, each parted from the next by |; 1 where memory is short
+        traced:
+            grouping :@ExpressionWalk job\grouping
+            binding :@BindingWalk grouping\binding
+            arena :@KernelArena binding\arena
+            body :@LowerText job\body
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            top :@KernelLmx binding\group
+            while: top != 0 && top\parent != 0
+                top := top\parent
+            LowerOut\text_word_to_int\add(line "T|")
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) top)))
+            LowerOut\text_char_to_int\put(line '|')
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) binding\group)))
+            LowerOut\text_char_to_int\put(line '|')
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) binding\code)))
+            LowerOut\text_char_to_int\put(line '|')
+            type :@KernelLmx Expression\walk_node_to_lmx\type(grouping start)
+            if: type = 0 || Lower\arena_type_text_to_int\spelled(arena type line) = 2
+                LowerOut\text_char_to_int\put(line '?')
+            LowerOut\text_char_to_int\put(line '|')
+            LowerOut\text_bytes_count_to_int\add(line body\bytes + before body\used - before)
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
             return: 0
     ---
     # the items of the typed declaration groups of two or more names that the method declares, each kept by the slot of its NAME with the number of its record (the local lm_g<k> of the

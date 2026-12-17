@@ -127,6 +127,10 @@ ReaderCheck:
                 unwritten := 0U
                 operations := 0U
                 wrong := 0U
+            # the file of the cases written from the rules (own) is strict: a source with a sign that is read otherwise is wrong there, where the stream is the old reader's
+            exactness :int 1
+            if: title[0] = 'o'
+                exactness := 2
             while: at < count
                 space :size_t (at + 3U)
                 while: reference[space] != ' '
@@ -141,7 +145,7 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) 1 reference + next + source_bytes tree_bytes (wrong < 3U || operations < 6U))
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 3U || operations < 6U))
                 if: answer = 0
                     equal := equal + 1U
                 if: answer = 1
@@ -278,6 +282,6 @@ ReaderCheck:
             Arena\arena\release(own)
             if: matched != 0
                 return: 0
-            if: signs != 0
+            if: signs != 0 && exact != 2
                 return: 3
             return: 2

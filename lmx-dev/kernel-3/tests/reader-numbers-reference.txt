@@ -1,0 +1,45 @@
+== number_integer_operand 7 88 2
+a + 1U
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "1U~"
+== number_floating_operand 8 89 2
+a + 0.1
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "0.1~"
+== number_hexadecimal_operand 9 90 2
+a & 0x10
+structure fields=1
+  frame head="&" body=structure fields=2
+    atom "a"
+    atom "0x10~"
+== number_two_operands 6 88 2
+1 + 2
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "1~"
+    atom "2~"
+== number_under_a_sign 3 74 2
+-5
+structure fields=1
+  frame head="-" body=structure fields=1
+    atom "5~"
+== number_actual_of_a_call 5 74 2
+f(5)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom "5~"
+== number_returned 10 79 2
+return: 0
+structure fields=1
+  frame head="return" body=structure fields=1
+    atom "0~"
+== character_typed_at_once 8 88 2
+a = 'x'
+structure fields=1
+  frame head="=" body=structure fields=2
+    atom "a"
+    atom "'x'"

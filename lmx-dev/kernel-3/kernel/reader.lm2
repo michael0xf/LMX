@@ -1537,16 +1537,21 @@ Reader:
             list\opened := past
             state\at := past + 1U
             return: 0
-        # One written word, as a field of the list on top: its record, given to the list. A number takes the record of its value as it is read (what Builder gave it after the read:
-        # the widest TYPE its digits fit), except in the body of a single declaration, where it stays as written until the declaration is settled: the TYPE of its place reads the digits.
+        # One written word, as a field of the list on top: its record, given to the list. A number stays as written, a record of literal_spelling that holds its digits, wherever it is an operand:
+        # its TYPE is the operation's or the place's to give, so that a precision that only the operation can choose is not lost (01-LMX-rules 3, "a number in an expression and the ready field";
+        # 03 numeric operand). A single declaration `x :T value` that its TYPE admits is settled into the record of its value as its list closes. What needs no operation is typed as it is read: a
+        # character constant and a wide string
         word:
             made :@byte Reader\state_at_past_to_ref_byte\value(state at past)
             if: made = 0
                 return: 1
-            if: state\open\declared = 0 && Records\value\type_of(made) = Types\arena_to_ref_lmx\literal_spelling(state\arena)
-                spelling :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) made))
-                typed :@byte Literal\arena_literal\typed(state\arena made)
-                if: typed = 0 || (spelling != 0 && Names\arena_address_record\bind(state\arena typed spelling) != 0)
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                made := typed
+            if: Records\value\type_of(made) = Types\arena_to_ref_lmx\literal_spelling(state\arena)
+                held :@@ (cast: (@@) made)
+                characters :@KernelLmx (cast: (@KernelLmx) held@)
+                if: Scan\text_end_index_start_to_int\number_at((cast: (@char) characters\storage) length(characters) 0U) = 0
+                    spelling :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) made))
+                    typed :@byte Literal\arena_literal\typed(state\arena made)
+                    if: typed = 0 || (spelling != 0 && Names\arena_address_record\bind(state\arena typed spelling) != 0)
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    made := typed
             return: Reader\state_list_value_to_int\append(state state\open made)

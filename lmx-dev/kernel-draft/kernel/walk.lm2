@@ -50,30 +50,45 @@ Walk:
             Memory\address\free(state\cells)
             Memory\address\free(state)
             return: 0
-        # whether the name that state wanted is declared where the walk looks for it: 0 where it is not; 1 where it is, its TYPE in state found and the kind of its place in state place (1 a
-        # local: a cell of a list of the CODE of the method, looked at back from the statement and then in the lists above it up to the method; 2 a place of the DATA: any cell of the group that
-        # holds the method); 2 where it is and the walk knows no TYPE for it
+        # whether the name that state wanted is declared where the walk looks for it, level by level from the list the statement stands in up to the method: 0 where it is declared at none; 1 where the nearest
+        # level holds one declaration of it, its TYPE in state found and where it stands in state place (1 a local: a cell of a list of the CODE of the method, looked at back from the statement; 2 a place of
+        # the DATA: any cell of the group that holds the method); 2 where the nearest level declares it and the walk knows no TYPE for it; 3 where the nearest level holds more than one declaration of it, a
+        # name that is ambiguous without an occurrence (B5). The method's own list and the DATA of its group are ONE level; a list nested in it is a level of its own that shadows the outer ones, and a
+        # block that declares is read for its own names as the list that holds them (LMX semantics, declaration visibility and declaration levels)
         find:
             arena :@KernelArena state\arena
             cur :@KernelLmx state\list
             limit :size_t state\index
-            seen :int 0
             while: cur != 0
-                seen := Walk\state_container_limit_to_int\scan(state cur limit)
-                if: seen != 0
-                    state\place := 1
-                    return: seen
-                if: cur = state\method
-                    break
+                state\hits := 0
+                state\unknown := 0
+                state\level := 1
                 above :@KernelLmx cur\parent
-                if: above = 0
+                if: above != 0 && cur != state\method
+                    slots :@@ (cast: (@@) above\storage)
+                    position :size_t Binding\arena_list_child_to_size_t\position(arena above cur)
+                    Walk\state_slot_limit_to_int\headed(state slots + position limit)
+                Walk\state_container_limit_to_int\scan(state cur limit)
+                last :int (cast: (int) (cur = state\method || above = 0))
+                if: last != 0
+                    state\level := 2
+                    Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
+                if: state\hits != 0
                     break
+                if: last != 0
+                    return: 0
                 limit := Binding\arena_list_child_to_size_t\position(arena above cur)
                 cur := above
-            seen := Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
-            if: seen != 0
-                state\place := 2
-            return: seen
+            if: cur = 0
+                return: 0
+            if: state\hits > 1
+                state\rule := "a name declared more than once at one level is ambiguous without an occurrence (B5)"
+                return: 3
+            if: state\unknown != 0
+                return: 2
+            state\found := state\first
+            state\place := state\first_place
+            return: 1
     ---
     state_to_ref_type:
         state :@WalkState
@@ -124,7 +139,7 @@ Walk:
         return: int
         # the kind of a sign by its spelling, as the rows of the table of Expression give it: what its TYPE is made of (Expression kinds); 0 for a word that is no sign of the table
         kind:
-            if: Walk\lmx_text_to_int\among(name ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::") != 0
+            if: Walk\lmx_text_to_int\among(name ":= .: += -= *= /= %= <<= >>= &= |= ^= **=") != 0
                 return: Expression\kinds\assignment
             if: Walk\lmx_text_to_int\among(name "|| && !") != 0
                 return: Expression\kinds\logical
@@ -142,7 +157,7 @@ Walk:
                 return: Expression\kinds\address
             if: Walk\lmx_text_to_int\among(name "++ --") != 0
                 return: Expression\kinds\increment
-            if: Walk\lmx_text_to_int\among(name "?: : -> **") != 0
+            if: Walk\lmx_text_to_int\among(name "?: : -> ** ::") != 0
                 return: Expression\kinds\other
             return: 0
     ---
@@ -159,6 +174,18 @@ Walk:
         # whether it is a number, an integer or a floating one
         number:
             return: (cast: (int) (type != 0 && Types\item_to_ref_lmx\numeric(type) != 0))
+        # whether it is an integer, a character or a bool: of a signed, an unsigned or a logical class
+        integral:
+            if: type = 0
+                return: 0
+            class :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            return: (cast: (int) (class != 0 && (class = Types\arena_to_ref_lmx\signed_class(arena) || class = Types\arena_to_ref_lmx\unsigned_class(arena) || class = Types\arena_to_ref_lmx\logical_class(arena))))
+        # whether it is an Array, of the family characters: an operation over one is elementwise, which the walk does not write yet
+        array:
+            if: type = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\characters(arena)))
     ---
     arena_type_to_ref_lmx:
         arena :@KernelArena
@@ -177,17 +204,37 @@ Walk:
             if: type = 0
                 return: 0
             return: Builder\arena_type_count\pointers(arena type 1U 0)
+        # the TYPE an operand has once the integer promotions are done (C99 6.3.1.1): an integer TYPE of a rank no greater than int's becomes int where int holds all the values of it, uint where it does
+        # not. Static does it for what is narrower than an int; a wchar_t, whose width is that of an int on some targets, is the one that the rank decides, so it is done here: int where int holds
+        # every value of it, uint where it does not (a long of the width of an int keeps its rank and stays)
+        promoted:
+            if: type = 0
+                return: 0
+            if: type = Literal\arena_spelled\system(arena "wchar_t")
+                bytes :size_t Types\item\bytes(type)
+                if: bytes < sizeof(int) || (bytes = sizeof(int) && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena))
+                    return: Types\arena_to_ref_lmx\integer(arena)
+                if: bytes = sizeof(int)
+                    return: Literal\arena_spelled\system(arena "uint")
+            return: Static\arena_type_to_ref_lmx\promoted(arena type)
     ---
     state_kind_held_to_ref_lmx:
         state :@WalkState
         kind :int
         held :@KernelLmx
         return: @KernelLmx
-        # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix): a logical negation
-        # is an int, an address a pointer to what it takes, an increment what it increments, any other sign the promotion of its operand
+        # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix) where C allows the operand
+        # (C99 6.5.3.3): a logical negation of a scalar is an int, an address a pointer to what it takes, an increment what it increments, a complement of an integer and a sign of a number the promotion
+        # of the operand; the operand that C does not allow gives none, and the text of the operation is refused
         prefixed:
             arena :@KernelArena state\arena
+            if: held = 0
+                state\rule := "an operand that has no TYPE gives the operation none"
+                return: 0
             if: kind = Expression\kinds\logical
+                if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
+                    state\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
+                    return: 0
                 state\rule := "a logical negation is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
             if: kind = Expression\kinds\address
@@ -196,8 +243,15 @@ Walk:
             if: kind = Expression\kinds\increment
                 state\rule := "an increment is of what it increments"
                 return: held
+            if: kind = Expression\kinds\bitwise
+                if: Walk\arena_type_to_int\integral(arena held) = 0
+                    state\rule := "the operand of ~ has an integer TYPE (C99 6.5.3.3)"
+                    return: 0
+            if: kind != Expression\kinds\bitwise && Walk\arena_type_to_int\number(arena held) = 0
+                state\rule := "the operand of a unary + or - has an arithmetic TYPE (C99 6.5.3.3)"
+                return: 0
             state\rule := "a sign or a complement is the promotion of its operand"
-            return: Static\arena_type_to_ref_lmx\promoted(arena held)
+            return: Walk\arena_type_to_ref_lmx\promoted(arena held)
         # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
         suffixed:
             arena :@KernelArena state\arena
@@ -212,9 +266,10 @@ Walk:
         name :@KernelLmx
         @KernelLmx: left right
         return: @KernelLmx
-        # the TYPE of an operation of two operands whose operands have the TYPEs left and right, as Typing gives it (walk_number_closed_to_int infix): an assignment is what its left side is,
-        # a comparison or a logical operation an int, a shift the promotion of its left side, any other operation of the table that has a kind the usual arithmetic conversions of C make of
-        # its arguments, but a pointer is moved by a number and two pointers are told apart by one; 0 where the TYPE is none
+        # the TYPE of an operation of two operands whose operands have the TYPEs left and right, as Typing gives it (walk_number_closed_to_int infix) where C allows the operands: an assignment is what its
+        # left side is, a comparison or a logical operation an int, and the others (C99 6.5.5 to 6.5.7 and 6.5.10 to 6.5.12): `%`, a shift and `& | ^` take integers only, `* /` numbers, `+` two numbers or a
+        # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
+        # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
         infix:
             arena :@KernelArena state\arena
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
@@ -228,35 +283,67 @@ Walk:
                 state\rule := "a comparison or a logical operation is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
             if: kind = Expression\kinds\shift
+                if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                    state\rule := "the operands of a shift have integer TYPEs (C99 6.5.7)"
+                    return: 0
                 state\rule := "a shift is the promotion of its left side"
-                return: Static\arena_type_to_ref_lmx\promoted(arena left)
+                return: Walk\arena_type_to_ref_lmx\promoted(arena left)
             if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise
                 state\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
                 return: 0
+            if: kind = Expression\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
+                if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                    state\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
+                    return: 0
             plus :int Walk\lmx_text_to_int\among(name "+")
             minus :int Walk\lmx_text_to_int\among(name "-")
-            if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0 && (plus != 0 || minus != 0)
-                state\rule := "a pointer is moved by a number: the TYPE of the pointer"
-                return: left
-            if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && plus != 0
-                state\rule := "a number moves a pointer: the TYPE of the pointer"
-                return: right
-            if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && minus != 0
-                state\rule := "two pointers are told apart by a ptrdiff_t"
-                return: Literal\arena_spelled\system(arena "ptrdiff_t")
-            state\rule := "any other operation of C is what the usual arithmetic conversions make of its arguments"
-            return: Static\arena_left_right_to_ref_lmx\arithmetic(arena left right)
-        # the TYPE of a conditional, whose branches have the TYPEs left and right: that of both where they are the same, the usual arithmetic conversions of the two where both are numbers,
-        # none otherwise
+            moved :int Walk\arena_type_to_int\pointer(arena left)
+            moves :int Walk\arena_type_to_int\pointer(arena right)
+            if: moved != 0 || moves != 0
+                if: plus = 0 && minus = 0
+                    state\rule := "the operands of this sign are numbers, not pointers (C99 6.5.5)"
+                    return: 0
+                if: moved != 0 && moves = 0 && Walk\arena_type_to_int\integral(arena right) != 0
+                    state\rule := "a pointer is moved by an integer: the TYPE of the pointer"
+                    return: left
+                if: moved = 0 && moves != 0 && plus != 0 && Walk\arena_type_to_int\integral(arena left) != 0
+                    state\rule := "an integer moves a pointer: the TYPE of the pointer"
+                    return: right
+                if: moved != 0 && moves != 0 && minus != 0 && Admission\arena_left_right_to_int\same(arena Walk\arena_type_to_ref_lmx\target(arena left) Walk\arena_type_to_ref_lmx\target(arena right)) != 0
+                    state\rule := "two pointers to one TYPE are told apart by a ptrdiff_t (C99 6.5.6)"
+                    return: Literal\arena_spelled\system(arena "ptrdiff_t")
+                state\rule := "a pointer is moved by an integer only, and two pointers are told apart only where they point to one TYPE (C99 6.5.6)"
+                return: 0
+            if: Walk\arena_type_to_int\number(arena left) = 0 || Walk\arena_type_to_int\number(arena right) = 0
+                state\rule := "the operands of an arithmetic sign are numbers (C99 6.5.5, 6.5.6)"
+                return: 0
+            state\rule := "any other operation of C is what the usual arithmetic conversions make of its promoted arguments"
+            return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+        # the TYPE of a conditional, whose branches have the TYPEs left and right: that of both where their fields are one TYPE (Admission: uint and uint32_t are one, a pointer to either is a pointer to
+        # one), the usual arithmetic conversions of the two where both are numbers, none otherwise
         conditional:
             arena :@KernelArena state\arena
-            if: left != 0 && left = right
+            if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
                 state\rule := "a conditional is of the TYPE both branches have"
                 return: left
             if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                 state\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
-                return: Static\arena_left_right_to_ref_lmx\arithmetic(arena left right)
+                return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
             state\rule := "a conditional whose branches differ and are not both numbers has no TYPE"
+            return: 0
+    ---
+    state_left_right_to_int:
+        state :@WalkState
+        @WalkType: left right
+        return: int
+        # the two operands of an operation that takes them: a floating number as written, with no suffix, is open, and the operation gives it its TYPE (C99 6.4.4.2): double beside any TYPE but an ldouble, which
+        # is its own C TYPE, and ldouble beside an ldouble; two such numbers, or one alone, stand as the widest, ldouble. 0
+        decide:
+            arena :@KernelArena state\arena
+            if: left\open != 0 && right\open = 0 && right\type != Literal\arena_spelled\system(arena "ldouble")
+                left\type := Literal\arena_spelled\system(arena "double")
+            if: right\open != 0 && left\open = 0 && left\type != Literal\arena_spelled\system(arena "ldouble")
+                right\type := Literal\arena_spelled\system(arena "double")
             return: 0
     ---
     state_container_limit_to_int:
@@ -264,9 +351,10 @@ Walk:
         container :@KernelLmx
         limit :size_t
         return: int
-        # whether a declaration of the name that state wanted stands in the cells of container before limit: 0 where none does; 1 where one does and its TYPE is in state found; 2 where one does
-        # and the walk knows no TYPE for it (a Structure of the program). A declaration is a record under the name, the one cell of a declaration whose value the TYPE did not admit, or a
-        # Frame headed by a TYPE that holds the name as one of its atoms (`float: g`)
+        # the declarations of the name that state wanted among the cells of container before limit, counted into state hits (the first one with its TYPE in state first and the level it stands at in state
+        # first_place; state unknown where the walk knows no TYPE for it): a record under the name; the one cell of a declaration whose value the TYPE did not admit, named by the declared name, whose head is
+        # read only where the name is the one wanted; a block that declares and names it among its atoms or the left operands of its assignments; a modifier, whose declarations are read as cells of this
+        # container. A cell that is none of these is no declaration, whatever it holds. 0
         scan:
             arena :@KernelArena state\arena
             if: container = 0
@@ -276,26 +364,89 @@ Walk:
             while: i < limit && i < length(container)
                 cell :@@ (slots + i)
                 field :int Printer\arena_place\field(arena cell)
-                if: field = Printer\field\record && Names\arena_slot\lookup(arena cell) = state\wanted
-                    return: Walk\state_slot_to_int\kept(state cell)
-                if: field = Printer\field\declaration
-                    spelled :@KernelLmx 0
-                    head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @spelled)
-                    if: head != 0 && spelled = state\wanted
-                        return: Walk\state_slot_to_int\kept(state cell)
+                if: (field = Printer\field\record || field = Printer\field\declaration) && Names\arena_slot\lookup(arena cell) = state\wanted
+                    seen :int Walk\state_slot_to_int\kept(state cell)
+                    Walk\state_known_to_int\hit(state seen)
                 if: field = Printer\field\frame
-                    held :int Walk\state_slot_to_int\headed(state cell)
-                    if: held != 0
-                        return: held
+                    Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
                 i := i + 1U
+            return: 0
+    ---
+    state_known_to_int:
+        state :@WalkState
+        known :int
+        return: int
+        # one more declaration of the name wanted at the level that is searched: the first keeps the TYPE the caller put in state found, the level it stands at, and whether the walk knows the TYPE; 0
+        hit:
+            if: state\hits = 0
+                state\first := state\found
+                state\first_place := state\level
+                state\unknown := (cast: (int) (known = 2))
+            state\hits := state\hits + 1
+            return: 0
+    ---
+    state_slot_limit_to_int:
+        state :@WalkState
+        slot :@@
+        limit :size_t
+        return: int
+        # the block at slot, a Frame, where it declares: its head is a TYPE of the system, or a run of @ stands over it (`@int: p`, `@Rec: n`: a pointer to a TYPE the walk may not know), and what it declares
+        # is its atoms and the left operands of its assignments (`int: a := 1, b := a`) among its first `limit` cells; each occurrence of the name wanted is one declaration, counted with the TYPE of the head
+        # (a pointer over it for each @), or with no TYPE known where the head is not one the walk knows. A run of @ before the head is a prefix operation for each @ that holds the block. A modifier holds
+        # declarations of its own (`const: n :int 5`): they are read as cells of the list that holds it. A Frame headed by any other word is a call, which declares nothing. 0
+        headed:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            levels :size_t 0U
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                levels := levels + 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena above)
+            if: head = 0
+                return: 0
+            if: levels = 0U && Binding\arena_name_to_int\modifier(arena head) != 0
+                Walk\state_container_limit_to_int\scan(state block limit)
+                return: 0
+            status :int 0
+            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
+            known :int 1
+            if: type = 0 || status != 0
+                if: levels = 0U
+                    return: 0
+                known := 2
+            else:
+                if: levels != 0U
+                    type := Builder\arena_type_count\pointers(arena type levels 0)
+            inner :@@ (cast: (@@) block\storage)
+            at :size_t 0U
+            while: at < length(block) && at < limit
+                member :@@ (inner + at)
+                declared :@KernelLmx 0
+                if: Printer\arena_place\field(arena member) = Printer\field\atom
+                    declared := Names\arena_slot\lookup(arena member)
+                if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+                    operation :@KernelLmx (cast: (@KernelLmx) member@)
+                    if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+                        declared := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+                if: declared != 0 && declared = state\wanted
+                    state\found := 0
+                    if: known = 1
+                        state\found := type
+                    Walk\state_known_to_int\hit(state known)
+                at := at + 1U
             return: 0
     ---
     state_slot_to_int:
         state :@WalkState
         slot :@@
         return: int
-        # the TYPE of the variable declared at slot, as Typing reads it (walk_made_slot_container_to_int declared), into state found: the TYPE of its record (that of a declaration without a value
-        # is the target of its absence), or what the head of its one cell writes, a system TYPE with its pointers and axes; 1, or 2 where the walk knows no TYPE for it
+        # the declaration at slot that is named by the name wanted: 1 with its TYPE in state found; 2 where the walk knows no TYPE for it. A record under the name has the TYPE of its record (that of a
+        # declaration without a value is the target of its absence); the one cell of a declaration whose value the TYPE did not admit has what the head of its cell writes, a system TYPE with its pointers and
+        # axes, which Builder classifies, and where it gives none or says it could not tell, the walk knows no TYPE
         kept:
             arena :@KernelArena state\arena
             if: Printer\arena_place\field(arena slot) = Printer\field\record
@@ -311,40 +462,26 @@ Walk:
                 return: 2
             status :int 0
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
-            if: type = 0
+            if: type = 0 || status != 0
                 return: 2
             state\found := type
             return: 1
-        # the block at slot, a Frame whose head is a TYPE of the system and one of whose atoms is the name wanted: that name is declared of that TYPE; 1 with the TYPE in state found, else 0. A run
-        # of @ before the head (`@int: p`) is a prefix operation for each @ that holds the block, which puts a pointer over the TYPE for each
-        headed:
+        # whether the cell at slot holds a floating number as written with no suffix, whose precision is the operation's to give
+        open_number:
             arena :@KernelArena state\arena
-            above :@@ slot
-            levels :size_t 0U
-            block :@KernelLmx (cast: (@KernelLmx) above@)
-            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
-                levels := levels + 1U
-                above := (cast: (@@) block\storage)
-                block := (cast: (@KernelLmx) above@)
-            if: Printer\arena_place\field(arena above) != Printer\field\frame
+            if: Printer\arena_place\field(arena slot) != Printer\field\record
                 return: 0
-            head :@KernelLmx Names\arena_slot\lookup(arena above)
-            if: head = 0
+            record :@byte (cast: (@byte) slot@)
+            if: Records\value\type_of(record) != Types\arena_to_ref_lmx\literal_spelling(arena)
                 return: 0
-            status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
-            if: type = 0
+            held :@@ (cast: (@@) record)
+            characters :@KernelLmx (cast: (@KernelLmx) held@)
+            text :@char (cast: (@char) characters\storage)
+            count :size_t length(characters)
+            if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) = 0
                 return: 0
-            if: levels != 0U
-                type := Builder\arena_type_count\pointers(arena type levels 0)
-            inner :@@ (cast: (@@) block\storage)
-            at :size_t 0U
-            while: at < length(block)
-                if: Printer\arena_place\field(arena inner + at) = Printer\field\atom && Names\arena_slot\lookup(arena inner + at) = state\wanted
-                    state\found := type
-                    return: 1
-                at := at + 1U
-            return: 0
+            last :char text[count - 1U]
+            return: (cast: (int) (last != 'f' && last != 'F' && last != 'l' && last != 'L'))
         # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe
         spelled:
             arena :@KernelArena state\arena
@@ -386,6 +523,7 @@ Walk:
             arena :@KernelArena state\arena
             out\type := 0
             out\sort := 0
+            out\open := 0
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\literal || field = Printer\field\record
                 return: literal()
@@ -400,8 +538,8 @@ Walk:
             if: field = Printer\field\square
                 return: Walk\state_form_to_int\note(state "square")
             return: Walk\state_form_to_int\note(state "operand_form")
-        # a literal is of the TYPE it is written with: a number or a character constant of the TYPE its record holds, a string of its Array; a record that is no literal (a variable
-        # declared with its value) is a form that is not written yet
+        # a literal is of the TYPE it is written with: a number that stays as written of the TYPE its digits give, a character constant of the TYPE its record holds, a string of its Array; a record that is
+        # no literal (a variable declared with its value) is a form that is not written yet
         literal:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
@@ -410,6 +548,8 @@ Walk:
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+            if: written = Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: number()
             fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
             family :@KernelLmx fields\family
             out\sort := Expression\sorts\value
@@ -420,8 +560,47 @@ Walk:
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 out\type := written
             return: 0
-        # a word: a variable is of the TYPE it was declared with, looked for back along the cells of the list the statement stands in, then in the whole group that holds the method; any
-        # other word (a TYPE, a method, a group) is a form that is not written yet
+        # a number that stays as written, an operand whose TYPE the operation or the place gives (01-LMX-rules 3, 03 numeric operand): an integer is of the first TYPE of its suffix and radix that holds its
+        # value (C99 6.4.4.1); a floating number is float with the suffix f, ldouble with the suffix l (C99 6.4.4.2), and without a suffix it is open: it stands as the widest, ldouble, and the operation that
+        # takes it chooses (Walk state_left_right_to_int decide). A number that no TYPE holds has none
+        number:
+            arena :@KernelArena state\arena
+            record :@byte (cast: (@byte) slot@)
+            held :@@ (cast: (@@) record)
+            characters :@KernelLmx (cast: (@KernelLmx) held@)
+            text :@char (cast: (@char) characters\storage)
+            count :size_t length(characters)
+            out\sort := Expression\sorts\value
+            if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                return: Walk\state_form_to_int\note(state "operand_form")
+            if: Literal\text_count\floating_form(text count) != 0
+                big :ldouble 0
+                scanned :int Literal\text_count_value\floating(text count @big)
+                if: scanned != 1
+                    return: Walk\state_form_to_int\note(state "operand_form")
+                last :char text[count - 1U]
+                out\type := Literal\arena_spelled\system(arena "ldouble")
+                state\rule := "a floating number as written with no suffix stands as the widest, ldouble, until the operation that takes it chooses (C99 6.4.4.2)"
+                if: last = 'f' || last = 'F'
+                    out\type := Literal\arena_spelled\system(arena "float")
+                    state\rule := "the suffix f makes a floating number float (C99 6.4.4.2)"
+                    return: 0
+                if: last = 'l' || last = 'L'
+                    state\rule := "the suffix l makes a floating number ldouble (C99 6.4.4.2)"
+                    return: 0
+                out\open := 1
+                return: 0
+            radix :uint 0U
+            digits :ulonglong 0
+            ending :int 0
+            counted :int Literal\text_count_radix_value_suffix\integer(text count @radix @digits @ending)
+            if: counted != 1
+                return: Walk\state_form_to_int\note(state "operand_form")
+            out\type := Literal\arena_radix_value_suffix\target(arena radix digits ending)
+            state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
+            return: 0
+        # a word: a variable is of the TYPE it was declared with, looked for level by level (Walk find); a name that more than one declaration of one level holds is refused (B5), any other word (a TYPE, a
+        # method, a group) is a form that is not written yet
         word:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
@@ -429,7 +608,10 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             state\wanted := name
             state\found := 0
-            if: Walk\state_to_int\find(state) != 1
+            seen :int Walk\state_to_int\find(state)
+            if: seen = 3
+                return: Walk\state_form_to_int\note(state "refused B5")
+            if: seen != 1
                 return: Walk\state_form_to_int\note(state "name")
             out\type := state\found
             out\sort := Expression\sorts\value
@@ -461,7 +643,8 @@ Walk:
             if: use = 3
                 return: suffix()
             return: Walk\state_form_to_int\note(state "path")
-        # an operation of two operands: both are walked, then the TYPE is made of the TYPEs of the two
+        # an operation of two operands: both are walked, an Array operand is a form that is not written yet (an operation over Arrays is elementwise), a number open to the operation takes the TYPE
+        # the other operand gives it, then the TYPE is made of the TYPEs of the two
         infix:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -478,12 +661,16 @@ Walk:
             outcome :int Walk\state_slot_out_to_int\type(state operands left)
             if: outcome = 0
                 outcome := Walk\state_slot_out_to_int\type(state operands + 1U right)
+            if: outcome = 0 && (Walk\arena_type_to_int\array(arena left\type) != 0 || Walk\arena_type_to_int\array(arena right\type) != 0)
+                outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
+                Walk\state_left_right_to_int\decide(state left right)
                 out\type := Walk\state_name_left_right_to_ref_lmx\infix(state name left\type right\type)
                 out\sort := Expression\sorts\value
             state\top := state\top - 2U
             return: outcome
-        # an operation of one operand before it: a sign, a complement, a negation, an address or an increment; the prefix backslash is a form that is not written yet
+        # an operation of one operand before it: a sign, a complement, a negation, an address or an increment; the prefix backslash is a form that is not written yet. A sign over a number open to the
+        # operation leaves it open
         prefix:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -498,13 +685,17 @@ Walk:
                 return: Walk\state_form_to_int\note(state "depth")
             held :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
+            if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0
+                outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
                 out\sort := Expression\sorts\value
                 out\type := Walk\state_kind_held_to_ref_lmx\prefixed(state kind held\type)
+                out\open := (cast: (int) (held\open != 0 && kind = Expression\kinds\arithmetic))
             state\top := state\top - 1U
             return: outcome
         # an operation of one operand after it: an increment, or the dereference `p@`; the operand is walked, then the TYPE is made of its TYPE
         suffix:
+            arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
@@ -515,13 +706,17 @@ Walk:
                 return: Walk\state_form_to_int\note(state "depth")
             held :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
+            if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0
+                outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
                 out\sort := Expression\sorts\value
                 out\type := Walk\state_kind_held_to_ref_lmx\suffixed(state kind held\type)
             state\top := state\top - 1U
             return: outcome
-        # the conditional of three positions, the condition and the two branches: the three are walked, then the TYPE is that of the branches
+        # the conditional of three positions, the condition and the two branches: the three are walked, an Array among them is a form that is not written yet, the branches take the TYPE the other gives a
+        # number open to the operation, then the TYPE is that of the branches
         conditional:
+            arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             if: state\top + 3U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -534,7 +729,10 @@ Walk:
                 outcome := Walk\state_slot_out_to_int\type(state operands + 1U first)
             if: outcome = 0
                 outcome := Walk\state_slot_out_to_int\type(state operands + 2U other)
+            if: outcome = 0 && (Walk\arena_type_to_int\array(arena tested\type) != 0 || Walk\arena_type_to_int\array(arena first\type) != 0 || Walk\arena_type_to_int\array(arena other\type) != 0)
+                outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
+                Walk\state_left_right_to_int\decide(state first other)
                 out\type := Walk\state_name_left_right_to_ref_lmx\conditional(state 0 first\type other\type)
                 out\sort := Expression\sorts\value
             state\top := state\top - 3U
@@ -564,6 +762,8 @@ Walk:
             arena :@KernelArena state\arena
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
+            if: Walk\state_slot_to_int\open_number(state slot) != 0
+                return: Walk\state_form_to_int\note(state "floating_precision")
             shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2
@@ -573,7 +773,10 @@ Walk:
         word:
             arena :@KernelArena state\arena
             state\wanted := Names\arena_slot\lookup(arena slot)
-            if: Walk\state_to_int\find(state) != 1
+            seen :int Walk\state_to_int\find(state)
+            if: seen = 3
+                return: Walk\state_form_to_int\note(state "refused B5")
+            if: seen != 1
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
                 if: LowerOut\text_word_to_int\add(text "<place>") != 0
@@ -603,15 +806,32 @@ Walk:
             if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 return: Walk\state_form_to_int\note(state "frame")
             use :int Operations\list_node_to_int\usage(state\ops holder)
+            if: use = 4
+                return: Walk\state_form_to_int\note(state "conditional")
+            if: use < 1 || use > 3
+                return: Walk\state_form_to_int\note(state "path")
+            checked :int typed()
+            if: checked != 0
+                return: checked
             if: use = 1
                 return: infix()
             if: use = 2
                 return: prefix()
-            if: use = 4
-                return: Walk\state_form_to_int\note(state "conditional")
-            if: use = 3
-                return: suffix()
-            return: Walk\state_form_to_int\note(state "path")
+            return: suffix()
+        # whether the node can be written at all: the TYPE walk must give it a TYPE, which an operation whose operands C does not allow has not (its text is refused: `no TYPE by the rules`); 0 where it has
+        # one; 1 where it has none or holds a form that is not written yet, which state form says
+        typed:
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            if: cell = 0
+                return: Walk\state_form_to_int\note(state "depth")
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            none :int (cast: (int) (outcome = 0 && cell\type = 0))
+            state\top := state\top - 1U
+            if: outcome != 0
+                return: 1
+            if: none != 0
+                return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
+            return: 0
         # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the
         # direction of the sign does not allow
         infix:

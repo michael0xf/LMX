@@ -930,6 +930,8 @@ layout:
     WalkType:
         type :@KernelLmx
         sort :int
+        # 1 where the cell holds a floating number as written with no suffix, whose precision the operation that takes it gives (it stands as ldouble, the widest, until then)
+        open :int
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
@@ -944,6 +946,11 @@ layout:
         wanted :@KernelLmx, found :@KernelLmx
         # where the name wanted was found: 1 in a list of the CODE of the method (a local), 2 in the group that holds it (a place of its DATA)
         place :int
+        # the level that is searched (1 a list of the CODE, 2 the DATA of the group), how many declarations of the name wanted it holds, whether the first of them has a TYPE the walk does not know,
+        # and the TYPE and the level of the first
+        level :int, hits :int, unknown :int
+        first :@KernelLmx
+        first_place :int
         cells :@WalkType
         top :size_t, room :size_t
         form :@char

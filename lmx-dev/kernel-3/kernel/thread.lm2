@@ -726,9 +726,8 @@ Thread:
                             return: status\invalid
                         ---
                     ---
-                    # the queued turn is dropped here, before any lane took it: the parent's entry of the child is retired, then the child is given back
-                    if: item_to_int\retire(current) != status\ok || item_to_int\relinquish(current) != status\ok
-                        return: status\invalid
+                    # the stopped turn settles its own level and answers stopped; the driver that stopped the child (the manager or the lane) gives it
+                    # back once, as its last act concerning the child (CORE §7); a second give-back here would be a second writer of handoff_ready
                 return: entered
             body :int item_entry\dispatch(current action)
             (fields\body_status)@ := body

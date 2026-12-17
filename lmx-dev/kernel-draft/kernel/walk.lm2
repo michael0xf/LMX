@@ -949,7 +949,7 @@ Walk:
             label :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: label != 0 && length(label) > 1U && ((cast: (@char) label\storage))[length(label) - 1U] = '['
                 return: index()
-            if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length") != 0
+            if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length sys.alignof") != 0
                 return: sized()
             if: label != 0 && Binding\arena_name_to_int\door(arena label) != 0
                 return: foreign()
@@ -1034,7 +1034,7 @@ Walk:
             arena :@KernelArena state\arena
             out\sort := Expression\sorts\value
             out\type := Literal\arena_spelled\system(arena "size_t")
-            state\rule := "sizeof and length are of the TYPE size_t (C99 6.5.3.4)"
+            state\rule := "sizeof, length and sys.alignof are of the TYPE size_t (C99 6.5.3.4; the alignment operator of C11 6.5.3.4 is the core of sys.alignof, L2 coding instruction)"
             return: 0
         # a cast `cast: (T) value`: the TYPE is the TYPE T that the group names, the value is walked («`cast: (T) value` is a machine cast, not a checked L3 conversion», L2 specification); a TYPE that
         # is not a word of the closed set or a pointer to a Structure is a form that is not written yet

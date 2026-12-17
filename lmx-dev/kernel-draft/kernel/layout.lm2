@@ -925,6 +925,28 @@ layout:
         index :size_t
         waiting :@KernelLmx
         slot :size_t
+    # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
+    # node is: a value, or a TYPE written as an operand (Expression sorts)
+    WalkType:
+        type :@KernelLmx
+        sort :int
+    # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
+    # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
+    # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
+    WalkState:
+        arena :@KernelArena
+        ops :@OperationList
+        signs :@ExpressionSign
+        sign_count :size_t
+        list :@KernelLmx
+        index :size_t
+        group :@KernelLmx
+        wanted :@KernelLmx, found :@KernelLmx
+        cells :@WalkType
+        top :size_t, room :size_t
+        form :@char
+        # the rule of Typing that gave the last TYPE, in words (the node that was typed last is the root of the expression, whose rule this is)
+        rule :@char
     # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
     # short once
     LowerText:

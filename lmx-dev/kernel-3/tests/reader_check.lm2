@@ -1,9 +1,11 @@
 include: "<stddef.h>"
 
-# The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt is read WHOLE by Reader,
-# built and printed as the old one is (ParserStreamCheck rendered: the clean graph, or `REFUSED code line:column message`). A form the reader does not write yet answers
-# code 99 and is counted; a record it reads as the reference says (a tree exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the
-# gate is `wrong = 0`. The cases that wait at a place of a source read in parts (mode 2) are not read: the text is read whole.
+# The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt and of
+# parser-stream-reference.txt is read WHOLE by Reader, built and printed as the old one is (ParserStreamCheck rendered: the clean graph, with the comments where the case asks
+# for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99 and is counted; a record it reads as the reference says (a tree
+# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files. The cases that wait at a place of a
+# source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
+# reading of text: the new reader has none, and what it writes is checked through the same printer.
 ReaderCheck:
     return: int
     run:
@@ -18,6 +20,14 @@ ReaderCheck:
         if: reference = 0
             return: 3
         result :int arena_root_reference_count\cases(arena root reference count)
+        Memory\address\free(reference)
+        if: result != 0
+            return: result
+        count := 0U
+        reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
+        if: reference = 0
+            return: 6
+        result := ReaderCheck\arena_reference_count\cases(arena reference count)
         Memory\address\free(reference)
         return: result
     arena_root_reference_count:
@@ -57,7 +67,7 @@ ReaderCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 if: mode != 2U
-                    answer :int ReaderCheck\source_size_expected_bytes_show\read(source size expected expected_bytes (wrong < 3U))
+                    answer :int ReaderCheck\source_size_comments_expected_bytes_show\read(source size 0 expected expected_bytes (wrong < 3U))
                     if: answer = 0
                         equal := equal + 1U
                     if: answer = 1
@@ -89,9 +99,97 @@ ReaderCheck:
                 cursor@ := cursor@ + 1U
                 return: value
     ---
-    source_size_expected_bytes_show:
+    arena_reference_count:
+        arena :@KernelArena
+        reference :@char
+        count :size_t
+        return: int
+        # each case of the stream file: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source whole
+        cases:
+            size_t:
+                at := 0U
+                found := 0U
+                equal := 0U
+                unwritten := 0U
+                wrong := 0U
+            while: at < count
+                space :size_t (at + 3U)
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t:
+                    next := space + 1U
+                    source_bytes := place\number(@next)
+                    tree_bytes := place\number(@next)
+                    comments := place\number(@next)
+                source :@char (cast: (@char) Memory\count_size\allocate(source_bytes + 1U, 1U))
+                if: source = 0
+                    return: 4
+                size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
+                source[size] := 0
+                answer :int ReaderCheck\source_size_comments_expected_bytes_show\read(source size (cast: (int) comments) reference + next + source_bytes tree_bytes (wrong < 3U))
+                if: answer = 0
+                    equal := equal + 1U
+                if: answer = 1
+                    unwritten := unwritten + 1U
+                if: answer = 2
+                    reference[space] := 0
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
+                    wrong := wrong + 1U
+                Memory\address\free(source)
+                at := next + source_bytes + tree_bytes
+                found := found + 1U
+            Platform\text_code\line("stream cases" (cast: (int) found))
+            Platform\text_code\line("stream equal" (cast: (int) equal))
+            Platform\text_code\line("stream not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("stream wrong" (cast: (int) wrong))
+            if: found < 80U
+                return: 9
+            if: wrong != 0U
+                return: 7
+            return: 0
+        place:
+            cursor :@size_t
+            return: size_t
+            number:
+                value :size_t 0U
+                while: reference[cursor@] >= '0' && reference[cursor@] <= '9'
+                    value := value * 10U + (cast: (size_t) (reference[cursor@] - '0')),
+                    cursor@ := cursor@ + 1U
+                cursor@ := cursor@ + 1U
+                return: value
+            ---
+        from_bytes_to:
+            from :@char
+            bytes :size_t
+            to :@char
+            return: size_t
+            # a source of the file with its \\, \r, \0, \s and \t undone
+            unescaped:
+                size_t: made := 0U, i := 0U
+                while: i < bytes
+                    here :char from[i]
+                    if: here = '\\'
+                        i := i + 1U
+                        here := from[i]
+                        if: here = 'r'
+                            here := '\r'
+                        if: here = '0'
+                            here := '\0'
+                        if: here = 's'
+                            here := ' '
+                        if: here = 't'
+                            here := '\t'
+                        ---
+                    to[made] := here
+                    made := made + 1U
+                    i := i + 1U
+                return: made
+    ---
+    source_size_comments_expected_bytes_show:
         source :@char
         size :size_t
+        comments :int
         expected :@char
         bytes :size_t
         show :int
@@ -110,7 +208,7 @@ ReaderCheck:
                 Parser\document\close(document)
                 Arena\arena\release(own)
                 return: 1
-            printed :@char ParserStreamCheck\arena_document_comments\rendered(own document 0)
+            printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
             matched :int 0
             if: printed != 0
                 matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)

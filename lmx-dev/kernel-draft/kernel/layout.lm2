@@ -263,16 +263,17 @@ layout:
     # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the values it has read (a name is bound to its
     # value when the value is made: the relation of names is keyed by the address of the value), where its Structure is to stand in the list below (a place kept when it
     # opened, so that what a shallower line puts in the list below stands after it), the line it was opened on (a Frame opened on the line being read is a short form) and
-    # whether the line had fields after its colon (the later lines are then one anonymous Structure)
+    # whether the line had fields after its colon (the later lines are then one anonymous Structure); of a bracket, the sign it waits for; and whether something stands
+    # since the last separator (a comma where nothing does keeps a skipped position)
     ReadList:
         below :@ReadList
-        kind :int
+        kind :int, closer :char
         head :@KernelLmx
         level :size_t
         values :@@byte
         count :size_t, room :size_t
         slot :size_t, line :size_t
-        tail :int
+        tail :int, mark :int
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t

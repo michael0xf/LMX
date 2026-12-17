@@ -5,7 +5,8 @@ include: "<stddef.h>"
 # (the fields a list has read) and up (the lists under it); it looks at no later line, except that the comment lines of a run are passed over before the line after them
 # gives the level they stand at no shallower than: a comment line stands at its own level, but no shallower than the line after it (a blank line and the end count as 0).
 # FORM (1) of the plan (10.5, R0): the root, the levels of indented lines, words and numbers as atoms, `head:` with its tail and its vertical body, comment lines and the
-# comment that ends a line, blank lines. What it does not write yet it REFUSES AS SUCH (code 99, "form not written yet") and never reads wrongly: the gate is `wrong = 0`.
+# comment that ends a line, blank lines. FORM (2), first part: the brackets ( ) and [ ] of one line, a group, a call, an index, and the comma with its skipped positions.
+# What it does not write yet it REFUSES AS SUCH (code 99, "form not written yet") and never reads wrongly: the gate is `wrong = 0`.
 # It answers with the document of the old reader (Parser arena_source_count open), so that the tests and the printers of the old reader serve it: `root` is the Structure
 # of the text, or `code`, `line`, `column` and `message` say why it was refused.
 Reader:
@@ -15,6 +16,7 @@ Reader:
         root :int 0
         body :int 1
         anon :int 2
+        bracket :int 3
     # what a line is: a line with fields, a blank line, the end of the text (also a last line of spaces), a line of a comment alone
     shape:
         item :int 0
@@ -203,6 +205,7 @@ Reader:
                 list\room := room
             list\values[list\count] := value
             list\count := list\count + 1U
+            list\mark := 1
             return: 0
     ---
     state_list_text_count_to_int:
@@ -211,13 +214,17 @@ Reader:
         const: text :@char
         count :size_t
         return: int
-        # a comment keeps its text: a field named # that no reading of the fields counts
+        # a comment keeps its text: a field named # that no reading of the fields counts, so it is no field that stands since the last separator
         comment:
             written :@byte Literal\arena_bytes_count\text(state\arena text count)
             mark :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
             if: written = 0 || mark = 0 || Names\arena_address_record\bind(state\arena written mark) != 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            return: Reader\state_list_value_to_int\append(state list written)
+            kept :int list\mark
+            if: Reader\state_list_value_to_int\append(state list written) != 0
+                return: 1
+            list\mark := kept
+            return: 0
     ---
     state_end_to_size_t:
         state :@ReadState
@@ -395,7 +402,13 @@ Reader:
             state\at := first
             if: Reader\state_stop_to_int\elements(state stop) != 0
                 return: 1
+            # a bracket that the line leaves open goes on over the next lines: a form that is not written yet
             list :@ReadList state\open
+            while: list\kind != Reader\kind\root
+                if: list\kind = Reader\kind\bracket
+                    return: Reader\state_code_at_message\refuse(state 99 end "form not written yet")
+                list := list\below
+            list := state\open
             while: list\kind = Reader\kind\body && list\line = state\line
                 list\tail := list\count != 0U
                 list := list\below
@@ -416,7 +429,7 @@ Reader:
                     break
                 if: Scan\text_end_index_start_to_int\comment_at(text stop state\at) != 0
                     return: Reader\state_at_stop_to_int\trailing(state state\at stop)
-                if: Reader\state_at_stop_to_int\piece(state state\at stop) != 0
+                if: Reader\state_at_stop_to_int\element(state state\at stop) != 0
                     return: 1
             return: state\code != 0
     ---
@@ -430,8 +443,75 @@ Reader:
             while: home\kind = Reader\kind\body && home\line = state\line
                 home := home\below
             return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) stop - at - 1U)
-        # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here. Any other
-        # byte, a sign, a bracket, a quote, a `@` or a Mix mark inside a word, is a form that is not written yet.
+        # what stands at the position: a bracket, a closer, a separator, or a piece
+        element:
+            c :char state\text[at]
+            if: c = '(' || c = '['
+                return: open()
+            if: c = ')' || c = ']'
+                return: shut()
+            if: c = ',' || c = ';'
+                return: separator()
+            return: piece()
+        # A ( or a [ where a field starts (after a space, a separator, a colon or another bracket): a group, or the Structure named [. A [ after a ] is a Square of its own
+        # (a[i][j] is the index a[ and then the Square [j]). One glued to a word is the call or the index of that word, which `piece` reads; a ( glued to anything else
+        # and a [ glued to anything else are forms that are not written yet.
+        open:
+            text :@char state\text
+            before :char 32
+            if: at != 0U
+                before := text[at - 1U]
+            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != ':' && (before != ']' || text[at] != '[')
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            head :@KernelLmx 0
+            sign :char ')'
+            if: text[at] = '['
+                head := Names\arena_bytes_count\intern(state\arena "[" 1U)
+                sign := ']'
+                if: head = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
+            if: list = 0
+                return: 1
+            list\closer := sign
+            state\at := at + 1U
+            return: 0
+        # A ) or a ]: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
+        # at its place (the old reader's code, in a head position, in a list and at the end of an item alike)
+        shut:
+            list :@ReadList state\open
+            while: list\kind = Reader\kind\body && list\line = state\line
+                if: Reader\state_list_to_int\close(state list) != 0
+                    return: 1
+                list := state\open
+            if: list\kind != Reader\kind\bracket || list\closer != state\text[at]
+                if: state\text[at] = ')'
+                    return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing parenthesis")
+                return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing bracket")
+            if: state\column_count > list\level
+                state\column_count := list\level
+            if: Reader\state_list_to_int\close(state list) != 0
+                return: 1
+            state\at := at + 1U
+            return: 0
+        # A comma parts the fields. Where nothing stands since the last separator it keeps a skipped position in a bracket and in the body of a short form (a list that
+        # expects a field from its start), and no other list keeps one: the fields of a line itself take the comma as it is, with no mark of it in the graph. A semicolon
+        # is a form that is not written yet.
+        separator:
+            list :@ReadList state\open
+            if: state\text[at] = ';'
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: list\mark = 0 && (list\kind = Reader\kind\bracket || (list\kind = Reader\kind\body && list\line = state\line))
+                skip :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\absent_pointer(state\arena))
+                if: skip = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_list_value_to_int\append(state list skip) != 0
+                    return: 1
+            list\mark := 0
+            state\at := at + 1U
+            return: 0
+        # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here; a ( or a [ glued
+        # after a word makes it the head of a bracket. Any other byte, a sign, a quote, a `@` or a Mix mark inside a word, is a form that is not written yet.
         piece:
             text :@char state\text
             number :int Scan\text_end_index_start_to_int\number_at(text stop at)
@@ -443,6 +523,8 @@ Reader:
                 i := i + 1U
             if: past <= at || i < past
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: past < stop && number = 0 && (text[past] = '(' || text[past] = '[')
+                return: Reader\state_at_past_to_int\bracketed(state at past)
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
@@ -460,6 +542,29 @@ Reader:
         state :@ReadState
         size_t: at past
         return: int
+        # A word with a ( or a [ glued after it: the head of a call, or of an index (the Structure is named by the word and the [); the bracket is open from here
+        bracketed:
+            size :size_t past - at
+            head :@KernelLmx 0
+            sign :char ')'
+            if: state\text[past] = '('
+                head := Names\arena_bytes_count\intern(state\arena state\text + at size)
+            else:
+                sign := ']'
+                spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))
+                if: spelled = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                Memory\destination_source_count\copy(spelled state\text + at size)
+                spelled[size] := '['
+                head := Names\arena_bytes_count\intern(state\arena spelled size + 1U)
+            if: head = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
+            if: list = 0
+                return: 1
+            list\closer := sign
+            state\at := past + 1U
+            return: 0
         # One written word. A number keeps its spelling, as a record of a literal spelling named by it, which the builder types; any other word is an atom named by its
         # spelling.
         word:

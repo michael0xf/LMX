@@ -19,7 +19,7 @@ GraphTablesCheck:
         absent_type :@KernelLmx Types\arena_item\absent(arena Types\arena_to_ref_lmx\pointer(arena))
         if: Records\value\type_of((cast: (@byte) slots[0])) != absent_type || Types\item\bytes(absent_type) != 0U
             return: 3
-        if: slots[0] != slots[1] || slots[1] != slots[2] || slots[2] != slots[3]
+        if: Records\value\type_of((cast: (@byte) slots[1])) != absent_type || Records\value\type_of((cast: (@byte) slots[2])) != absent_type || Records\value\type_of((cast: (@byte) slots[3])) != absent_type
             return: 22
         @KernelLmx:
             first := Graph\arena_parent_count\create(arena data 0U)

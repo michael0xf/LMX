@@ -103,12 +103,15 @@ NamesIndexCheck:
             mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena first)
             if: mark = 0 || mark\root != first || mark\registry != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != mark || OperatorRegistry\arena_root_to_ref_mark\make(arena first) != mark
                 return: 24
-            mark\registry := second
+            table :@RegistryTable (cast: (@RegistryTable) Arena\arena_count_alignment\allocate(arena, sizeof(RegistryTable), sys.alignof(RegistryTable)))
+            if: table = 0
+                return: 29
+            mark\registry := table
             other :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena second)
             if: other = 0 || other = mark || other\root != second || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != mark || OperatorRegistry\arena_root_to_ref_mark\find(arena second) != other
                 return: 25
             held :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\find(arena first)
-            if: held = 0 || held\registry != second
+            if: held = 0 || held\registry != table
                 return: 26
             if: Names\arena_to_int\forget(arena) != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena second) != 0
                 return: 27

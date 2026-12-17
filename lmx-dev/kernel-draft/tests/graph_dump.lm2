@@ -454,7 +454,7 @@ GraphDump:
                     return
                 width :size_t Types\item\bytes(typed)
                 if: Types\item_to_ref_lmx\numeric(typed) = Types\arena_to_ref_lmx\floating_class(arena)
-                    floating_width\add(place width)
+                    floating_type\add(place typed)
                     return
                 magnitude :ulonglong source_width\read(place width)
                 if: Types\item_to_ref_lmx\numeric(typed) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(place width) != 0
@@ -482,40 +482,49 @@ GraphDump:
                     return: (cast: (ulonglong) (cast: (@uint) source)@)
                 return: (cast: (@ulonglong) source)@
         ---
-        floating_width:
+        floating_type:
             floating :@byte
-            width :size_t
+            type :@KernelLmx
+            # a floating value as the Printer writes it (Printer state_place_type_hex floating): the fewest digits that read back as the value at the precision of its TYPE, a point or an exponent that keeps it
+            # floating when read again (`.0` where the digits have none, so that `1.0` is not `1.`), and the suffix of its TYPE, `f` for a float and `L` for an ldouble, none for a double
             add:
-                value :double 0
-                if: width = sizeof(float)
-                    value := (cast: (double) (cast: (@float) floating)@)
+                single :int (type = Literal\arena_spelled\system(arena "float"))
+                longer :int (type = Literal\arena_spelled\system(arena "ldouble"))
+                number :ldouble 0
+                if: single != 0
+                    number := (cast: (ldouble) (cast: (@float) floating)@)
                 else:
-                    if: width = sizeof(double)
-                        value := (cast: (@double) floating)@
+                    if: longer != 0
+                        number := (cast: (@ldouble) floating)@
                     else:
-                        value := (cast: (double) (cast: (@ldouble) floating)@)
+                        number := (cast: (ldouble) (cast: (@double) floating)@)
                     ---
-                buffer :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+                buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
                 if: buffer = 0
                     return
-                # the fewest digits that read back as the value
                 precision :int 1
-                c.snprintf(buffer 64U "%.*g" precision value)
-                while: precision < 17
-                    exact :int (Memory\text_end_to_double\parse(buffer 0) = value)
-                    if: width = sizeof(float)
-                        exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) value)
-                    if: exact != 0
-                        break
+                exact :int 0
+                while: exact = 0 && precision <= 36
+                    Memory\buffer_count_precision_value\digits(buffer 96U precision number)
+                    if: single != 0
+                        exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) number)
+                    else:
+                        if: longer != 0
+                            exact := Memory\text_end_to_ldouble\parse(buffer 0) = number
+                        else:
+                            exact := Memory\text_end_to_double\parse(buffer 0) = (cast: (double) number)
+                        ---
                     precision := precision + 1
-                    c.snprintf(buffer 64U "%.*g" precision value)
                 word\add(buffer)
-                # a floating value keeps a point, by which it stays floating when read again
                 i :size_t 0U
-                while: buffer[i] != 0 && buffer[i] != '.' && buffer[i] != 'e' && buffer[i] != 'n'
+                while: buffer[i] != 0 && buffer[i] != '.' && buffer[i] != 'e' && buffer[i] != 'p' && buffer[i] != 'n'
                     i := i + 1U
                 if: buffer[i] = 0
-                    word\add(".")
+                    word\add(".0")
+                if: single != 0
+                    word\add("f")
+                if: longer != 0
+                    word\add("L")
                 Memory\address\free(buffer)
         ---
         # a character between marks, ' or ": the mark and the backslash escaped, as the control characters are; a wide one
@@ -594,7 +603,16 @@ GraphDump:
                     return
                 bytes :size_t Types\item\bytes(target)
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
-                    floating_width\add(literal bytes)
+                    # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name says (`0.3`, `4.0`,
+                    # `1e21`), as an integer of the decimal family that has a name is (suffix below); a number typed from its text has no name, and a suffix `L` ends its name in a letter
+                    if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+                        named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) literal))
+                        if: named != 0 && length(named) != 0U
+                            ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
+                            if: ending >= '0' && ending <= '9'
+                                bytes_count\add((cast: (@char) named\storage) length(named))
+                                return
+                    floating_type\add(literal target)
                     return
                 value :ulonglong source_width\read(literal bytes)
                 if: family = Types\arena_to_ref_lmx\hex(arena)

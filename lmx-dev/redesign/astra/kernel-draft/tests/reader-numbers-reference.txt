@@ -292,10 +292,10 @@ structure fields=1
 'a' = 97
 structure fields=1
   atom "1"
-== fold_a_sum_of_two_floating_numbers_is_exact 10 31 2
+== fold_a_sum_of_two_floating_numbers_is_exact 10 32 2
 1.5 + 2.5
 structure fields=1
-  atom "4."
+  atom "4.0"
 == fold_an_integer_beside_a_floating_number_is_floating 8 32 2
 1 + 2.5
 structure fields=1
@@ -472,54 +472,54 @@ structure fields=1
 0.5 + 0.25
 structure fields=1
   atom "0.75"
-== fold_a_floating_product_whose_value_is_whole_keeps_its_point 8 31 2
+== fold_a_floating_product_whose_value_is_whole_keeps_its_point 8 32 2
 1.5 * 2
 structure fields=1
-  atom "3."
+  atom "3.0"
 == fold_a_quotient_that_is_a_finite_decimal 8 33 2
 1 / 4.0
 structure fields=1
   atom "0.25"
-== fold_a_quotient_with_an_exponent 8 33 2
+== fold_a_quotient_with_an_exponent 8 34 2
 1e3 / 8
 structure fields=1
-  atom "125."
+  atom "125.0"
 == fold_a_negative_floating_number_is_one_number 5 33 2
 -0.5
 structure fields=1
   atom "-0.5"
-== fold_a_difference_that_is_zero 10 31 2
+== fold_a_difference_that_is_zero 10 32 2
 0.5 - 0.5
 structure fields=1
-  atom "0."
-== fold_a_negative_quotient 11 32 2
+  atom "0.0"
+== fold_a_negative_quotient 11 33 2
 -1.5 / 0.5
 structure fields=1
-  atom "-3."
-== fold_the_group_of_a_floating_operation_goes_with_it 17 31 2
+  atom "-3.0"
+== fold_the_group_of_a_floating_operation_goes_with_it 17 32 2
 (0.5 + 0.25) * 4
 structure fields=1
-  atom "3."
-== fold_a_large_result_takes_an_exponent 10 34 2
+  atom "3.0"
+== fold_a_large_result_takes_an_exponent 10 33 2
 1e20 * 10
 structure fields=1
-  atom "1e+21"
-== fold_a_small_result_takes_an_exponent 14 34 2
+  atom "1e21"
+== fold_a_small_result_takes_an_exponent 14 33 2
 0.000001 / 10
 structure fields=1
-  atom "1e-07"
-== fold_a_small_floating_product 15 37 2
+  atom "1e-7"
+== fold_a_small_result_keeps_a_point 15 38 2
 0.00001 * 1.25
 structure fields=1
-  atom "1.25e-05"
-== fold_a_small_result_with_a_fraction_takes_an_exponent 17 37 2
+  atom "0.0000125"
+== fold_a_small_result_with_a_fraction_takes_an_exponent 17 36 2
 0.0000001 * 1.25
 structure fields=1
-  atom "1.25e-07"
-== fold_a_large_result_with_a_fraction_takes_an_exponent 10 36 2
+  atom "1.25e-7"
+== fold_a_large_result_with_a_fraction_takes_an_exponent 10 35 2
 1e20 * 15
 structure fields=1
-  atom "1.5e+21"
+  atom "1.5e21"
 == fold_a_comparison_of_floating_numbers_is_open_true 8 30 2
 0.5 < 1
 structure fields=1
@@ -548,12 +548,12 @@ structure fields=1
 0.0 || 0
 structure fields=1
   atom "0"
-== fold_the_declared_value_is_a_floating_number 19 92 2
+== fold_the_declared_value_is_a_floating_number 19 93 2
 x :float 0.1 + 0.2
 structure fields=1
   frame head="float" body=structure fields=2
     atom "x"
-    atom "0.3"
+    atom "0.3f"
 == fold_a_conditional_with_a_true_condition_is_its_first_arm 10 31 2
 1 ? 2 : 3
 structure fields=1
@@ -603,18 +603,18 @@ structure fields=1
     atom "a"
     atom "2~"
     atom "3~"
-== fold_a_division_by_zero_of_a_floating_number_stays 8 89 2
+== fold_a_division_by_zero_of_a_floating_number_stays 8 90 2
 1.0 / 0
 structure fields=1
   frame head="/" body=structure fields=2
-    atom "1.~"
+    atom "1.0~"
     atom "0~"
-== fold_a_quotient_that_is_no_finite_decimal_stays 8 89 2
+== fold_a_quotient_that_is_no_finite_decimal_stays 8 90 2
 1 / 3.0
 structure fields=1
   frame head="/" body=structure fields=2
     atom "1~"
-    atom "3.~"
+    atom "3.0~"
 == fold_a_remainder_of_a_floating_number_stays 8 90 2
 0.5 % 2
 structure fields=1
@@ -627,17 +627,17 @@ structure fields=1
   frame head="<<" body=structure fields=2
     atom "0.5~"
     atom "1~"
-== fold_a_floating_number_with_the_suffix_f_stays 11 92 2
+== fold_a_floating_number_with_the_suffix_f_stays 11 93 2
 0.1f + 0.2
 structure fields=1
   frame head="+" body=structure fields=2
-    atom "0.1~"
+    atom "0.1f~"
     atom "0.2~"
-== fold_a_floating_number_with_the_suffix_l_stays 9 90 2
+== fold_a_floating_number_with_the_suffix_l_stays 9 91 2
 0.5L * 2
 structure fields=1
   frame head="*" body=structure fields=2
-    atom "0.5~"
+    atom "0.5L~"
     atom "2~"
 == fold_a_coefficient_beyond_64_bits_stays 27 109 2
 12345678901234567890.5 + 1
@@ -657,8 +657,8 @@ structure fields=1
   frame head="*" body=structure fields=2
     atom "1e5000~"
     atom "1~"
-== fold_the_minus_of_a_floating_zero_stays 5 75 2
+== fold_the_minus_of_a_floating_zero_stays 5 76 2
 -0.0
 structure fields=1
   frame head="-" body=structure fields=1
-    atom "0.~"
+    atom "0.0~"

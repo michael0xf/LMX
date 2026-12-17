@@ -1,0 +1,49 @@
+== marker_empty_comment 16 56 1
+a
+---
+    # c
+b
+structure fields=3
+  atom "a"
+  comment " c"
+  atom "b"
+== marker_empty_two_comments 24 71 1
+a
+---
+    # c
+    # d
+b
+structure fields=4
+  atom "a"
+  comment " c"
+  comment " d"
+  atom "b"
+== marker_wrap_empty_comment 27 101 1
+a: x
+    ---
+        # c
+b
+structure fields=2
+  frame head="a" body=structure fields=2
+    atom "x"
+    comment " c"
+  atom "b"
+== marker_wrap_comment_then_line 31 130 1
+a: x
+    ---
+        # c
+    y
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=2
+      comment " c"
+      atom "y"
+== marker_comment_at_next_level 18 70 1
+---
+    # c
+    x
+structure fields=1
+  structure fields=2
+    comment " c"
+    atom "x"

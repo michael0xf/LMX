@@ -215,6 +215,11 @@ ThreadCheck:
                 return: 64
             if: Thread\item_entry_now\turn(child 0 120U) != Thread\status\stopped || Thread\item_to_size_t\count(child) != 0U
                 return: 65
+            # the stopped turn leaves the child's handoff_ready at 0: the driver that stopped it gives it back once, below (CORE §7);
+            # a turn that gives back as well would write it here (repair 3, fail before: 1)
+            stopped_child_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+            if: Memory\flag\load(stopped_child_fields\handoff_ready) != 0
+                return: 79
             if: Arena\arena_address\owns_value(child_arena, (cast: (@byte) grandchild)) = 0 || Thread\item_to_ref_KernelArena\arena(grandchild) != 0
                 return: 66
             # the driver's last acts concerning its stopped children, grandchildren first: retire, then relinquish (give_back)

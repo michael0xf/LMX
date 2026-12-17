@@ -2,23 +2,22 @@
 
 Base: 3c8b59780 (repair 1b). Rules: fable_pc letters FABLE-HANDOFF-RULES-1217 and -2-1217; the rule sentences are docs/spec/CORE.md#child-end-control-cells (lines 701-722) and html §15.5.1.
 
-Repairs 2 and 6 are written and uncommitted (orphan.lm2 maintain and reclaim, settle.lm2 closing_children, executor test exits 256-262); their fail-before and pass-after runs are pending the S67 window.
+Status (17 December): repairs 2, 3, 6 and 7 are committed on the chain; repair 4 is WITHDRAWN (its state is unreachable, by observation); repair 5 carries the observed state only. The executor half of repair 4 is not in the chain. Rule of the observation (Opus, 17 December): code stays only where a test fails without it.
 
-## Repair 3: the stopped turn gives back once (thread.lm2 lines 728-730)
-- Remove `retire` and `relinquish` from the stopped path. The stopped turn settles its own level and answers `stopped`; the manager (manager.lm2 about 168) or the lane (running_lane.lm2 69-70) gives back, once, as its last act.
-- Test without a race: request the stop of an inline child; `Thread\item_ticks_now\step` on it answers `stopped`, `handoff_ready` 0, entry `stepped`; one manager round: `handoff_ready` 1, entry `retired`.
-- Static check (later): who may call `relinquish`: manager step, lane start, lane end, give_back, executor close.
+## Repair 3: the stopped turn gives back once (thread.lm2 lines 728-730) — committed (3b868c9ef)
+- The stopped path settles its own level and answers `stopped`; the driver that stopped the child (the manager or the lane) gives it back, once.
+- Test (tests/thread.lm2): after the stopped turn the child's `handoff_ready` is 0. Fail before (94275e93e): thread rc 79; pass after: thread rc 0, executor rc 0.
 
-## Repair 4: a child whose lane has ended is taken over (one method, called from two places)
-- Method for one child: entry `lane`, lane ended, not ready: `RunningLane\schedule\join`, then entry `stepped`. Answers deferred while the packet is not done; leave the entry `lane` and retry later. The parent writes the entry (its own data), not the cell.
-- Call it from `Settle children` (settle.lm2) before the skip test, and from the executor stage `retired` before `give_back`. The stub R0 has no parent, so `children` never reaches it.
-- Executor, R0 on its own lane: stage `stop` returns 1 while `Thread\item_to_int\lane_ended(thread) = 0` (the watchdog stays armed; the next attempt goes on). Replace `retire` + `relinquish` in `retired` by `give_back(thread)`.
-- Test: a child on its own lane with limit 20 and a body that goes on; after the lane ended, one parent step makes the entry `stepped`; the close ends. (RunningManager would start a new lane with the same overdue schedule: renew the wait first.)
+## Repair 4: WITHDRAWN — the state the take-over would handle is unreachable, by observation
+- The take-over was for a lane child that has ended and is not ready (`lane_ended` 1, `ready` 0). Probes on Windows (scratch, not in the repository):
+  - a stop from above of a lane child inside its body (lane_probe_a): rc 13 — the lane ended, `running` 0, `handoff_ready` 1, `ready` 1;
+  - the translation service child of R0 under the close watchdog (lane_probe_b): rc 0 — `close` answered 0 at once, with no deferred answer; the child was gone after the close;
+  - R0 on its own lane stopped by its watchdog: not constructible — the kernel starts lanes only for children (manager_running.lm2:76) and for the services' own threads (parser_service.lm2:49, translation_service.lm2:140); R0 runs in the caller's loop (executor.lm2:214-235).
+- Rule: provenance/semantics-sources/l1.txt:1055-1057: "1 is written by the Message itself when it has left its last turn and nothing native uses its arena: the arena may be attached (19.29.7, 19.29.8)". The lane writes the cell at its end (thread.lm2:611), so a lane that has ended is ready.
+- Removed from the chain: the take-over (settle.lm2 `owner_target`, its call in `children`) and its test (running.lm2 `lane_takeover`).
+- Executor half (stage `stop` answers 1 while `lane_ended` is 0; `give_back` in `retired`): not in the chain; no test needed it on Windows (executor, thread, running and executor_mail pass without it).
 
-## Repair 5: a moved child keeps its state (service.lm2 line 225, orphan.lm2 adopt)
-- The new entry carries the previous state, read before `parent_child\remove` (which deletes the old row). `retired` too. Without a former parent: `lane` if the schedule holds a lane, else `stepped`.
-- `adopt` (orphan.lm2:91 `Schedule\item_now\wait`): skip when the carried state is `lane` (the living lane ticks that schedule on its own thread).
-- Carry the facts of the old row too: `ended`, `body`, `success`, `overdue`.
-- Test: `RunningWork\arena_entry_argument\prepare` without `launch` gives a lane not yet ended. Put it into the schedule with `member(child Service\member\lane)`, adopt the child, step the owner past the limit: entry `lane`, `handoff_ready` 0, owner still holds the child; `launch` the lane and wait for `ended`: `handoff_ready` 1, written by the lane; a later owner step reclaims the child.
-
-## Status: no code for 3 to 5 is in any commit yet; each repair is written with its race-free test (fable_pc cleared them).
+## Repair 5: a moved child keeps its state (service.lm2 line 225, orphan.lm2 adopt) — state only, observed
+- Observed (probe_r5, Windows, window 2: rc 2): the orphan was set to `retired` in its previous parent's registry; the adoption succeeded; the owner's registry did not keep `retired` (service.lm2:225 writes `stepped`). The printed run of the test is recorded below when it exists.
+- Carried: the state, read in `adopt` before `parent_child remove` and written to the owner's new row after the append. Test: tests/orphan_carry.lm2 — `retired` before the adoption and `retired` after it (pass: 0).
+- Not carried, for lack of an observation: `ended`, `body`, `success`, `overdue`. Not written: the wait skip for a lane state (no lane orphan was built).

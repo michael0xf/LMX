@@ -210,14 +210,12 @@ Walk:
         # reads a bare link otherwise: the contents of the linked Array are grouped within their own region; LMX_semantics.en.md `lmx` is a typed pointer to an LMX Structure, `@link@ = link`)
         link:
             return: (cast: (int) (type != 0 && type = Types\arena_to_ref_lmx\structure(arena)))
-        # whether it is a Structure of the source, which serves as its own description («For a user Structure the Structure itself serves as that description», semantics): its cells are its declarations. It is
-        # no TYPE of the system, no pointer, no Array, not the TYPE lmx, and it has a parent in the graph and cells of its own
+        # whether it is the description of a Structure of the source: a row of the family of lmx that is not the TYPE lmx itself and has the Structure as its target (Walk state_owner_to_ref_lmx described)
         structure:
-            if: type = 0 || type = Types\arena_to_ref_lmx\structure(arena) || length(type) = 0U || type\parent = 0
+            if: type = 0 || type = Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            if: Types\arena_type_to_ref_lmx\system_name(arena type) != 0 || Walk\arena_type_to_int\pointer(arena type) != 0 || Walk\arena_type_to_int\array(arena type) != 0
-                return: 0
-            return: 1
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\structure(arena) && fields\target != 0 && (fields\target)@ != 0))
         # whether it is an Array, of the family characters: an operation over one is elementwise, which the walk does not write yet
         array:
             if: type = 0
@@ -950,7 +948,7 @@ Walk:
             # the members are read by their declarations, which may name a Structure too, so that the Structures stay known until the last step
             state\structures := 0
             # the TYPE of the path is that of its last member; where that is a pointer to a Structure, or one, the value goes on into an operation that this walk does not write yet
-            if: outcome = 0 && current != 0 && (Walk\arena_type_to_int\structure(arena current) != 0 || Walk\arena_type_to_int\structure(arena Walk\arena_type_to_ref_lmx\target(arena current)) != 0)
+            if: outcome = 0 && state\flow = 0 && current != 0 && (Walk\arena_type_to_int\structure(arena current) != 0 || Walk\arena_type_to_int\structure(arena Walk\arena_type_to_ref_lmx\target(arena current)) != 0)
                 outcome := Walk\state_form_to_int\note(state "structure")
             if: outcome = 0
                 out\sort := Expression\sorts\value
@@ -1113,11 +1111,13 @@ Walk:
         step:
             arena :@KernelArena state\arena
             container :@KernelLmx current
-            while: container != 0 && Walk\arena_type_to_int\structure(arena container) = 0 && Walk\arena_type_to_int\pointer(arena container) != 0
+            while: container != 0 && Walk\arena_type_to_int\pointer(arena container) != 0
                 pointer_fields :@KernelTypeFields (cast: (@KernelTypeFields) container\storage)
                 container := (cast: (@KernelLmx) (pointer_fields\target)@)
             if: container = 0 || Walk\arena_type_to_int\structure(arena container) = 0
                 return: 0
+            described_fields :@KernelTypeFields (cast: (@KernelTypeFields) container\storage)
+            container := (cast: (@KernelLmx) (described_fields\target)@)
             state\wanted := Names\arena_slot\lookup(arena slot)
             state\hits := 0
             state\unknown := 0
@@ -1239,7 +1239,7 @@ Walk:
         # (state_name_to_ref_lmx), a pointer to it for each @ the word starts with; 0 where the word names none
         structure:
             arena :@KernelArena state\arena
-            if: state\structures = 0 || head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
+            if: (state\structures = 0 && state\flow = 0) || head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             ats :size_t Builder\word\ats(head)
             if: ats >= length(head)
@@ -1252,9 +1252,12 @@ Walk:
             found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state tail)
             if: found = 0 && state\named > 1
                 state\ambiguous := 1
-            if: found = 0 || ats = 0U
-                return: found
-            return: Builder\arena_type_count\pointers(arena found ats 0)
+            if: found = 0
+                return: 0
+            described :@KernelLmx Walk\state_owner_to_ref_lmx\described(state found)
+            if: described = 0 || ats = 0U
+                return: described
+            return: Builder\arena_type_count\pointers(arena described ats 0)
         # the same where the head word starts with @: only a pointer to a Structure is a TYPE that the walk carries (a value of a Structure, `x :Rec`, is F2c); a bare head word is a block that calls, which
         # declares nothing («in CODE `Struct1: Struct2` calls `Struct1`», semantics, structural forms declare or call)
         pointed:
@@ -1263,6 +1266,18 @@ Walk:
             if: Builder\word\ats(head) = 0U
                 return: 0
             return: Walk\state_head_to_ref_lmx\structure(state head)
+    ---
+    state_owner_to_ref_lmx:
+        state :@WalkState
+        owner :@KernelLmx
+        return: @KernelLmx
+        # the TYPE descriptor of a Structure of the source: a row of the family of lmx whose target is the Structure (a user Structure is the description of its values, semantics), interned like any
+        # row, so that a pointer to it is one descriptor and Types and Admission read it as the fields of a TYPE that is no number and no pointer; 0 where memory is short
+        described:
+            arena :@KernelArena state\arena
+            if: owner = 0
+                return: 0
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) owner 0 0 0 0)
     ---
     state_operands_which_assign_to_ref_lmx:
         state :@WalkState

@@ -106,6 +106,7 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
+                state\flow := (cast: (int) (Platform\name\environment("LMX_WALK_FLOW") != 0))
                 key :@LowerText LowerOut\to_ref_text\new()
                 if: key = 0
                     return: 1

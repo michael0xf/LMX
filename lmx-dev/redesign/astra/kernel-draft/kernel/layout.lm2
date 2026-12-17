@@ -968,6 +968,8 @@ layout:
         named :int
         # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
         structures :int
+        # 1 where a pointer to a Structure of the source is a TYPE everywhere, as the shadow measures it (LMX_WALK_FLOW); 0 where it is a TYPE only in a path
+        flow :int
         # whether the TYPE head of the name wanted names two Structures of one level (a name that is ambiguous without an occurrence, B5)
         ambiguous :int
         # 1 where an integer as written other than 0 took the TYPE of a pointer as an address in the expression walked: its text is not written yet (it is written with a cast to the TYPE)

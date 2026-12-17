@@ -4425,6 +4425,146 @@ probe:
 list code
   (+ (* a<int> 2<int>)<int> 12<int>)<int>
 text <place> * 2 + 12
+== fold_the_right_side_of_an_assignment_is_finished 646 54
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := 1 + 2
+list code
+  (:= a<int> 3<int>)<int>
+text <place> := 3
+== fold_the_right_side_of_a_compound_assignment_is_finished 646 54
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a += 2 * 3
+list code
+  (+= a<int> 6<int>)<int>
+text <place> += 6
+== fold_the_branches_of_a_conditional_are_finished 653 42
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a ? 1 + 1 : 2 * 3
+list code
+  (? a<int> 2<int> 6<int>)<int>
 == fold_a_floating_operation_stays_for_the_next_step 646 52
 Rec:
     m :int 1

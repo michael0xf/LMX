@@ -325,6 +325,30 @@ structure fields=1
     frame head="+" body=structure fields=2
       atom "x"
       atom "4"
+== fold_the_branches_of_a_conditional_are_finished_and_the_conditional_waits_for_its_condition 18 100 2
+a ? 1 + 1 : 2 * 3
+structure fields=1
+  frame head="?:" body=structure fields=3
+    atom "a"
+    atom "2"
+    atom "6"
+== fold_a_compound_assignment_has_a_finished_right_side 11 87 2
+n += 2 * 3
+structure fields=1
+  frame head="+=" body=structure fields=2
+    atom "n"
+    atom "6"
+== fold_a_negative_number_is_assigned 8 88 2
+x := -1
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "-1"
+== fold_a_negative_number_is_returned 11 79 2
+return: -1
+structure fields=1
+  frame head="return" body=structure fields=1
+    atom "-1"
 == fold_a_block_condition_is_finished 10 74 2
 if: 1 + 1
 structure fields=1

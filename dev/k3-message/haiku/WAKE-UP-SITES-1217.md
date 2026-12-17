@@ -97,3 +97,17 @@ Target: a wait on the gate message and on the reply message (the timeout stays a
 - Total: 35, as in the grep.
 
 Source of the list: the grep above on `63e45a5dd`; the per-site wait conditions were read from the code of that commit.
+
+## 4. Required tests of the slice (added 17 December, by Opus's order)
+
+The following tests are required of the wake-up slice; the slice is not complete without them.
+
+- **R0 on its own lane at the first close** (repair 1b, third case, moved here by Opus's ruling of 17 December). R0 runs on its own lane
+  (`RunningLane\arena_schedule\start` over R0's schedule, as `running.lm2` does) with an entry that is a long loop observing `running`. The
+  first close of the executor, while the lane runs, must answer 1 and leave the watchdog armed (`fields\watchdog` non-zero). After the lane
+  ends, the close must answer 0 within its bounded retries. Before repair 1b the disarm came first and the watchdog was gone while the lane
+  ran, so the check fails there. The entry and the lane harness are part of this slice; the test lives with the executor tests.
+
+Two more required parts of the same R0-on-a-lane test (Opus, 17 December, from fable_pc's FABLE-HANDOFF-RULES-2-1217; details in RULES-3-5-CHAIN.md):
+- The close waits for R0's lane before stage `levels`: it answers 1 with the watchdog armed while `Thread\item_to_int\lane_ended(thread) = 0`.
+- R0's lane ending on its limit while R0 still runs calls the take-over of repair 4 (entry `lane`, lane ended, not ready: join, then `stepped`) from stage `retired`, before `give_back`.

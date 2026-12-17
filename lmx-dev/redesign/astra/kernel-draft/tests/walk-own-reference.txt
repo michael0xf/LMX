@@ -5456,7 +5456,7 @@ probe:
 list code
   (\ q<@Rec> link<@Rec> m<int>)<int>
 text <place>\link\m
-== path_ending_in_a_pointer_to_a_structure_is_not_written_yet 657 26
+== path_ending_in_a_pointer_to_a_structure 657 59
 Rec:
     m :int 1
     wide :long 2L
@@ -5502,7 +5502,8 @@ probe:
     run:
         q\link
 list code
-  nyw structure
+  (\ q<@Rec> link<@Rec>)<@Rec>
+text <place>\link
 == member_whose_type_is_exposed_at_the_place_of_its_declaration 734 72
 Rec:
     m :int 1

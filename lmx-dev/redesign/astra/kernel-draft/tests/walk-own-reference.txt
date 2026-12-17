@@ -1626,6 +1626,1075 @@ probe:
 list code
   (:= a<int> (% a<int> r<double>)<?>)<?>
 text refused
+== comparison_of_two_numbers_is_an_int 641 38
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a < r
+list code
+  (< a<int> r<double>)<int>
+== refuse_relational_of_a_pointer_and_an_integer 641 47
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p < a
+list code
+  (< p<@int> a<int>)<?>
+text refused
+== refuse_relational_of_a_pointer_and_a_double 641 50
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p < r
+list code
+  (< p<@int> r<double>)<?>
+text refused
+== refuse_relational_of_a_pointer_and_the_integer_zero 641 47
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p < 0
+list code
+  (< p<@int> 0<int>)<?>
+text refused
+== comparison_of_two_pointers_of_one_type 641 37
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p < p
+list code
+  (< p<@int> p<@int>)<int>
+== equality_of_a_pointer_and_the_integer_zero 641 36
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p = 0
+list code
+  (= p<@int> 0<int>)<int>
+== equality_of_the_integer_zero_and_a_pointer 641 36
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        0 = p
+list code
+  (= 0<int> p<@int>)<int>
+== refuse_equality_of_a_pointer_and_another_integer 642 48
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p != 1
+list code
+  (!= p<@int> 1<int>)<?>
+text refused
+== refuse_equality_of_a_pointer_and_an_integer_variable 641 47
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p = a
+list code
+  (= p<@int> a<int>)<?>
+text refused
+== refuse_equality_of_pointers_to_two_types 643 51
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p = str
+list code
+  (= p<@int> str<@char>)<?>
+text refused
+== equality_of_pointers_that_are_one_type 643 45
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        pu = px
+list code
+  (= pu<@uint> px<@uint32_t>)<int>
+== logical_of_a_number_and_a_pointer 642 37
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a && p
+list code
+  (&& a<int> p<@int>)<int>
+== logical_of_two_numbers 642 39
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        r || a
+list code
+  (|| r<double> a<int>)<int>
+== conditional_on_a_pointer 645 43
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p ? 1 : 2
+list code
+  (? p<@int> 1<int> 2<int>)<int>
+== increment_after_a_word 639 34
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a++
+list code
+  (post ++ a<int>)<int>
+== increment_of_a_pointer 639 36
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p++
+list code
+  (post ++ p<@int>)<@int>
+== refuse_increment_after_a_number 639 45
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        5++
+list code
+  (post ++ 5<int>)<?>
+text refused
+== refuse_increment_before_a_number 639 44
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        ++5
+list code
+  (pre ++ 5<int>)<?>
+text refused
+== refuse_address_of_a_number 638 43
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @5
+list code
+  (pre @ 5<int>)<?>
+text refused
+== assignment_to_a_word 642 36
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := 1
+list code
+  (:= a<int> 1<int>)<int>
+== assignment_to_a_dereference 643 51
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p@ := 1
+list code
+  (:= (post @ p<@int>)<int> 1<int>)<int>
+== refuse_assignment_to_a_number 642 47
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1 := a
+list code
+  (:= 1<int> a<int>)<?>
+text refused
+== refuse_assignment_to_the_address_of_a_word 643 62
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @a := p
+list code
+  (:= (pre @ a<int>)<@int> p<@int>)<?>
+text refused
 == refuse_two_declarations_at_one_level 680 27
 Rec:
     m :int 1

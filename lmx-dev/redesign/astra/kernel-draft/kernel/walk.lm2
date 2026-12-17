@@ -1486,6 +1486,8 @@ Walk:
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path")
             field :int Printer\arena_place\field(arena step)
+            # the name of the step that is not written yet is told by the shadow (state wanted)
+            state\wanted := name
             if: field = Printer\field\atom
                 if: state\container != 0
                     inner :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\container name)

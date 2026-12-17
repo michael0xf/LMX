@@ -1366,6 +1366,12 @@ Reader:
                     if: count_record = 0
                         return: 0
                     inside[0] := (cast: (@) count_record)
+                    # the count of a square in a TYPE head takes the record of its value, as the pass of Builder gives it to the literals of a composite name before the parent settles:
+                    # the extent of the TYPE is read from the record of a number, not from its spelling
+                    if: Records\value\type_of(count_record) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                        if: Builder\arena_structure_slot\literal(arena square inside) != 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
                 if: ended != 0U
                     terminal :@byte Reader\state_at_past_to_ref_byte\atom(state shut_at past)
                     if: terminal = 0

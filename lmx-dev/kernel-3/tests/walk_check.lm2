@@ -411,7 +411,14 @@ WalkCheck:
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
                 # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
-                    written[used] := ':'
+                    callname :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    lastchar :char 0
+                    if: callname != 0
+                        lastchar := ((cast: (@char) callname\storage))[length(callname) - 1U]
+                    if: lastchar = '['
+                        written[used] := ']'
+                    else:
+                        written[used] := ':'
                     used := used + 1U
             written[used] := '<'
             used := used + 1U

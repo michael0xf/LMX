@@ -196,7 +196,7 @@ WalkCheck:
                     if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form) != 0
                         return: 1
                 if: outcome = 0
-                    used :size_t WalkCheck\state_slot_written_used_to_size_t\tree(state slot written 0U)
+                    used :size_t WalkCheck\state_slot_written_used_given_to_size_t\tree(state slot written 0U 0)
                     written[used] := 0
                     if: used = shown_bytes && Memory\left_right_count\compare(written shown shown_bytes) = 0
                         stats[6] := stats[6] + 1U
@@ -296,18 +296,19 @@ WalkCheck:
                 at := at + 1U
             return: 0
     ---
-    state_slot_written_used_to_size_t:
+    state_slot_written_used_given_to_size_t:
         state :@WalkState
         slot :@@
         written :@char
         used :size_t
+        given :@KernelLmx
         return: size_t
         # the tree of the node at slot in the notation of the reference: a word or a literal as it is spelled, an operation as `(sign operands)` with `pre ` or `post ` before the sign of
-        # a prefix or a suffix operation, and after each node the TYPE the walk gave it, between < and >; the cell of the node stays on the stack while its operands are written
+        # a prefix or a suffix operation, and after each node the TYPE the walk gave it, between < and >; the cell of the node stays on the stack while its operands are written. An open number
+        # shows the TYPE its operation gave it, which the parent says in given
         tree:
             arena :@KernelArena state\arena
-            shown_type :@KernelLmx state\forced
-            state\forced := 0
+            shown_type :@KernelLmx given
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             if: shown_type != 0 && cell\open != 0
@@ -353,18 +354,18 @@ WalkCheck:
                 while: at < length(holder)
                     written[used] := ' '
                     used := used + 1U
-                    state\forced := 0
+                    forcing :@KernelLmx 0
                     if: use = 1 && at = 0U
-                        state\forced := first_shown
+                        forcing := first_shown
                     if: use = 1 && at = 1U
-                        state\forced := second_shown
+                        forcing := second_shown
                     if: use = 4 && at = 1U
-                        state\forced := first_shown
+                        forcing := first_shown
                     if: use = 4 && at = 2U
-                        state\forced := second_shown
+                        forcing := second_shown
                     if: use = 2 && cell\open != 0
-                        state\forced := cell\type
-                    used := WalkCheck\state_slot_written_used_to_size_t\tree(state inner + at written used)
+                        forcing := cell\type
+                    used := WalkCheck\state_slot_written_used_given_to_size_t\tree(state inner + at written used forcing)
                     at := at + 1U
                 state\top := state\top - pushed
                 written[used] := ')'

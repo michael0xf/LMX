@@ -236,9 +236,10 @@ Fold:
                 digits :@KernelLmx (cast: (@KernelLmx) spelling@)
                 text :@char (cast: (@char) digits\storage)
                 count :size_t length(digits)
-                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                row :int Numbers\text_count_to_int\row(text count)
+                if: row < 1 || row > 6
                     return: value\state
-                if: Literal\text_count\floating_form(text count) != 0
+                if: row >= 4
                     return: Fold\text_count_value_to_int\real(text count value)
                 radix :uint 0U
                 read :ulonglong 0ULL

@@ -1062,7 +1062,7 @@ Printer:
                 if: hex != (fields\family = Types\arena_to_ref_lmx\hex(arena))
                     return: 0
                 read :ldouble 0
-                if: Literal\text_count\floating_form(text count) = 0 || Literal\text_count_value\floating(text count @read) != 1
+                if: Numbers\text_count_to_int\floating(text count) = 0 || Literal\text_count_value\floating(text count @read) != 1
                     return: 0
                 suffix :char text[count - 1U]
                 if: suffix = 'f' || suffix = 'F'

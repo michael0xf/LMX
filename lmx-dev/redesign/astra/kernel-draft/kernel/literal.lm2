@@ -238,11 +238,12 @@ Literal:
             characters :@KernelLmx (cast: (@KernelLmx) held@)
             const: text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
-            if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
-                if: Literal\text_count\floating_form(text count) != 0
-                    return: Literal\arena_literal_text_count\floating(arena literal text count)
+            row :int Numbers\text_count_to_int\row(text count)
+            if: row >= 4 && row <= 6
+                return: Literal\arena_literal_text_count\floating(arena literal text count)
+            if: row >= 1 && row <= 3
                 return: Literal\arena_literal_text_count\integer(arena literal text count)
-            if: text[count - 1U] = '\''
+            if: row = 7
                 return: Literal\arena_literal_text_count\character(arena literal text count)
             return: Literal\arena_literal_text_count\wide(arena literal text count)
     ---
@@ -379,7 +380,7 @@ Literal:
         written:
             if: count = 0U
                 return: 0
-            real :int Literal\text_count\floating_form(text count)
+            real :int Numbers\text_count_to_int\floating(text count)
             suffix :char text[count - 1U]
             if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
                 return: place()

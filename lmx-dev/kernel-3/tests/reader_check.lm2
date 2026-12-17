@@ -12,6 +12,8 @@ ReaderCheck:
         root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
         if: root = 0
             return: 1
+        # which tree the files are read from
+        Platform\text\line(root)
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
@@ -216,9 +218,19 @@ ReaderCheck:
         record :size_t
         return: int
         # the records of the parser-set file that the ruling on the semicolon changes (FABLE-SEMICOLON-1216: the wrapper around what follows a short form its own semicolon closed
-        # goes): not compared with the old text. Nine of them have no sign and are written from the rule in reader-own-reference.txt; four have one (operations).
+        # goes): not compared with the old text. Nine of them have no sign and are written from the rule in reader-own-reference.txt; four have one (operations). Sixteen more are
+        # changed by FABLE-SEMICOLON-LINE-1216 (the levels_semi records 1023 to 1026, 1039 to 1042, 1055 to 1058 and 1071 to 1074: `; ;` and `;; c` on the line below a short form keep
+        # a skipped position, as the old reader itself does on one line): their cases are written from the rule in reader-own-reference.txt.
         rewritten:
             if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
+                return: 1
+            if: record >= 1023U && record <= 1026U
+                return: 1
+            if: record >= 1039U && record <= 1042U
+                return: 1
+            if: record >= 1055U && record <= 1058U
+                return: 1
+            if: record >= 1071U && record <= 1074U
                 return: 1
             return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U
     ---

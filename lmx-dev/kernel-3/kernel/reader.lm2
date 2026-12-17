@@ -219,6 +219,8 @@ Reader:
             while: e < list\mark_count
                 event :size_t list\marks[e]
                 position :size_t (event / 2U)
+                if: position > count
+                    position := count
                 if: event % 2U = 1U
                     flags[position] := flags[position] | 1
                 else:
@@ -709,9 +711,9 @@ Reader:
                     return: Reader\state_code_at_message\refuse(state 99 j "form not written yet")
             state\at := at + 1U
             return: 0
-        # A comma parts the fields. Where nothing stands since the last separator it keeps a skipped position in a bracket and in the body of a short form (a list that
-        # expects a field from its start), and no other list keeps one: the fields of a line itself take the comma as it is, with no mark of it in the graph. A semicolon
-        # is a form that is not written yet.
+        # A comma parts the fields: it ends the expression in progress (and a single declaration), and where nothing stands since the last separator it keeps a skipped position in
+        # a bracket and in the body of a short form (a list that expects a field from its start); no other list keeps one: the fields of a line itself take the comma as it is, with
+        # no mark of it in the graph. A semicolon is told apart below.
         separator:
             list :@ReadList state\open
             if: state\text[at] = ';'

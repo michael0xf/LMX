@@ -1161,7 +1161,7 @@
       "target": "lmx-dev/bootstrap/tests/test_batch.py",
       "sourceSha256": "eb0713a8e7a423d437a4dfe6bb572655ca8b85125718337731482d1c1dfc758e",
       "action": "copied_for_migration",
-      "activeSha256": "a0c0254300563c5eac314296a5784eb1088d3d716eb991773d7c446218016cb0",
+      "activeSha256": "9c0aba6ae5fec36ca301eb89e68e6ade3dc042c143a67aab8955c5134c15a50e",
       "activeDiffersFromArchive": true
     },
     {
@@ -1177,7 +1177,7 @@
       "target": "lmx-dev/bootstrap/tests/test_bootstrap.py",
       "sourceSha256": "412f585df74fa1c95d2be9e5810eb6c4d5d4198e6213d9977cbc9b98acf06f17",
       "action": "copied_for_migration",
-      "activeSha256": "82481e618df33a4a1a7f2a606a3dc96a8b65b221de74f3388457b478c84f2337",
+      "activeSha256": "4e37a54754d411cf9aa26ba298bece1a8702f7ca2174b448d2982027faa768d6",
       "activeDiffersFromArchive": true
     },
     {
@@ -2305,7 +2305,7 @@
       "target": "lmx-dev/kernel-3/kernel/lower_ref.lm2",
       "sourceSha256": "f11e5f47b1196854e668bc69d444d981d813e2facfb4bf193867a039394bf82c",
       "action": "copied_for_migration",
-      "activeSha256": "3db14e8af306f5eece1cc8285c9f6077b4008e233a8d5cbd2da9fb74fa68eec0",
+      "activeSha256": "689dfbd97f911eef2010af38e42e9023666b8250e87f989e8d487351d2c01fe0",
       "activeDiffersFromArchive": true
     },
     {
@@ -3993,7 +3993,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_ref.lm2",
       "sourceSha256": "1ae4c58ec4fdb088eb529831610bd96d935c629f4576be06b8df17127b4b6afe",
       "action": "copied_for_migration",
-      "activeSha256": "3db14e8af306f5eece1cc8285c9f6077b4008e233a8d5cbd2da9fb74fa68eec0",
+      "activeSha256": "689dfbd97f911eef2010af38e42e9023666b8250e87f989e8d487351d2c01fe0",
       "activeDiffersFromArchive": true
     },
     {
@@ -5785,7 +5785,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_ref.lm2",
       "sourceSha256": "f11e5f47b1196854e668bc69d444d981d813e2facfb4bf193867a039394bf82c",
       "action": "copied_for_migration",
-      "activeSha256": "3db14e8af306f5eece1cc8285c9f6077b4008e233a8d5cbd2da9fb74fa68eec0",
+      "activeSha256": "689dfbd97f911eef2010af38e42e9023666b8250e87f989e8d487351d2c01fe0",
       "activeDiffersFromArchive": true
     },
     {

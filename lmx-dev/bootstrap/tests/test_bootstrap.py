@@ -96,6 +96,8 @@ FIXTURE_EXPECTATIONS = {
     "recursive_walk_tree": {"total": 31},
     # a cycle through two methods of ONE group, the group's DATA place read after the recursive calls return: 31 nodes, 15, 15
     "recursive_group_cycle": {"total": 31, "left": 15, "right": 15},
+    # a cycle across TWO groups (left\count calls right\count, which calls left\count again while the first activation is open): the same 31 nodes, the half under node 2
+    "recursive_two_groups": {"total": 31, "half": 15},
     # one recursive walk called from twelve places (a call, two calls in one expression, a loop, a branch, a path two steps deep, a local, a call after a call, a method of the group called with the group's own
     # place as the actual): the sizes of the subtrees of the 31-node tree and their sums
     "recursive_walk_many_calls": {"whole": 31, "halves": 30, "via_group": 31, "looped": 93, "guarded": 15, "deep": 7, "through_local": 7,

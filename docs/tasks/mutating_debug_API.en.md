@@ -110,7 +110,7 @@ interpreter:
 end: interpreter
 ```
 
-This is an application request to a **specific** Thread/continuation, not merely a shared program listing. `debug` and `next` are operation values, not new LMX keywords. One `next` advances the real continuation to a supported observation point, not necessarily the next physical line. A native call may be indivisible; debug does not zero native or replace it with walker execution. Other Threads are not automatically paused. A longer scenario can be an ordinary LMX program over this operation.
+This is an application request to a **specific** Thread/continuation, not merely a shared program listing. `debug` and `next` are operation values, not new LMX keywords. One `next` advances the real continuation to a supported observation point, not necessarily the next physical line. A native call may be indivisible; debug does not zero native or replace it with interpreter execution. Other Threads are not automatically paused. A longer scenario can be an ordinary LMX program over this operation.
 
 <a id="step-result"></a>
 ## 12. Step result
@@ -167,7 +167,7 @@ First locate the actual codec, translator, copier, driver, and mailbox. Then add
 5. `next` advances the selected execution, not another Thread; native granularity is reported honestly.
 6. Failure, timeout, and a lost answer do not become confirmed success or automatic cancellation.
 7. Access and protection hold for inspection and mutation.
-8. Native and interpreted paths preserve observable LMX semantics, including logical places, original callable parents, and two-way private.
+8. Native and interpreted Threads preserve observable LMX semantics, including logical places, original callable parents, and two-way private.
 9. Inspection/serialization keeps source receivers and written groups; namespace acceptance does not replace them with emitted fields.
 10. One-source copy, multi-source merge, explicit grouping, and independent operation maps follow the common contracts without special adapter behavior.
 

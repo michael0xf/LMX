@@ -122,6 +122,8 @@ WalkShadow:
                 key :@LowerText LowerOut\to_ref_text\new()
                 if: key = 0
                     return: 1
+                if: Platform\name\environment("LMX_WALK_BENCH") != 0
+                    WalkShadow\state_holder_key_to_int\bench(state document\root key)
                 if: WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
                     return: 1
                 LowerOut\text_to_int\release(key)
@@ -151,6 +153,50 @@ WalkShadow:
         key :@LowerText
         return: int
         # the Structures of a file: each one that is no include and no end is a module, and the Structures of a module are its groups; 0, or 1 where memory is short
+        # a measure of the operations a search of a name is made of, in microbenchmarks over the cells of the root (LMX_WALK_BENCH): each operation is repeated on each cell, and one line B tells its name,
+        # the ticks it took and how many times it ran
+        bench:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            rounds :size_t 2000U
+            size_t: op := 0U, round := 0U, at := 0U, count := 0U, sink := 0U
+            while: op < 5U
+                started :ulong Clock\ulong\now()
+                count := 0U
+                round := 0U
+                while: round < rounds
+                    at := 0U
+                    while: at < length(holder)
+                        cell :@@ (slots + at)
+                        if: op = 0U
+                            sink := sink + (cast: (size_t) Printer\arena_place\field(arena cell))
+                        if: op = 1U
+                            sink := sink + (cast: (size_t) (Names\arena_slot\lookup(arena cell) != 0))
+                        if: op = 2U
+                            state\wanted := 0
+                            sink := sink + (cast: (size_t) Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1)))
+                        if: op = 3U
+                            sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
+                        if: op = 4U
+                            sink := sink + (cast: (size_t) Binding\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+                        count := count + 1U
+                        at := at + 1U
+                    round := round + 1U
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(line "BENCH|op")
+                LowerOut\text_number_to_int\write(line op)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line (cast: (size_t) (Clock\ulong\now() - started)))
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line count)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line sink)
+                Platform\text\line(line\bytes)
+                LowerOut\text_to_int\release(line)
+                op := op + 1U
+            return: 0
         modules:
             arena :@KernelArena state\arena
             slots :@@ (cast: (@@) holder\storage)

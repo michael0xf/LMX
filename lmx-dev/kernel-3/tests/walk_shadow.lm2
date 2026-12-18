@@ -311,49 +311,38 @@ WalkShadow:
         # the DATA of a group for the flat route (design 13.12): the cells of the group that are no method, printed as the source has them in a line D|module|group|text, the breaks of the text written ~; the unit that the
         # driver writes names them in front of the methods of the group (a group inside the group is a method here: it is told by its own D line where it is visited)
         data:
-            arena :@KernelArena state\arena
-            slots :@@ (cast: (@@) holder\storage)
-            count :size_t 0U
-            at :size_t 0U
-            while: at < length(holder)
-                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
-                    count := count + 1U
-                at := at + 1U
-            if: count = 0U
+            printed :@KernelLmx WalkShadow\state_holder_to_ref_lmx\printed(state holder)
+            if: printed = 0 && state\unit = 0
                 return: 0
-            temp :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
-            if: temp = 0
-                return: 1
-            held :@@ (cast: (@@) temp\storage)
-            at := 0U
-            count := 0U
-            while: at < length(holder)
-                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
-                    held[count] := slots[at]
-                    count := count + 1U
-                at := at + 1U
-            printed :@KernelLmx Printer\arena_structure\text(arena temp)
-            if: printed = 0
-                return: 1
-            characters :@char (cast: (@char) printed\storage)
+            if: state\unit != 0
+                if: WalkShadow\key_to_int\selected(key\bytes) = 0
+                    return: 0
+                bars :size_t (cast: (size_t) WalkShadow\key_to_int\bars(key\bytes))
+                WalkShadow\unit_key_to_int\header(state\unit key\bytes)
+                if: printed != 0
+                    WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 4U * bars 0)
+                # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
+                up :@KernelLmx holder\parent
+                while: up != 0 && up\parent != 0 && up\parent\parent != 0
+                    above :@KernelLmx WalkShadow\state_holder_to_ref_lmx\printed(state up)
+                    if: above != 0
+                        WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 4U * bars 1)
+                    up := up\parent
+            characters :@char 0
+            if: printed != 0
+                characters := (cast: (@char) printed\storage)
             line :@LowerText LowerOut\to_ref_text\new()
             if: line = 0
                 return: 1
             LowerOut\text_word_to_int\add(line "D|")
             LowerOut\text_word_to_int\add(line key\bytes)
-            at := 0U
-            while: at < length(printed)
+            at :size_t 0U
+            while: printed != 0 && at < length(printed)
                 if: characters[at] = '\n'
                     LowerOut\text_char_to_int\put(line '~')
                 else:
                     LowerOut\text_char_to_int\put(line characters[at])
                 at := at + 1U
-            if: state\unit != 0
-                if: WalkShadow\key_to_int\selected(key\bytes) = 0
-                    LowerOut\text_to_int\release(line)
-                    return: 0
-                WalkShadow\unit_key_to_int\header(state\unit key\bytes)
-                WalkShadow\unit_text_to_int\data(state\unit characters length(printed) 8U)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             return: 0
@@ -400,6 +389,35 @@ WalkShadow:
                             return: outcome
                 at := at + 1U
             return: 0
+    ---
+    state_holder_to_ref_lmx:
+        state :@WalkState
+        holder :@KernelLmx
+        return: @KernelLmx
+        # the DATA of a group as the source has it, printed by the Printer: the cells of the group that are no comment, no blank and no method, held in a Structure of their own; 0 where it has none
+        printed:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            count :size_t 0U
+            at :size_t 0U
+            while: at < length(holder)
+                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
+                    count := count + 1U
+                at := at + 1U
+            if: count = 0U
+                return: 0
+            temp :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: temp = 0
+                return: 0
+            held :@@ (cast: (@@) temp\storage)
+            at := 0U
+            count := 0U
+            while: at < length(holder)
+                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
+                    held[count] := slots[at]
+                    count := count + 1U
+                at := at + 1U
+            return: Printer\arena_structure\text(arena temp)
     ---
     state_slot_to_int:
         state :@WalkState
@@ -683,7 +701,7 @@ WalkShadow:
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\wanted)
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
-                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 8U)
+                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) WalkShadow\key_to_int\bars(key)))
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)
@@ -692,6 +710,15 @@ WalkShadow:
     key_to_int:
         key :@char
         return: int
+        # how many words the key has after its module and before the end: the count of its bars `module|group|` is 2, `module|group|method` is 2, `module|group|nested|method` is 3
+        bars:
+            count :size_t 0U
+            at :size_t 0U
+            while: key[at] != 0
+                if: key[at] = '|'
+                    count := count + 1U
+                at := at + 1U
+            return: (cast: (int) count)
         # whether the group of a key `module|group|…` is one of the words of LMX_FLAT_GROUPS (words parted by spaces or ;): the groups whose methods the unit holds; 0 where none is named
         selected:
             groups :@char Platform\name\environment("LMX_FLAT_GROUPS")
@@ -725,18 +752,24 @@ WalkShadow:
         return: int
         # the header of a group in the unit: the module line where the unit is empty, then the group at four spaces
         header:
+            first :size_t 0U
+            previous :size_t 0U
+            latest :size_t 0U
+            bars :size_t 0U
             at :size_t 0U
-            while: key[at] != 0 && key[at] != '|'
+            while: key[at] != 0
+                if: key[at] = '|'
+                    bars := bars + 1U
+                    if: bars = 1U
+                        first := at
+                    previous := latest
+                    latest := at
                 at := at + 1U
             if: unit\used = 0U
-                LowerOut\text_bytes_count_to_int\add(unit key at)
+                LowerOut\text_bytes_count_to_int\add(unit key first)
                 LowerOut\text_word_to_int\add(unit ":\n")
-            at := at + 1U
-            stop :size_t at
-            while: key[stop] != 0 && key[stop] != '|'
-                stop := stop + 1U
-            LowerOut\text_count_to_int\spaces(unit 4U)
-            LowerOut\text_bytes_count_to_int\add(unit key + at stop - at)
+            LowerOut\text_count_to_int\spaces(unit 4U * (bars - 1U))
+            LowerOut\text_bytes_count_to_int\add(unit key + previous + 1U latest - previous - 1U)
             LowerOut\text_word_to_int\add(unit ":\n")
             return: 0
     ---
@@ -764,6 +797,7 @@ WalkShadow:
         chars :@char
         count :size_t
         indent :size_t
+        pointers :int
         return: int
         # the lines of chars as they are, each after `indent` spaces; an empty line is left out
         lines:
@@ -806,14 +840,28 @@ WalkShadow:
                             LowerOut\text_count_to_int\spaces(unit indent + lead - at)
                             LowerOut\text_bytes_count_to_int\add(unit chars + name last - name)
                             LowerOut\text_word_to_int\add(unit " :")
+                            if: pointers != 0
+                                LowerOut\text_char_to_int\put(unit '@')
                             LowerOut\text_bytes_count_to_int\add(unit chars + lead tail - lead)
                             LowerOut\text_char_to_int\put(unit '\n')
                         name := last + 1U
                 else:
-                    if: stop > lead
-                        LowerOut\text_count_to_int\spaces(unit indent + lead - at)
-                        LowerOut\text_bytes_count_to_int\add(unit chars + lead stop - lead)
-                        LowerOut\text_char_to_int\put(unit '\n')
+                    if: pointers != 0
+                        # `name :TYPE …` of an owner: the place, as a hidden formal of the group, is the address of one
+                        if: stop > lead && tail > lead && tail + 2U < stop && chars[tail] = ' ' && chars[tail + 1U] = ':' && chars[tail + 2U] != ' ' && WalkShadow\chars_width_to_int\modifier(chars + lead tail - lead) = 0
+                            kind :size_t tail + 2U
+                            while: kind < stop && chars[kind] != ' '
+                                kind := kind + 1U
+                            LowerOut\text_count_to_int\spaces(unit indent)
+                            LowerOut\text_bytes_count_to_int\add(unit chars + lead tail - lead)
+                            LowerOut\text_word_to_int\add(unit " :@")
+                            LowerOut\text_bytes_count_to_int\add(unit chars + tail + 2U kind - tail - 2U)
+                            LowerOut\text_char_to_int\put(unit '\n')
+                    else:
+                        if: stop > lead
+                            LowerOut\text_count_to_int\spaces(unit indent + lead - at)
+                            LowerOut\text_bytes_count_to_int\add(unit chars + lead stop - lead)
+                            LowerOut\text_char_to_int\put(unit '\n')
                 at := stop + 1U
             return: 0
 end: WalkShadow

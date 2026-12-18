@@ -84,8 +84,7 @@ class NativeSyntaxTest(unittest.TestCase):
     def test_status_is_stale_when_a_closure_file_changes(self):
         self.make_pin()
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed\n")
-        state = ns.status(self.root, Recorder())
-        self.assertEqual(state["state"], "stale")
+        self.assertEqual(ns.status(self.root, Recorder())["state"], "stale")
 
     def test_status_is_stale_for_a_pin_of_an_older_format(self):
         pin = self.make_pin()
@@ -96,9 +95,8 @@ class NativeSyntaxTest(unittest.TestCase):
     def test_status_is_fresh_when_the_binary_in_the_vm_has_the_pinned_sha(self):
         self.make_pin(SHA_A)
         runner = Recorder(self.sha_line(SHA_A))
-        state = ns.status(self.root, runner)
-        self.assertEqual(state["state"], "fresh")
-        self.assertEqual(runner.calls[0][0], ["wsl.exe", "-d", "Ubuntu", "--", "sha256sum", ns.BINARY])
+        self.assertEqual(ns.status(self.root, runner)["state"], "fresh")
+        self.assertEqual(runner.calls[0][0], ["wsl.exe", "-d", "Ubuntu", "--exec", "sha256sum", ns.BINARY])
 
     def test_status_is_stale_when_the_binary_in_the_vm_differs(self):
         self.make_pin(SHA_A)
@@ -112,24 +110,27 @@ class NativeSyntaxTest(unittest.TestCase):
         state = ns.route(self.root, "check:syntax", "lmx-dev/kernel-3/kernel/reader.lm2", Recorder())
         self.assertEqual(state["state"], "missing")
 
-    def test_check_runs_the_binary_through_wsl_with_the_text_on_stdin(self):
+    def test_check_runs_the_binary_through_wsl_with_the_file_path_and_no_shell(self):
         self.make_pin(SHA_A)
         runner = Recorder(self.sha_line(SHA_A), Done(0, b""))
         state = ns.status(self.root, runner)
         result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
         argv, kwargs = runner.calls[1]
-        self.assertEqual(argv, ["wsl.exe", "-d", "Ubuntu", "--", "env", "LMX_SYNTAX_FILE=/dev/stdin", ns.BINARY])
-        self.assertEqual(kwargs["input"], b"x: 1\n")
+        path_in_vm = ns.wsl_path((self.root / "lmx-dev/kernel-3/tests/sample.lm2").resolve())
+        self.assertEqual(argv, ["wsl.exe", "-d", "Ubuntu", "--exec", "env", f"LMX_SYNTAX_FILE={path_in_vm}", ns.BINARY])
+        self.assertTrue(path_in_vm.startswith("/mnt/"))
+        self.assertNotIn("input", kwargs)
+        self.assertNotIn("sh", argv)
         self.assertEqual(result["result"], "passed")
         self.assertEqual(result["exitCode"], 0)
 
     def test_check_exit_2_is_a_refusal_with_its_diagnostics(self):
         self.make_pin(SHA_A)
-        runner = Recorder(self.sha_line(SHA_A), Done(2, b"3:5: expected ':'\n"))
+        runner = Recorder(self.sha_line(SHA_A), Done(2, b"1:4: unclosed parenthesized form\n"))
         state = ns.status(self.root, runner)
         result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
         self.assertEqual(result["result"], "refused")
-        self.assertEqual(result["diagnostics"], [{"line": 3, "column": 5, "message": "expected ':'"}])
+        self.assertEqual(result["diagnostics"], [{"line": 1, "column": 4, "message": "unclosed parenthesized form"}])
 
     def test_check_any_other_exit_is_unavailable(self):
         self.make_pin(SHA_A)
@@ -139,6 +140,13 @@ class NativeSyntaxTest(unittest.TestCase):
         self.assertEqual(result["execution"], "unavailable")
         self.assertEqual(result["result"], "notRun")
 
+    def test_check_refuses_a_state_that_is_not_fresh_and_runs_nothing(self):
+        runner = Recorder()
+        state = ns.status(self.root, runner)
+        result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
+        self.assertEqual(result["producer"], ns.NATIVE_UNAVAILABLE)
+        self.assertEqual(runner.calls, [])
+
     def test_unavailable_answer_is_labelled_and_runs_nothing(self):
         state = ns.status(self.root, Recorder())
         answer = ns.unavailable("lmx-dev/kernel-3/tests/sample.lm2", state)
@@ -147,11 +155,18 @@ class NativeSyntaxTest(unittest.TestCase):
         self.assertIn("native route unavailable", answer["reason"])
         self.assertFalse(answer["executesProgram"])
 
-    def test_no_gcc_remains_in_the_module(self):
+    def test_no_gcc_and_no_stdin_remain_in_the_module(self):
         source = Path(ns.__file__).read_text(encoding="utf-8").lower()
         self.assertNotIn("gcc", source)
         self.assertNotIn("mingw", source)
+        self.assertNotIn("/dev/stdin", source)
         self.assertFalse(hasattr(ns, "DEFAULT_CC"))
+
+    def test_cflags_enable_the_libatomic_builtins_of_the_kernel_natives(self):
+        flags = ns.CFLAGS.split()
+        self.assertIn("-DLMX_USE_PTHREAD_TLS=1", flags)
+        self.assertIn("-DLMX_USE_LIBATOMIC=1", flags)
+        self.assertEqual(ns.LDFLAGS, "-pthread")
 
     def test_wsl_path_maps_a_drive_path_to_mnt(self):
         self.assertEqual(ns.wsl_path("C:/Nyasha_Planet/LMX"), "/mnt/c/Nyasha_Planet/LMX")
@@ -159,18 +174,21 @@ class NativeSyntaxTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             ns.wsl_path("build/lmx_dev")
 
+    def request_directory(self):
+        return self.root / ns.BUILD_DIR / ns.REQUEST_DIR
+
     def test_request_then_finish_writes_the_pin_for_the_matching_result(self):
         c_file = self.root / "output.c"
         c_file.write_text("int main(void) { return 0; }\n", encoding="utf-8", newline="\n")
         request = ns.write_request(self.root, c_file, self.closure, "abc123")
-        directory = self.root / ns.BUILD_DIR / ns.REQUEST_DIR
-        env = (directory / "request.env").read_text(encoding="utf-8")
+        env = (self.request_directory() / "request.env").read_text(encoding="utf-8")
         self.assertIn(f"tcc_sha256={ns.TCC_SHA256}", env)
         self.assertIn(f"binary={ns.BINARY}", env)
-        self.assertEqual(request["wslCommand"][:5], ["wsl.exe", "-d", "Ubuntu", "--", "sh"])
-        rid = request["requestId"]
-        (directory / "result.txt").write_text(f"request_id={rid}\nbinary_sha256={SHA_A}\ncompiler_sha256={ns.TCC_SHA256}\n"
-                                              f"atomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
+        self.assertIn("cflags=-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1", env)
+        self.assertEqual(request["wslCommand"][:5], ["wsl.exe", "-d", "Ubuntu", "--exec", "sh"])
+        (self.request_directory() / "result.txt").write_text(
+            f"request_id={request['requestId']}\nbinary_sha256={SHA_A}\ncompiler_sha256={ns.TCC_SHA256}\n"
+            f"atomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
         out = ns.finish(self.root)
         self.assertEqual(out["binarySha256"], SHA_A)
         pin = json.loads((self.root / ns.BUILD_DIR / ns.PIN).read_text(encoding="utf-8"))
@@ -179,16 +197,15 @@ class NativeSyntaxTest(unittest.TestCase):
         self.assertEqual(pin["sourceCommit"], "abc123")
         self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "fresh")
 
-    def write_result(self, request_id, compiler=ns.TCC_SHA256):
-        directory = self.root / ns.BUILD_DIR / ns.REQUEST_DIR
-        (directory / "result.txt").write_text(f"request_id={request_id}\nbinary_sha256={SHA_A}\n"
-                                              f"compiler_sha256={compiler}\natomic_sha256={ns.LIBATOMIC_SHA256}\n",
-                                              encoding="utf-8")
-
     def make_request(self):
         c_file = self.root / "output.c"
         c_file.write_text("int main(void) { return 0; }\n", encoding="utf-8", newline="\n")
         return ns.write_request(self.root, c_file, self.closure, "abc123")["requestId"]
+
+    def write_result(self, request_id, compiler=ns.TCC_SHA256):
+        (self.request_directory() / "result.txt").write_text(
+            f"request_id={request_id}\nbinary_sha256={SHA_A}\ncompiler_sha256={compiler}\n"
+            f"atomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
 
     def test_finish_refuses_a_result_of_another_request(self):
         self.make_request()
@@ -198,14 +215,12 @@ class NativeSyntaxTest(unittest.TestCase):
         self.assertFalse((self.root / ns.BUILD_DIR / ns.PIN).exists())
 
     def test_finish_refuses_a_compiler_other_than_the_pinned_one(self):
-        rid = self.make_request()
-        self.write_result(rid, compiler="0" * 64)
+        self.write_result(self.make_request(), compiler="0" * 64)
         with self.assertRaises(RuntimeError):
             ns.finish(self.root)
 
     def test_finish_refuses_sources_that_changed_after_the_request(self):
-        rid = self.make_request()
-        self.write_result(rid)
+        self.write_result(self.make_request())
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed after the request\n")
         with self.assertRaises(RuntimeError):
             ns.finish(self.root)

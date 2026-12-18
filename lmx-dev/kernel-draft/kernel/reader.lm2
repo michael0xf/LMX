@@ -1017,7 +1017,7 @@ Reader:
             return: 0
         # A sign: the token that the old scanner reads (`:=`, `**`, `->`, `<<=` whole), and its use told by the characters around it (grammar 3.2: a unary operation adjoins its
         # operand, a two-sided one is spaced, the step of a path adjoins on both sides): glued to the operand after it only is prefix, glued to the one before only is suffix, spaced
-        # on both sides is infix, glued on both is not written yet. The question mark and the colon of a conditional are spaced on both sides. What the rules of the operations
+        # on both sides with a left operand is infix, glued on both is refused as malformed (code 207). The question mark and the colon of a conditional are spaced on both sides. What the rules of the operations
         # refuse is the reader's refusal, with the code 200 + the number of the rule.
         sign:
             text :@char state\text
@@ -1047,7 +1047,8 @@ Reader:
                     use := 1
                 if: behind != 0 && ahead = 0
                     use := 2
-                if: behind = 0 && ahead = 0
+                # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
+                if: behind = 0 && ahead = 0 && Reader\text_index_stop_to_int\left_operand(text at stop) != 0
                     use := 3
                 if: text[at] = '\\'
                     use := 0
@@ -1067,7 +1068,7 @@ Reader:
                         state\at := past
                         return: Reader\state_at_past_to_int\word(state at past)
                 if: use = 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign that no use is told of")
+                    return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                 name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
                 if: name = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -1485,6 +1486,16 @@ Reader:
         index :size_t
         stop :size_t
         return: int
+        # whether a sign at `index` has a left operand: the nearest byte before it that is no space and no line break is no opening bracket, separator or colon;
+        # a sign after `(`, `[` or `{`, after `,`, `;` or `:`, or at the start of the text, has none (grammar 3.2, html/LMX_grammar.en.md:730)
+        left_operand:
+            i :size_t index
+            while: i > 0U && (Text\value\is_field_space(text[i - 1U]) != 0 || Text\value\is_line_break(text[i - 1U]) != 0)
+                i := i - 1U
+            if: i = 0U
+                return: 0
+            b :char text[i - 1U]
+            return: b != '(' && b != '[' && b != '{' && b != ',' && b != ';' && b != ':'
         # whether what stands at `index` is glued to what is before it: that is no space, separator, opening bracket or colon, which are what lets a sign be a prefix (grammar 3.2)
         glued_before:
             if: index = 0U

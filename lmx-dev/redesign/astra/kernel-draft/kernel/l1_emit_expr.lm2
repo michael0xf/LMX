@@ -982,6 +982,10 @@ L1EmitExpr:
                 return: sys_call\at(list start)
             second :size_t 0U
             second := start + 1U
+            # the dotted operator sys.c\zero(T) is the cell sys.c, then the step \, then the call zero (binding.lm2:1440-1442)
+            dotted_zero :size_t (start + 2U)
+            if: named_cell\is(list start "sys.c") != 0 && named_cell\is(list second "\\") != 0 && named_cell\is(list dotted_zero "zero") != 0
+                return: sys_call\at(list dotted_zero)
             if: named_cell\is(list start "sys") = 0 || named_cell\is(list second "\\") = 0
                 return: 0U
             third :size_t 0U

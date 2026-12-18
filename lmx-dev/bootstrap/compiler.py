@@ -176,6 +176,9 @@ class Backend:
         self.escape_reasons: dict[Scope, list[dict]] = {}
         self.addressed_code_locals: dict[int, dict] = {}
         self.frame_proof = False
+        # set when emitted code reads the entry table (lm_entry); the graph keeps the owners the reached code takes
+        self.entry_reads = False
+        self.graph_scopes = None
         for method in program.methods:
             result = self.method_result(method)
             if result.kind == "c" and result.name in program.c_layouts:
@@ -213,6 +216,7 @@ class Backend:
 
     def entry_of(self, target: str) -> str:
         """The entry of the method at `target`: one hash access."""
+        self.entry_reads = True
         return f"lm_entry(lm_entry_table, {self.entry_capacity - 1}u, {target})"
 
     def c_declarations(self) -> str:
@@ -413,9 +417,13 @@ class Backend:
 
     def owners(self) -> str:
         """The statics of the owner Structures and their one filling, from the source Structures the graph build makes."""
-        position = {id(scope): index for index, scope in enumerate(self.program.scopes)}
+        scopes = self.graph_scopes if self.graph_scopes is not None else self.program.scopes
+        position = {id(scope): index for index, scope in enumerate(scopes)}
+        missing = [scope for scope, _ in self.owner_names.values() if id(scope) not in position]
+        if missing:
+            raise BootstrapError("a node of the reached code is outside the kept graph", missing[0].node.tokens[0])
         lines = [f"static Lmx *{name};" for _, name in self.owner_names.values()]
-        lines.append(f"static Lmx *lm_graph_scopes[{max(1, len(self.program.scopes))}];")
+        lines.append(f"static Lmx *lm_graph_scopes[{max(1, len(scopes))}];")
         lines += ["static void lm_owners_init(LmContext *e) {", "    (void)e;"]
         lines += [f"    {name} = lm_graph_scopes[{position[id(scope)]}];" for scope, name in self.owner_names.values()]
         lines.append("}")
@@ -829,7 +837,7 @@ class Backend:
                 lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e, LmActivation *prepared, LmActivation *const *outer, unsigned depth, int demand);")
                 lines.append(f"    void (*mark_{position})(LmActivation *prepared);")
             lines.append(f"}} LmShape_{index};")
-        if self.shapes:
+        if self.shapes and self.entry_reads:
             lines.append(f"static LmEntry lm_entry_table[{self.entry_capacity}];")
         for signature in self.callback_signatures:
             lines.append(f"static void invoke_callback_{self.name(signature)}(LmxCallback *packet);")
@@ -1390,6 +1398,8 @@ class Backend:
         from graph import GraphEmitter
         self.graph_result = None
         self.deferred_graph_fields = {}
+        self.entry_reads = False
+        self.graph_scopes = None
         bodies = []
         self.uses_atomic_adapter = False
         self.frame_proof = entry in self.program.frame_proof_entries
@@ -1441,15 +1451,19 @@ class Backend:
             if (isinstance(value, Field) and value.physical_place is None and value.occurrence is not None
                     and value.type.const and value.occurrence.owner.const):
                 self.reserve_const_graph_place(value)
-        graph_emitter = GraphEmitter(self.program, self, capture_graph=capture_graph, entry=entry)
-        generated.append(graph_emitter.emit())
+        # Everything that names a graph node is generated before the graph is chosen: the owners of the reached code.
+        entry_tables = [self.entry_descriptors(), self.native_entries()] if self.entry_reads else []
+        callbacks = self.callback_entries()
+        frame_inits = self.frame_initializers()
+        observed_lines = self.observed_lines(entry, observations, observed)
+        graph_text, graph_emitter, deferred = self.emit_graph(entry, capture_graph)
+        generated.append(graph_text)
         generated.append(fills)
         generated.append(instances)
         generated.append(preparations)
         generated.append(wrappers)
-        generated.append(self.entry_descriptors())
-        generated.append(self.native_entries())
-        generated.append(self.callback_entries())
+        generated.extend(entry_tables)
+        generated.append(callbacks)
         generated.append("\n".join(bodies))
         emitter = Body(self, entry)
         emitter.line("static int lm_R0(void) {")
@@ -1458,7 +1472,8 @@ class Backend:
         emitter.line("LmContext *e = &context;")
         emitter.line("lm_context_init(e);")
         emitter.line("lm_build_graph(e);")
-        emitter.line("lm_register_methods(e);")
+        if self.entry_reads:
+            emitter.line("lm_register_methods(e);")
         # the start is over: the canonical TYPE and string tables are only read from here on
         emitter.line("e->sealed = 1;")
         invocation = self.empty_call(entry)
@@ -1467,20 +1482,8 @@ class Backend:
             emitter.line("int result = 0;")
         else:
             emitter.line(f"int result = (int){invocation};")
-        for path, field in zip(observations, observed):
-            if isinstance(field, BootstrapError):
-                raise field
-            if not isinstance(field, Field) or not self.terminal(field) or field.init is None:
-                raise BootstrapError("--observe requires a ready scalar graph field", entry.node.tokens[0])
-            if field.type.kind != "scalar":
-                raise BootstrapError("--observe supports numeric graph fields", field.node.tokens[0])
-            value = f"*{self.graph_place(field)}"
-            if field.type.name in ("float", "double", "ldouble"):
-                emitter.line(f'printf("%s=%.17Lg\\n", {quote(path)}, (long double)({value}));')
-            elif field.type.name.startswith("u") or field.type.name in ("size_t", "byte"):
-                emitter.line(f'printf("%s=%llu\\n", {quote(path)}, (unsigned long long)({value}));')
-            else:
-                emitter.line(f'printf("%s=%lld\\n", {quote(path)}, (long long)({value}));')
+        for text in observed_lines:
+            emitter.line(text)
         emitter.line("lm_context_destroy(e);")
         emitter.line("return result;")
         emitter.indent -= 1
@@ -1494,9 +1497,8 @@ class Backend:
         emitter.line("}")
         generated.append("\n".join(emitter.lines))
         # every section has registered the statics it reads; their declarations and filling stand before the first of them
-        generated.insert(statics_at, self.frame_initializers())
+        generated.insert(statics_at, frame_inits)
         generated.insert(statics_at, self.statics())
-        deferred = self.deferred_graph_definitions(graph_emitter.graph_result)
         generated.insert(owners_at, self.owners() + ("\n" + deferred if deferred else ""))
         # decided last: any section may be the first to name a callback TYPE
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names, atomics=self.uses_atomic_adapter or self.uses_callbacks)
@@ -1523,6 +1525,35 @@ class Backend:
                 if temporary is not None:
                     temporary.unlink(missing_ok=True)
         return result
+
+    def observed_lines(self, entry: Scope, observations: list[str], observed: list) -> list[str]:
+        """The printf lines of the --observe paths: checked and placed before the graph is chosen, so that
+        every node they read is kept."""
+        lines: list[str] = []
+        for path, field in zip(observations, observed):
+            if isinstance(field, BootstrapError):
+                raise field
+            if not isinstance(field, Field) or not self.terminal(field) or field.init is None:
+                raise BootstrapError("--observe requires a ready scalar graph field", entry.node.tokens[0])
+            if field.type.kind != "scalar":
+                raise BootstrapError("--observe supports numeric graph fields", field.node.tokens[0])
+            value = f"*{self.graph_place(field)}"
+            if field.type.name in ("float", "double", "ldouble"):
+                lines.append(f'printf("%s=%.17Lg\\n", {quote(path)}, (long double)({value}));')
+            elif field.type.name.startswith("u") or field.type.name in ("size_t", "byte"):
+                lines.append(f'printf("%s=%llu\\n", {quote(path)}, (unsigned long long)({value}));')
+            else:
+                lines.append(f'printf("%s=%lld\\n", {quote(path)}, (long long)({value}));')
+        return lines
+
+    def emit_graph(self, entry: Scope, capture_graph: bool):
+        """The graph text, its emitter and the deferred TYPE-head places. The emitter keeps the Structures the
+        emitted code takes, with their ancestors and the top-level statements (GraphEmitter._emit_once)."""
+        from graph import GraphEmitter
+        emitter = GraphEmitter(self.program, self, capture_graph=capture_graph, entry=entry, reach=True)
+        text = emitter.emit()
+        deferred = self.deferred_graph_definitions(emitter.graph_result)
+        return text, emitter, deferred
 
     def empty_call(self, method: Scope) -> str:
         arguments = ["e"]

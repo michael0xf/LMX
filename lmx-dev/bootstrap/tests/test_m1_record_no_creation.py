@@ -16,9 +16,9 @@ from syntax import BootstrapError
 ABI = NumericABI.for_model("lp64")
 
 
-def translate(source):
-    program = analyze([("case.lm2", source)], abi=ABI, target_os="linux", entry="P\\D\\C")
-    entry = find_entry(program, "P\\D\\C")
+def translate(source, entry_path="P\\D\\C"):
+    program = analyze([("case.lm2", source)], abi=ABI, target_os="linux", entry=entry_path)
+    entry = find_entry(program, entry_path)
     validate_entry(program, entry)
     backend = Backend(program, ABI)
     return program, backend, backend.compile(entry, [])
@@ -78,9 +78,11 @@ class RecordRequirementsDoNotConstruct(unittest.TestCase):
 
     def test_exact_type_refs_keep_scope_identity_through_constructors(self):
         program, backend, source = translate(
-            "P:\n    D:\n        int: item\n        return: int\n        C:\n            return: 0\n"
+            "P:\n    D:\n        int: item\n        return: int\n        make:\n            return: 0\n"
             "    E:\n        int: item\n        return: double\n        other:\n            return: 0.0\n"
             "    Holder:\n        @D: first := 0\n        @E: second := 0\n"
+            "        return: int\n        run:\n            return: 0\n",
+            entry_path="P\\Holder\\run",
         )
         root = program.roots[0]
         d, e = root.children["D"], root.children["E"]

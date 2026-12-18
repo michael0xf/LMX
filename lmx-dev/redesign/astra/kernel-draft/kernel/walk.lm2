@@ -1000,6 +1000,8 @@ Walk:
                 return: index()
             if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length sys.alignof") != 0
                 return: sized()
+            if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
+                return: queried()
             if: label != 0 && Binding\arena_name_to_int\door(arena label) != 0
                 return: foreign()
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
@@ -1057,6 +1059,28 @@ Walk:
                     return: Walk\state_form_to_int\note(state "square")
                 out\type := (cast: (@KernelLmx) (fields\target)@)
                 state\rule := "an element of an Array of one axis is of the TYPE the Array holds"
+            return: 0
+        # the query `parent(S)`: «`parent(S)` | S's lexical parent, or 0» (LMX_semantics, the table of the queries, and 13.3: «A Structure, including an Array, has the primary header `parent/length/storage`»); the result is the
+        # header field that the kernel declares, `parent :@KernelLmx` (layout.lm2: Opus's derivation of 17 December 2026 from the header to the field, not a sentence of the semantics); the actual is walked. Where
+        # the Structure KernelLmx is not visible from the method, the form is not written
+        queried:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(holder) != 1U
+                return: Walk\state_form_to_int\note(state "call_parent")
+            if: state\top + 1U > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            at :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
+            state\top := state\top - 1U
+            if: outcome != 0
+                return: outcome
+            held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
+            if: held = 0
+                return: Walk\state_form_to_int\note(state "call_parent")
+            out\sort := Expression\sorts\value
+            out\type := held
+            state\rule := "parent(S) is of the TYPE of the header field parent (layout.lm2: @KernelLmx)"
             return: 0
         # a call of a C function through a door, `c.calloc(count size)`: «`c.name` selects a foreign C symbol; its adapter defines arguments, result, and ownership» (L2 specification), so the TYPE of the
         # result is the adapter's and not the walk's: none, and the actuals are walked

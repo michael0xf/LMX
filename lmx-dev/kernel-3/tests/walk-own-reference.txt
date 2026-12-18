@@ -1,4 +1,4 @@
-== number_unsigned_suffix 642 56
+== number_unsigned_suffix 642 62
 Rec:
     m :int 1
     wide :long 2L
@@ -44,7 +44,7 @@ probe:
         a + 1U
 list code
   (+ a<int> 1U<uint>)<uint>
-text <place> + 1U
+text lm_s\formal_0 + 1U
 == number_in_the_value_of_a_declaration 642 43
 Rec:
     m :int 1
@@ -275,7 +275,7 @@ probe:
         0.5
 list code
   0.5<ldouble>
-== floating_beside_int_is_double 643 62
+== floating_beside_int_is_double 643 68
 Rec:
     m :int 1
     wide :long 2L
@@ -321,8 +321,8 @@ probe:
         a + 0.5
 list code
   (+ a<int> 0.5<double>)<double>
-text <place> + 0.5
-== floating_beside_double 643 65
+text lm_s\formal_0 + 0.5
+== floating_beside_double 643 71
 Rec:
     m :int 1
     wide :long 2L
@@ -368,8 +368,8 @@ probe:
         r + 0.5
 list code
   (+ r<double> 0.5<double>)<double>
-text <place> + 0.5
-== floating_beside_float_is_float 643 63
+text lm_s\formal_8 + 0.5
+== floating_beside_float_is_float 643 70
 Rec:
     m :int 1
     wide :long 2L
@@ -415,8 +415,8 @@ probe:
         g + 0.5
 list code
   (+ g<float> 0.5<float>)<float>
-text <place> + 0.5f
-== add_floating_literal 588 63
+text lm_s\formal_12 + 0.5f
+== add_floating_literal 588 70
 Rec:
     m :int 1
     wide :long 2L
@@ -459,8 +459,8 @@ probe:
         g + 1.5
 list code
   (+ g<float> 1.5<float>)<float>
-text <place> + 1.5f
-== floating_beside_ldouble_is_ldouble 644 70
+text lm_s\formal_12 + 1.5f
+== floating_beside_ldouble_is_ldouble 644 76
 Rec:
     m :int 1
     wide :long 2L
@@ -506,7 +506,7 @@ probe:
         ld + 0.5
 list code
   (+ ld<ldouble> 0.5<ldouble>)<ldouble>
-text <place> + 0.5L
+text lm_s\formal_9 + 0.5L
 == floating_two_open_are_the_widest 646 37
 Rec:
     m :int 1
@@ -554,7 +554,7 @@ probe:
 list code
   0.75<ldouble>
 text 0.75L
-== floating_suffix_f_is_float 644 64
+== floating_suffix_f_is_float 644 71
 Rec:
     m :int 1
     wide :long 2L
@@ -600,8 +600,8 @@ probe:
         g + 0.5f
 list code
   (+ g<float> 0.5f<float>)<float>
-text <place> + 0.5f
-== floating_suffix_l_is_ldouble 644 69
+text lm_s\formal_12 + 0.5f
+== floating_suffix_l_is_ldouble 644 75
 Rec:
     m :int 1
     wide :long 2L
@@ -647,8 +647,8 @@ probe:
         r + 0.5L
 list code
   (+ r<double> 0.5L<ldouble>)<ldouble>
-text <place> + 0.5L
-== floating_under_a_sign_stays_open 644 64
+text lm_s\formal_8 + 0.5L
+== floating_under_a_sign_stays_open 644 70
 Rec:
     m :int 1
     wide :long 2L
@@ -694,7 +694,7 @@ probe:
         a + -0.5
 list code
   (+ a<int> -0.5<double>)<double>
-text <place> + -0.5
+text lm_s\formal_0 + -0.5
 == floating_exponent 643 46
 Rec:
     m :int 1
@@ -1306,7 +1306,7 @@ probe:
             int: v := 5, v + 1
 list code
   nyw refused B5
-== assignment_of_a_floating_number_to_a_float_place_is_read_as_a_float 644 65
+== assignment_of_a_floating_number_to_a_float_place_is_read_as_a_float 644 72
 Rec:
     m :int 1
     wide :long 2L
@@ -1352,8 +1352,8 @@ probe:
         g := 0.1
 list code
   (:= g<float> 0.1<float>)<float>
-text <place> := 0.1f
-== assignment_of_a_floating_number_to_a_double_place 644 67
+text lm_s\formal_12 := 0.1f
+== assignment_of_a_floating_number_to_a_double_place 644 73
 Rec:
     m :int 1
     wide :long 2L
@@ -1399,8 +1399,8 @@ probe:
         r := 0.1
 list code
   (:= r<double> 0.1<double>)<double>
-text <place> := 0.1
-== assignment_of_a_floating_number_to_an_ldouble_place 645 72
+text lm_s\formal_8 := 0.1
+== assignment_of_a_floating_number_to_an_ldouble_place 645 78
 Rec:
     m :int 1
     wide :long 2L
@@ -1446,7 +1446,7 @@ probe:
         ld := 0.1
 list code
   (:= ld<ldouble> 0.1<ldouble>)<ldouble>
-text <place> := 0.1L
+text lm_s\formal_9 := 0.1L
 == assignment_of_a_floating_number_to_an_integer_place_stays_the_widest 644 42
 Rec:
     m :int 1
@@ -4103,7 +4103,7 @@ probe:
 list code
   -5<int>
 text -5
-== fold_a_known_group_goes_with_the_operand_it_wraps 647 52
+== fold_a_known_group_goes_with_the_operand_it_wraps 647 58
 Rec:
     m :int 1
     wide :long 2L
@@ -4149,8 +4149,8 @@ probe:
         a + (1 + 2)
 list code
   (+ a<int> 3<int>)<int>
-text <place> + 3
-== fold_a_known_group_is_the_left_operand_of_the_sign_that_stays 647 52
+text lm_s\formal_0 + 3
+== fold_a_known_group_is_the_left_operand_of_the_sign_that_stays 647 58
 Rec:
     m :int 1
     wide :long 2L
@@ -4196,8 +4196,8 @@ probe:
         (1 + 2) * a
 list code
   (* 3<int> a<int>)<int>
-text 3 * <place>
-== fold_a_comparison_has_a_finished_right_side 645 52
+text 3 * lm_s\formal_0
+== fold_a_comparison_has_a_finished_right_side 645 58
 Rec:
     m :int 1
     wide :long 2L
@@ -4243,8 +4243,8 @@ probe:
         a < 1 + 1
 list code
   (< a<int> 2<int>)<int>
-text <place> < 2
-== fold_a_shift_of_a_long_long_beside_a_name 651 90
+text lm_s\formal_0 < 2
+== fold_a_shift_of_a_long_long_beside_a_name 651 96
 Rec:
     m :int 1
     wide :long 2L
@@ -4290,8 +4290,8 @@ probe:
         a + (1LL << 40)
 list code
   (+ a<int> 1099511627776LL<longlong>)<longlong>
-text <place> + 1099511627776LL
-== fold_a_negative_number_beside_a_name 642 54
+text lm_s\formal_0 + 1099511627776LL
+== fold_a_negative_number_beside_a_name 642 60
 Rec:
     m :int 1
     wide :long 2L
@@ -4337,8 +4337,8 @@ probe:
         a - -1
 list code
   (- a<int> -1<int>)<int>
-text <place> - -1
-== fold_a_division_by_zero_stays_an_operation 645 72
+text lm_s\formal_0 - -1
+== fold_a_division_by_zero_stays_an_operation 645 78
 Rec:
     m :int 1
     wide :long 2L
@@ -4384,7 +4384,7 @@ probe:
         a + 1 / 0
 list code
   (+ a<int> (/ 1<int> 0<int>)<int>)<int>
-text <place> + 1 / 0
+text lm_s\formal_0 + 1 / 0
 == fold_a_character_is_promoted_and_has_a_name_now 643 28
 Rec:
     m :int 1
@@ -4432,7 +4432,7 @@ probe:
 list code
   98<int>
 text 98
-== fold_an_operation_with_a_name_keeps_its_known_operand_finished 649 74
+== fold_an_operation_with_a_name_keeps_its_known_operand_finished 649 80
 Rec:
     m :int 1
     wide :long 2L
@@ -4478,8 +4478,8 @@ probe:
         a * 2 + 3 * 4
 list code
   (+ (* a<int> 2<int>)<int> 12<int>)<int>
-text <place> * 2 + 12
-== fold_the_right_side_of_an_assignment_is_finished 646 54
+text lm_s\formal_0 * 2 + 12
+== fold_the_right_side_of_an_assignment_is_finished 646 60
 Rec:
     m :int 1
     wide :long 2L
@@ -4525,8 +4525,8 @@ probe:
         a := 1 + 2
 list code
   (:= a<int> 3<int>)<int>
-text <place> := 3
-== fold_the_right_side_of_a_compound_assignment_is_finished 646 54
+text lm_s\formal_0 := 3
+== fold_the_right_side_of_a_compound_assignment_is_finished 646 60
 Rec:
     m :int 1
     wide :long 2L
@@ -4572,7 +4572,7 @@ probe:
         a += 2 * 3
 list code
   (+= a<int> 6<int>)<int>
-text <place> += 6
+text lm_s\formal_0 += 6
 == fold_the_branches_of_a_conditional_are_finished 653 42
 Rec:
     m :int 1
@@ -4807,7 +4807,7 @@ probe:
 list code
   -5LL<longlong>
 text -5LL
-== fold_a_negative_number_beside_a_name_is_written_from_its_value 651 72
+== fold_a_negative_number_beside_a_name_is_written_from_its_value 651 78
 Rec:
     m :int 1
     wide :long 2L
@@ -4853,7 +4853,7 @@ probe:
         a + -2147483647
 list code
   (+ a<int> -2147483647<int>)<int>
-text <place> + -2147483647
+text lm_s\formal_0 + -2147483647
 == assignment_of_an_integer_as_written_to_a_pointer_place 646 45
 Rec:
     m :int 1
@@ -5223,7 +5223,7 @@ probe:
 list code
   0.75<ldouble>
 text 0.75L
-== path_address 585 69
+== path_address 585 76
 Rec:
     m :int 1
     wide :long 2L
@@ -5266,8 +5266,8 @@ probe:
         @q\m
 list code
   (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
-text @(<place>)\m
-== path_member_in_an_operation 648 105
+text @(lm_s\formal_19)\m
+== path_member_in_an_operation 648 119
 Rec:
     m :int 1
     wide :long 2L
@@ -5313,8 +5313,8 @@ probe:
         q\m + q\wide
 list code
   (+ (\ q<@Rec> m<int>)<int> (\ q<@Rec> wide<long>)<long>)<long>
-text <place>\m + <place>\wide
-== path_member_is_a_place 647 83
+text lm_s\formal_19\m + lm_s\formal_19\wide
+== path_member_is_a_place 647 90
 Rec:
     m :int 1
     wide :long 2L
@@ -5360,8 +5360,8 @@ probe:
         q\wide := 1
 list code
   (:= (\ q<@Rec> wide<long>)<long> 1<long>)<long>
-text <place>\wide := 1
-== path_member_is_a_place_in_a_compound 644 73
+text lm_s\formal_19\wide := 1
+== path_member_is_a_place_in_a_compound 644 80
 Rec:
     m :int 1
     wide :long 2L
@@ -5407,8 +5407,8 @@ probe:
         q\m += 2
 list code
   (+= (\ q<@Rec> m<int>)<int> 2<int>)<int>
-text <place>\m += 2
-== path_through_a_member_that_points_to_a_structure 659 67
+text lm_s\formal_19\m += 2
+== path_through_a_member_that_points_to_a_structure 659 74
 Rec:
     m :int 1
     wide :long 2L
@@ -5455,8 +5455,8 @@ probe:
         q\link\m
 list code
   (\ q<@Rec> link<@Rec> m<int>)<int>
-text <place>\link\m
-== path_ending_in_a_pointer_to_a_structure 657 59
+text lm_s\formal_19\link\m
+== path_ending_in_a_pointer_to_a_structure 657 66
 Rec:
     m :int 1
     wide :long 2L
@@ -5503,8 +5503,8 @@ probe:
         q\link
 list code
   (\ q<@Rec> link<@Rec>)<@Rec>
-text <place>\link
-== member_whose_type_is_exposed_at_the_place_of_its_declaration 734 72
+text lm_s\formal_19\link
+== member_whose_type_is_exposed_at_the_place_of_its_declaration 734 79
 Rec:
     m :int 1
     wide :long 2L
@@ -5557,7 +5557,7 @@ probe:
         hh\link\v
 list code
   (\ hh<@Holder> link<@Item> v<int>)<int>
-text <place>\link\v
+text lm_s\formal_20\link\v
 == call_of_a_method_of_the_group 672 24
 Rec:
     m :int 1
@@ -5941,7 +5941,7 @@ probe:
         two\go(a := b b)
 list code
   (\ two<?> go:<int>)<int>
-== member_of_a_structure_that_an_import_exposes 673 51
+== member_of_a_structure_that_an_import_exposes 673 58
 Lay:
     Rec:
         m :int 1
@@ -5989,7 +5989,7 @@ probe:
         q\m
 list code
   (\ q<@Rec> m<int>)<int>
-text <place>\m
+text lm_s\formal_19\m
 == name_that_two_imports_expose_is_ambiguous 694 27
 Lay:
     Rec:
@@ -6040,7 +6040,7 @@ probe:
         q\m
 list code
   nyw refused B5
-== structure_of_the_method_level_shadows_the_root_one 665 51
+== structure_of_the_method_level_shadows_the_root_one 665 58
 Rec:
     m :int 1
     wide :long 2L
@@ -6088,8 +6088,8 @@ probe:
         q\k
 list code
   (\ q<@Rec> k<int>)<int>
-text <place>\k
-== fold_result_beside_a_double_is_written_as_a_double 651 65
+text lm_s\formal_19\k
+== fold_result_beside_a_double_is_written_as_a_double 651 71
 Rec:
     m :int 1
     wide :long 2L
@@ -6135,8 +6135,8 @@ probe:
         r + (0.1 + 0.2)
 list code
   (+ r<double> 0.3<double>)<double>
-text <place> + 0.3
-== fold_result_beside_an_ldouble_takes_the_suffix_L 652 70
+text lm_s\formal_8 + 0.3
+== fold_result_beside_an_ldouble_takes_the_suffix_L 652 76
 Rec:
     m :int 1
     wide :long 2L
@@ -6182,8 +6182,8 @@ probe:
         ld + (0.1 + 0.2)
 list code
   (+ ld<ldouble> 0.3<ldouble>)<ldouble>
-text <place> + 0.3L
-== fold_result_in_a_float_place_takes_the_suffix_f 650 65
+text lm_s\formal_9 + 0.3L
+== fold_result_in_a_float_place_takes_the_suffix_f 650 72
 Rec:
     m :int 1
     wide :long 2L
@@ -6229,7 +6229,7 @@ probe:
         g := 0.1 + 0.2
 list code
   (:= g<float> 0.3<float>)<float>
-text <place> := 0.3f
+text lm_s\formal_12 := 0.3f
 == open_number_alone_is_an_ldouble 639 35
 Rec:
     m :int 1

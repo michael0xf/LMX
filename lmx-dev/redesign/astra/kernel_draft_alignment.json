@@ -792,7 +792,7 @@
       "target": "lmx-dev/kernel-draft/tests/walk-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/walk-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "f10565a7da553651451e50782afe2a659edfad70ba4775981b767beee6b5648b"
+      "sha256": "e9ac975409cf4c14290512441f7ac297fd590b83f9a0a49700142b989b25254e"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/walk_check.lm2",
@@ -2159,7 +2159,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/walk-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "f10565a7da553651451e50782afe2a659edfad70ba4775981b767beee6b5648b"
+      "sha256": "e9ac975409cf4c14290512441f7ac297fd590b83f9a0a49700142b989b25254e"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_check.lm2",

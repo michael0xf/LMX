@@ -659,6 +659,23 @@ WalkShadow:
                     LowerOut\text_word_to_int\add(line text\bytes)
                 else:
                     LowerOut\text_word_to_int\add(line state\form)
+                    # an expression that has no TYPE is told by its source, as the Printer prints it, the breaks written ~ (the first 400 bytes)
+                    if: cell\type = 0 && Platform\name\environment("LMX_WALK_SOURCE") != 0
+                        one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+                        if: one != 0
+                            held :@@ (cast: (@@) one\storage)
+                            held[0] := slot[0]
+                            shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                            if: shown != 0
+                                shown_chars :@char (cast: (@char) shown\storage)
+                                LowerOut\text_char_to_int\put(line '|')
+                                shown_at :size_t 0U
+                                while: shown_at < length(shown) && shown_at < 400U
+                                    if: shown_chars[shown_at] = '\n'
+                                        LowerOut\text_char_to_int\put(line '~')
+                                    else:
+                                        LowerOut\text_char_to_int\put(line shown_chars[shown_at])
+                                    shown_at := shown_at + 1U
                 LowerOut\text_to_int\release(text)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)

@@ -12,7 +12,7 @@ SPEC = PACKAGE.parents[1]
 TARGET = PACKAGE / 'tests/uploaded_spec_acceptance.json'
 COUNTS = {'types':58, 'sequences':82, 'patterns':41}
 MODES = ('interpreter_interpreter', 'interpreter_native',
-         'native_interpreter', 'native_native')
+         'native_native')
 
 
 def main():

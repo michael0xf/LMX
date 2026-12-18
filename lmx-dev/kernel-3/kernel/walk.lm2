@@ -829,7 +829,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "operand_skip")
             if: field = Printer\field\disabled_group || field = Printer\field\disabled_square || field = Printer\field\disabled_mark
                 return: Walk\state_form_to_int\note(state "operand_disabled")
-            return: Walk\state_form_to_int\note(state "operand_form")
+            return: Walk\state_form_to_int\note(state "operand_field")
         # a literal is of the TYPE it is written with: a number that stays as written of the TYPE its digits give, a character constant of the TYPE its record holds, a string of its Array; a record that is
         # no literal (a variable declared with its value) is a form that is not written yet
         literal:
@@ -838,7 +838,7 @@ Walk:
             # the shadow prints the word that state wanted holds: not one left by an earlier expression
             state\wanted := 0
             if: name = 0 || length(name) = 0U
-                return: Walk\state_form_to_int\note(state "operand_form")
+                return: Walk\state_form_to_int\note(state "operand_noname")
             # the text of a literal that is not written yet is told by the shadow (state wanted)
             state\wanted := name
             if: Walk\state_slot_to_int\spelled(state slot) = 0
@@ -888,12 +888,12 @@ Walk:
             state\wanted := characters
             row :int Numbers\text_count_to_int\row(text count)
             if: row < 1 || row > 6
-                return: Walk\state_form_to_int\note(state "operand_form")
+                return: Walk\state_form_to_int\note(state "operand_row")
             if: row >= 4
                 big :ldouble 0
                 scanned :int Literal\text_count_value\floating(text count @big)
                 if: scanned != 1
-                    return: Walk\state_form_to_int\note(state "operand_form")
+                    return: Walk\state_form_to_int\note(state "operand_float")
                 last :char text[count - 1U]
                 out\type := Literal\arena_spelled\system(arena "ldouble")
                 state\rule := "a floating number as written with no suffix stands as the widest, ldouble, until the operation that takes it chooses (C99 6.4.4.2)"
@@ -911,7 +911,7 @@ Walk:
             ending :int 0
             counted :int Literal\text_count_radix_value_suffix\integer(text count @radix @digits @ending)
             if: counted != 1
-                return: Walk\state_form_to_int\note(state "operand_form")
+                return: Walk\state_form_to_int\note(state "operand_integer")
             out\type := Literal\arena_radix_value_suffix\target(arena radix digits ending)
             state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
             out\integer := 1
@@ -933,6 +933,12 @@ Walk:
                 out\type := Types\arena_to_ref_lmx\characters(arena)
                 out\sort := Expression\sorts\value
                 state\rule := "a string is of the TYPE of an Array of char (a text in double quotes: the typing reference of a string)"
+                return: 0
+            # a word of a door, `c.stdout`, `c.SIZE_MAX`: «`c.name` selects a foreign C symbol; its adapter defines arguments, result, and ownership» (L2 specification): a value whose TYPE is the adapter's, none here
+            if: Binding\arena_name_to_int\door(arena name) != 0
+                out\sort := Expression\sorts\value
+                out\type := 0
+                state\rule := "the TYPE of a symbol of C is the adapter's (L2 specification, c.name)"
                 return: 0
             state\found := 0
             seen :int Walk\state_to_int\find(state)

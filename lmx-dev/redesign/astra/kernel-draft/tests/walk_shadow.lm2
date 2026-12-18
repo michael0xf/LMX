@@ -408,7 +408,7 @@ WalkShadow:
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line state\form)
                 # a name that the walk does not find is told, to see what the forms that wait are made of
-                if: state\wanted != 0 && ((Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0) || (Memory\text\measure(state\form) > 4U && Memory\left_right_count\compare(state\form "call_" 5U) = 0) || (Memory\text\measure(state\form) >= 4U && Memory\left_right_count\compare(state\form "path" 4U) = 0) || (Memory\text\measure(state\form) = 6U && Memory\left_right_count\compare(state\form "square" 6U) = 0) || (Memory\text\measure(state\form) = 12U && Memory\left_right_count\compare(state\form "operand_form" 12U) = 0) || (Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "declaration" 11U) = 0))
+                if: state\wanted != 0 && ((Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0) || (Memory\text\measure(state\form) > 4U && Memory\left_right_count\compare(state\form "call_" 5U) = 0) || (Memory\text\measure(state\form) >= 4U && Memory\left_right_count\compare(state\form "path" 4U) = 0) || (Memory\text\measure(state\form) = 6U && Memory\left_right_count\compare(state\form "square" 6U) = 0) || (Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "operand" 7U) = 0) || (Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "declaration" 11U) = 0))
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\wanted)
             else:

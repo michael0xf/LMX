@@ -312,6 +312,17 @@ name table. The name table is not a permanent map of runtime
 variable bindings. Prepared native dispatch does not repeat source-name lookup
 merely to make a known direct call.
 
+<a id="names-in-tool-threads"></a>
+**The name table belongs to the tools, not to a running native.** A running native method carries no name table.
+Names are used only by `fromLmx` and `toLmx`, and those are done by the system tools, each in its own L3 Thread:
+the parser, the graph builder and the translator are standard L3 Thread modules like any other. They keep the
+address-to-name record of all arenas; when an arena releases something or is recompiled, the tool learns it from
+the arena itself. A design divides its work among actors where the work calls for it, under the Message
+philosophy, instead of one program that holds everything. Today calls are direct and native is the default mode,
+because there is no interpreter yet; the interpreter is the first task after the self-build, since the self-build
+includes `test` by the interpreter, and the interpreter will then call native methods
+([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
+
 ## 2. Physical graph and identity
 
 ### 2.1 Source graph and namespace

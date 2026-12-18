@@ -710,7 +710,7 @@ WalkShadow:
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line state\form)
                 # a name that the walk does not find is told, as the N lines tell it
-                if: state\form_name != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
+                if: state\form_name != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "call" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\form_name)
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0

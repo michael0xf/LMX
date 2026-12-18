@@ -146,7 +146,7 @@ parent(description) \ storage
 
 Runs: `opus-share/expression_draft.log` (chain run, 1807 s, exit 3, `problems: 16`) and `opus-share/expression_draft-base.log` (base 9cf30a89a). The problem entries are identical line for line. The logs differ only in the counts: first pass, methods grouped 2715 (chain) against 2700 (base), actuals matched 42455 against 42111, nodes 426953 against 423573, nodes of a known TYPE 278869 against 276976; the second pass is the same pattern. Both runs are TinyCC on WSL with a 3600 s timeout (opus, 18 December).
 
-The 16 entries are the 8 entries of the first pass printed twice: one `names_index.lm2` entry at case `E16`, printed by the log as `second \ registry := >> second`. The current source assigns `mark\registry := table` at line 109; the refusal of section 12 cites line 106 of an earlier text (`mark\registry := second`). Whether the E16 entry and that refusal are the same statement is not established: opus to confirm, and the seven B1 `storage` steps of section 7. First pass, verbatim:
+The 16 entries are the 8 entries of the first pass printed twice: one `names_index.lm2` entry at case `E16`, printed by the log as `second \ registry := >> second`. The log comes from the chain run of 17 December on `e59314cc1` (15:05, a chain commit that is not an ancestor of main). At that commit `names_index.lm2` line 106 is `mark\registry := second`. Commit `858055f10` (17 December 19:28, on main) replaced that line with `mark\registry := table` at line 109. So the E16 entry shows the old line that the fix replaced, which is the same old line that section 12 cites at line 106. The next `expression_draft` run on current main does not print it (opus, 18 December)., and the seven B1 `storage` steps of section 7. First pass, verbatim:
 
 ```
 lmx-dev/kernel-3/tests/names_index.lm2
@@ -260,6 +260,6 @@ Quote (`RULES-3-5-CHAIN.md` item 3): "The test's expectation and the kernel's de
 
 ## 12. `names_index`: translation refusal
 
-Quote (`RULES-3-5-CHAIN.md` item 5): "The test assigns a type other than the one the layout declares: either the test or the field's type must change." The translator's message: "cannot supply @KernelLmx to @RegistryTable" (`names_index.lm2:106:27`, as cited in item 5 of the 17 December list). The current `names_index.lm2` assigns `mark\registry := table` at line 109, so the cited line belongs to an earlier text of the file; the refusal is recorded as the 17 December reading.
+Quote (`RULES-3-5-CHAIN.md` item 5): "The test assigns a type other than the one the layout declares: either the test or the field's type must change." The translator's message: "cannot supply @KernelLmx to @RegistryTable" (`names_index.lm2:106:27`, as cited in item 5 of the 17 December list). The line 106 that item 5 cites is the old `mark\registry := second`; commit `858055f10` (17 December 19:28, on main) replaced it with `mark\registry := table` at line 109. The refusal is recorded as the 17 December reading.
 
 The 17 December reading list (`RULES-3-5-CHAIN.md`) ends: "Items 2 to 5 are readings; none needs a change now."

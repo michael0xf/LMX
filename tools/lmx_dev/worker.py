@@ -47,9 +47,8 @@ def code_sha256() -> str:
 
 
 def _run(root: Path, config: Path, args: dict) -> dict:
-    if args["operation"] == "check:syntax" and not args.get("entry") and not args.get("closure"):
-        from tools.astra_mcp.documentation_backend import check_file
-        return check_file(root, args["file"])
+    # Every check, check:syntax included, goes through the runner: the native kernel-3 parser, or its labelled unavailable answer.
+    # The JavaScript parser is not a syntax route (the author's rule: JS never).
     from .runner import Runner, public_result
     runner = Runner(root, config)
     return public_result(runner.run(args["operation"], args.get("file"), STOP, args.get("closure", ""),

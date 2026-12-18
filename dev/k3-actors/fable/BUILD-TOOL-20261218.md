@@ -46,21 +46,15 @@ it comes in a donor arena, which would be a second Message).
 
 ```
 recipe:
-    components:
-        arena: "arena.c"
-        types: "types.c"
-        records: "records.c"
-        names: "names.c"
-        parser: "parser.c"
-        graph: "graph.c"
-        expression: "expression.c"
-        binding: "binding.c"
-        translator: "translator.c"
-        l1: "l1.c"
-        cdoor: "cdoor.c"
-        thread: "thread.c"
+    components: kernel
+    product: "lmx.c"
     checks:
 ```
+
+This is the form after the lead's decisions (section (e)): the components carry their folders and their order, and
+the product is the one C unit of the program. `lmx-dev/kernel-3` has one folder today, so one component. In `src/`
+the line is `components: arena types records names parser graph expression binding translator l1 cdoor thread`.
+The name `lmx.c` is an example.
 
 The file is `dev/k3-actors/fable/recipe-kernel-3-example.lm2`; `lmx-dev` `check_file` (phase syntax) accepts it.
 That answer names the JS parser, so the native reader has not read it.
@@ -70,7 +64,7 @@ That answer names the JS parser, so the native reader has not read it.
 | `components`, the list | "Its recipe is LMX data: the list of components, their order, their products and the checks of the build." (`CORE.md:196-197`) |
 | A component's name | "A component is one folder of `src/kernel/`." (`CORE.md:132`). The name is the folder; its sources are the files of the folder, so the recipe lists no file. |
 | The order | The same sentence; the order is the written order of the list. Here it is the order of the table of `CORE.md:140-154`. |
-| The value of a component, its products | The same sentence. |
+| `product` | The same sentence ("their products"); one unit for the program by the lead's decision. |
 | `checks`, written and empty | "the list of such checks of the first closure is empty, and the recipe of the build tool records the empty list explicitly" (`CORE.md:270-271`) |
 
 Nothing else is in it: no entry, no compiler, no flags, no paths of the tree.
@@ -142,3 +136,23 @@ means by what the program and its C show. Every place below is my proposal (D).
 | The flat node with the reserve in an arena table | The base self-checks built by the new route: `tests/physical.lm2:17` (the size and alignment of the node) and the reserves in the arena's roots (`arrays.lm2:260`, `roots\reserves`). Haiku's answer will name the cases. |
 | The graph and native methods only | The C of the product: no function that builds or mirrors the graph and no table of names (`CORE.md:804-806`), and nothing of the bootstrap's runtime at the link. A search of the C text and the link line show it. |
 | The graph pointer in a local of R0 | The C function of R0: the root comes as its node and is kept in a local; the unit has no object of file scope that holds a graph pointer. |
+
+## (e) The lead's decisions (Opus, 18 December)
+
+- **How R0 reaches the one Message:** the mailbox of the one Thread, `accept` and `take`. Whether `accept` takes a
+  letter that lives in the Thread's own arena is checked by a run when the stub is written; if it does not, the
+  lead decides again with the code in hand.
+- **`interpreter` in the recipe:** left out. "The phase itself enters the build chain with the interpreter"
+  (`CORE.md:273`), so its row comes with it.
+- **The product:** for the first self-translation ONE C unit, the closure of the program's entry, as the flat route
+  prints it. It needs no prototypes between units. A file per component is a later change of the recipe, not of the
+  translator. The lead's decision; he tells the author.
+- **The tool's own source:** the launch Message names it beside the recipe's path. The program that the tool
+  translates is the file whose root is R0; for a self-translation that file is the tool's own source.
+- **The L1 text** is read by the one parser in the same Thread, not by the parser service. "One parse" speaks of
+  the program's sources; the generated L1 is another text, read once by the same parser. `L1Graph\read\source`
+  gets the Reader instead of `sys.fromLmx`. The check: every L1 text of today's tests gives the same C.
+- **The old Binding as a bridge:** its removal is a step before generation 1, and a condition of "one clean graph".
+- **The order of the files of a folder:** by name, compared as bytes.
+- **The folders:** component folders are the form of `src/`. Nothing is moved before the generations are equal.
+  The table of the 105 modules by component is [COMPONENTS-20261218.md](COMPONENTS-20261218.md).

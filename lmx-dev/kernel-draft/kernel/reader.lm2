@@ -1416,20 +1416,12 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             code :int document\code
             tree :@KernelLmx document\root
-            # the refusal of the inner read is kept (a copy in the arena of the document, which outlives the read) to be told with the place of the mark
-            inner :@char 0
-            if: code = 99 && document\message != 0
-                inner_size :size_t Memory\text\measure(document\message)
-                inner := (cast: (@char) Arena\arena_count_alignment\allocate(state\arena inner_size + 1U 1U))
-                if: inner != 0
-                    Memory\destination_source_count\copy(inner document\message inner_size + 1U)
             Parser\document\close(document)
             if: code = 1
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            if: code = 99
-                if: inner != 0
-                    return: Reader\state_code_at_message\refuse(state 99 open inner)
-                return: Reader\state_code_at_message\refuse(state 99 open "form not written yet: a form inside a mark of a string")
+            # «A malformed candidate inside a string is ignored as a mark without invalidating the string» (LMX_grammar 2.8.3, with the example `x: "text{)}text{mix}"`): where the text between the braces
+            # cannot be read, whether because it is malformed or because the reader does not write its form yet (code 99), it is no mark of the string, and the string stays a string with that text.
+            # This holds inside a string only: outside a string a form that is not written yet is a refusal
             if: code != 0 || tree = 0
                 return: 0
             spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 24U 1U))

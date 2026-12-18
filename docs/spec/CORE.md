@@ -698,6 +698,16 @@ fairly large Structures that are actors themselves. When mail seems to slow exec
 investigated; a lock or a C thread primitive is never a substitute
 ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-mail-only-synchronization.md)).
 
+<a id="post-between-threads"></a>
+**Another L3 Thread is reached only by post; system operators are of two kinds.** Communication with another L3
+Thread and with its parts that are not `independent: immutable` goes through `post`. The other Thread makes the calls
+itself and returns the result by mail; there is no direct call into another Thread, and this path involves no
+interpreter. The mail implementation that an L3 Thread uses receives the data of other L3 Threads correctly.
+System operators are of two kinds. An operator that changes a graph of its own is not `independent: immutable`: it
+lives only in the arena of the L3 Thread that uses it, or in another L3 Thread, which is then never called directly.
+An `independent: immutable` operator cannot change its graph, and every L3 Thread may use it at the same time
+([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-post-between-threads-two-kinds-of-system-operators.md)).
+
 <a id="child-end-control-cells"></a>
 **A parent learns of a child's end from its control cells, not from a letter or a wait.** In its own turn
 the parent's scheduler checks the control state of its direct children

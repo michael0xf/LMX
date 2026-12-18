@@ -869,6 +869,13 @@ L1EmitExpr:
                         return: refusal\refuse(rule\deref_call(), name)
                     if: L1Graph\slots\count(value) = 0U
                         return: refusal\refuse(rule\empty(), name)
+                    # the single-element wrappers are removed first (html/LMX_semantics.en.md:513 and :624): @( X ) with one element X is @X,
+                    # so a path to a method of the unit takes the address of its function (H10); the & and the brackets stay for a Frame place
+                    element :@KernelLmx single_element\unwrap(value)
+                    method_end :size_t group_path_address\of(element)
+                    if: method_end != 0U
+                        method_last :@@ L1Graph\slot_at\address(element method_end)
+                        return: path_address\write(last := method_last)
                     if: operand_begin\check(name) != 0
                         return: 1
                     job\operands := job\operands + 1U
@@ -1164,6 +1171,60 @@ L1EmitExpr:
                 k := k + 2U
             return: 0U
         ---
+    # the list of the element of a group that holds one element: a group of one element is that element, so the wrappers are
+    # removed until an atom, an empty or a multi-field group is reached (html/LMX_semantics.en.md:513 and :624): (((X))) is X
+    single_element:
+        list :@KernelLmx
+        return: @KernelLmx
+        unwrap:
+            current :@KernelLmx list
+            int: going := 1
+            while: going != 0 && L1Graph\slots\count(current) = 1U
+                only :@@ L1Graph\slot_at\address(current 0U)
+                only_name :@KernelLmx L1Graph\cell_name\lookup(arena only)
+                only_value :@KernelLmx only@
+                if: only_name != 0 || only_value = 0 || Records\value\type_of((cast: (@byte) only_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    going := 0
+                else:
+                    current := only_value
+            return: current
+        ---
+    ---
+    # the index of the last word of a path of a method of the unit written without its @, when the path is the whole list: a plain
+    # word, then steps and plain words, the last word bound as a Structure by name (not called); 0 where the list is not such a path
+    # (H10, the element of a group: html/LMX_semantics.en.md:513 and :624)
+    group_path_address:
+        list :@KernelLmx
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            count :size_t L1Graph\slots\count(list)
+            if: count < 3U
+                return: 0U
+            first :@@ L1Graph\slot_at\address(list 0U)
+            if: plain_word\check(first) = 0
+                return: 0U
+            size_t: k := 1U
+            while: k + 1U < count
+                @@: step word
+                step := L1Graph\slot_at\address(list k)
+                word := L1Graph\slot_at\address(list k + 1U)
+                if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
+                    return: 0U
+                step_name :@KernelLmx L1Graph\cell_name\lookup(arena step)
+                if: length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                k := k + 2U
+            if: k != count
+                return: 0U
+            end_cell :@@ L1Graph\slot_at\address(list count - 1U)
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, end_cell)
+            if: bound != 0 && bound\noun = Binding\nouns\name && bound\kind = Binding\denotes\structure
+                return: count - 1U
+            return: 0U
+        ---
+    ---
     ---
     # the index of the last word of the @ path that starts at start in list when the path is the address of a method of the unit: a word that
     # starts with @, then steps and plain words, the last one bound as a Structure by name (not called). 0 where the cells are no such path (H10)

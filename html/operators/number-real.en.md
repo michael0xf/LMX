@@ -2379,7 +2379,7 @@ The negative result −1 places the first number before the second in ascending 
           Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative.roundToNearest()) = 0)
           Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative.roundToNearest()) = 0)
           Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative.roundToNearest()) = 0)
-          Standard\assert(! number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
+          Standard\assert(!number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
           number.real\delete(@difference)
           number.real\delete(@sum)
           number.real\delete(@epsilon)

@@ -6388,7 +6388,7 @@ Compound assignment and increment select their place once.
 | Form | Action |
 | --- | --- |
 | `A [+] B`, `A [-] B` | Add or subtract whole matrices. |
-| `[-] A` | Negate a matrix. |
+| `[-]A` | Negate a matrix. |
 | `A [*] B` | Vector, matrix or batch product. |
 | `A [\] B` | Solve `A X = B` for X. |
 | `A [/] B` | Solve `X B = A` for X. |
@@ -6398,11 +6398,11 @@ Compound assignment and increment select their place once.
 | `A [*: i:j] B` | Link axes i and j and sum over their shared coordinate. |
 | `A [op i=j] B` | Retain the linked axes' shared coordinate in the result. |
 | `A [op i*j] B` | Combine two independent coordinates into one axis. |
-| `[+: axis:] A`, `[*: axis:] A` | Sum or product along the selected axis. |
-| `[+: :] A` | Sum over all axes. |
-| `[+: i:j] A`, `[*: i:j] A` | Sum or product along the diagonal of the selected axes. |
-| `[*: i=j] A` | Select a diagonal without reduction. |
-| `[*: -> axes] A` | Permute axes. |
+| `[+: axis:]A`, `[*: axis:]A` | Sum or product along the selected axis. |
+| `[+: :]A` | Sum over all axes. |
+| `[+: i:j]A`, `[*: i:j]A` | Sum or product along the diagonal of the selected axes. |
+| `[*: i=j]A` | Select a diagonal without reduction. |
+| `[*: -> axes]A` | Permute axes. |
 | `A .(d)op B` | Pass the `depth` parameter to the operation. |
 | `fuse(expression)` | Execute the expression through a selected supported fused-evaluation plan. |
 

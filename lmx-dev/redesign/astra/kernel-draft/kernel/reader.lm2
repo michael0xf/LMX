@@ -1243,7 +1243,8 @@ Reader:
             while: i < core && text[i] != '@' && text[i] != '{'
                 i := i + 1U
             # Mix marks inside the word, which the scanner has found and cut out of its span (LMX_grammar 2.8.1, «A mark inside a word disappears and the two parts join»): the word without them
-            if: past > at && core > at && i < core && text[i] = '{'
+            # (a wide string or character, L"ab{c}", is one token whose marks are those of the string, not of a word: it stays a form that is not written yet)
+            if: past > at && core > at && i < core && text[i] = '{' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop at) = 0
                 return: Reader\state_at_stop_past_to_int\joined(state at stop past)
             if: past <= at || core <= at || i < core
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")

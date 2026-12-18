@@ -1,6 +1,6 @@
 # What must exist for the first self-translation (fable_pc, 18 December 2026)
 
-**Status: draft 3** (the lead's decisions and Sonnet's answers are in; Haiku's facts and the sizes they give are still owed). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
+**Status: draft 4** (the lead's decisions, Sonnet's answers and the two points of section 3b are in; Haiku's facts and the sizes they give are still owed). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
 the document sentence that requires it and the place in `lmx-dev/kernel-3` that does it today, or «absent». Cells
 marked *pending* wait for two short answers: Sonnet (what the bootstrap's output holds beyond the method functions,
 and what writes the unit) and Haiku (the program that runs the chain today, its reach and its C doors).
@@ -66,7 +66,7 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
 | --- | --- | --- |
 | The interpreter, and `test` | Its phase "enters the build chain with the interpreter"; the first closure has no `test`. The author: «интерпертатор будет первой задачей после самосборки». | `CORE.md:267-273`; `CORE.md` `#kernel-actors` |
 | Mail beyond the one letter of A4, scheduling, `sys.endturn`, saving of a Thread, collection | "then mail, `sys.endturn`, saving of a Thread, collection" come after the first four of the Thread component. | `CORE.md:154` |
-| The native table and the general entry by a node, for the kernel's methods in general | Sonnet: the registration and the entry descriptors are "used only to reach a method by a descriptor (calls through a pointer, mail, the interpreter bridge); the flat route has no such need yet". One exception is my derivation **D3** below. | `CORE.md:203-206` |
+| The native table and the general entry by a node | Sonnet: the registration and the entry descriptors are "used only to reach a method by a descriptor (calls through a pointer, mail, the interpreter bridge); the flat route has no such need yet". R0 needs them neither (section 3b). | `CORE.md:203-206` |
 | The name service, the printer and the translator as separate Threads | The lead's order: the actor work follows the first native of the new lowering. See the silent point S1. | `ACTOR-MAP-20261218.md`, section 7 |
 | `toLmx`, the Mix anchors, SLJIT, the callback carrier | No sentence ties them to the first build. | — |
 
@@ -99,17 +99,79 @@ of the lines.
 | `lm_build_graph` (`graph.py:1542`), with `lm_structure`, `lm_record`, `lm_backing` and the chunk allocator (`runtime.py:150-211`) | Runs at the start of every native and builds the whole program's own graph (measured: 45.1 of 63.9 MB). Read afterwards, as far as found, only by the paths of five blocks that name `RecordWords\absent`, `…\length_word`, `…\type_word` (`binding.lm2:4340`, `expression.lm2:~814`, `typing.lm2:207, 318, 322, 882`); not verified. | For the text a program reads: `types.lm2`, `names.lm2`, `graph.lm2`, the parser and the builder. For the program's OWN graph: none. | Goes (C1 of the actor map). The five blocks get their values another way, by the lead's decision on module-level places; a program that names its own graph gets it by A3. |
 | `lm_names`, `lm_intern` (`runtime.py:255`), `lm_name_at` (`:522`) | Used by the graph build above. Whether a kernel method calls `lm_intern` at run time: not verified. | `names.lm2` (`Names … intern`, `… lookup`), used at run time for the text being read. | Goes with the graph build. |
 | The context: `lm_context_init` (`runtime.py:551`), `Ctx *lm_e`, frame records, `LmEntry_…` wrappers | Every method of the old path receives it. | — | Does not exist: the functions of the flat route take their DATA as parameters and call one another directly (measured, S162–S183). |
-| `lm_register_methods` (`compiler.py:949`) and the entry descriptors | Only to reach a method by a descriptor: a call through a pointer, mail, the bridge to the interpreter. | `tables.lm2`, `calls.lm2` hold the native table of an arena. | No need yet, except D3. The entries a unit exports are the methods of its `external:` group (`l1_unit.lm2:~44`). |
+| `lm_register_methods` (`compiler.py:949`) and the entry descriptors | Only to reach a method by a descriptor: a call through a pointer, mail, the bridge to the interpreter. | `tables.lm2`, `calls.lm2` hold the native table of an arena. | No need yet. The entries a unit exports are the methods of its `external:` group (`l1_unit.lm2:~44`). |
 | `lm_R0` (`compiler.py:1455`) and `main` (`:1488`) | The entry of the process. | The stub's methods exist (`executor.lm2:58`, `:215`, `:341`); no unit-level `main`. | **No writer** (A2, S2). |
 | The atomic text | Where a unit uses atomics. | Written in LMX: `L1Receivers … atomic_text` (`l1_unit.lm2:~45`). | Has its writer. |
 | The callback pieces | Where `sys.c\callback` is used. | `lower_callback.lm2`, on the old path only. | Not needed by the first self-translation (section D). |
-| The TYPE statics | Not read by Sonnet. | The descriptors are made at the start of every canonical arena (`types.lm2:306-375`). | Unknown; to read before the unit is written. |
+| The TYPE statics (`lm_t_<n>`, `compiler.py:331-356`) | Yes, but only by the bootstrap's own runtime model (section 3b). | The descriptors are made at the start of every canonical arena (`types.lm2:306-375`) and are data of that arena. | Go: the unit prints no TYPE static (section 3b). |
 
-**D3 (mine, not verified).** R0 itself is started by the stub through the body of a Thread, and a Thread's body is
-found by the address of its Structure (`calls.lm2`: "the native entry of this graph in the table of this arena";
-`executor.lm2:160`, `root_end … body`). That is a call that is not a known native-to-native call, so for this one
-place the native table and the general entry by a node (`CORE.md:203`) are needed even in the first
-self-translation. To check when R0 is written.
+## 3b. Two points read for the lead (18 December)
+
+### The TYPE statics of the bootstrap's C
+
+**What they are** (read in `lmx-dev/bootstrap/compiler.py`; `graph.py` and the whole of `runtime.py` not read line by
+line). `static_type` (`compiler.py:331-336`) gives each TYPE that the translated program names a C static
+`lm_t_<n>`; `lm_types_init` (`:355-356`) fills them once at start by `lm_type(e, "int", size, alignment)`,
+`lm_type_target` and `lm_array_type`, which make descriptions in the bootstrap's own context `LmContext`
+(`runtime.py:465-547`). They are read at run time in four places, all of the bootstrap's own model of values:
+
+1. the build of the program's own graph (`graph.py:1001-1151`: the records and Arrays of that graph);
+2. the construction of a record model (`compiler.py:1127-1157`, `instances`: `lm_structure(e, type, …)`,
+   `lm_record(e, type, …)`);
+3. an LMX Array made inside a method (`compiler.py:2222`, `:2233`: `lm_array(e, type, …)`), for example a local
+   Array with an initializer;
+4. the type of an absent value (`compiler.py:1147-1150`).
+
+They are not the kernel's TYPE descriptors. Those are records that the kernel's own code makes in its arenas at
+the start of a canonical arena (`types.lm2:306-375`) and finds through the arena.
+
+**Does a program of the new route need a TypeRef at run time?** By the documents a TypeRef stands only before the
+value of a record in an arena:
+
+- "In `{type value}`, `type` holds a **TypeRef** to the complete type description" and "Runtime values are
+  allocated in storage regions called **arenas**" (`html/LMX_semantics.en.md:101`).
+- "A native local has no TypeRef before it. Its type follows from the contract of the call and of the place."
+  (`CORE.md:209`); "An activation's native locals need not carry arena value-record headers." (`CORE.md` §8).
+- "`type(x)` возвращает объявленный тип из записи `{type value}`" (redesign 01 §8): it reads a record.
+- "An explicit graph read or write in L2 becomes a memory access by address." (`CORE.md:358`): no TypeRef is read
+  to do it.
+
+So a native method needs a TypeRef only where it WRITES a record into an arena, and then it takes the descriptor
+from that arena's base (B1), as the kernel's code does today (`Types … int(arena)` and the like). Nothing of that
+is a C static.
+
+**Recommendation.** The unit of the new route prints no TYPE static. Of the four uses, 1 and 4 go with the graph
+build; 2 has no place in a unit of methods. Use 3 is the one to look at: the kernel's sources declare a few local
+Arrays with initializers (my count by grep: 34 declarations in 17 files, for example `spellings :[]@char ["+" "*"
+…]` at `l1_emit_expr.lm2:172` and `names :[]@char ["auto" …]` at `l1_text.lm2:24`). As native locals they carry no
+TypeRef, so each is C storage of its element type. What the flat route writes for them today I have not read; it
+is a question for whoever writes the blocks, and it belongs to the walk's unwritten forms, not to this list.
+
+### D3: may the stub call R0 directly in the first build?
+
+**Yes. D3 is withdrawn.** No sentence requires that R0 be found by the address of its Structure.
+
+- What the documents require of the start: "Program startup always starts R0 as an ordinary L3 Thread beneath the
+  stub parent and executes its CODE from the beginning. R0 has no DATA or user actuals"
+  (`kernel-implementation.en.md:930-931`); "R0's compiled form is an ordinary C method with a local pointer to the
+  R0 graph." (`CORE.md:293-294`); "Internal Thread launch parameters and the native method's local graph pointer
+  are runtime concerns, not user arguments or hidden graph fields." (`kernel-implementation.en.md:933-935`).
+- What they say of a call whose target is known: "a known native-to-native call is a direct C call with the actual
+  values and the hidden place arguments its contract needs" (`CORE.md:204-205`); "Prepared native dispatch does not
+  repeat source-name lookup merely to make a known direct call." (`CORE.md:311-312`).
+- The table is for the other case: "An arena service table maps Structure addresses to those descriptors.
+  `sys.native(@S)` reads that mapping" (`html/LMX_semantics.en.md:3790`), and "A dynamic call in a native Thread
+  uses a registered variant of its target." (`html:3792`).
+
+In the first build the stub and its program are translated together, so R0 is known to the stub: a known call.
+The search by address is the generic way of `executor.lm2` (`:160`, `:170`, the body taken from the Thread), which
+serves a body not known at translation: a child made at run time, a letter. Those come with "then mail"
+(`CORE.md:154`), after the first build.
+
+**Recommendation.** The stub's `main` makes the one Message and the one Thread, makes the Thread current, and calls
+the function of R0 directly, giving it the root as its node; R0 keeps that pointer in a local, as the acceptance
+condition asks (`CORE.md:252-254`). No native table, no registration and no entry by a descriptor are printed for
+the first build.
 
 ## 4. The check of the generations, by the documents
 
@@ -150,8 +212,10 @@ comparing them costs nothing and proves the toolchain evidence that G2 asks for.
     a method of the stub in the kernel's sources, whose body is those four steps in that order (open, post the
     launch values, run R0, close) and which returns the root's exit value ("The root's last evaluated expression
     supplies the file's exit value", `html/LMX_semantics.en.md`, `#root-reference-boundary`). It is a direct
-    C-compatible entry of a machine L2 method (`kernel-implementation.en.md:1179`). How a method is given the C
-    name `main` is not said by any document: **silent**.
+    C-compatible entry of a machine L2 method (`kernel-implementation.en.md:1179`). The C name is not silent (the lead, 18 December): "`external`
+    and `prototype` describe export and declaration" (`docs/spec/L1_spec_en.md:469`), and the writer exports a member
+    of a top-level group named `external` under its written name (`l1_emit_fn.lm2:274-276`). So the stub's method is
+    `main` inside `external:`.
 - **S3. Where the recipe and the sources are named. Decided by the lead:** their paths come in the Message from
   the stub (`html/LMX_semantics.en.md:3392`); the existing post of `argc` and `argv` is that way.
 - **S4. Generation 1 and the bootstrap's runtime. The lead's reading** (marked as his): `CORE.md:234` forbids
@@ -173,8 +237,8 @@ outside the list, as ordered; they run beside items 1 to 4.
 | 1 | Module-level places leave the kernel's methods: locals or arguments instead (the lead's decision; Sonnet lists them). | While a method writes a field of its group, it needs the program's graph at run time (D-d of the actor map), and two translations at once would share the place. Without them the translator's methods need no graph (D1). | The eight L1 writers that keep a buffer at module level: `l1_cname` 129, `l1_text` 306, `l1_emit_decl` 758, `l1_emit_expr` 1 367, `l1_emit_fn` 594, `l1_emit_header` 371, `l1_emit_stmt` 963, `l1_receivers` 348 lines; and the five blocks that read `RecordWords` (`record_words` 28 lines). The full list is Sonnet's. |
 | 2 | The root of the declarations of a unit: the includes, layouts and prototypes printed from the records of the unit's own modules (C4). | Today it is one fixed line. Every later item prints a real unit. | Reuses `l1_unit` 117, `l1_emit_header` 371, `l1_headers` 952, `l1_receivers` 348, `layout` 1 117 lines; not yet run by the flat driver with record layouts or a tls registry. |
 | 3 | The entries of a unit, generated: which methods a unit exports. | Today the `external:` group is written by hand (`tests/flat-places-entry.txt`). | `l1_unit.lm2:~44` (`exports`) exists; the generation of the group: new. |
-| 4 | The start of R0: the general entry by a node for this one call, and the native table row it is found by (D3). The program's own graph at start (A3) only if its methods still name graph places after item 1. | The stub starts R0 through a Thread's body, which is found by address. | `calls` 74, `tables` 109, `thread` 847, `message` 177, `execution_roots` 46 lines exist; the entry by a node in the flat route: new. |
-| 5 | The stub's `main` with `argc` and `argv`: open, post the launch values, run R0, close, return the exit value (S2). | It calls item 4. | `executor` 424 and `executor_mail` 291 lines exist as methods; the `main` method and its C name: new (how a method gets the name `main` is silent). |
+| 4 | The start of R0: one Thread and one Message made, the Thread made current, R0's function called DIRECTLY by the stub with the root as its node (section 3b; D3 is withdrawn). The program's own graph at start (A3) only if its methods still name graph places after item 1. | R0 is known to the stub at translation, so it is a known call. | `thread` 847, `message` 177, `execution_roots` 46 lines exist; the function of R0 that takes the root: new. No native table and no search by address. |
+| 5 | The stub's `main` with `argc` and `argv`: open, post the launch values, run R0, close, return the exit value (S2). | It calls item 4. | `executor` 424 and `executor_mail` 291 lines exist as methods; the `main` method: new; its C name comes from the group `external:` (`docs/spec/L1_spec_en.md:469`, `l1_emit_fn.lm2:274-276`). |
 | 6 | The build tool with its recipe (A1, C5, C6): take the paths from the Message, read each source, parse and build its graph, walk it, write L1 and C, write the file; the recipe as LMX data with the empty list of executed checks. | It is the program that items 1 to 5 exist for. | New. The doors are in `platform` 238 lines. Its reach by method: *pending* (Haiku). |
 | 7 | The gates E1 to E8: the test natives of E4 and E6 built by the new route; generation 1 translates to generation 2, generation 2 to generation 3; the C texts compared, in two build directories, on WSL. | Needs the tool. | *pending* (Haiku: which tests answer E4 and E6). |
 | 8 | The seed (the C of generation 2) restored on a clean clone; the sources to `src/`; the bootstrap goes. | Last by G4. | — |

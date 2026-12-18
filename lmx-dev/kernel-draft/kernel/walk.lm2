@@ -773,6 +773,9 @@ Walk:
                 return: Walk\state_slot_indent_text_to_int\cells(state slot indent text)
             if: field = Printer\field\declaration
                 return: Walk\state_slot_indent_text_to_int\declaration(state slot indent text)
+            # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)
+            if: field = Printer\field\comment || field = Printer\field\skip
+                return: 0
             if: field != Printer\field\frame || name = 0
                 state\wanted := name
                 if: field = Printer\field\square || field = Printer\field\disabled_square
@@ -2131,6 +2134,8 @@ Walk:
                 return: grouped()
             if: field = Printer\field\frame
                 return: framed()
+            if: field = Printer\field\square
+                return: square()
             state\wanted := Names\arena_slot\lookup(arena slot)
             if: field = Printer\field\square || field = Printer\field\disabled_square
                 return: Walk\state_form_to_int\note(state "operand_square")
@@ -2195,6 +2200,10 @@ Walk:
         word:
             arena :@KernelArena state\arena
             state\wanted := Names\arena_slot\lookup(arena slot)
+            return: named()
+        # the word in state wanted, as the place it names or as it stands
+        named:
+            arena :@KernelArena state\arena
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
                 return: Walk\state_form_to_int\note(state "refused B5")
@@ -2243,6 +2252,29 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text "lm_x") != 0 || LowerOut\text_number_to_int\write(text steps) != 0
                     return: 2
             if: LowerOut\text_word_to_int\add(text "\\formal_") != 0 || LowerOut\text_number_to_int\write(text size) != 0
+                return: 2
+            return: 0
+        # an index, `slots[i]`: the Frame is named by its base and the bracket (`slots[`), its one cell is the index; written as the old Lowerer writes it, the base as any word of its place, the index as
+        # an expression, in square brackets (C99 6.5.2.1: «a[i] is *(a + i)»; LMX_semantics, paths: «Indexing `a[i]` selects an array element»)
+        square:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) < 2U || length(holder) != 1U || (cast: (@char) name\storage)[0] = '#'
+                return: Walk\state_form_to_int\note(state "operand_square")
+            base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+            if: base = 0
+                return: 2
+            state\wanted := base
+            outcome :int named()
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text '[') != 0
+                return: 2
+            outcome := Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text ']') != 0
                 return: 2
             return: 0
         # a group that wraps one expression keeps its brackets

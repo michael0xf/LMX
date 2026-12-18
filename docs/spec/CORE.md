@@ -329,7 +329,9 @@ since the self-build includes `test` by the interpreter, and the interpreter wil
 **The interpreter is its own L3 Thread; the mode is chosen at `endturn`.** The choice to interpret or to run native
 code is made at `endturn`. The interpreter is itself a separate L3 Thread, even when it starts many independent
 copies of itself, one for each interpreted actor, so it cannot use the same graph at the same time as native code.
-The interpreter will still call native methods, all the more because it is native itself
+The interpreter will still call native methods, all the more because it is native itself; that waits for the
+interpreter. The native part stays clean: it carries no API and no provision for the interpreter or for any
+future extension
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
 
 ## 2. Physical graph and identity

@@ -11,3 +11,25 @@ FlatCalls:
         return: int
         go:
             return: n\check(n := 4)
+    ---
+    w:
+        x :int 7
+        return: int
+        read:
+            return: x
+    ---
+    same:
+        x :int 7
+        return: int
+        read:
+            return: x
+        set_then_read:
+            x := 5
+            return: read()
+    ---
+    other:
+        x :int 1
+        return: int
+        go:
+            x := 5
+            return: w\read()

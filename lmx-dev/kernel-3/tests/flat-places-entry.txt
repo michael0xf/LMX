@@ -17,4 +17,8 @@ external:
             return: 7
         if: FlatCalls\caller\go() != 41
             return: 8
+        if: FlatCalls\same\set_then_read(0) != 5
+            return: 9
+        if: FlatCalls\other\go(0) != 7
+            return: 10
         return: 0

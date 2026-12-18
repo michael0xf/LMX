@@ -277,3 +277,9 @@ as their first formal.
 
 It is a change of many call sites outside the tool's part too (the actors that leave the first build), so it
 fits the lead's timing: after the first self-translation, before the acceptance.
+
+**Decided (the lead, 18 December).** Road c is accepted: the Thread is given to a method, by its arena's roots or
+as the hidden context argument, and never searched. The counters leave the product, since no document asks for
+them; where a test of today needs such a count, the test gets it another way or goes, decided test by test. So
+the `tls:` registry, the key and its runtime text, and `counts.lm2` are removed. The work is item 6a of
+[the order](FIRST-SELF-TRANSLATION-20261218.md), with the call sites.

@@ -143,17 +143,17 @@ Frame перебираемых Array совпадают точно. Нулева
 
 ```lmx
 M :[2][3]int [1 2 3; 4 5 6]
-rowSums :@ ([+: 1:] M)
+rowSums :@ ([+: 1:]M)
 # [6 15]
-rowProducts :@ ([*: 1:] M)
+rowProducts :@ ([*: 1:]M)
 # [6 120]
-traceValue :@ ([+: 0:1] A)
+traceValue :@ ([+: 0:1]A)
 # 5
-diagonalProduct :@ ([*: 0:1] A)
+diagonalProduct :@ ([*: 0:1]A)
 # 4
-diagonal :@ ([*: 0=1] A)
+diagonal :@ ([*: 0=1]A)
 # [1 4]
-transposed :@ ([*: -> 1, 0] M)
+transposed :@ ([*: -> 1, 0]M)
 # [1 4; 2 5; 3 6]
 ```
 

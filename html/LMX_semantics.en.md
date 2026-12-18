@@ -727,9 +727,9 @@ A square operation distinguishes an absent axis list from an explicitly empty li
 | `A [*: 1:0] B` | Present | Indexed product with summation |
 | `A [/] B` | Absent | Whole-Array right solve |
 | `A [/: 0=0] B` | Present | Indexed division under its selected contract |
-| `[+: 1:] A` or `[*: 1:] A` | Present | Sum or product along axis 1 |
+| `[+: 1:]A` or `[*: 1:]A` | Present | Sum or product along axis 1 |
 
-Axes are numbered from zero. `1:0` links the left Array’s axis 1 to the right Array’s axis 0 and reduces results over their shared coordinate. An explicit `reduce := min` parameter selects minimum instead of the product’s default summation. `0=0` retains the shared coordinate in the result, while `-> 1 0` swaps two output axes. Options and output permutation alone do not create an axis list. Unary `[*: -> ...] A` uses its own geometry contract.
+Axes are numbered from zero. `1:0` links the left Array’s axis 1 to the right Array’s axis 0 and reduces results over their shared coordinate. An explicit `reduce := min` parameter selects minimum instead of the product’s default summation. `0=0` retains the shared coordinate in the result, while `-> 1 0` swaps two output axes. Options and output permutation alone do not create an axis list. Unary `[*: -> ...]A` uses its own geometry contract.
 
 Bracket notation and the explicit method form `` `[]` `` follow the common method and argument selection rules. Backticks belong to the exact name: its bytes are `60 5B 5D 60`. The exact name `` `[*: 1:0]` `` denotes one complete key, rather than a parameterized operation. A depth modifier supplies a parameter without changing the base method’s name. A Structure backed by `[]@` participates through its actual element types; a returned Array occupies one argument position.
 
@@ -740,7 +740,7 @@ Square operations act on a whole matrix. Elementwise operations omit the bracket
 
 | Form | Action |
 | --- | --- |
-| `A [+] B`, `A [-] B`, `[-] A` | Addition, subtraction, negation |
+| `A [+] B`, `A [-] B`, `[-]A` | Addition, subtraction, negation |
 | `A [*] B` | Vector, matrix or batch product |
 | `A [\] B` | Find X such that `A X = B` |
 | `A [/] B` | Find X such that `X B = A` |

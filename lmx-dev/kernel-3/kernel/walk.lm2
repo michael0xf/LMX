@@ -837,10 +837,21 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             # the shadow prints the word that state wanted holds: not one left by an earlier expression
             state\wanted := 0
-            if: name = 0 || length(name) = 0U
-                return: Walk\state_form_to_int\note(state "operand_noname")
             # the text of a literal that is not written yet is told by the shadow (state wanted)
             state\wanted := name
+            # a record or a literal with no name (670 expressions of the kernel in S110): the shadow says which field it is and of which TYPE family, for the next change to read
+            if: name = 0 || length(name) = 0U
+                if: Printer\arena_place\field(arena slot) = Printer\field\literal
+                    return: Walk\state_form_to_int\note(state "operand_noname_literal")
+                written_early :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                if: written_early = 0
+                    return: Walk\state_form_to_int\note(state "operand_noname_untyped")
+                early_fields :@KernelTypeFields (cast: (@KernelTypeFields) written_early\storage)
+                if: early_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    return: Walk\state_form_to_int\note(state "operand_noname_characters")
+                if: written_early = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    return: Walk\state_form_to_int\note(state "operand_noname_spelling")
+                return: Walk\state_form_to_int\note(state "operand_noname_record")
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))

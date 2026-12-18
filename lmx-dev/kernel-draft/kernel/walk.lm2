@@ -559,6 +559,12 @@ Walk:
                 if: limit = (cast: (size_t) -1)
                     Walk\state_container_limit_to_int\scan(state block limit)
                 return: 1
+            # a bare word that is no TYPE of the system heads no block that declares, whatever its body holds: the body of a method is not read for the names of a block (the cost of a search is the cells
+            # of its levels, not the statements of all the methods of a group)
+            if: state\prefilter != 0 && levels = 0U && Builder\word\ats(head) = 0U && Printer\arena_name\composite(arena head) = 0
+                prestatus :int 0
+                if: Builder\arena_head_status_to_ref_lmx\classify(arena head @prestatus 0 0) = 0 && prestatus = 0
+                    return: 0
             # the names of the block are compared with the name wanted before its head is classified (a head with squares makes its axes each time): a block of a scan that names no word wanted is left, the
             # head of one that names it, and of the container of the list that find reads, is classified. How many names the block declares: the old Lowerer keeps the names of a block of two or more in the
             # fields of a frame it makes for the block (`lm_gp<N>\item_<K>`), and a block of one is a variable like any other
@@ -567,6 +573,7 @@ Walk:
             matches :size_t 0U
             at :size_t 0U
             while: at < length(block)
+                state\member_cells := state\member_cells + 1U
                 named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + at)
                 if: named != 0
                     names := names + 1U

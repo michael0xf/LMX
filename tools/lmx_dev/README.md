@@ -28,8 +28,8 @@ CLI ниже следует за `python3 -B tools/lmx_dev/entry.py`.
 | --- | --- | --- |
 | `service_status` | `status` | Текущие capabilities, producer, дерево, locks и permits |
 | `get_spec_rule` | `spec astra.declarations` | Точный раздел актуального документа с source/anchor/sectionHash |
-| `check_file`, phase syntax | `check file.lm2 --phase syntax` | Нативный парсер ядра kernel-3 для `lmx-dev/` и `src/` при свежем pin; иначе Python bootstrap с названием состояния |
-| `rebuild-syntax` | `rebuild-syntax` | Пересборка нативного парсера и его pin; берёт машинный лок |
+| `check_file`, phase syntax | `check file.lm2 --phase syntax` | Нативный парсер ядра kernel-3 (WSL, TinyCC 0.9.27) для `lmx-dev/` и `src/` при свежем pin; иначе `native route unavailable` с названием состояния, без подмены маршрута |
+| `rebuild-syntax` | `rebuild-syntax`; `rebuild-syntax --finish` | Фаза 1: перевод входа и запрос сборки (берёт машинный лок); фаза 2 на WSL: `tools/lmx_dev/syntax_build_wsl.sh`; `--finish` пишет pin по результату |
 | `check_file`, phase static | `check file.lm2 --phase static --entry 'Area\run'` | Анализ и проверка ограниченного bootstrap lowering без исполнения |
 | `check_file`, phase translate | `check file.lm2 --phase translate --entry 'Area\run'` | Выдача C поддержанным bootstrap и closure manifest |
 | `check_doc_examples` | `check-doc-examples file.md` | Разбор LMX-блоков и исходников, не проверка результата программы |
@@ -44,7 +44,7 @@ CLI ниже следует за `python3 -B tools/lmx_dev/entry.py`.
 <a id="python-bootstrap-checks"></a>
 ## Проверки текущего кода
 
-По умолчанию синтаксис `.lm2` под `lmx-dev/` и `src/` проверяет нативный парсер ядра kernel-3 (`SyntaxCheck\run`, `lmx-dev/kernel-3/tests/syntax_check.lm2`): он принимает файл или отказывает по собственному парсеру ядра и печатает отказ как `line:column: message`. Пока pin бинарника свеж, ответ несёт producer `kernel-3 parser (native)`. Если pin устарел (`stale`) или отсутствует (`missing`), отвечает Python bootstrap, и ответ называет это состояние; молчаливой подмены нет. Пересборка: `python -m tools.lmx_dev rebuild-syntax` (берёт машинный лок; сама проверка лока не берёт). `lmx-dev/js-parser` — только подсветка сайта: в проверке синтаксиса он не участвует.
+По умолчанию синтаксис `.lm2` под `lmx-dev/` и `src/` проверяет нативный парсер ядра kernel-3 (`SyntaxCheck\run`, `lmx-dev/kernel-3/tests/syntax_check.lm2`): программа собрана на WSL закреплённым TinyCC 0.9.27 с флагами нативных ядер, без gcc и clang. Проверка запускает её через `wsl.exe -d Ubuntu -- env LMX_SYNTAX_FILE=/dev/stdin <бинарник>` с текстом файла на stdin; отказ печатается как `line:column: message`. Пока pin свеж и SHA-256 бинарника в WSL совпадает с ним, ответ несёт producer `kernel-3 parser (native)`. Если pin отсутствует или не совпадает (`missing`, `stale`), ответ — `native route unavailable` с названием состояния; другой маршрут вместо него не отвечает. Сборка: `python -m tools.lmx_dev rebuild-syntax` (берёт машинный лок), затем WSL-фаза `tools/lmx_dev/syntax_build_wsl.sh`, затем `rebuild-syntax --finish`. `lmx-dev/js-parser` — только подсветка сайта: в проверке синтаксиса он не участвует.
 
 `static`/`translate` используют `lmx-dev/bootstrap`, ближайший `bootstrap-check.json` либо явно переданный entry. Затравка уже читает `a :int 5`, новые указатели и лексические переходы. Полный lowering структур операций, путей, плотных групп, локальных вычисляемых TYPE и повторных вхождений ещё не принят. Неподдержанная форма имеет `notRun` с причиной.
 

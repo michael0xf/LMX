@@ -65,7 +65,9 @@ def main() -> int:
                         help="Admit exactly the closures named here (repeatable; the accepted bundle is `accepted`); "
                              "without the flag the permit admits the accepted bundle only")
     sub.add_parser("close-window")
-    sub.add_parser("rebuild-syntax", help="Rebuild the native kernel-3 syntax checker and its pin (takes the machine lock)")
+    rebuild_parser = sub.add_parser("rebuild-syntax", help="Build the native kernel-3 syntax checker: translate and write the "
+                                    "request (takes the machine lock); with --finish, write its pin from the WSL result")
+    rebuild_parser.add_argument("--finish", action="store_true", help="write the pin from build/lmx_dev/syntax-build/result.txt")
     sandbox = sub.add_parser("sandbox-build", help="Independent application build in the shared second slot")
     sandbox.add_argument("--cwd", type=Path, required=True)
     sandbox.add_argument("argv", nargs=argparse.REMAINDER, help="-- ABSOLUTE-EXE [ARGS...]")
@@ -143,8 +145,8 @@ def main() -> int:
                 raise ValueError("Permit requires a reason and 1..86400 seconds")
             result = grant(runner, args.seconds, args.reason, args.closure)
         elif args.command == "rebuild-syntax":
-            from .native_syntax import rebuild
-            result = rebuild(runner)
+            from .native_syntax import finish, rebuild
+            result = finish(runner.root) if args.finish else rebuild(runner)
         elif args.command == "close-window":
             Path(runner.load()["permit"]).unlink(missing_ok=True)
             result = {"compilerWindow": "closed", "note": "Running jobs keep their lock until completion/cancellation."}

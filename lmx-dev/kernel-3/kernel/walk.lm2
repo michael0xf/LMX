@@ -2217,7 +2217,15 @@ Walk:
                         made := Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
                     if: made = 0
                         return: Walk\state_form_to_int\note(state "cast_type")
-                    if: LowerOut\text_char_to_int\put(text '(') != 0 || Lower\arena_type_text_to_int\spelled(arena made text) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
+                    if: LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
+                    # 1 where memory is short, 2 where the TYPE has no spelling (a form that is not written yet)
+                    shown_type :int Lower\arena_type_text_to_int\spelled(arena made text)
+                    if: shown_type = 1
+                        return: 2
+                    if: shown_type != 0
+                        return: Walk\state_form_to_int\note(state "cast_type")
+                    if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     at := at + 1U
                     continue

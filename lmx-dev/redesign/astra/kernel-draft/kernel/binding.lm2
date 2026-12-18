@@ -4337,7 +4337,7 @@ Binding:
                 return: 1
             if: Printer\arena_name_word\equals(arena name "sizeof") != 0
                 return: 1
-            return: RecordWords\RecordWord\code(arena name) != RecordWords\absent
+            return: RecordWords\RecordWord\code(arena name) != RecordWords\const\absent
         # a dotted word of the system names, sys.NAME, whose tail is at least one name character: 4, the length of its sys. prefix, else 0
         system_tail:
             if: name = 0 || length(name) < 5U || Printer\arena_name\composite(arena name) != 0

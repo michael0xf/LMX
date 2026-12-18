@@ -819,10 +819,22 @@
       "sha256": "f9e578924e90344c7d16971290d3d61ba341101e1f751526372ad79aaf81f6af"
     },
     {
+      "target": "lmx-dev/kernel-draft/tests/reader-probe-sources.txt",
+      "activeSource": "lmx-dev/kernel-3/tests/reader-probe-sources.txt",
+      "previousActiveSha256": null,
+      "sha256": "3627dd88c31066da86deaa1342147d3d90ee64333b5fbc7b30dca7acabf3d3b4"
+    },
+    {
       "target": "lmx-dev/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
       "sha256": "f3356e7eab180f73f2407f9636dd9ab7807dd058599a31d05ac217e3f05214a7"
+    },
+    {
+      "target": "lmx-dev/kernel-draft/tests/reader_probe.lm2",
+      "activeSource": "lmx-dev/kernel-3/tests/reader_probe.lm2",
+      "previousActiveSha256": null,
+      "sha256": "d2bff6e34217a90c2d33b2b47835c66f49585e354f5eb750ed2648ad8072d539"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/walk-own-reference.txt",
@@ -2228,10 +2240,22 @@
       "sha256": "f9e578924e90344c7d16971290d3d61ba341101e1f751526372ad79aaf81f6af"
     },
     {
+      "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-probe-sources.txt",
+      "activeSource": "lmx-dev/kernel-3/tests/reader-probe-sources.txt",
+      "previousActiveSha256": null,
+      "sha256": "3627dd88c31066da86deaa1342147d3d90ee64333b5fbc7b30dca7acabf3d3b4"
+    },
+    {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/reader_check.lm2",
       "previousActiveSha256": null,
       "sha256": "f3356e7eab180f73f2407f9636dd9ab7807dd058599a31d05ac217e3f05214a7"
+    },
+    {
+      "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader_probe.lm2",
+      "activeSource": "lmx-dev/kernel-3/tests/reader_probe.lm2",
+      "previousActiveSha256": null,
+      "sha256": "d2bff6e34217a90c2d33b2b47835c66f49585e354f5eb750ed2648ad8072d539"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk-own-reference.txt",

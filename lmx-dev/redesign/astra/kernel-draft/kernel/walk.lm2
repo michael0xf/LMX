@@ -840,9 +840,9 @@ Walk:
             # the text of a literal that is not written yet is told by the shadow (state wanted)
             state\wanted := name
             # a record or a literal with no name (670 expressions of the kernel in S110): the shadow says which field it is and of which TYPE family, for the next change to read
-            if: name = 0 || length(name) = 0U
-                if: Printer\arena_place\field(arena slot) = Printer\field\literal
-                    return: Walk\state_form_to_int\note(state "operand_noname_literal")
+            # a literal that has no name (S113: all 670 of the kernel's are of the field literal: character constants such as '\n', and numbers such as -1) is typed by its record as the others are:
+            # the name is not part of the TYPE of a literal; `spelled` reads the name, so it is asked only where there is one
+            if: (name = 0 || length(name) = 0U) && Printer\arena_place\field(arena slot) != Printer\field\literal
                 written_early :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
                 if: written_early = 0
                     return: Walk\state_form_to_int\note(state "operand_noname_untyped")
@@ -852,9 +852,11 @@ Walk:
                 if: written_early = Types\arena_to_ref_lmx\literal_spelling(arena)
                     return: Walk\state_form_to_int\note(state "operand_noname_spelling")
                 return: Walk\state_form_to_int\note(state "operand_noname_record")
-            if: Walk\state_slot_to_int\spelled(state slot) = 0
+            if: name != 0 && length(name) != 0U && Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+            if: written = 0
+                return: Walk\state_form_to_int\note(state "operand_noname_untyped")
             if: written = Types\arena_to_ref_lmx\literal_spelling(arena)
                 return: number()
             fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)

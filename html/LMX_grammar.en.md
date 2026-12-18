@@ -1047,9 +1047,11 @@ In `a [-] b` the brackets name a matrix operation. To supply arguments, put a co
 | `A [*: 1:0] B` | Frame `*` with the atoms `1`, `:`, `0` | the operation with the pair `1:0` |
 | `A [+: 1:0; reduce := min] B` | Frame `+`, then the setting field | the operation with the pair and the setting `reduce := min` |
 | `A [/: 0=0] B` | Frame `/` with the atoms `0`, `=`, `0` | the operation with the pair `0=0` |
-| `[+: 1:] A` | Frame `+` with the atoms `1`, `:` | the prefix operation with a pair whose right part is omitted |
+| `[+: 1:]A` | Frame `+` with the atoms `1`, `:` | the prefix operation with a pair whose right part is omitted |
 | `A [*(1:0)] B` | the atom `*` followed by the group `(1:0)`; with a name, `[op(1:0)]` is a Frame | the same as `A [*: 1:0] B` |
 | `values[-1:1:0]` | atoms `-`, `1`, `:`, `1`, `:`, `0` | the slice: start `-1`, stop `1`, step `0` |
+
+A square operation has a binary form, separated from both operands, as in `A [*] B`, and a prefix form, which adjoins its operand, as in `[-]A`.
 
 `op:` is the ordinary head form: a sign or a name with a colon right after it heads a Frame. Arguments are everything after the colon up to `]`.
 

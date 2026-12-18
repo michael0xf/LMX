@@ -153,9 +153,6 @@ def main() -> int:
         elif args.command == "sandbox-build":
             from .sandbox import run as sandbox_run
             result = sandbox_run(runner, args.cwd, args.argv)
-        elif args.command == "check" and args.phase == "syntax" and not args.closure and not args.entry:
-            from tools.astra_mcp.documentation_backend import check_file
-            result = check_file(root, args.file)
         else:
             result = (runner.run("check:" + args.phase, args.file, closure=args.closure, entry=args.entry) if args.command == "check"
                       else runner.run("bootstrap:" + args.profile))

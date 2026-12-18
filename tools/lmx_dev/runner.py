@@ -132,7 +132,7 @@ def public_result(result: dict) -> dict:
             "runId", "exitCode", "logicalExitCode", "durationSeconds", "log", "receipt", "diagnostics",
             "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles",
             "entry", "dataModel", "targetOs", "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
-            "bootstrapProducerSha256", "catalogue")
+            "bootstrapProducerSha256", "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax")
     answer = {key: result[key] for key in keys if key in result}
     if result.get("artifacts"):
         answer["artifactFiles"] = list(result["artifacts"])

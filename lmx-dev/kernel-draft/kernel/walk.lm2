@@ -499,17 +499,24 @@ Walk:
             while: i < limit && i < length(container)
                 state\scanned_cells := state\scanned_cells + 1U
                 cell :@@ (slots + i)
-                field :int Printer\arena_place\field(arena cell)
-                if: (field = Printer\field\record || field = Printer\field\declaration) && Names\arena_slot\lookup(arena cell) = state\wanted
-                    seen :int Walk\state_slot_to_int\kept(state cell)
-                    state\block := 0
-                    # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
-                    state\scanned := container
-                    state\cell := cell
-                    Walk\state_known_to_int\hit(state seen)
-                if: field = Printer\field\frame
-                    state\scanned := container
-                    Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
+                # «The walker recognizes a simple word head by its canonical pointer» (CORE section 0.5): the name of the cell is compared with the name wanted FIRST, as the pointers they are; only a cell
+                # of that name is a declaration of it, and a cell that holds Structures (a Frame, which may be a modifier or a block that declares) is given to headed, which tells by its head what it holds
+                named :@KernelLmx Names\arena_slot\lookup(arena cell)
+                structured :int (cast: (int) (Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena)))
+                if: named = state\wanted || structured != 0
+                    field :int 0
+                    if: named = state\wanted
+                        field := Printer\arena_place\field(arena cell)
+                    if: named = state\wanted && (field = Printer\field\record || field = Printer\field\declaration)
+                        seen :int Walk\state_slot_to_int\kept(state cell)
+                        state\block := 0
+                        # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
+                        state\scanned := container
+                        state\cell := cell
+                        Walk\state_known_to_int\hit(state seen)
+                    if: structured != 0 && (named != state\wanted || field = Printer\field\frame)
+                        state\scanned := container
+                        Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
                 i := i + 1U
             return: 0
     ---
@@ -545,26 +552,24 @@ Walk:
             above :@@ slot
             levels :size_t 0U
             block :@KernelLmx (cast: (@KernelLmx) above@)
-            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+            while: Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
                 levels := levels + 1U
                 above := (cast: (@@) block\storage)
                 block := (cast: (@KernelLmx) above@)
-            if: Printer\arena_place\field(arena above) != Printer\field\frame
-                return: 0
             head :@KernelLmx Names\arena_slot\lookup(arena above)
             if: head = 0
+                return: 0
+            # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
+            # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0
+                return: 0
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
                 return: 0
             if: levels = 0U && Binding\arena_name_to_int\modifier(arena head) != 0
                 # its declarations are read as cells of the list that holds it; where limit stands for the cells before a use (find, which reads the body of the modifier as a list) the scan of that list reads them
                 if: limit = (cast: (size_t) -1)
                     Walk\state_container_limit_to_int\scan(state block limit)
                 return: 1
-            # a bare word that is no TYPE of the system heads no block that declares, whatever its body holds: the body of a method is not read for the names of a block (the cost of a search is the cells
-            # of its levels, not the statements of all the methods of a group)
-            if: state\prefilter != 0 && levels = 0U && Builder\word\ats(head) = 0U && Printer\arena_name\composite(arena head) = 0
-                prestatus :int 0
-                if: Builder\arena_head_status_to_ref_lmx\classify(arena head @prestatus 0 0) = 0 && prestatus = 0
-                    return: 0
             # the names of the block are compared with the name wanted before its head is classified (a head with squares makes its axes each time): a block of a scan that names no word wanted is left, the
             # head of one that names it, and of the container of the list that find reads, is classified. How many names the block declares: the old Lowerer keeps the names of a block of two or more in the
             # fields of a frame it makes for the block (`lm_gp<N>\item_<K>`), and a block of one is a variable like any other
@@ -1702,8 +1707,9 @@ Walk:
             at :size_t 0U
             while: at < length(holder)
                 state\level_cells := state\level_cells + 1U
-                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
-                    label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                # the name of the cell is compared with the name wanted as a pointer FIRST; only a cell of that name, or of the length of `import`, is read any further
+                label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: label != 0 && (label = name || length(label) = 6U) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
                     if: label = name
                         state\named := state\named + 1
                         if: first = 0

@@ -1017,13 +1017,13 @@ Lower:
             top :@KernelLmx binding\group
             while: top != 0 && top\parent != 0
                 top := top\parent
-            # once for each method: the rows that Binding bound for the names the method uses (a variable, bound as a name): R|module|group|method|name|kind|place;...: the walk writes its own
+            # once for each method: the rows that Binding bound for the names the method uses (a variable, bound as a name): B|module|group|method|name|kind|place;...: the walk writes its own
             if: job\rows_code != binding\code
                 job\rows_code := binding\code
                 rowline :@LowerText LowerOut\to_ref_text\new()
                 if: rowline = 0
                     return: 1
-                LowerOut\text_word_to_int\add(rowline "R|")
+                LowerOut\text_word_to_int\add(rowline "B|")
                 LowerOut\text_lmx_to_int\add(rowline Names\arena_address\lookup(arena (cast: (@) top)))
                 LowerOut\text_char_to_int\put(rowline '|')
                 LowerOut\text_lmx_to_int\add(rowline Names\arena_address\lookup(arena (cast: (@) binding\group)))

@@ -86,6 +86,9 @@ WalkShadow:
         # the source of the whole tree, read once in an arena of its own: the Structures of every module are the fields of its root, and each method of each group is walked in it; a source that the reader
         # refuses is told by one R line; 0, or 1 where memory is short
         tree:
+            # where the environment names LMX_SHADOW_READ_ONLY the modules were read one by one above (the files the reader refuses are told by their R lines) and nothing is walked
+            if: Platform\name\environment("LMX_SHADOW_READ_ONLY") != 0
+                return: 0
             own :@KernelArena Arena\chunk_size\create(4096U)
             if: own = 0 || Types\arena_to_int\start(own) != 0
                 return: 1

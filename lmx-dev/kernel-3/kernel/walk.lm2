@@ -60,6 +60,7 @@ Walk:
         # block that declares is read for its own names as the list that holds them; the groups that hold the group are the outer levels (LMX semantics, declaration visibility and declaration levels)
         find:
             arena :@KernelArena state\arena
+            state\finds := state\finds + 1U
             state\ambiguous := 0
             cur :@KernelLmx state\list
             limit :size_t state\index
@@ -496,6 +497,7 @@ Walk:
             slots :@@ (cast: (@@) container\storage)
             i :size_t 0U
             while: i < limit && i < length(container)
+                state\scanned_cells := state\scanned_cells + 1U
                 cell :@@ (slots + i)
                 field :int Printer\arena_place\field(arena cell)
                 if: (field = Printer\field\record || field = Printer\field\declaration) && Names\arena_slot\lookup(arena cell) = state\wanted
@@ -1692,6 +1694,7 @@ Walk:
             slots :@@ (cast: (@@) holder\storage)
             at :size_t 0U
             while: at < length(holder)
+                state\level_cells := state\level_cells + 1U
                 if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
                     label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
                     if: label = name

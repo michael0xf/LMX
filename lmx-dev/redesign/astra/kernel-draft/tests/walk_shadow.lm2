@@ -37,7 +37,7 @@ WalkShadow:
             at := stop
             if: modules[at] = ';'
                 at := at + 1U
-        joined :int WalkShadow\text_to_int\tree(whole)
+        joined :int WalkShadow\text_to_int\tree(whole 0)
         LowerOut\text_to_int\release(whole)
         if: joined != 0
             return: 3
@@ -87,6 +87,7 @@ WalkShadow:
     ---
     text_to_int:
         whole :@LowerText
+        unit :@LowerText
         return: int
         # the source of the whole tree, read once in an arena of its own: the Structures of every module are the fields of its root, and each method of each group is walked in it; a source that the reader
         # refuses is told by one R line; 0, or 1 where memory is short
@@ -114,8 +115,9 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
-                if: Platform\name\environment("LMX_WALK_FLAT") != 0
+                if: Platform\name\environment("LMX_WALK_FLAT") != 0 || unit != 0
                     state\flat := 1
+                state\unit := unit
                 flowing :@char Platform\name\environment("LMX_WALK_FLOW")
                 if: flowing != 0
                     state\flow := (cast: (int) (flowing[0] = '1'))
@@ -346,6 +348,12 @@ WalkShadow:
                 else:
                     LowerOut\text_char_to_int\put(line characters[at])
                 at := at + 1U
+            if: state\unit != 0
+                if: WalkShadow\key_to_int\selected(key\bytes) = 0
+                    LowerOut\text_to_int\release(line)
+                    return: 0
+                WalkShadow\unit_key_to_int\header(state\unit key\bytes)
+                WalkShadow\unit_text_to_int\data(state\unit characters length(printed) 8U)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             return: 0
@@ -674,8 +682,138 @@ WalkShadow:
                 if: state\wanted != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\wanted)
+            if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
+                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 8U)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)
+            return: 0
+    ---
+    key_to_int:
+        key :@char
+        return: int
+        # whether the group of a key `module|group|…` is one of the words of LMX_FLAT_GROUPS (words parted by spaces or ;): the groups whose methods the unit holds; 0 where none is named
+        selected:
+            groups :@char Platform\name\environment("LMX_FLAT_GROUPS")
+            if: groups = 0
+                return: 0
+            at :size_t 0U
+            while: key[at] != 0 && key[at] != '|'
+                at := at + 1U
+            if: key[at] = 0
+                return: 0
+            at := at + 1U
+            stop :size_t at
+            while: key[stop] != 0 && key[stop] != '|'
+                stop := stop + 1U
+            width :size_t stop - at
+            first :size_t 0U
+            while: groups[first] != 0
+                last :size_t first
+                while: groups[last] != 0 && groups[last] != ' ' && groups[last] != ';'
+                    last := last + 1U
+                if: last - first = width && Memory\left_right_count\compare(groups + first key + at width) = 0
+                    return: 1
+                first := last
+                while: groups[first] = ' ' || groups[first] = ';'
+                    first := first + 1U
+            return: 0
+    ---
+    unit_key_to_int:
+        unit :@LowerText
+        key :@char
+        return: int
+        # the header of a group in the unit: the module line where the unit is empty, then the group at four spaces
+        header:
+            at :size_t 0U
+            while: key[at] != 0 && key[at] != '|'
+                at := at + 1U
+            if: unit\used = 0U
+                LowerOut\text_bytes_count_to_int\add(unit key at)
+                LowerOut\text_word_to_int\add(unit ":\n")
+            at := at + 1U
+            stop :size_t at
+            while: key[stop] != 0 && key[stop] != '|'
+                stop := stop + 1U
+            LowerOut\text_count_to_int\spaces(unit 4U)
+            LowerOut\text_bytes_count_to_int\add(unit key + at stop - at)
+            LowerOut\text_word_to_int\add(unit ":\n")
+            return: 0
+    ---
+    chars_width_to_int:
+        chars :@char
+        width :size_t
+        return: int
+        # whether the word is one that opens a block of the DATA with its own meaning and declares no names: return import const required dynamic immutable independent uninit context
+        modifier:
+            list :@char "return import const required dynamic immutable independent uninit context"
+            at :size_t 0U
+            while: list[at] != 0
+                stop :size_t at
+                while: list[stop] != 0 && list[stop] != ' '
+                    stop := stop + 1U
+                if: stop - at = width && Memory\left_right_count\compare(chars list + at width) = 0
+                    return: 1
+                at := stop
+                if: list[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
+    unit_text_to_int:
+        unit :@LowerText
+        chars :@char
+        count :size_t
+        indent :size_t
+        return: int
+        # the lines of chars as they are, each after `indent` spaces; an empty line is left out
+        lines:
+            at :size_t 0U
+            while: at < count
+                stop :size_t at
+                while: stop < count && chars[stop] != '\n'
+                    stop := stop + 1U
+                if: stop > at
+                    LowerOut\text_count_to_int\spaces(unit indent)
+                    LowerOut\text_bytes_count_to_int\add(unit chars + at stop - at)
+                    LowerOut\text_char_to_int\put(unit '\n')
+                at := stop + 1U
+            return: 0
+        # the DATA of a group as L1 holds it: a block `int: a b` declares the first name only in L1, so it is written one declaration `a :int` for each name; any other line as it is
+        data:
+            at :size_t 0U
+            while: at < count
+                stop :size_t at
+                while: stop < count && chars[stop] != '\n'
+                    stop := stop + 1U
+                lead :size_t at
+                while: lead < stop && chars[lead] = ' '
+                    lead := lead + 1U
+                tail :size_t lead
+                while: tail < stop && ((chars[tail] >= 'a' && chars[tail] <= 'z') || (chars[tail] >= 'A' && chars[tail] <= 'Z') || chars[tail] = '_')
+                    tail := tail + 1U
+                block :int 0
+                if: stop > lead && tail > lead && tail + 2U < stop && chars[tail] = ':' && chars[tail + 1U] = ' ' && chars[tail + 2U] != ' '
+                    block := 1
+                    if: WalkShadow\chars_width_to_int\modifier(chars + lead tail - lead) != 0
+                        block := 0
+                if: block != 0
+                    name :size_t tail + 2U
+                    while: name < stop
+                        last :size_t name
+                        while: last < stop && chars[last] != ' '
+                            last := last + 1U
+                        if: last > name
+                            LowerOut\text_count_to_int\spaces(unit indent + lead - at)
+                            LowerOut\text_bytes_count_to_int\add(unit chars + name last - name)
+                            LowerOut\text_word_to_int\add(unit " :")
+                            LowerOut\text_bytes_count_to_int\add(unit chars + lead tail - lead)
+                            LowerOut\text_char_to_int\put(unit '\n')
+                        name := last + 1U
+                else:
+                    if: stop > lead
+                        LowerOut\text_count_to_int\spaces(unit indent + lead - at)
+                        LowerOut\text_bytes_count_to_int\add(unit chars + lead stop - lead)
+                        LowerOut\text_char_to_int\put(unit '\n')
+                at := stop + 1U
             return: 0
 end: WalkShadow

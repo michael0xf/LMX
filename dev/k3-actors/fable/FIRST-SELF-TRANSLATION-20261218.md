@@ -1,6 +1,6 @@
 # What must exist for the first self-translation (fable_pc, 18 December 2026)
 
-**Status: draft 2** (the lead's decisions on the silent points are in; the code cells and the order are still owed). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
+**Status: draft 3** (the lead's decisions and Sonnet's answers are in; Haiku's facts and the sizes they give are still owed). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
 the document sentence that requires it and the place in `lmx-dev/kernel-3` that does it today, or «absent». Cells
 marked *pending* wait for two short answers: Sonnet (what the bootstrap's output holds beyond the method functions,
 and what writes the unit) and Haiku (the program that runs the chain today, its reach and its C doors).
@@ -32,7 +32,7 @@ sources, translated by the general path (G5).
 | --- | --- | --- | --- | --- |
 | A1 | The first program: the translator of `src/`, as a program with R0. The documents name it the build tool. | "`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products and the checks of the build. The tool reads the recipe; it does not carry texts of headers or of generated code inside itself." (`CORE.md:196-198`) | *pending* (Haiku: which test or driver runs the chain from a source file to C text today). No `tool` folder and no recipe exist. | A2, C1–C5 |
 | A2 | R0 under the stub, with the graph pointer in a local. | "R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local." (`CORE.md:66`). It is also an acceptance condition: "a running program that is the graph and native methods only, the graph pointer in a local of R0" (`CORE.md:252-254`). | The stub: `executor.lm2` (424 lines). The entry of R0 in the new route: absent (the lead: the case `x check` of `PlacesCheck` waits for it). | A3, B1, B2 |
-| A3 | The program's graph read from its own text at start; the entries bound to its Structures. | Section 6a of the actor map (`ACTOR-MAP-20261218.md`), with its sentences: `CORE.md:291-294`, `html/LMX_semantics.en.md:2827`, `:2831`. | Reading: the parser service started by the stub (`executor.lm2:129`, `parser_service.lm2`). Binding the entries of a binary to the Structures of a graph read at start: *pending* (Sonnet). | C1, B3 |
+| A3 | The program's graph read from its own text at start; the entries bound to its Structures. | Section 6a of the actor map (`ACTOR-MAP-20261218.md`), with its sentences: `CORE.md:291-294`, `html/LMX_semantics.en.md:2827`, `:2831`. | Reading: the parser service started by the stub (`executor.lm2:129`, `parser_service.lm2`). Reading the PROGRAM'S OWN text at start and binding the entries of its binary to that graph: absent (Sonnet: "no kernel-3 module restores the kernel's own graph"). | C1, B3 |
 | A4 | The launch values reach R0 as an ordinary Message. | "If the supervising stub has values to deliver, it sends an ordinary Message; this does not create R0 launch arguments." (`html/LMX_semantics.en.md:3392`) | `executor_mail.lm2:63-111` (`ExecutorMail … post` of `argc`, `argv`). | B2 |
 
 **D1.** A translator made only of machine L2 methods with explicit arguments needs no graph of its own at all
@@ -47,7 +47,7 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
 | B1 | The arena of the first Message and the primary descriptions, brought up in the fixed order. | "1. The arena of the first Message gives the first chunk. 2. The primary descriptions are placed at stable addresses before any other record […] 5. Only then the first ordinary record is issued." (`CORE.md:162-170`) | `message.lm2` (`Message … open`), `arena.lm2`, `types.lm2:291` (`start`), `:306-375` (`system`, the 33 descriptors), `records.lm2`. | — |
 | B2 | One Thread, one Message, the roots of its own run; nothing more of the Thread component. | "The first build has the first four in their smallest form: one Thread, one Message, the roots its own run needs." (`CORE.md:154`); "mail, scheduling, saving of a Thread and collection extend them and replace nothing" (`CORE.md:66`) | `thread.lm2`, `message.lm2`, `execution_roots.lm2`. | B1 |
 | B3 | The name table for what the translator itself reads and prints. | "`names` \| Canonical identifier strings and the table `{value address → name}`." (`CORE.md:145`); the walk writes a method "looking names up back and up" (`CORE.md:829`) | `names.lm2` (581 lines; its own reach is 29 to 59 methods, Haiku's part C). | B1 |
-| B4 | The TYPE descriptors that the translated program itself needs while it runs. | "Before a graph enters compilation, the descriptions referenced by its finished records must be available." (`html/LMX_semantics.en.md:221`) | Made at the start of every canonical arena (`types.lm2:306-375`). What the bootstrap adds as C statics: *pending* (Sonnet). | B1 |
+| B4 | The TYPE descriptors that the translated program itself needs while it runs. | "Before a graph enters compilation, the descriptions referenced by its finished records must be available." (`html/LMX_semantics.en.md:221`) | Made at the start of every canonical arena (`types.lm2:306-375`). The TYPE statics that the bootstrap prints into its C: not read by Sonnet, so not known. | B1 |
 
 ### C. The chain from text to C
 
@@ -55,7 +55,7 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
 | --- | --- | --- | --- | --- |
 | C1 | The parser and the graph builder read every form the kernel's sources use. | "The parser is one pass […] The graph builder makes the clean graph from that material" (`CORE.md` §8, `#one-pass-reader`) | `reader.lm2`, `operations.lm2`, `fold.lm2`, `builder.lm2`. The forms still refused: the lead's count, not mine. | B1, B3 |
 | C2 | One walk writes each method; L1, then C. | "One walk over the finished graph then writes a method" (`CORE.md:829`); "For a processor, the translation stages are L3 → L2 → L1 → C99 → L0." (`html/LMX_semantics.en.md:76`) | `walk.lm2`; the writers `l1_*.lm2`. Outside this list, as ordered. | C1 |
-| C3 | The unit: one C function per method, and nothing that builds or mirrors the graph. | "The generated C holds one function per method […] It never contains code that creates, checks and links graph nodes one by one, and no static mirror of the graph" (`CORE.md:804-806`) | *pending* (Sonnet: which of `l1_unit`, `l1_emit_header`, `l1_headers`, `lower_unit` the new route reuses, and what has no writer). | C2 |
+| C3 | The unit: one C function per method, and nothing that builds or mirrors the graph. | "The generated C holds one function per method […] It never contains code that creates, checks and links graph nodes one by one, and no static mirror of the graph" (`CORE.md:804-806`) | Reused unchanged by the flat route (Sonnet, measured): `L1Unit … write` (`l1_unit.lm2`: head, prototypes, functions, tls registry, atomics) and `L1EmitFn … unit_text` (one C function per CODE method, DATA as parameters). Reused through them, not tested by the flat driver with record layouts: `l1_emit_header.lm2`, `l1_headers.lm2`. Not used and not wanted: `LowerPlan` (`lower_unit.lm2`), the old writer of registries, graph inits and the tree restore. **No writer:** the entries of a unit and `main`/R0 (today a hand-written `external:` group, `tests/flat-places-entry.txt`, and a `main` appended by a shell script), and the root of the declarations (today the fixed line `include: "<stddef.h>"`). | C2 |
 | C4 | The C declarations printed by receivers from records written in LMX. | "The facts of the C interface are records written in LMX […] The receivers of the block `sys.c\…` print the C declarations from these records as they are written. Nobody writes a C declaration by hand, in L1 or in C." (`CORE.md:210-213`) | `l1_receivers.lm2`, `cdoor_records.lm2`, `layout.lm2`, `thread_tls.lm2` (`sys.c\tls`). | C3 |
 | C5 | Files in, C text out. | A1's sentence ("its products"); G2 ("translates the sources of `src/`") | The doors are in `platform.lm2:59-75` (`c.fopen`, `c.fclose`, `c.fread`, `c.fwrite`) and `:19-42` (`c.puts`, `c.fputs`, `c.exit`). The doors inside the translator's reach: *pending* (Haiku). | A4 |
 | C6 | The recipe names the list of executed checks, and for the first build that list is empty. | "the list of such checks of the first closure is empty, and the recipe of the build tool records the empty list explicitly. The first translator refuses a source that needs an executed check; it never skips the check and never hands it to the former runtime." (`CORE.md:270-273`) | absent | A1 |
@@ -66,7 +66,7 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
 | --- | --- | --- |
 | The interpreter, and `test` | Its phase "enters the build chain with the interpreter"; the first closure has no `test`. The author: «интерпертатор будет первой задачей после самосборки». | `CORE.md:267-273`; `CORE.md` `#kernel-actors` |
 | Mail beyond the one letter of A4, scheduling, `sys.endturn`, saving of a Thread, collection | "then mail, `sys.endturn`, saving of a Thread, collection" come after the first four of the Thread component. | `CORE.md:154` |
-| The native table and the general entry by a node | Needed for a call that is not a known native-to-native call. Whether the kernel's own sources make such a call (a method called through a pointer): *pending* (Sonnet). If they do, this row moves to section C. | `CORE.md:203-206` |
+| The native table and the general entry by a node, for the kernel's methods in general | Sonnet: the registration and the entry descriptors are "used only to reach a method by a descriptor (calls through a pointer, mail, the interpreter bridge); the flat route has no such need yet". One exception is my derivation **D3** below. | `CORE.md:203-206` |
 | The name service, the printer and the translator as separate Threads | The lead's order: the actor work follows the first native of the new lowering. See the silent point S1. | `ACTOR-MAP-20261218.md`, section 7 |
 | `toLmx`, the Mix anchors, SLJIT, the callback carrier | No sentence ties them to the first build. | — |
 
@@ -82,12 +82,34 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
    component as a file, and diagnostics. `sys.translate` has the same contract inside a program: "Produce L1 text
    and diagnostics, returned as an ordinary Structure with `l1` and `errors`" (`html/LMX_semantics.en.md:3753`).
    The doors: file and stream doors of `platform.lm2`; the rest *pending* (Haiku).
-3. **What of the bootstrap's output has no writer in the new route.** *Pending* (Sonnet). By G3 and G5 every piece
+3. **What of the bootstrap's output has no writer in the new route.** See section 3a. By G3 and G5 every piece
    that a kernel program uses while it runs must come from the kernel's own sources by the general path; a piece
    that nothing uses simply goes.
 4. **What the first self-translation really needs.** Sections A, B and C. Section D lists what belongs to the
    interpreter or to later, each with its sentence.
 5. **How the equality of the generations is checked.** See section 4.
+
+## 3a. The bootstrap's output beyond the method functions (Sonnet's answer, 18 December)
+
+All of these are C text written by Python. "Measured" and "not verified" are Sonnet's words; I have re-read none
+of the lines.
+
+| Piece (where the bootstrap prints it) | Used by a kernel program while it runs | The same work in the kernel's LMX | In the new route |
+| --- | --- | --- | --- |
+| `lm_build_graph` (`graph.py:1542`), with `lm_structure`, `lm_record`, `lm_backing` and the chunk allocator (`runtime.py:150-211`) | Runs at the start of every native and builds the whole program's own graph (measured: 45.1 of 63.9 MB). Read afterwards, as far as found, only by the paths of five blocks that name `RecordWords\absent`, `…\length_word`, `…\type_word` (`binding.lm2:4340`, `expression.lm2:~814`, `typing.lm2:207, 318, 322, 882`); not verified. | For the text a program reads: `types.lm2`, `names.lm2`, `graph.lm2`, the parser and the builder. For the program's OWN graph: none. | Goes (C1 of the actor map). The five blocks get their values another way, by the lead's decision on module-level places; a program that names its own graph gets it by A3. |
+| `lm_names`, `lm_intern` (`runtime.py:255`), `lm_name_at` (`:522`) | Used by the graph build above. Whether a kernel method calls `lm_intern` at run time: not verified. | `names.lm2` (`Names … intern`, `… lookup`), used at run time for the text being read. | Goes with the graph build. |
+| The context: `lm_context_init` (`runtime.py:551`), `Ctx *lm_e`, frame records, `LmEntry_…` wrappers | Every method of the old path receives it. | — | Does not exist: the functions of the flat route take their DATA as parameters and call one another directly (measured, S162–S183). |
+| `lm_register_methods` (`compiler.py:949`) and the entry descriptors | Only to reach a method by a descriptor: a call through a pointer, mail, the bridge to the interpreter. | `tables.lm2`, `calls.lm2` hold the native table of an arena. | No need yet, except D3. The entries a unit exports are the methods of its `external:` group (`l1_unit.lm2:~44`). |
+| `lm_R0` (`compiler.py:1455`) and `main` (`:1488`) | The entry of the process. | The stub's methods exist (`executor.lm2:58`, `:215`, `:341`); no unit-level `main`. | **No writer** (A2, S2). |
+| The atomic text | Where a unit uses atomics. | Written in LMX: `L1Receivers … atomic_text` (`l1_unit.lm2:~45`). | Has its writer. |
+| The callback pieces | Where `sys.c\callback` is used. | `lower_callback.lm2`, on the old path only. | Not needed by the first self-translation (section D). |
+| The TYPE statics | Not read by Sonnet. | The descriptors are made at the start of every canonical arena (`types.lm2:306-375`). | Unknown; to read before the unit is written. |
+
+**D3 (mine, not verified).** R0 itself is started by the stub through the body of a Thread, and a Thread's body is
+found by the address of its Structure (`calls.lm2`: "the native entry of this graph in the table of this arena";
+`executor.lm2:160`, `root_end … body`). That is a call that is not a known native-to-native call, so for this one
+place the native table and the general entry by a node (`CORE.md:203`) are needed even in the first
+self-translation. To check when R0 is written.
 
 ## 4. The check of the generations, by the documents
 
@@ -140,7 +162,19 @@ comparing them costs nothing and proves the toolchain evidence that G2 asks for.
 - **D2 is accepted:** the gate compares the C text; the binaries are compared as well, as toolchain evidence, not
   as a gate of the language.
 
-## 6. The order (owed)
+## 6. The order: the missing items by dependency (preliminary; Haiku's sizes are still owed)
 
-The missing items sorted by dependency, each with its size in methods or lines, follow when Sonnet's and Haiku's
-answers are in.
+Each item needs the ones above it. "Size" is what is known today: the lines of the kernel-3 sources that the item
+touches or reuses (Haiku's table of modules), or «new» where nothing exists. The walk's unwritten blocks stand
+outside the list, as ordered; they run beside items 1 to 4.
+
+| # | Item | Why it comes here | Size known today |
+| --- | --- | --- | --- |
+| 1 | Module-level places leave the kernel's methods: locals or arguments instead (the lead's decision; Sonnet lists them). | While a method writes a field of its group, it needs the program's graph at run time (D-d of the actor map), and two translations at once would share the place. Without them the translator's methods need no graph (D1). | The eight L1 writers that keep a buffer at module level: `l1_cname` 129, `l1_text` 306, `l1_emit_decl` 758, `l1_emit_expr` 1 367, `l1_emit_fn` 594, `l1_emit_header` 371, `l1_emit_stmt` 963, `l1_receivers` 348 lines; and the five blocks that read `RecordWords` (`record_words` 28 lines). The full list is Sonnet's. |
+| 2 | The root of the declarations of a unit: the includes, layouts and prototypes printed from the records of the unit's own modules (C4). | Today it is one fixed line. Every later item prints a real unit. | Reuses `l1_unit` 117, `l1_emit_header` 371, `l1_headers` 952, `l1_receivers` 348, `layout` 1 117 lines; not yet run by the flat driver with record layouts or a tls registry. |
+| 3 | The entries of a unit, generated: which methods a unit exports. | Today the `external:` group is written by hand (`tests/flat-places-entry.txt`). | `l1_unit.lm2:~44` (`exports`) exists; the generation of the group: new. |
+| 4 | The start of R0: the general entry by a node for this one call, and the native table row it is found by (D3). The program's own graph at start (A3) only if its methods still name graph places after item 1. | The stub starts R0 through a Thread's body, which is found by address. | `calls` 74, `tables` 109, `thread` 847, `message` 177, `execution_roots` 46 lines exist; the entry by a node in the flat route: new. |
+| 5 | The stub's `main` with `argc` and `argv`: open, post the launch values, run R0, close, return the exit value (S2). | It calls item 4. | `executor` 424 and `executor_mail` 291 lines exist as methods; the `main` method and its C name: new (how a method gets the name `main` is silent). |
+| 6 | The build tool with its recipe (A1, C5, C6): take the paths from the Message, read each source, parse and build its graph, walk it, write L1 and C, write the file; the recipe as LMX data with the empty list of executed checks. | It is the program that items 1 to 5 exist for. | New. The doors are in `platform` 238 lines. Its reach by method: *pending* (Haiku). |
+| 7 | The gates E1 to E8: the test natives of E4 and E6 built by the new route; generation 1 translates to generation 2, generation 2 to generation 3; the C texts compared, in two build directories, on WSL. | Needs the tool. | *pending* (Haiku: which tests answer E4 and E6). |
+| 8 | The seed (the C of generation 2) restored on a clean clone; the sources to `src/`; the bootstrap goes. | Last by G4. | — |

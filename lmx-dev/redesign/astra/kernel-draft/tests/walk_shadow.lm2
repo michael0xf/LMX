@@ -69,6 +69,11 @@ WalkShadow:
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_number_to_int\write(line (cast: (size_t) document\code))
                 LowerOut\text_char_to_int\put(line '|')
+                # where the reader refused: the line and the column of the file
+                LowerOut\text_number_to_int\write(line document\line)
+                LowerOut\text_char_to_int\put(line ':')
+                LowerOut\text_number_to_int\write(line document\column)
+                LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line document\message)
                 Platform\text\line(line\bytes)
                 LowerOut\text_to_int\release(line)

@@ -941,7 +941,7 @@ Walk:
                 return: suffix()
             if: use = 5
                 return: path()
-            return: Walk\state_form_to_int\note(state "path")
+            return: Walk\state_form_to_int\note(state "path_use")
         # a call of a method of the group of the method by its name, `go(a b)`: its TYPE is the result description of the group, and the actuals are walked (state_step_to_int advance, from the group);
         # a head that names no method of the group is a form that is not written yet
         call:
@@ -1100,7 +1100,7 @@ Walk:
                 at := at + 1U
             current :@KernelLmx state\pathtype
             if: outcome = 0 && state\container != 0
-                outcome := Walk\state_form_to_int\note(state "path")
+                outcome := Walk\state_form_to_int\note(state "path_end")
             # the members are read by their declarations, which may name a Structure too, so that the Structures stay known until the last step
             state\structures := 0
             # the TYPE of the path is that of its last member; where that is a pointer to a Structure, or one, the value goes on into an operation that this walk does not write yet
@@ -1493,7 +1493,7 @@ Walk:
             state\steptype := 0
             name :@KernelLmx Names\arena_slot\lookup(arena step)
             if: name = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_noname")
             field :int Printer\arena_place\field(arena step)
             # the name of the step that is not written yet is told by the shadow (state wanted)
             state\wanted := name
@@ -1515,7 +1515,7 @@ Walk:
                                 state\steptype := state\first
                                 state\container := 0
                                 return: 0
-                        return: Walk\state_form_to_int\note(state "path")
+                        return: Walk\state_form_to_int\note(state "path_level")
                     state\container := inner
                     return: 0
                 state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
@@ -1524,7 +1524,7 @@ Walk:
             if: field = Printer\field\frame && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
                 return: indexed()
             if: field != Printer\field\frame || state\container = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_other")
             group :@KernelLmx state\container
             state\wanted := name
             callee :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state group name)

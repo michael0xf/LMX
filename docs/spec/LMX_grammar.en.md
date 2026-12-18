@@ -1359,6 +1359,8 @@ A square region can specify an operation over whole arrays or explicitly selecte
 | `A [/: 0=0] B` | Present | Declared indexed division |
 | `[+: 1:]A` / `[*: 1:]A` | Present | Unary sum / product |
 
+A square operation has a binary form, separated from both operands, as in `A [*] B`, and a prefix form, which adjoins its operand, as in `[-]A`.
+
 An absent axis list differs from a present empty list. An option or `->` does not itself create an axis list. Unary `[*: -> ...]A` follows its geometric contract. Ordinary `*` remains elementwise, while `[*]` denotes matrix multiplication. A returned array occupies one argument.
 
 The forms `[f(x)]` and `[f: x]` produce the same Frame. Their meaning depends on what `f` denotes: a matrix operator, method or value. The [path section](#paths) explains the distinction. An explicit call to the exact method `` `[]` `` uses the same argument preparation for its [contract](BRACKET_SUBPARSER.en.md#square-receiver).

@@ -855,6 +855,14 @@ Walk:
                 if: LowerOut\text_char_to_int\put(text '\n') != 0
                     return: 2
                 return: 0
+            if: state\flat != 0
+                LowerOut\text_count_to_int\spaces(text indent)
+                called :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
+                if: called != 0
+                    return: called
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
             return: Walk\state_form_to_int\note(state "frame_head")
         # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE and whose second, where there is one, is the
         # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
@@ -1902,6 +1910,7 @@ Walk:
             state\steptype := 0
             state\path_cell := 0
             state\path_owner := 0
+            state\callee := 0
             name :@KernelLmx Names\arena_slot\lookup(arena step)
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path_noname")
@@ -1972,6 +1981,7 @@ Walk:
             state\container := 0
             state\pathtype := result
             state\steptype := result
+            state\callee := callee
             return: outcome
         # a step with an index, `owners[i]` (the head of its Frame is the member's name and its bracket): the member of that name is looked up in what the path has reached, and the step has the TYPE of
         # an element of it (C99 6.5.2.1: «a[i] is *(a + i)»; LMX_semantics, paths: «Indexing `a[i]` selects an array element»): what a pointer member points to, or what an Array of one axis holds; the index is
@@ -2216,7 +2226,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
                 return: spot()
-            if: state\first_block != 0
+            if: state\first_block != 0 && state\flat = 0
                 if: LowerOut\text_word_to_int\add(text "<local>") != 0
                     return: 2
                 return: 0
@@ -2243,6 +2253,13 @@ Walk:
                 found := Walk\state_container_cell_size_to_int\before(state owner state\first_cell @size)
             if: found = 0
                 if: LowerOut\text_word_to_int\add(text "<place>") != 0
+                    return: 2
+                return: 0
+            # the flat route (design 13.12): the formal of the method is a C parameter and is written by the name it was declared with; a place of an outer group needs the owner as a hidden parameter, not yet
+            if: state\flat != 0
+                if: steps != 0U
+                    return: Walk\state_form_to_int\note(state "flat_outer")
+                if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
                 return: 0
             if: steps = 0U
@@ -2379,6 +2396,8 @@ Walk:
                 if: Walk\lmx_text_to_int\among(name "cast sizeof length parent") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                     return: plain()
                 state\wanted := name
+                if: state\flat != 0
+                    return: called()
                 return: Walk\state_form_to_int\note(state "frame_call")
             if: name = 0
                 return: Walk\state_form_to_int\note(state "frame_unnamed_text")
@@ -2396,6 +2415,69 @@ Walk:
                 return: prefix()
             return: suffix()
         # a path `a\b\c`: its first operand, in brackets where it binds less than a path does, then each step as a backslash and its name
+        # a call of a method for the flat route (design 13.12): the C function of the method is called directly with the values, written as `Module\group\method(a, b)`; the TYPE walk of the node finds the method
+        # (state callee), which is written by its path from the module down, then the actuals as expressions. A call that names its actuals, or leaves one to be filled by the caller's own place, is a form not
+        # written yet
+        called:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            frame :@@ slot
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops holder) = 5
+                steps :@@ (cast: (@@) holder\storage)
+                frame := steps + (length(holder) - 1U)
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            if: cell = 0
+                return: Walk\state_form_to_int\note(state "depth")
+            state\callee := 0
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            state\top := state\top - 1U
+            if: outcome != 0 || state\callee = 0
+                return: Walk\state_form_to_int\note(state "call_target")
+            pathed :int named_path()
+            if: pathed != 0
+                return: pathed
+            return: Walk\state_slot_text_to_int\emit(state frame text)
+        # the path of the method in state callee, from the module down: `PlacesCheck\pair\sum`
+        named_path:
+            arena :@KernelArena state\arena
+            depth :size_t 0U
+            up :@KernelLmx state\callee
+            while: up != 0 && up\parent != 0
+                depth := depth + 1U
+                up := up\parent
+            level :size_t depth
+            while: level != 0U
+                walker :@KernelLmx state\callee
+                step :size_t 1U
+                while: step < level
+                    walker := walker\parent
+                    step := step + 1U
+                if: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) walker))) != 0
+                    return: 2
+                if: level != 1U && LowerOut\text_char_to_int\put(text '\\') != 0
+                    return: 2
+                level := level - 1U
+            return: 0
+        # the actuals of the call Frame at slot, in brackets, each an expression, a comma and a space between them; a named actual (a pair `y := value`) is a form not written yet
+        emit:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) holder\storage)
+            if: LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            at :size_t 0U
+            while: at < length(holder)
+                if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                if: Walk\state_slot_group_to_int\labelled(state actuals + at state\callee\parent) != 0
+                    return: Walk\state_form_to_int\note(state "named_actual")
+                part :int Walk\state_slot_text_to_int\node(state actuals + at text)
+                if: part != 0
+                    return: part
+                at := at + 1U
+            if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
         # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
         # `const` modifier» (semantics, native L2) and «an operation of finished records and a built-in sign becomes its value when it closes» (CORE 8); the constants are the records of a group that holds
         # places of literal values only (the rule of the old Lowerer, P5 section 6). 0 where the path names none (the TYPE walk of the path says so: its last step is no such declaration), 1 where its literal
@@ -2428,6 +2510,8 @@ Walk:
             folded :int constant()
             if: folded != 0
                 return: (cast: (int) (folded = 2))
+            if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
+                return: Walk\state_slot_text_to_int\called(state slot text)
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2

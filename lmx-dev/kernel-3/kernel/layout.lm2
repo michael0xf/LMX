@@ -981,6 +981,9 @@ layout:
         cells_list :size_t, cells_group :size_t, cells_module :size_t, cells_root :size_t
         # the declaration a path ended at, and the group that holds it, as the last step of the TYPE walk of the path found them (0 where the last step was none such): a path that names a constant of the program is written as its literal
         path_cell :@@, path_owner :@KernelLmx
+        # the method that the last step of the TYPE walk of a path or of a call called (0 where it called none), and whether the text is written for the flat route (design 13.12): the own formal of a method by its
+        # declared name, a call as the path of its method and its actuals
+        callee :@KernelLmx, flat :int
         # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
         structures :int
         # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)

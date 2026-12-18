@@ -416,7 +416,7 @@ probe:
 list code
   (+ g<float> 0.5<float>)<float>
 text lm_s\formal_12 + 0.5f
-== add_floating_literal 588 70
+== add_floating_literal 588 69
 Rec:
     m :int 1
     wide :long 2L
@@ -459,7 +459,7 @@ probe:
         g + 1.5
 list code
   (+ g<float> 1.5<float>)<float>
-text lm_s\formal_12 + 1.5f
+text lm_s\formal_9 + 1.5f
 == floating_beside_ldouble_is_ldouble 644 76
 Rec:
     m :int 1
@@ -5266,7 +5266,7 @@ probe:
         @q\m
 list code
   (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
-text @(lm_s\formal_19)\m
+text @(lm_s\formal_16)\m
 == path_member_in_an_operation 648 119
 Rec:
     m :int 1

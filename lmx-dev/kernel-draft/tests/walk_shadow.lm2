@@ -317,16 +317,16 @@ WalkShadow:
             if: state\unit != 0
                 if: WalkShadow\key_to_int\selected(key\bytes) = 0
                     return: 0
-                bars :size_t (cast: (size_t) WalkShadow\key_to_int\bars(key\bytes))
-                WalkShadow\unit_key_to_int\header(state\unit key\bytes)
+                depth :size_t (cast: (size_t) WalkShadow\state_holder_to_int\depth(state holder))
+                WalkShadow\unit_key_to_int\header(state\unit key\bytes depth)
                 if: printed != 0
-                    WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 4U * bars 0)
+                    WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 4U * (depth + 1U) 0)
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
                 while: up != 0 && up\parent != 0 && up\parent\parent != 0
                     above :@KernelLmx WalkShadow\state_holder_to_ref_lmx\printed(state up)
                     if: above != 0
-                        WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 4U * bars 1)
+                        WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 4U * (depth + 1U) 1)
                     up := up\parent
             characters :@char 0
             if: printed != 0
@@ -389,6 +389,19 @@ WalkShadow:
                             return: outcome
                 at := at + 1U
             return: 0
+    ---
+    state_holder_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        return: int
+        # how deep the group stands in its module: a group of the module is 1, a group inside a group 2 (the unit writes it at four spaces for each)
+        depth:
+            level :int 1
+            up :@KernelLmx holder\parent
+            while: up != 0 && up\parent != 0 && up\parent\parent != 0
+                level := level + 1
+                up := up\parent
+            return: level
     ---
     state_holder_to_ref_lmx:
         state :@WalkState
@@ -701,7 +714,7 @@ WalkShadow:
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\wanted)
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
-                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) WalkShadow\key_to_int\bars(key)))
+                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1)))
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)
@@ -749,6 +762,7 @@ WalkShadow:
     unit_key_to_int:
         unit :@LowerText
         key :@char
+        depth :size_t
         return: int
         # the header of a group in the unit: the module line where the unit is empty, then the group at four spaces
         header:
@@ -768,7 +782,7 @@ WalkShadow:
             if: unit\used = 0U
                 LowerOut\text_bytes_count_to_int\add(unit key first)
                 LowerOut\text_word_to_int\add(unit ":\n")
-            LowerOut\text_count_to_int\spaces(unit 4U * (bars - 1U))
+            LowerOut\text_count_to_int\spaces(unit 4U * depth)
             LowerOut\text_bytes_count_to_int\add(unit key + previous + 1U latest - previous - 1U)
             LowerOut\text_word_to_int\add(unit ":\n")
             return: 0

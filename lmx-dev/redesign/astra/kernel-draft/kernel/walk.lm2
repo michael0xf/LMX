@@ -863,6 +863,10 @@ Walk:
                     return: 2
                 return: 0
             if: state\flat != 0
+                # a block that declares (`@int: a := 1, b`) is no call: the flat route writes one declaration for each name, `a :@int 1`
+                declares :int block_declares()
+                if: declares != 3
+                    return: declares
                 LowerOut\text_count_to_int\spaces(text indent)
                 called :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
                 if: called != 0
@@ -871,6 +875,50 @@ Walk:
                     return: 2
                 return: 0
             return: Walk\state_form_to_int\note(state "frame_head")
+        # a block that declares in the body of a method, `@int: original := @x, nested := ref_int\get()`: a Frame whose head is a TYPE of the system, or one that stands under a run of `@` (the Frame of the sign
+        # that holds one cell, the block); each name it declares is a declaration of its own in L1, `original :@int @(x)`, the pointers of the run written before the head. 3 where the Frame is no such block
+        block_declares:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            levels :size_t 0U
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                levels := levels + 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
+                return: 3
+            head :@KernelLmx Names\arena_slot\lookup(arena above)
+            if: head = 0
+                return: 3
+            status :int 0
+            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
+            if: levels = 0U && (type = 0 || status != 0)
+                return: 3
+            members :@@ (cast: (@@) block\storage)
+            at :size_t 0U
+            while: at < length(block)
+                label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state members + at)
+                if: label = 0
+                    return: Walk\state_form_to_int\note(state "block_member")
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_lmx_to_int\add(text label)
+                LowerOut\text_word_to_int\add(text " :")
+                stars :size_t 0U
+                while: stars < levels
+                    LowerOut\text_char_to_int\put(text '@')
+                    stars := stars + 1U
+                LowerOut\text_lmx_to_int\add(text head)
+                if: Printer\arena_place\field(arena members + at) = Printer\field\frame
+                    pair :@KernelLmx (cast: (@KernelLmx) (members + at)@)
+                    LowerOut\text_char_to_int\put(text ' ')
+                    valued :int Walk\state_slot_indent_text_to_int\expression(state (cast: (@@) pair\storage) + 1U indent text)
+                    if: valued != 0
+                        return: valued
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                at := at + 1U
+            return: 0
         # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE and whose second, where there is one, is the
         # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
         # after one space; a head that is no such word is a form that is not written yet
@@ -2265,6 +2313,8 @@ Walk:
                 return: 0
             # the flat route (design 13.12): the formal of the method is a C parameter and is written by the name it was declared with; a place of an outer group needs the owner as a hidden parameter, not yet
             if: state\flat != 0
+                if: state\wanted = 0
+                    return: Walk\state_form_to_int\note(state "flat_name")
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
                 # a place of an owner above the group is a hidden formal, the address of the place (the call passes it, see hidden): written as the walk writes the dereference of a pointer, `x[0]`
@@ -2472,11 +2522,16 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             actuals :@@ (cast: (@@) holder\storage)
+            # the method that is called: an actual that is a call itself finds its own, so this one is kept here and given back to the state before the owners are passed
+            saved :@KernelLmx state\callee
+            if: saved = 0 || saved\parent = 0
+                return: Walk\state_form_to_int\note(state "call_target")
+            group :@KernelLmx saved\parent
             if: LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
             # the actuals that carry no label are the first inputs of the method, in the order given
             at :size_t 0U
-            while: at < length(holder) && Walk\state_slot_group_to_int\labelled(state actuals + at state\callee\parent) = 0
+            while: at < length(holder) && Walk\state_slot_group_to_int\labelled(state actuals + at group) = 0
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
                 part :int Walk\state_slot_text_to_int\node(state actuals + at text)
@@ -2488,14 +2543,14 @@ Walk:
             # none (CORE 0.5: "Methods share a DATA declaration, and calls own separate formal places", the case omitted_input_takes_the_active_value); the inputs are counted in the order of their declaration
             counted :size_t 0U
             state\want_on := 0
-            Walk\state_container_cell_size_to_int\before(state state\callee\parent 0 @counted)
+            Walk\state_container_cell_size_to_int\before(state group 0 @counted)
             while: at < counted
                 state\want_cell := 0
                 state\want_name := 0
                 state\want_on := 1
                 state\want_at := at
                 total :size_t 0U
-                Walk\state_container_cell_size_to_int\before(state state\callee\parent 0 @total)
+                Walk\state_container_cell_size_to_int\before(state group 0 @total)
                 state\want_on := 0
                 formal_name :@KernelLmx state\want_name
                 if: formal_name = 0
@@ -2505,7 +2560,7 @@ Walk:
                 found :@@ 0
                 k :size_t given
                 while: k < length(holder)
-                    if: Walk\state_slot_group_to_int\labelled(state actuals + k state\callee\parent) != 0
+                    if: Walk\state_slot_group_to_int\labelled(state actuals + k group) != 0
                         pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
                         if: Names\arena_slot\lookup(arena (cast: (@@) pair\storage)) = formal_name
                             found := (cast: (@@) pair\storage) + 1
@@ -2524,6 +2579,7 @@ Walk:
                         if: LowerOut\text_char_to_int\put(text '0') != 0
                             return: 2
                 at := at + 1U
+            state\callee := saved
             state\want_at := at
             outcome :int hidden()
             if: outcome != 0

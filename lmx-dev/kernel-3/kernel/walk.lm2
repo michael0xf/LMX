@@ -1959,6 +1959,7 @@ Walk:
             state\wanted := name
             callee :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state group name)
             if: state\named != 1
+                state\wanted := name
                 return: Walk\state_form_to_int\note(state "call_method")
             held :@KernelLmx callee
             if: Walk\state_slot_to_int\callable(state (cast: (@@) @held)) = 0

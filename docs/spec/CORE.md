@@ -331,7 +331,9 @@ code is made at `endturn`. The interpreter is itself a separate L3 Thread, even 
 copies of itself, one for each interpreted actor, so it cannot use the same graph at the same time as native code.
 The interpreter will still call native methods, all the more because it is native itself; that waits for the
 interpreter. The native part stays clean: it carries no API and no provision for the interpreter or for any
-future extension
+future extension. The interpreter is at least one separate actor, perhaps several, and the compiled native part
+knows nothing of it. An earlier rule that chose the interpreter or native code at every method, from the time of a
+`native` field in LMX, broke the actor architecture and is withdrawn
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
 
 ## 2. Physical graph and identity

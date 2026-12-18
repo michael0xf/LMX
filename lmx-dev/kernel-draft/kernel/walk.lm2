@@ -2553,6 +2553,7 @@ Walk:
                 Walk\state_container_cell_size_to_int\before(state group 0 @total)
                 state\want_on := 0
                 formal_name :@KernelLmx state\want_name
+                formal_cell :@@ state\want_cell
                 if: formal_name = 0
                     return: Walk\state_form_to_int\note(state "autofill_formal")
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
@@ -2570,14 +2571,24 @@ Walk:
                     if: named_part != 0
                         return: named_part
                 else:
+                    # the sources of an own place in order (semantics 17.3.2, #binding-autofill): an explicit actual (above), a value from an active frame for the same lexical declaration, a ready initial
+                    # value, and the ordinary unresolved state, here zero; a place of another declaration that has the same name is not taken (a caller's value needs `context:`)
                     state\wanted := formal_name
+                    active :int 0
                     if: Walk\state_to_int\find(state) = 1
+                        declared_in :@KernelLmx state\first_owner
+                        while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Binding\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) declared_in))) != 0
+                            declared_in := declared_in\parent
+                        active := (cast: (int) (declared_in = group))
+                    if: active != 0
                         filled :int named()
                         if: filled != 0
                             return: filled
                     else:
-                        if: LowerOut\text_char_to_int\put(text '0') != 0
-                            return: 2
+                        state\want_cell := formal_cell
+                        initial_part :int initial()
+                        if: initial_part != 0
+                            return: initial_part
                 at := at + 1U
             state\callee := saved
             state\want_at := at
@@ -2585,6 +2596,26 @@ Walk:
             if: outcome != 0
                 return: outcome
             if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
+        # the ready initial value of the input whose cell is in state want_cell, written as the source has it (`x :int 3` gives 3, `a := 1` gives the value cell of the pair), and zero where the input has none
+        initial:
+            arena :@KernelArena state\arena
+            cell :@@ state\want_cell
+            field :int Printer\arena_place\field(arena cell)
+            if: field = Printer\field\record
+                source_text :@KernelLmx Lower\arena_slot_to_lmx\item(arena cell)
+                if: source_text != 0
+                    begin :size_t Lower\arena_text_to_size_t\value_start(source_text)
+                    if: begin < length(source_text)
+                        if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) source_text\storage) + begin length(source_text) - begin) != 0
+                            return: 2
+                        return: 0
+            if: field = Printer\field\frame
+                pair :@KernelLmx (cast: (@KernelLmx) cell@)
+                if: length(pair) = 2U
+                    return: Walk\state_slot_text_to_int\node(state (cast: (@@) pair\storage) + 1U text)
+            if: LowerOut\text_char_to_int\put(text '0') != 0
                 return: 2
             return: 0
         # the places of the owners above the group of the method that is called, as hidden actuals after the others: `edit\set()` of the group x has no x of its own and writes the x of its lexical owner, so

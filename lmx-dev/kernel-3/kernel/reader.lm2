@@ -839,6 +839,11 @@ Reader:
             if: at != 0U
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
+                # a Mix mark `{` glued to what is no word stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the
+                # mark remains among the fields»; «a mark inside a word disappears»): it is malformed, with a code of its own (34), which a string ignores (2.8.3) and a source outside a string
+                # refuses («a grammar error inside Mix outside a string makes the source invalid»). A `(` or a `[` glued to what is no word stays a form that is not written yet
+                if: text[at] = '{'
+                    return: Reader\state_code_at_message\refuse(state 34 at "a mark glued to what is no word")
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
             # a head that is a run of squares and a word with a colon glued after it (`[]@char:`): the Frame named by the Structure of the squares, whose body is on top from here
             if: text[at] = '['
@@ -1420,8 +1425,10 @@ Reader:
             if: code = 1
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             # «A malformed candidate inside a string is ignored as a mark without invalidating the string» (LMX_grammar 2.8.3, with the example `x: "text{)}text{mix}"`): where the text between the braces
-            # cannot be read, whether because it is malformed or because the reader does not write its form yet (code 99), it is no mark of the string, and the string stays a string with that text.
-            # This holds inside a string only: outside a string a form that is not written yet is a refusal
+            # is malformed by the grammar (a mark in none of the positions of 2.8.1, code 34), it is no mark of the string, and the string stays a string with that text. A form that is valid and that the
+            # reader does not write yet (code 99) stays a refusal, inside a string as outside (Opus's ruling of 18 December: the depth mark `{.(2)}` is valid and is not dropped)
+            if: code = 99
+                return: Reader\state_code_at_message\refuse(state 99 open "form not written yet: a form inside a mark of a string")
             if: code != 0 || tree = 0
                 return: 0
             spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 24U 1U))

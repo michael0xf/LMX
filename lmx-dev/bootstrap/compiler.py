@@ -1397,6 +1397,7 @@ class Backend:
     def compile(self, entry: Scope, observations: list[str], *, capture_graph=False) -> str:
         from graph import GraphEmitter
         self.graph_result = None
+        self.reached_sources = None
         self.deferred_graph_fields = {}
         self.entry_reads = False
         self.graph_scopes = None
@@ -1504,6 +1505,7 @@ class Backend:
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names, atomics=self.uses_atomic_adapter or self.uses_callbacks)
         result = "\n\n".join(generated) + "\n"
         self.graph_result = graph_emitter.graph_result
+        self.reached_sources = sorted(graph_emitter.reached_sources)
         # Optional diagnostics are compile-time only and do not alter generated C.
         report_directory = os.environ.get("LMX_BOOTSTRAP_FRAME_REPORT_DIR")
         if report_directory:

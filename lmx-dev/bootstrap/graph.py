@@ -827,6 +827,9 @@ class GraphEmitter:
         self.provenance = None
         self.graph_result = None
         self.uses_structural_names = None
+        # the files the emitter visits (see _emit_once); the translator records them beside the closure manifest
+        self.reached_sources = None
+        self.top_sources = set()
         self.nested_places = {}
         self.nested_field_paths = {}
         self.visited_writes = set()
@@ -1452,6 +1455,9 @@ class GraphEmitter:
                 keep_with_ancestors(owner)
             seen = len(self.backend.owner_names)
         kept = [scope for scope in scopes if id(scope) in keep]
+        # The files the emitter visits: the Structures it keeps (their owners and ancestors, which the emitted code names)
+        # and the top-level statements it emits. Their text reaches the emitted C.
+        self.reached_sources = {scope.node.source for scope in kept} | self.top_sources
         kept_position = {id(scope): index for index, scope in enumerate(kept)}
         def placed(scope):
             return (kept_position[id(scope.parent)] + 1 if scope.parent else 0), scope_slot(scope)
@@ -1561,6 +1567,7 @@ class GraphEmitter:
                 if id(statement) in self.bound_heads:
                     raise BootstrapError('top-level TYPE-head graph place is not supported', statement.tokens[0])
                 self.operations.append(('slot', index))
+                self.top_sources.add(statement.source)
                 if self.capture_graph:
                     file_index = source_indices[id(statement)][1]
                     self.statement(statement, self.provenance.file_roots[statement.source], file_index, None)

@@ -250,6 +250,10 @@ def main(argv=None, *, graph_evidence_callback=None) -> int:
         publish(args.output, result)
         if args.manifest:
             publish(args.manifest, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+            # The files the emitter visits, beside the closure: the native syntax pin fingerprints exactly these.
+            publish(args.manifest.with_name(args.manifest.stem + ".reached.json"), json.dumps(
+                {"format": "lmx-bootstrap-reached-1", "entry": "\\".join(entry.path), "data_model": abi.name,
+                 "target_os": args.target_os, "sources": backend.reached_sources}, ensure_ascii=False, indent=2) + "\n")
         if args.catalogue_output:
             publish_json(args.catalogue_output, catalogue)
         phases.lap("write")

@@ -15,4 +15,6 @@ external:
             return: 6
         if: PlacesCheck\x\lexical_check(0) != 7
             return: 7
+        if: FlatCalls\caller\go() != 41
+            return: 8
         return: 0

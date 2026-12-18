@@ -3,8 +3,8 @@
 check:syntax for an .lm2 file under lmx-dev/ or src/ is answered by SyntaxCheck\\run (lmx-dev/kernel-3/tests/syntax_check.lm2),
 a native program built on WSL by the pinned TinyCC 0.9.27 with the flags of the kernel natives (REPORT-T-20261211, lines 64-74;
 AGENT_RULES, #tinycc-only). The binary sits at a fixed path in the VM. The check runs it through
-`wsl.exe -d Ubuntu -- env LMX_SYNTAX_FILE=/dev/stdin <binary>` with the text of the file on stdin: the program reads that stream,
-parses the file with the kernel's parser alone, and prints a refusal as `line:column: message` (exit 2). It exits 0 when the file
+`wsl.exe -d Ubuntu --exec env LMX_SYNTAX_FILE=<path in WSL> <binary>`, the path of the file in the VM (/mnt/<drive>/...): the program
+opens that file, parses it with the kernel's parser alone, and prints a refusal as `line:column: message` (exit 2). It exits 0 when the file
 is accepted and 1 when it cannot be checked.
 
 The route is trusted only while its pin matches. The pin (build/lmx_dev/syntax_check_kernel3.pin.json) records the SHA-256 of the
@@ -52,10 +52,11 @@ TCC_SHA256 = "fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89"
 TCC_LIBDIR = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc"
 LIBATOMIC = "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0"
 LIBATOMIC_SHA256 = "d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
-CFLAGS = "-DLMX_USE_PTHREAD_TLS=1"
+# The generated C takes the libatomic builtins only with LMX_USE_LIBATOMIC (without it, it uses the GNU-family builtins, which tcc lacks);
+# the kernel natives set both flags.
+CFLAGS = "-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 LDFLAGS = "-pthread"
 BINARY = "/opt/apps/lmx-syntax/syntax_check_kernel3"
-STDIN_FILE = "/dev/stdin"
 
 # The binary's SHA-256 is read in the VM once per pin (one sha256sum through wsl.exe), then kept for the process.
 _VERIFIED: dict[str, bool] = {}
@@ -110,7 +111,7 @@ def _unavailable(state: str, reason: str) -> dict:
 def _binary_matches(pin: dict, runner) -> bool:
     expected = pin.get("binarySha256", "")
     if expected not in _VERIFIED:
-        done = runner([WSL, "-d", DISTRO, "--", "sha256sum", BINARY], capture_output=True, text=True, timeout=60, check=False)
+        done = runner([WSL, "-d", DISTRO, "--exec", "sha256sum", BINARY], capture_output=True, text=True, timeout=60, check=False)
         words = _text(done.stdout).split() if done.returncode == 0 else []
         _VERIFIED[expected] = bool(words) and words[0] == expected
     return _VERIFIED[expected]
@@ -165,7 +166,7 @@ def _text(value) -> str:
 
 
 def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: float = 300.0) -> dict:
-    """Run the pinned checker on one file through wsl.exe, the text on stdin. Exit 0 accepted, 2 refused by the parser;
+    """Run the pinned checker on one file through wsl.exe --exec, with the file's path in the VM. Exit 0 accepted, 2 refused by the parser;
     any other exit, or no answer in time, is unavailable. A state that is not fresh runs nothing."""
     if state.get("state") != "fresh":
         return unavailable(file, state)
@@ -176,9 +177,9 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
     if not source.is_file():
         result.update(execution="unavailable", reason="the file does not exist")
         return result
-    argv = [WSL, "-d", DISTRO, "--", "env", f"LMX_SYNTAX_FILE={STDIN_FILE}", BINARY]
+    argv = [WSL, "-d", DISTRO, "--exec", "env", f"LMX_SYNTAX_FILE={wsl_path(source)}", BINARY]
     try:
-        done = runner(argv, input=source.read_bytes(), capture_output=True, timeout=timeout, check=False)
+        done = runner(argv, capture_output=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         result.update(execution="unavailable", reason=f"the native check ran over {timeout:.0f} s")
         return result
@@ -211,7 +212,7 @@ def write_request(root: Path, c_file: Path, closure: list[str], commit: str) -> 
               "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (directory / "request.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {"built": False, "phase": "request", "requestDirectory": str(directory), "requestId": request_id,
-            "wslCommand": [WSL, "-d", DISTRO, "--", "sh", wsl_path(root / WSL_BUILD_SCRIPT), wsl_path(directory)],
+            "wslCommand": [WSL, "-d", DISTRO, "--exec", "sh", wsl_path(root / WSL_BUILD_SCRIPT), wsl_path(directory)],
             "next": "run wslCommand, then: python -m tools.lmx_dev rebuild-syntax --finish"}
 
 

@@ -1569,10 +1569,10 @@ Walk:
                 return: Walk\state_form_to_int\note(state "square")
             member :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
             if: member = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_index_name")
             held :@KernelLmx Walk\state_type_name_to_ref_lmx\member(state state\pathtype member)
             if: held = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_index_member")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
@@ -1581,20 +1581,20 @@ Walk:
             if: outcome != 0
                 return: outcome
             if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_index_integer")
             element :@KernelLmx 0
             if: Walk\arena_type_to_int\pointer(arena held) != 0
                 element := Walk\arena_type_to_ref_lmx\target(arena held)
             else:
                 if: Walk\arena_type_to_int\array(arena held) = 0
-                    return: Walk\state_form_to_int\note(state "path")
+                    return: Walk\state_form_to_int\note(state "path_index_held")
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
                 shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
                 if: shape = 0 || length(shape) != 1U
                     return: Walk\state_form_to_int\note(state "square")
                 element := (cast: (@KernelLmx) (fields\target)@)
             if: element = 0
-                return: Walk\state_form_to_int\note(state "path")
+                return: Walk\state_form_to_int\note(state "path_index_element")
             state\pathtype := element
             state\steptype := element
             return: 0

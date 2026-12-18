@@ -101,6 +101,21 @@ def main() -> int:
     for block, count in by_block.most_common(args.top):
         name = "\\".join(block.path)
         print(f"  {count:6d}  {name}")
+    # The emitter: translate() selects the reached set, then Backend builds the C of the entry. Its fill functions come
+    # from self.groups (every scope that owns or encloses a reached method, up to the root) and from every defaulted field of
+    # those scopes, whether or not a reached method consumes the field.
+    batch.select(program, entry)
+    from compiler import Backend
+    backend = Backend(program, abi)
+    fill_by_group = Counter()
+    for group in backend.groups:
+        fill_by_group["\\".join(group.path)] += sum(1 for item in group.fields.values() if backend.defaulted(item))
+    print("emitter (Backend as translate() builds it, after select):")
+    print(f"  methods compiled (one body, one prepare, one prepared each, at most): {len(program.methods)}")
+    print(f"  groups that own or enclose a reached method (self.groups): {len(backend.groups)}")
+    print(f"  fill functions, one per defaulted field of those groups: {sum(fill_by_group.values())}")
+    for name, count in fill_by_group.most_common(args.top):
+        print(f"    {count:6d}  {name or '(root)'}")
     return 0
 
 

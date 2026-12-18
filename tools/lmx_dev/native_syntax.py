@@ -34,6 +34,8 @@ from threading import Event
 ENTRY = "lmx-dev/kernel-3/tests/syntax_check.lm2"
 ENTRY_NAME = "SyntaxCheck\\run"
 PRODUCER = "kernel-3 parser (native)"
+# the first line of the native answer names the producer that decided it (kernel-3 reader, or P0 where the reader writes no form yet)
+PRODUCER_LINE = "producer: "
 NATIVE_UNAVAILABLE = "native route unavailable"
 BUILD_DIR = "build/lmx_dev"
 REQUEST_DIR = "syntax-build"
@@ -229,7 +231,11 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
         result.update(syntax="rejected", result="refused")
     else:
         result.update(execution="unavailable", reason=(stdout + stderr).strip()[-400:] or f"exit {done.returncode}")
-    result["diagnostics"] = [parse_line(line) for line in stdout.splitlines() if line.strip()]
+    lines = [line for line in stdout.splitlines() if line.strip()]
+    producers = [line[len(PRODUCER_LINE):] for line in lines if line.startswith(PRODUCER_LINE)]
+    if producers:
+        result["producer"] = producers[0]
+    result["diagnostics"] = [parse_line(line) for line in lines if not line.startswith(PRODUCER_LINE)]
     return result
 
 

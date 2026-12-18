@@ -698,3 +698,21 @@ structure fields=1
 == depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 62 0
 a .(0)+ b
 REFUSED 99 1:3 form not written yet: a dot that no word holds
+== sign_both_glued_is_malformed 4 70 0
+1+2
+REFUSED 207 1:2 an expression that the rules of the operations refuse
+== sign_glued_both_sides_less 7 70 0
+x: a<b
+REFUSED 207 1:5 an expression that the rules of the operations refuse
+== sign_binary_only_prefix_refused 9 70 0
+x: a <b>
+REFUSED 207 1:6 an expression that the rules of the operations refuse
+== sign_unary_spaced_in_a_call_refused 7 70 0
+f(! x)
+REFUSED 207 1:3 an expression that the rules of the operations refuse
+== sign_less_after_declaration_refused 16 71 0
+x: PRIORITY <v>
+REFUSED 207 1:13 an expression that the rules of the operations refuse
+== sign_assign_glued_refused 5 70 0
+x:=5
+REFUSED 207 1:2 an expression that the rules of the operations refuse

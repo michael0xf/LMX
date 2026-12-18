@@ -179,6 +179,24 @@ class NativeSyntaxTest(unittest.TestCase):
             "a.lm2": "lmx-dev/kernel-3/kernel/reader.lm2", "b.lm2": "lmx-dev/kernel-3/tests/sample.lm2"}}), encoding="utf-8")
         self.assertEqual(ns.translated_files(run), ["lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/sample.lm2"])
 
+    def test_check_names_the_reader_as_the_producer_of_an_accepted_answer(self):
+        write(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", "x\n")
+        state = {"state": "fresh"}
+        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", state,
+                          runner=Recorder(Done(0, b"producer: kernel-3 reader\n")))
+        self.assertEqual(answer["producer"], "kernel-3 reader")
+        self.assertEqual(answer["syntax"], "accepted")
+        self.assertEqual(answer["diagnostics"], [])
+
+    def test_check_names_the_p0_fallback_and_keeps_its_refusal(self):
+        write(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", "x\n")
+        state = {"state": "fresh"}
+        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", state, runner=Recorder(Done(
+            2, b"producer: kernel-3 P0 (the reader does not write this form yet)\n3:4: a message\n")))
+        self.assertEqual(answer["producer"], "kernel-3 P0 (the reader does not write this form yet)")
+        self.assertEqual(answer["syntax"], "rejected")
+        self.assertEqual(answer["diagnostics"], [{"line": 3, "column": 4, "message": "a message"}])
+
     def test_status_is_stale_for_a_pin_of_an_older_format(self):
         pin = self.make_pin()
         pin["format"] = "lmx-syntax-pin-1"

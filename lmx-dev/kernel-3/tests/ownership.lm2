@@ -324,6 +324,15 @@ OwnershipCheck:
                 return: 104
             if: Names\arena_slot_bytes_count\bind(source @child_slots[0] "shared" 6U) != 0 || Calls\arena_graph_body\put(source child @(arena_lexical_result\run)) != 0
                 return: 105
+            # check 111 (a): a spelling that is in the canonical arena is bound to the pointer slot of the source, so its copy keeps its address
+            @KernelArena:
+                canonical_arena := Types\arena_to_ref_KernelArena\canonical(source)
+            @KernelLmx:
+                system_word := Names\arena_bytes_count\find(canonical_arena "int" 3U)
+            if: system_word = 0
+                system_word := Names\arena_bytes_count\find(canonical_arena "char" 4U)
+            if: canonical_arena = 0 || system_word = 0 || Names\arena_slot_record\bind(source @child_slots[1] system_word) != 0
+                return: 106
             copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination child 0)
             # one check with five conditions: each has its own code (1301 to 1305), so a run names the condition that fails
             if: copied = 0
@@ -349,8 +358,20 @@ OwnershipCheck:
                 return: 109
             if: Memory\left_right_count\compare(copied_characters\storage "abcd" 4U) != 0 || Records\value\type_of((cast: (@byte) copied_characters)) != Types\arena_to_ref_lmx\characters(source)
                 return: 110
-            if: Names\arena_slot\lookup(destination @inner[0]) != Names\arena_slot\lookup(source @child_slots[0]) || Names\arena_structure\find(destination copied) != @outer[0]
+            # One identifier spelling has one stable canonical string address per process (kernel-implementation :824). A spelling in
+            # the canonical arena keeps its address through the copy (check 111 a). A new spelling holds that only once the name
+            # service exists, since the canonical arena is sealed for new spellings: the copy makes its own string for "shared",
+            # with the same bytes, and interning "shared" in the destination again gives that string back (checks 118 and 119 b).
+            # Equal strings across two arenas are the name service's acceptance check (dev/k3-actors/haiku/NAME-SERVICE-ACCEPTANCE.md).
+            if: Names\arena_slot\lookup(destination @inner[1]) != Names\arena_slot\lookup(source @child_slots[1])
                 return: 111
+            copied_name :@KernelLmx Names\arena_slot\lookup(destination @inner[0])
+            if: copied_name = 0 || length(copied_name) != 6U || Memory\left_right_count\compare(copied_name\storage "shared" 6U) != 0
+                return: 118
+            if: Names\arena_bytes_count\intern(destination "shared" 6U) != copied_name
+                return: 119
+            if: Names\arena_structure\find(destination copied) != @outer[0]
+                return: 120
             answer :int 0
             if: Calls\arena_graph_result\invoke(destination copied @answer) != 0 || answer != 42
                 return: 112

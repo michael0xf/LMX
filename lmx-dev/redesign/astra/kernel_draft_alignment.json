@@ -1067,7 +1067,7 @@
       "target": "lmx-dev/kernel-draft/tests/memory.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/memory.lm2",
       "previousActiveSha256": "f582851d5eae9c9c6d5637839f3c2cf9a4d002dec8980c0e36ce08975efdfedd",
-      "sha256": "c8521f947dcf0989e5cb12b31d0e3f1b39829f4b2bb43e15ae63686ff2b61996"
+      "sha256": "8902ec91204fd242f4adb6b7cb665dafd1d45242393b2b4ffcc202bd6fefb441"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/names.lm2",
@@ -2446,7 +2446,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/memory.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/memory.lm2",
       "previousActiveSha256": "7741dfbc44e2849bec31a67867eeb0e967a75cfaef92fe7e50d3c86330ee353c",
-      "sha256": "c8521f947dcf0989e5cb12b31d0e3f1b39829f4b2bb43e15ae63686ff2b61996"
+      "sha256": "8902ec91204fd242f4adb6b7cb665dafd1d45242393b2b4ffcc202bd6fefb441"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/names.lm2",

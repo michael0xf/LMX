@@ -325,6 +325,13 @@ is the default mode, because there is no interpreter yet; the interpreter is the
 since the self-build includes `test` by the interpreter, and the interpreter will then call native methods
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
 
+<a id="interpreter-thread"></a>
+**The interpreter is its own L3 Thread; the mode is chosen at `endturn`.** The choice to interpret or to run native
+code is made at `endturn`. The interpreter is itself a separate L3 Thread, even when it starts many independent
+copies of itself, one for each interpreted actor, so it cannot use the same graph at the same time as native code.
+The interpreter will still call native methods, all the more because it is native itself
+([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
+
 ## 2. Physical graph and identity
 
 ### 2.1 Source graph and namespace

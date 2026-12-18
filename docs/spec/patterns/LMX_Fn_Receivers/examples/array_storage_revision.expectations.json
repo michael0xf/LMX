@@ -1,6 +1,6 @@
 {
   "status": "NOT_RUN",
-  "scope": "Pending interpreter/native and both mixed-call directions; this is not a prior runtime receipt.",
+  "scope": "Pending native → native, interpreter → native and interpreter → interpreter call directions; this is not a prior runtime receipt.",
   "source": "array_storage_revision.lmx",
   "entry_protocol": "Execute the named probe from an already running ordinary L3 root/handler. Negative probes receive pointer actuals to harness-owned Arrays.",
   "cases": [

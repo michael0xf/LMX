@@ -129,7 +129,7 @@ invocation. Shared DATA does not merge two live `currentCall` views or turn the
 outer received-actual record into the inner record. Library locals keep the
 correct borrowed view until its ordinary release; they do not prolong it beyond
 the owning invocation. Reentry fixtures are specification observations until
-the real provider and all four interpreter/native routes execute them.
+the real provider and the interpreter and native code execute them.
 
 ## 3. Five narrow phase hooks
 

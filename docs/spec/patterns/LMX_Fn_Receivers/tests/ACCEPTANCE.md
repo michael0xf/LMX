@@ -60,8 +60,7 @@
 | Source operands | План групп/потоков и отдельный адаптер применения | left упакован в один actual, right — ссылки текущего уровня; никакого второго раскрытия/P0-unwrapping |
 | Message | Одновременные независимые экземпляры | Состояние не делится скрыто между Message/Thread |
 
-Каждую существенную строку выполнить для interpreter→interpreter,
-interpreter→native, native→interpreter, native→native. Native создаётся явно;
+Каждую существенную строку выполнить для interpreter→interpreter, interpreter→native, native→native. Native создаётся явно;
 проверка не должна тайно подставлять старый native entry другого ABI.
 
 ## Группировщик и потребление операции

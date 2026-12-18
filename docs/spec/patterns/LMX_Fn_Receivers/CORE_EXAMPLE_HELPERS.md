@@ -58,8 +58,7 @@ callable `apply` operation without proving the receiving-context contract.
    arena lifetime contract.
 
 The full LMX loop and finite outward error handling are
-written; executing it requires this exact bridge. It must pass all four
-interpreter/native caller-callee combinations, not only a text check.
+written; executing it requires this exact bridge. It must pass the interpreter→interpreter, interpreter→native and native→native caller-callee combinations, not only a text check.
 
 Acceptance: empty source gives 1 step/0 bodies; `1,2,3,Stop` gives 4/3 and total 12;
 `-2,0,4,Stop` with the documented body gives total 22; body sees updates to `item`;

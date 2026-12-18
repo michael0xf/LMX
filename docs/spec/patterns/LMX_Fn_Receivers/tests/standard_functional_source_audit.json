@@ -78,7 +78,7 @@
   ],
   "remaining_runtime_acceptance": [
     "Typed primitive/reference/null/compound payloads and post-activation record lifetime.",
-    "Native and walker callback admission/failure channels.",
+    "Native and interpreter callback admission/failure channels.",
     "Profile boundary size failures, numeric narrowing, and allocator limits."
   ],
   "collect_effect_review": {

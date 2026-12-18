@@ -1502,10 +1502,8 @@ Source: [expressions and demand](../LMX_semantics.en.md#assignment-inside-expres
 
 ### OP18 — Native/interpreted equivalence includes types and effects
 
-Run OP01, OP03–OP06, OP08 and OP10 through the interpreter and every applicable
-prepared native path. Compare returned logical type/value, actual count,
-assignment target and producer-call count. Do not add runtime admission checks
-to native paths whose contract already performed them at construction.
+Run OP01, OP03–OP06, OP08 and OP10 through the interpreter and through the prepared native code of their Thread. Compare returned logical type/value, actual count,
+assignment target and producer-call count. Do not add runtime admission checks to native code whose contract already performed them at construction.
 
 For the nested numeric operation, inspect the reference presented to the next
 operand. It must address a real typed value with a direct canonical TypeRef
@@ -1715,7 +1713,7 @@ Use one fresh visible counter per independent fixture. Instrument the existing b
 | An uncached receiving check has checkers returning `1`, then `0`, then `1` | Only the first two run; the receiving check fails |
 | Candidate advertises a different permissive checker | It does not replace the receiver's required checks |
 
-The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. An empty set of checks supplies no behavioral evidence. Running a checker completes the admission already in progress; recursively encountering that same unfinished admission is not a pass. Expected recoverable failures use ordinary `catch`; arbitrary exceptions and diagnostic failures are not successes. The checker's own calls use ordinary native/walker dispatch, so a build-test entry through the interpreter does not force every candidate/dependency call through the walker.
+The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. An empty set of checks supplies no behavioral evidence. Running a checker completes the admission already in progress; recursively encountering that same unfinished admission is not a pass. Expected recoverable failures use ordinary `catch`; arbitrary exceptions and diagnostic failures are not successes. The checker's own calls use ordinary dispatch, so a build-test entry through the interpreter does not force every candidate/dependency call to be interpreted.
 
 Report build-test calls, reached runtime admission events and explicit checker invocations separately. Their counts come from the exercised fixture's specified events; the phrase “two uses” alone does not identify two new admission events. Effects such as V04's device commands are not automatically cloned or rolled back.
 
@@ -2801,7 +2799,7 @@ Do not reintroduce the obsolete rule “every merge clears native” or assume �
 
 **Kind:** dispatch fixture. **Sources:** [SEM] §§1, 12; [L2] §11.1.
 
-Call admissible L3 code with no suitable native entry: expect its ordinary interpreter result and zero implicit compiler invocations. Separately request explicit compilation of a malformed/incompatible edited graph: expect compilation diagnostics and no newly registered successful entry for the failed attempt. Do not report failure as a successful interpreter retry of a partially executed native call.
+Call admissible L3 code with no native entry in its Thread: expect its ordinary interpreter result and zero implicit compiler invocations. Separately request explicit compilation of a malformed/incompatible edited graph: expect compilation diagnostics and no newly registered successful entry for the failed attempt. Do not report failure as a successful interpreter retry of a partially executed native call.
 
 ### N06 — Cleanup, return, and endturn have distinct effects
 

@@ -40,10 +40,7 @@ spellings whose meaning is inferred from a convenient example.
 
 ## Result representation and invocation
 
-Exercise each applicable direction: interpreted caller/interpreted callback,
-interpreted caller/native callback, native caller/interpreted callback, and
-native caller/native callback. The same ordinary preparation and admission
-must serve all four.
+Exercise each applicable direction: interpreted caller/interpreted callback, interpreted caller/native callback, and native caller/native callback. The same ordinary preparation and admission must serve all three.
 
 1. Return `none()`, `some(value)`, `ok(value)` and `err(reason)` directly from
    callbacks. `orElseOption`/`orElseResult` must receive the actual container,

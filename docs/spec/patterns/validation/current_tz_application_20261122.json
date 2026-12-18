@@ -172,7 +172,7 @@
   "source_syntax_audit": "api_syntax_revision_20261122.json",
   "remaining_integration": [
     "58 core type/parse observations are normative requirements and bridge contracts, not an executed parser/type-interner suite.",
-    "17 documented FxKernel integration boundaries must be connected to the actual core; all four interpreter/native combinations remain NOT_RUN.",
+    "17 documented FxKernel integration boundaries must be connected to the actual core; the interpreter→interpreter, interpreter→native and native→native combinations remain NOT_RUN.",
     "13 adapter observations require instantiation in the actual kernel harness; eight additional source probes are partial.",
     "Regex requirements 39–41 retain explicitly partial source coverage: additional empty-input combinations, boundary/profile/anchor/lookaround compositions, and declared-callback failure integration. See tests/regex/fixtures.json."
   ],

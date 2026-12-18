@@ -1443,5 +1443,5 @@
       "runtime_status": "NOT_RUN"
     }
   ],
-  "note": "Expected contracts for Fable/native+walker integration; these are not LMX runtime receipts."
+  "note": "Expected contracts for Fable/native+interpreter integration; these are not LMX runtime receipts."
 }

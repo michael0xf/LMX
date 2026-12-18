@@ -659,6 +659,172 @@ Walk:
                 i := i + 1U
             return: 0
     ---
+    state_slot_indent_text_to_int:
+        state :@WalkState
+        slot :@@
+        indent :size_t
+        text :@LowerText
+        return: int
+        # The statements of a method as the old Lowerer lowers them, written by the walk (slice 2 of the new lowering; ONE-PASS-DESIGN-1216.md 13.8). Each method answers 0 where it wrote the line or the
+        # lines, 1 where the form is one the walk does not write yet (state form says it), 2 where memory is short. A line is `indent` spaces, the text of the statement and a line break; the lines of
+        # a body stand a step of four spaces deeper than the line of their head. The expressions are written by the walk's own writer (the one that gave the W lines of the shadow).
+        #
+        # one expression, written after what the line holds: its TYPE is walked first, so that the writer can ask it
+        expression:
+            state\form := 0
+            state\top := 0U
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            if: cell = 0
+                return: Walk\state_form_to_int\note(state "depth")
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            if: outcome != 0
+                return: 1
+            state\form := 0
+            state\top := 1U
+            return: Walk\state_slot_text_to_int\written(state slot text)
+        # the cells of the Structure the cell at slot holds, each one a statement at the indent, from the cell `from`; the cell the walk looks from is kept for the visibility of the names (a name is
+        # visible from the statements after its declaration)
+        cells:
+            arena :@KernelArena state\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            inner :@@ (cast: (@@) body\storage)
+            at :size_t 0U
+            while: at < length(body)
+                state\list := body
+                state\index := at
+                outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent text)
+                if: outcome != 0
+                    return: outcome
+                at := at + 1U
+            return: 0
+        # a statement at `indent`
+        statement:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\atom
+                if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    LowerOut\text_lmx_to_int\add(text name)
+                    if: LowerOut\text_char_to_int\put(text '\n') != 0
+                        return: 2
+                    return: 0
+                return: Walk\state_form_to_int\note(state "statement_word")
+            if: field = Printer\field\record
+                if: LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                    return: Walk\state_form_to_int\note(state "array_local")
+                spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+                if: spelled = 0
+                    return: Walk\state_form_to_int\note(state "record_text")
+                bytes :@char (cast: (@char) spelled\storage)
+                value_at :size_t Lower\arena_text_to_size_t\value_start(spelled)
+                if: value_at + 1U < length(spelled) && bytes[value_at] = '"'
+                    return: Walk\state_form_to_int\note(state "record_string")
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_lmx_to_int\add(text spelled)
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+            if: field = Printer\field\group
+                return: Walk\state_slot_indent_text_to_int\cells(state slot indent text)
+            if: field = Printer\field\declaration
+                return: Walk\state_slot_indent_text_to_int\declaration(state slot indent text)
+            if: field != Printer\field\frame || name = 0
+                return: Walk\state_form_to_int\note(state "statement_field")
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            inner :@@ (cast: (@@) body\storage)
+            if: Walk\lmx_text_to_int\among(name "return") != 0
+                if: length(body) > 1U
+                    return: Walk\state_form_to_int\note(state "return_values")
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_word_to_int\add(text "return")
+                if: length(body) = 1U
+                    LowerOut\text_word_to_int\add(text ": ")
+                    outcome :int Walk\state_slot_indent_text_to_int\expression(state inner indent text)
+                    if: outcome != 0
+                        return: outcome
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+            if: Walk\lmx_text_to_int\among(name "else") != 0
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "else:\n") != 0
+                    return: 2
+                return: Walk\state_slot_indent_text_to_int\cells(state slot indent + 4U text)
+            if: Walk\lmx_text_to_int\among(name "if while") != 0
+                if: length(body) = 0U
+                    return: Walk\state_form_to_int\note(state "condition")
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_lmx_to_int\add(text name)
+                LowerOut\text_word_to_int\add(text ": ")
+                state\list := body
+                state\index := 0U
+                condition :int Walk\state_slot_indent_text_to_int\expression(state inner indent text)
+                if: condition != 0
+                    return: condition
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                at :size_t 1U
+                while: at < length(body)
+                    state\list := body
+                    state\index := at
+                    outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent + 4U text)
+                    if: outcome != 0
+                        return: outcome
+                    at := at + 1U
+                return: 0
+            if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+                LowerOut\text_count_to_int\spaces(text indent)
+                head :int Walk\state_slot_indent_text_to_int\expression(state inner indent text)
+                if: head != 0
+                    return: head
+                LowerOut\text_word_to_int\add(text " := ")
+                value :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
+                if: value != 0
+                    return: value
+                if: LowerOut\text_word_to_int\add(text ",\n") != 0
+                    return: 2
+                return: 0
+            if: Binding\arena_name_to_int\door(arena name) != 0
+                LowerOut\text_count_to_int\spaces(text indent)
+                called :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
+                if: called != 0
+                    return: called
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+            return: Walk\state_form_to_int\note(state "frame_head")
+        # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE and whose second, where there is one, is the
+        # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
+        # after one space; a head that is no such word is a form that is not written yet
+        declaration:
+            arena :@KernelArena state\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            inner :@@ (cast: (@@) body\storage)
+            if: length(body) < 1U || length(body) > 2U
+                return: Walk\state_form_to_int\note(state "declaration_form")
+            declared_name :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
+            if: head = 0 || declared_name = 0
+                return: Walk\state_form_to_int\note(state "declaration_name")
+            word :@KernelLmx L1Graph\pointer_head\of(arena head)
+            if: word = 0
+                return: 2
+            if: Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\name(arena)
+                return: Walk\state_form_to_int\note(state "declaration_head")
+            LowerOut\text_count_to_int\spaces(text indent)
+            LowerOut\text_lmx_to_int\add(text declared_name)
+            LowerOut\text_word_to_int\add(text " :")
+            LowerOut\text_lmx_to_int\add(text word)
+            if: length(body) = 2U
+                LowerOut\text_char_to_int\put(text ' ')
+                value :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
+                if: value != 0
+                    return: value
+            if: LowerOut\text_char_to_int\put(text '\n') != 0
+                return: 2
+            return: 0
+    ---
     state_member_to_ref_lmx:
         state :@WalkState
         member :@@

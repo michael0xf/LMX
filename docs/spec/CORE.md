@@ -320,7 +320,10 @@ Threads: the parser, the graph builder and the translator are standard L3 Thread
 address-to-name table, kept in its own Thread, and nothing else. Parts of it that can be `independent: immutable`
 are made so; others are not, for now, and their names are given through Message. When an arena releases
 something or is recompiled, the name service learns it from the arena itself. The kernel itself is divided into
-actors, and no actor carries the whole kernel: each one holds only its own work. Today calls are direct and native
+actors, and no actor carries the whole kernel: each one holds only its own work. The kernel is written in the
+multithreaded paradigm of actors so that no standard task later needs manual work with threads, and so that no actor
+becomes an independent application in which everything is its own: an actor uses what another actor owns through
+Message, or reads what is `independent: immutable`, and keeps no copy of it. Today calls are direct and native
 is the default mode, because there is no interpreter yet; the interpreter is the first task after the self-build,
 since the self-build includes `test` by the interpreter, and the interpreter will then call native methods
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).

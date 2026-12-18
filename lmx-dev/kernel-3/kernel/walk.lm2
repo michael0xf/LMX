@@ -65,6 +65,9 @@ Walk:
             cur :@KernelLmx state\list
             limit :size_t state\index
             merged :int 0
+            # where the climb found the name (the lists of the code 0, the DATA of the group 1, a group or the module 2, the root 3, nothing -1) and the cells it read at each place
+            ended :int -1
+            before :size_t 0U
             while: cur != 0
                 # a block that declares is no level of its own: what it declares stands at the level of the list that holds it, so the declarations of the name that were met in the block are kept
                 # (not counted again from nothing) while that list is read, and a second one there makes the name ambiguous (B5)
@@ -89,27 +92,54 @@ Walk:
                     slots :@@ (cast: (@@) holder\storage)
                     position :size_t Binding\arena_list_child_to_size_t\position(arena holder top)
                     holds := Walk\state_slot_limit_to_int\headed(state slots + position limit)
+                before := state\scanned_cells
                 Walk\state_container_limit_to_int\scan(state cur limit)
+                state\cells_list := state\cells_list + (state\scanned_cells - before)
+                if: state\hits != 0 && ended < 0
+                    ended := 0
                 last :int (cast: (int) (cur = state\method || above = 0))
                 if: last != 0
                     state\level := 2
+                    before := state\scanned_cells
                     Walk\state_container_limit_to_int\scan(state state\group (cast: (size_t) -1))
+                    state\cells_group := state\cells_group + (state\scanned_cells - before)
+                    if: state\hits != 0 && ended < 0
+                        ended := 1
                     # the groups that hold the group are outer levels, each shadowed by the one inside it
                     outer :@KernelLmx 0
                     if: state\group != 0
                         outer := state\group\parent
                     while: state\hits = 0 && outer != 0
+                        before := state\scanned_cells
                         Walk\state_container_limit_to_int\scan(state outer (cast: (size_t) -1))
+                        if: outer\parent = 0
+                            state\cells_root := state\cells_root + (state\scanned_cells - before)
+                            if: state\hits != 0 && ended < 0
+                                ended := 3
+                        else:
+                            state\cells_module := state\cells_module + (state\scanned_cells - before)
+                            if: state\hits != 0 && ended < 0
+                                ended := 2
                         outer := outer\parent
                 if: state\hits != 0 && holds = 0
                     break
                 if: last != 0
+                    state\ends_none := state\ends_none + 1U
                     return: 0
                 limit := Binding\arena_list_child_to_size_t\position(arena above cur)
                 cur := above
                 merged := holds
             if: cur = 0
+                state\ends_none := state\ends_none + 1U
                 return: 0
+            if: ended = 0
+                state\ends_list := state\ends_list + 1U
+            if: ended = 1
+                state\ends_group := state\ends_group + 1U
+            if: ended = 2
+                state\ends_module := state\ends_module + 1U
+            if: ended = 3
+                state\ends_root := state\ends_root + 1U
             if: state\hits > 1 || state\ambiguous != 0
                 state\rule := "a name declared more than once at one level is ambiguous without an occurrence (B5)"
                 return: 3

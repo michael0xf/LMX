@@ -114,8 +114,6 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
-                if: Platform\name\environment("LMX_WALK_PREFILTER") != 0
-                    state\prefilter := 1
                 flowing :@char Platform\name\environment("LMX_WALK_FLOW")
                 if: flowing != 0
                     state\flow := (cast: (int) (flowing[0] = '1'))
@@ -160,8 +158,9 @@ WalkShadow:
             slots :@@ (cast: (@@) holder\storage)
             rounds :size_t 2000U
             benchstatus :int 0
+            benchtable :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
             size_t: op := 0U, round := 0U, at := 0U, count := 0U, sink := 0U
-            while: op < 9U
+            while: op < 15U
                 started :ulong Clock\ulong\now()
                 count := 0U
                 round := 0U
@@ -188,6 +187,18 @@ WalkShadow:
                             sink := sink + (cast: (size_t) Printer\arena_name\composite(arena Names\arena_slot\lookup(arena cell)))
                         if: op = 8U
                             sink := sink + Builder\word\ats(Names\arena_slot\lookup(arena cell))
+                        if: op = 9U
+                            sink := sink + 1U
+                        if: op = 10U
+                            sink := sink + Names\address_to_size_t\hash(cell@)
+                        if: op = 11U
+                            sink := sink + (cast: (size_t) Types\arena_to_ref_lmx\structure(arena))
+                        if: op = 12U
+                            sink := sink + (cast: (size_t) Names\arena_to_ref_name_index\addresses(arena))
+                        if: op = 13U
+                            sink := sink + (cast: (size_t) Names\name_index_address\find(benchtable cell@))
+                        if: op = 14U
+                            sink := sink + (cast: (size_t) Names\arena_address_row\find(arena cell@))
                         count := count + 1U
                         at := at + 1U
                     round := round + 1U
@@ -223,6 +234,15 @@ WalkShadow:
                     scanned_before :size_t state\scanned_cells
                     level_before :size_t state\level_cells
                     member_before :size_t state\member_cells
+                    ends_list_before :size_t state\ends_list
+                    ends_group_before :size_t state\ends_group
+                    ends_module_before :size_t state\ends_module
+                    ends_root_before :size_t state\ends_root
+                    ends_none_before :size_t state\ends_none
+                    cells_list_before :size_t state\cells_list
+                    cells_group_before :size_t state\cells_group
+                    cells_module_before :size_t state\cells_module
+                    cells_root_before :size_t state\cells_root
                     outcome :int WalkShadow\state_holder_key_to_int\groups(state (cast: (@KernelLmx) (slots + at)@) made)
                     # the measure of the module (a line S: its name, the ticks of the clock it took, the searches of names it made and the cells they read): where the time of the walk goes
                     timing :@LowerText LowerOut\to_ref_text\new()
@@ -239,6 +259,24 @@ WalkShadow:
                         LowerOut\text_number_to_int\write(timing state\level_cells - level_before)
                         LowerOut\text_char_to_int\put(timing '|')
                         LowerOut\text_number_to_int\write(timing state\member_cells - member_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_list - ends_list_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_group - ends_group_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_module - ends_module_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_root - ends_root_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_none - ends_none_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_list - cells_list_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_group - cells_group_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_module - cells_module_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_root - cells_root_before)
                         Platform\text\line(timing\bytes)
                         LowerOut\text_to_int\release(timing)
                     LowerOut\text_to_int\release(made)

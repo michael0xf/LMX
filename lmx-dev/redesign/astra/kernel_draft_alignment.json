@@ -276,7 +276,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
-      "sha256": "391cefbb718b2a208514871f0878dc0e92744ebb603027cc88a198eb3d7595bc"
+      "sha256": "db5ece686e5235900b97a37d025ece8310bf72f864bbff56d99dd08fdcb1ec88"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
@@ -624,7 +624,7 @@
       "target": "lmx-dev/kernel-draft/kernel/walk.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/walk.lm2",
       "previousActiveSha256": null,
-      "sha256": "ab8dba1a05e22da8a0810aa290c39ee382ff65cb139a36b1125a12ab85265290"
+      "sha256": "ee6ec56327bc24140854beede44e72eaf3a01c6ecb36acace2fd2523eff7707a"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/MIGRATION-STATE.json",
@@ -804,7 +804,7 @@
       "target": "lmx-dev/kernel-draft/tests/walk_shadow.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_shadow.lm2",
       "previousActiveSha256": null,
-      "sha256": "dec699fe931e153c918a20f3a0db4b176ef93819c62cfe26a6e3a043f633dba3"
+      "sha256": "9a2763e7c6cb97baad0c008ab49bd5b33794b9d1394d9cc1e07b22e532f3d071"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/syntax_check.lm2",
@@ -1649,7 +1649,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
-      "sha256": "391cefbb718b2a208514871f0878dc0e92744ebb603027cc88a198eb3d7595bc"
+      "sha256": "db5ece686e5235900b97a37d025ece8310bf72f864bbff56d99dd08fdcb1ec88"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
@@ -1997,7 +1997,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/walk.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/walk.lm2",
       "previousActiveSha256": null,
-      "sha256": "ab8dba1a05e22da8a0810aa290c39ee382ff65cb139a36b1125a12ab85265290"
+      "sha256": "ee6ec56327bc24140854beede44e72eaf3a01c6ecb36acace2fd2523eff7707a"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/MIGRATION-STATE.json",
@@ -2177,7 +2177,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_shadow.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_shadow.lm2",
       "previousActiveSha256": null,
-      "sha256": "dec699fe931e153c918a20f3a0db4b176ef93819c62cfe26a6e3a043f633dba3"
+      "sha256": "9a2763e7c6cb97baad0c008ab49bd5b33794b9d1394d9cc1e07b22e532f3d071"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2",

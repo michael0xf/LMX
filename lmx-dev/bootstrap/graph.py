@@ -11,9 +11,10 @@ native code and nothing executes the graph.
 from __future__ import annotations
 
 from bisect import bisect_right
+from collections import deque
 from dataclasses import dataclass, field
 from functools import lru_cache
-from itertools import chain
+from itertools import chain, islice
 import re
 
 from model import Field, Program, Scope, Type
@@ -796,8 +797,8 @@ def _words(name: str, operations: list[tuple]) -> str:
     """The table as assembler data: `.long` values in one __asm__ block of the same C file.
 
     C initializers of this size cost much of the compile time of a case (base: 4.5 MB of numbers; 24.8 s to 20.1 s
-    of ASan compile with this form). The C file stays standalone. __asm__ is a GNU extension; the bootstrap compiles with GCC
-    only, on MinGW and Linux alike. check_graph_data.py compares the object's bytes with these words.
+    of ASan compile with this form). The C file stays standalone. __asm__ is a GNU extension that TinyCC accepts; the bootstrap compiles with TinyCC
+    only (no GCC or Clang). check_graph_data.py compares the object's bytes with these words.
     """
     words = _encoded(operations)
     lines = [', '.join(str(number) for number in words[start:start + _WORDS_PER_LINE])
@@ -814,11 +815,13 @@ class GraphEmitter:
     """The source graph as the data of one loop: a list of operations, the TYPE and name tables they index and the
     pools of the constants they hold."""
 
-    def __init__(self, program: Program, backend, *, capture_graph=False, entry=None):
+    def __init__(self, program: Program, backend, *, capture_graph=False, entry=None, reach=False):
         if entry is not None and entry.program is not program:
             raise BootstrapError('graph entry does not belong to this translation')
         self.capture_graph = capture_graph
         self.entry = entry
+        # reach: emit only the Structures the reached code takes (Backend.compile); otherwise the whole source graph
+        self.reach = reach
         self.program = program
         self.backend = backend
         self.provenance = None
@@ -1383,7 +1386,6 @@ class GraphEmitter:
         self.visited_writes = set()
         self.provenance = GraphProvenance(self.program, capture=self.capture_graph, entry=self.entry)
         scopes = self.program.scopes
-        position = {id(scope): index for index, scope in enumerate(scopes)}
         def scope_slot(scope):
             if scope.parent is None:
                 return self.backend.root_indices[id(scope)]
@@ -1392,8 +1394,6 @@ class GraphEmitter:
             if span is None or span.width != 1:
                 raise BootstrapError('physical scope place is not bound', scope.node.tokens[0])
             return span.first
-        places = [(position[id(scope.parent)] + 1 if scope.parent else 0,
-                   scope_slot(scope)) for scope in scopes]
         # Scope records are the physical owners used by making/fills. The
         # file wrapper belongs only to catalogue attribution, not the graph.
         source_indices = {}
@@ -1420,61 +1420,45 @@ class GraphEmitter:
                     head=name, type_='Structure', context=context, tokens=scope.node.tokens, statement=scope.node,
                     runtime_parent=runtime_parent, runtime_slot=runtime_slot)
         self.scope_nodes = scope_nodes
-        # The contents of the source Structures first: their TYPEs and names are registered first.
-        fills: list[tuple] = []
-        for number, scope in enumerate(scopes):
-            self.current_scope = scope
-            context = 'CODE' if scope.is_method else 'DATA'
-            scope_node = scope_nodes.get(id(scope))
-            self.operations = []
-            if id(scope.node) in self.bound_heads:
-                commented = set()
-                layout = bound_head_layout(self.program, scope.node, allow_square=True)
-                assert layout is not None
-                for occurrence, field, place in layout:
-                    statement = occurrence.statement
-                    if id(statement) in self.program.by_node:
-                        raise BootstrapError('nested scope in a bound TYPE head needs occurrence slot mapping',
-                                             statement.tokens[0])
-                    if place.owner is not scope or place.container_slot is not None:
-                        raise BootstrapError('physical TYPE-head owner is not the source scope', occurrence.tokens[0])
-                    self.operations.append(('slot', place.field_slot))
-                    if statement is not scope.node and id(statement) not in commented:
-                        self.statement_comments(statement)
-                        commented.add(id(statement))
-                    first = len(self.provenance.rows) + 1 if scope_node is not None else None
-                    self.head_field(occurrence, scope_node, place.field_slot, context)
-                    if first is not None:
-                        if len(self.provenance.rows) < first:
-                            raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
-                        self.provenance.occurrence(occurrence, scope, scope_node, first, place.field_slot)
+        # One walk, in two phases. The emitted graph keeps the owners the emitted code names (lm_o_N), their
+        # ancestors and the top-level statements: they are walked and emitted. Every other Structure is walked
+        # afterwards only to make its refusals; its output is dropped and the backend state it touched is put back.
+        keep = {}
+        pending = deque()
+        if not self.reach:
+            # the whole source graph: the catalogue of the source and the graph of a direct emitter
+            for scope in scopes:
+                keep[id(scope)] = scope
+                pending.append(scope)
+        def keep_with_ancestors(scope):
+            while scope is not None and id(scope) not in keep:
+                keep[id(scope)] = scope
+                pending.append(scope)
+                scope = scope.parent
+        for owner, _ in self.backend.owner_names.values():
+            keep_with_ancestors(owner)
+        seen = len(self.backend.owner_names)
+        scope_ops, comment_ops = {}, {}
+        top_ops = None
+        while pending or top_ops is None:
+            if pending:
+                scope = pending.popleft()
+                scope_ops[id(scope)] = self.walk_scope(scope, scope_nodes)
+                if id(scope.node) in self.comments:
+                    comment_ops[id(scope)] = self.walk_comments(scope)
             else:
-                owner_layout = self.program.owner_layouts[id(scope)]
-                for statement in written_body(scope.node):
-                    span = owner_layout.spans[id(statement)]
-                    ordinal = span.first
-                    if id(statement) not in self.program.by_node:
-                        if id(statement) in self.bound_heads:
-                            for occurrence in self.program.head_fields(statement):
-                                key = (id(statement), occurrence.ordinal)
-                                if bound_head_write(self.program, key) is not None and key not in self.program.head_occurrence_places:
-                                    role = 'CODE' if key in self.program.code_head_writes else 'DATA'
-                                    raise BootstrapError(f'physical {role}-head write place is not bound', occurrence.tokens[0])
-                            layout = bound_head_layout(self.program, statement, allow_square=True,
-                                                       allow_qualified=span.qualified is not None)
-                            place = layout[0][2]
-                            single = single_declaration(statement.tokens) is not None
-                            if (place.owner is not scope or (single and (place.container_slot is not None or place.field_slot != ordinal))
-                                    or (not single and place.container_slot != ordinal + span.width - 1)):
-                                raise BootstrapError('physical TYPE-head container does not match source slot',
-                                                     statement.tokens[0])
-                        self.operations.append(('slot', ordinal))
-                        self.statement(statement, scope_node, ordinal, context, path=(ordinal,))
-            if self.operations:
-                fills += [('segment', number + 1), *self.operations]
+                top_ops = self.walk_top(source_indices)
+            for owner, _ in islice(self.backend.owner_names.values(), seen, None):
+                keep_with_ancestors(owner)
+            seen = len(self.backend.owner_names)
+        kept = [scope for scope in scopes if id(scope) in keep]
+        kept_position = {id(scope): index for index, scope in enumerate(kept)}
+        def placed(scope):
+            return (kept_position[id(scope.parent)] + 1 if scope.parent else 0), scope_slot(scope)
         # the source Structures themselves, made before the owners and the requirements
         self.operations = []
-        for scope, (parent, index) in zip(scopes, places):
+        for scope in kept:
+            parent, index = placed(scope)
             count = (len(bound_head_layout(self.program, scope.node, allow_square=True)) if id(scope.node) in self.bound_heads
                      else self.program.owner_layouts[id(scope)].count)
             self.operations += [('segment', parent), ('slot', index), ('scope', count)]
@@ -1482,11 +1466,96 @@ class GraphEmitter:
         making = self.operations
         # then the comments of the Structures, the other root statements, the contents and the document's comments
         self.operations = []
-        for scope, (parent, index) in zip(scopes, places):
-            if id(scope.node) in self.comments:
+        for scope in kept:
+            if id(scope) in comment_ops:
+                parent, index = placed(scope)
                 self.operations += [('segment', parent), ('slot', index)]
-                self.statement_comments(scope.node)
+                self.operations += comment_ops[id(scope)]
         self.operations.append(('segment', 0))
+        self.operations += top_ops
+        contents = self.operations
+        for scope in kept:
+            if scope_ops.get(id(scope)):
+                contents += [('segment', kept_position[id(scope)] + 1), *scope_ops[id(scope)]]
+        self.operations = []
+        for annotation in self.document_comments:
+            self.comment(annotation, 'document_comment')
+        document = self.operations
+        # the other Structures: their refusals are made here, and what the walk put into the backend is taken back
+        state = self.backend_state()
+        for scope in scopes:
+            if id(scope) not in keep:
+                self.walk_scope(scope, scope_nodes)
+                if id(scope.node) in self.comments:
+                    self.walk_comments(scope)
+        self.restore_backend_state(state)
+        validate_bound_head_writes(self.program, self.nested_places)
+        expected = set(self.program.data_head_writes) | set(self.program.code_head_writes)
+        if expected != self.visited_writes:
+            raise BootstrapError('physical head write place is not bound')
+        self.backend.graph_scopes = kept
+        code = self.render(making, contents + document)
+        self.graph_result = self.provenance.finish(self.backend.abi, self.nested_field_paths)
+        return code
+
+    def walk_scope(self, scope, scope_nodes):
+        """The operations of one Structure's contents: its TYPE head, or the statements of its written body."""
+        self.current_scope = scope
+        context = 'CODE' if scope.is_method else 'DATA'
+        scope_node = scope_nodes.get(id(scope))
+        self.operations = []
+        if id(scope.node) in self.bound_heads:
+            commented = set()
+            layout = bound_head_layout(self.program, scope.node, allow_square=True)
+            assert layout is not None
+            for occurrence, field, place in layout:
+                statement = occurrence.statement
+                if id(statement) in self.program.by_node:
+                    raise BootstrapError('nested scope in a bound TYPE head needs occurrence slot mapping',
+                                         statement.tokens[0])
+                if place.owner is not scope or place.container_slot is not None:
+                    raise BootstrapError('physical TYPE-head owner is not the source scope', occurrence.tokens[0])
+                self.operations.append(('slot', place.field_slot))
+                if statement is not scope.node and id(statement) not in commented:
+                    self.statement_comments(statement)
+                    commented.add(id(statement))
+                first = len(self.provenance.rows) + 1 if scope_node is not None else None
+                self.head_field(occurrence, scope_node, place.field_slot, context)
+                if first is not None:
+                    if len(self.provenance.rows) < first:
+                        raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
+                    self.provenance.occurrence(occurrence, scope, scope_node, first, place.field_slot)
+        else:
+            owner_layout = self.program.owner_layouts[id(scope)]
+            for statement in written_body(scope.node):
+                span = owner_layout.spans[id(statement)]
+                ordinal = span.first
+                if id(statement) not in self.program.by_node:
+                    if id(statement) in self.bound_heads:
+                        for occurrence in self.program.head_fields(statement):
+                            key = (id(statement), occurrence.ordinal)
+                            if bound_head_write(self.program, key) is not None and key not in self.program.head_occurrence_places:
+                                role = 'CODE' if key in self.program.code_head_writes else 'DATA'
+                                raise BootstrapError(f'physical {role}-head write place is not bound', occurrence.tokens[0])
+                        layout = bound_head_layout(self.program, statement, allow_square=True,
+                                                   allow_qualified=span.qualified is not None)
+                        place = layout[0][2]
+                        single = single_declaration(statement.tokens) is not None
+                        if (place.owner is not scope or (single and (place.container_slot is not None or place.field_slot != ordinal))
+                                or (not single and place.container_slot != ordinal + span.width - 1)):
+                            raise BootstrapError('physical TYPE-head container does not match source slot',
+                                                 statement.tokens[0])
+                    self.operations.append(('slot', ordinal))
+                    self.statement(statement, scope_node, ordinal, context, path=(ordinal,))
+        return self.operations
+
+    def walk_comments(self, scope):
+        self.operations = []
+        self.statement_comments(scope.node)
+        return self.operations
+
+    def walk_top(self, source_indices):
+        self.operations = []
         for index, statement in enumerate(self.backend.top_statements):
             if id(statement) not in self.program.by_node:
                 if id(statement) in self.bound_heads:
@@ -1502,17 +1571,29 @@ class GraphEmitter:
                     node['runtime_slot'] = index
                 else:
                     self.statement(statement)
-        contents = self.operations + fills
-        self.operations = []
-        for annotation in self.document_comments:
-            self.comment(annotation, 'document_comment')
-        validate_bound_head_writes(self.program, self.nested_places)
-        expected = set(self.program.data_head_writes) | set(self.program.code_head_writes)
-        if expected != self.visited_writes:
-            raise BootstrapError('physical head write place is not bound')
-        code = self.render(making, contents + self.operations)
-        self.graph_result = self.provenance.finish(self.backend.abi, self.nested_field_paths)
-        return code
+        return self.operations
+
+    def backend_state(self):
+        """The containers the check-only walk may fill and that the output is made from: those of the backend and
+        of its requirement table, and the output tables of this emitter (TYPEs, values, arrays, comments). Copied,
+        so that the walk can be taken back."""
+        state = []
+        for holder in (self.backend, self.backend.requirements):
+            for value in vars(holder).values():
+                if isinstance(value, (dict, list, set)):
+                    state.append((value, type(value)(value)))
+        for name in ('types', 'values', 'data', 'arrays', 'comment_rows', 'structure_types'):
+            value = getattr(self, name)
+            state.append((value, type(value)(value)))
+        return state
+
+    def restore_backend_state(self, state):
+        for container, copied in state:
+            if isinstance(container, list):
+                container[:] = copied
+            else:
+                container.clear()
+                container.update(copied)
 
     def render(self, making: list[tuple], contents: list[tuple]) -> str:
         self.uses_structural_names = None

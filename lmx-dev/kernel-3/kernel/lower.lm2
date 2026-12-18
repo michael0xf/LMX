@@ -1017,6 +1017,30 @@ Lower:
             top :@KernelLmx binding\group
             while: top != 0 && top\parent != 0
                 top := top\parent
+            # once for each method: the rows that Binding bound for the names the method uses (a variable, bound as a name): R|module|group|method|name|kind|place;...: the walk writes its own
+            if: job\rows_code != binding\code
+                job\rows_code := binding\code
+                rowline :@LowerText LowerOut\to_ref_text\new()
+                if: rowline = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(rowline "R|")
+                LowerOut\text_lmx_to_int\add(rowline Names\arena_address\lookup(arena (cast: (@) top)))
+                LowerOut\text_char_to_int\put(rowline '|')
+                LowerOut\text_lmx_to_int\add(rowline Names\arena_address\lookup(arena (cast: (@) binding\group)))
+                LowerOut\text_char_to_int\put(rowline '|')
+                LowerOut\text_lmx_to_int\add(rowline Names\arena_address\lookup(arena (cast: (@) binding\code)))
+                LowerOut\text_char_to_int\put(rowline '|')
+                row_at :size_t 0U
+                while: row_at < binding\result_count
+                    row :@BindingResult binding\results + row_at
+                    if: row\noun = Binding\nouns\name && row\kind = Binding\denotes\variable && Names\arena_slot\lookup(arena row\key) != 0
+                        LowerOut\text_lmx_to_int\add(rowline Names\arena_slot\lookup(arena row\key))
+                        LowerOut\text_word_to_int\add(rowline "|1|")
+                        LowerOut\text_number_to_int\write(rowline (cast: (size_t) row\place))
+                        LowerOut\text_char_to_int\put(rowline ';')
+                    row_at := row_at + 1U
+                Platform\text\line(rowline\bytes)
+                LowerOut\text_to_int\release(rowline)
             LowerOut\text_word_to_int\add(line "T|")
             LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) top)))
             LowerOut\text_char_to_int\put(line '|')

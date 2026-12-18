@@ -395,6 +395,8 @@ WalkShadow:
         # one expression of a method, a root, given to the walk, and one line that says what the walk made of it; 0, or 1 where memory is short
         root:
             arena :@KernelArena state\arena
+            if: state\rows = 0
+                state\rows := LowerOut\to_ref_text\new()
             state\form := 0
             state\top := 0U
             cell :@WalkType Walk\state_to_ref_type\cell(state)
@@ -437,5 +439,18 @@ WalkShadow:
                 LowerOut\text_to_int\release(text)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
+            # the rows of the names that the walk resolved in this root: R|module|group|method|name|kind|place; ... (kind 1 a variable; place 1 input, 2 group, 3 module, 4 local)
+            if: state\rows != 0 && state\rows\used != 0U
+                rowline :@LowerText LowerOut\to_ref_text\new()
+                if: rowline = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(rowline "R|")
+                LowerOut\text_word_to_int\add(rowline key)
+                LowerOut\text_char_to_int\put(rowline '|')
+                LowerOut\text_word_to_int\add(rowline state\rows\bytes)
+                Platform\text\line(rowline\bytes)
+                LowerOut\text_to_int\release(rowline)
+                state\rows\used := 0U
+                state\rows\bytes[0] := 0
             return: 0
 end: WalkShadow

@@ -492,6 +492,7 @@ Walk:
             arena :@KernelArena state\arena
             if: container = 0
                 return: 0
+            state\scanned := container
             slots :@@ (cast: (@@) container\storage)
             i :size_t 0U
             while: i < limit && i < length(container)
@@ -515,6 +516,7 @@ Walk:
             if: state\hits = 0
                 state\first := state\found
                 state\first_place := state\level
+                state\first_owner := state\scanned
                 state\first_block := state\block
                 state\unknown := (cast: (int) (known = 2))
             state\hits := state\hits + 1
@@ -962,6 +964,20 @@ Walk:
             out\type := state\found
             out\sort := Expression\sorts\value
             state\rule := "a word is of the TYPE it was declared with"
+            # the row of the name, for the trace (step R of the switch): `name|kind|place`, kind 1 a variable, place as Binding says where a variable stands, by the level the declaration was found at
+            # (Binding found: CODE is local 4; else the Structure of the group is input 1, a Structure with no parent is the module 3, any other is group 2)
+            if: state\rows != 0
+                standing :int 4
+                if: state\place != 1
+                    standing := 2
+                    if: state\first_owner != 0 && state\first_owner = state\group
+                        standing := 1
+                    if: state\first_owner != 0 && state\first_owner\parent = 0
+                        standing := 3
+                LowerOut\text_lmx_to_int\add(state\rows name)
+                LowerOut\text_word_to_int\add(state\rows "|1|")
+                LowerOut\text_number_to_int\write(state\rows (cast: (size_t) standing))
+                LowerOut\text_char_to_int\put(state\rows ';')
             return: 0
         # a group that wraps one expression is that expression; a group of several or of none is a form that is not written yet
         grouped:

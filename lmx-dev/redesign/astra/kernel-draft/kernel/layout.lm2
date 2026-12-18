@@ -962,6 +962,10 @@ layout:
         level :int, hits :int, unknown :int
         first :@KernelLmx
         first_place :int
+        # the Structure that the declaration of the first hit stands in (the one scan read), and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
+        # `R` lines, ONE-PASS-DESIGN section 13, step R)
+        scanned :@KernelLmx, first_owner :@KernelLmx
+        rows :@LowerText
         # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
         block :int, first_block :int
         # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
@@ -1103,6 +1107,8 @@ layout:
         # the slots of the NAMEs of the typed declaration groups of two or more names that the method declares (Lower job_slot_to_int kept), the address of one of which is refused
         group_slots :@size_t
         group_count :size_t, group_room :size_t
+        # the CODE whose rows of names the trace has written (LMX_LOWER_TRACE, `R` lines: ONE-PASS-DESIGN section 13, step R), so that a method's rows are written once
+        rows_code :@KernelLmx
         # the owner of the method being lowered: the places of its DATA are the formals of its signature record, s\formal_<i>
         own :size_t
 end: layout

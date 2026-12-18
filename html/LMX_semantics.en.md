@@ -83,7 +83,7 @@ The interpreter for L2 and L3, and compiled L3, check no more than the JVM does 
 
 ### 1.2. Interpretation and compilation
 
-The interpreter executes the LMX graph; the translator builds machine implementations of its methods. A call uses a suitable registered native implementation. If none is available, the interpreter executes the selected body.
+The interpreter executes the LMX graph; the translator builds machine implementations of its methods. An L3 Thread runs a turn in one mode, native or interpreted; the mode is chosen at `endturn`, not for a call or a method. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter.
 
 A source file is itself a Structure. Its execution starts at the beginning of that root; `Main` and `start` are ordinary names, not alternative entry points. [§17.1](#root-entry) describes root entry and activation creation.
 
@@ -488,7 +488,7 @@ Context:
     Batch(put: 7)
 ```
 
-Batch retains `put: 7`; this form calls put when Batch runs as CODE. The call uses a suitable native body or the interpreter over the retained graph.
+Batch retains `put: 7`; this form calls put when Batch runs as CODE. A native Thread enters the native body; an interpreted Thread lets the interpreter run the retained graph or call that native body.
 
 In CODE, `x: j` requires a callable target x. A later `return: x` or a same-named variable in the caller does not turn it into a declaration or assignment. A value used without being declared as an explicit formal is a *free input* and follows the [ordinary binding rules](#context).
 
@@ -1274,7 +1274,7 @@ After acquisition, the actual result type and receiving operation determine proc
 Returning from the called Structure ends its invocation. The actor and active outer DATA owners retain their own lifetimes. Cleanup and exit ordering follow [the exit rules](#exits).
 
 <a id="callable-observations"></a>
-Across all combinations of native and interpreted calls, compare the actual value, type and write target. Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected caller place.
+Across native → native, interpreter → native and interpreter → interpreter calls, compare the actual value, type and write target. Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected caller place.
 
 <a id="early-return-example"></a>
 #### Example. `return` inside a branch
@@ -1440,7 +1440,7 @@ The address mapping refers to particular fields. It does not track graph changes
 
 A check that the program itself writes (`satisfies`, `required`, `test`) is its own code and keeps its rules.
 
-For AOT, the `test` phase follows L1/C generation and precedes machine compilation. It starts in the interpreter; nested calls choose native execution or interpretation normally. A required `test` returning 0 stops the build.
+For AOT, the `test` phase follows L1/C generation and precedes machine compilation. It starts in the interpreter, which calls native methods where they exist; testing does not force every nested call to be interpreted. A required `test` returning 0 stops the build.
 
 The interpreter writes through a pointer by means of the same wrapper as L3, so an invalid write is found in the `test` phase, before compilation. L2 needs this first of all: its native code does not check writes.
 
@@ -2625,7 +2625,7 @@ Empty matches at a relevant boundary are valid. Anchors and lookaround retain wh
 
 A named signature and a TYPE-token signature are compatible when their requirements match. Formal input names do not affect this; type order, input count and result R are checked. Nullary calls, procedures, Structure results and callable results retain their requirements through storage, return and adapter construction.
 
-The same observable behavior applies across interpreter→interpreter, interpreter→native, native→interpreter and native→native calls. Captured states stay independent where the operation requires it. Arity is finite, but the adapter does not restrict it to a predefined set of variants. A wrong arity is rejected before the target runs. A returned result keeps its valid lifetime after the factory finishes.
+The same observable behavior applies across native → native, interpreter → native and interpreter → interpreter calls. Captured states stay independent where the operation requires it. Arity is finite, but the adapter does not restrict it to a predefined set of variants. A wrong arity is rejected before the target runs. A returned result keeps its valid lifetime after the factory finishes.
 
 Method composition preserves these properties:
 
@@ -2709,7 +2709,7 @@ Each stage preserves its declared result type. Complete signatures, structural m
 Prepared-value stage behavior can be compared with a manually written chain. Flat argument expressions may execute at different moments from nested source calls, so their effects follow the ordinary flat-call order. Deferred defaults stay deferred under the adapter rules.
 
 <a id="uncurry-observations"></a>
-`uncurry` additionally preserves exact callable or modeled Structure intermediates, value-dependent next stages, arbitrary finite N, every failure position, and the final callable as data. Its factory does not run stage counters. A stage surviving wrapper construction must have a valid lifetime; native/interpreted transitions and later graph edits use ordinary entry validity.
+`uncurry` additionally preserves exact callable or modeled Structure intermediates, value-dependent next stages, arbitrary finite N, every failure position, and the final callable as data. Its factory does not run stage counters. A stage surviving wrapper construction must have a valid lifetime; calls from the interpreter into native code and later graph edits use ordinary entry validity.
 
 <a id="adapter-architecture"></a>
 #### 15.2.4. Generated callables use the ordinary runtime
@@ -2851,7 +2851,7 @@ An executing Message has FIFO mail and at most one active turn. A turn consumes 
 
 A turn runs on one OS thread; it may move to another thread between turns. An L3 Thread may have a dedicated thread or receive turns from its parent or platform. In either case, its turns do not overlap.
 
-Native or interpreted execution is selected for each call. A suitable native implementation is used when available; otherwise the interpreter executes the graph body. Interpreted L2 receives the same checks as L3. The call runs once: failure does not cause a retry through the other path.
+Native or interpreted execution is selected for each Thread at `endturn`, not for each call. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter. Interpreted L2 receives the same checks as L3. The call runs once in the mode of its Thread; there is no other path to retry.
 
 Application data, management, scheduling and service state are changed sequentially by their owner, on its **execution lane**. External senders use admitted mail and control operations; they do not write the owner's application memory or add themselves to its ready list. A protocol for an individual control cell permits only the actions it defines, not arbitrary access to foreign memory.
 
@@ -3015,7 +3015,7 @@ In DATA, `timeout: ms: time :int 500` gives the path `timeout\ms\time`. In CODE 
 
 `post`, `send`, and `receive` share one inbox and one publication/ownership mechanism. Direct receive supports address filtering, obtaining all available mail, and its `0` end marker. Manual and protocol processing cannot consume one letter independently twice. Receiving a letter as data does not execute its contents.
 
-The recipient executes the incoming call; the sender executes answer calls and outcome handlers, each in its own serial turns. A no-argument handler is triggered by its exchange event. OS-thread selection and native or interpreted execution preserve these rules.
+The recipient executes the incoming call; the sender executes answer calls and outcome handlers, each in its own serial turns. A no-argument handler is triggered by its exchange event. OS-thread selection and the mode of the Thread, chosen at `endturn`, preserve these rules.
 
 <a id="thread-message-observations"></a>
 #### 15.11.4. Reading common exchange scenarios
@@ -3160,7 +3160,7 @@ interpreter:
 end: interpreter
 ```
 
-The target is a particular Thread or continuation. `debug` and `next` are operation values. A step reaches a supported observation point, not necessarily the next text line. Native calls may be indivisible; debugging neither clears native nor silently changes the execution path. Other Threads are not automatically paused. Longer scenarios can be ordinary LMX programs using this operation.
+The target is a particular Thread or continuation. `debug` and `next` are operation values. A step reaches a supported observation point, not necessarily the next text line. Native calls may be indivisible; debugging neither clears native nor silently changes the mode of a Thread. Other Threads are not automatically paused. Longer scenarios can be ordinary LMX programs using this operation.
 
 <a id="edit-api-step-result"></a>
 The result is an ordinary Structure containing the actual target, outcome, available position/continuation, produced value or diagnostic where present, and requested graph observation. Absence is not replaced by zero. It uses the same `toLmx`, not a second debugger-state language. A step, turn, and Thread have different completion boundaries.
@@ -3344,7 +3344,7 @@ L3 retains structural calls, graph editing, arrays, pointers, tables, messages, 
 
 A `c.*` call crosses an adapter boundary. Checking the LMX side of that call does not instrument or sandbox the C function's body, its allocator, or its memory operations. A level is also not a statement of computational purity or user authority: those have their own contracts.
 
-The interpreter executes the constructed LMX graph, not source text or L1. Each call uses a suitable registered native implementation when one is available and otherwise uses the interpreter. The choice belongs to the individual call; it is not a permanent interpreted/native mode of an entire Thread. A known native call can become a direct C call. A body consisting only of field fillings need not have a separate machine implementation when the common semantics can be preserved without one.
+The interpreter executes the constructed LMX graph, not source text or L1. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter. The choice belongs to the whole Thread and is made at `endturn`. A known native call can become a direct C call. A body consisting only of field fillings need not have a separate machine implementation when the common semantics can be preserved without one.
 
 #### 16.1.1. L2 values and C expressions
 
@@ -3363,7 +3363,7 @@ The binary contains methods, including R0 and the interpreter's implementation, 
 
 Compilation of a selected Structure uses the common body and frame mechanism; no name or special function declaration is required for it. Native entry addresses and generated C function signatures are determined by actual calls, not the entire model of possible inputs. Different admissible argument sets may therefore have different native signatures. A known call invokes its C function directly; a dynamic call selects a suitable existing variant.
 
-`sys.native(@C)` receives a reference to the named Structure C and obtains its descriptor from the Structure-address-to-native-descriptor table without executing C. A write or call entry does not clear native entries or track them automatically. Explicit compilation updates them; endturn alone does not compile. A runtime call without a suitable native entry follows the existing admissible execution path, without hidden compilation. Each variant retains the actual target's DATA and binding-place modes.
+`sys.native(@C)` receives a reference to the named Structure C and obtains its descriptor from the Structure-address-to-native-descriptor table without executing C. A write or call entry does not clear native entries or track them automatically. Explicit compilation updates them; endturn alone does not compile. In an interpreted Thread a call whose target has no native entry is interpreted. Nothing is compiled implicitly. Each variant retains the actual target's DATA and binding-place modes.
 
 A low-level **L1 Thread** provides an execution context whose conversion table for `satisfies` is selected at creation. The table belongs to the actor and is inherited by child actors under the [common rule](#conversion-context). It is not a process-wide type registry.
 
@@ -3730,13 +3730,13 @@ Positional actuals and explicit outer names map to receiving places by the commo
 <a id="binding-executors"></a>
 #### 17.3.12. Preserving places across native and interpreted calls
 
-All four call combinations—native to native, native to interpreted, interpreted to native, and interpreted to interpreted—preserve the same logical type, owner, initialization state, and write target.
+The call combinations native to native, interpreted to native and interpreted to interpreted preserve the same logical type, owner, initialization state, and write target.
 
 At any depth, declared inputs and locals belong to their call. A lexically bound free name accesses the outer owner’s actual place directly, without a temporary copy or write-back.
 
-The mapping of argument names to positions preserves evaluation order. Changing execution modes does not change the caller’s context, the selected places or the meaning of `x`, `x := value` and `@x`.
+The mapping of argument names to positions preserves evaluation order. Choosing the mode at `endturn` does not change the caller’s context, the selected places or the meaning of `x`, `x := value` and `@x`.
 
-Types and access restrictions belong to the selected places and elements. Changing execution modes does not extend their lifetimes. A suspended producer retains its bindings; a later caller of `next` does not replace them.
+Types and access restrictions belong to the selected places and elements. Choosing the mode at `endturn` does not extend their lifetimes. A suspended producer retains its bindings; a later caller of `next` does not replace them.
 
 <a id="system-receivers"></a>
 ### 17.4. Inspecting and preparing a graph
@@ -3788,7 +3788,7 @@ A runtime backend such as SLJIT follows the corresponding contract—graph prepa
 
 A native descriptor is an ordinary Structure describing machine variants/signatures, module and entry references, and any generated L1/C paths. An arena service table maps Structure addresses to those descriptors. `sys.native(@S)` reads that mapping without executing S. The table is LMX data; the compiler does not add a native field to the compiled Structure's parent/length/storage header.
 
-A dynamic call uses a suitable registered variant or the interpreter. A known direct C call is part of its compiled caller. Recompiling only the callee does not rewrite that older caller; explicitly compile a common unit containing the needed callers and targets. Existing machine activations, including their cleanups, finish before their code is released.
+A dynamic call in a native Thread uses a registered variant of its target. In an interpreted Thread the interpreter executes the body or calls that variant. A known direct C call is part of its compiled caller. Recompiling only the callee does not rewrite that older caller; explicitly compile a common unit containing the needed callers and targets. Existing machine activations, including their cleanups, finish before their code is released.
 
 <a id="direct-access-cache"></a>
 <a id="flush-receiver-contract"></a>

@@ -33,3 +33,23 @@ FlatCalls:
         go:
             x := 5
             return: w\read()
+    ---
+    K:
+        a :int 4
+    ---
+    reader:
+        return: int
+        go:
+            return: K\a + 1
+    ---
+    badwrite:
+        return: int
+        go:
+            K\a := 5
+            return: 0
+    ---
+    badaddress:
+        return: int
+        go:
+            p :@int @(K\a)
+            return: 0

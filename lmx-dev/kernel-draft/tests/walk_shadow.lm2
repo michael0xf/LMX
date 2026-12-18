@@ -306,10 +306,55 @@ WalkShadow:
                         return: outcome
                 at := at + 1U
             return: 0
+        # the DATA of a group for the flat route (design 13.12): the cells of the group that are no method, printed as the source has them in a line D|module|group|text, the breaks of the text written ~; the unit that the
+        # driver writes names them in front of the methods of the group (a group inside the group is a method here: it is told by its own D line where it is visited)
+        data:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            count :size_t 0U
+            at :size_t 0U
+            while: at < length(holder)
+                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
+                    count := count + 1U
+                at := at + 1U
+            if: count = 0U
+                return: 0
+            temp :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: temp = 0
+                return: 1
+            held :@@ (cast: (@@) temp\storage)
+            at := 0U
+            count := 0U
+            while: at < length(holder)
+                if: WalkShadow\state_slot_to_int\declared(state slots + at) != 0
+                    held[count] := slots[at]
+                    count := count + 1U
+                at := at + 1U
+            printed :@KernelLmx Printer\arena_structure\text(arena temp)
+            if: printed = 0
+                return: 1
+            characters :@char (cast: (@char) printed\storage)
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            LowerOut\text_word_to_int\add(line "D|")
+            LowerOut\text_word_to_int\add(line key\bytes)
+            at := 0U
+            while: at < length(printed)
+                if: characters[at] = '\n'
+                    LowerOut\text_char_to_int\put(line '~')
+                else:
+                    LowerOut\text_char_to_int\put(line characters[at])
+                at := at + 1U
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            return: 0
         # the Structures of a group that are no block that declares are its methods: each one is the CODE of a method, whose lists are visited with the key of the group and its own name
         methods:
             arena :@KernelArena state\arena
             slots :@@ (cast: (@@) holder\storage)
+            if: state\flat != 0
+                WalkShadow\state_holder_key_to_int\data(state holder key)
             at :size_t 0U
             while: at < length(holder)
                 name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
@@ -354,6 +399,16 @@ WalkShadow:
         return: int
         # whether the Frame at slot is a group that holds a group: it is no sign, no door, no word of a statement and no block that declares, and one of its cells is a method; the old Lowerer keys the
         # methods of a group nested in a group by the name of the inner group
+        # whether the cell at slot is DATA of its group for the flat unit: a cell that is no comment, no blank and no method (a Frame that is no sign, no TYPE of the system and no modifier is a method or a group)
+        declared:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\comment || field = Printer\field\skip
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\frame && name != 0 && WalkShadow\state_name_to_int\declares(state name) = 0
+                return: 0
+            return: 1
         nested:
             arena :@KernelArena state\arena
             if: Printer\arena_place\field(arena slot) != Printer\field\frame

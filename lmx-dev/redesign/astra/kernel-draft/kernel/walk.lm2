@@ -2401,8 +2401,13 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text "\\parent") != 0
                     return: 2
                 return: 0
-            if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                return: 2
+            # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine)
+            if: Walk\lmx_text_to_int\among(name "sys.alignof") != 0
+                if: LowerOut\text_word_to_int\add(text "sys\\alignof(") != 0
+                    return: 2
+            else:
+                if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
             at :size_t 0U
             while: at < length(holder)
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
@@ -2462,7 +2467,7 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
-                if: Walk\lmx_text_to_int\among(name "cast sizeof length parent") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                if: Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                     return: plain()
                 state\wanted := name
                 if: state\flat != 0

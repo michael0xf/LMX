@@ -221,6 +221,8 @@ WalkShadow:
                         state\method := code
                         state\group := holder
                         outcome :int WalkShadow\state_list_key_to_int\visit(state code made\bytes 0U)
+                        if: outcome = 0
+                            outcome := WalkShadow\state_slot_key_to_int\block(state slots + at made\bytes)
                         LowerOut\text_to_int\release(made)
                         if: outcome != 0
                             return: outcome
@@ -460,5 +462,41 @@ WalkShadow:
                 LowerOut\text_to_int\release(rowline)
                 state\rows\used := 0U
                 state\rows\bytes[0] := 0
+            return: 0
+        # the block of a method as the walk writes its statements (slice 2): `M|module|group|method|<the line of its name and its lines, each line break written as ~>`, or, where a form waits,
+        # `X|module|group|method|<the form>`, so that the old trace `M` and this one are matched by the key; 0, or 1 where memory is short. `slot` is the cell of the method in its group, `key` the key
+        block:
+            arena :@KernelArena state\arena
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            LowerOut\text_lmx_to_int\add(made Names\arena_slot\lookup(arena slot))
+            LowerOut\text_word_to_int\add(made ":\n")
+            state\form := 0
+            state\top := 0U
+            outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U made)
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            if: outcome = 0
+                LowerOut\text_word_to_int\add(line "M|")
+                LowerOut\text_word_to_int\add(line key)
+                k :size_t 0U
+                while: k < made\used
+                    if: made\bytes[k] = '\n'
+                        LowerOut\text_char_to_int\put(line '~')
+                    else:
+                        LowerOut\text_char_to_int\put(line made\bytes[k])
+                    k := k + 1U
+            else:
+                if: outcome = 2
+                    return: 1
+                LowerOut\text_word_to_int\add(line "X|")
+                LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_word_to_int\add(line state\form)
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            LowerOut\text_to_int\release(made)
             return: 0
 end: WalkShadow

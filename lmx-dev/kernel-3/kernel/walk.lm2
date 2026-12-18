@@ -977,10 +977,14 @@ Walk:
             if: state\rows != 0
                 standing :int 4
                 if: state\place != 1
+                    # a modifier (`const: text :@char`) holds declarations of the Structure it stands in: the Structure is where the name stands
+                    owner :@KernelLmx state\first_owner
+                    while: owner != 0 && owner != state\group && owner\parent != 0 && Binding\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0
+                        owner := owner\parent
                     standing := 2
-                    if: state\first_owner != 0 && state\first_owner = state\group
+                    if: owner != 0 && owner = state\group
                         standing := 1
-                    if: state\first_owner != 0 && state\first_owner\parent = 0
+                    if: owner != 0 && owner\parent = 0
                         standing := 3
                 LowerOut\text_lmx_to_int\add(state\rows name)
                 LowerOut\text_word_to_int\add(state\rows "|1|")

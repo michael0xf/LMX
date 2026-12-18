@@ -4,8 +4,8 @@
 
 Два документа расходятся.
 
-- [CORE §8 #one-pass-reader](../../../docs/spec/CORE.md#one-pass-reader) отдаёт группировку читателю: бинарный знак «descends the right side of the open expression while the operation there has a lower priority … and wraps what it reached as its left operand».
-- [Семантика](../../../html/LMX_semantics.en.md), строки 56–58: парсер читает имена, числа, знаки и группы и «does not evaluate expressions»; границы операндов и порядок операций определяет общий группировщик, операции ядра знает построитель. Слова автора от 17 декабря: «постритель чистого графа с разборщиком выражений а потом только транслятор».
+- [CORE §8 #one-pass-reader](../../docs/spec/CORE.md#one-pass-reader) отдаёт группировку читателю: бинарный знак «descends the right side of the open expression while the operation there has a lower priority … and wraps what it reached as its left operand».
+- [Семантика](../../html/LMX_semantics.en.md), строки 56–58: парсер читает имена, числа, знаки и группы и «does not evaluate expressions»; границы операндов и порядок операций определяет общий группировщик, операции ядра знает построитель. Слова автора от 17 декабря: «постритель чистого графа с разборщиком выражений а потом только транслятор».
 
 Наименьший пример — `a + b * c`. Кто создаёт Structure `+` с операндом `*`: парсер, пока читает, или построитель графа по тому, что прочитал парсер?
 
@@ -13,4 +13,4 @@
 
 ## Ответ
 
-Закрыт 18 декабря 2026 года: парсер строит свой граф — материал, чистый граф и группировку выражений делает построитель ([слова автора](../../2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)). CORE §8 исправлен.
+Закрыт 18 декабря 2026 года: парсер строит свой граф — материал, чистый граф и группировку выражений делает построитель ([слова автора](../2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)). CORE §8 исправлен.

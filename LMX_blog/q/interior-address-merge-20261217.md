@@ -37,6 +37,6 @@
 
 Закрыт документами 18 декабря 2026 года (фразы нашёл `fable_pc`, Opus их открыл).
 
-- Вопрос 1 — перенести, вариант 1. «Parent links and internal references use that same map» и «It does not retain the original mutable Model» ([слияние](../../../html/LMX_semantics.en.md#merge-graph-copy)). Адрес копии — хранилище скопированного массива плюс то же смещение; ядро уже делает так на одном из двух путей (`graph_transfer.lm2`, строка 207), второй путь исправляется. Тест `ownership` верен.
+- Вопрос 1 — перенести, вариант 1. «Parent links and internal references use that same map» и «It does not retain the original mutable Model» ([слияние](../../html/LMX_semantics.en.md#merge-graph-copy)). Адрес копии — хранилище скопированного массива плюс то же смещение; ядро уже делает так на одном из двух путей (`graph_transfer.lm2`, строка 207), второй путь исправляется. Тест `ownership` верен.
 - Вопрос 2 — это глубокая копия по контракту слияния; в заголовке функции это надо написать. Функция языка `copy` остаётся копией адресов слотов.
 - Заодно `memory`, случай 16: после отката имя, интернированное после отметки, освобождается, новая запись получает новый адрес; «Identical spellings use one shared string with a stable address» связывает живые строки. Проверка: после отката два интернирования дают один указатель с нужными байтами.

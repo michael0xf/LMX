@@ -244,9 +244,9 @@ parent:
 parent(description) \ storage
 ```
 
-## 9. `ownership`: waits for the author
+## 9. `ownership`: answered by the documents on 18 December (carry the address); the fix is Haiku's
 
-Question 1 (the author's question file, `LMX_blog/q/current/interior-address-merge-20261217.md`): "Что делает слияние с адресом внутри хранилища массива" — the pointer leads to an element of an array's storage (`ownership.lm2`, lines 312–314). The options: move it, keep the original address, or refuse. Question 2: "Какой контракт у функции `copy` в ядре" — is `GraphTransfer\source_destination_graph_eternal_roots\copy` a merge or a copy. The file's last line: "Ответ на вопрос 1 (перенос, сохранение исходного адреса или отказ) и на вопрос 2 (слияние или копирование и как назвать функцию)."
+Question 1 (the author's question file, `LMX_blog/q/interior-address-merge-20261217.md`): "Что делает слияние с адресом внутри хранилища массива" — the pointer leads to an element of an array's storage (`ownership.lm2`, lines 312–314). The options: move it, keep the original address, or refuse. Question 2: "Какой контракт у функции `copy` в ядре" — is `GraphTransfer\source_destination_graph_eternal_roots\copy` a merge or a copy. The file's last line: "Ответ на вопрос 1 (перенос, сохранение исходного адреса или отказ) и на вопрос 2 (слияние или копирование и как назвать функцию)."
 
 Reading (`RULES-3-5-CHAIN.md`, item 1): "the combined check gave 106 on base; the split of e8cf8cd20 names the first condition, copied = 0, as 1301 at tests/ownership.lm2:329." And: "GraphTransfer\source_destination_graph_eternal_roots\copy (graph_transfer.lm2:424-448) returns 0 when GraphTransfer\env\pointers is nonzero (lines 442-443)." The `README.md` of `LMX_blog/q/current` lists only this question as open for merge.
 

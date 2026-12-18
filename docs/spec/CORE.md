@@ -808,10 +808,11 @@ repeated where one pass suffices, and that walk is found and removed
 **Elementary structures, a one-pass parser and the graph builder.** Data in memory are elementary Structures
 (`parent`, `length`, `storage`) and `{type value}` records. The parser is one pass with visibility back (the
 elements already read) and up (the stack of open lists). It reads names, numbers, signs and groups and builds its
-own LMX graph, which is only material for the builder; it may use any temporary tables of its own, and it does no
-work of the builder or the translator. Its names are data of that graph, not rows of address-to-name: their values
-have no address yet. The graph builder makes the clean graph from that material, and the address-to-name rows arise
-when its records receive their addresses. The builder groups the expressions: a value fills the empty operand of the
+own LMX graph, which is material for the clean graph; it may use any temporary tables of its own and may build as
+much of the graph in the same pass as it manages. Many parsers may run at once, each on its own memory. So a parser
+never writes what has another owner: neither the one address-to-name table nor another Thread's arena. Its names are
+data of its own graph, not rows of address-to-name: their values have no address yet, and the rows arise when the
+records of the clean graph receive their addresses. Expressions are grouped in one pass: a value fills the empty operand of the
 last operation or is appended; a prefix sign appends an operation with an empty operand; a postfix sign wraps the
 last operand in place; a binary sign descends the right side of the open expression while the operation there has a
 lower priority (also an equal one for a right-associative sign) and wraps what it reached as its left operand; a

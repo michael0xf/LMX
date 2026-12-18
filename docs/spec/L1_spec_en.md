@@ -280,7 +280,7 @@ initializer merely by reading its record.
 In the [control example](LMX_semantics.en.md#inline-declaration-control), the new local `missing` has no actual, initializer, or available lexical/contextual source. `seen :int missing` rejects the distinct `uninit:int` type; initializer 9 permits consumption while outer x stays 5. This is a negative control for absent sources. An empty source-graph record does not itself cancel binding to an initialized active lexical DATA place; the [frame-value example](examples/dynamic_binding/008_frame_value_binding.lm3) provides the positive omitted-actual control.
 
 <a id="binding-executors"></a>
-### Native code, the walker and the bridge
+### Native code, the interpreter and the bridge
 
 Lowering preserves the type `T`, owner and address of each logical place. For an owned input the value from another frame can travel as an ordinary argument. For a lexically bound free name `@x` gives the actual outer place’s address. An admitted write is immediately visible. Copying to a temporary and writing back later would violate this requirement.
 
@@ -299,8 +299,7 @@ and there is no static transitive closure of requirements.
 
 Load-dirty, flush, publication of local frames and copy-back on exits are not brought back. A read through an
 alias is not turned into a snapshot without proof that the observable behaviour under nested calls is kept.
-Explicit compilation, the existing native/walker choice and the endturn boundary are kept; the absence of a suitable
-native entry does not start hidden compilation; there are no permanent caches of all environments and no automatic
+Explicit compilation, the choice of a Thread's mode at `endturn` and the endturn boundary are kept; the absence of a native entry does not start hidden compilation; there are no permanent caches of all environments and no automatic
 graph invalidation. `restrict` is not applied merely because a pointer is passed hidden or because of contextual binding: such a C contract needs
 a separate proof that no forbidden overlaps exist.
 

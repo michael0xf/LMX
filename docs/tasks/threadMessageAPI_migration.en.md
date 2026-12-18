@@ -35,4 +35,4 @@ Preserve FIFO, mailbox synchronization, arena ownership, publication, `endturn`,
 
 ## 7. Migration and evidence
 
-First inventory the live send/receive bodies and tests; then move only genuinely common mechanics below the interfaces and connect `post`. Run old explicit-send/receive regressions and [T01–T26](threadMessageAPI.en.md), including local/transported equivalence, fan-out, out-of-order replies, timeout, delivery, no-result, native and interpreted Thread modes. Report exact commands and results, extracted common operations, and removed duplicates. An adapter that loses old behavior is not a migration.
+First inventory the live send/receive bodies and tests; then move only genuinely common mechanics below the interfaces and connect `post`. Run old explicit-send/receive regressions and [T01–T26](threadMessageAPI.en.md), including local/transported equivalence, fan-out, out-of-order replies, timeout, delivery, no-result, native and interpreted execution, and supported Thread modes. Report exact commands and results, extracted common operations, and removed duplicates. An adapter that loses old behavior is not a migration.

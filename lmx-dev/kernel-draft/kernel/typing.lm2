@@ -204,7 +204,7 @@ Typing:
             if: row\class = Binding\classes\valued && row\coded != 0
                 return: 0U
             if: row\class = Binding\classes\plain
-                if: RecordWords\RecordWord\code(arena head) = RecordWords\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\type_word
+                if: RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\type_word
                     return: 0U
             return: none
     ---
@@ -315,11 +315,11 @@ Typing:
             if: Binding\walk_name_to_int\evaluated(binding head) != 0 || Binding\walk_slot_to_int\query(binding made\slot) != 0
                 return: Typing\walk_number_closed_to_int\framed(walk number)
             # type(x) is the lmx value in the type word of x (semantics 1091): a value of the lmx TYPE
-            if: RecordWords\RecordWord\code(arena head) = RecordWords\type_word
+            if: RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\type_word
                 made\sort := Expression\sorts\value
                 made\type := Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            if: RecordWords\RecordWord\code(arena head) = RecordWords\length_word
+            if: RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\length_word
                 made\sort := Expression\sorts\value
                 made\type := Types\arena_to_ref_lmx\size(arena)
                 return: 0
@@ -879,7 +879,7 @@ Typing:
                                     node := walk\nodes[node - 1U]\right
                                 actual :@ExpressionNode (walk\nodes + (node - 1U))
                                 # a named automatic TYPE by type(x) takes the TYPE of its argument x (semantics 1091)
-                                if: RecordWords\RecordWord\code(arena Names\arena_slot\lookup(arena actual\slot)) = RecordWords\type_word
+                                if: RecordWords\RecordWord\code(arena Names\arena_slot\lookup(arena actual\slot)) = RecordWords\RecordCode\type_word
                                     taken :size_t Expression\walk_number_index_to_size_t\child(walk node 0U)
                                     if: taken != 0U
                                         actual := walk\nodes + (taken - 1U)

@@ -5,10 +5,13 @@
 # RecordWords\spellings, and the expression walk, the typing and the lowerer ask RecordWords\RecordWord\code for the code of a word.
 RecordWords:
     import: @layout
-    absent :int 0
-    parent_word :int 1
-    length_word :int 2
-    type_word :int 3
+    # the four codes are places of literal values only, so a path to one is replaced by the literal (the group of constants); they stand in a group of their own, as the other constants of the kernel do
+    RecordCode:
+        absent :int 0
+        parent_word :int 1
+        length_word :int 2
+        type_word :int 3
+    ---
     spellings :@char "parent length type"
     RecordWord:
         arena :@KernelArena

@@ -10,13 +10,13 @@ import re
 PACKAGE = Path(__file__).resolve().parents[1]
 SPEC = PACKAGE.parents[1]
 TARGET = PACKAGE / 'tests/uploaded_spec_acceptance.json'
-COUNTS = {'types':58, 'sequences':82, 'patterns':41}
+COUNTS = {'types':61, 'sequences':82, 'patterns':41}
 MODES = ('interpreter_interpreter', 'interpreter_native',
          'native_native')
 
 
 def main():
-    old = json.loads(TARGET.read_text())
+    old = json.loads(TARGET.read_text(encoding='utf-8'))
     current = (SPEC/'CORE_SEQUENCES_REGEX.en.md').read_text()
     output = {'scope': 'Permanent normative acceptance inventory linked to current integrated chapters; no execution',
               'runtime_executed': False, 'specifications': {}}
@@ -35,7 +35,7 @@ def main():
             if set(case['modes']) != set(MODES):
                 raise ValueError((name, case['id'], 'missing runtime mode'))
         output['specifications'][name] = {'source':'../../../CORE_SEQUENCES_REGEX.en.md#'+name, 'cases': cases}
-    TARGET.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    TARGET.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({name: len(x['cases']) for name, x in output['specifications'].items()}))
 
 

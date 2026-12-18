@@ -107,7 +107,8 @@ Walk:
                         ended := 1
                     # the groups that hold the group are outer levels, each shadowed by the one inside it, up to the module, the Structure at the top of its file; the root that holds all the files is no level
                     # of a name: «When building a namespace, `import` supplies root constant declarations from its selected sources» (semantics, namespace), «Import exposes eligible root constant declarations by
-                    # reference» (L2 spec, import), «Import selects eligible root constant declarations, preserving original identities and parents» (CORE 0.5), so the declarations of the root of
+                    # reference» (L2 spec, import), «When executed, `import` reads one or more explicit sources and exposes their root constant declarations» (html LMX_semantics, import), «Import selects eligible root
+                    # constant declarations, preserving original identities and parents» (CORE 0.5), so the declarations of the root of
                     # another source come to a module only through its `import` or `include`, and the climb of a name does not read the cells of the root (it found nothing there in 300 200 searches of the
                     # whole tree, and it was 87 per cent of the cells read)
                     outer :@KernelLmx 0
@@ -1881,6 +1882,8 @@ Walk:
             arena :@KernelArena state\arena
             state\stepped := 0
             state\steptype := 0
+            state\path_cell := 0
+            state\path_owner := 0
             name :@KernelLmx Names\arena_slot\lookup(arena step)
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path_noname")
@@ -1903,6 +1906,8 @@ Walk:
                             if: state\hits = 1 && state\unknown = 0 && state\first != 0
                                 state\pathtype := state\first
                                 state\steptype := state\first
+                                state\path_cell := state\first_cell
+                                state\path_owner := state\first_owner
                                 state\container := 0
                                 Walk\state_name_place_to_int\row(state name 5)
                                 return: 0
@@ -2308,10 +2313,33 @@ Walk:
                 return: prefix()
             return: suffix()
         # a path `a\b\c`: its first operand, in brackets where it binds less than a path does, then each step as a backslash and its name
+        # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
+        # `const` modifier» (semantics, native L2) and «an operation of finished records and a built-in sign becomes its value when it closes» (CORE 8); the constants are the records of a group that holds
+        # places of literal values only (the rule of the old Lowerer, P5 section 6). 0 where the path names none (the TYPE walk of the path says so: its last step is no such declaration), 1 where its literal
+        # is written, 2 where memory is short
+        constant:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            first :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+            if: first != 0 && Builder\word\ats(first) != 0U
+                return: 0
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            if: cell = 0
+                return: 0
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            state\top := state\top - 1U
+            if: outcome != 0 || state\path_cell = 0 || Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+                return: 0
+            if: Lower\arena_slot_to_int\value_text(arena state\path_cell text) != 0
+                return: 2
+            return: 1
         path:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             operands :@@ (cast: (@@) holder\storage)
+            folded :int constant()
+            if: folded != 0
+                return: (cast: (int) (folded = 2))
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2

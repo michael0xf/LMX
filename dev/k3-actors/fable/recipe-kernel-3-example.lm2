@@ -1,0 +1,18 @@
+# The recipe of the first build (an example for BUILD-TOOL-20261218.md; no tool reads it yet).
+# components: the folders of src/kernel/ in the order of CORE 0.4; each names its products.
+# checks: the executed checks of the build; the list of the first closure is empty.
+recipe:
+    components:
+        arena: "arena.c"
+        types: "types.c"
+        records: "records.c"
+        names: "names.c"
+        parser: "parser.c"
+        graph: "graph.c"
+        expression: "expression.c"
+        binding: "binding.c"
+        translator: "translator.c"
+        l1: "l1.c"
+        cdoor: "cdoor.c"
+        thread: "thread.c"
+    checks:

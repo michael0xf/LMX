@@ -114,6 +114,8 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
+                if: Platform\name\environment("LMX_WALK_PREFILTER") != 0
+                    state\prefilter := 1
                 flowing :@char Platform\name\environment("LMX_WALK_FLOW")
                 if: flowing != 0
                     state\flow := (cast: (int) (flowing[0] = '1'))
@@ -165,6 +167,7 @@ WalkShadow:
                     finds_before :size_t state\finds
                     scanned_before :size_t state\scanned_cells
                     level_before :size_t state\level_cells
+                    member_before :size_t state\member_cells
                     outcome :int WalkShadow\state_holder_key_to_int\groups(state (cast: (@KernelLmx) (slots + at)@) made)
                     # the measure of the module (a line S: its name, the ticks of the clock it took, the searches of names it made and the cells they read): where the time of the walk goes
                     timing :@LowerText LowerOut\to_ref_text\new()
@@ -179,6 +182,8 @@ WalkShadow:
                         LowerOut\text_number_to_int\write(timing state\scanned_cells - scanned_before)
                         LowerOut\text_char_to_int\put(timing '|')
                         LowerOut\text_number_to_int\write(timing state\level_cells - level_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\member_cells - member_before)
                         Platform\text\line(timing\bytes)
                         LowerOut\text_to_int\release(timing)
                     LowerOut\text_to_int\release(made)

@@ -974,6 +974,8 @@ layout:
         named :int
         # the measure of the walk (a count of the searches of names, of the cells they read in the lists of the CODE and the DATA, of the cells the level search of a Structure reads): printed by the shadow per module
         finds :size_t, scanned_cells :size_t, level_cells :size_t
+        # the cells of the bodies of the Frames that a scan of a group read to count the names of a block that declares, and whether the scan leaves a Frame whose head is no TYPE of the system before it reads its body (an experiment, LMX_WALK_PREFILTER)
+        member_cells :size_t, prefilter :int
         # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
         structures :int
         # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)

@@ -1,13 +1,22 @@
 """The native syntax check of lmx-dev/ and src/ by the kernel-3 parser.
 
 check:syntax for an .lm2 file under lmx-dev/ or src/ is answered by SyntaxCheck\\run (lmx-dev/kernel-3/tests/syntax_check.lm2),
-built as a native program. It parses the file with the kernel's own parser and prints a refusal as `line:column: message`
-(exit 2); it exits 0 when the file is accepted and 1 when it cannot be checked.
+a native program built on WSL by the pinned TinyCC 0.9.27 with the flags of the kernel natives (REPORT-T-20261211, lines 64-74;
+AGENT_RULES, #tinycc-only). The binary sits at a fixed path in the VM. The check runs it through
+`wsl.exe -d Ubuntu -- env LMX_SYNTAX_FILE=/dev/stdin <binary>` with the text of the file on stdin: the program reads that stream,
+parses the file with the kernel's parser alone, and prints a refusal as `line:column: message` (exit 2). It exits 0 when the file
+is accepted and 1 when it cannot be checked.
 
-The binary is trusted only while its pin matches. The pin (build/lmx_dev/syntax_check_kernel3.pin.json) fingerprints the
-translation closure of the entry (the files the bootstrap read for it, as its closure manifest lists them) and the translator.
-A changed or missing file gives the state "stale" or "missing": the answer says so, and the Python bootstrap answers as before,
-labelled with that state. Running the binary takes no machine lock; the rebuild does, because it translates and compiles.
+The route is trusted only while its pin matches. The pin (build/lmx_dev/syntax_check_kernel3.pin.json) records the SHA-256 of the
+binary, of the compiler and of libatomic, the source commit, and the fingerprint of the translation closure and the translator.
+When the pin is missing or does not match, check:syntax answers "native route unavailable" with the state. No other route answers
+in its place.
+
+The build has three phases. The second runs on WSL and is started by the coordinator; this code never starts it:
+  1. python -m tools.lmx_dev rebuild-syntax          translate the entry and write the request (takes the machine lock)
+  2. wsl.exe -d Ubuntu -- sh <repo>/tools/lmx_dev/syntax_build_wsl.sh <request directory, as /mnt/c/...>
+                                                      compile with the pinned tcc, write result.txt
+  3. python -m tools.lmx_dev rebuild-syntax --finish  check the result against the request, write the pin
 """
 
 from __future__ import annotations
@@ -18,19 +27,38 @@ import os
 import re
 import subprocess
 import time
+import uuid
 from pathlib import Path
 from threading import Event
 
 ENTRY = "lmx-dev/kernel-3/tests/syntax_check.lm2"
 ENTRY_NAME = "SyntaxCheck\\run"
 PRODUCER = "kernel-3 parser (native)"
-FALLBACK_PRODUCER = "Python bootstrap syntax"
+NATIVE_UNAVAILABLE = "native route unavailable"
 BUILD_DIR = "build/lmx_dev"
-EXE = "syntax_check_kernel3.exe"
+REQUEST_DIR = "syntax-build"
 PIN = "syntax_check_kernel3.pin.json"
+PIN_FORMAT = "lmx-syntax-pin-2"
+WSL_BUILD_SCRIPT = "tools/lmx_dev/syntax_build_wsl.sh"
 ROUTE_PREFIXES = ("lmx-dev/", "src/")
-DEFAULT_CC = "C:/Qt/Tools/mingw1310_64/bin/gcc"
 DIAGNOSTIC = re.compile(r"^(\d+):(\d+): (.*)$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+# The WSL side: the pinned TinyCC 0.9.27 (Ubuntu 22.04, LP64) and the flags of the kernel natives (REPORT-T-20261211, lines 64-74).
+WSL = "wsl.exe"
+DISTRO = "Ubuntu"
+TCC = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc"
+TCC_SHA256 = "fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89"
+TCC_LIBDIR = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc"
+LIBATOMIC = "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0"
+LIBATOMIC_SHA256 = "d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
+CFLAGS = "-DLMX_USE_PTHREAD_TLS=1"
+LDFLAGS = "-pthread"
+BINARY = "/opt/apps/lmx-syntax/syntax_check_kernel3"
+STDIN_FILE = "/dev/stdin"
+
+# The binary's SHA-256 is read in the VM once per pin (one sha256sum through wsl.exe), then kept for the process.
+_VERIFIED: dict[str, bool] = {}
 
 
 def applies(file: str) -> bool:
@@ -62,31 +90,65 @@ def fingerprint(root: Path, closure: list[str], translator: str) -> str:
     return digest.hexdigest()
 
 
-def status(root: Path) -> dict:
-    """The state of the native checker: fresh (its pin matches), stale (the closure or the translator changed) or missing."""
-    exe = root / BUILD_DIR / EXE
+def wsl_path(windows: Path | str) -> str:
+    """The /mnt path of a Windows path with a drive letter (the WSL build reads the request through it)."""
+    match = re.match(r"^([A-Za-z]):[/\\](.*)$", str(windows))
+    if not match:
+        raise ValueError(f"not a Windows path with a drive letter: {windows}")
+    return f"/mnt/{match.group(1).lower()}/{match.group(2).replace(chr(92), '/')}"
+
+
+def source_commit(root: Path) -> str:
+    done = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
+    return done.stdout.strip()
+
+
+def _unavailable(state: str, reason: str) -> dict:
+    return {"state": state, "producer": NATIVE_UNAVAILABLE, "reason": reason}
+
+
+def _binary_matches(pin: dict, runner) -> bool:
+    expected = pin.get("binarySha256", "")
+    if expected not in _VERIFIED:
+        done = runner([WSL, "-d", DISTRO, "--", "sha256sum", BINARY], capture_output=True, text=True, timeout=60, check=False)
+        words = _text(done.stdout).split() if done.returncode == 0 else []
+        _VERIFIED[expected] = bool(words) and words[0] == expected
+    return _VERIFIED[expected]
+
+
+def status(root: Path, runner=subprocess.run) -> dict:
+    """The state of the native route: fresh (the pin matches the sources and the binary), stale (it does not match) or missing."""
     pin_path = root / BUILD_DIR / PIN
-    if not exe.is_file() or not pin_path.is_file():
-        return {"state": "missing", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
-                "reason": "no pinned binary: run `python -m tools.lmx_dev rebuild-syntax`"}
+    if not pin_path.is_file():
+        return _unavailable("missing", "no pin: run `python -m tools.lmx_dev rebuild-syntax`, its WSL phase, then `--finish`")
     try:
         pin = json.loads(pin_path.read_text(encoding="utf-8"))
+        if pin.get("format") != PIN_FORMAT:
+            return _unavailable("stale", "the pin is of an older format: rebuild the checker")
         current = fingerprint(root, pin["closure"], translator_hash(root))
     except (OSError, KeyError, ValueError):
-        return {"state": "stale", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
-                "reason": "the pin or a file of its closure cannot be read"}
+        return _unavailable("stale", "the pin or a file of its closure cannot be read")
     if current != pin.get("fingerprint"):
-        return {"state": "stale", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
-                "reason": "a file of the closure or the translator changed after the build"}
-    return {"state": "fresh", "producer": PRODUCER, "exe": str(exe), "builtAt": pin.get("built"),
-            "runId": pin.get("runId")}
+        return _unavailable("stale", "a file of the closure or the translator changed after the build")
+    if not _binary_matches(pin, runner):
+        return _unavailable("stale", "the binary in the VM does not have the SHA-256 of the pin")
+    return {"state": "fresh", "producer": PRODUCER, "binary": BINARY, "binarySha256": pin["binarySha256"],
+            "sourceCommit": pin.get("sourceCommit"), "builtAt": pin.get("built"), "runId": pin.get("runId")}
 
 
-def route(root: Path, operation: str, file: str | None) -> dict | None:
+def route(root: Path, operation: str, file: str | None, runner=subprocess.run) -> dict | None:
     """The native state of a check:syntax request, or None where the native route does not apply."""
     if operation != "check:syntax" or not file or not applies(file):
         return None
-    return status(root)
+    return status(root, runner)
+
+
+def unavailable(file: str, state: dict) -> dict:
+    """The answer when the native route cannot be used: labelled, and no other route answers in its place."""
+    return {"operation": "check:syntax", "file": file.replace("\\", "/"), "producer": NATIVE_UNAVAILABLE,
+            "execution": "unavailable", "syntax": None, "result": "notRun", "diagnostics": [], "exitCode": None,
+            "executesProgram": False, "reason": f"{NATIVE_UNAVAILABLE} ({state['state']}): {state['reason']}",
+            "nativeSyntax": state}
 
 
 def parse_line(line: str) -> dict:
@@ -96,8 +158,17 @@ def parse_line(line: str) -> dict:
     return {"text": line}
 
 
+def _text(value) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return value or ""
+
+
 def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: float = 300.0) -> dict:
-    """Run the pinned checker on one file. Exit 0 accepted, 2 rejected by the parser, anything else unavailable."""
+    """Run the pinned checker on one file through wsl.exe, the text on stdin. Exit 0 accepted, 2 refused by the parser;
+    any other exit, or no answer in time, is unavailable. A state that is not fresh runs nothing."""
+    if state.get("state") != "fresh":
+        return unavailable(file, state)
     result = {"operation": "check:syntax", "file": file.replace("\\", "/"), "producer": PRODUCER,
               "execution": "completed", "syntax": None, "result": "notRun", "diagnostics": [], "exitCode": None,
               "executesProgram": False}
@@ -105,57 +176,95 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
     if not source.is_file():
         result.update(execution="unavailable", reason="the file does not exist")
         return result
-    env = dict(os.environ, LMX_SYNTAX_FILE=str(source))
+    argv = [WSL, "-d", DISTRO, "--", "env", f"LMX_SYNTAX_FILE={STDIN_FILE}", BINARY]
     try:
-        done = runner([state["exe"]], env=env, capture_output=True, text=True, timeout=timeout, check=False)
+        done = runner(argv, input=source.read_bytes(), capture_output=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         result.update(execution="unavailable", reason=f"the native check ran over {timeout:.0f} s")
         return result
+    stdout, stderr = _text(done.stdout), _text(done.stderr)
     result["exitCode"] = done.returncode
     if done.returncode == 0:
         result.update(syntax="accepted", result="passed")
     elif done.returncode == 2:
         result.update(syntax="rejected", result="refused")
     else:
-        result.update(execution="unavailable", reason=(done.stdout + done.stderr).strip()[-400:] or
-                      f"exit {done.returncode}")
-    result["diagnostics"] = [parse_line(line) for line in done.stdout.splitlines() if line.strip()]
+        result.update(execution="unavailable", reason=(stdout + stderr).strip()[-400:] or f"exit {done.returncode}")
+    result["diagnostics"] = [parse_line(line) for line in stdout.splitlines() if line.strip()]
     return result
 
 
-def rebuild(runner, cc: str = DEFAULT_CC) -> dict:
-    """Translate the entry with the bootstrap (it publishes C and the closure of the entry), compile the C with the C compiler,
-    and write the pin. The machine lock is held for the whole rebuild; the check itself takes none."""
+def write_request(root: Path, c_file: Path, closure: list[str], commit: str) -> dict:
+    """Phase 1 (Windows): the translated C of the entry, the request for the WSL build, and the fields the pin will record."""
+    translator = translator_hash(root)
+    request_id = uuid.uuid4().hex
+    directory = root / BUILD_DIR / REQUEST_DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "output.c").write_bytes(c_file.read_bytes())
+    env = {"request_id": request_id, "source_commit": commit, "binary": BINARY, "out_dir": BINARY.rsplit("/", 1)[0],
+           "tcc": TCC, "tcc_sha256": TCC_SHA256, "tcc_libdir": TCC_LIBDIR, "libatomic": LIBATOMIC,
+           "libatomic_sha256": LIBATOMIC_SHA256, "cflags": CFLAGS, "ldflags": LDFLAGS}
+    (directory / "request.env").write_text("".join(f"{key}={value}\n" for key, value in env.items()),
+                                           encoding="utf-8", newline="\n")
+    record = {"requestId": request_id, "entry": ENTRY, "entryName": ENTRY_NAME, "closure": closure,
+              "translator": translator, "fingerprint": fingerprint(root, closure, translator), "sourceCommit": commit,
+              "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    (directory / "request.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return {"built": False, "phase": "request", "requestDirectory": str(directory), "requestId": request_id,
+            "wslCommand": [WSL, "-d", DISTRO, "--", "sh", wsl_path(root / WSL_BUILD_SCRIPT), wsl_path(directory)],
+            "next": "run wslCommand, then: python -m tools.lmx_dev rebuild-syntax --finish"}
+
+
+def rebuild(runner) -> dict:
+    """Phase 1: translate the entry with the bootstrap (it publishes the C and the closure of the entry) and write the request.
+    The machine lock is held for the translation; nothing is compiled on Windows."""
     from .new_sources import run as bootstrap_run, settings
     from .runner import machine_lock
 
     root = runner.root
     config = settings(runner)
     markers = [Path(p) for p in config.get("busy_markers", [])]
-    build = root / BUILD_DIR
-    build.mkdir(parents=True, exist_ok=True)
+    (root / BUILD_DIR).mkdir(parents=True, exist_ok=True)
     with machine_lock(Path(config["lock"]), markers):
         translated = bootstrap_run(runner, "check:translate", ENTRY, Event(), "", ENTRY_NAME, None, False, None, True)
         if translated.get("result") != "passed":
             raise RuntimeError(f"the translation of the entry did not pass: {translated.get('result')}")
         run_dir = Path(translated["runDirectory"])
         closure = json.loads((run_dir / "closure.json").read_text(encoding="utf-8"))
-        request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
-        mapping = request["sourceMapping"]
+        bootstrap_request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
+        mapping = bootstrap_request["sourceMapping"]
         files = sorted({mapping[item["path"]] for item in closure["sources"]})
-        exe = build / EXE
-        tmp_exe = build / (EXE + ".tmp")
-        compiled = subprocess.run([cc, "-std=c99", "-O0", "-g0", str(run_dir / "output.c"), "-o", str(tmp_exe)],
-                                  capture_output=True, text=True, timeout=900, check=False)
-        if compiled.returncode != 0:
-            raise RuntimeError("the C compiler refused the translated entry: " + compiled.stderr[-800:])
-        os.replace(tmp_exe, exe)
-        translator = translator_hash(root)
-        pin = {"format": "lmx-syntax-pin-1", "entry": ENTRY, "entryName": ENTRY_NAME, "producer": PRODUCER,
-               "exe": EXE, "compiler": cc, "runId": run_dir.name, "closure": files, "translator": translator,
-               "fingerprint": fingerprint(root, files, translator), "built": time.strftime("%Y-%m-%dT%H:%M:%S")}
-        tmp_pin = build / (PIN + ".tmp")
-        tmp_pin.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
-        os.replace(tmp_pin, build / PIN)
-    return {"built": True, "producer": PRODUCER, "exe": str(exe), "pin": str(build / PIN),
-            "closureFiles": len(files), "runId": run_dir.name}
+        return write_request(root, run_dir / "output.c", files, source_commit(root))
+
+
+def finish(root: Path) -> dict:
+    """Phase 3: write the pin from the WSL result, after checking that the result belongs to the request and that the sources
+    and the translator are still the ones the request names."""
+    directory = root / BUILD_DIR / REQUEST_DIR
+    record = json.loads((directory / "request.json").read_text(encoding="utf-8"))
+    result = {}
+    for line in (directory / "result.txt").read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        result[key] = value
+    if result.get("request_id") != record["requestId"]:
+        raise RuntimeError("the WSL result belongs to another request: rerun rebuild-syntax")
+    if result.get("compiler_sha256") != TCC_SHA256 or result.get("atomic_sha256") != LIBATOMIC_SHA256:
+        raise RuntimeError("the WSL result names a compiler or libatomic other than the pinned ones")
+    if not SHA256.match(result.get("binary_sha256", "")):
+        raise RuntimeError("the WSL result has no SHA-256 of the binary")
+    if translator_hash(root) != record["translator"]:
+        raise RuntimeError("the bootstrap translator changed after the request: rerun rebuild-syntax")
+    if fingerprint(root, record["closure"], record["translator"]) != record["fingerprint"]:
+        raise RuntimeError("a file of the closure changed after the request: rerun rebuild-syntax")
+    pin = {"format": PIN_FORMAT, "entry": ENTRY, "entryName": ENTRY_NAME, "producer": PRODUCER, "binary": BINARY,
+           "binarySha256": result["binary_sha256"], "compiler": TCC, "compilerSha256": TCC_SHA256,
+           "libatomic": LIBATOMIC, "libatomicSha256": LIBATOMIC_SHA256, "flags": {"cflags": CFLAGS, "ldflags": LDFLAGS},
+           "sourceCommit": record["sourceCommit"], "runId": record["requestId"], "closure": record["closure"],
+           "translator": record["translator"], "fingerprint": record["fingerprint"],
+           "built": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    build = root / BUILD_DIR
+    tmp = build / (PIN + ".tmp")
+    tmp.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, build / PIN)
+    return {"built": True, "producer": PRODUCER, "binary": BINARY, "binarySha256": result["binary_sha256"],
+            "pin": str(build / PIN), "closureFiles": len(record["closure"]), "runId": record["requestId"]}

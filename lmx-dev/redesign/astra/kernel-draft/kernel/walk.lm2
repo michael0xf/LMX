@@ -2333,8 +2333,13 @@ Walk:
                         return: Walk\state_form_to_int\note(state "cast_type")
                     if: LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
-                    # 1 where memory is short, 2 where the TYPE has no spelling (a form that is not written yet)
-                    shown_type :int Lower\arena_type_text_to_int\spelled(arena made text)
+                    # 1 where memory is short, 2 where the TYPE has no spelling (a form that is not written yet); a run of @ alone is the bare pointer, written as it stands (`cast((@@), root\storage)`)
+                    shown_type :int 2
+                    bare :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                    if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
+                        shown_type := LowerOut\text_lmx_to_int\add(text bare)
+                    else:
+                        shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0

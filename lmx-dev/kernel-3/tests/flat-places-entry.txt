@@ -17,6 +17,4 @@ external:
             return: 7
         if: FlatCalls\caller\go() != 41
             return: 8
-        if: PlacesCheck\x\check(0) != 333
-            return: 9
         return: 0

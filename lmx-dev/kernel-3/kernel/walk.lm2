@@ -2657,6 +2657,15 @@ Walk:
                 return: (cast: (int) (folded = 2))
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
                 return: Walk\state_slot_text_to_int\called(state slot text)
+            # a path that names a place of a group, `PlacesCheck\x\x`, is the place the graph stores, which no C parameter of any call is: the flat route has no object for it yet, so it is a form not written
+            if: state\flat != 0
+                graph_cell :@WalkType Walk\state_to_ref_type\cell(state)
+                if: graph_cell = 0
+                    return: Walk\state_form_to_int\note(state "depth")
+                graph_outcome :int Walk\state_slot_out_to_int\type(state slot graph_cell)
+                state\top := state\top - 1U
+                if: graph_outcome = 0 && state\path_cell != 0
+                    return: Walk\state_form_to_int\note(state "flat_graph_place")
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2

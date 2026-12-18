@@ -18,7 +18,7 @@ probe:
             calls:
                 i :int 0
                 total :int 0
-                int: bound limit
+                bound :int limit
                 while: i < bound
                     total := total + one()
                     i := i + 1

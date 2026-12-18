@@ -1521,7 +1521,7 @@ Walk:
                 state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
                 state\steptype := state\pathtype
                 return: 0
-            if: field = Printer\field\frame && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
+            if: (field = Printer\field\frame || field = Printer\field\square) && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
                 return: indexed()
             if: field != Printer\field\frame || state\container = 0
                 return: Walk\state_form_to_int\note(state "path_other")

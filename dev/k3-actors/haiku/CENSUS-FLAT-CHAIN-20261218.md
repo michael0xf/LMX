@@ -176,3 +176,79 @@ Also in the same case (CORE item 6, a sibling overwriting its own formal with ex
 - The chain's own driver modules (`flat_driver`, `walk_shadow`, `test_file`, `flat_unit_probe`) are in `tests/`; the reach and the doors include them, because the rows name tests files.
 - Two base checks have no native case: `uninit` as a TypeRef alone, and stable addresses when the arena grows. Each needs a new case, or a pointer to where fable_pc keeps it.
 - The "omitted formal" match is probable only (table (b), first row).
+
+## 6. All modules reached from `FlatDriver\arena_to_int\unit` (fable_pc's request)
+
+69 modules: 64 in `kernel/`, 5 in `tests/` (`tests/walk_shadow.lm2`, `tests/flat_driver.lm2`, `tests/flat_unit_probe.lm2`, `tests/printer.lm2`, `tests/test_file.lm2`). The reached methods of these modules add up to 1275 (each method counted once, in its own module). Ordered by the number of reached methods.
+
+| # | module | location | reached methods |
+|---|---|---|---|
+| 1 | `kernel/binding.lm2` | kernel | 156 |
+| 2 | `kernel/walk.lm2` | kernel | 101 |
+| 3 | `kernel/types.lm2` | kernel | 77 |
+| 4 | `kernel/l1_emit_expr.lm2` | kernel | 59 |
+| 5 | `kernel/reader.lm2` | kernel | 57 |
+| 6 | `kernel/printer.lm2` | kernel | 51 |
+| 7 | `kernel/l1_emit_stmt.lm2` | kernel | 48 |
+| 8 | `kernel/expression.lm2` | kernel | 45 |
+| 9 | `kernel/l1_emit_decl.lm2` | kernel | 45 |
+| 10 | `kernel/static.lm2` | kernel | 38 |
+| 11 | `kernel/names.lm2` | kernel | 31 |
+| 12 | `kernel/operations.lm2` | kernel | 31 |
+| 13 | `kernel/admission.lm2` | kernel | 30 |
+| 14 | `kernel/l1_headers.lm2` | kernel | 28 |
+| 15 | `kernel/literal.lm2` | kernel | 28 |
+| 16 | `kernel/arena.lm2` | kernel | 27 |
+| 17 | `kernel/scan.lm2` | kernel | 27 |
+| 18 | `kernel/l1_emit_fn.lm2` | kernel | 26 |
+| 19 | `kernel/memory.lm2` | kernel | 26 |
+| 20 | `tests/walk_shadow.lm2` | tests | 25 |
+| 21 | `kernel/builder.lm2` | kernel | 23 |
+| 22 | `kernel/l1_emit_header.lm2` | kernel | 22 |
+| 23 | `kernel/typing.lm2` | kernel | 21 |
+| 24 | `kernel/fold.lm2` | kernel | 20 |
+| 25 | `kernel/post.lm2` | kernel | 17 |
+| 26 | `kernel/l1_graph.lm2` | kernel | 15 |
+| 27 | `kernel/l1_receivers.lm2` | kernel | 14 |
+| 28 | `kernel/platform.lm2` | kernel | 11 |
+| 29 | `kernel/conversion_table.lm2` | kernel | 9 |
+| 30 | `kernel/l1_cname.lm2` | kernel | 9 |
+| 31 | `kernel/records.lm2` | kernel | 9 |
+| 32 | `kernel/extent.lm2` | kernel | 8 |
+| 33 | `kernel/lower_text.lm2` | kernel | 8 |
+| 34 | `kernel/operator_registry.lm2` | kernel | 8 |
+| 35 | `kernel/ownership.lm2` | kernel | 8 |
+| 36 | `kernel/parser.lm2` | kernel | 8 |
+| 37 | `kernel/runtime_records.lm2` | kernel | 8 |
+| 38 | `kernel/text.lm2` | kernel | 8 |
+| 39 | `kernel/conversion_index.lm2` | kernel | 7 |
+| 40 | `kernel/lower.lm2` | kernel | 7 |
+| 41 | `kernel/message.lm2` | kernel | 7 |
+| 42 | `kernel/thread.lm2` | kernel | 7 |
+| 43 | `kernel/l1_callee.lm2` | kernel | 6 |
+| 44 | `kernel/operand.lm2` | kernel | 6 |
+| 45 | `kernel/arrays.lm2` | kernel | 5 |
+| 46 | `kernel/l1_state.lm2` | kernel | 4 |
+| 47 | `kernel/l1_text.lm2` | kernel | 4 |
+| 48 | `kernel/parser_service.lm2` | kernel | 4 |
+| 49 | `kernel/square_parts.lm2` | kernel | 4 |
+| 50 | `kernel/deliver.lm2` | kernel | 3 |
+| 51 | `kernel/l1_path.lm2` | kernel | 3 |
+| 52 | `kernel/l1_unit.lm2` | kernel | 3 |
+| 53 | `kernel/retention.lm2` | kernel | 3 |
+| 54 | `kernel/binding_control.lm2` | kernel | 2 |
+| 55 | `kernel/clock.lm2` | kernel | 2 |
+| 56 | `kernel/graph.lm2` | kernel | 2 |
+| 57 | `kernel/numbers.lm2` | kernel | 2 |
+| 58 | `kernel/counts.lm2` | kernel | 1 |
+| 59 | `kernel/graph_transfer.lm2` | kernel | 1 |
+| 60 | `kernel/lower_synth.lm2` | kernel | 1 |
+| 61 | `kernel/record_words.lm2` | kernel | 1 |
+| 62 | `kernel/schedule.lm2` | kernel | 1 |
+| 63 | `kernel/sys.lm2` | kernel | 1 |
+| 64 | `kernel/tables.lm2` | kernel | 1 |
+| 65 | `kernel/thread_mail.lm2` | kernel | 1 |
+| 66 | `tests/flat_driver.lm2` | tests | 1 |
+| 67 | `tests/flat_unit_probe.lm2` | tests | 1 |
+| 68 | `tests/printer.lm2` | tests | 1 |
+| 69 | `tests/test_file.lm2` | tests | 1 |

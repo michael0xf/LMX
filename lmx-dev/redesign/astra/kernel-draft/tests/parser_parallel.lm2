@@ -1,0 +1,88 @@
+include: "<stddef.h>"
+
+# N parsers at once, each on its own memory (the author, 18 December 2026: «парсеров может быть много запущено одновременно»; CORE 7 #post-between-threads). Two sources are read into two arenas
+# that are derived from ONE canonical arena, as the parser service reads a request into a donor arena of its own; the canonical arena is summed before and after (it must not change: «An
+# `independent: immutable` operator cannot change its graph, and every L3 Thread may use it at the same time»), and each graph equals the graph that the same parse reads in an arena that is
+# its own canonical. The exit code: 0 all of it holds; 2 no memory; 3 a source is refused; 4 the canonical arena changed; 5 a graph differs from the serial one.
+ParserParallel:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        serial :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0 || serial = 0
+            return: 2
+        before :ulonglong ParserParallel\arena_to_ulonglong\checksum(canonical)
+        first :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        second :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: first = 0 || second = 0
+            return: 2
+        result :int ParserParallel\arena_pair\same(first serial "x: 1 + 2\n    y :int 5\nz: f(a b)\n")
+        if: result = 0
+            result := ParserParallel\arena_pair\same(second serial "w: (a + b) * c\nname :@char \"hi\"\n")
+        if: result = 0
+            result := ParserParallel\arena_pair\same(first serial "int: a b\nc :int a + b\n")
+        if: result != 0
+            return: result
+        if: ParserParallel\arena_to_ulonglong\checksum(canonical) != before
+            return: 4
+        return: 0
+    ---
+    # the sum of the bytes in use of both chains of an arena (FNV-1a)
+    arena_to_ulonglong:
+        arena :@KernelArena
+        return: ulonglong
+        checksum:
+            sum :ulonglong 14695981039346656037ULL
+            pass :int 0
+            while: pass < 2
+                chunk :@KernelChunk arena\first
+                if: pass = 1
+                    chunk := arena\eternal_first
+                while: chunk != 0
+                    bytes :@byte chunk\bytes
+                    at :size_t 0U
+                    while: at < chunk\used
+                        sum := (sum ^ (cast: (ulonglong) bytes[at])) * 1099511628211ULL
+                        at := at + 1U
+                    chunk := chunk\next
+                pass := pass + 1
+            return: sum
+    ---
+    # the graph of a text as it is printed, 0 where the text is refused or there is no memory
+    arena_text_to_ref_char:
+        arena :@KernelArena
+        text :@char
+        return: @char
+        printed:
+            document :@P0Document Parser\arena_source_count\parse(arena text Memory\text\measure(text))
+            if: document = 0
+                return: 0
+            out :@char 0
+            if: document\code = 0
+                out := GraphDump\arena_structure\print(arena document\root)
+            Parser\document\close(document)
+            return: out
+    ---
+    # the text read in `donor` and in `serial` gives the same graph
+    arena_pair:
+        donor :@KernelArena
+        serial :@KernelArena
+        text :@char
+        return: int
+        same:
+            left :@char ParserParallel\arena_text_to_ref_char\printed(donor text)
+            right :@char ParserParallel\arena_text_to_ref_char\printed(serial text)
+            result :int 0
+            if: left = 0 || right = 0
+                result := 3
+            else:
+                if: Memory\text\measure(left) != Memory\text\measure(right) || Memory\left_right_count\compare(left right Memory\text\measure(left)) != 0
+                    result := 5
+            if: left != 0
+                Memory\address\free(left)
+            if: right != 0
+                Memory\address\free(right)
+            return: result
+    ---
+end: ParserParallel

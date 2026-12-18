@@ -22,6 +22,16 @@ Names:
                 return: 0
             fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
             return: (cast: (@KernelLmx) fields\value)
+        # the same read for an arena that other arenas read, the canonical one: it answers by the table that is made, or by a walk of the rows, and never makes a table (CORE 7 #post-between-threads:
+        # «An `independent: immutable` operator cannot change its graph, and every L3 Thread may use it at the same time»), so that it writes nothing
+        held:
+            if: arena = 0 || arena\root = 0 || address = 0
+                return: 0
+            row :@KernelLmx Names\arena_address_row\held(arena address)
+            if: row = 0
+                return: 0
+            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            return: (cast: (@KernelLmx) fields\value)
     ---
     arena_address_row:
         arena :@KernelArena
@@ -31,6 +41,13 @@ Names:
         find:
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             table :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+            if: table = 0
+                return: Tables\head_key\find(roots\names address)
+            return: Names\name_index_address\find(table address)
+        # the row of the relation keyed by address that the arena has now, with no table made: by the table that is there, or by the rows
+        held:
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
             if: table = 0
                 return: Tables\head_key\find(roots\names address)
             return: Names\name_index_address\find(table address)
@@ -162,6 +179,11 @@ Names:
             if: slot = 0
                 return: 0
             return: Names\arena_address\lookup(arena slot@)
+        # the name at slot read in an arena that other arenas read: it makes no table
+        held:
+            if: slot = 0
+                return: 0
+            return: Names\arena_address\held(arena slot@)
     ---
     arena_structure_name_index:
         arena :@KernelArena

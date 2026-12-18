@@ -300,6 +300,10 @@ Types:
             if: system() != 0
                 return: 1
             sys.bindNatives(arena)
+            # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
+            # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two indexes are made now, so that no read of it makes one
+            if: Names\arena_to_ref_name_index\addresses(arena) = 0 || Names\arena_to_ref_name_index\spellings(arena) = 0
+                return: 1
             return: 0
         # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
         # profiles and aliases; and lmx), each description named by its slot's row in one namespace Structure
@@ -634,7 +638,7 @@ Types:
             slots :@@ (cast: (@@) types\storage)
             i :size_t 0U
             while: i < length(types)
-                name :@KernelLmx Names\arena_slot\lookup(canonical @slots[i])
+                name :@KernelLmx Names\arena_slot\held(canonical @slots[i])
                 if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) spelled count) = 0
                     return: Types\system_types_offset\description(types i)
                 i := i + 1U
@@ -683,7 +687,7 @@ Types:
             i :size_t 0U
             while: i < length(roots\types)
                 if: Types\system_types_offset\description(roots\types i) = type
-                    return: Names\arena_slot\lookup(canonical @slots[i])
+                    return: Names\arena_slot\held(canonical @slots[i])
                 i := i + 1U
             return: 0
         ---

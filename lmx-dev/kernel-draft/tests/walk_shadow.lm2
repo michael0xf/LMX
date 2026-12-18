@@ -159,8 +159,9 @@ WalkShadow:
             arena :@KernelArena state\arena
             slots :@@ (cast: (@@) holder\storage)
             rounds :size_t 2000U
+            benchstatus :int 0
             size_t: op := 0U, round := 0U, at := 0U, count := 0U, sink := 0U
-            while: op < 5U
+            while: op < 9U
                 started :ulong Clock\ulong\now()
                 count := 0U
                 round := 0U
@@ -179,6 +180,14 @@ WalkShadow:
                             sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
                         if: op = 4U
                             sink := sink + (cast: (size_t) Binding\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 5U
+                            sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0))
+                        if: op = 6U
+                            sink := sink + (cast: (size_t) Types\arena_spelling\system(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 7U
+                            sink := sink + (cast: (size_t) Printer\arena_name\composite(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 8U
+                            sink := sink + Builder\word\ats(Names\arena_slot\lookup(arena cell))
                         count := count + 1U
                         at := at + 1U
                     round := round + 1U

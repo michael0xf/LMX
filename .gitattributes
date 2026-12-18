@@ -11,6 +11,7 @@ provenance/semantics-sources/** -text
 dev/pointer_forms/helper/p2911/strings2-cases/** -text
 # archived branch patches: byte-exact copies whose content carries lone CRs and control bytes (probe strings); never normalized
 dev/archive/branches/** -text
+dev/k3-frames/terra/d1-part1-roundtrip/** -text
 # a census run record kept byte-exact: line 1071 holds a raw 0x10 byte printed by the native (a printer defect under study)
 dev/k3-frames/sonnet/census-1216-2a3ed814b.txt -text
 # Binaries, named, so that check_docs exempts them by attribute and never by git's guess (REVIEW 0b60c45).

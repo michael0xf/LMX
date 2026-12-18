@@ -874,7 +874,7 @@ A minimal acceptance set covers:
 | Streams | Input count versus output count, grouping, empty output, no destination model |
 | Graph copying | Copied stored addresses, shared targets, stable slot names and unchanged parents |
 | Expressions | Three shapes, one right, consumer-directed evaluation, computed lmx continuation, short-circuiting |
-| Native/walker | Value, type, selected address and write destination across the applicable four combinations |
+| Native/walker | Value, type, selected address and write destination across the applicable three call directions (native → native, interpreter → native and interpreter → interpreter) |
 | Thread/mail | One transport, ownership attachment, publication boundary, supervision distinct from lexical parent |
 
 Reuse the detailed acceptance tables of the primary documents: the observations of
@@ -890,8 +890,7 @@ not automatically required for every documentation edit or commit.
 
 The maintained self-hosting kernel and its tests/build helpers are L2/L3 sources;
 generated L1/C and the external C compiler/linker remain implementation artifacts
-and host tools. Migration preserves assertions and actual native/walker
-observations rather than wrapping an old helper in a new launcher.
+and host tools. Migration preserves assertions and actual native/interpreter observations rather than wrapping an old helper in a new launcher.
 
 For a genuine self-build acceptance, record the actual generations: generation 1 from the
 bootstrap, generation 2 produced by generation 1 and generation 3 produced by generation 2,

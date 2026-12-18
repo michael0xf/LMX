@@ -388,7 +388,7 @@ The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis 
 
 Call and operand forms refer to the same explicitly selected method. Same-named structures are selected by index or qualification. Pattern adapters preserve whole source units and the encoding and coordinate rules of their profile. Numeric and range methods preserve their declared order, exact division, advancement, and overflow behavior.
 
-The adapter implementations use the ordinary graph, DATA ownership, argument preparation, and interpreter/native dispatch. Their kernel interfaces are described in the [adapter requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The catalogue preserves public names, registered operand forms and declared failures; `replaceRange`, `splice`, and text `replace` have distinct contracts.
+The adapter implementations use the ordinary graph, DATA ownership, argument preparation, and ordinary call dispatch within each Thread. Their kernel interfaces are described in the [adapter requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The catalogue preserves public names, registered operand forms and declared failures; `replaceRange`, `splice`, and text `replace` have distinct contracts.
 
 Package checks are described in the [acceptance cases](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md). Catalogue maintenance uses `python3 patterns/LMX_Fn_Receivers/tools/rebuild_catalog.py`, followed by `python3 patterns/LMX_Fn_Receivers/tools/rebuild_core_inventory.py`, so exports, this inventory, and examples share the same names.
 

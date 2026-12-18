@@ -147,7 +147,7 @@ path.
 | `graph` | The builder of the clean graph, the constructors shared with the generated loader, `sys.toLmx` and `sys.fromLmx`. The builder uses the common grouper to fold known built-in expressions and records primitive values and slot names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
 | `expression` | The one semantic grouper, operator shapes and priorities, consumption by the operation's contract. | §5 · [grouping algorithm](EXPRESSION_ALGORITHM.md) |
 | `binding` | The namespace walker, visibility, resolution of the target, DATA frames, the one actual sequence, admission by `satisfies`, `required`, `context`, logical places. Both consumers use it. | §3, §4 · [call and DATA](kernel-implementation.en.md#call-receivers) · [DATA frames](kernel-implementation.en.md#retained-data-frame) |
-| `translator` | The same graph to L1: the general entry of a native method that takes a node of the clean graph, direct C entries for known calls and for machine L2 methods, native descriptors and their table, `sys.check`, `sys.translate`, `sys.compile`. | §8 · [native](kernel-implementation.en.md#native) · [crossings](kernel-implementation.en.md#interpreter) |
+the same row, with the link label changed to: [interpreter calls native](kernel-implementation.en.md#interpreter)
 | `l1` | The translation of generated L1 to C. | [L1 specification](L1_spec_en.md) |
 | `cdoor` | The records of the C interface and the receivers that print C declarations from them. | [§0.5](#c-declarations) |
 | `interpreter` | Execution of reached operations on the clean graph: the three writes, control forms, `catch` and `throw` on the common call model, copy, merge, import, pointers, Arrays, the `sys.*` receivers. | §2–§6 · [interpreter](kernel-implementation.en.md#interpreter) |
@@ -205,8 +205,7 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
   hidden place arguments its contract needs, and an eligible machine L2 method also has a direct C-compatible
   entry with explicit arguments ([native](kernel-implementation.en.md#native)).
 - Methods share a DATA declaration, and calls own separate formal places. Pass values where this preserves
-  identity. Carry the actual owner for direct outer writes, addressable references and suspended calls
-  ([activation and crossings](kernel-implementation.en.md#interpreter)).
+  identity. Carry the actual owner for direct outer writes, addressable references and suspended calls ([activation and interpreter calls](kernel-implementation.en.md#interpreter)).
 - A native local has no TypeRef before it. Its type follows from the contract of the call and of the place.
 - The facts of the C interface are records written in LMX, as a tree of typed records in the order of the C
   layout: records, constants, function-pointer types and prototypes. The receivers of the block `sys.c\…` print
@@ -854,13 +853,11 @@ portable program semantics.
 
 ## 9. Translation and acceptance surfaces
 
-Implementation acceptance applies focused cases to the relevant parser, namespace,
-copying, calling, and native/walker paths. A successful translation is distinct
+Implementation acceptance applies focused cases to the relevant parser, namespace, copying, calling, and interpreted and native execution. A successful translation is distinct
 from linking, reached execution, expected refusal, or actual self-replacement.
 Record the observation that a test establishes.
 
-For binding changes, exercise native→native, native→walker, walker→native, and
-walker→walker where applicable. Check values, types, addresses, initialization
+For binding changes, exercise native→native, interpreter→native, and interpreter→interpreter where applicable. Check values, types, addresses, initialization
 state, and write destinations. A check of one returned integer cannot by itself
 establish all of those contracts.
 

@@ -122,7 +122,7 @@ FxKernelOperandDepthContextAPI :: (@: frame arguments; return: @)
 # common parent address or shared native entry. This is ordinary call preparation.
 #
 # enter resumes the selected call once using the original source DATA/CODE/node,
-# the normal native/interpreter dispatcher, and its already prepared actuals.
+# the normal call dispatcher of the Thread, and its already prepared actuals.
 # releaseCall ends a frame owned by prepare; ordinary cleanup precedes return and
 # outcomes use live arena records. The wrapper-owned currentCall frame is released
 # by its ordinary activation exit, including cache hit and exceptional paths.

@@ -239,9 +239,7 @@ existing integration boundaries. The source methods above provide the common
 loops and calls once the checked contexts exist. The `[]` component of the one
 parser, the sole Expression grouper, production role binding, dependent result
 ABI, allocation integration and native backend support must be implemented and
-tested in the compiler/runtime project. Acceptance includes removal of the
-replaced parser/grouping branches and duplicate precedence tables, plus evidence
-that every source, interpreter and native path uses the common code.
+tested in the compiler/runtime project. Acceptance includes removal of the replaced parser/grouping branches and duplicate precedence tables, plus evidence that every source, the interpreter and the native code use the common code.
 
 The C catalogue remains a future import task: determine canonical LMX names,
 real prototypes, TYPE/VALUE conversion, errors and ownership, then implement

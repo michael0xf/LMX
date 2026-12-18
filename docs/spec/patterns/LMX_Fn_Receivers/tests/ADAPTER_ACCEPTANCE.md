@@ -1,6 +1,6 @@
 # Adapter acceptance: prepared sources and unexecuted cases
 
-**No runtime execution has occurred.** The real kernel and its call-phase provider are not in this archive. All 31 current specification cases, the separate integration gate PA01 and the eight reentry/cleanup observations remain `NOT_RUN` for all four required execution directions. Source probes and text checks do not change that status.
+**No runtime execution has occurred.** The real kernel and its call-phase provider are not in this archive. All 31 current specification cases, the separate integration gate PA01 and the eight reentry/cleanup observations remain `NOT_RUN` for the three required execution directions. Source probes and text checks do not change that status.
 
 Use [the current semantics A01–A20](../../../LMX_semantics.en.md#adapter-observations) and [B01–B11](../../../LMX_semantics.en.md#uncurry-observations) as the oracle. The shared operand DATA fragment and the explicit priorities are specified in [the publication contract](../PUBLICATION_CONTRACT.md#prepared-operand-data); current names, types and source forms prevail.
 
@@ -40,7 +40,7 @@ These are explicitly marked `scenario_to_instantiate_in_kernel_harness` or `part
 <a id="place-actual-integration"></a>
 ## PA01: internal place transport versus declaration actuals
 
-**Pending kernel integration; `NOT_RUN` in all four execution directions.** This is a new gate, separate from the 31 A01–A20/B01–B11 specification cases. The real provider for [prepare](../KERNEL_REQUIREMENTS.md#prepareoperation-entries) must demonstrate the distinction already encoded by `FxTransportKinds\const\place` and `FxTransportKinds\const\actual`; the existence of these records is not an implementation of that behavior.
+**Pending kernel integration; `NOT_RUN` in the three execution directions.** This is a new gate, separate from the 31 A01–A20/B01–B11 specification cases. The real provider for [prepare](../KERNEL_REQUIREMENTS.md#prepareoperation-entries) must demonstrate the distinction already encoded by `FxTransportKinds\const\place` and `FxTransportKinds\const\actual`; the existence of these records is not an implementation of that behavior.
 
 | Part of PA01 | Required observation |
 | --- | --- |
@@ -59,7 +59,7 @@ The three LMX sources [reentry_once.lm3](reentry_once.lm3),
 [reentry_bracket.lm3](reentry_bracket.lm3) supply eight separate observations
 recorded in [reentry_cases.json](reentry_cases.json). They are additional to the
 31 A01–A20/B01–B11 cases and PA01. **All parser, compiler and runtime checks,
-including all four execution directions, remain `NOT_RUN`.**
+including the three execution directions, remain `NOT_RUN`.**
 
 Load the current assembled receiver definitions and a real provider, make these
 DATA fragments available through the normal source mechanism, and invoke each

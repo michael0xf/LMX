@@ -182,7 +182,7 @@
   },
   "required_architecture": {
     "parser": "One main parser with a delegating square-bracket subparser as part of that same parser; expressions and brace regions are delegated and resume at the returned cursor.",
-    "grouping": "One common grouping implementation called by every source, graph, interpreter and native route.",
+    "grouping": "One common grouping implementation called by every source, graph, interpreter and native code.",
     "migration": "Replace all three current grouping mechanisms with calls to the shared implementation; their different scales remain source evidence only.",
     "excluded_target": "Separate grouping algorithms retained through precedence adapters or synchronized local tables.",
     "implementation_status": "Documentation target only; production source unchanged and NOT_RUN."

@@ -156,10 +156,7 @@ configuration requirement and replacement text/callable discrimination. These
 algorithms remain LMX code. The provider contains no regex matching, alternative
 selection, callback execution or special Pattern type tags.
 
-The prepared [AR01 acceptance matrix](tests/regex/ADMISSION_PROBE_ACCEPTANCE.json)
-covers positive/negative/unknown observations, compatible nonidentical
-requirements, copied configuration, zero user effects, preserved numeric `|`
-fallback and interpreter/native paths.
+The prepared [AR01 acceptance matrix](tests/regex/ADMISSION_PROBE_ACCEPTANCE.json) covers positive/negative/unknown observations, compatible nonidentical requirements, copied configuration, zero user effects, preserved numeric `|` fallback and interpreter and native code paths.
 
 ### signature(subject)
 
@@ -333,7 +330,7 @@ Return a prepared view of the new invocation and its active lexical ancestors. P
 
 ### enter(frame; failures)
 
-Enter the previously selected source CODE exactly once using its actual DATA/node and the existing native/interpreter dispatch. Do not rerun selection, recompute actual mapping, reopen groups or bind in helper locals. Return the same true-R/void/named-failure outcome format as `attempt`.
+Enter the previously selected source CODE exactly once using its actual DATA/node and the existing call dispatch of its Thread. Do not rerun selection, recompute actual mapping, reopen groups or bind in helper locals. Return the same true-R/void/named-failure outcome format as `attempt`.
 
 The prepared input/transport view remains accessible to the wrapper through postconditions and trace until its owner releases it; this does not keep CODE locals or their addresses alive after the target exits. Ordinary finally/cleanup executes on the correct target exit; the service frame's lifetime does not delay language cleanup or keep invalid local references alive.
 

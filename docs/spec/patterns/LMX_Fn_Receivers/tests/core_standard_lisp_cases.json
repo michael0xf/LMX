@@ -1,7 +1,7 @@
 {
   "status": "NOT_RUN",
   "source": "src/coreStandardLisp.lmx",
-  "execution_required": "Integrated LMX interpreter and applicable native paths; JSON expectations are not a runtime receipt.",
+  "execution_required": "Integrated LMX interpreter and applicable native code; JSON expectations are not a runtime receipt.",
   "cases": [
     {
       "id": "AL01",

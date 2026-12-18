@@ -2689,8 +2689,25 @@ Walk:
                 return: 0
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             state\top := state\top - 1U
-            if: outcome != 0 || state\path_cell = 0 || Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+            if: outcome != 0 || state\path_cell = 0
                 return: 0
+            # the flat route folds by the PLACE (kernel-implementation: «For `const: a :int 5` the translator can substitute `5` directly in a computation»): a record with a literal value under a `const`
+            # modifier is substituted; a place that is not const is never folded, even where the group holds literals only (the rule of the old Lowerer): where that rule would have folded it, the form
+            # is refused by name (flat_unconst), which lists the places that still need their `const:` in the source
+            if: state\flat != 0
+                const_owner :int 0
+                if: state\path_owner != 0
+                    const_owner := Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) state\path_owner)) "const")
+                if: const_owner = 0
+                    if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+                        return: 0
+                    state\wanted := first
+                    return: 3
+                if: Printer\arena_place\field(arena state\path_cell) != Printer\field\record || Printer\arena_value_to_int\written(arena (cast: (@byte) state\path_cell@)) = 0
+                    return: 0
+            else:
+                if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+                    return: 0
             if: Lower\arena_slot_to_int\value_text(arena state\path_cell text) != 0
                 return: 2
             return: 1
@@ -2699,6 +2716,8 @@ Walk:
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             operands :@@ (cast: (@@) holder\storage)
             folded :int constant()
+            if: folded = 3
+                return: Walk\state_form_to_int\note(state "flat_unconst")
             if: folded != 0
                 return: (cast: (int) (folded = 2))
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
@@ -2765,6 +2784,9 @@ Walk:
                     void_sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(state\arena slot))
                     if: void_sign = 0 || Operations\list_node_to_int\usage(state\ops void_holder) = 5
                         return: 0
+                # a call of a door of C has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes the call as it stands, by the name of the door): written, with no TYPE
+                if: state\flat != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame && Binding\arena_name_to_int\door(state\arena Names\arena_slot\lookup(state\arena slot)) != 0
+                    return: 0
                 state\wanted := Names\arena_slot\lookup(state\arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
             return: 0

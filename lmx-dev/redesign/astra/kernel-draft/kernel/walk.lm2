@@ -668,6 +668,8 @@ Walk:
                 if: field = Printer\field\record || field = Printer\field\declaration
                     if: here = cell
                         return: 1
+                    if: state\want_on != 0 && size[0] = state\want_at
+                        state\want_cell := here
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
                     above :@@ here
@@ -698,6 +700,8 @@ Walk:
                                 if: Walk\state_member_to_ref_lmx\declared(state inner + at) != 0
                                     if: inner + at = cell
                                         return: 1
+                                    if: state\want_on != 0 && size[0] = state\want_at
+                                        state\want_cell := inner + at
                                     size[0] := size[0] + 1U
                                 at := at + 1U
                 i := i + 1U
@@ -2474,6 +2478,37 @@ Walk:
                 part :int Walk\state_slot_text_to_int\node(state actuals + at text)
                 if: part != 0
                     return: part
+                at := at + 1U
+            # an input that no actual supplies takes the active value: the place of the same name that the caller has, or zero where it has none (CORE 0.5: «Methods share a DATA declaration, and calls own separate
+            # formal places», the case omitted_input_takes_the_active_value); the formals are counted in the order of their declaration, the ones after the actuals are filled
+            counted :size_t 0U
+            state\want_on := 0
+            Walk\state_container_cell_size_to_int\before(state state\callee\parent 0 @counted)
+            while: at < counted
+                state\want_cell := 0
+                state\want_on := 1
+                state\want_at := at
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state state\callee\parent 0 @total)
+                state\want_on := 0
+                formal :@@ state\want_cell
+                if: formal = 0
+                    return: Walk\state_form_to_int\note(state "autofill_formal")
+                formal_name :@KernelLmx Names\arena_slot\lookup(arena formal)
+                if: Printer\arena_place\field(arena formal) != Printer\field\record && Printer\arena_place\field(arena formal) != Printer\field\declaration
+                    formal_name := Walk\state_member_to_ref_lmx\declared(state formal)
+                if: formal_name = 0
+                    return: Walk\state_form_to_int\note(state "autofill_formal")
+                if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                state\wanted := formal_name
+                if: Walk\state_to_int\find(state) = 1
+                    filled :int named()
+                    if: filled != 0
+                        return: filled
+                else:
+                    if: LowerOut\text_char_to_int\put(text '0') != 0
+                        return: 2
                 at := at + 1U
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2

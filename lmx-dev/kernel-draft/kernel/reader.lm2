@@ -839,10 +839,11 @@ Reader:
             if: at != 0U
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
-                # a Mix mark `{` glued to what is no word stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the
-                # mark remains among the fields»; «a mark inside a word disappears»): it is malformed, with a code of its own (34), which a string ignores (2.8.3) and a source outside a string
-                # refuses («a grammar error inside Mix outside a string makes the source invalid»). A `(` or a `[` glued to what is no word stays a form that is not written yet
-                if: text[at] = '{'
+                # a Mix mark `{` glued to a closing bracket, `){0}`, stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\`
+                # or `@`, the mark remains among the fields»; «a mark inside a word disappears»; a closing bracket is none of those): it is malformed, with a code of its own (34), which a string
+                # ignores (2.8.3) and a source outside a string refuses («a grammar error inside Mix outside a string makes the source invalid»). A mark glued to a word is a valid one (the
+                # parser set reads it: levels_mix_word_*) and, like a `(` or a `[` glued to what is no word, stays a form that is not written yet
+                if: text[at] = '{' && (before = ')' || before = '}')
                     return: Reader\state_code_at_message\refuse(state 34 at "a mark glued to what is no word")
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
             # a head that is a run of squares and a word with a colon glued after it (`[]@char:`): the Frame named by the Structure of the squares, whose body is on top from here

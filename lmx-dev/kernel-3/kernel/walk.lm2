@@ -835,6 +835,8 @@ Walk:
         literal:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            # the shadow prints the word that state wanted holds: not one left by an earlier expression
+            state\wanted := 0
             if: name = 0 || length(name) = 0U
                 return: Walk\state_form_to_int\note(state "operand_form")
             # the text of a literal that is not written yet is told by the shadow (state wanted)
@@ -882,6 +884,8 @@ Walk:
             text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
             out\sort := Expression\sorts\value
+            # the text of a number that is not written yet is told by the shadow (state wanted)
+            state\wanted := characters
             row :int Numbers\text_count_to_int\row(text count)
             if: row < 1 || row > 6
                 return: Walk\state_form_to_int\note(state "operand_form")

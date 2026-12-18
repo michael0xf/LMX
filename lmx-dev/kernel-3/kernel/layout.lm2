@@ -965,6 +965,8 @@ layout:
         # the Structure that the declaration of the first hit stands in (the one scan read), and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
         # `R` lines, ONE-PASS-DESIGN section 13, step R)
         scanned :@KernelLmx, first_owner :@KernelLmx
+        # the slot that the declaration of the hit stands at, and that of the first hit (the row of a name: the slot it denotes)
+        cell :@@, first_cell :@@
         rows :@LowerText
         # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
         block :int, first_block :int

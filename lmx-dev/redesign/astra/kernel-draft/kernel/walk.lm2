@@ -503,6 +503,7 @@ Walk:
                     state\block := 0
                     # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
                     state\scanned := container
+                    state\cell := cell
                     Walk\state_known_to_int\hit(state seen)
                 if: field = Printer\field\frame
                     state\scanned := container
@@ -520,6 +521,7 @@ Walk:
                 state\first := state\found
                 state\first_place := state\level
                 state\first_owner := state\scanned
+                state\first_cell := state\cell
                 state\first_block := state\block
                 state\unknown := (cast: (int) (known = 2))
             state\hits := state\hits + 1
@@ -595,6 +597,7 @@ Walk:
                         state\found := type
                     state\block := (cast: (int) (names > 1U))
                     state\scanned := owner
+                    state\cell := inner + at
                     Walk\state_known_to_int\hit(state known)
                 at := at + 1U
             return: 1
@@ -982,6 +985,10 @@ Walk:
                 LowerOut\text_lmx_to_int\add(state\rows name)
                 LowerOut\text_word_to_int\add(state\rows "|1|")
                 LowerOut\text_number_to_int\write(state\rows (cast: (size_t) standing))
+                # the slot the name denotes: its number in the Structure it stands in, as Binding says it (target and container of the row)
+                LowerOut\text_char_to_int\put(state\rows '|')
+                if: state\first_owner != 0 && state\first_cell != 0
+                    LowerOut\text_number_to_int\write(state\rows Binding\arena_list_slot_to_size_t\index(state\arena state\first_owner state\first_cell))
                 LowerOut\text_char_to_int\put(state\rows ';')
             return: 0
         # a group that wraps one expression is that expression; a group of several or of none is a form that is not written yet

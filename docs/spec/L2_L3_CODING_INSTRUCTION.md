@@ -874,7 +874,7 @@ A minimal acceptance set covers:
 | Streams | Input count versus output count, grouping, empty output, no destination model |
 | Graph copying | Copied stored addresses, shared targets, stable slot names and unchanged parents |
 | Expressions | Three shapes, one right, consumer-directed evaluation, computed lmx continuation, short-circuiting |
-| Native/walker | Value, type, selected address and write destination across the applicable three call directions (native → native, interpreter → native and interpreter → interpreter) |
+| Native/interpreter | Value, type, selected address and write destination across the applicable three call directions (native → native, interpreter → native and interpreter → interpreter) |
 | Thread/mail | One transport, ownership attachment, publication boundary, supervision distinct from lexical parent |
 
 Reuse the detailed acceptance tables of the primary documents: the observations of

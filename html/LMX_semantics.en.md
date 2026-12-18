@@ -83,7 +83,7 @@ The interpreter for L2 and L3, and compiled L3, check no more than the JVM does 
 
 ### 1.2. Interpretation and compilation
 
-The interpreter executes the LMX graph; the translator builds machine implementations of its methods. An L3 Thread runs a turn in one mode, native or interpreted; the mode is chosen at `endturn`, not for a call or a method. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter.
+The interpreter executes the LMX graph; the translator builds machine implementations of its methods. An L3 Thread runs a turn in one mode, native or interpreted; the mode is chosen at `endturn`, not for a call or a method. Calls in each mode are described in [15.5.1](#one-owner-one-active-turn).
 
 A source file is itself a Structure. Its execution starts at the beginning of that root; `Main` and `start` are ordinary names, not alternative entry points. [§17.1](#root-entry) describes root entry and activation creation.
 
@@ -2845,6 +2845,7 @@ A plain letter or template may be a minimal, nonexecuting `LmxMsg`. Receiving it
 
 A child actor inherits its parent's conversion table. Other data and references—parent state, bootstrap settings, method Arrays, eternal branches and service references—are supplied explicitly when creating `lmx_message` or `lmx_thread`. An ordinary L3 Thread can use the same facilities as R0 when given the necessary values. Sending a Message to an unrelated actor does not change the recipient's conversion table.
 
+<a id="one-owner-one-active-turn"></a>
 #### 15.5.1. One owner, one active turn
 
 An executing Message has FIFO mail and at most one active turn. A turn consumes at most one admitted input. Different Messages may run concurrently. An empty mailbox alone does not complete a background algorithm; its execution mechanism keeps checking mail until a stopping condition.
@@ -3344,7 +3345,7 @@ L3 retains structural calls, graph editing, arrays, pointers, tables, messages, 
 
 A `c.*` call crosses an adapter boundary. Checking the LMX side of that call does not instrument or sandbox the C function's body, its allocator, or its memory operations. A level is also not a statement of computational purity or user authority: those have their own contracts.
 
-The interpreter executes the constructed LMX graph, not source text or L1. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter. The choice belongs to the whole Thread and is made at `endturn`. A known native call can become a direct C call. A body consisting only of field fillings need not have a separate machine implementation when the common semantics can be preserved without one.
+The interpreter executes the constructed LMX graph, not source text or L1. Calls in each mode are described in [15.5.1](#one-owner-one-active-turn). The choice belongs to the whole Thread and is made at `endturn`. A known native call can become a direct C call. A body consisting only of field fillings need not have a separate machine implementation when the common semantics can be preserved without one.
 
 #### 16.1.1. L2 values and C expressions
 

@@ -21,9 +21,9 @@ Written receivers, modifiers and expressions remaining after constant folding, i
 <a id="interpreter-jit-stages"></a>
 ## Shared interpreter operations and the runtime SLJIT stage
 
-Complete the common parser and Expression grouper first. The kernel then completes one program graph, Message/Thread, directed `satisfies`, the Message-local primitive conversion table, the `test` receiver and the migration of every project script to L3. Share target selection, argument reception, physical places, owner/root lifetime, result and exit handling. Keep actor-local data out of shared machine code. Preserve level-specific checks, hidden ABI arguments, calls with a known target, and cleanup on `return`, failure, `finally` and `endturn`. The interpreter visits the chosen arm; a generator emits both control-flow arms without executing user code. Choose a walker before body entry so effects are observed once.
+Complete the common parser and Expression grouper first. The kernel then completes one program graph, Message/Thread, directed `satisfies`, the Message-local primitive conversion table, the `test` receiver and the migration of every project script to L3. Share target selection, argument reception, physical places, owner/root lifetime, result and exit handling. Keep actor-local data out of shared machine code. Preserve level-specific checks, hidden ABI arguments, calls with a known target, and cleanup on `return`, failure, `finally` and `endturn`. The interpreter visits the chosen arm; a generator emits both control-flow arms without executing user code. The mode of a Thread is chosen at `endturn`, so effects are observed once.
 
-Every build excludes `third_party` until kernel acceptance. Full runtime SLJIT follows that boundary. Its acceptance covers all four interpreter/native call directions, explicit compilation with interpreted build tests before installation, direct known calls, fallback on unsupported targets, and separate measurements of generation time, code size, memory and run time. [Interpreter/JIT design](INTERPRETER_AND_NATIVE.md#kernel-before-jit) · [Runtime implementation and checks](../../projects/kernel-runtime.md#jit-rollout).
+Every build excludes `third_party` until kernel acceptance. Full runtime SLJIT follows that boundary. Its acceptance covers the interpreter→interpreter, interpreter→native and native→native call directions, explicit compilation with interpreted build tests before installation, direct known calls, and separate measurements of generation time, code size, memory and run time. [Interpreter/JIT design](INTERPRETER_AND_NATIVE.md#kernel-before-jit) · [Runtime implementation and checks](../../projects/kernel-runtime.md#jit-rollout).
 
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. Semantic analysis at compilation or interpretation resolves each square Structure from the graph, by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
@@ -125,8 +125,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 9. **Explicit native updates.** Graph edits do not invalidate native or trigger compilation.
    Successful explicit compilation followed by the endturn boundary makes the prepared update
    effective at the next entry. Known native calls may remain direct C calls.
-10. **Observable behavior controls optimization.** Types, selected places, initialization state,
-    effects, lexical links, privacy, and lifetime must agree across native/walker combinations.
+10. **Observable behavior controls optimization.** Types, selected places, initialization state, effects, lexical links, privacy, and lifetime must agree between interpreted and native execution.
     The [zero-payload `uninit` rule](LMX_semantics.en.md#uninit-zero-payload)
     resolves P01 and supersedes the former reserved-cell and first-write retagging descriptions.
 
@@ -925,7 +924,7 @@ the current activation under their ordinary block contract. Control-body selecti
 written groups, source parents, and the enclosing activation; it does not recursively unwrap
 all single-field groups or flatten nested scopes.
 
-All four native/walker call directions transport lexical owners, explicit supply and per-invocation places. Repeat binding and admission for every call. A global lookup keyed by source DATA would conflate distinct activations. Leave inactive intermediate descriptions untouched. A reference to CODE alone does not capture an ended activation ([norm](LMX_semantics.en.md#retained-data-frame)).
+The interpreter→interpreter, interpreter→native and native→native call directions transport lexical owners, explicit supply and per-invocation places. Repeat binding and admission for every call. A global lookup keyed by source DATA would conflate distinct activations. Leave inactive intermediate descriptions untouched. A reference to CODE alone does not capture an ended activation ([norm](LMX_semantics.en.md#retained-data-frame)).
 
 <a id="root-activation"></a>
 Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
@@ -1002,15 +1001,13 @@ For a native-to-native call, known own actual/autofill inputs may be ordinary T 
 transparent caller place a hidden address of its cell. The fallback still gives an own place.
 Existing adapters must preserve the selected place's owner, type, initialization state,
 restrictions, address behavior, and immediate visibility of writes. A raw native local has no
-TypeRef prefix before it; its type and state follow the call/place contract. The language type
-stays T for native→native, native→walker, walker→native, and walker→walker.
+TypeRef prefix before it; its type and state follow the call/place contract. The language type stays T for native→native, interpreter→native, and interpreter→interpreter.
 
 The language call-site context survives service dispatch/bridge functions and raw-fragment
 forwarding. Dynamic targets use the existing allowed local-context access, without static
 transitive accumulation of all descendants' needs. Different hidden place modes may require
 different prepared variants or a correct existing adapter; an explicit signature alone does
-not prove that a particular native entry is suitable. Missing native code follows the ordinary
-supported walker/native choice and does not trigger hidden compilation.
+not prove that a particular native entry is suitable. In an interpreted Thread a call whose target has no native entry is interpreted. Nothing is compiled implicitly.
 
 Addresses follow ordinary lifetime: a transparent binding or raw fragment does not retain an
 ended caller. At yield, the chosen binding remains part of the saved activation and is not
@@ -1294,7 +1291,7 @@ only checks actually run. Historical receipts do not prove this edition's behavi
 | Import/copy/merge | Ordinary CODE arguments everywhere, admitted arities, constant-root import, stream/group distinction, no implicit destination source, distinct copy slots sharing originals; deep merge map preserving copied graph relationships |
 | Operators | One template, an inferred type descriptor first, separate operand positions, explicit depth last, consumer-defined value/place/raw demand and no hidden call on dereference |
 | Expression effects | Demand dependencies, low-priority assignment, identical precedence for C counterparts and asymmetric power, short-circuit skipping, one effect per occurrence/evaluation |
-| Native and lifetime | All four native/walker crossings preserve selected places and types; correct typed-result storage; no raw-stack name search or lifetime extension |
+| Native and lifetime | Three call directions (native → native, interpreter → native and interpreter → interpreter) preserve selected places and types; correct typed-result storage; no raw-stack name search or lifetime extension |
 | Codec and explicit compilation | Round-trip source forms and graph identity; process-local rebinding; no automatic native invalidation; compile/endturn and cleanup boundary |
 
 Implementation acceptance should exercise the changed common mechanisms with the relevant
@@ -1416,8 +1413,7 @@ compatible immutable shapes, avoid reparsing identical text where a standard
 graph constructor suffices, and preserve copy’s stored-address sharing and
 merge’s common graph map with corresponding actual parents. Independent
 per-instance mutable state is constructed explicitly, including through deep
-merge; copying pointers alone does not create it. Compilation stays explicit. The interpreter,
-native path and both transitions must pass the same acceptance cases.
+merge; copying pointers alone does not create it. Compilation stays explicit. The interpreter, the native code and calls from the interpreter into it must pass the same acceptance cases.
 
 The [source acceptance matrix](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md)
 includes mixed payload types, arbitrary finite arity, void, nullary functions,

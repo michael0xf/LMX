@@ -292,8 +292,7 @@ The native entry description records the actual place contract. One body may hav
 
 An ordinary native local has no arena header `[type][value]` ([L2 §3](L2_spec_en.md#value-record)): its type cannot be read
 from a TypeRef prefix before its address. The type, the access mode, the initialization state and the applicable restrictions of the place follow
-the common place representation and the call contract. The four combinations -- native to native, native to walker,
-walker to native, walker to walker -- give one observable behaviour: `x` has one logical type `T`, and a permitted
+the common place representation and the call contract. The three call directions -- native to native, interpreter to native and interpreter to interpreter -- give one observable behaviour: `x` has one logical type `T`, and a permitted
 write changes the same logical place. For a run-time target unknown at translation the existing
 mechanism of access to the permitted local contexts is kept; the raw C stack is not explored as a dictionary of LMX names,
 and there is no static transitive closure of requirements.

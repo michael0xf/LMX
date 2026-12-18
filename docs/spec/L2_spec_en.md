@@ -648,8 +648,7 @@ The native entry description records the actual place contract. One body may hav
 
 An ordinary native local has no arena header `[type][value]` ([§3](#value-record)): its type cannot be read
 from a TypeRef prefix before its address. The type, the access mode, the initialization state and the applicable restrictions of the place follow
-the common place representation and the call contract. The four combinations -- native to native, native to walker,
-walker to native, walker to walker -- give one observable behaviour: `x` has one logical type `T`, and a permitted
+the common place representation and the call contract. The three call directions -- native to native, interpreter to native and interpreter to interpreter -- give one observable behaviour: `x` has one logical type `T`, and a permitted
 write changes the same logical place. For a run-time target unknown at translation the existing
 mechanism of access to the permitted local contexts is kept; the raw C stack is not explored as a dictionary of LMX names,
 and there is no static transitive closure of requirements.
@@ -712,7 +711,7 @@ sys.endturn() ends the current turn through the common exit mechanism. Registere
 
 Ordinary turn-boundary processing follows cleanup. The receiver itself changes neither running nor success and does not complete the Message; a subsequent turn starts at its ordinary entry.
 
-Before the boundary, edit-application timing may differ between walker and native. After successful explicit compilation and endturn the next entry uses the prepared update.
+Before the `endturn` boundary, edit-application timing may differ between the interpreter Thread and native code. After successful explicit compilation and endturn the next entry uses the prepared update.
 
 Endturn alone detects no changes, compiles nothing, and publishes no locals; it is not flush. Old machine code is not released while its frames and finally cleanups are still executing. [Norm](LMX_semantics.en.md#endturn-receiver).
 
@@ -811,7 +810,7 @@ Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 - Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 - The interpreter uses the standard `satisfies` automatically at reached calls, checking used fields at every nesting level explicitly accessed by Consumer. Contextual reception uses this same admission
   contract rather than a permanent certificate for all future calls.
-- After clean-graph construction and L1/C generation, required build tests run in interpretation mode on the graph being accepted through ordinary build/receiver contracts, before machine compilation. Required runtime tests run at their reached admission sites. Test, candidate and helper calls made inside that interpreted run follow ordinary dispatch; it is not a bypass of the interpreted mode. Merely storing a `test` form
+- After clean-graph construction and L1/C generation, required build tests run in interpretation mode on the graph being accepted through ordinary build/receiver contracts, before machine compilation. Required runtime tests run at their reached admission sites. Test, candidate and helper calls made inside that interpreted run follow ordinary dispatch; the run stays in the interpreted mode of its Thread. Merely storing a `test` form
   in nested DATA does not execute it or add a discovery pass.
 
 Target resolution does not run defaults, converters or tests speculatively
@@ -943,11 +942,11 @@ In L2, `c.*` accesses C. A `py.*` target is resolved at execution in the selecte
 
 `os` selects a target-platform branch but introduces no separate comparison of branches for equal method sets, signatures, or serialized contracts. Differences between branches are not errors in themselves. Selected declarations and bodies use the ordinary L2 mechanisms; wherever a receiving site requires compatibility, the ordinary `satisfies` admission and its address map apply, as outside `os`. Selecting a branch creates neither an additional common interface nor a private `os` admission mechanism.
 
-The existing `os` receiver selects a branch for the target platform before its contents are semantically processed; no separate new operator is needed. Common structural parsing identifies the branches, but unselected declarations and bodies undergo no name resolution, type or contract checking, dependency collection, or code generation. Their `include`/`define`/`predef` do not add dependencies or declarations to the selected variant. Selected contents pass through the same common L2 pipeline as outside `os`, including ordinary native and walker execution for supported bodies, without a private parser, interpreter, or fallback native route. The target platform is consistent across translation stages, not accidentally determined by the translator host. This is the required translation contract.
+The existing `os` receiver selects a branch for the target platform before its contents are semantically processed; no separate new operator is needed. Common structural parsing identifies the branches, but unselected declarations and bodies undergo no name resolution, type or contract checking, dependency collection, or code generation. Their `include`/`define`/`predef` do not add dependencies or declarations to the selected variant. Selected contents pass through the same common L2 pipeline as outside `os`, including ordinary native and interpreted execution for supported bodies, without a private parser, interpreter, or fallback route. The target platform is consistent across translation stages, not accidentally determined by the translator host. This is the required translation contract.
 
 Platform headers and names occurring only in an unselected branch are not required for the selected variant. Its ordinary code may call a method declared only in the selected branch, without a counterpart declaration in the others. Translating every alternative into L1/C and then hiding the unselected ones with C `#ifdef` does not satisfy this rule; their dependencies, declarations, and bodies are not generated. Common structural parsing of the source does not imply semantic translation of an unselected branch.
 
-This exclusion of branches is a translation obligation. It does not require storing the result of translation-time selection or preparation as a prerequisite for the walker: the walker executes the current graph under [§2.1](#interpretable-tree), not a mandatory translator record of the selected body.
+This exclusion of branches is a translation obligation. It does not require storing the result of translation-time selection or preparation as a prerequisite for the interpreter: the interpreter executes the current graph under [§2.1](#interpretable-tree), not a mandatory translator record of the selected body.
 
 `satisfies` remains the ordinary admission of selected contents, not a static comparison of alternative platform implementations or a mechanism for suppressing their translation. Statically known interfaces are checked during construction; prepared native L2 adds no runtime checks, while the interpreter uses that standard mechanism at reached calls. Explicit checks and required behavioral tests keep the common [§14 phases](#satisfies). The existing `os` contract requires neither a second admission engine nor approval of a new operator.
 

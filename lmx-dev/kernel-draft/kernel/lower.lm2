@@ -552,6 +552,10 @@ Lower:
             if: LowerOut\text_lmx_to_int\add(out method_name) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || LowerOut\text_bytes_count_to_int\add(out job\prefix\bytes job\prefix\used) != 0 || LowerOut\text_bytes_count_to_int\add(out job\body\bytes job\body\used) != 0
                 return: 2
             unit\methods[at]\bytes := out\used - unit\methods[at]\start
+            # where the environment names LMX_LOWER_TRACE, the block of the method as one line (the shadow of the walk matches the lines of the method with it)
+            if: Platform\name\environment("LMX_LOWER_TRACE") != 0
+                if: Lower\job_start_before_to_int\block(job unit\methods[at]\start unit\methods[at]\bytes) != 0
+                    return: 2
             unit\method_count := unit\method_count + 1U
             # how deep the groups above the methods go, which the stack of the walk over them is made for
             levels :size_t 2U
@@ -1004,6 +1008,37 @@ Lower:
         start :size_t
         before :size_t
         return: int
+        # one line for a method that was lowered, when the environment names LMX_LOWER_TRACE: M, the module, the group and the method, and its block (the line of its name, the lines of its prefix and
+        # of its body) from `start` for `before` bytes of the bodies of the unit, each line break written as ~, each part parted from the next by |; 1 where memory is short
+        block:
+            grouping :@ExpressionWalk job\grouping
+            binding :@BindingWalk grouping\binding
+            arena :@KernelArena binding\arena
+            unit :@LowerUnit job\unit
+            out :@LowerText unit\bodies
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            top :@KernelLmx binding\group
+            while: top != 0 && top\parent != 0
+                top := top\parent
+            LowerOut\text_word_to_int\add(line "M|")
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) top)))
+            LowerOut\text_char_to_int\put(line '|')
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) binding\group)))
+            LowerOut\text_char_to_int\put(line '|')
+            LowerOut\text_lmx_to_int\add(line Names\arena_address\lookup(arena (cast: (@) binding\code)))
+            LowerOut\text_char_to_int\put(line '|')
+            size_t: i := start, stop := start + before
+            while: i < stop
+                if: out\bytes[i] = '\n'
+                    LowerOut\text_char_to_int\put(line '~')
+                else:
+                    LowerOut\text_char_to_int\put(line out\bytes[i])
+                i := i + 1U
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            return: 0
         # one line for an expression that was written, when the environment names LMX_LOWER_TRACE: T, the module, the group and the method that it stands in, the TYPE of its node as the head of a TYPE
         # writes it (? where none is spelled) and its text, each parted from the next by |; 1 where memory is short
         traced:

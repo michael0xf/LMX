@@ -811,7 +811,7 @@ Expression:
             if: row\class = Binding\classes\valued && count > 1U
                 return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             if: row\class = Binding\classes\plain
-                if: (RecordWords\RecordWord\code(arena head) = RecordWords\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\type_word) && count != 1U
+                if: (RecordWords\RecordWord\code(arena head) = RecordWords\const\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\const\type_word) && count != 1U
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             return: 0
         # the items of a declaration group, the roots of its list: an operand that is an atom, a NAME declared bare, or an assignment := whose left operand is one;

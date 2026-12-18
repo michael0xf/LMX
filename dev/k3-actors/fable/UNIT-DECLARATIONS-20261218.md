@@ -138,6 +138,8 @@ What I checked of them (read, not run):
 - The unit carries no data-model check: no sentence asks for it.
 - The literals of the atomics and of the tls runtime stay for the first self-translation; they must be gone before
   the ACCEPTANCE of the first build, by `CORE.md:210-213`.
+- The atomics become three prototype records, three constants and ordinary doors (6.1). `volatile` is a difference
+  of spelling only; it does not change the machine call.
 
 ### 6.1 The atomics as ordinary C doors: the record kinds cover them
 
@@ -158,6 +160,10 @@ is "the GNU-family builtins, which tcc lacks", `:60`):
 "An element of `prototype:` is a named Structure read like a method's DATA: its declaration fields are the
 parameters in order and `return: T` is the result; without `return:` the result is `void`"
 (`docs/spec/L1_spec_en.md`, §21); `L1EmitHeader parts\prototypes` prints it (`l1_emit_header.lm2:354`).
+
+The coding instruction already names them as doors: "the doors `c.__atomic_*` with `c.__ATOMIC_*`"
+(`docs/spec/L2_L3_CODING_INSTRUCTION.md:302`). The kernel's sources write `c.LMX_ATOMIC_*` instead, the names of
+the hand-written macros.
 
 **So yes: three prototypes and three constants, no new record form, and the receiver `atomic_text` goes.** Two
 things to know before it is written:
@@ -188,18 +194,14 @@ function-pointer types and prototypes". The kernel already has a fifth kind for 
 `sys.c\tls:`, which prints a variable per field; a plain process-wide variable has no such registry. And the key
 is by its nature process-wide: it is what finds the current Thread, so it cannot live in a Thread's arena.
 
-Two roads, for the lead:
+**Road a, a compiler thread-local, is closed** (the lead ran the test, 18 December): the pinned TinyCC 0.9.27
+accepts neither `__thread` nor `_Thread_local` ("';' expected"). That is the reason for `LMX_USE_PTHREAD_TLS`.
 
-1. **Without a key at all** (D): where the compiler has thread-local variables, the three places are printed from
-   the `tls:` registry as they are in the other branch today (`static LMX_THREAD_LOCAL T name = 0;`,
-   `tls_fields\write` with `native` 1), and no runtime text exists. Why the builds set `LMX_USE_PTHREAD_TLS` I did
-   not find written: `native_syntax.py:60-62` gives a reason for libatomic only. **Not verified:** whether the
-   pinned TinyCC accepts `__thread`. If it does, the whole tls runtime simply goes.
-2. **With the key:** the three functions become kernel methods, and the three objects need a record kind for a
-   process-wide C variable. **Silent:** no document names one. `PTHREAD_ONCE_INIT` is a macro initializer; it goes
-   away if the stub creates the key once at start, before any Thread exists, instead of `pthread_once`.
+**Road b, with the key** (the lead's shape): the stub creates the key once at start, before any other Thread
+exists, so `pthread_once` and its object go; the status is the stub's check at that moment, so it goes too. One
+object remains, the key, and a record kind for a process-wide C variable is still **silent**.
 
-For the first self-translation, with one Thread and one OS thread, either road gives the same behaviour.
+**Road c, no key at all: the method receives its Thread.** See 6.5.
 
 ### 6.3 Function-pointer types written `Name :: DATA`
 
@@ -229,3 +231,49 @@ Which chain of calls reaches each, and whether every chain passes through the pa
 parser service, `Post`, `Deliver`, `Schedule`, `Settle`, `ThreadMail`): *asked*. My expectation, **not verified**:
 the carrier and the sleep are reached only through them, and the clock through `Clock` from the turn limit of a
 Thread, which `Thread … create` takes even for the one Thread.
+
+### 6.5 Road c: does a method FIND its current Thread, or receive it?
+
+**No sentence asks a method to find its Thread. Three sentences say it is given, and one cannot be met by a
+search under the pthread key.**
+
+- The activation is prepared WITH its Thread: "2. Prepare the invocation's separate CODE state and ordinary
+  Thread/control context; retain the applicable active DATA-owner links." (`docs/spec/kernel-implementation.en.md:943`)
+- A direct call may carry it: "A known native-to-native call may be emitted directly in C with actual values and
+  necessary hidden place/context arguments." (`K:1151-1152`); "Known native-to-native calls remain direct machine
+  calls with the required explicit and hidden parameters." (`CORE.md:790-792`)
+- The start of a Thread hands it over: "Internal Thread launch parameters and the native method's local graph
+  pointer are runtime concerns, not user arguments or hidden graph fields." (`K:933-935`); "R0's compiled form is
+  an ordinary C method with a local pointer to the R0 graph." (`CORE.md:293-294`)
+- **The one that excludes a search:** "The read is a direct relaxed load of `running` of the current Thread, not a
+  call." (`CORE.md:783`). Under the key the current Thread is found by `pthread_getspecific`, which IS a call. So
+  translated code can meet this sentence only if the Thread, or the address of its `running`, is already in the
+  activation.
+- The form `sys.c\tls:` is only LISTED, as one of five forms "with their bootstrap translation"
+  (`docs/spec/L2_L3_CODING_INSTRUCTION.md:300-304`). Nothing requires the kernel to use it.
+
+And the Thread is reachable from what a kernel method already receives: the roots of an arena hold it
+(`layout.lm2:64`, the field `thread` of `KernelRootFields`; read so in `executor.lm2:41-47`). One arena belongs to
+one Message and is "not accessed concurrently by several threads" (`K:257-258`). Most kernel methods take the arena
+as their first formal.
+
+**Who reads the three places today** (the whole kernel; the reach of each is Haiku's, *asked*):
+
+| Place | Written | Read | For what |
+| --- | --- | --- | --- |
+| `lmx_thread_current` | `Thread\item\make_current` (`thread.lm2:65`) | Only `Thread\ref_lmx\current` (`thread.lm2:60`), which 24 call sites in 15 modules ask: `arena` 1, `thread` 2, `executor` 1, `sys` 2, `parser_service` 2, `deliver` 1, `callback` 3, `running_work` 2, `collection` 1, `lowered` 2, `actual_attempt` 1, `array_snapshot` 1, `translation_map` 1, `translation_packet` 1, `translation_service` 3 | In the tool's part of the kernel: `Arena\chunk_size\create` records the creator of an arena, to count live arenas (`arena.lm2:32-35`). |
+| `lmx_counts` | `Counts\set\run` (`counts.lm2:12-14`), from `make_current` (`thread.lm2:71`) | `Counts\add\run`, `Counts\value\run` (`counts.lm2:20`, `:33`) | "what the checks count on this OS thread": allocations, growth, searches, name rows (`memory.lm2:108-133`). `Memory\observed\…` is called from `arena.lm2:98-99`, `:469`, `:491`, `arrays.lm2:258`, `:276`, `tables.lm2:102`, `conversion_index.lm2:47`, `:104`, `collection.lm2:445`. |
+| `lmx_unattributed` | `Counts\add\run` (`counts.lm2:22`) | `Counts\value\run` (`:32`) | The count of observations made with no current Thread; a diagnostic. |
+
+**What road c asks, as far as the source shows (D, not traced by a tool):**
+
+1. The reads of the current Thread in the tool's part are few, and each stands in a method that has the arena or
+   is called by one that has it. The creator of an arena is known to whoever creates it.
+2. The counters are the hard part: `Memory`'s methods take no arena and no Thread ("counted and read by Memory
+   without any knowledge of Thread", `counts.lm2:1`), and they serve the tests' counts, not the language. Either
+   they receive the record of the counters, or the counting leaves the product and stays a matter of the tests.
+   **Silent:** no document sentence I found asks for these counters at all.
+3. With the two above done, no tls place is left, so neither the key nor a record kind for a C variable is needed.
+
+It is a change of many call sites outside the tool's part too (the actors that leave the first build), so it
+fits the lead's timing: after the first self-translation, before the acceptance.

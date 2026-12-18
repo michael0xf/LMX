@@ -420,16 +420,19 @@ WalkCheck:
                         if: used > 0U && written[used - 1U] = '\n'
                             used := used - 1U
                 # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
-                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                # an index, `p[` and its closing bracket, is written so whether the reader made a Frame or a square field of it
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame || Printer\arena_place\field(arena slot) = Printer\field\square
                     callname :@KernelLmx Names\arena_slot\lookup(arena slot)
                     lastchar :char 0
                     if: callname != 0
                         lastchar := ((cast: (@char) callname\storage))[length(callname) - 1U]
                     if: lastchar = '['
                         written[used] := ']'
+                        used := used + 1U
                     else:
-                        written[used] := ':'
-                    used := used + 1U
+                        if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                            written[used] := ':'
+                            used := used + 1U
             written[used] := '<'
             used := used + 1U
             if: cell\type != 0

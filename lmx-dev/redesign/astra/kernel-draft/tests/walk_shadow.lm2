@@ -161,7 +161,26 @@ WalkShadow:
                         return: 1
                     LowerOut\text_lmx_to_int\add(made name)
                     LowerOut\text_char_to_int\put(made '|')
+                    started :ulong Clock\ulong\now()
+                    finds_before :size_t state\finds
+                    scanned_before :size_t state\scanned_cells
+                    level_before :size_t state\level_cells
                     outcome :int WalkShadow\state_holder_key_to_int\groups(state (cast: (@KernelLmx) (slots + at)@) made)
+                    # the measure of the module (a line S: its name, the ticks of the clock it took, the searches of names it made and the cells they read): where the time of the walk goes
+                    timing :@LowerText LowerOut\to_ref_text\new()
+                    if: timing != 0
+                        LowerOut\text_word_to_int\add(timing "S|")
+                        LowerOut\text_lmx_to_int\add(timing name)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing (cast: (size_t) (Clock\ulong\now() - started)))
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\finds - finds_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\scanned_cells - scanned_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\level_cells - level_before)
+                        Platform\text\line(timing\bytes)
+                        LowerOut\text_to_int\release(timing)
                     LowerOut\text_to_int\release(made)
                     if: outcome != 0
                         return: outcome

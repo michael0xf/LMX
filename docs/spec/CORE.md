@@ -335,7 +335,10 @@ The interpreter will still call native methods, all the more because it is nativ
 interpreter. The native part stays clean: it carries no API and no provision for the interpreter or for any
 future extension. The interpreter is at least one separate actor, perhaps several, and the compiled native part
 knows nothing of it. An earlier rule that chose the interpreter or native code at every method, from the time of a
-`native` field in LMX, broke the actor architecture and is withdrawn
+`native` field in LMX, broke the actor architecture and is withdrawn. The principle: native code knows only
+compilation at `endturn`; the interpreter is a separate actor, not built yet, needed at least for a full
+compilation, because of `test`. Later every LMX program starts with interpretation, since its launch arguments are
+LMX too
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
 
 ## 2. Physical graph and identity

@@ -13,4 +13,6 @@ external:
             return: 5
         if: PlacesCheck\a\fill(0) != 11
             return: 6
+        if: PlacesCheck\x\lexical_check(0) != 7
+            return: 7
         return: 0

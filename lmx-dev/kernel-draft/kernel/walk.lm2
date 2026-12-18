@@ -670,6 +670,7 @@ Walk:
                         return: 1
                     if: state\want_on != 0 && size[0] = state\want_at
                         state\want_cell := here
+                        state\want_name := Names\arena_slot\lookup(arena here)
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
                     above :@@ here
@@ -702,6 +703,7 @@ Walk:
                                         return: 1
                                     if: state\want_on != 0 && size[0] = state\want_at
                                         state\want_cell := inner + at
+                                        state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                     size[0] := size[0] + 1U
                                 at := at + 1U
                 i := i + 1U
@@ -2261,9 +2263,10 @@ Walk:
                 return: 0
             # the flat route (design 13.12): the formal of the method is a C parameter and is written by the name it was declared with; a place of an outer group needs the owner as a hidden parameter, not yet
             if: state\flat != 0
-                if: steps != 0U
-                    return: Walk\state_form_to_int\note(state "flat_outer")
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
+                    return: 2
+                # a place of an owner above the group is a hidden formal, the address of the place (the call passes it, see hidden): written as the walk writes the dereference of a pointer, `x[0]`
+                if: steps != 0U && LowerOut\text_word_to_int\add(text "[0]") != 0
                     return: 2
                 return: 0
             if: steps = 0U
@@ -2510,8 +2513,48 @@ Walk:
                     if: LowerOut\text_char_to_int\put(text '0') != 0
                         return: 2
                 at := at + 1U
+            state\want_at := at
+            outcome :int hidden()
+            if: outcome != 0
+                return: outcome
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
+            return: 0
+        # the places of the owners above the group of the method that is called, as hidden actuals after the others: `edit\set()` of the group x has no x of its own and writes the x of its lexical owner, so
+        # the call passes the address of that place (`@x` where the caller is the owner itself, the hidden formal `x` where the caller is another group below the owner); a caller that is not below the
+        # owner is a form not written yet. The count of the actuals written is in state want_at
+        hidden:
+            arena :@KernelArena state\arena
+            passed :size_t state\want_at
+            caller :@KernelLmx state\group
+            above :@KernelLmx state\callee\parent\parent
+            while: above != 0 && above\parent != 0 && above\parent\parent != 0
+                hops :size_t 0U
+                walker :@KernelLmx caller
+                while: walker != 0 && walker != above
+                    walker := walker\parent
+                    hops := hops + 1U
+                if: walker = 0
+                    return: Walk\state_form_to_int\note(state "flat_owner")
+                index :size_t 0U
+                while: index < 64U
+                    state\want_name := 0
+                    state\want_on := 1
+                    state\want_at := index
+                    total :size_t 0U
+                    Walk\state_container_cell_size_to_int\before(state above 0 @total)
+                    state\want_on := 0
+                    if: state\want_name = 0
+                        break
+                    if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                        return: 2
+                    if: hops = 0U && LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 2
+                    if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0
+                        return: 2
+                    passed := passed + 1U
+                    index := index + 1U
+                above := above\parent
             return: 0
         # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
         # `const` modifier» (semantics, native L2) and «an operation of finished records and a built-in sign becomes its value when it closes» (CORE 8); the constants are the records of a group that holds

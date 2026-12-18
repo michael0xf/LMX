@@ -85,14 +85,25 @@ def translator_hash(root: Path) -> str:
 
 
 def input_paths(root: Path) -> list[str]:
-    """The repository-relative sources of the translation, as the kernel-3 bootstrap-check manifest lists them (sorted)."""
+    """The repository-relative source FILES of the translation. The kernel-3 bootstrap-check manifest names files and
+    directories; a directory gives every .lm2 file under it (rglob, as the bootstrap reads it). Sorted. A listed input that
+    does not exist is an error, not an empty list."""
     manifest = root / CHECK_MANIFEST
     data = json.loads(manifest.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict) or data.get("format") != CHECK_FORMAT:
         raise ValueError("unsupported bootstrap-check manifest format")
     base = manifest.parent.resolve()
     top = root.resolve()
-    return sorted((base / item).resolve().relative_to(top).as_posix() for item in data["inputs"])
+    files: set[str] = set()
+    for item in data["inputs"]:
+        path = (base / item).resolve()
+        if not path.exists():
+            raise ValueError(f"bootstrap-check input is missing: {item}")
+        candidates = sorted(path.rglob("*.lm2")) if path.is_dir() else [path]
+        for candidate in candidates:
+            if candidate.is_file():
+                files.add(candidate.resolve().relative_to(top).as_posix())
+    return sorted(files)
 
 
 def fingerprint(root: Path, closure: list[str], translator: str, inputs: list[str]) -> str:
@@ -147,9 +158,12 @@ def status(root: Path, runner=subprocess.run) -> dict:
         pin = json.loads(pin_path.read_text(encoding="utf-8"))
         if pin.get("format") != PIN_FORMAT:
             return _unavailable("stale", "the pin is of an older format: rebuild the checker")
-        inputs = input_paths(root)
-        if inputs != sorted(pin["inputs"]) or not all((root / rel).is_file() for rel in inputs):
-            return _unavailable("stale", "the input list of the bootstrap-check manifest changed, or a listed input is missing")
+        try:
+            inputs = input_paths(root)
+        except ValueError as error:
+            return _unavailable("stale", f"the input list cannot be read: {error}")
+        if inputs != sorted(pin["inputs"]):
+            return _unavailable("stale", "the input list of the bootstrap-check manifest changed: a file was added, removed or renamed")
         current = fingerprint(root, pin["closure"], translator_hash(root), pin["inputs"])
     except (OSError, KeyError, ValueError):
         return _unavailable("stale", "the pin or a file of its closure cannot be read")
@@ -254,6 +268,13 @@ def reached_files(run_dir: Path) -> list[str]:
     return sorted({mapping[name] for name in names})
 
 
+def translated_files(run_dir: Path) -> list[str]:
+    """The repository-relative files the translation read: the sources of its closure.json, mapped through the request's sourceMapping."""
+    closure = json.loads((run_dir / "closure.json").read_text(encoding="utf-8"))
+    mapping = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))["sourceMapping"]
+    return sorted(mapping[item["path"]] for item in closure["sources"])
+
+
 def rebuild(runner) -> dict:
     """Phase 1: translate the entry with the bootstrap (it publishes the C and the closure of the entry) and write the request.
     The machine lock is held for the translation; nothing is compiled on Windows."""
@@ -269,6 +290,9 @@ def rebuild(runner) -> dict:
         if translated.get("result") != "passed":
             raise RuntimeError(f"the translation of the entry did not pass: {translated.get('result')}")
         run_dir = Path(translated["runDirectory"])
+        if translated_files(run_dir) != input_paths(root):
+            raise RuntimeError("the translation read other files than the bootstrap-check manifest lists: "
+                               "fix the manifest, then rerun rebuild-syntax")
         return write_request(root, run_dir / "output.c", reached_files(run_dir), source_commit(root))
 
 

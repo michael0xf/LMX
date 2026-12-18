@@ -133,6 +133,52 @@ class NativeSyntaxTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             ns.finish(self.root)
 
+    def test_input_files_are_the_lm2_files_of_the_listed_directories(self):
+        self.set_inputs(["kernel", "tests"])
+        write(self.root, "lmx-dev/kernel-3/tests/a.lm2", "a\n")
+        write(self.root, "lmx-dev/kernel-3/tests/nested/b.lm2", "b\n")
+        write(self.root, "lmx-dev/kernel-3/tests/notes.txt", "not a source\n")
+        self.assertEqual(ns.input_paths(self.root), sorted([
+            "lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/a.lm2", "lmx-dev/kernel-3/tests/nested/b.lm2",
+            "lmx-dev/kernel-3/tests/sample.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"]))
+
+    def test_pin_goes_stale_when_a_file_is_added_to_a_listed_directory(self):
+        self.set_inputs(["tests"])
+        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
+        write(self.root, "lmx-dev/kernel-3/tests/new_probe.lm2", "new\n")
+        state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
+        self.assertEqual(state["state"], "stale")
+        self.assertIn("input list", state["reason"])
+
+    def test_pin_stays_fresh_when_a_non_source_file_is_added_to_a_listed_directory(self):
+        self.set_inputs(["tests"])
+        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
+        write(self.root, "lmx-dev/kernel-3/tests/notes.txt", "not a source\n")
+        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "fresh")
+
+    def test_pin_goes_stale_when_a_file_is_removed_from_a_listed_directory(self):
+        self.set_inputs(["tests"])
+        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
+        (self.root / "lmx-dev/kernel-3/tests/sample.lm2").unlink()
+        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
+
+    def test_a_listed_input_that_does_not_exist_is_an_error(self):
+        self.make_pin(SHA_A)
+        self.set_inputs(["kernel/missing.lm2"])
+        with self.assertRaises(ValueError):
+            ns.input_paths(self.root)
+        state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
+        self.assertEqual(state["state"], "stale")
+        self.assertIn("cannot be read", state["reason"])
+
+    def test_translated_files_are_the_sources_of_the_run_mapped_to_the_repository(self):
+        run = self.root / "run"
+        run.mkdir()
+        (run / "closure.json").write_text(json.dumps({"sources": [{"path": "b.lm2"}, {"path": "a.lm2"}]}), encoding="utf-8")
+        (run / "request.json").write_text(json.dumps({"sourceMapping": {
+            "a.lm2": "lmx-dev/kernel-3/kernel/reader.lm2", "b.lm2": "lmx-dev/kernel-3/tests/sample.lm2"}}), encoding="utf-8")
+        self.assertEqual(ns.translated_files(run), ["lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/sample.lm2"])
+
     def test_status_is_stale_for_a_pin_of_an_older_format(self):
         pin = self.make_pin()
         pin["format"] = "lmx-syntax-pin-1"

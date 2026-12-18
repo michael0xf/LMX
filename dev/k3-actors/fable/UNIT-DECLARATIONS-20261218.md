@@ -131,3 +131,101 @@ What I checked of them (read, not run):
 - `Lower\arena_slot_to_int\type_text` (`lower.lm2:317-`) calls ONE method of Binding,
   `Binding\arena_list_at_to_size_t\after` (`:329`), which by its name is a position in a list of cells. It is
   the one call to look at: if it reads the graph and not Binding's log, the three methods move as they are.
+
+## 6. The lead's decisions (Opus, 18 December), and three checks he ordered
+
+- The whole registry of layouts is printed.
+- The unit carries no data-model check: no sentence asks for it.
+- The literals of the atomics and of the tls runtime stay for the first self-translation; they must be gone before
+  the ACCEPTANCE of the first build, by `CORE.md:210-213`.
+
+### 6.1 The atomics as ordinary C doors: the record kinds cover them
+
+CORE's kinds are "records, constants, function-pointer types and prototypes" (`CORE.md:210-211`).
+
+What the hand-written text holds (`l1_receivers.lm2:262`), in the branch that every build of today takes
+(`CFLAGS = "-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"`, `tools/lmx_dev/native_syntax.py:62`; the other branch
+is "the GNU-family builtins, which tcc lacks", `:60`):
+
+| The text | As a record | Kind |
+| --- | --- | --- |
+| `extern void __atomic_load(size_t, const volatile void *, void *, int);` | `prototype:` with `__atomic_load`: `size :size_t`, `place :@`, `result :@`, `order :int`, no `return:` | prototype |
+| `extern void __atomic_store(size_t, volatile void *, void *, int);` | the same with `value :@` | prototype |
+| `extern void __atomic_exchange(size_t, volatile void *, void *, void *, int);` | the same with `value :@`, `result :@` | prototype |
+| `#define LMX_ATOMIC_RELAXED 0`, `…ACQUIRE 2`, `…RELEASE 3` | three constants of `int` | constant |
+| `#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(size, place, result, order)` and its two neighbours | nothing: the macro only renames. `memory.lm2:141-170` already passes exactly these four or five arguments, so each call becomes `c.__atomic_load(sizeof(int) flag @loaded order)`. | — |
+
+"An element of `prototype:` is a named Structure read like a method's DATA: its declaration fields are the
+parameters in order and `return: T` is the result; without `return:` the result is `void`"
+(`docs/spec/L1_spec_en.md`, §21); `L1EmitHeader parts\prototypes` prints it (`l1_emit_header.lm2:354`).
+
+**So yes: three prototypes and three constants, no new record form, and the receiver `atomic_text` goes.** Two
+things to know before it is written:
+
+1. **The qualifiers.** libatomic declares `const volatile void *` and `volatile void *`. A record gives `@`, which
+   prints `void *`. The call is the same machine call. Whether a prototype record can state `volatile` at all I did
+   not find; no kernel record uses it.
+2. **It fixes the provider.** The road removes the second branch, the compiler's builtins, which take three
+   arguments and no size. With TinyCC as the only compiler (`AGENT_RULES.md#tinycc-only`) that branch is unused.
+   A builtin cannot be declared by a prototype, so a compiler without libatomic would need another road.
+
+### 6.2 The tls runtime: doors cover its calls, but it is code and two process-wide objects
+
+What the hand-written text holds (`l1_receivers.lm2:249-299`), in the pthread branch that every build takes:
+
+| The text | What it is | Covered by |
+| --- | --- | --- |
+| `#include <pthread.h>`, `<stdio.h>`, `<stdlib.h>` | includes | `include:` items |
+| `typedef struct LmThreadState { … }` with the three places | a record | Already a record: the registry `tls:` (`thread_tls.lm2:1-5`); it would stand in `layout:` as a record of three fields. |
+| `pthread_key_create`, `pthread_once`, `pthread_getspecific`, `pthread_setspecific`, `malloc`, `free`, `fputs`, `exit` | calls of C functions | Ordinary doors, declared by the three headers. No prototype record is needed. |
+| `lm_tls_fail`, `lm_tls_create_key`, `lm_tls_state` | three C FUNCTIONS with bodies | Not declarations at all: they become ordinary methods of the kernel, written in L2 with those doors. |
+| `LMX_TLS_PLACE(name)` as `lm_tls_state()->name` | a rewriting of `c.lmx_thread_current` | An ordinary path: the three readers (`thread.lm2:60`, `counts.lm2:20-22`, and `Thread … make_current`) read the field of the record that the method returns. |
+| `LMX_TLS_RELEASE()` | code | An ordinary method, called where the stub ends. |
+| `static pthread_once_t lm_tls_once = PTHREAD_ONCE_INIT; static pthread_key_t lm_tls_key; static int lm_tls_key_status;` | three process-wide C OBJECTS | **Nothing.** |
+
+**So the four kinds cover everything except the three objects.** A C variable is none of "records, constants,
+function-pointer types and prototypes". The kernel already has a fifth kind for exactly this, the registry of
+`sys.c\tls:`, which prints a variable per field; a plain process-wide variable has no such registry. And the key
+is by its nature process-wide: it is what finds the current Thread, so it cannot live in a Thread's arena.
+
+Two roads, for the lead:
+
+1. **Without a key at all** (D): where the compiler has thread-local variables, the three places are printed from
+   the `tls:` registry as they are in the other branch today (`static LMX_THREAD_LOCAL T name = 0;`,
+   `tls_fields\write` with `native` 1), and no runtime text exists. Why the builds set `LMX_USE_PTHREAD_TLS` I did
+   not find written: `native_syntax.py:60-62` gives a reason for libatomic only. **Not verified:** whether the
+   pinned TinyCC accepts `__thread`. If it does, the whole tls runtime simply goes.
+2. **With the key:** the three functions become kernel methods, and the three objects need a record kind for a
+   process-wide C variable. **Silent:** no document names one. `PTHREAD_ONCE_INIT` is a macro initializer; it goes
+   away if the stub creates the key once at start, before any Thread exists, instead of `pthread_once`.
+
+For the first self-translation, with one Thread and one OS thread, either road gives the same behaviour.
+
+### 6.3 Function-pointer types written `Name :: DATA`
+
+"`Name :: DATA` creates a named signature requirement interpreted by the common requirement mechanism"
+(`docs/spec/kernel-implementation.en.md:276`). CORE names "function-pointer types" among the records of the C
+interface, and `L1EmitHeader parts\definitions` prints an `fnptr:` item as a typedef (`l1_emit_header.lm2:298`,
+`L1EmitDecl\fnptr_def_text`). The step between, from a signature in the graph to an `fnptr:` item of the root,
+has no general writer (section 1, row 4).
+
+Which signatures the tool reaches, and the typedef of each: *asked* (Haiku traces every `Name :: DATA` of
+`kernel/` against the reach).
+
+### 6.4 Does the tool reach the callback carrier and the thread parts of `platform.lm2`?
+
+What the source shows (`platform.lm2:112-238`):
+
+- The callback carrier is used at two levels: `Platform\callback_release\release` and `…\done` (`:116-121`), and
+  inside the `os:` block `carrier_callback\start` (`c.lmx_callback_arm`, `c.pthread_create`, `c.lmx_callback_posix`;
+  `:219-232`), which starts an OS thread.
+- The thread parts are the `os:` block's `id` (`c.pthread_self`), `read` (`c.clock_gettime`), `ms\milliseconds`
+  (`c.nanosleep`, `c.sched_yield`).
+- The `os:` block holds no include: `<pthread.h>`, `<sched.h>` and `<windows.h>` are named by no `include:` item of
+  `platform.lm2` (its four are `<stdio.h>`, `<stdlib.h>`, `<limits.h>`, `<dirent.h>`). Where they come from today:
+  *asked*. If only Python adds them, they are a fifth thing written by hand (section 3).
+
+Which chain of calls reaches each, and whether every chain passes through the parts that leave the tool (the
+parser service, `Post`, `Deliver`, `Schedule`, `Settle`, `ThreadMail`): *asked*. My expectation, **not verified**:
+the carrier and the sleep are reached only through them, and the clock through `Clock` from the turn limit of a
+Thread, which `Thread … create` takes even for the one Thread.

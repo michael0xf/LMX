@@ -798,7 +798,7 @@
       "target": "lmx-dev/kernel-draft/tests/walk_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "9d5aae37aad52abb1dcbde64010c59191d4bf53e5476e95a2c4f0ed9fdc5ae7e"
+      "sha256": "6757c38db57212f857b59e2607c53fb448a56ee438ce24ef8000c359851c4ff1"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/walk_shadow.lm2",
@@ -2165,7 +2165,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_check.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_check.lm2",
       "previousActiveSha256": null,
-      "sha256": "9d5aae37aad52abb1dcbde64010c59191d4bf53e5476e95a2c4f0ed9fdc5ae7e"
+      "sha256": "6757c38db57212f857b59e2607c53fb448a56ee438ce24ef8000c359851c4ff1"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_shadow.lm2",

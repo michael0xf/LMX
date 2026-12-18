@@ -501,8 +501,11 @@ Walk:
                 if: (field = Printer\field\record || field = Printer\field\declaration) && Names\arena_slot\lookup(arena cell) = state\wanted
                     seen :int Walk\state_slot_to_int\kept(state cell)
                     state\block := 0
+                    # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
+                    state\scanned := container
                     Walk\state_known_to_int\hit(state seen)
                 if: field = Printer\field\frame
+                    state\scanned := container
                     Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
                 i := i + 1U
             return: 0
@@ -534,6 +537,7 @@ Walk:
         # that declares (or a modifier), 0 where it is not
         headed:
             arena :@KernelArena state\arena
+            owner :@KernelLmx state\scanned
             above :@@ slot
             levels :size_t 0U
             block :@KernelLmx (cast: (@KernelLmx) above@)
@@ -590,6 +594,7 @@ Walk:
                     if: known = 1
                         state\found := type
                     state\block := (cast: (int) (names > 1U))
+                    state\scanned := owner
                     Walk\state_known_to_int\hit(state known)
                 at := at + 1U
             return: 1
@@ -1570,6 +1575,21 @@ Walk:
                 at := at + 1U
             return: 0
     ---
+    state_name_place_to_int:
+        state :@WalkState
+        name :@KernelLmx
+        place :int
+        return: int
+        # one row of the trace of names (step R of the switch): `name|1|place;` where the trace is asked; the step of a path is a variable that stands in a field (5), as Binding says it
+        row:
+            if: state\rows = 0
+                return: 0
+            LowerOut\text_lmx_to_int\add(state\rows name)
+            LowerOut\text_word_to_int\add(state\rows "|1|")
+            LowerOut\text_number_to_int\write(state\rows (cast: (size_t) place))
+            LowerOut\text_char_to_int\put(state\rows ';')
+            return: 0
+    ---
     state_step_to_int:
         state :@WalkState
         step :@@
@@ -1605,12 +1625,14 @@ Walk:
                                 state\pathtype := state\first
                                 state\steptype := state\first
                                 state\container := 0
+                                Walk\state_name_place_to_int\row(state name 5)
                                 return: 0
                         return: Walk\state_form_to_int\note(state "path_level")
                     state\container := inner
                     return: 0
                 state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
                 state\steptype := state\pathtype
+                Walk\state_name_place_to_int\row(state name 5)
                 return: 0
             if: (field = Printer\field\frame || field = Printer\field\square) && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
                 return: indexed()

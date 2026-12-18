@@ -661,3 +661,40 @@ REFUSED 34 1:4 a mark glued to what is no word
 == string_mark_the_reader_does_not_write_stays_a_refusal 14 70 0
 x: "p{(1)x}q"
 REFUSED 99 1:6 form not written yet: a form inside a mark of a string
+== depth_dot_after_a_word_with_a_space_has_no_operation 7 68 0
+a .(0)
+REFUSED 34 1:3 a depth dot with its group and no operation after it
+== depth_dot_with_a_group_that_is_unmatched_is_malformed_first 10 68 0
+x: a .(])
+REFUSED 34 1:6 a depth dot with its group and no operation after it
+== depth_dot_glued_after_c_has_no_operation 9 68 0
+x: c.(1)
+REFUSED 34 1:5 a depth dot with its group and no operation after it
+== depth_dot_glued_after_py_has_no_operation 10 68 0
+x: py.(1)
+REFUSED 34 1:6 a depth dot with its group and no operation after it
+== depth_dot_alone_has_no_operation 8 68 0
+x: .(a)
+REFUSED 34 1:4 a depth dot with its group and no operation after it
+== depth_dot_alone_with_spaces_in_the_group_has_no_operation 12 68 0
+x: .(  a  )
+REFUSED 34 1:4 a depth dot with its group and no operation after it
+== depth_dot_glued_after_a_word_has_no_operation 9 68 0
+x: a.(1)
+REFUSED 34 1:5 a depth dot with its group and no operation after it
+== depth_dot_after_a_word_with_a_space_in_a_field_has_no_operation 10 68 0
+x: a .(1)
+REFUSED 34 1:6 a depth dot with its group and no operation after it
+== depth_dot_with_spaces_in_the_group_after_a_word_has_no_operation 12 68 0
+x: a .(  1)
+REFUSED 34 1:6 a depth dot with its group and no operation after it
+== string_mark_depth_dot_without_operation_is_malformed_and_ignored 19 140 0
+x: "a {.(2)} {ok}"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {.(2)} {ok}""
+      MIX at 10 structure fields=1
+        atom "ok"
+== depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 62 0
+a .(0)+ b
+REFUSED 99 1:3 form not written yet: a dot that no word holds

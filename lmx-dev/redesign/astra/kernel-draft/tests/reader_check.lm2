@@ -242,6 +242,9 @@ ReaderCheck:
             if: record >= 1071U && record <= 1074U
                 return: 1
             # the two records of the backslash glued to what is before it only (`a\ b`, `x: a\ [i] b`): E7 by FABLE-BACKSLASH-1217, written as own cases
+            # the thirteen records of a depth dot with its group and NOTHING after it (421 `x: "a {.(2)} {ok}"`, 268, 423, 463, 464, 476, 719 to 722, 755 to 757): the old reader read the group as the body of a Frame headed `.`; LMX_grammar 3 (:1027, :1603) says that is no depth modifier, so it is malformed (the code 34) and 2.8.3 ignores it inside a string (opus, 18 December). Written from the rule in reader-own-reference.txt
+            if: record = 421U || record = 268U || record = 423U || record = 463U || record = 464U || record = 476U || (record >= 719U && record <= 722U) || (record >= 755U && record <= 757U)
+                return: 1
             return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
     ---
     source_size_comments_exact_expected_bytes_show:

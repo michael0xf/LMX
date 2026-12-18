@@ -1229,6 +1229,28 @@ Reader:
             number :int Scan\text_end_index_start_to_int\number_at(text stop at)
             if: number = 0 && Scan\character\is_word_start_byte(text[at]) = 0
                 if: text[at] = '.'
+                    # LMX_grammar 3 (:1027): «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation», and the production `depth_modifier ::= "." bounded_structure
+                    # operation_or_call` (:1603): a depth dot with its group and NOTHING after it (the end of the text or of the line, or the closer or the separator that ends the field) is no depth
+                    # modifier, so it is malformed, with the code 34 of its own, which a mark of a string ignores (2.8.3: opus, 18 December). What follows the group is the operation of the modifier, the form
+                    # that is not written yet (its Structure holds two fields, which the reading of a Frame headed by the dot would get wrong): any other dot, and a dot with a group and something
+                    # after it, stay code 99. DIFFERENCE FROM THE OLD READER, named: it read the dot with a group and nothing after it as a Frame headed `.` with the group as its body (thirteen records)
+                    if: at + 1U < stop && text[at + 1U] = '('
+                        depth :size_t 0U
+                        k :size_t at + 1U
+                        while: k < stop
+                            if: text[k] = '('
+                                depth := depth + 1U
+                            if: text[k] = ')'
+                                depth := depth - 1U
+                                if: depth = 0U
+                                    break
+                            k := k + 1U
+                        if: k < stop
+                            k := k + 1U
+                            while: k < stop && Text\value\is_horizontal_space(text[k]) != 0
+                                k := k + 1U
+                            if: k >= stop || text[k] = '}' || text[k] = ')' || text[k] = ']' || text[k] = ',' || text[k] = ';' || Text\value\is_line_break(text[k]) != 0
+                                return: Reader\state_code_at_message\refuse(state 34 at "a depth dot with its group and no operation after it")
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dot that no word holds")
                 if: text[at] = '%'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a percent sign")

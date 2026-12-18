@@ -988,6 +988,8 @@ layout:
         unit :@LowerText
         # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten
         form_name :@KernelLmx
+        # the statement being written when the first form not written was met (the shadow tells its source)
+        statement_cell :@@, form_statement :@@
         # the variable of a group that the count of its variables is asked for (Walk state_container_cell_size_to_int before): the one at the position want_at is kept in want_cell while want_on is 1
         want_on :int, want_at :size_t, want_cell :@@, want_name :@KernelLmx
         # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)

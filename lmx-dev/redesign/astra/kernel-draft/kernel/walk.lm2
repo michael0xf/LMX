@@ -171,6 +171,7 @@ Walk:
             if: state\form = 0
                 state\form := form
                 state\form_name := state\wanted
+                state\form_statement := state\statement_cell
             return: 1
     ---
     lmx_text_to_int:
@@ -751,6 +752,7 @@ Walk:
         # a statement at `indent`
         statement:
             arena :@KernelArena state\arena
+            state\statement_cell := slot
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: field = Printer\field\atom
@@ -2710,6 +2712,21 @@ Walk:
                 return: 2
             at :size_t 1U
             while: at < length(holder)
+                # a step with an index, `fields[at]`: the member by its name, then the index in square brackets (L1 spells it as C does)
+                step_name :@KernelLmx Names\arena_slot\lookup(arena operands + at)
+                if: (Printer\arena_place\field(arena operands + at) = Printer\field\frame || Printer\field\square = Printer\arena_place\field(arena operands + at)) && step_name != 0 && length(step_name) >= 2U && (cast: (@char) step_name\storage)[length(step_name) - 1U] = '['
+                    stepped :@KernelLmx (cast: (@KernelLmx) (operands + at)@)
+                    if: length(stepped) != 1U
+                        return: Walk\state_form_to_int\note(state "path_step")
+                    if: LowerOut\text_char_to_int\put(text '\\') != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) step_name\storage) length(step_name)) != 0
+                        return: 2
+                    index_part :int Walk\state_slot_text_to_int\node(state (cast: (@@) stepped\storage) text)
+                    if: index_part != 0
+                        return: index_part
+                    if: LowerOut\text_char_to_int\put(text ']') != 0
+                        return: 2
+                    at := at + 1U
+                    continue
                 if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
                     return: Walk\state_form_to_int\note(state "path_step")
                 if: LowerOut\text_char_to_int\put(text '\\') != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena operands + at)) != 0
@@ -2728,6 +2745,13 @@ Walk:
             if: outcome != 0
                 return: 1
             if: none != 0
+                # the flat route: a call of a method whose group has no result description is a statement and has no value, so no TYPE (semantics, a callable: «its actual parent supplies any result description»);
+                # the TYPE walk of the call has found the method (state callee) and the node is the call itself, a Frame that is no sign or the path `\` whose last step is the call
+                if: state\flat != 0 && state\callee != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame
+                    void_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    void_sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(state\arena slot))
+                    if: void_sign = 0 || Operations\list_node_to_int\usage(state\ops void_holder) = 5
+                        return: 0
                 state\wanted := Names\arena_slot\lookup(state\arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
             return: 0

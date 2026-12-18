@@ -730,6 +730,23 @@ WalkShadow:
                 if: state\form_name != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "call" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\form_name)
+                # the statement that was being written when the first form not written was met, as the Printer prints it (LMX_WALK_SOURCE; the first 300 bytes, the breaks written ~)
+                if: state\form_statement != 0 && Platform\name\environment("LMX_WALK_SOURCE") != 0
+                    one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+                    if: one != 0
+                        held :@@ (cast: (@@) one\storage)
+                        held[0] := state\form_statement[0]
+                        shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                        if: shown != 0
+                            shown_chars :@char (cast: (@char) shown\storage)
+                            LowerOut\text_word_to_int\add(line "|S|")
+                            shown_at :size_t 0U
+                            while: shown_at < length(shown) && shown_at < 300U
+                                if: shown_chars[shown_at] = '\n'
+                                    LowerOut\text_char_to_int\put(line '~')
+                                else:
+                                    LowerOut\text_char_to_int\put(line shown_chars[shown_at])
+                                shown_at := shown_at + 1U
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
                 WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1)))
             Platform\text\line(line\bytes)

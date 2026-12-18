@@ -2339,14 +2339,20 @@ Walk:
                     if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
                         shown_type := LowerOut\text_lmx_to_int\add(text bare)
                     else:
-                        # the head of a TYPE written as parts (`@KernelLmx`: a pointer to a Structure of the source, which has no spelling as a system TYPE) is written as the printer writes every head,
-                        # its parts side by side, which is what the old Lowerer writes (`cast((@KernelRootFields), root\storage)`)
-                        child :@KernelLmx (cast: (@KernelLmx) (cast: (@@) wrapped\storage)@)
-                        printed :@KernelLmx Printer\arena_head\text(arena child)
-                        if: printed != 0
-                            shown_type := LowerOut\text_lmx_to_int\add(text printed)
+                        # the head of a TYPE written as parts (`@KernelLmx`: a Frame named @ over a word, once for each @; a pointer to a Structure of the source has no spelling as a system TYPE) is written as the
+                        # source has it, the @ glued to the word, which is what the old Lowerer writes (`cast((@KernelRootFields), root\storage)`)
+                        cursor :@@ (cast: (@@) wrapped\storage)
+                        stars :int 0
+                        while: Printer\arena_place\field(arena cursor) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cursor) "@") != 0 && length((cast: (@KernelLmx) cursor@)) = 1U
+                            if: LowerOut\text_char_to_int\put(text '@') != 0
+                                return: 2
+                            stars := stars + 1
+                            cursor := (cast: (@@) (cast: (@KernelLmx) cursor@)\storage)
+                        if: stars != 0 && Printer\arena_place\field(arena cursor) = Printer\field\atom
+                            shown_type := LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena cursor))
                         else:
-                            shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
+                            if: stars = 0
+                                shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0

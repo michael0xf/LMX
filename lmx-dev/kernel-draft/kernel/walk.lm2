@@ -899,9 +899,12 @@ Walk:
                 return: 3
             members :@@ (cast: (@@) block\storage)
             at :size_t 0U
+            # a name of the block is visible to the values after it, as it is to the statements after the block: the cells before the limit of the walk include the block itself while its values are walked
+            state\index := state\index + 1U
             while: at < length(block)
                 label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state members + at)
                 if: label = 0
+                    state\index := state\index - 1U
                     return: Walk\state_form_to_int\note(state "block_member")
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_lmx_to_int\add(text label)
@@ -916,10 +919,13 @@ Walk:
                     LowerOut\text_char_to_int\put(text ' ')
                     valued :int Walk\state_slot_indent_text_to_int\expression(state (cast: (@@) pair\storage) + 1U indent text)
                     if: valued != 0
+                        state\index := state\index - 1U
                         return: valued
                 if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    state\index := state\index - 1U
                     return: 2
                 at := at + 1U
+            state\index := state\index - 1U
             return: 0
         # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE and whose second, where there is one, is the
         # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
@@ -1213,6 +1219,7 @@ Walk:
                     return: Walk\state_form_to_int\note(state "operand_noname_spelling")
                 return: Walk\state_form_to_int\note(state "operand_noname_record")
             if: name != 0 && length(name) != 0U && Walk\state_slot_to_int\spelled(state slot) = 0
+                state\wanted := name
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
             if: written = 0
@@ -2224,6 +2231,7 @@ Walk:
         spelled:
             arena :@KernelArena state\arena
             if: Walk\state_slot_to_int\spelled(state slot) = 0
+                state\wanted := Names\arena_slot\lookup(arena slot)
                 return: Walk\state_form_to_int\note(state "declaration")
             if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
                 return: open_text()

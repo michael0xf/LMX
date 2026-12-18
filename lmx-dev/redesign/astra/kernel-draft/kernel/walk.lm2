@@ -811,6 +811,9 @@ Walk:
             if: field = Printer\field\square
                 # what the square stands after is told by the shadow (state wanted)
                 state\wanted := Names\arena_slot\lookup(arena slot)
+                # a word and its bracket, `text[at]`, is an index as it is where the reader makes a Frame of it (S104: a step of a path with an index is a square field to the walk)
+                if: state\wanted != 0 && length(state\wanted) > 1U && ((cast: (@char) state\wanted\storage))[length(state\wanted) - 1U] = '['
+                    return: index()
                 return: Walk\state_form_to_int\note(state "square")
             # the field that the walk does not know, by name, for the shadow to count
             if: field = Printer\field\string_mark
@@ -829,6 +832,8 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0 || length(name) = 0U
                 return: Walk\state_form_to_int\note(state "operand_form")
+            # the text of a literal that is not written yet is told by the shadow (state wanted)
+            state\wanted := name
             if: Walk\state_slot_to_int\spelled(state slot) = 0
                 return: Walk\state_form_to_int\note(state "declaration")
             written :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
@@ -913,6 +918,13 @@ Walk:
             if: name = 0
                 return: Walk\state_form_to_int\note(state "name")
             state\wanted := name
+            # a text in double quotes that the reader leaves as a word (in a call, after `return:`) is the string it spells, of the TYPE of a string, as the record that `"abc"` makes is (the typing reference:
+            # `"abc"<[]char>`; an inference from that record, not a sentence of its own)
+            if: length(name) >= 2U && ((cast: (@char) name\storage))[0] = '"' && ((cast: (@char) name\storage))[length(name) - 1U] = '"'
+                out\type := Types\arena_to_ref_lmx\characters(arena)
+                out\sort := Expression\sorts\value
+                state\rule := "a string is of the TYPE of an Array of char (a text in double quotes: the typing reference of a string)"
+                return: 0
             state\found := 0
             seen :int Walk\state_to_int\find(state)
             if: seen = 3

@@ -195,6 +195,15 @@ Walk:
                     at := at + 1U
             return: 0
     ---
+    lmx_system_to_int:
+        name :@KernelLmx
+        return: int
+        # whether the name is an operator of the language, `sys.name` (the module sys holds the methods a program adds to the language: sys.alignof, sys.changeParent, sys.fromLmx, sys.bindNatives)
+        is:
+            if: name = 0 || length(name) <= 4U
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "sys." 4U) = 0))
+    ---
     lmx_to_int:
         name :@KernelLmx
         return: int
@@ -1393,7 +1402,7 @@ Walk:
                 return: sized()
             if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
                 return: queried()
-            if: label != 0 && Binding\arena_name_to_int\door(arena label) != 0
+            if: label != 0 && (Binding\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
                 return: foreign()
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                 return: converted()
@@ -2230,8 +2239,10 @@ Walk:
         # a literal is written as the old Lowerer writes it, by the Printer from the record it holds (a number with the suffix of its TYPE, a character escaped)
         spelled:
             arena :@KernelArena state\arena
-            if: Walk\state_slot_to_int\spelled(state slot) = 0
-                state\wanted := Names\arena_slot\lookup(arena slot)
+            # a literal that has no name (the character constants and the negative numbers of the kernel, field literal) is written by its record as a named one is; only a named record whose name is no literal is a declaration
+            literal_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: literal_name != 0 && length(literal_name) != 0U && Walk\state_slot_to_int\spelled(state slot) = 0
+                state\wanted := literal_name
                 return: Walk\state_form_to_int\note(state "declaration")
             if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
                 return: open_text()
@@ -2402,8 +2413,8 @@ Walk:
                     return: 2
                 return: 0
             # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine)
-            if: Walk\lmx_text_to_int\among(name "sys.alignof") != 0
-                if: LowerOut\text_word_to_int\add(text "sys\\alignof(") != 0
+            if: Walk\lmx_system_to_int\is(name) != 0
+                if: LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
             else:
                 if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
@@ -2467,7 +2478,7 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
-                if: Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                if: Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof") != 0 || Walk\lmx_system_to_int\is(name) != 0 || Binding\arena_name_to_int\door(arena name) != 0
                     return: plain()
                 state\wanted := name
                 if: state\flat != 0
@@ -2642,6 +2653,16 @@ Walk:
             caller :@KernelLmx state\group
             above :@KernelLmx state\callee\parent\parent
             while: above != 0 && above\parent != 0 && above\parent\parent != 0
+                # an owner that holds no place of its own (a group of groups, `Thread\count`) hands nothing down: it is passed over, and a caller that stands outside it is no refusal
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := 0U
+                probe :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state above 0 @probe)
+                state\want_on := 0
+                if: state\want_name = 0
+                    above := above\parent
+                    continue
                 hops :size_t 0U
                 walker :@KernelLmx caller
                 while: walker != 0 && walker != above
@@ -2669,6 +2690,21 @@ Walk:
                     index := index + 1U
                 above := above\parent
             return: 0
+        # whether the node at slot is a path to a place of a group of constants, which a write or an address would take: «An explicit path selects a place of the clean graph» (CORE) and the flat route replaces the place
+        # by its literal (the group holds places of literal values only and no one changes them), which is true only where no one writes through the path or takes its address: that is the note «a place of a
+        # constant group is written», and the block waits (Opus's derivation of 18 December). 1 with the note, 0 where the node is no such path
+        constant_target:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame || Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) slot@)) != 5
+                return: 0
+            scratch :@LowerText LowerOut\to_ref_text\new()
+            if: scratch = 0
+                return: 0
+            folded :int Walk\state_slot_text_to_int\constant(state slot scratch)
+            LowerOut\text_to_int\release(scratch)
+            if: folded = 1
+                return: Walk\state_form_to_int\note(state "constant_written")
+            return: 0
         # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
         # `const` modifier» (semantics, native L2) and «an operation of finished records and a built-in sign becomes its value when it closes» (CORE 8); the constants are the records of a group that holds
         # places of literal values only (the rule of the old Lowerer, P5 section 6). 0 where the path names none (the TYPE walk of the path says so: its last step is no such declaration), 1 where its literal
@@ -2691,23 +2727,8 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0 || state\path_cell = 0
                 return: 0
-            # the flat route folds by the PLACE (kernel-implementation: «For `const: a :int 5` the translator can substitute `5` directly in a computation»): a record with a literal value under a `const`
-            # modifier is substituted; a place that is not const is never folded, even where the group holds literals only (the rule of the old Lowerer): where that rule would have folded it, the form
-            # is refused by name (flat_unconst), which lists the places that still need their `const:` in the source
-            if: state\flat != 0
-                const_owner :int 0
-                if: state\path_owner != 0
-                    const_owner := Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) state\path_owner)) "const")
-                if: const_owner = 0
-                    if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
-                        return: 0
-                    state\wanted := first
-                    return: 3
-                if: Printer\arena_place\field(arena state\path_cell) != Printer\field\record || Printer\arena_value_to_int\written(arena (cast: (@byte) state\path_cell@)) = 0
-                    return: 0
-            else:
-                if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
-                    return: 0
+            if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+                return: 0
             if: Lower\arena_slot_to_int\value_text(arena state\path_cell text) != 0
                 return: 2
             return: 1
@@ -2716,8 +2737,6 @@ Walk:
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             operands :@@ (cast: (@@) holder\storage)
             folded :int constant()
-            if: folded = 3
-                return: Walk\state_form_to_int\note(state "flat_unconst")
             if: folded != 0
                 return: (cast: (int) (folded = 2))
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
@@ -2785,7 +2804,7 @@ Walk:
                     if: void_sign = 0 || Operations\list_node_to_int\usage(state\ops void_holder) = 5
                         return: 0
                 # a call of a door of C has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes the call as it stands, by the name of the door): written, with no TYPE
-                if: state\flat != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame && Binding\arena_name_to_int\door(state\arena Names\arena_slot\lookup(state\arena slot)) != 0
+                if: state\flat != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame && (Binding\arena_name_to_int\door(state\arena Names\arena_slot\lookup(state\arena slot)) != 0 || Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0)
                     return: 0
                 state\wanted := Names\arena_slot\lookup(state\arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
@@ -2809,6 +2828,8 @@ Walk:
             assigning :int Walk\lmx_text_to_int\among(name ":=")
             if: Walk\state_slot_to_int\open_operand(state operands) != 0
                 state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 0U assigning)
+            if: assigning != 0 && state\flat != 0 && Walk\state_slot_text_to_int\constant_target(state operands text) != 0
+                return: 1
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
             state\open_type := outer
             if: outcome != 0
@@ -2834,6 +2855,8 @@ Walk:
             arena :@KernelArena state\arena
             if: LowerOut\text_lmx_to_int\add(text Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
+            if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0 && Walk\state_slot_text_to_int\constant_target(state (cast: (@@) holder\storage) text) != 0
+                return: 1
             outcome :int Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
             if: outcome != 0
                 return: outcome

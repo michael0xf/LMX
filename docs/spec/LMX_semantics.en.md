@@ -98,7 +98,7 @@ Both levels share the wrappers; the interpreter does not introduce a second set 
 
 L3 pointers to Structures and methods can be assigned to one another and cleared, but their numeric values cannot be changed arbitrarily. Prefix address-taking has its own [rules](#method-reference-assignment). Raw memory access follows the selected level's contract.
 
-Both levels allow compilation and interpretation. Each call selects an applicable registered machine implementation; when none exists, the interpreter executes the body from the graph. A Thread does not switch wholesale into either mode. A known machine call lowers directly to C. A body that only fills fields may omit a separate machine implementation when its behavior is preserved.
+Both levels allow compilation and interpretation. The mode of a Thread is chosen at `endturn`, not per call; the interpreter calls native methods and native code does not call the interpreter. A Thread's mode is chosen as a whole at `endturn`. A known machine call lowers directly to C. A body that only fills fields may omit a separate machine implementation when its behavior is preserved.
 
 ### The C gateway
 
@@ -519,7 +519,7 @@ The common kernel maintains the required table of completed directed TYPE-pair c
 
 After the clean graph is constructed and L1/C generated, the interpreter executes the build's required `test` methods on the graph being accepted, before machine compilation. The ordinary build and method contracts reach these tests; this is not a search that executes arbitrary `test` forms in nested DATA merely because they exist. A failed test prevents acceptance and compilation of that build.
 
-This test phase is distinct from constructing the graph and from speculatively executing argument/default/test code while enumerating call candidates. Contextual reception and explicitly requested checks retain their ordinary reached-execution behavior. The checking expression and the candidate/helper calls it makes use ordinary dispatch; interpreter-led testing does not force every nested call onto the walker. No unspecified analysis of future values or behavior is added.
+This test phase is distinct from constructing the graph and from speculatively executing argument/default/test code while enumerating call candidates. Contextual reception and explicitly requested checks retain their ordinary reached-execution behavior. The checking expression and the candidate/helper calls it makes use ordinary dispatch: the interpreter calls native methods where they exist; interpreter-led testing does not force every nested call to be interpreted. No unspecified analysis of future values or behavior is added.
 
 <a id="analytical-tree"></a>
 ### Used interface checking
@@ -561,7 +561,7 @@ A `test` form follows the general [rules for execution through methods](#data-ro
 
 The actual candidate is supplied to the checker as an ordinary argument. Structural suitability for the checker's own accesses is checked before execution; a directly named Structure is passed whole as `@Candidate` under its ordinary address-taking contract, while a bare data lmx retains its own expression group. A checker returns an ordinary `int`: 1 for success, 0 for failure. An expected failure uses ordinary `catch`; an arbitrary `throw` is not success.
 
-Running a check completes admission already in progress rather than starting that same admission over again. A cycle of unfinished checks is not success. The written association and checking body reside in the same graph for `sys.toLmx`, copying and execution until changed by an explicit write; there is no separate catalogue that controls admission or test selection, auxiliary graph, additional runtime variable-binding table or hidden typing-disabled mode. Test calls use ordinary native/walker dispatch and do not force every call to be walked.
+Running a check completes admission already in progress rather than starting that same admission over again. A cycle of unfinished checks is not success. The written association and checking body reside in the same graph for `sys.toLmx`, copying and execution until changed by an explicit write; there is no separate catalogue that controls admission or test selection, auxiliary graph, additional runtime variable-binding table or hidden typing-disabled mode. Test calls use ordinary dispatch of interpreter and native methods and do not change the mode of the Thread.
 
 <a id="admission-recipes"></a>
 ## 8. Obtaining a required guarantee: fourteen practical cases
@@ -1049,7 +1049,7 @@ Context:
     Batch(put: 7)
 ```
 
-This is an ordinary operator in the complete binary tree, not a separate “saved call” value, hidden closure or second graph. When execution of Batch reaches the put operator, the ordinary call rules apply. An available native implementation of Batch is selected; otherwise its retained body is walked in the admissible profile. Absence of a native implementation alone does not mean the tree is lost or unexecutable.
+This is an ordinary operator in the complete binary tree, not a separate “saved call” value, hidden closure or second graph. When execution of Batch reaches the put operator, the ordinary call rules apply. In a native Thread the native implementation of Batch runs. In an interpreted Thread the interpreter calls it where it exists, or walks its retained body in the admissible profile. Absence of a native implementation alone does not mean the tree is lost or unexecutable.
 
 
 A later read does not retroactively change the role of an already written head. In the following example, `f` has no input `x` in the data `F`, no visible outer value and no previously established free input `x`: the form `x: j` stands in code, so it is a call of `x`, neither an assignment of a primitive nor a declaration of a Structure; the head `x` names neither a callable nor a Structure, and the form is an error ([the roles `data` and `code`](#data-code-roles)). Formerly it defined a named Structure, and `return: x` was the error. A caller's same-named value does not change this classification. The example is written in the forms of the norm of 2026-11-19: the result is described by the field `return` of the data `F`, the code is the nested Structure `f`.
@@ -1063,7 +1063,7 @@ F:
         return: x
 ```
 
-A free input is a free value used by a callable without being declared as its explicit formal; establishing it and selecting its source follow [§12](#context). This term introduces neither an additional Structure nor a separate persistent context graph. The walker resolves reached names through the common transient namespace, and prepared native code uses the corresponding selected places and hidden arguments; neither path creates a second name store.
+A free input is a free value used by a callable without being declared as its explicit formal; establishing it and selecting its source follow [§12](#context). This term introduces neither an additional Structure nor a separate persistent context graph. The interpreter resolves reached names through the common transient namespace, and prepared native code uses the corresponding selected places and hidden arguments; neither path creates a second name store.
 
 <a id="explicit-copy"></a>
 ### Explicit copying and pointer variables
@@ -1555,7 +1555,7 @@ A callable occurrence retains its own structural identity, physical parent and e
 
 Different code occurrences may share a compatible native implementation while retaining their own data and links. Copy retains original stored pointers and parent links. Merge constructs distinct used graph records and remaps their parent links through its shared map; neither operation mutates the original parent merely by collecting output. A method creates no hidden snapshot of locals; free names may use active places in outer lexical DATA or CODE owners under [the retained-frame rule](#retained-data-frame).
 
-Entry creates own formals and local places without copy-back. A mandatory executable-code copy is cancelled: edit-application timing before endturn is unspecified, while native updates require explicit compilation. Other execution rules remain shared by native and the walker. Bindings use hidden arguments without a lexical-environment copy -- a value for an own place, the address of a cell for the caller's place ([executors](#binding-executors)); see the [boundary](#explicit-compilation).
+Entry creates own formals and local places without copy-back. A mandatory executable-code copy is cancelled: edit-application timing before endturn is unspecified, while native updates require explicit compilation. Other execution rules remain shared by the interpreter and native code as language rules. Bindings use hidden arguments without a lexical-environment copy -- a value for an own place, the address of a cell for the caller's place ([executors](#binding-executors)); see the [boundary](#explicit-compilation).
 
 A named Structure can receive explicit actuals through the input declarations of its actual parent, and its body's other used values still need resolution. Its explicitly constructed fields remain in the Structure itself; `call` does not create further fields from mentions of external names. Root data places are available to code as call inputs; preparation does not cancel sequential variable/const visibility in the executable lexical tree. A method declaration in code with no corresponding place in the data defines a call-local place, without extending source data. The DATA description supplies inputs under its explicit stream contracts.
 
@@ -2065,7 +2065,7 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C15 | `catch` with a payload, a nested area, a repeated call and cleanup | The former semantics of the landing pad is kept after the common migration of the inputs |
 | C16 | Service root `\` and ordinary names `up`, `node`, `data` | `\` selects lexical scope; bare names remain ordinary user names |
 | C17 | One explicit contract, but different hidden copy/place bindings | The chosen native entry/adapter keeps the real mode of the place |
-| C18 | A runtime call without a suitable native entry | The existing admissible path works, without hidden compilation |
+| C18 | A runtime call whose target has no native entry | In an interpreted Thread a call whose target has no native entry is interpreted. Nothing is compiled implicitly. |
 | C19 | Copy/merge and the saving of the graph of a callable | The real parent, sharing and records are kept; a stack address does not become a portable value |
 | C20 | A named signature is written without a declaration identifier before `::` | Refusal: the identifier is required and is never inferred from the first input field of the DATA template |
 | C21 | One declared `SumSignature` is used by name in the requirements of two callable references | The created description is reused; The signature declaration creates no implementation of these references |
@@ -2085,7 +2085,7 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C35 | The bodies of two callables differ with compatible signature types | The signature match does not compare the tree of the bodies and does not declare the behavior equal; the applicable tests stay a separate check |
 | C36 | An implementation is composed through merge in DATA with ordinary sources | The stream is consumed through namespace; one deep-copy map preserves the copied method’s actual parent/DATA and lexical links; the output group does not change the selected method's lexical `\` context |
 
-The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for the supported native → native, native → interpreter, interpreter → native and interpreter → interpreter calls. The checks must observe the value, the type and the place of the write, not only one returned result.
+The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for the supported interpreter → interpreter, interpreter → native and native → native calls. The checks must observe the value, the type and the place of the write, not only one returned result.
 
 <a id="publication"></a>
 <a id="dynamic"></a>
@@ -2434,7 +2434,7 @@ The builder constructs the graph once, with the input description in DATA. The t
 
 Graph construction stores a finished primitive directly, including the [result of a constant expression](#primitive-graph-values). For example, `i :int 5` is already represented by its named `{int 5}` leaf. A declaration requiring runtime evaluation retains the remaining code. There is no separate entry phase that executes it: in `mark(); y :int makeValue()`, makeValue() runs when the declaration is reached, after mark(). Evaluation of the selected source for an omitted DATA input preserves demand and effect order. If the method runs `mark()` first and reads `a` only under `if flag`, `f()` from `a :int f()` in DATA runs after `mark()` only when `flag` is true and no higher-priority source supplies `a`. An explicit argument suppresses `f()`. Types admitting absence retain `uninit:T`; an absent initializer is not replaced by a random ordinary T. An Array is materialized by ordinary place filling after its type and value sources are obtained; a missing required source is not replaced by allocating an empty Array. The complete axis requirements select fixed or dynamic storage for the constructed value.
 
-When `x` is unique or explicitly selected, `x` and `@x` refer to the logical place selected by [binding](#binding-places). The own place of the current call after entry is independent of later replacement of the source field -- equally for a supplied actual, autofill, and a lexical and a contextual source of the former binding. The selected value or computed description is held as values or references to the already existing descriptions, without an execution-graph copy or entry-wide RHS execution pass; a reached free-name binding follows the interpreter/native timing stated in [fallback](#binding-fallback).
+When `x` is unique or explicitly selected, `x` and `@x` refer to the logical place selected by [binding](#binding-places). The own place of the current call after entry is independent of later replacement of the source field -- equally for a supplied actual, autofill, and a lexical and a contextual source of the former binding. The selected value or computed description is held as values or references to the already existing descriptions, without an execution-graph copy or entry-wide RHS execution pass; a reached free-name binding follows the interpreter timing stated in [fallback](#binding-fallback).
 
 This does not deep-copy all referenced objects: explicitly passed references retain target identity. A local assignment to an own place does not write back. A name bound to the [transparent caller place](#binding-caller-place) denotes that place itself: an admitted direct contextual write changes it at once, with source `context` and ordinary lexical write conditions; `@x` addresses it.
 
@@ -2467,7 +2467,7 @@ C signatures are derived from actual calls. Different supplied argument sets yie
 
 Interpreter and compiler both distinguish an own formal from a free name. Return performs no copy-back of a formal into a suspended frame.
 
-Inputs and CODE locals belong to the invocation across transitions between interpreter and machine code.
+Inputs and CODE locals belong to the invocation, also when the interpreter calls a native method.
 
 For an own place, explicit arguments and permitted autofill supply a value. [Transparent binding](#binding-caller-place) supplies the caller's place itself, while a [lexical fallback source](#binding-fallback) supplies an own working place. [Context binding](#context-binding) follows the ordinary rules of the execution level.
 
@@ -2486,7 +2486,7 @@ When starting from source text, `sys.fromLmx` builds the graph first. The entry 
 4. On success, compile machine code and register entry variants.
 5. Activate the prepared update at the `sys.endturn` boundary.
 
-The test phase executes reached checking expressions and calls they explicitly make. It does not recursively run every `test` in DATA or perform an initializer prepass. Nested calls retain ordinary selection between machine implementations and the interpreter.
+The test phase executes reached checking expressions and calls they explicitly make. It does not recursively run every `test` in DATA or perform an initializer prepass. Nested calls retain ordinary dispatch; the choice between machine code and the interpreter is made for the Thread at `endturn`.
 
 If a test fails, machine compilation does not run and no new entry is installed. Diagnostics are retained normally. Already performed test actions are not rolled back. For independent mutable state, a test explicitly constructs the values it needs or uses deep `merge`; shallow `copy` retains shared targets.
 
@@ -2498,7 +2498,7 @@ The L1 → C99 → external C compiler chain serves ahead-of-time builds. The SL
 
 A **native descriptor** is an ordinary Structure describing machine-entry variants, their signatures, the binary module and entry points. L1/C paths are present when the chosen generation route produces those files. An arena table associates the executable Structure's address with this descriptor; `sys.native(@S)` reads the entry by S's address without executing S.
 
-Compilation adds no service fields to S itself. Source forms remain in the graph, while machine-implementation descriptions reside in their tables. A prepared call selects an applicable variant; if none exists, the interpreter executes an admitted body. Call entry, copying and graph editing do not trigger hidden compilation.
+Compilation adds no service fields to S itself. Source forms remain in the graph, while machine-implementation descriptions reside in their tables. A prepared call uses the native entry of its target; an interpreted Thread runs admitted bodies in the interpreter. Call entry, copying and graph editing do not trigger hidden compilation.
 
 #### What a program edit changes
 
@@ -3267,9 +3267,9 @@ A new actor inherits its parent's primitive compatibility and conversion table. 
 
 An executing Message has FIFO mail and at most one active turn at a time. A turn consumes at most one admitted input. Different Messages may execute concurrently. An empty mailbox does not finish a background task: its mechanism keeps checking mail according to its execution mode until a stopping condition.
 
-During a turn, one L3 Message executes on exactly one OS thread; transfer to another worker is allowed only between turns. An L3 Thread has no execution mode: each call's path is set by the callable occurrence's descriptor -- with a native address the call executes natively, without one the body (the graph's op tree) is executed by the interpreter -- L2 code with the same checks as L3 code ([§1](#scope)).
+During a turn, one L3 Message executes on exactly one OS thread; transfer to another worker is allowed only between turns. An L3 Thread has an execution mode, native or interpreted, chosen at `endturn`. The interpreter is a separate L3 Thread: it executes the op tree of the graph and calls native methods. Interpreted L2 code has the same checks as L3 code ([§1](#scope)).
 
-One call never runs both paths for one Message: the dispatcher does not retry a call through the other path after a failure and does not override the path set by the descriptor from the body or from a previous dispatch result. Choosing the path neither copies the method nor creates a second concurrent executor; the dispatcher never runs `satisfies` or other receiving expressions on its own.
+One call runs in one mode for one Message; a failure is not retried in another mode. Choosing the mode of a Thread neither copies the method nor creates a second concurrent executor; the dispatcher never runs `satisfies` or other receiving expressions on its own.
 
 One arena has one writing lane. A Message's handler, local management, scheduler and service state are mutated on its own lane. A foreign sender neither appends itself to the owner's ready list nor modifies its application data. Mail admission and designated single-cell control protocols belong to the Message mechanism and grant no general access to foreign memory.
 
@@ -3324,7 +3324,7 @@ A participant that loses its parent closes under an orphan policy: successful co
 
 Incoming data pass through an explicit decoder to become a Message graph. The destination, route and receiving expression are then selected through supplied references or lookup from a supplied root. Neither Message text nor a Table reference installs a hidden environment or grants automatic trust.
 
-Candidate admission follows the [unified mechanism](#admission): checking structural suitability for actual Consumer calls, followed by the receiving expression's required analytical checks, `test`. This incoming-admission stage operates on the constructed graph through the common execution mechanism. Interpreter-led validation does not force every checking-expression, candidate or helper call onto the walker: each reached call retains ordinary native/walker dispatch and the same binding, reception and failure contracts. Text decoding constructs the input graph before this stage; admission does not interpret source text instead of the graph.
+Candidate admission follows the [unified mechanism](#admission): checking structural suitability for actual Consumer calls, followed by the receiving expression's required analytical checks, `test`. This incoming-admission stage operates on the constructed graph through the common execution mechanism. Interpreter-led validation does not force every checking-expression, candidate or helper call to be interpreted: the interpreter calls native methods where they exist, and each reached call keeps the same binding, reception and failure contracts. Text decoding constructs the input graph before this stage; admission does not interpret source text instead of the graph.
 
 Routes, authority, lifetime and permitted effects are explicit contract data. Candidate-property checks belong to receiving-expression tests; cryptographic operations may supply verifiable facts. Evidence references exact data, policy and authenticated ingress facts. A result may be reused only under the explicit applicability contract in [candidate validation](#graph-tests).
 
@@ -3359,7 +3359,7 @@ In data the form `timeout: ms: time :int 500` declares a Structure `timeout`, in
 
 `post`, `send`, and `receive` use one inbox, one set of publication/ownership rules, and one call engine. The public `send`/`receive` forms (`sendMessage`/`receiveMessage` before the renaming of 2026-11-10), address-filtered iterator, all-available-mail option, and `0` end marker remain. One letter cannot be consumed twice by manual and protocol paths; receiving a letter as data does not itself execute its contents. An incoming call runs on the recipient's lane, while `answer` and outcome handlers run on the sender's lane.
 
-Both Thread modes (with and without an OS thread), the ordinary lifecycle up to user `success := 1`, final outbound publication, and existing supervision/stopping remain; `post` adds no second entry loop, inbox, or timer thread. No second loop, GUI entry point, global dispatcher, or OS thread for every `post` is required; supported native/walker and stepped/threaded modes must agree observably. There is no `send → post → send` cycle; this does not constrain future optimization of the common mail machinery. A final send before `success := 1` is published under the existing turn rules; no OS thread per participant is required.
+Both Thread modes (with and without an OS thread), the ordinary lifecycle up to user `success := 1`, final outbound publication, and existing supervision/stopping remain; `post` adds no second entry loop, inbox, or timer thread. No second loop, GUI entry point, global dispatcher, or OS thread for every `post` is required; supported native and interpreted Thread modes and stepped/threaded modes must agree observably. There is no `send → post → send` cycle; this does not constrain future optimization of the common mail machinery. A final send before `success := 1` is published under the existing turn rules; no OS thread per participant is required.
 
 An [explanation of exchange outcomes](LMX_semantics_guide.en.md#post-transport) is adjacent to this specification and adds no new rules.
 
@@ -3393,7 +3393,7 @@ Rows T10–T20 below fix the reference outcomes: one or three `getPixel` calls, 
 | T21 | Direct receive and protocol processing | Existing queue/publication/lifetime rules are preserved; the same queued letter is not consumed independently twice. |
 | T22 | A waiting handler has no ordinary arguments/result | It is triggered by its exchange event, not by a scan of nullary API methods or an unrelated turn. |
 | T23 | A final send followed by `success := 1` | Existing successful-turn publication and completion rules are preserved. |
-| T24 | Native/interpreted and stepped/dedicated-thread paths supported by the live tree | Same observable call and mail semantics; no new mode or special GUI entry pair. |
+| T24 | Native and interpreted Thread modes and stepped/dedicated-thread execution supported by the live tree | Same observable call and mail semantics; no new mode or special GUI entry pair. |
 | T25 | Explicit plural transport; compare grouping with elementary sends where grouping exists | The same calls, associations, and destinations; no implicit barrier, target enumeration, or change in timeout origin. Future bulk optimization is not required to pass the elementary grouped-source example. |
 | T26 | An ordinary deliberately no-result callable | No synthetic reply/ACK or spurious missing-result requirement is introduced by the transport. |
 
@@ -3741,7 +3741,7 @@ interpreter:
 end: interpreter
 ```
 
-This is an application request to a **specific** Thread/continuation, not merely a shared program listing. `debug` and `next` are operation values, not new LMX keywords. One `next` advances the real continuation to a supported observation point, not necessarily the next physical line. A native call may be indivisible; debug does not zero native or replace it with walker execution. Other Threads are not automatically paused. A longer scenario can be an ordinary LMX program over this operation.
+This is an application request to a **specific** Thread/continuation, not merely a shared program listing. `debug` and `next` are operation values, not new LMX keywords. One `next` advances the real continuation to a supported observation point, not necessarily the next physical line. A native call may be indivisible; debug does not zero native or replace it with interpreter execution. Other Threads are not automatically paused. A longer scenario can be an ordinary LMX program over this operation.
 
 <a id="edit-api-step-result"></a>
 ### Step result
@@ -3793,7 +3793,7 @@ Use only supplied references and ordinary LMX operations. Distinguish new text f
 5. `next` advances the selected execution, not another Thread; native granularity is reported honestly.
 6. Failure, timeout, and a lost answer do not become confirmed success or automatic cancellation.
 7. Access and protection hold for inspection and mutation.
-8. Native and interpreted paths preserve observable LMX semantics, including logical places, original callable parents, and receiving `context` permission.
+8. Native and interpreted Threads preserve observable LMX semantics, including logical places, original callable parents, and receiving `context` permission.
 9. Inspection/serialization keeps source methods and written groups; namespace acceptance does not replace them with emitted fields.
 10. One-source copy preserves original target addresses; multi-source merge uses its own deep-copy map. Explicit grouping and placement follow their common contracts without special adapter behavior.
 
@@ -4443,7 +4443,7 @@ The direct native path uses the existing argument transport. An adapter does not
 <a id="adapter-observations"></a>
 #### Observations of adapters (A01–A20)
 
-The table shows how adapters behave in common situations. The order of effects, reference identity and changed places matter alongside the returned value. These properties hold under interpretation, native execution and transitions between them.
+The table shows how adapters behave in common situations. The order of effects, reference identity and changed places matter alongside the returned value. These properties hold under interpretation, native execution and calls from the interpreter into native code.
 
 | ID | Case | Required observation |
 | --- | --- | --- |
@@ -4483,7 +4483,7 @@ The table shows how adapters behave in common situations. The order of effects, 
 | B08 | A declared failure at each position, different payloads; separately an implicit failure | The name/payload and the ordinary handling are kept; a system failure is not hidden as a user Result |
 | B09 | Ready actuals for comparison with a manual chain; separately actual expressions with effects | The stages coincide for ready values; flat expressions are evaluated in the ordinary order of a flat call |
 | B10 | A chain from `curry` and an independent user chain | Both use one ordinary mechanism; no special mark "created by our library" is needed |
-| B11 | The obtained stage outlives the creation of the wrapper; a native/walker transition; a permitted graph change | There is no reference to a finished C-stack local; the ordinary lifetime and the boundaries of validity of compiled entries apply |
+| B11 | The obtained stage outlives the creation of the wrapper; a call from the interpreter into native code; a permitted graph change | There is no reference to a finished C-stack local; the ordinary lifetime and the boundaries of validity of compiled entries apply |
 
 Calling a resulting stage evaluates each needed argument once under the [common call rules](#whole-arguments). The adapter preserves the ordinary signature and model of each intermediate result.
 
@@ -4496,7 +4496,7 @@ A named signature description and a description made from type tokens are interc
 
 Both forms can be written, passed and returned; `curry`, `partial`, `uncurry` and `flip` apply to both. This also covers functions with no inputs, procedures with no result, and functions returning a Structure or another callable value. The choice of description does not change the rules of ordinary `call`.
 
-Adapter rules are the same for the interpreter, explicitly compiled methods and transitions between them. Inputs may have different types: strings, Structures, arrays and callable values need no separate adaptation mechanism. The number of inputs is not limited to the sizes of demonstration examples.
+Adapter rules are the same for the interpreter, explicitly compiled methods and calls from the interpreter into them. Inputs may have different types: strings, Structures, arrays and callable values need no separate adaptation mechanism. The number of inputs is not limited to the sizes of demonstration examples.
 
 A captured prefix may be empty or fill every input. A wrong argument count is detected before calling the target. Independent adapters retain their own states, and a returned callable follows ordinary ownership rules after the call that created it has finished.
 

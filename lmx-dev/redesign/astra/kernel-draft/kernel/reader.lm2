@@ -838,7 +838,9 @@ Reader:
             before :char 32
             if: at != 0U
                 before := text[at - 1U]
-            if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
+            # a Mix mark after a word, which the scanner did not cut into it (`for{mark}`), or a ( after a mark (`a{m}(b)`): the mark stays among the fields (LMX_grammar 2.8.1: «at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields»)
+            glued_mark :int (text[at] = '{' && Text\value\is_word_byte(before) != 0) || (text[at] = '(' && before = '}')
+            if: glued_mark = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 # a Mix mark `{` glued to a closing bracket, `){0}`, stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\`
                 # or `@`, the mark remains among the fields»; «a mark inside a word disappears»; a closing bracket is none of those): it is malformed, with a code of its own (34), which a string
                 # ignores (2.8.3) and a source outside a string refuses («a grammar error inside Mix outside a string makes the source invalid»). A mark glued to a word is a valid one (the
@@ -1240,6 +1242,9 @@ Reader:
             i :size_t at
             while: i < core && text[i] != '@' && text[i] != '{'
                 i := i + 1U
+            # Mix marks inside the word, which the scanner has found and cut out of its span (LMX_grammar 2.8.1, «A mark inside a word disappears and the two parts join»): the word without them
+            if: past > at && core > at && i < core && text[i] = '{'
+                return: Reader\state_at_stop_past_to_int\joined(state at stop past)
             if: past <= at || core <= at || i < core
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
             # a word with the dereference glued after it: the atom of the word, then one suffix operation for each @
@@ -1469,6 +1474,74 @@ Reader:
                 return: 0
             a :char text[index]
             return: Text\value\is_field_space(a) = 0 && a != ',' && a != ';' && a != ')' && a != ']' && a != '}' && a != '#'
+    ---
+    state_at_stop_past_to_int:
+        state :@ReadState
+        size_t: at stop past
+        return: int
+        # The word from `at` to `past` that has Mix marks inside it (LMX_grammar 2.8.1: «A mark inside a word disappears and the two parts join. For example, `fo{# c}r` gives just the word
+        # `for`. The graph has no separate field for this mark. Adjacent marks count as one.» «This only happens when word characters touch the mark on both sides.»): the scanner has
+        # already ended the span of the word after the last mark, where such a byte follows it. Each mark is read as a document of its own («Each `{...}` form is parsed as a separate
+        # document», 2.8.1) and one that the reader cannot read is a form that is not written yet; the spelling is the bytes of the word without the marks, and the word goes on as the
+        # same word written whole would: a number, the head of a Frame by its colon, the head of a call or of an index by its bracket, or an atom
+        joined:
+            text :@char state\text
+            buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 2U 1U))
+            if: buffer = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: have := 0U, i := at
+            while: i < past
+                if: text[i] = '@'
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
+                if: text[i] != '{'
+                    buffer[have] := text[i]
+                    have := have + 1U
+                    i := i + 1U
+                    continue
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text past i)
+                if: closed = 0U
+                    return: Reader\state_code_at_message\refuse(state 99 i "form not written yet: a Mix mark inside a word that does not close")
+                size_t: from := i + 1U, count := closed - i - 2U
+                while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
+                    from := from + 1U
+                    count := count - 1U
+                document :@P0Document Reader\arena_source_count\read(state\arena text + from count)
+                if: document = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                code :int document\code
+                Parser\document\close(document)
+                if: code = 1
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: code != 0
+                    return: Reader\state_code_at_message\refuse(state 99 i "form not written yet: a Mix mark inside a word that the reader cannot read")
+                i := closed
+            number :int Scan\text_end_index_start_to_int\number_at(buffer have 0U)
+            if: number != 0 && Literal\text_count\literal(buffer have) = 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number with a Mix mark inside it that is no number whole")
+            if: past < stop && number = 0 && (text[past] = '(' || text[past] = '[')
+                buffer[have] := text[past]
+                state\text := buffer
+                outcome :int Reader\state_at_past_to_int\bracketed(state 0U have)
+                state\text := text
+                if: outcome = 0
+                    state\open\opened := past
+                    state\at := past + 1U
+                return: outcome
+            if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
+                if: number != 0
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
+                head :@KernelLmx Names\arena_bytes_count\intern(state\arena buffer have)
+                if: head = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
+                    return: 1
+                state\at := past + 1U
+                return: 0
+            state\at := past
+            state\text := buffer
+            made :int Reader\state_at_past_to_int\word(state 0U have)
+            state\text := text
+            return: made
     ---
     state_at_past_to_int:
         state :@ReadState

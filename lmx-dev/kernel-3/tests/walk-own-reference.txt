@@ -5846,7 +5846,7 @@ probe:
         inner\m
 list code
   (\ inner<?> m<int>)<int>
-== path_step_with_an_index_of_a_pointer_member 660 41
+== path_step_with_an_index_of_a_pointer_member 660 40
 Rec:
     m :int 1
     wide :long 2L
@@ -5892,7 +5892,7 @@ probe:
     run:
         q\link[0]
 list code
-  (\ q<@Rec> link[:<Rec>)<Rec>
+  (\ q<@Rec> link[<Rec>)<Rec>
 == call_that_assigns_a_variable_of_the_caller_is_an_ordinary_actual 681 37
 Rec:
     m :int 1

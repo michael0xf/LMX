@@ -2209,6 +2209,18 @@ Walk:
             while: at < length(holder)
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
+                # the TYPE of a cast is the group that names it, written as the TYPE it names (a run of @ over a word is the head of a TYPE, not an operation)
+                if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0 && Printer\arena_place\field(arena operands) = Printer\field\group
+                    wrapped :@KernelLmx (cast: (@KernelLmx) operands@)
+                    made :@KernelLmx 0
+                    if: length(wrapped) = 1U
+                        made := Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
+                    if: made = 0
+                        return: Walk\state_form_to_int\note(state "cast_type")
+                    if: LowerOut\text_char_to_int\put(text '(') != 0 || Lower\arena_type_text_to_int\spelled(arena made text) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
+                    at := at + 1U
+                    continue
                 part :int Walk\state_slot_text_to_int\node(state operands + at text)
                 if: part != 0
                     return: part
@@ -2278,6 +2290,7 @@ Walk:
             if: outcome != 0
                 return: 1
             if: none != 0
+                state\wanted := Names\arena_slot\lookup(arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
             return: 0
         # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the
@@ -2352,6 +2365,9 @@ Walk:
                 above := (cast: (@@) inner\storage)
                 inner := (cast: (@KernelLmx) above@)
             bare :int (cast: (int) (Printer\arena_place\field(arena above) = Printer\field\atom))
+            # the dereference of a path is the element 0 of the whole selected place, x\y[0] (lower.lm2, operand: «a dereference written glued behind the word is the dereference of the whole selected path»)
+            if: bare = 0 && Printer\arena_place\field(arena above) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) above@)) = 5
+                bare := 1
             if: bare = 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
             outcome := Walk\state_slot_text_to_int\node(state above text)

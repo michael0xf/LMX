@@ -2339,7 +2339,14 @@ Walk:
                     if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
                         shown_type := LowerOut\text_lmx_to_int\add(text bare)
                     else:
-                        shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
+                        # the head of a TYPE written as parts (`@KernelLmx`: a pointer to a Structure of the source, which has no spelling as a system TYPE) is written as the printer writes every head,
+                        # its parts side by side, which is what the old Lowerer writes (`cast((@KernelRootFields), root\storage)`)
+                        child :@KernelLmx (cast: (@KernelLmx) (cast: (@@) wrapped\storage)@)
+                        printed :@KernelLmx Printer\arena_head\text(arena child)
+                        if: printed != 0
+                            shown_type := LowerOut\text_lmx_to_int\add(text printed)
+                        else:
+                            shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0

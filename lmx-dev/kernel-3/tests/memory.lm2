@@ -364,7 +364,11 @@ MemoryCheck:
                 return: 14
             if: (roots\native)@ != native || (roots\execution_roots)@ != execution_roots || Tables\arena_key\native(arena graph) != 0 || Arena\arena_address\owns_address(arena extra) != 0
                 return: 15
-            if: Names\arena_bytes_count\intern(arena "after checkpoint" 16U) != spelling || Ownership\arena\valid_chain(arena) = 0
+            # after the revert the text is interned twice: one shared string has one address (LMX_semantics.en.md:440), and the bytes
+            # of the result are the text. The reverted intern is released (KI 260), so the old pointer is not compared.
+            again :@KernelLmx Names\arena_bytes_count\intern(arena "after checkpoint" 16U)
+            twice :@KernelLmx Names\arena_bytes_count\intern(arena "after checkpoint" 16U)
+            if: again = 0 || twice != again || Memory\left_right_count\compare(again\storage "after checkpoint" 16U) != 0 || Ownership\arena\valid_chain(arena) = 0
                 return: 16
             admitted :@KernelLmx Checkpoint\scratch_arena\mark(scratch arena)
             if: Retention\arena_to_int\open(arena) != 0

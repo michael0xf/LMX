@@ -389,9 +389,15 @@ WalkCheck:
                         if: stepping = 0
                             stepping := Walk\state_step_to_int\advance(state inner + at)
                         used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
-                        if: Printer\arena_place\field(arena inner + at) = Printer\field\frame
-                            written[used] := ':'
+                        # a step with an index closes its bracket (`link[]`), a call of a method has a colon
+                        stepname :@KernelLmx Names\arena_slot\lookup(arena inner + at)
+                        if: stepname != 0 && length(stepname) > 1U && ((cast: (@char) stepname\storage))[length(stepname) - 1U] = '['
+                            written[used] := ']'
                             used := used + 1U
+                        else:
+                            if: Printer\arena_place\field(arena inner + at) = Printer\field\frame
+                                written[used] := ':'
+                                used := used + 1U
                         written[used] := '<'
                         used := used + 1U
                         if: state\steptype != 0 && stepping = 0

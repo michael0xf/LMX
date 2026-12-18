@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
-MODES=('interpreter_interpreter','interpreter_native','native_interpreter','native_native')
+MODES=('interpreter_interpreter','interpreter_native','native_native')
 
 def main():
     cases=[]

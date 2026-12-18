@@ -602,6 +602,63 @@ Walk:
                 at := at + 1U
             return: 1
     ---
+    state_container_cell_size_to_int:
+        state :@WalkState
+        container :@KernelLmx
+        cell :@@
+        size :@size_t
+        return: int
+        # How many variables the cells of container declare before the cell, counted into size[0], in the order of their declaration: a record and a one-cell declaration are one each, a block that declares
+        # (`int: a b`, a head that is a TYPE, or under a run of @) is one for each name it declares, a modifier (`const:`) holds declarations that are read as cells of the container it stands in, and any other
+        # Frame (a method, a group, a call) declares none. 1 where the cell was met (its place is size[0]), 0 where it stands in none of them. The position of a place of the DATA among the places of its owner
+        # is what the old Lowerer wrote as formal_<i> (lower.lm2, job_data_to_int owner: «the variables the DATA declares, those under its modifiers (const:) among them, in the order of their declaration»)
+        before:
+            arena :@KernelArena state\arena
+            if: container = 0
+                return: 0
+            slots :@@ (cast: (@@) container\storage)
+            i :size_t 0U
+            while: i < length(container)
+                here :@@ (slots + i)
+                field :int Printer\arena_place\field(arena here)
+                if: field = Printer\field\record || field = Printer\field\declaration
+                    if: here = cell
+                        return: 1
+                    size[0] := size[0] + 1U
+                if: field = Printer\field\frame
+                    above :@@ here
+                    levels :size_t 0U
+                    block :@KernelLmx (cast: (@KernelLmx) above@)
+                    while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                        levels := levels + 1U
+                        above := (cast: (@@) block\storage)
+                        block := (cast: (@KernelLmx) above@)
+                    head :@KernelLmx 0
+                    if: Printer\arena_place\field(arena above) = Printer\field\frame
+                        head := Names\arena_slot\lookup(arena above)
+                    if: head != 0 && levels = 0U && Binding\arena_name_to_int\modifier(arena head) != 0
+                        if: Walk\state_container_cell_size_to_int\before(state block cell size) != 0
+                            return: 1
+                    if: head != 0 && (levels != 0U || Binding\arena_name_to_int\modifier(arena head) = 0)
+                        status :int 0
+                        type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
+                        if: type = 0 && status = 0
+                            if: levels != 0U
+                                type := Walk\state_head_to_ref_lmx\structure(state head)
+                            else:
+                                type := Walk\state_head_to_ref_lmx\pointed(state head)
+                        if: (type != 0 && status = 0) || levels != 0U
+                            inner :@@ (cast: (@@) block\storage)
+                            at :size_t 0U
+                            while: at < length(block)
+                                if: Walk\state_member_to_ref_lmx\declared(state inner + at) != 0
+                                    if: inner + at = cell
+                                        return: 1
+                                    size[0] := size[0] + 1U
+                                at := at + 1U
+                i := i + 1U
+            return: 0
+    ---
     state_member_to_ref_lmx:
         state :@WalkState
         member :@@
@@ -1898,14 +1955,43 @@ Walk:
             if: seen != 1
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
-                if: LowerOut\text_word_to_int\add(text "<place>") != 0
-                    return: 2
-                return: 0
+                return: spot()
             if: state\first_block != 0
                 if: LowerOut\text_word_to_int\add(text "<local>") != 0
                     return: 2
                 return: 0
             if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
+                return: 2
+            return: 0
+        # a place of the DATA of a group, written as a step of the frame of that group: `lm_s\formal_<i>` where the group is the one that holds the method, `lm_x<d>\formal_<i>` where it is one of the groups that hold
+        # it, d the number of the steps from the group of the method up to it (1 the group that holds it); i is the position of the declaration among the variables the DATA declares. The old Lowerer numbers the
+        # owners of the unit in the order it first meets them (lm_x<N>, N a counter of the whole unit); that numbering is a log beside the graph (CORE section 8, one-pass-reader), which the walk keeps no
+        # more than it keeps a table, so d is the one number the walk knows: the names of C inside a unit are the translator's choice and no rule of the language. The place that is not found is written `<place>`
+        spot:
+            arena :@KernelArena state\arena
+            owner :@KernelLmx state\first_owner
+            while: owner != 0 && owner != state\group && owner\parent != 0 && Binding\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0
+                owner := owner\parent
+            steps :size_t 0U
+            holder :@KernelLmx state\group
+            while: holder != 0 && holder != owner
+                holder := holder\parent
+                steps := steps + 1U
+            size :size_t 0U
+            found :int 0
+            if: owner != 0 && holder != 0 && state\first_cell != 0
+                found := Walk\state_container_cell_size_to_int\before(state owner state\first_cell @size)
+            if: found = 0
+                if: LowerOut\text_word_to_int\add(text "<place>") != 0
+                    return: 2
+                return: 0
+            if: steps = 0U
+                if: LowerOut\text_word_to_int\add(text "lm_s") != 0
+                    return: 2
+            else:
+                if: LowerOut\text_word_to_int\add(text "lm_x") != 0 || LowerOut\text_number_to_int\write(text steps) != 0
+                    return: 2
+            if: LowerOut\text_word_to_int\add(text "\\formal_") != 0 || LowerOut\text_number_to_int\write(text size) != 0
                 return: 2
             return: 0
         # a group that wraps one expression keeps its brackets

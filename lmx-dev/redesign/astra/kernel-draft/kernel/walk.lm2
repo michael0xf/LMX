@@ -2290,7 +2290,7 @@ Walk:
             if: outcome != 0
                 return: 1
             if: none != 0
-                state\wanted := Names\arena_slot\lookup(arena slot)
+                state\wanted := Names\arena_slot\lookup(state\arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
             return: 0
         # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the

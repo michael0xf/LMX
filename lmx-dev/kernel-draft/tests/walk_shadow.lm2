@@ -633,9 +633,9 @@ WalkShadow:
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line state\form)
                 # a name that the walk does not find is told, to see what the forms that wait are made of
-                if: state\wanted != 0 && ((Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0) || (Memory\text\measure(state\form) > 4U && Memory\left_right_count\compare(state\form "call_" 5U) = 0) || (Memory\text\measure(state\form) >= 4U && Memory\left_right_count\compare(state\form "path" 4U) = 0) || (Memory\text\measure(state\form) = 6U && Memory\left_right_count\compare(state\form "square" 6U) = 0) || (Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "operand" 7U) = 0) || (Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "declaration" 11U) = 0))
+                if: state\form_name != 0 && ((Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0) || (Memory\text\measure(state\form) > 4U && Memory\left_right_count\compare(state\form "call_" 5U) = 0) || (Memory\text\measure(state\form) >= 4U && Memory\left_right_count\compare(state\form "path" 4U) = 0) || (Memory\text\measure(state\form) = 6U && Memory\left_right_count\compare(state\form "square" 6U) = 0) || (Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "operand" 7U) = 0) || (Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "declaration" 11U) = 0))
                     LowerOut\text_char_to_int\put(line '|')
-                    LowerOut\text_lmx_to_int\add(line state\wanted)
+                    LowerOut\text_lmx_to_int\add(line state\form_name)
             else:
                 text :@LowerText LowerOut\to_ref_text\new()
                 if: text = 0
@@ -710,9 +710,9 @@ WalkShadow:
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line state\form)
                 # a name that the walk does not find is told, as the N lines tell it
-                if: state\wanted != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
+                if: state\form_name != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
                     LowerOut\text_char_to_int\put(line '|')
-                    LowerOut\text_lmx_to_int\add(line state\wanted)
+                    LowerOut\text_lmx_to_int\add(line state\form_name)
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
                 WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1)))
             Platform\text\line(line\bytes)
@@ -779,7 +779,14 @@ WalkShadow:
                     previous := latest
                     latest := at
                 at := at + 1U
-            if: unit\used = 0U
+            # the line of the module is written where the unit has none yet or where its last module is another one: the last line that stands at the first column of the unit is compared with the module of the key
+            lastline :size_t 0U
+            seen :size_t 0U
+            while: seen < unit\used
+                if: (seen = 0U || unit\bytes[seen - 1U] = '\n') && unit\bytes[seen] != ' ' && unit\bytes[seen] != '\n'
+                    lastline := seen
+                seen := seen + 1U
+            if: unit\used = 0U || lastline + first >= unit\used || unit\bytes[lastline + first] != ':' || Memory\left_right_count\compare(unit\bytes + lastline key first) != 0
                 LowerOut\text_bytes_count_to_int\add(unit key first)
                 LowerOut\text_word_to_int\add(unit ":\n")
             LowerOut\text_count_to_int\spaces(unit 4U * depth)

@@ -809,7 +809,18 @@ Walk:
             if: field = Printer\field\declaration
                 return: Walk\state_form_to_int\note(state "declaration")
             if: field = Printer\field\square
+                # what the square stands after is told by the shadow (state wanted)
+                state\wanted := Names\arena_slot\lookup(arena slot)
                 return: Walk\state_form_to_int\note(state "square")
+            # the field that the walk does not know, by name, for the shadow to count
+            if: field = Printer\field\string_mark
+                return: Walk\state_form_to_int\note(state "operand_string_mark")
+            if: field = Printer\field\mark
+                return: Walk\state_form_to_int\note(state "operand_mark")
+            if: field = Printer\field\skip || field = Printer\field\comment
+                return: Walk\state_form_to_int\note(state "operand_skip")
+            if: field = Printer\field\disabled_group || field = Printer\field\disabled_square || field = Printer\field\disabled_mark
+                return: Walk\state_form_to_int\note(state "operand_disabled")
             return: Walk\state_form_to_int\note(state "operand_form")
         # a literal is of the TYPE it is written with: a number that stays as written of the TYPE its digits give, a character constant of the TYPE its record holds, a string of its Array; a record that is
         # no literal (a variable declared with its value) is a form that is not written yet

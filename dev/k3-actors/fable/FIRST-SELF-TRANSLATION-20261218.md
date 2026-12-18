@@ -1,8 +1,8 @@
 # What must exist for the first self-translation (fable_pc, 18 December 2026)
 
-**Status: draft 4** (the lead's decisions, Sonnet's answers and the two points of section 3b are in; Haiku's facts and the sizes they give are still owed). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
+**Status: draft 4** (the lead's decisions, Sonnet's answers and the two points of section 3b are in; and Haiku's facts are in). Ordered by Opus. The blocks the walk does not write yet are outside this list. Every item names
 the document sentence that requires it and the place in `lmx-dev/kernel-3` that does it today, or «absent». Cells
-marked *pending* wait for two short answers: Sonnet (what the bootstrap's output holds beyond the method functions,
+marked *pending* waited for two short answers, which are now in: Sonnet (what the bootstrap's output holds beyond the method functions,
 and what writes the unit) and Haiku (the program that runs the chain today, its reach and its C doors).
 
 **Marks.** A sentence in quotation marks with a place is a quotation. **D** marks a derivation of mine. **Silent**
@@ -30,7 +30,7 @@ sources, translated by the general path (G5).
 
 | # | What must exist | Sentence | In kernel-3 today | Depends on |
 | --- | --- | --- | --- | --- |
-| A1 | The first program: the translator of `src/`, as a program with R0. The documents name it the build tool. | "`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products and the checks of the build. The tool reads the recipe; it does not carry texts of headers or of generated code inside itself." (`CORE.md:196-198`) | *pending* (Haiku: which test or driver runs the chain from a source file to C text today). No `tool` folder and no recipe exist. | A2, C1–C5 |
+| A1 | The first program: the translator of `src/`, as a program with R0. The documents name it the build tool. | "`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products and the checks of the build. The tool reads the recipe; it does not carry texts of headers or of generated code inside itself." (`CORE.md:196-198`) | One program runs the chain from source files to C text today, and it is test code: `tests/flat_driver.lm2` (`FlatDriver\run`, line 11; it prints to `stdout`). No `tool` folder and no recipe exist. | A2, C1–C5 |
 | A2 | R0 under the stub, with the graph pointer in a local. | "R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local." (`CORE.md:66`). It is also an acceptance condition: "a running program that is the graph and native methods only, the graph pointer in a local of R0" (`CORE.md:252-254`). | The stub: `executor.lm2` (424 lines). The entry of R0 in the new route: absent (the lead: the case `x check` of `PlacesCheck` waits for it). | A3, B1, B2 |
 | A3 | The program's graph read from its own text at start; the entries bound to its Structures. | Section 6a of the actor map (`ACTOR-MAP-20261218.md`), with its sentences: `CORE.md:291-294`, `html/LMX_semantics.en.md:2827`, `:2831`. | Reading: the parser service started by the stub (`executor.lm2:129`, `parser_service.lm2`). Reading the PROGRAM'S OWN text at start and binding the entries of its binary to that graph: absent (Sonnet: "no kernel-3 module restores the kernel's own graph"). | C1, B3 |
 | A4 | The launch values reach R0 as an ordinary Message. | "If the supervising stub has values to deliver, it sends an ordinary Message; this does not create R0 launch arguments." (`html/LMX_semantics.en.md:3392`) | `executor_mail.lm2:63-111` (`ExecutorMail … post` of `argc`, `argv`). | B2 |
@@ -57,7 +57,7 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
 | C2 | One walk writes each method; L1, then C. | "One walk over the finished graph then writes a method" (`CORE.md:829`); "For a processor, the translation stages are L3 → L2 → L1 → C99 → L0." (`html/LMX_semantics.en.md:76`) | `walk.lm2`; the writers `l1_*.lm2`. Outside this list, as ordered. | C1 |
 | C3 | The unit: one C function per method, and nothing that builds or mirrors the graph. | "The generated C holds one function per method […] It never contains code that creates, checks and links graph nodes one by one, and no static mirror of the graph" (`CORE.md:804-806`) | Reused unchanged by the flat route (Sonnet, measured): `L1Unit … write` (`l1_unit.lm2`: head, prototypes, functions, tls registry, atomics) and `L1EmitFn … unit_text` (one C function per CODE method, DATA as parameters). Reused through them, not tested by the flat driver with record layouts: `l1_emit_header.lm2`, `l1_headers.lm2`. Not used and not wanted: `LowerPlan` (`lower_unit.lm2`), the old writer of registries, graph inits and the tree restore. **No writer:** the entries of a unit and `main`/R0 (today a hand-written `external:` group, `tests/flat-places-entry.txt`, and a `main` appended by a shell script), and the root of the declarations (today the fixed line `include: "<stddef.h>"`). | C2 |
 | C4 | The C declarations printed by receivers from records written in LMX. | "The facts of the C interface are records written in LMX […] The receivers of the block `sys.c\…` print the C declarations from these records as they are written. Nobody writes a C declaration by hand, in L1 or in C." (`CORE.md:210-213`) | `l1_receivers.lm2`, `cdoor_records.lm2`, `layout.lm2`, `thread_tls.lm2` (`sys.c\tls`). | C3 |
-| C5 | Files in, C text out. | A1's sentence ("its products"); G2 ("translates the sources of `src/`") | The doors are in `platform.lm2:59-75` (`c.fopen`, `c.fclose`, `c.fread`, `c.fwrite`) and `:19-42` (`c.puts`, `c.fputs`, `c.exit`). The doors inside the translator's reach: *pending* (Haiku). | A4 |
+| C5 | Files in, C text out. | A1's sentence ("its products"); G2 ("translates the sources of `src/`") | The doors are in `platform.lm2:59-75` (`c.fopen`, `c.fclose`, `c.fread`, `c.fwrite`) and `:19-42` (`c.puts`, `c.fputs`, `c.exit`). In the reach of today's driver: 38 C names, the file doors among them (`c.fopen` `platform.lm2:59`, `c.fread` `:73`, `c.fclose` `:64`); nothing in `kernel/` writes a product to a file. | A4 |
 | C6 | The recipe names the list of executed checks, and for the first build that list is empty. | "the list of such checks of the first closure is empty, and the recipe of the build tool records the empty list explicitly. The first translator refuses a source that needs an executed check; it never skips the check and never hands it to the former runtime." (`CORE.md:270-273`) | absent | A1 |
 
 ### D. What the first self-translation does not need
@@ -76,12 +76,16 @@ acceptance of the first build names R0 (`CORE.md:252-254`).
    the build tool that reads its recipe (A1, A2). Its graph is read from its own text at start (A3), and it needs
    that graph only where its methods name places of it (D1). The smallest set of modules is the reach of its entry;
    by Haiku's part C the parser with the builder reaches 579 methods and the lowering 607, the name table 29 to 59.
-   The exact set for the one program: *pending* (Haiku).
+   The one program that runs the chain today, `FlatDriver\arena_to_int\unit` of `tests/flat_driver.lm2`, reaches
+   1 275 methods in 69 modules, 64 of them of `kernel/` (Haiku's census,
+   `dev/k3-actors/haiku/CENSUS-FLAT-CHAIN-20261218.md`). The modules by component:
+   [COMPONENTS-20261218.md](COMPONENTS-20261218.md).
 2. **What the entry receives and gives back.** It receives the launch values as an ordinary Message (A4) and reads
    its recipe: the components, their order, their products, the checks (A1). It gives back the C text of each
    component as a file, and diagnostics. `sys.translate` has the same contract inside a program: "Produce L1 text
    and diagnostics, returned as an ordinary Structure with `l1` and `errors`" (`html/LMX_semantics.en.md:3753`).
-   The doors: file and stream doors of `platform.lm2`; the rest *pending* (Haiku).
+   The doors: 38 C names in that reach and 57 `include` lines in 42 modules (the census, section 3); the file and
+   stream doors are those of `platform.lm2`.
 3. **What of the bootstrap's output has no writer in the new route.** See section 3a. By G3 and G5 every piece
    that a kernel program uses while it runs must come from the kernel's own sources by the general path; a piece
    that nothing uses simply goes.
@@ -186,7 +190,25 @@ the first build.
 | E7 | No check of a build is passed over; the empty list is recorded in the recipe (C6). | `CORE.md:267-273` |
 | E8 | The seed, the C snapshot of generation 2, restores on a clean clone (G4). After it the sources go to `src/` and are committed with the seed. | `CORE.md:237-240`, `:274`; `AGENT_RULES.md#full-builds-on-wsl` |
 
-Which test native answers E4 and E6 today: *pending* (Haiku).
+**The test natives for E4 and E6 today** (Haiku's census, section 4; I confirmed the call-semantics rows by reading
+`tests/places.lm2`).
+
+| Check | Where |
+| --- | --- |
+| E4, layout and alignment of a value record | `tests/physical.lm2:9-30` |
+| E4, `uninit` of a scalar and of a pointer as a TypeRef alone | **no case** |
+| E4, records of different types in one chunk | `tests/physical.lm2`, from line 64 |
+| E4, stable addresses when the arena grows | **no case** (the nearest checks placement, not growth) |
+| E4, rows of the name table | `tests/names_index.lm2:42-92` |
+| E4, the reserve of a dynamic Array | `tests/arrays.lm2:104-121` |
+| E6, a sibling reading a current value through an omitted formal | `tests/places.lm2`: `a\fill` and `x\check` call `read()` with no actual (lines 9-13, 21-31; run 85-88) |
+| E6, a sibling overwriting its own formal | `tests/places.lm2`: `read(7)`, `write(9)`; `n\check(n := 1)` (run 93) |
+| E6, recursion using its own input after return | `tests/places.lm2`: `n\shared(5)` (lines 57-61; run 95-96) |
+| E6, a helper writing a free outer name | `tests/places.lm2`: `edit\set` (lines 37-41; run 98-99) |
+
+The instance descriptor of an Array declared without an initializer, one TypeRef for equal requirements, an
+uninitialized source filled in the active frame and independent calls were not in my question to Haiku; nobody has
+looked for their cases yet. Two cases of E4 are missing and have to be written before the gate can be taken.
 
 **D2 (what "equal byte for byte" compares).** The documents say "generations", and call the seed "the C snapshot of
 generation 2". So the C text of generation 2 against the C text of generation 3 is the comparison the documents
@@ -239,6 +261,6 @@ outside the list, as ordered; they run beside items 1 to 4.
 | 3 | The entries of a unit, generated: which methods a unit exports. | Today the `external:` group is written by hand (`tests/flat-places-entry.txt`). | `l1_unit.lm2:~44` (`exports`) exists; the generation of the group: new. |
 | 4 | The start of R0: one Thread and one Message made, the Thread made current, R0's function called DIRECTLY by the stub with the root as its node (section 3b; D3 is withdrawn). The program's own graph at start (A3) only if its methods still name graph places after item 1. | R0 is known to the stub at translation, so it is a known call. | `thread` 847, `message` 177, `execution_roots` 46 lines exist; the function of R0 that takes the root: new. No native table and no search by address. |
 | 5 | The stub's `main` with `argc` and `argv`: open, post the launch values, run R0, close, return the exit value (S2). | It calls item 4. | `executor` 424 and `executor_mail` 291 lines exist as methods; the `main` method: new; its C name comes from the group `external:` (`docs/spec/L1_spec_en.md:469`, `l1_emit_fn.lm2:274-276`). |
-| 6 | The build tool with its recipe (A1, C5, C6): take the paths from the Message, read each source, parse and build its graph, walk it, write L1 and C, write the file; the recipe as LMX data with the empty list of executed checks. | It is the program that items 1 to 5 exist for. | New. The doors are in `platform` 238 lines. Its reach by method: *pending* (Haiku). |
-| 7 | The gates E1 to E8: the test natives of E4 and E6 built by the new route; generation 1 translates to generation 2, generation 2 to generation 3; the C texts compared, in two build directories, on WSL. | Needs the tool. | *pending* (Haiku: which tests answer E4 and E6). |
+| 6 | The build tool with its recipe (A1, C5, C6): take the paths from the Message, read each source, parse and build its graph, walk it, write L1 and C, write the file; the recipe as LMX data with the empty list of executed checks. | It is the program that items 1 to 5 exist for. | New. The doors are in `platform` 238 lines. Today's stand-in, the flat driver, reaches 1 275 methods in 69 modules; its loops are test code (`tests/walk_shadow.lm2`, 25 methods). The design: [BUILD-TOOL-20261218.md](BUILD-TOOL-20261218.md). |
+| 7 | The gates E1 to E8: the test natives of E4 and E6 built by the new route; generation 1 translates to generation 2, generation 2 to generation 3; the C texts compared, in two build directories, on WSL. | Needs the tool. | `tests/physical.lm2`, `names_index.lm2`, `arrays.lm2`, `places.lm2` exist; two cases of E4 are missing (section 4). Before generation 1 the old Binding leaves the tool: a condition of "one clean graph" (the lead, 18 December). |
 | 8 | The seed (the C of generation 2) restored on a clean clone; the sources to `src/`; the bootstrap goes. | Last by G4. | — |

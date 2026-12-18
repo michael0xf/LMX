@@ -1,18 +1,10 @@
 # The recipe of the first build (an example for BUILD-TOOL-20261218.md; no tool reads it yet).
-# components: the folders of src/kernel/ in the order of CORE 0.4; each names its products.
+# components: the folders of the sources, in their order. lmx-dev/kernel-3 has one folder today, kernel;
+#   in src/ the line names the folders of src/kernel/ in the order of CORE 0.4:
+#   components: arena types records names parser graph expression binding translator l1 cdoor thread
+# product: the one C unit of the program (the lead's decision of 18 December for the first self-translation).
 # checks: the executed checks of the build; the list of the first closure is empty.
 recipe:
-    components:
-        arena: "arena.c"
-        types: "types.c"
-        records: "records.c"
-        names: "names.c"
-        parser: "parser.c"
-        graph: "graph.c"
-        expression: "expression.c"
-        binding: "binding.c"
-        translator: "translator.c"
-        l1: "l1.c"
-        cdoor: "cdoor.c"
-        thread: "thread.c"
+    components: kernel
+    product: "lmx.c"
     checks:

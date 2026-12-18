@@ -38,7 +38,10 @@ NATIVE_UNAVAILABLE = "native route unavailable"
 BUILD_DIR = "build/lmx_dev"
 REQUEST_DIR = "syntax-build"
 PIN = "syntax_check_kernel3.pin.json"
-PIN_FORMAT = "lmx-syntax-pin-2"
+PIN_FORMAT = "lmx-syntax-pin-3"
+# The translation's sources: the kernel-3 bootstrap-check manifest lists them; names resolve over the whole list.
+CHECK_MANIFEST = "lmx-dev/kernel-3/bootstrap-check.json"
+CHECK_FORMAT = "lmx-bootstrap-check-1"
 WSL_BUILD_SCRIPT = "tools/lmx_dev/syntax_build_wsl.sh"
 ROUTE_PREFIXES = ("lmx-dev/", "src/")
 DIAGNOSTIC = re.compile(r"^(\d+):(\d+): (.*)$")
@@ -81,9 +84,22 @@ def translator_hash(root: Path) -> str:
     return hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def fingerprint(root: Path, closure: list[str], translator: str) -> str:
-    """One digest over the closure files (repository-relative paths, raw bytes) and the translator digest."""
+def input_paths(root: Path) -> list[str]:
+    """The repository-relative sources of the translation, as the kernel-3 bootstrap-check manifest lists them (sorted)."""
+    manifest = root / CHECK_MANIFEST
+    data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict) or data.get("format") != CHECK_FORMAT:
+        raise ValueError("unsupported bootstrap-check manifest format")
+    base = manifest.parent.resolve()
+    top = root.resolve()
+    return sorted((base / item).resolve().relative_to(top).as_posix() for item in data["inputs"])
+
+
+def fingerprint(root: Path, closure: list[str], translator: str, inputs: list[str]) -> str:
+    """One digest over the listed files (the files the translation reached: repository-relative paths, raw bytes) and the translator digest."""
     digest = hashlib.sha256()
+    for rel in sorted(inputs):
+        digest.update(b"input " + rel.encode("utf-8") + b"\n")
     for rel in sorted(closure):
         digest.update(rel.encode("utf-8") + b"\n")
         digest.update(bytes.fromhex(_sha(root / rel)))
@@ -118,7 +134,12 @@ def _binary_matches(pin: dict, runner) -> bool:
 
 
 def status(root: Path, runner=subprocess.run) -> dict:
-    """The state of the native route: fresh (the pin matches the sources and the binary), stale (it does not match) or missing."""
+    """The state of the native route: fresh, stale or missing.
+
+    The promise of a fresh pin: no reached file, no input of the translation (its list, added, removed or renamed) and no
+    translator file changed since the build. The checker reads text exactly as the sources say; the positions in the binary's
+    own traces may be stale, because an edit outside the reached files shifts them and changes no answer of the checker.
+    """
     pin_path = root / BUILD_DIR / PIN
     if not pin_path.is_file():
         return _unavailable("missing", "no pin: run `python -m tools.lmx_dev rebuild-syntax`, its WSL phase, then `--finish`")
@@ -126,7 +147,10 @@ def status(root: Path, runner=subprocess.run) -> dict:
         pin = json.loads(pin_path.read_text(encoding="utf-8"))
         if pin.get("format") != PIN_FORMAT:
             return _unavailable("stale", "the pin is of an older format: rebuild the checker")
-        current = fingerprint(root, pin["closure"], translator_hash(root))
+        inputs = input_paths(root)
+        if inputs != sorted(pin["inputs"]) or not all((root / rel).is_file() for rel in inputs):
+            return _unavailable("stale", "the input list of the bootstrap-check manifest changed, or a listed input is missing")
+        current = fingerprint(root, pin["closure"], translator_hash(root), pin["inputs"])
     except (OSError, KeyError, ValueError):
         return _unavailable("stale", "the pin or a file of its closure cannot be read")
     if current != pin.get("fingerprint"):
@@ -207,13 +231,27 @@ def write_request(root: Path, c_file: Path, closure: list[str], commit: str) -> 
            "libatomic_sha256": LIBATOMIC_SHA256, "cflags": CFLAGS, "ldflags": LDFLAGS}
     (directory / "request.env").write_text("".join(f"{key}={value}\n" for key, value in env.items()),
                                            encoding="utf-8", newline="\n")
-    record = {"requestId": request_id, "entry": ENTRY, "entryName": ENTRY_NAME, "closure": closure,
-              "translator": translator, "fingerprint": fingerprint(root, closure, translator), "sourceCommit": commit,
+    inputs = input_paths(root)
+    record = {"requestId": request_id, "entry": ENTRY, "entryName": ENTRY_NAME, "closure": closure, "inputs": inputs,
+              "translator": translator, "fingerprint": fingerprint(root, closure, translator, inputs), "sourceCommit": commit,
               "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (directory / "request.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {"built": False, "phase": "request", "requestDirectory": str(directory), "requestId": request_id,
             "wslCommand": [WSL, "-d", DISTRO, "--exec", "sh", wsl_path(root / WSL_BUILD_SCRIPT), wsl_path(directory)],
             "next": "run wslCommand, then: python -m tools.lmx_dev rebuild-syntax --finish"}
+
+
+def reached_files(run_dir: Path) -> list[str]:
+    """The repository-relative files the translation reached (closure.reached.json, written beside closure.json by the
+    bootstrap), mapped through the request's sourceMapping. Every reached name must be a source of the translation."""
+    closure = json.loads((run_dir / "closure.json").read_text(encoding="utf-8"))
+    reached = json.loads((run_dir / "closure.reached.json").read_text(encoding="utf-8"))
+    bootstrap_request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
+    mapping = bootstrap_request["sourceMapping"]
+    names = reached["sources"]
+    if not set(names) <= {item["path"] for item in closure["sources"]}:
+        raise RuntimeError("the reached files are not all sources of the translation")
+    return sorted({mapping[name] for name in names})
 
 
 def rebuild(runner) -> dict:
@@ -231,11 +269,7 @@ def rebuild(runner) -> dict:
         if translated.get("result") != "passed":
             raise RuntimeError(f"the translation of the entry did not pass: {translated.get('result')}")
         run_dir = Path(translated["runDirectory"])
-        closure = json.loads((run_dir / "closure.json").read_text(encoding="utf-8"))
-        bootstrap_request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
-        mapping = bootstrap_request["sourceMapping"]
-        files = sorted({mapping[item["path"]] for item in closure["sources"]})
-        return write_request(root, run_dir / "output.c", files, source_commit(root))
+        return write_request(root, run_dir / "output.c", reached_files(run_dir), source_commit(root))
 
 
 def finish(root: Path) -> dict:
@@ -255,12 +289,15 @@ def finish(root: Path) -> dict:
         raise RuntimeError("the WSL result has no SHA-256 of the binary")
     if translator_hash(root) != record["translator"]:
         raise RuntimeError("the bootstrap translator changed after the request: rerun rebuild-syntax")
-    if fingerprint(root, record["closure"], record["translator"]) != record["fingerprint"]:
+    if input_paths(root) != sorted(record["inputs"]):
+        raise RuntimeError("the input list changed after the request: rerun rebuild-syntax")
+    if fingerprint(root, record["closure"], record["translator"], record["inputs"]) != record["fingerprint"]:
         raise RuntimeError("a file of the closure changed after the request: rerun rebuild-syntax")
     pin = {"format": PIN_FORMAT, "entry": ENTRY, "entryName": ENTRY_NAME, "producer": PRODUCER, "binary": BINARY,
            "binarySha256": result["binary_sha256"], "compiler": TCC, "compilerSha256": TCC_SHA256,
            "libatomic": LIBATOMIC, "libatomicSha256": LIBATOMIC_SHA256, "flags": {"cflags": CFLAGS, "ldflags": LDFLAGS},
            "sourceCommit": record["sourceCommit"], "runId": record["requestId"], "closure": record["closure"],
+           "inputs": record["inputs"],
            "translator": record["translator"], "fingerprint": record["fingerprint"],
            "built": time.strftime("%Y-%m-%dT%H:%M:%S")}
     build = root / BUILD_DIR

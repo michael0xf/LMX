@@ -481,6 +481,7 @@ WalkShadow:
             if: outcome = 0
                 LowerOut\text_word_to_int\add(line "M|")
                 LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
                 k :size_t 0U
                 while: k < made\used
                     if: made\bytes[k] = '\n'
@@ -495,6 +496,10 @@ WalkShadow:
                 LowerOut\text_word_to_int\add(line key)
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_word_to_int\add(line state\form)
+                # a name that the walk does not find is told, as the N lines tell it
+                if: state\wanted != 0 && Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0
+                    LowerOut\text_char_to_int\put(line '|')
+                    LowerOut\text_lmx_to_int\add(line state\wanted)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)

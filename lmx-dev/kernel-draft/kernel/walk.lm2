@@ -774,6 +774,21 @@ Walk:
             if: field = Printer\field\declaration
                 return: Walk\state_slot_indent_text_to_int\declaration(state slot indent text)
             if: field != Printer\field\frame || name = 0
+                state\wanted := name
+                if: field = Printer\field\square || field = Printer\field\disabled_square
+                    return: Walk\state_form_to_int\note(state "statement_square")
+                if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark
+                    return: Walk\state_form_to_int\note(state "statement_mark")
+                if: field = Printer\field\depth
+                    return: Walk\state_form_to_int\note(state "statement_depth")
+                if: field = Printer\field\disabled_group
+                    return: Walk\state_form_to_int\note(state "statement_disabled")
+                if: field = Printer\field\skip
+                    return: Walk\state_form_to_int\note(state "statement_skip")
+                if: field = Printer\field\comment
+                    return: Walk\state_form_to_int\note(state "statement_comment")
+                if: field = Printer\field\literal
+                    return: Walk\state_form_to_int\note(state "statement_literal")
                 return: Walk\state_form_to_int\note(state "statement_field")
             body :@KernelLmx (cast: (@KernelLmx) slot@)
             inner :@@ (cast: (@@) body\storage)
@@ -2116,6 +2131,21 @@ Walk:
                 return: grouped()
             if: field = Printer\field\frame
                 return: framed()
+            state\wanted := Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\square || field = Printer\field\disabled_square
+                return: Walk\state_form_to_int\note(state "operand_square")
+            if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark
+                return: Walk\state_form_to_int\note(state "operand_mark")
+            if: field = Printer\field\depth
+                return: Walk\state_form_to_int\note(state "operand_depth")
+            if: field = Printer\field\disabled_group
+                return: Walk\state_form_to_int\note(state "operand_disabled")
+            if: field = Printer\field\skip
+                return: Walk\state_form_to_int\note(state "operand_skip")
+            if: field = Printer\field\comment
+                return: Walk\state_form_to_int\note(state "operand_comment")
+            if: field = Printer\field\literal
+                return: Walk\state_form_to_int\note(state "operand_literal")
             return: Walk\state_form_to_int\note(state "operand_form")
         # a literal is written as the old Lowerer writes it, by the Printer from the record it holds (a number with the suffix of its TYPE, a character escaped)
         spelled:
@@ -2266,6 +2296,8 @@ Walk:
                     if: length(wrapped) = 1U
                         made := Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
                     if: made = 0
+                        if: length(wrapped) = 1U
+                            state\wanted := Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
                         return: Walk\state_form_to_int\note(state "cast_type")
                     if: LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
@@ -2274,7 +2306,8 @@ Walk:
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0
-                        return: Walk\state_form_to_int\note(state "cast_type")
+                        state\wanted := Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                        return: Walk\state_form_to_int\note(state "cast_type_spelling")
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     at := at + 1U

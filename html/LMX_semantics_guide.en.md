@@ -1491,11 +1491,11 @@ An explicit graph write changes the addressed record immediately. A subsequent d
 
 <a id="native-structures"></a>
 <a id="binding-executors"></a>
-### 9.1 One call model across execution paths
+### 9.1 One call model for the interpreter and the native code of each Thread
 
-**Native execution** runs compiled machine code; **interpretation** reads the graph. Calls can freely cross between them while retaining the selected places and the program’s observable actions. Entering a call does not require copying its body or environment.
+**Native execution** runs compiled machine code; **interpretation** reads the graph. The interpreter calls native methods, retaining the selected places and the program’s observable actions; native code does not call the interpreter. Entering a call does not require copying its body or environment.
 
-Transparent binding gives direct access to the caller’s place. A free name can access its active lexical owner’s place. A declared input receives a value in its own place. Interpreted and native execution agree.
+Transparent binding gives direct access to the caller’s place. A free name can access its active lexical owner’s place. A declared input receives a value in its own place. Interpreted and native execution of each Thread agree.
 
 A transparent reference is valid only for its selected place's lifetime. Suspension through yield retains that binding; resumption does not select a same-named place in another caller. Writes to own locals remain local, while an admissible transparent write changes the caller's place immediately.
 

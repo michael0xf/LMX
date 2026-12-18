@@ -60,7 +60,7 @@ The expression `light\(choose(type(pixel)))\white()` returns `255` for `pixel :i
 - *Low-level* — for systems programming, direct memory access, resource management, and latency-critical tasks, at the level of C99.
 - *High-level* — for rapid development of business logic, working with dynamic structures, metaprogramming, and orchestration, at the level of Python.
 
-The runtime can switch on the fly between two execution modes for the same code: a **sandbox**, which uses strictly controlled interpretation, and **native execution**, which runs compiled machine code.
+The runtime chooses between two execution modes for each Thread at `endturn`: a **sandbox**, which uses strictly controlled interpretation, and **native execution**, which runs compiled machine code.
 
 LMX combines the expressiveness of dynamic languages with the rigor of systems languages.
 

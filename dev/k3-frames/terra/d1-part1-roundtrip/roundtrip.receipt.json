@@ -1,0 +1,56 @@
+{
+  "translationRunId": "20261215-231125-26792e3e925b",
+  "emitterC": "C:\\Nyasha_Planet\\LMX\\build\\lmx_dev\\coordinated-windows-runs\\20261215-231125-26792e3e925b\\output.c",
+  "emitterCSha256": "64a02c98b0986c0dd069b8655ae65db340e0824af04e89cdbf648d70c674b9c2",
+  "compiler": "C:\\Qt\\Tools\\mingw1310_64\\bin\\gcc.EXE",
+  "compilerSha256": "920a4fc669e98ad444151afa558bbc71d1c4773ab136ee4c44374093a90c5ed1",
+  "steps": {
+    "compile_emitter": {
+      "exit": 0,
+      "seconds": 17.572,
+      "argv": [
+        "C:\\Qt\\Tools\\mingw1310_64\\bin\\gcc.EXE",
+        "-std=c99",
+        "-O0",
+        "C:\\Nyasha_Planet\\LMX\\build\\lmx_dev\\coordinated-windows-runs\\20261215-231125-26792e3e925b\\output.c",
+        "-o",
+        "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_emitter.exe",
+        "-lm"
+      ]
+    },
+    "run_emitter": {
+      "exit": 0,
+      "seconds": 0.204,
+      "argv": [
+        "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_emitter.exe"
+      ]
+    },
+    "compile_generated": {
+      "exit": 0,
+      "seconds": 0.139,
+      "argv": [
+        "C:\\Qt\\Tools\\mingw1310_64\\bin\\gcc.EXE",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-pedantic-errors",
+        "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_generated.c",
+        "-o",
+        "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_generated.exe"
+      ]
+    },
+    "run_generated": {
+      "exit": 0,
+      "seconds": 0.013,
+      "argv": [
+        "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_generated.exe"
+      ]
+    }
+  },
+  "generatedC": "C:\\Nyasha_Planet\\worktrees\\haiku-terra-p1\\dev\\k3-frames\\terra\\d1-part1-roundtrip\\shape_generated.c",
+  "generatedCSha256": "40007ffafaf03aeed4382ccb906b2f7a115b0027e73f262caf1e19e292dcaffa",
+  "compilerStale": false,
+  "emitterCStale": false,
+  "generatedCStale": false,
+  "passed": true
+}

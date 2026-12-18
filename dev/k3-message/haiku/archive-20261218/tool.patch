@@ -1,0 +1,767 @@
+diff --git a/lmx-dev/kernel-3/tests/syntax_check.lm2 b/lmx-dev/kernel-3/tests/syntax_check.lm2
+new file mode 100644
+index 000000000..cf3acff0a
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/syntax_check.lm2
+@@ -0,0 +1,95 @@
++include: "<stddef.h>"
++
++# The syntax check of ONE source file by the kernel's own parser, as a native program: the route of check:syntax for lmx-dev/
++# and src/. It reads the file named by the environment variable LMX_SYNTAX_FILE, parses it with the parser alone (no Thread and no
++# service, so no wall clock enters the answer), and prints a refusal as `line:column: message`, the three fields the parser's
++# document gives. Its exit code: 0 accepted, 2 refused, 1 input that cannot be checked. No parser logic is written here.
++SyntaxCheck:
++    return: int
++    run:
++        path :@char Platform\name\environment("LMX_SYNTAX_FILE")
++        if: path = 0
++            Platform\text\line("usage: LMX_SYNTAX_FILE must name one source file")
++            return: 1
++        count :size_t 0U
++        text :@char SyntaxCheck\file_text\read(path @count)
++        if: text = 0
++            Platform\text\line("cannot read the source file")
++            return: 1
++        arena :@KernelArena Arena\chunk_size\create(4096U)
++        if: arena = 0 || Types\arena_to_int\start(arena) != 0
++            Memory\address\free(text)
++            return: 1
++        document :@P0Document Parser\arena_source_count\parse(arena, text, count)
++        if: document = 0
++            Memory\address\free(text)
++            return: 1
++        if: document\code = 0
++            Parser\document\close(document)
++            Memory\address\free(text)
++            return: 0
++        SyntaxCheck\refusal\print(arena document)
++        Parser\document\close(document)
++        Memory\address\free(text)
++        return: 2
++    file_text:
++        @char: path
++        out_count :@size_t
++        return: @char
++        read:
++            stream :@ Platform\path_mode\open(path "rb")
++            if: stream = 0
++                return: 0
++            size_t: capacity := 4096U, bytes := 0U
++            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
++            if: buffer = 0
++                Platform\stream\close(stream)
++                return: 0
++            while: 1
++                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
++                if: got = 0U
++                    break
++                bytes := bytes + got
++                if: bytes = capacity
++                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
++                    if: grown = 0
++                        Memory\address\free(buffer)
++                        Platform\stream\close(stream)
++                        return: 0
++                    Memory\destination_source_count\copy(grown buffer bytes)
++                    Memory\address\free(buffer)
++                    buffer := grown
++                    capacity := capacity * 2U
++            Platform\stream\close(stream)
++            out_count@ := bytes
++            return: buffer
++    refusal:
++        arena :@KernelArena
++        @P0Document: document
++        return: int
++        print:
++            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
++            if: state = 0
++                return: 1
++            state\arena := arena
++            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
++            if: state\digits = 0
++                Memory\address\free(state)
++                return: 1
++            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
++            Printer\state_bytes_count\write(state ":" 1U)
++            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
++            Printer\state_bytes_count\write(state ": " 2U)
++            message :@char document\message
++            if: message != 0
++                size_t: size := Memory\text\measure(message)
++                if: size > 255U
++                    size := 255U
++                Printer\state_bytes_count\write(state message size)
++            if: state\failed = 0 && state\used != 0U
++                Platform\text_count\line(state\out state\used)
++            Memory\address\free(state\digits)
++            if: state\out != 0
++                Memory\address\free(state\out)
++            Memory\address\free(state)
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/syntax_check.lm2 b/lmx-dev/kernel-draft/tests/syntax_check.lm2
+new file mode 100644
+index 000000000..cf3acff0a
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/syntax_check.lm2
+@@ -0,0 +1,95 @@
++include: "<stddef.h>"
++
++# The syntax check of ONE source file by the kernel's own parser, as a native program: the route of check:syntax for lmx-dev/
++# and src/. It reads the file named by the environment variable LMX_SYNTAX_FILE, parses it with the parser alone (no Thread and no
++# service, so no wall clock enters the answer), and prints a refusal as `line:column: message`, the three fields the parser's
++# document gives. Its exit code: 0 accepted, 2 refused, 1 input that cannot be checked. No parser logic is written here.
++SyntaxCheck:
++    return: int
++    run:
++        path :@char Platform\name\environment("LMX_SYNTAX_FILE")
++        if: path = 0
++            Platform\text\line("usage: LMX_SYNTAX_FILE must name one source file")
++            return: 1
++        count :size_t 0U
++        text :@char SyntaxCheck\file_text\read(path @count)
++        if: text = 0
++            Platform\text\line("cannot read the source file")
++            return: 1
++        arena :@KernelArena Arena\chunk_size\create(4096U)
++        if: arena = 0 || Types\arena_to_int\start(arena) != 0
++            Memory\address\free(text)
++            return: 1
++        document :@P0Document Parser\arena_source_count\parse(arena, text, count)
++        if: document = 0
++            Memory\address\free(text)
++            return: 1
++        if: document\code = 0
++            Parser\document\close(document)
++            Memory\address\free(text)
++            return: 0
++        SyntaxCheck\refusal\print(arena document)
++        Parser\document\close(document)
++        Memory\address\free(text)
++        return: 2
++    file_text:
++        @char: path
++        out_count :@size_t
++        return: @char
++        read:
++            stream :@ Platform\path_mode\open(path "rb")
++            if: stream = 0
++                return: 0
++            size_t: capacity := 4096U, bytes := 0U
++            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
++            if: buffer = 0
++                Platform\stream\close(stream)
++                return: 0
++            while: 1
++                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
++                if: got = 0U
++                    break
++                bytes := bytes + got
++                if: bytes = capacity
++                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
++                    if: grown = 0
++                        Memory\address\free(buffer)
++                        Platform\stream\close(stream)
++                        return: 0
++                    Memory\destination_source_count\copy(grown buffer bytes)
++                    Memory\address\free(buffer)
++                    buffer := grown
++                    capacity := capacity * 2U
++            Platform\stream\close(stream)
++            out_count@ := bytes
++            return: buffer
++    refusal:
++        arena :@KernelArena
++        @P0Document: document
++        return: int
++        print:
++            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
++            if: state = 0
++                return: 1
++            state\arena := arena
++            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
++            if: state\digits = 0
++                Memory\address\free(state)
++                return: 1
++            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
++            Printer\state_bytes_count\write(state ":" 1U)
++            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
++            Printer\state_bytes_count\write(state ": " 2U)
++            message :@char document\message
++            if: message != 0
++                size_t: size := Memory\text\measure(message)
++                if: size > 255U
++                    size := 255U
++                Printer\state_bytes_count\write(state message size)
++            if: state\failed = 0 && state\used != 0U
++                Platform\text_count\line(state\out state\used)
++            Memory\address\free(state\digits)
++            if: state\out != 0
++                Memory\address\free(state\out)
++            Memory\address\free(state)
++            return: 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2 b/lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2
+new file mode 100644
+index 000000000..cf3acff0a
+--- /dev/null
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2
+@@ -0,0 +1,95 @@
++include: "<stddef.h>"
++
++# The syntax check of ONE source file by the kernel's own parser, as a native program: the route of check:syntax for lmx-dev/
++# and src/. It reads the file named by the environment variable LMX_SYNTAX_FILE, parses it with the parser alone (no Thread and no
++# service, so no wall clock enters the answer), and prints a refusal as `line:column: message`, the three fields the parser's
++# document gives. Its exit code: 0 accepted, 2 refused, 1 input that cannot be checked. No parser logic is written here.
++SyntaxCheck:
++    return: int
++    run:
++        path :@char Platform\name\environment("LMX_SYNTAX_FILE")
++        if: path = 0
++            Platform\text\line("usage: LMX_SYNTAX_FILE must name one source file")
++            return: 1
++        count :size_t 0U
++        text :@char SyntaxCheck\file_text\read(path @count)
++        if: text = 0
++            Platform\text\line("cannot read the source file")
++            return: 1
++        arena :@KernelArena Arena\chunk_size\create(4096U)
++        if: arena = 0 || Types\arena_to_int\start(arena) != 0
++            Memory\address\free(text)
++            return: 1
++        document :@P0Document Parser\arena_source_count\parse(arena, text, count)
++        if: document = 0
++            Memory\address\free(text)
++            return: 1
++        if: document\code = 0
++            Parser\document\close(document)
++            Memory\address\free(text)
++            return: 0
++        SyntaxCheck\refusal\print(arena document)
++        Parser\document\close(document)
++        Memory\address\free(text)
++        return: 2
++    file_text:
++        @char: path
++        out_count :@size_t
++        return: @char
++        read:
++            stream :@ Platform\path_mode\open(path "rb")
++            if: stream = 0
++                return: 0
++            size_t: capacity := 4096U, bytes := 0U
++            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
++            if: buffer = 0
++                Platform\stream\close(stream)
++                return: 0
++            while: 1
++                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
++                if: got = 0U
++                    break
++                bytes := bytes + got
++                if: bytes = capacity
++                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
++                    if: grown = 0
++                        Memory\address\free(buffer)
++                        Platform\stream\close(stream)
++                        return: 0
++                    Memory\destination_source_count\copy(grown buffer bytes)
++                    Memory\address\free(buffer)
++                    buffer := grown
++                    capacity := capacity * 2U
++            Platform\stream\close(stream)
++            out_count@ := bytes
++            return: buffer
++    refusal:
++        arena :@KernelArena
++        @P0Document: document
++        return: int
++        print:
++            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
++            if: state = 0
++                return: 1
++            state\arena := arena
++            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
++            if: state\digits = 0
++                Memory\address\free(state)
++                return: 1
++            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
++            Printer\state_bytes_count\write(state ":" 1U)
++            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
++            Printer\state_bytes_count\write(state ": " 2U)
++            message :@char document\message
++            if: message != 0
++                size_t: size := Memory\text\measure(message)
++                if: size > 255U
++                    size := 255U
++                Printer\state_bytes_count\write(state message size)
++            if: state\failed = 0 && state\used != 0U
++                Platform\text_count\line(state\out state\used)
++            Memory\address\free(state\digits)
++            if: state\out != 0
++                Memory\address\free(state\out)
++            Memory\address\free(state)
++            return: 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index a2888928a..106b85149 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -728,6 +728,12 @@
+       "previousActiveSha256": "0d9f0ca21e888aec1269c72eb1803fba33608a7e50e2b2bf27d22f6b81580dee",
+       "sha256": "371c6a86ed6b063a54997455d0ad9d11872d9fc7f5fd458fb0f9c416a61169a9"
+     },
++    {
++      "target": "lmx-dev/kernel-draft/tests/syntax_check.lm2",
++      "activeSource": "lmx-dev/kernel-3/tests/syntax_check.lm2",
++      "previousActiveSha256": null,
++      "sha256": "5ba42f553877e07753d4a12f4c913b2a8a44946f6e1283913c1565c3f3092ba6"
++    },
+     {
+       "target": "lmx-dev/kernel-draft/tests/watchdog_join.c",
+       "activeSource": "lmx-dev/kernel-3/tests/watchdog_join.c",
+@@ -2011,6 +2017,12 @@
+       "previousActiveSha256": "ca69c6591b790a4d7b5b5b0bede7f638ca97b85a1b82871f4a1fc43cb7b378cf",
+       "sha256": "371c6a86ed6b063a54997455d0ad9d11872d9fc7f5fd458fb0f9c416a61169a9"
+     },
++    {
++      "target": "lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2",
++      "activeSource": "lmx-dev/kernel-3/tests/syntax_check.lm2",
++      "previousActiveSha256": null,
++      "sha256": "5ba42f553877e07753d4a12f4c913b2a8a44946f6e1283913c1565c3f3092ba6"
++    },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/watchdog_join.c",
+       "activeSource": "lmx-dev/kernel-3/tests/watchdog_join.c",
+diff --git a/tools/astra_mcp/server.py b/tools/astra_mcp/server.py
+index b20af1566..8a2e1e152 100644
+--- a/tools/astra_mcp/server.py
++++ b/tools/astra_mcp/server.py
+@@ -157,7 +157,7 @@ class Server:
+                 self.state = "initializing"
+                 self.respond(request_id, result={"protocolVersion": self.version, "capabilities": {"tools": {}},
+                     "serverInfo": {"name": getattr(self.backend, "implementation", "astra-mcp-stdlib"), "version": "1.2.0"},
+-                    "instructions": "Current LMX document rules and restored JS syntax checks. "
++                    "instructions": "Current LMX document rules and native kernel-3 syntax checks (the JS parser only highlights the site). "
+                                     "Unsupported syntax is reported separately; parsing is not semantic admission. "
+                                     "Other backend gates remain unchanged."})
+                 return
+diff --git a/tools/lmx_dev/README.md b/tools/lmx_dev/README.md
+index d01782281..f21524c7a 100644
+--- a/tools/lmx_dev/README.md
++++ b/tools/lmx_dev/README.md
+@@ -28,7 +28,8 @@ CLI ниже следует за `python3 -B tools/lmx_dev/entry.py`.
+ | --- | --- | --- |
+ | `service_status` | `status` | Текущие capabilities, producer, дерево, locks и permits |
+ | `get_spec_rule` | `spec astra.declarations` | Точный раздел актуального документа с source/anchor/sectionHash |
+-| `check_file`, phase syntax | `check file.lm2 --phase syntax` | Текущий JS frontend, если entry/closure не заданы явно |
++| `check_file`, phase syntax | `check file.lm2 --phase syntax` | Нативный парсер ядра kernel-3 для `lmx-dev/` и `src/` при свежем pin; иначе Python bootstrap с названием состояния |
++| `rebuild-syntax` | `rebuild-syntax` | Пересборка нативного парсера и его pin; берёт машинный лок |
+ | `check_file`, phase static | `check file.lm2 --phase static --entry 'Area\run'` | Анализ и проверка ограниченного bootstrap lowering без исполнения |
+ | `check_file`, phase translate | `check file.lm2 --phase translate --entry 'Area\run'` | Выдача C поддержанным bootstrap и closure manifest |
+ | `check_doc_examples` | `check-doc-examples file.md` | Разбор LMX-блоков и исходников, не проверка результата программы |
+@@ -43,7 +44,7 @@ CLI ниже следует за `python3 -B tools/lmx_dev/entry.py`.
+ <a id="python-bootstrap-checks"></a>
+ ## Проверки текущего кода
+ 
+-По умолчанию синтаксис проверяет восстановленный `lmx-dev/js-parser`. Он различает `parsed`, `partial`, `unsupported` и `invalid`; API отображает их в `accepted`, `indeterminate` и `rejected`. При `partial` отчёт содержит поддержанные части и конкретные неподдержанные формы. Это не автоматический отказ языка.
++По умолчанию синтаксис `.lm2` под `lmx-dev/` и `src/` проверяет нативный парсер ядра kernel-3 (`SyntaxCheck\run`, `lmx-dev/kernel-3/tests/syntax_check.lm2`): он принимает файл или отказывает по собственному парсеру ядра и печатает отказ как `line:column: message`. Пока pin бинарника свеж, ответ несёт producer `kernel-3 parser (native)`. Если pin устарел (`stale`) или отсутствует (`missing`), отвечает Python bootstrap, и ответ называет это состояние; молчаливой подмены нет. Пересборка: `python -m tools.lmx_dev rebuild-syntax` (берёт машинный лок; сама проверка лока не берёт). `lmx-dev/js-parser` — только подсветка сайта: в проверке синтаксиса он не участвует.
+ 
+ `static`/`translate` используют `lmx-dev/bootstrap`, ближайший `bootstrap-check.json` либо явно переданный entry. Затравка уже читает `a :int 5`, новые указатели и лексические переходы. Полный lowering структур операций, путей, плотных групп, локальных вычисляемых TYPE и повторных вхождений ещё не принят. Неподдержанная форма имеет `notRun` с причиной.
+ 
+diff --git a/tools/lmx_dev/__main__.py b/tools/lmx_dev/__main__.py
+index 3f91b886a..a1bc2af98 100644
+--- a/tools/lmx_dev/__main__.py
++++ b/tools/lmx_dev/__main__.py
+@@ -65,6 +65,7 @@ def main() -> int:
+                         help="Admit exactly the closures named here (repeatable; the accepted bundle is `accepted`); "
+                              "without the flag the permit admits the accepted bundle only")
+     sub.add_parser("close-window")
++    sub.add_parser("rebuild-syntax", help="Rebuild the native kernel-3 syntax checker and its pin (takes the machine lock)")
+     sandbox = sub.add_parser("sandbox-build", help="Independent application build in the shared second slot")
+     sandbox.add_argument("--cwd", type=Path, required=True)
+     sandbox.add_argument("argv", nargs=argparse.REMAINDER, help="-- ABSOLUTE-EXE [ARGS...]")
+@@ -141,6 +142,9 @@ def main() -> int:
+             if not 1 <= args.seconds <= 86400 or not args.reason.strip():
+                 raise ValueError("Permit requires a reason and 1..86400 seconds")
+             result = grant(runner, args.seconds, args.reason, args.closure)
++        elif args.command == "rebuild-syntax":
++            from .native_syntax import rebuild
++            result = rebuild(runner)
+         elif args.command == "close-window":
+             Path(runner.load()["permit"]).unlink(missing_ok=True)
+             result = {"compilerWindow": "closed", "note": "Running jobs keep their lock until completion/cancellation."}
+diff --git a/tools/lmx_dev/native_syntax.py b/tools/lmx_dev/native_syntax.py
+new file mode 100644
+index 000000000..db52cab40
+--- /dev/null
++++ b/tools/lmx_dev/native_syntax.py
+@@ -0,0 +1,161 @@
++"""The native syntax check of lmx-dev/ and src/ by the kernel-3 parser.
++
++check:syntax for an .lm2 file under lmx-dev/ or src/ is answered by SyntaxCheck\\run (lmx-dev/kernel-3/tests/syntax_check.lm2),
++built as a native program. It parses the file with the kernel's own parser and prints a refusal as `line:column: message`
++(exit 2); it exits 0 when the file is accepted and 1 when it cannot be checked.
++
++The binary is trusted only while its pin matches. The pin (build/lmx_dev/syntax_check_kernel3.pin.json) fingerprints the
++translation closure of the entry (the files the bootstrap read for it, as its closure manifest lists them) and the translator.
++A changed or missing file gives the state "stale" or "missing": the answer says so, and the Python bootstrap answers as before,
++labelled with that state. Running the binary takes no machine lock; the rebuild does, because it translates and compiles.
++"""
++
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import re
++import subprocess
++import time
++from pathlib import Path
++from threading import Event
++
++ENTRY = "lmx-dev/kernel-3/tests/syntax_check.lm2"
++ENTRY_NAME = "SyntaxCheck\\run"
++PRODUCER = "kernel-3 parser (native)"
++FALLBACK_PRODUCER = "Python bootstrap syntax"
++BUILD_DIR = "build/lmx_dev"
++EXE = "syntax_check_kernel3.exe"
++PIN = "syntax_check_kernel3.pin.json"
++ROUTE_PREFIXES = ("lmx-dev/", "src/")
++DEFAULT_CC = "C:/Qt/Tools/mingw1310_64/bin/gcc"
++DIAGNOSTIC = re.compile(r"^(\d+):(\d+): (.*)$")
++
++
++def applies(file: str) -> bool:
++    """True for the sources the native route answers: .lm2 files under lmx-dev/ or src/."""
++    normal = file.replace("\\", "/")
++    if normal.startswith("./"):
++        normal = normal[2:]
++    return normal.startswith(ROUTE_PREFIXES) and normal.endswith(".lm2")
++
++
++def _sha(path: Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def translator_hash(root: Path) -> str:
++    """The digest of the bootstrap translator's files, as the bootstrap route records it (bootstrapProducerSha256)."""
++    bootstrap = root / "lmx-dev/bootstrap"
++    hashes = {path.relative_to(root).as_posix(): _sha(path) for path in sorted(bootstrap.glob("*.py"))}
++    return hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
++
++
++def fingerprint(root: Path, closure: list[str], translator: str) -> str:
++    """One digest over the closure files (repository-relative paths, raw bytes) and the translator digest."""
++    digest = hashlib.sha256()
++    for rel in sorted(closure):
++        digest.update(rel.encode("utf-8") + b"\n")
++        digest.update(bytes.fromhex(_sha(root / rel)))
++    digest.update(b"translator " + translator.encode("ascii"))
++    return digest.hexdigest()
++
++
++def status(root: Path) -> dict:
++    """The state of the native checker: fresh (its pin matches), stale (the closure or the translator changed) or missing."""
++    exe = root / BUILD_DIR / EXE
++    pin_path = root / BUILD_DIR / PIN
++    if not exe.is_file() or not pin_path.is_file():
++        return {"state": "missing", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
++                "reason": "no pinned binary: run `python -m tools.lmx_dev rebuild-syntax`"}
++    try:
++        pin = json.loads(pin_path.read_text(encoding="utf-8"))
++        current = fingerprint(root, pin["closure"], translator_hash(root))
++    except (OSError, KeyError, ValueError):
++        return {"state": "stale", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
++                "reason": "the pin or a file of its closure cannot be read"}
++    if current != pin.get("fingerprint"):
++        return {"state": "stale", "producer": FALLBACK_PRODUCER, "nativeProducer": PRODUCER,
++                "reason": "a file of the closure or the translator changed after the build"}
++    return {"state": "fresh", "producer": PRODUCER, "exe": str(exe), "builtAt": pin.get("built"),
++            "runId": pin.get("runId")}
++
++
++def route(root: Path, operation: str, file: str | None) -> dict | None:
++    """The native state of a check:syntax request, or None where the native route does not apply."""
++    if operation != "check:syntax" or not file or not applies(file):
++        return None
++    return status(root)
++
++
++def parse_line(line: str) -> dict:
++    match = DIAGNOSTIC.match(line)
++    if match:
++        return {"line": int(match.group(1)), "column": int(match.group(2)), "message": match.group(3)}
++    return {"text": line}
++
++
++def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: float = 300.0) -> dict:
++    """Run the pinned checker on one file. Exit 0 accepted, 2 rejected by the parser, anything else unavailable."""
++    result = {"operation": "check:syntax", "file": file.replace("\\", "/"), "producer": PRODUCER,
++              "execution": "completed", "syntax": None, "result": "notRun", "diagnostics": [], "exitCode": None,
++              "executesProgram": False}
++    source = (root / file).resolve()
++    if not source.is_file():
++        result.update(execution="unavailable", reason="the file does not exist")
++        return result
++    env = dict(os.environ, LMX_SYNTAX_FILE=str(source))
++    try:
++        done = runner([state["exe"]], env=env, capture_output=True, text=True, timeout=timeout, check=False)
++    except subprocess.TimeoutExpired:
++        result.update(execution="unavailable", reason=f"the native check ran over {timeout:.0f} s")
++        return result
++    result["exitCode"] = done.returncode
++    if done.returncode == 0:
++        result.update(syntax="accepted", result="passed")
++    elif done.returncode == 2:
++        result.update(syntax="rejected", result="refused")
++    else:
++        result.update(execution="unavailable", reason=(done.stdout + done.stderr).strip()[-400:] or
++                      f"exit {done.returncode}")
++    result["diagnostics"] = [parse_line(line) for line in done.stdout.splitlines() if line.strip()]
++    return result
++
++
++def rebuild(runner, cc: str = DEFAULT_CC) -> dict:
++    """Translate the entry with the bootstrap (it publishes C and the closure of the entry), compile the C with the C compiler,
++    and write the pin. The machine lock is held for the whole rebuild; the check itself takes none."""
++    from .new_sources import run as bootstrap_run, settings
++    from .runner import machine_lock
++
++    root = runner.root
++    config = settings(runner)
++    markers = [Path(p) for p in config.get("busy_markers", [])]
++    build = root / BUILD_DIR
++    build.mkdir(parents=True, exist_ok=True)
++    with machine_lock(Path(config["lock"]), markers):
++        translated = bootstrap_run(runner, "check:translate", ENTRY, Event(), "", ENTRY_NAME, None, False, None, True)
++        if translated.get("result") != "passed":
++            raise RuntimeError(f"the translation of the entry did not pass: {translated.get('result')}")
++        run_dir = Path(translated["runDirectory"])
++        closure = json.loads((run_dir / "closure.json").read_text(encoding="utf-8"))
++        request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
++        mapping = request["sourceMapping"]
++        files = sorted({mapping[item["path"]] for item in closure["sources"]})
++        exe = build / EXE
++        tmp_exe = build / (EXE + ".tmp")
++        compiled = subprocess.run([cc, "-std=c99", "-O0", "-g0", str(run_dir / "output.c"), "-o", str(tmp_exe)],
++                                  capture_output=True, text=True, timeout=900, check=False)
++        if compiled.returncode != 0:
++            raise RuntimeError("the C compiler refused the translated entry: " + compiled.stderr[-800:])
++        os.replace(tmp_exe, exe)
++        translator = translator_hash(root)
++        pin = {"format": "lmx-syntax-pin-1", "entry": ENTRY, "entryName": ENTRY_NAME, "producer": PRODUCER,
++               "exe": EXE, "compiler": cc, "runId": run_dir.name, "closure": files, "translator": translator,
++               "fingerprint": fingerprint(root, files, translator), "built": time.strftime("%Y-%m-%dT%H:%M:%S")}
++        tmp_pin = build / (PIN + ".tmp")
++        tmp_pin.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
++        os.replace(tmp_pin, build / PIN)
++    return {"built": True, "producer": PRODUCER, "exe": str(exe), "pin": str(build / PIN),
++            "closureFiles": len(files), "runId": run_dir.name}
+diff --git a/tools/lmx_dev/runner.py b/tools/lmx_dev/runner.py
+index a4aa087cb..d31a57c75 100644
+--- a/tools/lmx_dev/runner.py
++++ b/tools/lmx_dev/runner.py
+@@ -252,6 +252,20 @@ class Runner:
+     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
+             entry: str = "", target: dict | None = None, catalogue: bool = True,
+             keep_runs: int | None = None, held_lock: bool = False) -> dict:
++        # check:syntax of lmx-dev/ and src/ is answered by the native kernel-3 parser while its pin is fresh; otherwise the
++        # Python bootstrap answers, and the answer names the state the native route was in.
++        from . import native_syntax
++        native = native_syntax.route(self.root, operation, file)
++        if native is not None and native["state"] == "fresh":
++            return native_syntax.check(self.root, file, native)
++        answer = self._run(operation, file, cancel, closure, entry, target, catalogue, keep_runs, held_lock)
++        if native is not None:
++            answer["nativeSyntax"] = native
++        return answer
++
++    def _run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
++             entry: str = "", target: dict | None = None, catalogue: bool = True,
++             keep_runs: int | None = None, held_lock: bool = False) -> dict:
+         cancel = cancel or Event()
+         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
+             raise ValueError("keep_runs must be a positive integer, or None for unlimited")
+diff --git a/tools/lmx_dev/server.py b/tools/lmx_dev/server.py
+index 83ef21e07..d56afc34b 100644
+--- a/tools/lmx_dev/server.py
++++ b/tools/lmx_dev/server.py
+@@ -86,7 +86,8 @@ def create_server(runner) -> FastMCP:
+                          closure: str = "", entry: str = "") -> dict:
+         """Check source without executing its body/tests or compiling machine code.
+ 
+-        New sources under src/ or lmx-dev/ automatically use python-bootstrap. syntax parses; static validates
++        The syntax of a source under lmx-dev/ or src/ is checked by the native kernel-3 parser while its pin is fresh; the answer
++        names the producer. Otherwise the Python bootstrap answers and names the state of the native checker. static validates
+         the bootstrap subset (including C lowering in memory, discarded); translate publishes C and a closure
+         manifest. A nearby bootstrap-check.json declares the source closure and entry; entry may also be given
+         explicitly. The supported subset is not full sys\\check. No entry is guessed. This source-only route
+diff --git a/tools/lmx_dev/tests/test_native_syntax.py b/tools/lmx_dev/tests/test_native_syntax.py
+new file mode 100644
+index 000000000..e199664e8
+--- /dev/null
++++ b/tools/lmx_dev/tests/test_native_syntax.py
+@@ -0,0 +1,117 @@
++import json
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++
++from tools.lmx_dev import native_syntax as ns
++
++
++def write(root: Path, rel: str, text: str) -> None:
++    path = root / rel
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(text, encoding="utf-8", newline="\n")
++
++
++class NativeSyntaxTest(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.root = Path(self.tmp.name)
++        write(self.root, "lmx-dev/bootstrap/translate.py", "print('translator')\n")
++        write(self.root, "lmx-dev/kernel-3/kernel/parser.lm2", "Parser:\n    return: int\n")
++        write(self.root, "lmx-dev/kernel-3/tests/syntax_check.lm2", "SyntaxCheck:\n    return: int\n")
++
++    def tearDown(self):
++        self.tmp.cleanup()
++
++    def pin(self, closure, translator=None, fingerprint=None) -> None:
++        translator = translator or ns.translator_hash(self.root)
++        value = fingerprint or ns.fingerprint(self.root, closure, translator)
++        build = self.root / ns.BUILD_DIR
++        build.mkdir(parents=True, exist_ok=True)
++        (build / ns.EXE).write_bytes(b"MZ")
++        (build / ns.PIN).write_text(json.dumps({"closure": closure, "translator": translator, "fingerprint": value,
++                                                "built": "2026-12-16T00:00:00", "runId": "run-1"}), encoding="utf-8")
++
++    def test_applies_to_lm2_under_lmx_dev_and_src_only(self):
++        self.assertTrue(ns.applies("lmx-dev/kernel-3/kernel/parser.lm2"))
++        self.assertTrue(ns.applies("src/app/main.lm2"))
++        self.assertTrue(ns.applies("./lmx-dev/x.lm2"))
++        self.assertTrue(ns.applies("lmx-dev\\x.lm2"))
++        self.assertFalse(ns.applies("docs/x.lm2"))
++        self.assertFalse(ns.applies("lmx-dev/x.md"))
++
++    def test_parse_line_reads_the_three_fields_and_keeps_other_text(self):
++        self.assertEqual(ns.parse_line("3:14: expected )"), {"line": 3, "column": 14, "message": "expected )"})
++        self.assertEqual(ns.parse_line("usage: set LMX_SYNTAX_FILE"), {"text": "usage: set LMX_SYNTAX_FILE"})
++
++    def test_fingerprint_follows_the_closure_and_the_translator(self):
++        closure = ["lmx-dev/kernel-3/kernel/parser.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"]
++        base = ns.fingerprint(self.root, closure, ns.translator_hash(self.root))
++        self.assertEqual(base, ns.fingerprint(self.root, list(reversed(closure)), ns.translator_hash(self.root)))
++        write(self.root, "lmx-dev/kernel-3/kernel/parser.lm2", "Parser:\n    return: int\n    changed: 1\n")
++        self.assertNotEqual(base, ns.fingerprint(self.root, closure, ns.translator_hash(self.root)))
++        write(self.root, "lmx-dev/bootstrap/translate.py", "print('other')\n")
++        self.assertNotEqual(ns.fingerprint(self.root, closure, ns.translator_hash(self.root)),
++                            ns.fingerprint(self.root, closure, "x"))
++
++    def test_status_is_missing_stale_or_fresh(self):
++        closure = ["lmx-dev/kernel-3/kernel/parser.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"]
++        self.assertEqual(ns.status(self.root)["state"], "missing")
++        self.pin(closure)
++        self.assertEqual(ns.status(self.root)["state"], "fresh")
++        write(self.root, "lmx-dev/kernel-3/kernel/parser.lm2", "Parser:\n    return: 2\n")
++        stale = ns.status(self.root)
++        self.assertEqual(stale["state"], "stale")
++        self.assertEqual(stale["producer"], ns.FALLBACK_PRODUCER)
++        self.assertIn("changed", stale["reason"])
++
++    def test_status_names_a_missing_closure_file_as_stale(self):
++        self.pin(["lmx-dev/kernel-3/kernel/parser.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"])
++        (self.root / "lmx-dev/kernel-3/kernel/parser.lm2").unlink()
++        self.assertEqual(ns.status(self.root)["state"], "stale")
++
++    def test_route_answers_only_check_syntax_of_applicable_files(self):
++        self.assertIsNone(ns.route(self.root, "check:static", "lmx-dev/kernel-3/kernel/parser.lm2"))
++        self.assertIsNone(ns.route(self.root, "check:syntax", "docs/x.lm2"))
++        self.assertEqual(ns.route(self.root, "check:syntax", "lmx-dev/kernel-3/kernel/parser.lm2")["state"], "missing")
++
++    def test_check_maps_exit_codes_and_passes_the_file_in_the_environment(self):
++        self.pin(["lmx-dev/kernel-3/kernel/parser.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"])
++        state = ns.status(self.root)
++        source = "lmx-dev/kernel-3/kernel/parser.lm2"
++        seen = {}
++
++        def fake(argv, env, capture_output, text, timeout, check):
++            seen["argv"], seen["file"] = argv, env["LMX_SYNTAX_FILE"]
++            return subprocess.CompletedProcess(argv, self.code, self.out, "")
++
++        self.code, self.out = 0, ""
++        accepted = ns.check(self.root, source, state, runner=fake)
++        self.assertEqual((accepted["syntax"], accepted["result"], accepted["exitCode"]), ("accepted", "passed", 0))
++        self.assertEqual(seen["file"], str((self.root / source).resolve()))
++        self.assertEqual(accepted["producer"], ns.PRODUCER)
++        self.assertFalse(accepted["executesProgram"])
++
++        self.code, self.out = 2, "3:14: expected )\n"
++        refused = ns.check(self.root, source, state, runner=fake)
++        self.assertEqual((refused["syntax"], refused["result"]), ("rejected", "refused"))
++        self.assertEqual(refused["diagnostics"], [{"line": 3, "column": 14, "message": "expected )"}])
++
++        self.code, self.out = 1, "usage: LMX_SYNTAX_FILE must name one source file\n"
++        unusable = ns.check(self.root, source, state, runner=fake)
++        self.assertEqual(unusable["execution"], "unavailable")
++        self.assertIn("usage", unusable["reason"])
++
++    def test_check_reports_a_missing_file_without_running_the_binary(self):
++        self.pin(["lmx-dev/kernel-3/kernel/parser.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"])
++
++        def never(*args, **kwargs):
++            raise AssertionError("the binary must not run for a missing file")
++
++        answer = ns.check(self.root, "lmx-dev/absent.lm2", ns.status(self.root), runner=never)
++        self.assertEqual(answer["execution"], "unavailable")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/lmx_dev/tests/test_new_sources.py b/tools/lmx_dev/tests/test_new_sources.py
+index 6fbfbbcdf..ecac4071b 100644
+--- a/tools/lmx_dev/tests/test_new_sources.py
++++ b/tools/lmx_dev/tests/test_new_sources.py
+@@ -98,26 +98,34 @@ class NewSourceTests(unittest.TestCase):
+             answer = self.check(phase, entry="run")
+             self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
+ 
+-    def test_nested_single_declaration_reports_emitter_limit_in_all_source_routes(self):
++    def test_nested_single_declaration_is_bound_in_all_source_routes(self):
++        # ed2786628 (Bind nested single declarations and addresses of indexed places) binds this form on
++        # purpose: a single declaration inside if: is no longer refused by the emitter. The refusal
++        # "physical TYPE-head field place is not bound" remains in graph.py for other forms (lines 1176,
++        # 1243, 1304), so this test expects no diagnostic for this one.
++        achieved = {"static": "Python bootstrap validation (C lowering in memory)",
++                    "translate": "Python bootstrap C translation"}
+         self.source.write_text("Check:\n    return: int\n    run:\n        if: 1\n"
+                                "            value :int 3\n            return: value\n        return: 0\n")
+         for phase in ("static", "translate"):
+             with self.subTest(route="check_file", phase=phase):
+                 answer = self.check(phase)
+-                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
+-                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
+-                self.assertEqual(answer["diagnostics"][0]["line"], 5)
++                self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
++                self.assertEqual(answer["achievedPhase"], achieved[phase], answer)
+                 self.assertFalse(answer["stale"])
+-                self.assertFalse((Path(answer["runDirectory"]) / "output.c").exists())
++                self.assertFalse(answer["executesProgram"])
++                self.assertEqual(answer["diagnostics"], [], answer)
++                self.assertEqual((Path(answer["runDirectory"]) / "output.c").exists(), phase == "translate")
+             with self.subTest(route="catalogue_build", phase=phase):
+                 tools = GraphTools(self.root)
+                 # This temporary source tree has no Git history; the actual
+                 # parser/lowering worker and catalogue ingestion remain real.
+                 with patch.object(tools, "_revision", return_value="fixture-without-git-history"):
+                     answer = tools.catalogue_build("lmx-dev/kernel-3", phase=phase)
+-                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
+-                self.assertEqual(answer["items"][0]["phase"], "syntax")
+-                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
++                self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
++                self.assertEqual(answer["items"][0]["phase"], phase)
++                self.assertEqual(answer["producer"], self.check(phase)["bootstrapProducerSha256"], answer)
++                self.assertEqual(answer["diagnostics"], [], answer)
+ 
+     def test_manifest_is_complete_closure_and_cannot_escape_repository(self):
+         lib = self.area / "lib.lm2"

@@ -1,0 +1,723 @@
+diff --git a/lmx-dev/kernel-3/kernel/binding.lm2 b/lmx-dev/kernel-3/kernel/binding.lm2
+index 19bdf497f..59dc71c0d 100644
+--- a/lmx-dev/kernel-3/kernel/binding.lm2
++++ b/lmx-dev/kernel-3/kernel/binding.lm2
+@@ -1377,11 +1377,11 @@ Binding:
+                     return: 1
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+-            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
++            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c). It is the address of its operand, a value: the field
++            # leaves the class of its position, so that the operation before it has its right argument (x := @(S\p), a = @(S\p))
+             if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+-                walk\push_yields := 0
+                 return: 0
+             if: receiver = Binding\receivers\declaring
+                 # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)
+diff --git a/lmx-dev/kernel-3/tests/binding.lm2 b/lmx-dev/kernel-3/tests/binding.lm2
+index 2c0e3dd87..ded7ddf6c 100644
+--- a/lmx-dev/kernel-3/tests/binding.lm2
++++ b/lmx-dev/kernel-3/tests/binding.lm2
+@@ -76,11 +76,17 @@ BindingCheck:
+             same :int 0
+             written :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+             refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+-            if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++            diag_built :int 0
++            diag_code :int 0
++            if: written != 0 && refusal != 0 && document\code = 0
++                diag_built := Builder\arena_root\graph(arena document\root)
++            if: written != 0 && refusal != 0 && document\code = 0 && diag_built = 0
+                 # the group probe is the one whose method run is read, with the group as its DATA
+                 @KernelLmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root), code := 0
+                 if: group != 0
+                     code := BindingCheck\arena_group\method(arena group)
++                    if: code != 0
++                        diag_code := 1
+                 roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                 if: code != 0 && roots != 0
+                     held :@@ (cast: (@@) roots\storage)
+@@ -99,10 +105,21 @@ BindingCheck:
+                             refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
+                             BindingCheck\arena_group_refusal\locate(arena document\root refusal)
+                             used := BindingCheck\refusal_written\line(refusal written)
++                            diag_name :@KernelLmx Names\arena_slot\lookup(arena refusal\slot)
++                            if: diag_name != 0 && length(diag_name) < 200U
++                                diag_text :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
++                                if: diag_text != 0
++                                    Memory\destination_source_count\move(diag_text, (cast: (@char) diag_name\storage), length(diag_name))
++                                    diag_text[length(diag_name)] := 0
++                                    Platform\text\line("diag refusal word:")
++                                    Platform\text\line(diag_text)
+                         Binding\walk_to_int\release(context)
+                     same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                     if: same = 0
+                         Platform\text\line(written)
++                        Platform\text_code\line("diag parse code" (cast: (int) document\code))
++                        Platform\text_code\line("diag builder" (cast: (int) diag_built))
++                        Platform\text_code\line("diag group code" (cast: (int) diag_code))
+                     ---
+                 ---
+             if: refusal != 0
+diff --git a/lmx-dev/kernel-3/tests/expression-reference.txt b/lmx-dev/kernel-3/tests/expression-reference.txt
+index d889f5de2..bc72de30f 100644
+--- a/lmx-dev/kernel-3/tests/expression-reference.txt
++++ b/lmx-dev/kernel-3/tests/expression-reference.txt
+@@ -8510,3 +8510,155 @@ list group
+   (post ++ a)
+ list group
+   (post -- b)
++== address_frame_after_assignment 628 49
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        x := @(inner\m)
++list code
++  (:= x @:)
++list frame @
++  (\ inner m)
++== address_frame_after_equal_in_condition 650 101
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        if: a = @(inner\m)
++            y := 1
++list code
++  if:
++list frame if
++  (= a @:)
++  (y := 1)
++list frame @
++  (\ inner m)
++list group
++  (:= y 1)
++== address_frame_after_dereference_assignment 631 75
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        (p)@ := @(inner\m)
++list code
++  (:= (post @ (p)) @:)
++list group
++  p
++list frame @
++  (\ inner m)
+diff --git a/lmx-dev/kernel-3/tests/expression.lm2 b/lmx-dev/kernel-3/tests/expression.lm2
+index 0191d43e5..a1e7b839f 100644
+--- a/lmx-dev/kernel-3/tests/expression.lm2
++++ b/lmx-dev/kernel-3/tests/expression.lm2
+@@ -66,11 +66,17 @@ ExpressionCheck:
+             same :int 0
+             written :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+             refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+-            if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++            diag_built :int 0
++            diag_code :int 0
++            if: written != 0 && refusal != 0 && document\code = 0
++                diag_built := Builder\arena_root\graph(arena document\root)
++            if: written != 0 && refusal != 0 && document\code = 0 && diag_built = 0
+                 # the group probe is the one whose method run is read, with the group as its DATA
+                 @KernelLmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root), code := 0
+                 if: group != 0
+                     code := BindingCheck\arena_group\method(arena group)
++                    if: code != 0
++                        diag_code := 1
+                 roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                 if: code != 0 && roots != 0
+                     held :@@ (cast: (@@) roots\storage)
+@@ -98,11 +104,22 @@ ExpressionCheck:
+                             refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
+                             BindingCheck\arena_group_refusal\locate(arena document\root refusal)
+                             used := BindingCheck\refusal_written\line(refusal written)
++                            diag_name :@KernelLmx Names\arena_slot\lookup(arena refusal\slot)
++                            if: diag_name != 0 && length(diag_name) < 200U
++                                diag_text :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
++                                if: diag_text != 0
++                                    Memory\destination_source_count\move(diag_text, (cast: (@char) diag_name\storage), length(diag_name))
++                                    diag_text[length(diag_name)] := 0
++                                    Platform\text\line("diag refusal word:")
++                                    Platform\text\line(diag_text)
+                         written[used] := 0
+                         Binding\walk_to_int\release(context)
+                     same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                     if: same = 0
+                         Platform\text\line(written)
++                        Platform\text_code\line("diag parse code" (cast: (int) document\code))
++                        Platform\text_code\line("diag builder" (cast: (int) diag_built))
++                        Platform\text_code\line("diag group code" (cast: (int) diag_code))
+                     ---
+                 ---
+             if: refusal != 0
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index 19bdf497f..59dc71c0d 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -1377,11 +1377,11 @@ Binding:
+                     return: 1
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+-            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
++            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c). It is the address of its operand, a value: the field
++            # leaves the class of its position, so that the operation before it has its right argument (x := @(S\p), a = @(S\p))
+             if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+-                walk\push_yields := 0
+                 return: 0
+             if: receiver = Binding\receivers\declaring
+                 # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)
+diff --git a/lmx-dev/kernel-draft/tests/expression-reference.txt b/lmx-dev/kernel-draft/tests/expression-reference.txt
+index d889f5de2..bc72de30f 100644
+--- a/lmx-dev/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/kernel-draft/tests/expression-reference.txt
+@@ -8510,3 +8510,155 @@ list group
+   (post ++ a)
+ list group
+   (post -- b)
++== address_frame_after_assignment 628 49
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        x := @(inner\m)
++list code
++  (:= x @:)
++list frame @
++  (\ inner m)
++== address_frame_after_equal_in_condition 650 101
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        if: a = @(inner\m)
++            y := 1
++list code
++  if:
++list frame if
++  (= a @:)
++  (y := 1)
++list frame @
++  (\ inner m)
++list group
++  (:= y 1)
++== address_frame_after_dereference_assignment 631 75
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        (p)@ := @(inner\m)
++list code
++  (:= (post @ (p)) @:)
++list group
++  p
++list frame @
++  (\ inner m)
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+index 19bdf497f..59dc71c0d 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+@@ -1377,11 +1377,11 @@ Binding:
+                     return: 1
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+-            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
++            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c). It is the address of its operand, a value: the field
++            # leaves the class of its position, so that the operation before it has its right argument (x := @(S\p), a = @(S\p))
+             if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+-                walk\push_yields := 0
+                 return: 0
+             if: receiver = Binding\receivers\declaring
+                 # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+index d889f5de2..bc72de30f 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+@@ -8510,3 +8510,155 @@ list group
+   (post ++ a)
+ list group
+   (post -- b)
++== address_frame_after_assignment 628 49
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        x := @(inner\m)
++list code
++  (:= x @:)
++list frame @
++  (\ inner m)
++== address_frame_after_equal_in_condition 650 101
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        if: a = @(inner\m)
++            y := 1
++list code
++  if:
++list frame if
++  (= a @:)
++  (y := 1)
++list frame @
++  (\ inner m)
++list group
++  (:= y 1)
++== address_frame_after_dereference_assignment 631 75
++probe:
++    a :int 1
++    b :int 2
++    c :int 3
++    d :int 4
++    e :int 5
++    v :int 6
++    w :int 7
++    x :int 8
++    y :int 9
++    @int: p
++    depth :int 0
++    inner:
++        m :int 1
++        n :int 2
++    f:
++        int: s
++        int: t
++        return: int
++    util:
++        int: s
++        g:
++            return: 0
++    pure:
++        return: int
++        h:
++            return: 0
++    two:
++        int: s
++        int: t
++        return: int
++        go:
++            return: 0
++    three:
++        int: s
++        int: t
++        int: u
++        return: int
++        go:
++            return: 0
++    return: int
++    run:
++        (p)@ := @(inner\m)
++list code
++  (:= (post @ (p)) @:)
++list group
++  p
++list frame @
++  (\ inner m)
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 462d0502e..0c9408fc2 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -42,7 +42,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
+-      "sha256": "0bf76154cb60f5caa756c8b47faa74b741f13e1528651c15bb9ee9a6e116cef0"
++      "sha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
+@@ -749,7 +749,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+-      "sha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74"
++      "sha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
+@@ -1337,7 +1337,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
+-      "sha256": "0bf76154cb60f5caa756c8b47faa74b741f13e1528651c15bb9ee9a6e116cef0"
++      "sha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
+@@ -2044,7 +2044,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+-      "sha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74"
++      "sha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 20addd375..ce1577416 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -1969,7 +1969,7 @@
+       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
+       "action": "copied_for_migration",
+-      "activeSha256": "0bf76154cb60f5caa756c8b47faa74b741f13e1528651c15bb9ee9a6e116cef0",
++      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2849,7 +2849,7 @@
+       "target": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74",
++      "activeSha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3657,7 +3657,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
+       "action": "copied_for_migration",
+-      "activeSha256": "0bf76154cb60f5caa756c8b47faa74b741f13e1528651c15bb9ee9a6e116cef0",
++      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4537,7 +4537,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+       "action": "copied_for_migration",
+-      "activeSha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74",
++      "activeSha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5449,7 +5449,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
+       "action": "copied_for_migration",
+-      "activeSha256": "0bf76154cb60f5caa756c8b47faa74b741f13e1528651c15bb9ee9a6e116cef0",
++      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6329,7 +6329,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74",
++      "activeSha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53",
+       "activeDiffersFromArchive": true
+     },
+     {

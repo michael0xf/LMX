@@ -114,6 +114,8 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
+                if: Platform\name\environment("LMX_WALK_FLAT") != 0
+                    state\flat := 1
                 flowing :@char Platform\name\environment("LMX_WALK_FLOW")
                 if: flowing != 0
                     state\flow := (cast: (int) (flowing[0] = '1'))

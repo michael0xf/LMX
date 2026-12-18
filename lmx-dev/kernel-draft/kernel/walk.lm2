@@ -2393,6 +2393,11 @@ Walk:
             first :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
             if: first != 0 && Builder\word\ats(first) != 0U
                 return: 0
+            # a path that begins with a variable is a member of a variable, never a constant (a constant is named from a Structure, a module or a group): the first word is looked for as the declaration it is
+            # before the path is walked a second time
+            state\wanted := first
+            if: first = 0 || Walk\state_to_int\find(state) != 0
+                return: 0
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             if: cell = 0
                 return: 0

@@ -984,6 +984,8 @@ layout:
         # the method that the last step of the TYPE walk of a path or of a call called (0 where it called none), and whether the text is written for the flat route (design 13.12): the own formal of a method by its
         # declared name, a call as the path of its method and its actuals
         callee :@KernelLmx, flat :int
+        # the variable of a group that the count of its variables is asked for (Walk state_container_cell_size_to_int before): the one at the position want_at is kept in want_cell while want_on is 1
+        want_on :int, want_at :size_t, want_cell :@@
         # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
         structures :int
         # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)

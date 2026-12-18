@@ -315,9 +315,9 @@ Seed берётся из B2; B3 доказывает fixedpoint.
 
 `copy` берёт корневые storage entries выбранного источника: новые slots хранят прежние адреса, parent target не меняется. Это не deep clone и не новый DATA методов. Обработка `copy(Source)` и `copy(@Source)` использует общий actual stream; ни один вариант не имеет специального parser. Merge сохраняет sharing/cycles через одну карту и remap parent. [Уточнение автора и разбор](comparison.md#copy).
 
-**Приёмка:** interpreter L2/L3, native L3 и native L2 по их режимам проверок; все четыре перехода interpreter/native. Проверяются реальные write targets, identity, parent=0, active owner на глубине, independent contexts, reentry, required без actual при готовом значении, source/frame различие и однократность эффектов.
+**Приёмка:** interpreter L2/L3, native L3 и native L2 по их режимам проверок; переходы interpreter→interpreter, interpreter→native и native→native. Проверяются реальные write targets, identity, parent=0, active owner на глубине, independent contexts, reentry, required без actual при готовом значении, source/frame различие и однократность эффектов.
 
-Тело, частично исполненное native, не запускается заново с начала в walker. Прямой известный native вызов не обрастает обязательной упаковкой аргументов в граф.
+Тело, частично исполненное native, не запускается заново с начала в интерпретаторе. Прямой известный native вызов не обрастает обязательной упаковкой аргументов в граф.
 
 <a id="stage-5"></a>
 ## 11. Этап 5 — runtime и жизненный цикл

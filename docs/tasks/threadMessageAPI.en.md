@@ -35,7 +35,7 @@ Arguments, `satisfies`, available conversions, tests, declared `throws`, and `ca
 
 ## 7. Required: reuse Thread execution and the existing mailbox
 
-`post`, explicit send, and explicit receive use the same queue, ownership, publication, and state operations. One letter cannot be taken independently by two routes. No second loop, GUI entry point, global dispatcher, or OS thread for every `post` is required; supported native/walker and stepped/threaded modes must agree observably.
+`post`, explicit send, and explicit receive use the same queue, ownership, publication, and state operations. One letter cannot be taken independently by two routes. No second loop, GUI entry point, global dispatcher, or OS thread for every `post` is required; supported native and interpreted Thread modes and stepped/threaded modes must agree observably.
 
 ## 8. REQUIRED GENERAL SUPPORT: `ms: time :int`
 
@@ -82,7 +82,7 @@ Locate the current common call and mail mechanisms, connect `post` to them, and 
 | T25 | Explicit plural transport; compare grouping with elementary sends where grouping exists | The same calls, associations, and destinations; no implicit barrier, target enumeration, or change in timeout origin. Future bulk optimization is not required to pass the elementary grouped-source example. |
 | T26 | An ordinary deliberately no-result callable | No synthetic reply/ACK or spurious missing-result requirement is introduced by the transport. |
 
-Implementation acceptance records actual evidence for T01–T26 and applicable native/interpreter modes. Test gaps are reported as gaps; this document review does not imply that a runtime, transport fixture, or mutation test was run.
+Implementation acceptance records actual evidence for T01–T26 and applicable native and interpreted Thread modes. Test gaps are reported as gaps; this document review does not imply that a runtime, transport fixture, or mutation test was run.
 
 ## 11. Superseded designs: do not reintroduce them
 
@@ -90,4 +90,4 @@ Do not revive an external Thread API dictionary, reply registration as a callabl
 
 ## 12. Required deliverables and source priority
 
-Retain exact commands and results for T01–T26, local/transported and native/walker comparisons, and old send/receive regressions. In a conflict with current L3 rules, the [main semantics](../spec/LMX_semantics.en.md#thread-message-api) governs over a historical example in this instruction.
+Retain exact commands and results for T01–T26, local/transported and native/interpreted comparisons, and old send/receive regressions. In a conflict with current L3 rules, the [main semantics](../spec/LMX_semantics.en.md#thread-message-api) governs over a historical example in this instruction.

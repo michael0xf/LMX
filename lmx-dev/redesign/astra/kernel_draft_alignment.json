@@ -180,7 +180,7 @@
       "target": "lmx-dev/kernel-draft/kernel/graph_transfer.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/graph_transfer.lm2",
       "previousActiveSha256": "a4f875321baf7a6d077d114a2ebd08cc712ed8e70102fc467fd70b1cddff4116",
-      "sha256": "feb4275424fe8d8cc17a0fe3e47906f38e852e845ecdc5dc337995b1c8f47369"
+      "sha256": "85d94c93dc98d82ec3b4a49c8c74df99cb08837ea143656354542f00ad3e502a"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/l1_callee.lm2",
@@ -1109,7 +1109,7 @@
       "target": "lmx-dev/kernel-draft/tests/ownership.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/ownership.lm2",
       "previousActiveSha256": "8483857556ad0717476dffacacfab539a47eefe0d5c99339fab0cb4c46d75e35",
-      "sha256": "a4b075f588ad5902d0e9f12b027c11087cd9c618b9ea943654ec195afb6c76d5"
+      "sha256": "630da0c444d30fe61e3da57ca19be6a7cd50728482319102fae5f60dd3673e71"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/p0-colon-before.txt",
@@ -1589,7 +1589,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/graph_transfer.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/graph_transfer.lm2",
       "previousActiveSha256": "2c096a3e9944b414ccd36a7e292af8f8043a616194435fa62ef96a3ddc80e1b0",
-      "sha256": "feb4275424fe8d8cc17a0fe3e47906f38e852e845ecdc5dc337995b1c8f47369"
+      "sha256": "85d94c93dc98d82ec3b4a49c8c74df99cb08837ea143656354542f00ad3e502a"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_callee.lm2",
@@ -2518,7 +2518,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/ownership.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/ownership.lm2",
       "previousActiveSha256": "126e1399f4eb4adfe5e73a873f38b777f0f116c263f14e2b1ca58b44149642c7",
-      "sha256": "a4b075f588ad5902d0e9f12b027c11087cd9c618b9ea943654ec195afb6c76d5"
+      "sha256": "630da0c444d30fe61e3da57ca19be6a7cd50728482319102fae5f60dd3673e71"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/p0-colon-before.txt",

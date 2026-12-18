@@ -1,0 +1,13 @@
+diff --git a/lmx-dev/kernel-3/kernel/binding.lm2 b/lmx-dev/kernel-3/kernel/binding.lm2
+index fd439faeb..42cde1584 100644
+--- a/lmx-dev/kernel-3/kernel/binding.lm2
++++ b/lmx-dev/kernel-3/kernel/binding.lm2
+@@ -3599,6 +3599,8 @@ Binding:
+                 name := Names\arena_slot\lookup(arena slots + at)
+             if: name = 0
+                 return: 0
++            if: own != 0
++                Platform\text\line("probe used: own lmx declaration")
+             if: own = 0
+                 group_slot :@@ Binding\walk_container_to_ref_slot\frame_slot(walk here)
+                 if: group_slot = 0

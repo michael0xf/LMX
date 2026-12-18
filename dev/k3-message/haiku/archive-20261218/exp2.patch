@@ -1,0 +1,472 @@
+diff --git a/lmx-dev/kernel-3/kernel/graph_transfer.lm2 b/lmx-dev/kernel-3/kernel/graph_transfer.lm2
+index dc527fc21..381c77951 100644
+--- a/lmx-dev/kernel-3/kernel/graph_transfer.lm2
++++ b/lmx-dev/kernel-3/kernel/graph_transfer.lm2
+@@ -7,6 +7,7 @@ GraphTransfer:
+         return: @KernelArena
+         find:
+             if: arena = 0 || address = 0 || arena\root = 0
++                Platform\text\line("find: exit 1, no arena, no address or no root: no walk")
+                 return: 0
+             if: Arena\arena_address\owns_address(arena address) != 0 || Arena\arena_address\owns_value(arena address) != 0
+                 return: arena
+@@ -15,17 +16,20 @@ GraphTransfer:
+             while: parent != 0
+                 current :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+                 if: current = 0 || current\root = 0
++                    Platform\text\line("find: exit 2, an ancestor has no root: the walk stops")
+                     return: 0
+                 ancestor :@KernelRootFields (cast: (@KernelRootFields) current\root\storage)
+                 if: Arena\arena_address\owns_address(current address) != 0 || Arena\arena_address\owns_value(current address) != 0 || address = (ancestor\owner)@
+                     return: current
+                 following :@KernelLmx Thread\item_to_ref_lmx\parent(parent)
+                 if: following = parent
++                    Platform\text\line("find: exit 3, the parent chain repeats: the walk stops")
+                     return: 0
+                 parent := following
+             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+             if: Arena\arena_address\owns_address(canonical address) != 0 || Arena\arena_address\owns_value(canonical address) != 0
+                 return: canonical
++            Platform\text\line("find: exit 4, the canonical arena was checked and holds no owner")
+             return: 0
+         ---
+     sets_value:
+@@ -362,17 +366,68 @@ GraphTransfer:
+                 relocated :@byte context_source\find(context old)
+                 if: relocated != 0
+                     destination@ := relocated
++                    Platform\text\line("repair: decided by the context table (relocated)")
+                     return: 0
+                 fields :@TransferFields (cast: (@TransferFields) context\storage)
+                 owner :@KernelArena arena_address\find((cast: (@KernelArena) (fields\source)@) old)
+                 if: Retention\arena_value\type((cast: (@KernelArena) (fields\source)@) old) != 0
++                    Platform\text\line("repair: decided by the record type (kind read from the record)")
+                     return: 0
+                 if: owner != 0
++                    if: owner = (cast: (@KernelArena) (fields\source)@)
++                        Platform\text\line("repair: address range hit: the source arena")
++                    if: owner != (cast: (@KernelArena) (fields\source)@)
++                        Platform\text\line("repair: address range hit: another arena")
+                     if: (fields\external)@ != 0 || (fields\materialize)@ != 0 || (owner = (cast: (@KernelArena) (fields\source)@) && sets_value\eternal((cast: (@KernelLmx) (fields\eternal_records)@) old) = 0)
++                        Platform\text\line("repair: owner found, refused (external, materialize or eternal)")
+                         return: 1
+                     ---
+                 else:
++                    Platform\text\line("repair: address range miss: outside every chunk")
++                    source_arena :@KernelArena (cast: (@KernelArena) (fields\source)@)
++                    miss_type :@KernelLmx Records\value\type_of(old)
++                    home :@KernelArena Types\arena_to_ref_KernelArena\canonical(source_arena)
++                    if: miss_type = 0
++                        Platform\text\line("miss target type: none (zero record)")
++                    if: miss_type != 0 && miss_type = Types\arena_to_ref_lmx\structure(source_arena)
++                        Platform\text\line("miss target type: structure descriptor")
++                    if: miss_type != 0 && miss_type = Types\arena_to_ref_lmx\characters(source_arena)
++                        Platform\text\line("miss target type: characters descriptor")
++                    if: miss_type != 0 && miss_type = Types\arena_to_ref_lmx\pointer(source_arena)
++                        Platform\text\line("miss target type: pointer descriptor")
++                    if: miss_type != 0 && miss_type = Types\arena_to_ref_lmx\size(source_arena)
++                        Platform\text\line("miss target type: size descriptor")
++                    if: miss_type != 0 && miss_type = Types\arena_to_ref_lmx\name(source_arena)
++                        Platform\text\line("miss target type: name descriptor")
++                    if: miss_type != 0
++                        miss_fields :@KernelTypeFields (cast: (@KernelTypeFields) miss_type\storage)
++                        miss_family :@KernelLmx miss_fields\family
++                        if: miss_family = Types\arena_to_ref_lmx\structure(source)
++                            Platform\text\line("miss target type family: structure")
++                        if: miss_family = Types\arena_to_ref_lmx\characters(source)
++                            Platform\text\line("miss target type family: characters")
++                        if: miss_family = Types\arena_to_ref_lmx\pointer(source)
++                            Platform\text\line("miss target type family: pointer")
++                        if: miss_family = Types\arena_to_ref_lmx\size(source)
++                            Platform\text\line("miss target type family: size")
++                        if: miss_family = Types\arena_to_ref_lmx\name(source)
++                            Platform\text\line("miss target type family: name")
++                        if: miss_family = Types\arena_to_ref_lmx\decimal(source)
++                            Platform\text\line("miss target type family: decimal")
++                        if: miss_family = Types\arena_to_ref_lmx\hex(source)
++                            Platform\text\line("miss target type family: hex")
++                        if: miss_family = Types\arena_to_ref_lmx\octal(source)
++                            Platform\text\line("miss target type family: octal")
++                        if: miss_family = Types\arena_to_ref_lmx\quoted(source)
++                            Platform\text\line("miss target type family: quoted")
++                        if: miss_family != Types\arena_to_ref_lmx\structure(source) && miss_family != Types\arena_to_ref_lmx\characters(source) && miss_family != Types\arena_to_ref_lmx\pointer(source) && miss_family != Types\arena_to_ref_lmx\size(source) && miss_family != Types\arena_to_ref_lmx\name(source) && miss_family != Types\arena_to_ref_lmx\decimal(source) && miss_family != Types\arena_to_ref_lmx\hex(source) && miss_family != Types\arena_to_ref_lmx\octal(source) && miss_family != Types\arena_to_ref_lmx\quoted(source)
++                            Platform\text\line("miss target type family: other family")
++                    if: Arena\arena_address\owns_address(home old) != 0 || Arena\arena_address\owns_value(home old) != 0
++                        Platform\text\line("miss target lies in the canonical type arena")
++                    if: Arena\arena_address\owns_address(home old) = 0 && Arena\arena_address\owns_value(home old) = 0
++                        Platform\text\line("miss target lies in no canonical arena")
+                     return: 3
++                Platform\text\line("repair: owner found, accepted")
+                 return: 0
+             ---
+         pointers:
+@@ -389,7 +444,87 @@ GraphTransfer:
+                     type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                     family :@KernelLmx type_fields\family
+                     if: family = Types\arena_to_ref_lmx\pointer(source)
+-                        if: context_source_destination\repair(context, (cast: (@@) (pair\source)@), (cast: (@@) (pair\value)@)) != 0
++                        repaired :int context_source_destination\repair(context, (cast: (@@) (pair\source)@), (cast: (@@) (pair\value)@))
++                        if: repaired != 0
++                            Platform\text\line("pointers: leftover pointer, repair refused it")
++                            leak_cell :@@ (cast: (@@) (pair\source)@)
++                            leak :@byte (cast: (@byte) leak_cell@)
++                            leak_type :@KernelLmx Records\value\type_of(leak)
++                            if: leak_type != 0
++                                leak_fields :@KernelTypeFields (cast: (@KernelTypeFields) leak_type\storage)
++                                if: leak_fields\family = Types\arena_to_ref_lmx\structure(source)
++                                    Platform\text\line("leak target type family: structure")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\characters(source)
++                                    Platform\text\line("leak target type family: characters")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\pointer(source)
++                                    Platform\text\line("leak target type family: pointer")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\size(source)
++                                    Platform\text\line("leak target type family: size")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\name(source)
++                                    Platform\text\line("leak target type family: name")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\decimal(source)
++                                    Platform\text\line("leak target type family: decimal")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\hex(source)
++                                    Platform\text\line("leak target type family: hex")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\octal(source)
++                                    Platform\text\line("leak target type family: octal")
++                                if: leak_fields\family = Types\arena_to_ref_lmx\quoted(source)
++                                    Platform\text\line("leak target type family: quoted")
++                                if: leak_fields\family != Types\arena_to_ref_lmx\structure(source) && leak_fields\family != Types\arena_to_ref_lmx\characters(source) && leak_fields\family != Types\arena_to_ref_lmx\pointer(source) && leak_fields\family != Types\arena_to_ref_lmx\size(source) && leak_fields\family != Types\arena_to_ref_lmx\name(source) && leak_fields\family != Types\arena_to_ref_lmx\decimal(source) && leak_fields\family != Types\arena_to_ref_lmx\hex(source) && leak_fields\family != Types\arena_to_ref_lmx\octal(source) && leak_fields\family != Types\arena_to_ref_lmx\quoted(source)
++                                    Platform\text\line("leak target type family: other family")
++                            if: leak_type != 0 && leak_fields\family = Types\arena_to_ref_lmx\structure(source)
++                                leak_text :@KernelLmx Printer\arena_structure\text(source, leak_type)
++                                if: leak_text != 0
++                                    size_t: leak_count := length(leak_text)
++                                    if: leak_count > 80U
++                                        leak_count := 80U
++                                    Platform\text_count\line((cast: (@char) leak_text\storage), leak_count)
++                            size_t: leak_index := 0U
++                            uintptr_t: leak_address := (cast: (uintptr_t) leak_cell)
++                            int: leak_walked := 0, leak_inside := 0
++                            @@: leak_rows := (cast: (@@) pairs\storage)
++                            while: leak_index < length(pairs)
++                                leak_row :@KernelLmx (cast: (@KernelLmx) leak_rows[leak_index])
++                                leak_pair :@TransferPairFields (cast: (@TransferPairFields) leak_row\storage)
++                                uintptr_t: leak_start := (cast: (uintptr_t) (leak_pair\source)@)
++                                if: (cast: (uintptr_t) leak) = leak_start
++                                    leak_walked := 1
++                                if: leak_address >= leak_start && leak_address - leak_start < (cast: (uintptr_t) (leak_pair\bytes)@)
++                                    leak_inside := leak_inside + 1
++                                    if: leak_inside = 1
++                                        Platform\text\line("leak slot: inside a walked region of the request")
++                                leak_index += 1U
++                            if: leak_walked != 0
++                                Platform\text\line("leak target: the start of a walked region (reachable by the walk)")
++                            if: leak_walked = 0
++                                Platform\text\line("leak target: NOT the start of any walked region")
++                            int: leak_found := 0
++                            Arena\arena_address\owns_address(source, leak) != 0 || Arena\arena_address\owns_value(source, leak) != 0
++                            @KernelLmx: leak_current := Thread\ref_lmx\current()
++                            @KernelArena: leak_own := Thread\item_to_ref_KernelArena\arena(leak_current)
++                            if: leak_own != 0 && (Arena\arena_address\owns_address(leak_own, leak) != 0 || Arena\arena_address\owns_value(leak_own, leak) != 0)
++                                leak_found := 1
++                                Platform\text\line("leak held by: the current thread's arena")
++                            @KernelLmx: leak_parent := Thread\item_to_ref_lmx\parent(leak_current)
++                            @KernelArena: leak_parent_arena := Thread\item_to_ref_KernelArena\arena(leak_parent)
++                            if: leak_parent_arena != 0 && (Arena\arena_address\owns_address(leak_parent_arena, leak) != 0 || Arena\arena_address\owns_value(leak_parent_arena, leak) != 0)
++                                leak_found := 1
++                                Platform\text\line("leak held by: the parent thread's arena")
++                            size_t: leak_children := Thread\item_to_size_t\count(leak_current)
++                            size_t: leak_child_index := 0U
++                            while: leak_child_index < leak_children
++                                @KernelLmx: leak_child := Thread\item_index\at(leak_current leak_child_index)
++                                @KernelArena: leak_child_arena := Thread\item_to_ref_KernelArena\arena(leak_child)
++                                if: leak_child_arena != 0 && (Arena\arena_address\owns_address(leak_child_arena, leak) != 0 || Arena\arena_address\owns_value(leak_child_arena, leak) != 0)
++                                    leak_found := 1
++                                    Platform\text\line("leak held by: a child thread's arena")
++                                leak_child_index += 1U
++                            @KernelArena: leak_destination := (cast: (@KernelArena) (fields\destination)@)
++                            if: leak_destination != 0 && (Arena\arena_address\owns_address(leak_destination, leak) != 0 || Arena\arena_address\owns_value(leak_destination, leak) != 0)
++                                leak_found := 1
++                                Platform\text\line("leak held by: the destination arena")
++                            if: leak_found = 0
++                                Platform\text\line("leak held by: none of the live arenas tested (source, current thread, parent, children, destination)")
+                             return: 1
+                         ---
+                     if: family = Types\arena_to_ref_lmx\structure(source) || family = Types\arena_to_ref_lmx\characters(source)
+diff --git a/lmx-dev/kernel-3/kernel/post.lm2 b/lmx-dev/kernel-3/kernel/post.lm2
+index b7177ca80..7c1bfaf2e 100644
+--- a/lmx-dev/kernel-3/kernel/post.lm2
++++ b/lmx-dev/kernel-3/kernel/post.lm2
+@@ -194,6 +194,7 @@ Post:
+                 return: status\invalid
+             self :size_t Platform\size_t\id()
+             if: self = 0U
++                Platform\text\line("enter: self zero")
+                 return: status\invalid
+             # the monitor counts nested entries of one thread: the send holds the destination box and accepts into it, which
+             # enters it again (Post\source_arena_source_destination_arena_destination_index\send calls Post\arena_box_target_donor\accept)
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index 1f0039938..99b47facd 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -34,6 +34,7 @@ RunningLane:
+             owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
+             if: Thread\item_to_int\running(owner) = 0
+                 return: Manager\status\ok
++            Platform\text\line("run-order: lane prepared")
+             lane :@KernelLmx RunningWork\arena_entry_argument\prepare(arena @(payload\begin) schedule)
+             if: lane = 0
+                 return: Manager\status\invalid
+diff --git a/lmx-dev/kernel-3/kernel/running_work.lm2 b/lmx-dev/kernel-3/kernel/running_work.lm2
+index 00aa3ea5b..ea3f27c75 100644
+--- a/lmx-dev/kernel-3/kernel/running_work.lm2
++++ b/lmx-dev/kernel-3/kernel/running_work.lm2
+@@ -88,6 +88,7 @@ RunningWork:
+             if: handle = 0 && callback = 0
+                 return: 0
+             if: (fields\started)@ != 0
++                Platform\text\line("run-order: join carrier")
+                 if: Platform\carrier\join(handle) != 0
+                     return: 1
+                 ---
+@@ -239,6 +240,7 @@ RunningWork:
+         entry :@Call
+         return: @KernelLmx
+         start:
++            Platform\text\line("run-order: work start")
+             return: arena_entry_argument\start(arena entry 0)
+         ---
+     payload:
+diff --git a/lmx-dev/kernel-3/kernel/translation_packet.lm2 b/lmx-dev/kernel-3/kernel/translation_packet.lm2
+index 59885d031..6f79001ef 100644
+--- a/lmx-dev/kernel-3/kernel/translation_packet.lm2
++++ b/lmx-dev/kernel-3/kernel/translation_packet.lm2
+@@ -26,33 +26,60 @@ TranslationPacket:
+         number :size_t
+         return: @TranslationPacketState
+         prepare:
++            if: arena != 0 && TranslationMap\arena_to_int\owner(arena) = 0
++                Platform\text\line("prepare start: arena without owner")
++            if: arena != 0 && TranslationMap\arena_to_int\owner(arena) != 0
++                Platform\text\line("prepare start: arena with owner")
++            if: roots != 0 && Arena\arena_address\held_value(arena, (cast: (@byte) roots)) = 0
++                Platform\text\line("prepare start: roots not held")
++            if: roots != 0 && Arena\arena_address\held_value(arena, (cast: (@byte) roots)) != 0
++                Platform\text\line("prepare start: roots held")
++            if: entries != 0 && Arena\arena_address\held_value(arena, (cast: (@byte) entries)) = 0
++                Platform\text\line("prepare start: entries not held")
++            if: entries != 0 && Arena\arena_address\held_value(arena, (cast: (@byte) entries)) != 0
++                Platform\text\line("prepare start: entries held")
++            if: entries != 0 && length(entries) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) entries\storage), length(entries) * sizeof(@)) = 0
++                Platform\text\line("prepare start: entries storage not held")
+             if: arena = 0 || roots = 0 || entries = 0 || number = 0U || TranslationMap\arena_to_int\owner(arena) = 0
++                Platform\text\line("prepare return 1")
+                 return: 0
+             if: Arena\arena_address\held_value(arena, (cast: (@byte) roots)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) entries)) = 0 || Retention\owner_value\read(arena, (cast: (@byte) roots)) != Types\arena_to_ref_lmx\structure(arena) || Retention\owner_value\read(arena, (cast: (@byte) entries)) != Types\arena_to_ref_lmx\structure(arena)
++                Platform\text\line("prepare return 2")
+                 return: 0
+             if: length(entries) > (cast: (size_t) -1) / sizeof(@)
++                Platform\text\line("prepare return 3")
+                 return: 0
+             if: length(entries) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) entries\storage), length(entries) * sizeof(@)) = 0
++                Platform\text\line("prepare return 4")
+                 return: 0
+             packet :@TranslationPacketState
+             packet := (cast: (@TranslationPacketState) Memory\count_size\allocate(1U, sizeof(TranslationPacketState)))
+             if: packet = 0
++                Platform\text\line("prepare return 5")
+                 return: 0
+             packet\map := TranslationMap\arena_roots\open(arena, roots)
+             if: packet\map = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 6")
+                 return: 0
+             packet\donor := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+             if: packet\donor = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 7")
+                 return: 0
+             context :@KernelLmx GraphTransfer\scratch_source_destination_eternal_roots\create(packet\map\scratch, arena, packet\donor, 0)
+             if: context = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 8")
+                 return: 0
+             copied_roots :@KernelLmx (cast: (@KernelLmx) GraphTransfer\context_value\copy(context, (cast: (@byte) roots)))
+-            if: copied_roots = 0 || GraphTransfer\env\pointers(context) != 0
++            if: copied_roots = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 9a: copy of the roots failed")
++                return: 0
++            if: GraphTransfer\env\pointers(context) != 0
++                TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 9b: transfer found a leftover pointer")
+                 return: 0
+             transfer :@TransferFields (cast: (@TransferFields) context\storage)
+             pairs :@KernelLmx (cast: (@KernelLmx) (transfer\pairs)@)
+@@ -66,11 +93,13 @@ TranslationPacket:
+                 if: original != roots && (pair\description)@ = Types\arena_to_ref_lmx\structure(arena) && Retention\records_value\contains(packet\map\admitted, (cast: (@byte) original)) != 0
+                     if: TranslationMap\map_original_representation\intern(packet\map, original, (cast: (@KernelLmx) (pair\value)@)) = 0U
+                         TranslationPacket\packet\close(packet)
++                        Platform\text\line("prepare return 10")
+                         return: 0
+                     ---
+                 i += 1U
+             if: TranslationMap\map_context_to_int\seal(packet\map, context) != 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 11")
+                 return: 0
+             @KernelLmx:
+                 nodes := Graph\arena_parent_count\create(packet\donor, 0, packet\map\node_count)
+@@ -78,6 +107,7 @@ TranslationPacket:
+             packet\payload := Graph\arena_parent_count\create(packet\donor, 0, TranslationService\request_fields\count)
+             if: nodes = 0 || ids = 0 || packet\payload = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 12")
+                 return: 0
+             represented :@@ (cast: (@@) nodes\storage)
+             i := 0U
+@@ -95,10 +125,12 @@ TranslationPacket:
+                     j += 1U
+                 if: node_id = 0U
+                     TranslationPacket\packet\close(packet)
++                    Platform\text\line("prepare return 13")
+                     return: 0
+                 written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node_id)
+                 if: written[i] = 0
+                     TranslationPacket\packet\close(packet)
++                    Platform\text\line("prepare return 14")
+                     return: 0
+                 i += 1U
+             slots :@@ (cast: (@@) packet\payload\storage)
+@@ -108,6 +140,7 @@ TranslationPacket:
+             slots[TranslationService\request_fields\entries] := ids
+             if: slots[TranslationService\request_fields\number] = 0
+                 TranslationPacket\packet\close(packet)
++                Platform\text\line("prepare return 15")
+                 return: 0
+             return: packet
+         ---
+diff --git a/lmx-dev/kernel-3/kernel/translation_service.lm2 b/lmx-dev/kernel-3/kernel/translation_service.lm2
+index 8fb3d1c04..1b85911f4 100644
+--- a/lmx-dev/kernel-3/kernel/translation_service.lm2
++++ b/lmx-dev/kernel-3/kernel/translation_service.lm2
+@@ -80,6 +80,12 @@ TranslationService:
+                 return: Post\status\invalid
+             box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+             started :ulong Clock\ulong\now()
++            if: Platform\size_t\id() = 0U
++                Platform\text\line("awaited: thread id zero")
++            if: Thread\item_to_int\running(asker) = 0
++                Platform\text\line("awaited: asker not running at the first read")
++            if: Thread\item_to_int\running(asker) != 0
++                Platform\text\line("awaited: asker running at the first read")
+             while: 1
+                 letter :@KernelLmx 0
+                 status :int Post\arena_box_model_match_result\select_owned(arena, box, model, @(TranslationService\owned_reply\match), (cast: (@@) @letter))
+@@ -88,12 +94,22 @@ TranslationService:
+                     if: payload = 0
+                         return: Post\status\invalid
+                     result@ := payload
++                    Platform\text\line("awaited: ok")
+                     return: Post\status\ok
+                 if: status != Post\status\empty
++                    if: status = Post\status\invalid
++                        Platform\text\line("awaited: select status invalid")
++                    if: status != Post\status\invalid
++                        Platform\text\line("awaited: select status other than empty or invalid")
+                     return: status
+                 if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= (schedule\limit)@
++                    if: Thread\item_to_int\running(asker) = 0
++                        Platform\text\line("awaited: empty, asker not running")
++                    if: Thread\item_to_int\running(asker) != 0
++                        Platform\text\line("awaited: empty, clock limit")
+                     return: Post\status\empty
+                 Platform\ms\milliseconds(1U)
++            Platform\text\line("awaited: loop end")
+             return: Post\status\invalid
+         ---
+     start_status:
+diff --git a/lmx-dev/kernel-3/tests/translation_service_start.lm2 b/lmx-dev/kernel-3/tests/translation_service_start.lm2
+index a72a02c60..ac3dbe513 100644
+--- a/lmx-dev/kernel-3/tests/translation_service_start.lm2
++++ b/lmx-dev/kernel-3/tests/translation_service_start.lm2
+@@ -29,16 +29,20 @@ TranslationServiceStartCheck:
+             service :@KernelLmx parent
+             remainder :@KernelArena arena
+             if: TranslationService\arena_parent_result_remainder\start(0 parent @service @remainder) != TranslationService\start_status\refused || service != 0 || remainder != 0 || Thread\item_to_size_t\count(parent) != before
++                Platform\text\line("start return 2")
+                 return: 2
+             status :int TranslationService\arena_parent_result_remainder\start(arena parent @service @remainder)
+             if: status != TranslationService\start_status\ok || service = 0 || remainder != 0
++                Platform\text\line("start return 3")
+                 return: 3
+             if: Thread\item_to_size_t\count(parent) != before + 1U || Thread\parent_child\contains(parent service) = 0 || Thread\item_to_ref_lmx\parent(service) != parent
++                Platform\text\line("start return 4")
+                 return: 4
+             child_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(service)
+             schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+             slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+             if: child_arena = 0 || child_arena = arena || slot = 0 || (slot\lane)@ = 0
++                Platform\text\line("start return 5")
+                 return: 5
+             if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 31U, 0) != 0
+                 Platform\text\line("translation service: success request failed")
+@@ -122,9 +126,11 @@ TranslationServiceStartCheck:
+             source :@char "Program:\n    return: int\n    good:\n        return: 7\n    bad:\n        return: Missing\n"
+             document :@P0Document Parser\arena_source_count\parse(arena, source, Memory\text\measure(source))
+             if: document = 0
++                Platform\text\line("packets 1: no document")
+                 return: 1
+             if: document\code != 0 || Builder\arena_root\graph(arena, document\root) != 0
+                 Parser\document\close(document)
++                Platform\text\line("packets 1: parse or graph")
+                 return: 1
+             @KernelLmx:
+                 program := document\root
+@@ -137,15 +143,19 @@ TranslationServiceStartCheck:
+                 roots := Graph\arena_parent_count\create(arena, 0, 1U)
+                 entries := Graph\arena_parent_count\create(arena, 0, 1U)
+             if: good = 0 || bad = 0 || returned = 0 || roots = 0 || entries = 0
++                Platform\text\line("packets 2: fields missing")
+                 return: 2
+             @@: root_slots := (cast: (@@) roots\storage), entry_slots := (cast: (@@) entries\storage)
+             root_slots[0] := program,
+             entry_slots[0] := good
+             if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, 0, 41U) != 0
++                Platform\text\line("packets 3: packet 41 failed")
+                 return: 3
+             entry_slots[0] := bad
+             if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, returned, 42U) != 0
++                Platform\text\line("packets 4: packet 42 failed")
+                 return: 4
++            Platform\text\line("packets 0: ok")
+             return: 0
+         ---
+     arena_asker_service_roots_entries_returned_number:
+@@ -156,10 +166,15 @@ TranslationServiceStartCheck:
+         packet:
+             packet :@TranslationPacketState TranslationPacket\arena_roots_entries_number\prepare(arena, roots, entries, number)
+             if: packet = 0
++                Platform\text\line("packet: prepare failed")
+                 return: 1
+             outcome :int 1
+             if: TranslationPacket\packet_asker_service\send(packet, asker, service) = Post\status\ok
+                 reply :@KernelLmx 0
++                if: number = 41U
++                    Platform\text\line("packet 41: await starts")
++                if: number != 41U
++                    Platform\text\line("packet 42: await starts")
+                 if: TranslationService\arena_asker_service_number_result\awaited(arena, asker, service, number, (cast: (@@) @reply)) = Post\status\ok && reply != 0
+                     response :@@ (cast: (@@) reply\storage)
+                     value :@KernelLmx (cast: (@KernelLmx) response[TranslationService\reply_fields\result])
+@@ -183,6 +198,14 @@ TranslationServiceStartCheck:
+                         ---
+                     ---
+                 ---
++            if: number = 41U && outcome = 0
++                Platform\text\line("packet 41: outcome 0")
++            if: number = 41U && outcome != 0
++                Platform\text\line("packet 41: outcome 1")
++            if: number != 41U && outcome = 0
++                Platform\text\line("packet 42: outcome 0")
++            if: number != 41U && outcome != 0
++                Platform\text\line("packet 42: outcome 1")
+             if: TranslationPacket\packet\close(packet) != 0
+                 return: 1
+             return: outcome

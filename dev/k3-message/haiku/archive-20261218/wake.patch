@@ -1,0 +1,686 @@
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 242f4fe4c..1ef5723e8 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -446,7 +446,7 @@ layout:
+         # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
+         reply_donor :@@
+     ProcessDeadlineFields:
+-        thread :@@, callback :@@
++        thread :@@, callback :@@, wake :@@
+         # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)
+         deadline :@size_t
+         signaled :@int, armed :@int
+diff --git a/lmx-dev/kernel-3/kernel/message.lm2 b/lmx-dev/kernel-3/kernel/message.lm2
+index 4f35b7ae8..417e0ad16 100644
+--- a/lmx-dev/kernel-3/kernel/message.lm2
++++ b/lmx-dev/kernel-3/kernel/message.lm2
+@@ -174,3 +174,93 @@ Message:
+             if: item_to_int\is_message(item) = 0
+                 return: 0
+             return: (cast: (@MessageFields) item\storage)
++    os:
++        win:
++            wake_create:
++                return: @
++                create:
++                    slot :@c.HANDLE (cast: (@c.HANDLE) Memory\count_size\allocate(1U sizeof(c.HANDLE)))
++                    if: slot = 0
++                        return: 0
++                    slot@ := c.CreateEvent(c.NULL 0 0 c.NULL)
++                    created :@ (cast: (@) slot@)
++                    if: created = 0
++                        Memory\address\free((cast: (@) slot))
++                        return: 0
++                    return: (cast: (@) slot)
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.SetEvent(slot@) = 0
++                        return: 1
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    outcome :int (cast: (int) c.WaitForSingleObject(slot@ (cast: (c.DWORD) ms)))
++                    if: outcome = c.WAIT_OBJECT_0
++                        return: 0
++                    if: outcome = c.WAIT_TIMEOUT
++                        return: 1
++                    return: 2
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.CloseHandle(slot@) = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
++        default:
++            wake_create:
++                return: @
++                create:
++                    return: Memory\count_size\allocate(1U sizeof(int))
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    # interim, until the condition variable is coded and checked on WSL: the watcher reads its flag at every slice
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slice :uint 0U
++                    slice := ms
++                    if: slice > 10U
++                        slice := 10U
++                    if: Platform\ms\milliseconds(slice) != 0
++                        return: 2
++                    return: 1
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
+diff --git a/lmx-dev/kernel-3/kernel/process_deadline.lm2 b/lmx-dev/kernel-3/kernel/process_deadline.lm2
+index f39558f75..477e891e1 100644
+--- a/lmx-dev/kernel-3/kernel/process_deadline.lm2
++++ b/lmx-dev/kernel-3/kernel/process_deadline.lm2
+@@ -20,22 +20,32 @@ ProcessDeadline:
+             fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena, deadline)
+             fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+             fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
++            fields\wake := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+             if: RuntimeRecords\item\complete(item) = 0
+                 return: 0
+             handle :@ Platform\ref\create()
+             if: handle = 0
+                 return: 0
++            # the watcher's wake-up cell is made with its handle: the disarm signals it at once, and a signal that comes first is kept
++            cell :@ Message\wake_create\create()
++            if: cell = 0
++                Memory\address\free(handle)
++                return: 0
+             entry :@Entry @(payload\watch)
+             callback :@ sys.c\callback(entry item)
+             if: callback = 0
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\thread)@ := handle,
+-            (fields\callback)@ := callback
++            (fields\callback)@ := callback,
++            (fields\wake)@ := cell
+             if: Platform\carrier_callback\start(handle callback) != 0
+                 (fields\thread)@ := 0,
+-                (fields\callback)@ := 0
++                (fields\callback)@ := 0,
++                (fields\wake)@ := 0
+                 Platform\callback_release\release(callback)
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\armed)@ := 1
+@@ -54,13 +64,17 @@ ProcessDeadline:
+                 return: 0
+             @: handle := (cast: (@) (fields\thread)@), callback := (cast: (@) (fields\callback)@)
+             Memory\flag_value\release(fields\signaled 1)
++            # the signal wakes the watcher now, or at its next wait: a signal is kept until a wait takes it, so it is not lost
++            Message\wake_signal\signal((fields\wake)@)
+             # the watcher ends on the signal, and its OS thread finishes the packet later: the release waits for done (acquire), so a
+             # disarm that comes first returns deferred (2) and the owner's retry does the release (CORE §7: nothing joins the thread)
+             if: Platform\callback_release\done(callback) = 0 || Platform\callback_release\release(callback) != 0
+                 return: 2
++            Message\wake_destroy\destroy((fields\wake)@)
+             Memory\address\free(handle),
+             (fields\thread)@ := 0,
+             (fields\callback)@ := 0,
++            (fields\wake)@ := 0,
+             (fields\deadline)@ := 0U,
+             (fields\armed)@ := 0
+             return: 0
+@@ -87,9 +101,9 @@ ProcessDeadline:
+                     remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
+                 if: remaining = 0U
+                     break
+-                if: remaining > 10U
+-                    remaining := 10U
+-                if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
++                # the watcher waits for the time left on its wake-up cell: the disarm signals it, and a timeout or a signal makes the loop
++                # read the flag again; the deadline is the bound (a wait on a message, not a sleep: CORE §7)
++                if: Message\wake_until\until((fields\wake)@ (cast: (uint) remaining)) = 2
+                     break
+                 ---
+             if: Memory\flag\acquire(fields\signaled) != 0
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 242f4fe4c..1ef5723e8 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -446,7 +446,7 @@ layout:
+         # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
+         reply_donor :@@
+     ProcessDeadlineFields:
+-        thread :@@, callback :@@
++        thread :@@, callback :@@, wake :@@
+         # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)
+         deadline :@size_t
+         signaled :@int, armed :@int
+diff --git a/lmx-dev/kernel-draft/kernel/message.lm2 b/lmx-dev/kernel-draft/kernel/message.lm2
+index 4f35b7ae8..417e0ad16 100644
+--- a/lmx-dev/kernel-draft/kernel/message.lm2
++++ b/lmx-dev/kernel-draft/kernel/message.lm2
+@@ -174,3 +174,93 @@ Message:
+             if: item_to_int\is_message(item) = 0
+                 return: 0
+             return: (cast: (@MessageFields) item\storage)
++    os:
++        win:
++            wake_create:
++                return: @
++                create:
++                    slot :@c.HANDLE (cast: (@c.HANDLE) Memory\count_size\allocate(1U sizeof(c.HANDLE)))
++                    if: slot = 0
++                        return: 0
++                    slot@ := c.CreateEvent(c.NULL 0 0 c.NULL)
++                    created :@ (cast: (@) slot@)
++                    if: created = 0
++                        Memory\address\free((cast: (@) slot))
++                        return: 0
++                    return: (cast: (@) slot)
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.SetEvent(slot@) = 0
++                        return: 1
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    outcome :int (cast: (int) c.WaitForSingleObject(slot@ (cast: (c.DWORD) ms)))
++                    if: outcome = c.WAIT_OBJECT_0
++                        return: 0
++                    if: outcome = c.WAIT_TIMEOUT
++                        return: 1
++                    return: 2
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.CloseHandle(slot@) = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
++        default:
++            wake_create:
++                return: @
++                create:
++                    return: Memory\count_size\allocate(1U sizeof(int))
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    # interim, until the condition variable is coded and checked on WSL: the watcher reads its flag at every slice
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slice :uint 0U
++                    slice := ms
++                    if: slice > 10U
++                        slice := 10U
++                    if: Platform\ms\milliseconds(slice) != 0
++                        return: 2
++                    return: 1
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
+diff --git a/lmx-dev/kernel-draft/kernel/process_deadline.lm2 b/lmx-dev/kernel-draft/kernel/process_deadline.lm2
+index f39558f75..477e891e1 100644
+--- a/lmx-dev/kernel-draft/kernel/process_deadline.lm2
++++ b/lmx-dev/kernel-draft/kernel/process_deadline.lm2
+@@ -20,22 +20,32 @@ ProcessDeadline:
+             fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena, deadline)
+             fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+             fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
++            fields\wake := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+             if: RuntimeRecords\item\complete(item) = 0
+                 return: 0
+             handle :@ Platform\ref\create()
+             if: handle = 0
+                 return: 0
++            # the watcher's wake-up cell is made with its handle: the disarm signals it at once, and a signal that comes first is kept
++            cell :@ Message\wake_create\create()
++            if: cell = 0
++                Memory\address\free(handle)
++                return: 0
+             entry :@Entry @(payload\watch)
+             callback :@ sys.c\callback(entry item)
+             if: callback = 0
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\thread)@ := handle,
+-            (fields\callback)@ := callback
++            (fields\callback)@ := callback,
++            (fields\wake)@ := cell
+             if: Platform\carrier_callback\start(handle callback) != 0
+                 (fields\thread)@ := 0,
+-                (fields\callback)@ := 0
++                (fields\callback)@ := 0,
++                (fields\wake)@ := 0
+                 Platform\callback_release\release(callback)
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\armed)@ := 1
+@@ -54,13 +64,17 @@ ProcessDeadline:
+                 return: 0
+             @: handle := (cast: (@) (fields\thread)@), callback := (cast: (@) (fields\callback)@)
+             Memory\flag_value\release(fields\signaled 1)
++            # the signal wakes the watcher now, or at its next wait: a signal is kept until a wait takes it, so it is not lost
++            Message\wake_signal\signal((fields\wake)@)
+             # the watcher ends on the signal, and its OS thread finishes the packet later: the release waits for done (acquire), so a
+             # disarm that comes first returns deferred (2) and the owner's retry does the release (CORE §7: nothing joins the thread)
+             if: Platform\callback_release\done(callback) = 0 || Platform\callback_release\release(callback) != 0
+                 return: 2
++            Message\wake_destroy\destroy((fields\wake)@)
+             Memory\address\free(handle),
+             (fields\thread)@ := 0,
+             (fields\callback)@ := 0,
++            (fields\wake)@ := 0,
+             (fields\deadline)@ := 0U,
+             (fields\armed)@ := 0
+             return: 0
+@@ -87,9 +101,9 @@ ProcessDeadline:
+                     remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
+                 if: remaining = 0U
+                     break
+-                if: remaining > 10U
+-                    remaining := 10U
+-                if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
++                # the watcher waits for the time left on its wake-up cell: the disarm signals it, and a timeout or a signal makes the loop
++                # read the flag again; the deadline is the bound (a wait on a message, not a sleep: CORE §7)
++                if: Message\wake_until\until((fields\wake)@ (cast: (uint) remaining)) = 2
+                     break
+                 ---
+             if: Memory\flag\acquire(fields\signaled) != 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+index 242f4fe4c..1ef5723e8 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+@@ -446,7 +446,7 @@ layout:
+         # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
+         reply_donor :@@
+     ProcessDeadlineFields:
+-        thread :@@, callback :@@
++        thread :@@, callback :@@, wake :@@
+         # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)
+         deadline :@size_t
+         signaled :@int, armed :@int
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2
+index 4f35b7ae8..417e0ad16 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2
+@@ -174,3 +174,93 @@ Message:
+             if: item_to_int\is_message(item) = 0
+                 return: 0
+             return: (cast: (@MessageFields) item\storage)
++    os:
++        win:
++            wake_create:
++                return: @
++                create:
++                    slot :@c.HANDLE (cast: (@c.HANDLE) Memory\count_size\allocate(1U sizeof(c.HANDLE)))
++                    if: slot = 0
++                        return: 0
++                    slot@ := c.CreateEvent(c.NULL 0 0 c.NULL)
++                    created :@ (cast: (@) slot@)
++                    if: created = 0
++                        Memory\address\free((cast: (@) slot))
++                        return: 0
++                    return: (cast: (@) slot)
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.SetEvent(slot@) = 0
++                        return: 1
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    outcome :int (cast: (int) c.WaitForSingleObject(slot@ (cast: (c.DWORD) ms)))
++                    if: outcome = c.WAIT_OBJECT_0
++                        return: 0
++                    if: outcome = c.WAIT_TIMEOUT
++                        return: 1
++                    return: 2
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    slot :@c.HANDLE (cast: (@c.HANDLE) cell)
++                    if: c.CloseHandle(slot@) = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
++        default:
++            wake_create:
++                return: @
++                create:
++                    return: Memory\count_size\allocate(1U sizeof(int))
++                ---
++            wake_signal:
++                cell :@
++                return: int
++                signal:
++                    # interim, until the condition variable is coded and checked on WSL: the watcher reads its flag at every slice
++                    return: 0
++                ---
++            wake_until:
++                cell :@
++                ms :uint
++                return: int
++                until:
++                    if: cell = 0
++                        return: 2
++                    slice :uint 0U
++                    slice := ms
++                    if: slice > 10U
++                        slice := 10U
++                    if: Platform\ms\milliseconds(slice) != 0
++                        return: 2
++                    return: 1
++                ---
++            wake_destroy:
++                cell :@
++                return: int
++                destroy:
++                    if: cell = 0
++                        return: 1
++                    Memory\address\free(cell)
++                    return: 0
++                ---
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2
+index f39558f75..477e891e1 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2
+@@ -20,22 +20,32 @@ ProcessDeadline:
+             fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena, deadline)
+             fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+             fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
++            fields\wake := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+             if: RuntimeRecords\item\complete(item) = 0
+                 return: 0
+             handle :@ Platform\ref\create()
+             if: handle = 0
+                 return: 0
++            # the watcher's wake-up cell is made with its handle: the disarm signals it at once, and a signal that comes first is kept
++            cell :@ Message\wake_create\create()
++            if: cell = 0
++                Memory\address\free(handle)
++                return: 0
+             entry :@Entry @(payload\watch)
+             callback :@ sys.c\callback(entry item)
+             if: callback = 0
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\thread)@ := handle,
+-            (fields\callback)@ := callback
++            (fields\callback)@ := callback,
++            (fields\wake)@ := cell
+             if: Platform\carrier_callback\start(handle callback) != 0
+                 (fields\thread)@ := 0,
+-                (fields\callback)@ := 0
++                (fields\callback)@ := 0,
++                (fields\wake)@ := 0
+                 Platform\callback_release\release(callback)
++                Message\wake_destroy\destroy(cell)
+                 Memory\address\free(handle)
+                 return: 0
+             (fields\armed)@ := 1
+@@ -54,13 +64,17 @@ ProcessDeadline:
+                 return: 0
+             @: handle := (cast: (@) (fields\thread)@), callback := (cast: (@) (fields\callback)@)
+             Memory\flag_value\release(fields\signaled 1)
++            # the signal wakes the watcher now, or at its next wait: a signal is kept until a wait takes it, so it is not lost
++            Message\wake_signal\signal((fields\wake)@)
+             # the watcher ends on the signal, and its OS thread finishes the packet later: the release waits for done (acquire), so a
+             # disarm that comes first returns deferred (2) and the owner's retry does the release (CORE §7: nothing joins the thread)
+             if: Platform\callback_release\done(callback) = 0 || Platform\callback_release\release(callback) != 0
+                 return: 2
++            Message\wake_destroy\destroy((fields\wake)@)
+             Memory\address\free(handle),
+             (fields\thread)@ := 0,
+             (fields\callback)@ := 0,
++            (fields\wake)@ := 0,
+             (fields\deadline)@ := 0U,
+             (fields\armed)@ := 0
+             return: 0
+@@ -87,9 +101,9 @@ ProcessDeadline:
+                     remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
+                 if: remaining = 0U
+                     break
+-                if: remaining > 10U
+-                    remaining := 10U
+-                if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
++                # the watcher waits for the time left on its wake-up cell: the disarm signals it, and a timeout or a signal makes the loop
++                # read the flag again; the deadline is the bound (a wait on a message, not a sleep: CORE §7)
++                if: Message\wake_until\until((fields\wake)@ (cast: (uint) remaining)) = 2
+                     break
+                 ---
+             if: Memory\flag\acquire(fields\signaled) != 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 445b8704f..b70fef974 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -270,7 +270,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
+-      "sha256": "cbb48b956256003b6b5357a29353d9f8b45f2de13b420f53f410a53a9d28d70f"
++      "sha256": "55dc3cdc6140abeac0dd1141217408faffc8967766b185e56876f19819b0a0d4"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
+@@ -354,7 +354,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/message.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/message.lm2",
+       "previousActiveSha256": "0bdd4d56a549f6710ae0a39bb0ffc8ac148ea5369cd480474eb540cdedc9804a",
+-      "sha256": "9ac66c47bb714c1011d6ac776ffb30c455fc928e71dcf37f7919416e9bc65677"
++      "sha256": "f5d9919fd2246b489a83fdbaaa934650579f037cce059d6ae549bfc2d4f57178"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/modifiers.lm2",
+@@ -432,7 +432,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/process_deadline.lm2",
+       "previousActiveSha256": "3ba028d93b9671b74e74d878ea9dbf3a4efe7da70bf4f54cdf0d60997101d962",
+-      "sha256": "2034be959c168e9ed96cef942d7cf507222563ea22198548bc5297f1b5fe238b"
++      "sha256": "a0f2a5313602fb83553163d365ef2394225b2ad69732515c83bf5fee9b810552"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/record_words.lm2",
+@@ -1595,7 +1595,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
+-      "sha256": "cbb48b956256003b6b5357a29353d9f8b45f2de13b420f53f410a53a9d28d70f"
++      "sha256": "55dc3cdc6140abeac0dd1141217408faffc8967766b185e56876f19819b0a0d4"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
+@@ -1679,7 +1679,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/message.lm2",
+       "previousActiveSha256": "e951d448962e95b096118adc0488458393d021746e0b54a5bcceff930707f1ca",
+-      "sha256": "9ac66c47bb714c1011d6ac776ffb30c455fc928e71dcf37f7919416e9bc65677"
++      "sha256": "f5d9919fd2246b489a83fdbaaa934650579f037cce059d6ae549bfc2d4f57178"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/modifiers.lm2",
+@@ -1757,7 +1757,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/process_deadline.lm2",
+       "previousActiveSha256": "f3ec1f39fa5204bf25f4f92018bf04115bb00edf2eb40d5d4592d5bf49ac9709",
+-      "sha256": "2034be959c168e9ed96cef942d7cf507222563ea22198548bc5297f1b5fe238b"
++      "sha256": "a0f2a5313602fb83553163d365ef2394225b2ad69732515c83bf5fee9b810552"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/record_words.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index ae19770e2..5de6e8a5a 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2257,7 +2257,7 @@
+       "target": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "cbb48b956256003b6b5357a29353d9f8b45f2de13b420f53f410a53a9d28d70f",
++      "activeSha256": "55dc3cdc6140abeac0dd1141217408faffc8967766b185e56876f19819b0a0d4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2369,7 +2369,7 @@
+       "target": "lmx-dev/kernel-3/kernel/message.lm2",
+       "sourceSha256": "d149f009a804783d0d1ee7179b4f4fdd2d86f7ca83dec8e743d0ba006793072c",
+       "action": "copied_for_migration",
+-      "activeSha256": "9ac66c47bb714c1011d6ac776ffb30c455fc928e71dcf37f7919416e9bc65677",
++      "activeSha256": "f5d9919fd2246b489a83fdbaaa934650579f037cce059d6ae549bfc2d4f57178",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2449,7 +2449,7 @@
+       "target": "lmx-dev/kernel-3/kernel/process_deadline.lm2",
+       "sourceSha256": "1466726473b2c8d16cb1064b375a7a4a7de2cd7b37520f30bfc093678a045fd8",
+       "action": "copied_for_migration",
+-      "activeSha256": "2034be959c168e9ed96cef942d7cf507222563ea22198548bc5297f1b5fe238b",
++      "activeSha256": "a0f2a5313602fb83553163d365ef2394225b2ad69732515c83bf5fee9b810552",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3945,7 +3945,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "759f70f3af23735032d644b050b685c0a1be00f0d684d32a9bfa186087510523",
+       "action": "copied_for_migration",
+-      "activeSha256": "cbb48b956256003b6b5357a29353d9f8b45f2de13b420f53f410a53a9d28d70f",
++      "activeSha256": "55dc3cdc6140abeac0dd1141217408faffc8967766b185e56876f19819b0a0d4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4057,7 +4057,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/message.lm2",
+       "sourceSha256": "3422982a82dc83d25d17a4f99c840102d189e8dd327516b8460817ede1e63c88",
+       "action": "copied_for_migration",
+-      "activeSha256": "9ac66c47bb714c1011d6ac776ffb30c455fc928e71dcf37f7919416e9bc65677",
++      "activeSha256": "f5d9919fd2246b489a83fdbaaa934650579f037cce059d6ae549bfc2d4f57178",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4137,7 +4137,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
+       "sourceSha256": "a5649896a0663eb41ca4b706c37a65d2b36e744b4af9862f8f6a4a5287a73a45",
+       "action": "copied_for_migration",
+-      "activeSha256": "2034be959c168e9ed96cef942d7cf507222563ea22198548bc5297f1b5fe238b",
++      "activeSha256": "a0f2a5313602fb83553163d365ef2394225b2ad69732515c83bf5fee9b810552",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5737,7 +5737,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "cbb48b956256003b6b5357a29353d9f8b45f2de13b420f53f410a53a9d28d70f",
++      "activeSha256": "55dc3cdc6140abeac0dd1141217408faffc8967766b185e56876f19819b0a0d4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5849,7 +5849,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/message.lm2",
+       "sourceSha256": "d149f009a804783d0d1ee7179b4f4fdd2d86f7ca83dec8e743d0ba006793072c",
+       "action": "copied_for_migration",
+-      "activeSha256": "9ac66c47bb714c1011d6ac776ffb30c455fc928e71dcf37f7919416e9bc65677",
++      "activeSha256": "f5d9919fd2246b489a83fdbaaa934650579f037cce059d6ae549bfc2d4f57178",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5929,7 +5929,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2",
+       "sourceSha256": "b90a8f83b5403e2f22ad0a1a043f89672926ed565c4ff1bb039c9db8e8475f70",
+       "action": "copied_for_migration",
+-      "activeSha256": "2034be959c168e9ed96cef942d7cf507222563ea22198548bc5297f1b5fe238b",
++      "activeSha256": "a0f2a5313602fb83553163d365ef2394225b2ad69732515c83bf5fee9b810552",
+       "activeDiffersFromArchive": true
+     },
+     {

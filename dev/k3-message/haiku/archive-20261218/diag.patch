@@ -1,0 +1,255 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index 23f042d6c..6b7df63c2 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -1,5 +1,6 @@
+ include: "<stdlib.h>"
+ include: "<stdint.h>"
++include: "<string.h>"
+ 
+ Arena:
+     chunk_size:
+@@ -243,9 +244,16 @@ Arena:
+     chunk:
+         chunk :@KernelChunk
+         release:
+-            # a chain of chunks goes back to the heap
++            # a chain of chunks goes back to the heap. The debug switch LMX_POISON_FREED (off by default) overwrites the bytes of each
++            # released chunk with 0xAA before the free, so that a read or a write after a release shows in a run (the executor's close
++            # touched a freed arena that way until the repair of 17 December)
++            poison :int 0
++            if: Platform\name\environment("LMX_POISON_FREED") != 0
++                poison := 1
+             while: chunk != 0
+                 next_chunk :@KernelChunk chunk\next
++                if: poison != 0
++                    c.memset(chunk\bytes 170 chunk\capacity)
+                 Memory\address\free(chunk\bytes)
+                 Memory\address\free(chunk)
+                 chunk := next_chunk
+diff --git a/lmx-dev/kernel-3/kernel/executor.lm2 b/lmx-dev/kernel-3/kernel/executor.lm2
+index 2e52582c6..28da14780 100644
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -85,25 +85,26 @@ Executor:
+                 if: Child\parent\drop_prepared(parent) = 0
+                     canonical_parent_arena_arena\allocation(canonical parent_arena 0)
+                 return: 0
+-            item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))
++            item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(parent_arena, parent, sizeof(ExecutorFields) / sizeof(@))
+             if: item = 0
+                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                 return: 0
+             fields :@ExecutorFields (cast: (@ExecutorFields) item\storage)
+-            fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(arena canonical)
+-            fields\parent_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena parent_arena)
+-            fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena parent)
+-            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+-            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena thread)
+-            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+-            fields\watchdog := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+-            fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena close_limit)
+-            fields\close_outcome := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+-            fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+-            fields\progress := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+-            fields\stops := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+-            fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+-            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
++            # the record lives in the stub's arena, which the close releases last: the settle of R0 frees R0's arena (arena), and the close writes the record after it
++            fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena canonical)
++            fields\parent_arena := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena parent_arena)
++            fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena parent)
++            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena arena)
++            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena thread)
++            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena 0)
++            fields\watchdog := RuntimeRecords\arena_value_to_ref_ref\make(parent_arena 0)
++            fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(parent_arena close_limit)
++            fields\close_outcome := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
++            fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(parent_arena 0U)
++            fields\progress := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
++            fields\stops := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
++            fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
++            fields\state := RuntimeRecords\arena_value_to_ref_int\make(parent_arena state\preparing)
+             if: RuntimeRecords\item\complete(item) = 0
+                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                 return: 0
+@@ -111,7 +112,8 @@ Executor:
+             if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                 return: 0
+-            token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
++            # the execution token is a root of the arena that holds the record (the stub's arena, see the record above)
++            token :@KernelLmx ExecutionRoots\arena_value\retain(parent_arena, (cast: (@byte) item))
+             if: token = 0
+                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                 return: 0
+@@ -303,6 +305,8 @@ Executor:
+                 # unchanged and its bit stays clear
+                 if: ((fields\progress)@ & bit\keep) = 0
+                     if: Thread\parent_child\keep(parent thread) != Thread\status\ok
++                        c.fputs("EXE line 308\n" c.stderr)
++                        c.fflush(c.NULL)
+                         return: 1
+                     (fields\keeps)@ := (fields\keeps)@ + 1
+                     (fields\progress)@ := (fields\progress)@ + bit\keep
+@@ -318,70 +322,71 @@ Executor:
+                     # overdue is passed up as itself (close returns it); any other refusal of the level pass is 1
+                     level_outcome :int Settle\item_arena_deadline\one_level(thread arena deadline)
+                     if: level_outcome = Settle\status\overdue
++                        c.fputs("EXE line 323\n" c.stderr)
++                        c.fflush(c.NULL)
+                         return: level_outcome
+                     if: level_outcome != 0
++                        c.fputs("EXE line 325\n" c.stderr)
++                        c.fflush(c.NULL)
+                         return: 1
+                     (fields\progress)@ := (fields\progress)@ + bit\levels
+                 # the mailbox of the stub closes: the preflight checked it
+                 if: ((fields\progress)@ & bit\mail_parent) = 0
+                     if: (parent_fields\mail)@ != 0 && ThreadMail\arena_item\shut(parent_arena parent) != Post\status\ok
++                        c.fputs("EXE line 330\n" c.stderr)
++                        c.fflush(c.NULL)
+                         return: 1
+                     (fields\progress)@ := (fields\progress)@ + bit\mail_parent
+                 # R0 is given back: its entry takes the facts of R0's end and is retired, then R0 is given back; nothing after this touches R0 except the
+-                # settle path below
++                # the settle of R0 is the close's, under the watchdog (see close)
+                 if: ((fields\progress)@ & bit\retired) = 0
+                     # an entry retired by an earlier step (its driver gave R0 back) is not read again
+                     if: Executor\thread_to_ref_lmx\entry(thread) = 0
+                         if: Thread\item_to_int\retire(thread) != Thread\status\ok || Thread\item_to_int\relinquish(thread) != Thread\status\ok
++                            c.fputs("EXE line 338\n" c.stderr)
++                            c.fflush(c.NULL)
+                             return: 1
+                     (fields\progress)@ := (fields\progress)@ + bit\retired
+-                # R0's settle is the settle path of one child (settle's one-child pass): the executor token and the roots of R0 are settled first, the
+-                # handoff is read with acquire, then the pass closes R0's mailbox, removes it from the stub's registry and frees or hands its arena
+-                if: ((fields\progress)@ & bit\settled) = 0
+-                    if: Executor\fields\releasable(fields) = 0
+-                        return: 1
+-                    token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+-                    if: token != 0 && ExecutionRoots\arena_token\release(arena token) != 0
+-                        return: 1
+-                    (fields\root_token)@ := 0
+-                    @KernelRootFields:
+-                        settled_roots := (cast: (@KernelRootFields) arena\root\storage)
+-                    (settled_roots\opened)@ := 0
+-                    if: Settle\item\ready(thread) = 0
+-                        return: 1
+-                    settle_outcome :int Settle\parent_parent_arena_child_now\one(parent parent_arena thread Clock\ulong\now())
+-                    if: settle_outcome = Settle\status\overdue
+-                        return: settle_outcome
+-                    if: settle_outcome != 0
+-                        return: 1
+-                    (fields\progress)@ := (fields\progress)@ + bit\settled
++                c.fputs("EXE line 340\n" c.stderr)
++                c.fflush(c.NULL)
+                 return: 0
+             ---
+         close:
+             fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+             if: fields = 0
++                c.fputs("EXE line 345\n" c.stderr)
++                c.fflush(c.NULL)
+                 return: 1
+             stage :int (fields\state)@
+             # opened is the first attempt; refused_armed is a retry after a stage refused with the watchdog armed (its arm is kept)
+             if: stage != state\opened && stage != state\refused_armed && stage != state\awaiting_watchdog && stage != state\awaiting_release
++                c.fputs("EXE line 349\n" c.stderr)
++                c.fflush(c.NULL)
+                 return: 1
+             @KernelArena:
+                 arena := (cast: (@KernelArena) (fields\arena)@)
+                 parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
+                 canonical := (cast: (@KernelArena) (fields\canonical)@)
++            @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
+             if: stage = state\opened
+                 if: Executor\fields\releasable(fields) = 0
++                    c.fputs("EXE line 357\n" c.stderr)
++                    c.fflush(c.NULL)
+                     return: 1
+                 # the preflight runs before the arm: a refusal here arms nothing and changes nothing
+                 if: Executor\item_to_int\preflight(item) != 0
++                    c.fputs("EXE line 360\n" c.stderr)
++                    c.fflush(c.NULL)
+                     return: 1
+                 # the deadline is absolute: it is set once, at the first arm, and every attempt after it runs under the same one
+                 if: (fields\deadline)@ = 0U
+                     (fields\deadline)@ := Clock\size_t\now() + (cast: (size_t) (fields\close_limit)@)
+                     if: (fields\deadline)@ = 0U
+                         (fields\deadline)@ := 1U
+-                watchdog :@KernelLmx ProcessDeadline\arena_deadline\arm(arena (fields\deadline)@)
++                watchdog :@KernelLmx ProcessDeadline\arena_deadline\arm(parent_arena (fields\deadline)@)
+                 if: watchdog = 0
++                    c.fputs("EXE line 368\n" c.stderr)
++                    c.fflush(c.NULL)
+                     return: 1
+                 (fields\watchdog)@ := watchdog
+             # the stages run with the watchdog armed, on the first attempt and on every retry. A stage that refuses keeps the arm: the
+@@ -392,12 +397,49 @@ Executor:
+                 (fields\close_outcome)@ := outcome
+                 if: outcome != 0
+                     (fields\state)@ := state\refused_armed
++                    c.fputs("EXE line 378\n" c.stderr)
++                    c.fflush(c.NULL)
+                     return: outcome
+                 (fields\state)@ := state\awaiting_watchdog
++            # R0's settle runs under the watchdog and before the disarm, on purpose: the settle answers 1 until R0's lane has ended, and the
++            # watchdog's absolute deadline is the close's only bound over a lane that never ends. The watchdog lives in the stub's arena, so
++            # the settle, which releases R0's arena on success, leaves it alive; the disarm, the close's last act, touches only the stub's
++            # arena and C memory, never R0's
++            if: (fields\state)@ = state\awaiting_watchdog && ((fields\progress)@ & bit\settled) = 0
++                if: Executor\fields\releasable(fields) = 0
++                    c.fputs("EXE line 386\n" c.stderr)
++                    c.fflush(c.NULL)
++                    return: 1
++                token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
++                if: token != 0 && ExecutionRoots\arena_token\release(parent_arena token) != 0
++                    c.fputs("EXE line 389\n" c.stderr)
++                    c.fflush(c.NULL)
++                    return: 1
++                (fields\root_token)@ := 0
++                @KernelRootFields:
++                    settled_roots := (cast: (@KernelRootFields) arena\root\storage)
++                (settled_roots\opened)@ := 0
++                if: Settle\item\ready(thread) = 0
++                    c.fputs("EXE line 395\n" c.stderr)
++                    c.fflush(c.NULL)
++                    return: 1
++                settle_outcome :int Settle\parent_parent_arena_child_now\one(parent parent_arena thread Clock\ulong\now())
++                if: settle_outcome = Settle\status\overdue
++                    c.fputs("EXE line 398\n" c.stderr)
++                    c.fflush(c.NULL)
++                    return: settle_outcome
++                if: settle_outcome != 0
++                    c.fputs("EXE line 400\n" c.stderr)
++                    c.fflush(c.NULL)
++                    return: 1
++                (fields\progress)@ := (fields\progress)@ + bit\settled
++            ---
+             # the watchdog is disarmed only once the stages have completed
+             if: (fields\state)@ = state\awaiting_watchdog
+                 # a deferred or refused disarm keeps the same watchdog, deadline and arenas for the retry; no stage runs again
+                 if: ProcessDeadline\item\disarm((cast: (@KernelLmx) (fields\watchdog)@)) != 0
++                    c.fputs("EXE line 407\n" c.stderr)
++                    c.fflush(c.NULL)
+                     return: 1
+                 (fields\watchdog)@ := 0
+                 (fields\state)@ := state\awaiting_release
+@@ -405,6 +447,8 @@ Executor:
+             # A caller can retain an arena value between close attempts, even after the watchdog has joined.
+             # the stages settled R0 and its arena (the settle path frees or hands it): only the stub's own roots and arenas are left
+             if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
++                c.fputs("EXE line 414\n" c.stderr)
++                c.fflush(c.NULL)
+                 return: 1
+             (fields\state)@ := state\closed
+             @KernelRootFields:
+@@ -414,5 +458,7 @@ Executor:
+             (context_roots\opened)@ := 0
+             Arena\arena\release(parent_arena)
+             Arena\arena\release(canonical)
++            c.fputs("EXE line 423\n" c.stderr)
++            c.fflush(c.NULL)
+             return: 0
+         ---

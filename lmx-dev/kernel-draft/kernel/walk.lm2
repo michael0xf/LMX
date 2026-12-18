@@ -105,21 +105,20 @@ Walk:
                     state\cells_group := state\cells_group + (state\scanned_cells - before)
                     if: state\hits != 0 && ended < 0
                         ended := 1
-                    # the groups that hold the group are outer levels, each shadowed by the one inside it
+                    # the groups that hold the group are outer levels, each shadowed by the one inside it, up to the module, the Structure at the top of its file; the root that holds all the files is no level
+                    # of a name: «When building a namespace, `import` supplies root constant declarations from its selected sources» (semantics, namespace), «Import exposes eligible root constant declarations by
+                    # reference» (L2 spec, import), «Import selects eligible root constant declarations, preserving original identities and parents» (CORE 0.5), so the declarations of the root of
+                    # another source come to a module only through its `import` or `include`, and the climb of a name does not read the cells of the root (it found nothing there in 300 200 searches of the
+                    # whole tree, and it was 87 per cent of the cells read)
                     outer :@KernelLmx 0
                     if: state\group != 0
                         outer := state\group\parent
-                    while: state\hits = 0 && outer != 0
+                    while: state\hits = 0 && outer != 0 && outer\parent != 0
                         before := state\scanned_cells
                         Walk\state_container_limit_to_int\scan(state outer (cast: (size_t) -1))
-                        if: outer\parent = 0
-                            state\cells_root := state\cells_root + (state\scanned_cells - before)
-                            if: state\hits != 0 && ended < 0
-                                ended := 3
-                        else:
-                            state\cells_module := state\cells_module + (state\scanned_cells - before)
-                            if: state\hits != 0 && ended < 0
-                                ended := 2
+                        state\cells_module := state\cells_module + (state\scanned_cells - before)
+                        if: state\hits != 0 && ended < 0
+                            ended := 2
                         outer := outer\parent
                 if: state\hits != 0 && holds = 0
                     break

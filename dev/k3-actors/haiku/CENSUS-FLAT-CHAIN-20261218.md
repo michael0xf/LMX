@@ -160,9 +160,9 @@ Requested by fable_pc, from the list of section 0.7 item 4 (base self-checks) an
 | check | where | case | evidence |
 |---|---|---|---|
 | (a) layout and alignment of a value record | `tests/physical.lm2` | `PhysicalCheck\arena`, block `primary` (lines 9 to 30) | the bytes and alignment of `KernelLmx`, `uint` and `ulong` against `sizeof` and `sys.alignof` (lines 17, 28, 30) |
-| (a) `uninit` of a scalar and of a pointer as a TypeRef alone | — | **not found** | `uninit` is in no native case; it occurs only in the keyword list of `tests/walk_shadow.lm2` (lines 147, 837) |
+| (a) `uninit` of a scalar and of a pointer as a TypeRef alone | `tests/physical.lm2` | `PhysicalCheck\\arena\\value_records`, lines 70 to 93 and 133 to 136 (the test calls these records "absent") | the absent scalar and the absent pointer carry 0 payload bytes (lines 79 to 80, return 33); writing the absent record takes one pointer word (lines 89 to 90, return 36); reading it back leaves the destination unchanged (lines 133 to 134, return 50) |
 | (a) records of different types interleaved in one chunk | `tests/physical.lm2` | `PhysicalCheck\arena\value_records` (from line 64) | an integer, a pointer and an absent record are written into one chunk; the offsets are checked with `sizeof(@)` |
-| (a) stable addresses when the arena grows | — | **not found** | closest: `physical.lm2:442` (primary descriptions at stable addresses before any other record: placement, not growth); `ownership.lm2:361` (one stable canonical string address per process) |
+| (a) stable addresses when the arena grows | `tests/physical.lm2` | `PhysicalCheck\\arena\\growth`, lines 201 to 232 | the int and the double written first keep their values through their saved addresses after 4096 more records and new chunks: `first@ = -701`, `second@ = 3.5`, the last record `4095` (return 63 and 64) |
 | (a) rows of the name table | `tests/names_index.lm2` | `NamesIndexCheck\arena_to_int` (line 42), its block `cases` (line 45); the checks 1 to 6 at lines 51 to 92 | six numbered checks: spellings interned once, addresses bound and found again, the tables agree with a walk of the rows, dropped tables made again from the rows |
 | (a) reserve of a dynamic Array | `tests/arrays.lm2` | `ArrayCheck\run` (lines 104 to 121) | the reserve grows the capacity; length, elements and descriptor stay; growth inside the reserve allocates nothing (line 109) |
 | (b) sibling reading a current value through an omitted formal | `tests/places.lm2` | `PlacesCheck\run`, lines 85 to 88 (`a\fill()`, `x\check()`) | **probable**: the calls have no actuals, and `check` reads the current `x` through `read()` (lines 22 to 31). No native names an "omitted" formal; fable_pc to confirm this is the case meant |
@@ -174,7 +174,7 @@ Also in the same case (CORE item 6, a sibling overwriting its own formal with ex
 ## 5. Open points
 
 - The chain's own driver modules (`flat_driver`, `walk_shadow`, `test_file`, `flat_unit_probe`) are in `tests/`; the reach and the doors include them, because the rows name tests files.
-- Two base checks have no native case: `uninit` as a TypeRef alone, and stable addresses when the arena grows. Each needs a new case, or a pointer to where fable_pc keeps it.
+- The two base checks `uninit` as a TypeRef alone and stable addresses on arena growth are found in `tests/physical.lm2` (Opus's correction: they are called "absent" and "growth" there); the table in section 4 is corrected accordingly.
 - The "omitted formal" match is probable only (table (b), first row).
 
 ## 6. All modules reached from `FlatDriver\arena_to_int\unit` (fable_pc's request)
@@ -252,3 +252,16 @@ Also in the same case (CORE item 6, a sibling overwriting its own formal with ex
 | 67 | `tests/flat_unit_probe.lm2` | tests | 1 |
 | 68 | `tests/printer.lm2` | tests | 1 |
 | 69 | `tests/test_file.lm2` | tests | 1 |
+
+
+## 7. Acceptance table for CORE §0.7 items 4 and 6 (fable_pc's request, searched by the mechanism)
+
+Each row: the test file and the case that checks the item, the lines, and the expected value the test itself states (the return code of the failing check, or the value compared). "not found" where no case exists.
+
+| item | test file, case, lines | expected value stated by the test |
+|---|---|---|
+| 1. an Array declared without an initializer: instance descriptor (parent, length, storage, TYPE), and filling without a source refused | `tests/arrays.lm2`, `ArrayCheck\\run`: `b := create(arena fixed 0 6U 0)` (lines 33 to 36); assign from a source (lines 38 to 40); a source of another TYPE (lines 96 to 98); a zero-length Array with no storage (lines 80 to 84) | `b` exists with length 6 (return 4); assigning from a source keeps its storage, parent 0, length 6 and TYPE (return 5); `assign(arena b different)` must be non-zero and leave the storage and the values of `b` unchanged (return 22); the zero-length Array has length 0, storage 0, parent as given, and its item read refuses (return 17) |
+| 2. one TypeRef for equal requirements; different requirements differ | `tests/arrays.lm2`, `ArrayCheck\\run`: `[](2)int` built by count and `[][]int` written axis by axis reach the same TYPE (lines 22 to 31); `broad` against `pointer(dynamic)` compared by address (lines 88 to 89). `tests/physical.lm2`, `PhysicalCheck\\arena\\value_records` (line 75): the int pointer against the same request, and against the double pointer | the same requirement gives the same address (return 31 when the two spellings differ, return 19 when the pointer TYPE differs from its own request); the int pointer and the double pointer differ (return 31). `[2][3]int` against `[3][2]int`: **not found** |
+| 3. a sibling that assigns its own formal, called without an actual, leaves the outer value (`outer: x := 5`, `change()`, `x := 10`) | **not found** with that pattern. Closest: `tests/places.lm2`, `PlacesCheck\\run` line 85 (`a\\fill()`: the block's `a := 1` is written by a call without an actual, expected 11), and line 88 (`x\\check()`: `write(9)` with an explicit actual leaves `x` at 3 in `check`, return -2). fable_pc's `bump_leaves_the_caller_place` has an explicit actual and is not counted here | `a\\fill()` returns 11 (return 10 otherwise); `x\\check()` returns 333 (return 11) |
+| 4. the actual parent of a referenced body (a method called through a reference) | `tests/places.lm2`, `PlacesCheck\\run` lines 103 to 105: `chosen :@S @(PlacesCheck\\pair\\sum)` with `chosen(1, chosen(10, 20))`, `pair\\sum(1, pair\\sum(10, 20))` and `pair\\sum(5, doubled\\sum(1, 2))`. `tests/lower_run_reference.txt`: `ref_call_through_a_reference` (line 252, a lowered text of 828 bytes, not a value) | `pair\\sum(1, pair\\sum(10, 20)) == 31`, `pair\\sum(5, doubled\\sum(1, 2)) == 11`, `chosen(1, chosen(10, 20)) == 31` (return 15 otherwise) |
+| 5. single evaluation: how many times an actual is evaluated | `tests/actual_attempt.lm2`, `ActualAttemptCheck\\arena_to_int\\body` lines 165 and 170; the counter is incremented by each evaluation through `counter_to_size_t\\nextIndex` (lines 273 to 277) | the counter is 0 before the calls (line 165) and 2 after the two calls (line 170, the counter is 2) |

@@ -643,3 +643,15 @@ REFUSED 99 1:3 form not written yet: a word glued after a closing bracket
 == path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 74 0
 S\\(1)int\\x
 REFUSED 99 1:3 form not written yet: a word glued after a closing bracket
+== string_mark_the_reader_does_not_write_is_ignored 14 82 0
+x: "p{(1)x}q"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""p{(1)x}q""
+== string_mark_the_reader_does_not_write_is_ignored_with_a_good_one_after_it 19 140 0
+x: "p{(1)x}q{mix}"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""p{(1)x}q{mix}""
+      MIX at 9 structure fields=1
+        atom "mix"

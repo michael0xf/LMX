@@ -763,6 +763,18 @@ WalkShadow:
                                 else:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
+            # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
+            if: outcome != 0 && outcome != 2 && state\unit != 0 && Platform\name\environment("LMX_FLAT_STUB") != 0 && WalkShadow\key_to_int\selected(key) != 0
+                stub_indent :size_t 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1))
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent)
+                LowerOut\text_lmx_to_int\add(state\unit Names\arena_slot\lookup(arena slot))
+                LowerOut\text_word_to_int\add(state\unit ":\n")
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
+                LowerOut\text_word_to_int\add(state\unit "c.fputs(\"waiting: ")
+                LowerOut\text_word_to_int\add(state\unit key)
+                LowerOut\text_word_to_int\add(state\unit "\\n\" c.stderr)\n")
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
+                LowerOut\text_word_to_int\add(state\unit "c.abort()\n")
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
                 WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1)))
             Platform\text\line(line\bytes)
@@ -797,6 +809,13 @@ WalkShadow:
             while: key[stop] != 0 && key[stop] != '|'
                 stop := stop + 1U
             width :size_t stop - at
+            # LMX_FLAT_GROUPS=* selects every group of the tree but the registries `layout` and `tls`, which the declarations of the unit print (UnitDeclarations), not the functions
+            if: groups[0] = '*'
+                if: width = 6U && Memory\left_right_count\compare(key + at "layout" 6U) = 0
+                    return: 0
+                if: width = 3U && Memory\left_right_count\compare(key + at "tls" 3U) = 0
+                    return: 0
+                return: 1
             first :size_t 0U
             while: groups[first] != 0
                 last :size_t first

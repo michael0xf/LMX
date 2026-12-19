@@ -747,6 +747,12 @@
       "sha256": "8b4e6b841857fdb090434a036259dcdaf17515ecce18ed3b08952903c8c0d0ea"
     },
     {
+      "target": "lmx-dev/kernel-draft/tests/closure-entry.txt",
+      "activeSource": "lmx-dev/kernel-3/tests/closure-entry.txt",
+      "previousActiveSha256": null,
+      "sha256": "baabdf48880c6f634de5b188c9b0dc2c6d68a613277f8c0427755a250a230377"
+    },
+    {
       "target": "lmx-dev/kernel-draft/tests/collect_current.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/collect_current.lm2",
       "previousActiveSha256": "3965f9382bc700c2b0eebddd491a54f144398f6ef229c7af22a54181a2998250",
@@ -858,7 +864,7 @@
       "target": "lmx-dev/kernel-draft/tests/walk_shadow.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_shadow.lm2",
       "previousActiveSha256": null,
-      "sha256": "3eec2d5d509210b8e2451f32809d907e9c20f326aacd0f1a1a561450541b5083"
+      "sha256": "9872357dad0b21e854d0331330a42d32bbb268afb311d1c6cdebe6f59c73fa7f"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/syntax_check.lm2",
@@ -2174,6 +2180,12 @@
       "sha256": "8b4e6b841857fdb090434a036259dcdaf17515ecce18ed3b08952903c8c0d0ea"
     },
     {
+      "target": "lmx-dev/redesign/astra/kernel-draft/tests/closure-entry.txt",
+      "activeSource": "lmx-dev/kernel-3/tests/closure-entry.txt",
+      "previousActiveSha256": null,
+      "sha256": "baabdf48880c6f634de5b188c9b0dc2c6d68a613277f8c0427755a250a230377"
+    },
+    {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/collect_current.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/collect_current.lm2",
       "previousActiveSha256": "5e3eedb1b17162776f86bfbcfae9a7cea51aaa1fd0a175c2c8c118540785b85e",
@@ -2285,7 +2297,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/walk_shadow.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/walk_shadow.lm2",
       "previousActiveSha256": null,
-      "sha256": "3eec2d5d509210b8e2451f32809d907e9c20f326aacd0f1a1a561450541b5083"
+      "sha256": "9872357dad0b21e854d0331330a42d32bbb268afb311d1c6cdebe6f59c73fa7f"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/syntax_check.lm2",

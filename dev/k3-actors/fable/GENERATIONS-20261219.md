@@ -189,3 +189,18 @@ and the former trees are removed.
 3. The form gate: built by TinyCC, run over kernel-3, read with the kernel's parser; today it is none of the three.
 4. The path in the first line of the unit, and the target taken from the environment: one rule each.
 5. The new shape of `seed/` and the retirement of the present seed's scripts.
+
+## 7. Decided by the lead (Opus, 19 December)
+
+1. `ToolEntry\run` stands on the bootstrap's side and is no input of generations 2 and 3.
+2. The root code stands in a file of its own, the PROGRAM FILE of four lines; `Tool` is an ordinary group in a
+   kernel file. The bootstrap is given the kernel and never the program file; generations 2 and 3 get it as the
+   program path. A test has the same shape: its file stays as it is, and a program file of one root line stands
+   beside it. The drafts: [tool-draft.lm2](tool-draft.lm2), [tool-program-draft.lm2](tool-program-draft.lm2).
+3. The form gate is made anew on the kernel's parser, built with the pinned TinyCC, over kernel-3:
+   [the task](FORM-GATE-TASK-20261219.md).
+4. The reading of section 3, that a generation's tests are translated by its producer, is accepted as a derivation.
+5. The seed is three files; the present seed goes with the former line.
+6. The first line of the unit carries the file name only, no folder.
+7. The target is the tool's own, a constant in an `os:` branch; a target other than its own comes later as a field
+   of the recipe.

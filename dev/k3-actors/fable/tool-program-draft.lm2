@@ -1,0 +1,15 @@
+# DRAFT (fable_pc, 19 December 2026): the PROGRAM FILE of the build tool. Its root is R0: no DATA and no user arguments
+# (html/LMX_semantics.en.md, 17.1); its last expression is the exit value of the program. The group Tool is a kernel file of its
+# own (tool-draft.lm2). The bootstrap is never given this file; generations 2 and 3 get it as the program path. A test has the
+# same shape: its file stays as it is, and a program file of one root line stands beside it, for example `PlacesCheck\run()`.
+#
+# The two runtime values (the lead, 19 December). «Internal Thread launch parameters and the native method's local graph pointer
+# are runtime concerns, not user arguments or hidden graph fields» (docs/spec/kernel-implementation.en.md:933-935). The address of
+# the launch record is a field `launch` of ThreadFields, beside `entered_from`, which the stub sets before it calls R0; when mail
+# exists, the same record comes as an ordinary Message and the field goes. The Thread is found as below until item 6a gives it.
+# TODO(Sonnet) Thread\item_to_ref_lmx\launch(item :@KernelLmx) return: @KernelLmx
+#   the launch record of the Thread, or 0 where the stub set none; beside Thread\item_to_ref_lmx\parent (kernel/thread.lm2:73-80)
+thread :@KernelLmx Thread\ref_lmx\current()
+arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+launch :@KernelLmx Thread\item_to_ref_lmx\launch(thread)
+Tool\arena_launch\run(arena launch)

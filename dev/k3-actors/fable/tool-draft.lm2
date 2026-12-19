@@ -1,6 +1,8 @@
 include: "<stddef.h>"
 
-# DRAFT (fable_pc, 19 December 2026), ordered by Opus: the build tool as it should stand in src/tool/. It is no kernel code;
+# DRAFT (fable_pc, 19 December 2026), ordered by Opus: the group Tool of the build tool, an ordinary kernel file. The four lines
+# of root code that start it are the PROGRAM FILE, tool-program-draft.lm2 (the lead, 19 December): the bootstrap is given the
+# kernel and never the program file; generations 2 and 3 get the program file as the program path. This is no kernel code yet;
 # it fixes the interfaces between coder (the absent parts), Sonnet (the entries, R0, the loop of the walk) and Haiku (the read of
 # an L1 text by the Reader). Design: dev/k3-actors/fable/BUILD-TOOL-20261218.md, sections (c) and (f).
 #
@@ -21,6 +23,31 @@ include: "<stddef.h>"
 # 13 the unit is refused. 14 the product cannot be written. A refusal prints its place first (Platform path_line_text_detail).
 Tool:
     import: @layout
+    os:
+        win:
+            target:
+                return: @char
+                # the target of the tool is its own (the lead, 19 December); a target other than its own will be a field of the recipe
+                name:
+                    return: "win"
+            ---
+        default:
+            target:
+                return: @char
+                name:
+                    return: "linux"
+            ---
+    path:
+        path :@char
+        return: @char
+        # the name of the file of a path, the part after its last slash: no folder goes into the unit, so that two build
+        # directories give the same text (GENERATIONS-20261219.md, section 4)
+        name:
+            at :size_t Memory\text\measure(path)
+            while: at != 0U && L1Platform\byte_at\value(path at - 1U) != 47 && L1Platform\byte_at\value(path at - 1U) != 92
+                at := at - 1U
+            return: path + at
+    ---
     word:
         word :@KernelLmx
         return: @char
@@ -147,7 +174,7 @@ Tool:
                         result := Unit\root_text\entries(tree\root unit)
                     Walk\state_to_int\release(state)
             if: result = 0
-                target :@KernelLmx Names\arena_bytes_count\intern(arena "linux" 5U)
+                target :@KernelLmx Names\arena_bytes_count\intern(arena target\name() Memory\text\measure(target\name()))
                 if: target = 0
                     result := 3
                 if: result = 0 && (UnitDeclarations\arena_module_target_out_to_int\includes(arena tree\root target decls) != 0 || UnitDeclarations\arena_module_target_out_to_int\registries(arena tree\root target decls) != 0)
@@ -168,7 +195,7 @@ Tool:
                     culprit :@KernelLmx 0
                     # no walk of Binding and no work: TODO(Sonnet) L1EmitFn\listed\test takes every CODE method of the methods root as a
                     #   function where no work is given (kernel/l1_emit_fn.lm2:277-287)
-                    printed := L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := program_path, refused_rule := @detail, refused_node := @culprit)
+                    printed := L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := path\name(program_path), refused_rule := @detail, refused_node := @culprit)
                     if: printed = 0
                         if: detail != 0
                             Platform\text\line(detail)
@@ -196,17 +223,3 @@ Tool:
             return: result
     ---
 ---
-
-# R0, the root of the file: no DATA and no user arguments (html/LMX_semantics.en.md, 17.1). Its last expression is the exit value
-# of the program.
-# The two runtime values of the root (the lead, 19 December). «Internal Thread launch parameters and the native method's local graph
-# pointer are runtime concerns, not user arguments or hidden graph fields» (docs/spec/kernel-implementation.en.md:933-935). So the
-# address of the launch record is an internal launch parameter in the Thread's own service record: a field `launch` of ThreadFields,
-# beside `entered_from`, which the stub sets before it calls R0. It is no field of the program's graph and no argument of R0. When mail
-# exists, the same record comes as an ordinary Message and the field goes. The Thread is found as below until item 6a gives it.
-# TODO(Sonnet) Thread\item_to_ref_lmx\launch(item :@KernelLmx) return: @KernelLmx
-#   the launch record of the Thread, or 0 where the stub set none; beside Thread\item_to_ref_lmx\parent (kernel/thread.lm2:73-80)
-thread :@KernelLmx Thread\ref_lmx\current()
-arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
-launch :@KernelLmx Thread\item_to_ref_lmx\launch(thread)
-Tool\arena_launch\run(arena launch)

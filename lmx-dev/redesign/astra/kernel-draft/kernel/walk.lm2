@@ -2906,7 +2906,7 @@ Walk:
                     return: Walk\state_form_to_int\note(state "flat_graph_place")
                 element_value := state\byvalue
                 element_name := state\byvalue_name
-            # where a step follows an element of an array of records by value (`grouping\lists[0]\count`, `lists :@BindingList`), the address of the element is taken, `@(grouping\lists[0])\count`, so that every
+            # where a step follows an element of an array of records by value (`grouping\lists[0]\count`, `lists :@BindingList`), the address of the element is taken, `(@(grouping\lists[0]))\count`, so that every
             # step of the unit is a step through a pointer (L1 writes a path with no TYPE: the TYPE walk is the one that knows)
             wrap_to :size_t 0U
             if: element_value != 0 && element_name != 0
@@ -2918,7 +2918,7 @@ Walk:
                         if: scan_step + 1U < length(holder) && Names\arena_bytes_count\intern(arena (cast: (@char) scan_name\storage) length(scan_name) - 1U) = element_name
                             wrap_to := scan_step
                         scan_step := 0U
-            if: wrap_to != 0U && LowerOut\text_word_to_int\add(text "@(") != 0
+            if: wrap_to != 0U && LowerOut\text_word_to_int\add(text "(@(") != 0
                 return: 2
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
@@ -2946,7 +2946,7 @@ Walk:
                         return: index_part
                     if: LowerOut\text_char_to_int\put(text ']') != 0
                         return: 2
-                    if: at = wrap_to && LowerOut\text_char_to_int\put(text ')') != 0
+                    if: at = wrap_to && LowerOut\text_word_to_int\add(text "))") != 0
                         return: 2
                     at := at + 1U
                     continue

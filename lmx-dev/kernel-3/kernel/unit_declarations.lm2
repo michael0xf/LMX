@@ -45,7 +45,7 @@ UnitDeclarations:
                     # a field written as the declaration `name :T` is a Structure named by the field (the Builder does not turn it into a record: its TYPE is not a TYPE of the system): its TYPE is the cell after the
                     # name, written as it was written with the colon taken off
                     if: kind = Printer\field\declaration
-                        shape :@KernelLmx (cast: (@KernelLmx) fields[field - 1U]@)
+                        shape :@KernelLmx (cast: (@KernelLmx) fields[field - 1U])
                         if: length(shape) = 0U
                             return: 2
                         written :@KernelLmx Lower\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage))

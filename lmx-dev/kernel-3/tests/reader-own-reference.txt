@@ -914,3 +914,7 @@ REFUSED 6 1:1 a hash glued to what is no Structure head (grammar 2.7)
 == disabled_hash_no_word_refused 3 70 0
 #)
 REFUSED 6 1:1 a hash glued to what is no Structure head (grammar 2.7)
+== empty_call_frame 4 60 0
+f()
+structure fields=1
+  frame head="f" body=structure fields=0

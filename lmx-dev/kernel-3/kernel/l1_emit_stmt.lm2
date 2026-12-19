@@ -741,6 +741,13 @@ L1EmitStmt:
                 else:
                     word\add(";\n")
                 return: at + 1U
+            # break and continue are the bare words of their C statements (no value, no operand)
+            if: name_is\check(name "break") != 0
+                word\add("break;\n")
+                return: at + 1U
+            if: name_is\check(name "continue") != 0
+                word\add("continue;\n")
+                return: at + 1U
             if: name_is\check(name "return") != 0
                 returned :@KernelLmx cell@
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U

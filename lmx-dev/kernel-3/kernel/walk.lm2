@@ -228,6 +228,9 @@ Walk:
         # written under this one name, in its header and in the C name of every method it holds; 0, 1 where memory is short
         chain:
             arena :@KernelArena state\arena
+            # a method that stands in the module itself (the module is the group: its places are the DATA and its methods the CODE) is written in a group that bears the name of the module, `L1CName\L1CName\name`
+            if: group != 0 && group\parent != 0 && group\parent\parent = 0
+                return: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) group)))
             levels :size_t 0U
             up :@KernelLmx group
             while: up != 0 && up\parent != 0 && up\parent\parent != 0

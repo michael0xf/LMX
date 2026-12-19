@@ -41,14 +41,15 @@ The nest above the holder: `level` (60.4 % inclusive) → `structure` (52.7 %) �
 
 ## The reading
 
-**`exposed` holds 47.8 % of the walk: the climb through the enclosing levels for every name at every
-visit.** The S line of a 16-module run counted 21 827 finds; every find's climb walks the cells of the
-enclosing levels through `exposed`. The remedy direction is the walk's owner's (Sonnet): the measurement
-says a per-level remembered name set, or the climb made cheaper, collapses the half-hour with it. Own-time
-levers stand corrected by Opus: `among` is answered by interned-name address comparison or the operator
-row (no text memo); no second name table (the author's one-table rule) — `find`'s cost is the table itself
-(chain length, load, the address hash). Limits of the instrument: rip-only gives own time, not calls or
-totals; the chain slice gives inclusive time to 30 frames; a sampler counts samples, not calls.
+**`exposed` holds 47.8 % of the walk — and it does not climb.** It serves `import: @layout`: for each
+name it reads ALL ROOTS to find the module, then all cells of the module, and asks the expensive
+`Printer\field` before the cheap name comparison. The correction of Opus (read in the source): the
+remedy needs no remembered name set — Sonnet turns the order round (the name first) and finds the root
+once. Own-time levers stand corrected as well: `among` is answered by interned-name address comparison
+or the operator row (no text memo); no second name table (the author's one-table rule) — `find`'s cost
+is the table itself (chain length, load, the address hash). Limits of the instrument: rip-only gives
+own time, not calls or totals; the chain slice gives inclusive time to 30 frames; a sampler counts
+samples, not calls. A further slice after Sonnet's change answers the next holder.
 
 ## The raw artifacts
 

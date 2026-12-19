@@ -16,7 +16,7 @@ L1Unit:
     calls :@BindingWalk 0
     # the work of the binding of the unit (section 7q): the entries and the methods they call are the functions of the unit
     work :@BindingWork 0
-    # 1: every CODE member of a top-level group is a function of the unit, no work given (L1EmitFn every)
+    # 1: every CODE member of a group of a module is a function of the unit, no work given (L1EmitFn every)
     every :int 0
     process_entry :int 0
     return: @char

@@ -1,0 +1,208 @@
+include: "<stddef.h>"
+
+# DRAFT (fable_pc, 19 December 2026), ordered by Opus: the build tool as it should stand in src/tool/. It is no kernel code;
+# it fixes the interfaces between coder (the absent parts), Sonnet (the entries, R0, the loop of the walk) and Haiku (the read of
+# an L1 text by the Reader). Design: dev/k3-actors/fable/BUILD-TOOL-20261218.md, sections (c) and (f).
+#
+# WHO OWNS WHAT. There is ONE arena: that of the one Message, opened and released by the stub. Everything the tool reads and
+# builds lives in it: the recipe's graph, the graph of the sources, the two L1 graphs. The tool opens no arena and releases none.
+# What it takes from the heap it gives back before it returns: the texts of the launch values, the text of each file, the three
+# LowerText buffers, the state of the walk, the C text of the unit. A Parser document is closed by the method that opened it.
+#
+# THE LAUNCH VALUES. The stub writes the payload {mainArgs, environment} (ExecutorSettingsFields, kernel/layout.lm2:472) into the
+# arena and hands R0 its address. mainArgs is an Array of char Arrays WITHOUT a closing zero (kernel/executor_mail.lm2:83-90):
+#   [0] the name of the program; [1] the path of the recipe; [2] the folder that holds the folders of the components;
+#   [3] the file whose root is R0, the tool's own source in a self-translation; [4] the folder the product is written into.
+#
+# WHAT IT RETURNS: 0 the product is written. 2 fewer than five launch values. 3 no memory. 4 the recipe is unreadable. 5 the
+# recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
+# translator refuses a source that needs an executed check» (docs/spec/CORE.md:271-273). 8 a source is unreadable. 9 the sources
+# are refused by the parser. 10 a method is refused by the walk. 11 the declarations are refused. 12 the L1 text is refused.
+# 13 the unit is refused. 14 the product cannot be written. A refusal prints its place first (Platform path_line_text_detail).
+Tool:
+    import: @layout
+    word:
+        word :@KernelLmx
+        return: @char
+        # a launch value as a C text: a heap block of its bytes and a closing zero (allocate gives zeroed memory), which the caller
+        # frees; 0 where memory is short or there is no value
+        text:
+            if: word = 0
+                return: 0
+            made :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U, 1U))
+            if: made = 0
+                return: 0
+            Memory\destination_source_count\copy(made word\storage length(word))
+            return: made
+    ---
+    arena_launch:
+        arena :@KernelArena
+        launch :@KernelLmx
+        return: int
+        # the launch values as C texts, then the work; the texts are given back whatever the work answers
+        run:
+            if: arena = 0 || launch = 0
+                return: 2
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 5U
+                return: 2
+            words :@@ (cast: (@@) arguments\storage)
+            @char:
+                recipe_path := word\text((cast: (@KernelLmx) words[1]))
+                sources_folder := word\text((cast: (@KernelLmx) words[2]))
+                program_path := word\text((cast: (@KernelLmx) words[3]))
+                product_folder := word\text((cast: (@KernelLmx) words[4]))
+            result :int 3
+            if: recipe_path != 0 && sources_folder != 0 && program_path != 0 && product_folder != 0
+                result := arena_recipe_sources_program_product\translate(arena recipe_path sources_folder program_path product_folder)
+            Memory\address\free(recipe_path)
+            Memory\address\free(sources_folder)
+            Memory\address\free(program_path)
+            Memory\address\free(product_folder)
+            return: result
+    ---
+    arena_recipe_sources_program_product:
+        arena :@KernelArena
+        @char: recipe_path sources_folder program_path product_folder
+        return: int
+        # one result and one way out: every step runs only while the result is 0, and what was taken is given back at the end
+        translate:
+            result :int 0
+            count :size_t 0U
+            @LowerText: whole := LowerOut\to_ref_text\new(), unit := LowerOut\to_ref_text\new(), decls := LowerOut\to_ref_text\new()
+            if: whole = 0 || unit = 0 || decls = 0
+                result := 3
+            # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
+            @KernelLmx: components := 0, product := 0
+            recipe_text :@char 0
+            recipe :@P0Document 0
+            if: result = 0
+                # TODO(coder) Platform\path_out_count\read(path :@char, out_count :@size_t) return: @char
+                #   the whole file as a heap block that the caller frees, its size in out_count@; 0 where it cannot be opened or read
+                #   or memory is short. Today only test code has it: TestFile\root_path_out_count\read (tests/test_file.lm2:10).
+                recipe_text := Platform\path_out_count\read(recipe_path @count)
+                if: recipe_text = 0
+                    result := 4
+            if: result = 0
+                recipe := Reader\arena_source_count\read(arena recipe_text count)
+                if: recipe = 0
+                    result := 3
+            if: result = 0 && recipe\code != 0
+                Platform\path_line_text_detail\report(recipe_path recipe\line recipe\message "")
+                result := 5
+            if: result = 0
+                # TODO(coder) Recipe\arena_root\components(arena :@KernelArena, root :@KernelLmx) return: @KernelLmx
+                #   the Structure of the field `components` of `recipe`, whose fields are the names of the folders in their order; 0 absent
+                # TODO(coder) Recipe\arena_root\product(arena root) return: @KernelLmx    the char Array of `product`; 0 absent
+                # TODO(coder) Recipe\arena_root\checks(arena root) return: int            the number of fields of `checks`; -1 absent
+                components := Recipe\arena_root\components(arena recipe\root)
+                product := Recipe\arena_root\product(arena recipe\root)
+                checks :int Recipe\arena_root\checks(arena recipe\root)
+                if: components = 0 || product = 0 || checks < 0
+                    result := 6
+                if: result = 0 && checks != 0
+                    result := 7
+            # 2. THE SOURCES: every file of every folder in the order of the recipe, then the program's own file, joined into one text
+            #    and read ONCE into the arena, so that the Structures of every file are the fields of one root (one graph)
+            at :size_t 0U
+            while: result = 0 && at < length(components)
+                # TODO(coder) Tool\folder_name_text\sources(folder :@char, name :@KernelLmx, text :@LowerText) return: int
+                #   appends to text every .lm2 file of the folder `folder/name`, in the order of their names compared as bytes, each
+                #   followed by a line end; 0, or 8 where the folder or a file is unreadable, 3 where memory is short. The doors exist:
+                #   Platform\path\open_directory, Platform\directory_to_ref_char\next_name, Platform\directory\close (platform.lm2:87-103).
+                result := folder_name_text\sources(sources_folder, Names\arena_slot\lookup(arena, (cast: (@@) components\storage) + at), whole)
+                at := at + 1U
+            if: result = 0
+                program_text :@char Platform\path_out_count\read(program_path @count)
+                if: program_text = 0
+                    result := 8
+                if: result = 0 && (LowerOut\text_bytes_count_to_int\add(whole program_text count) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0)
+                    result := 3
+                Memory\address\free(program_text)
+            tree :@P0Document 0
+            if: result = 0
+                tree := Reader\arena_source_count\read(arena whole\bytes whole\used)
+                if: tree = 0
+                    result := 3
+            if: result = 0 && tree\code != 0
+                Platform\path_line_text_detail\report(sources_folder tree\line tree\message "")
+                result := 9
+            # 3. THE UNIT AS L1 TEXT: every method by the walk in flat mode; the entries; the declarations
+            if: result = 0
+                state :@WalkState Walk\arena_to_ref_state\open(arena)
+                if: state = 0
+                    result := 3
+                if: result = 0
+                    state\flat := 1
+                    state\unit := unit
+                    # TODO(Sonnet) Unit\state_root\methods(state :@WalkState, root :@KernelLmx) return: int
+                    #   every method of every group of every module under root, written into state\unit; a call is written by the C name
+                    #   of its callee (L1_spec 12). 0, or 10 where a method is refused, 3 where memory is short. Today it is test code:
+                    #   WalkShadow\state_holder_key_to_int\modules (tests/walk_shadow.lm2:240).
+                    # TODO(Sonnet) Unit\root_text\entries(root :@KernelLmx, text :@LowerText) return: int
+                    #   the group `external:` with `main` (the stub) appended to text; 0, or 3. Today tests/flat-places-entry.txt.
+                    result := Unit\state_root\methods(state tree\root)
+                    if: result = 0
+                        result := Unit\root_text\entries(tree\root unit)
+                    Walk\state_to_int\release(state)
+            if: result = 0
+                target :@KernelLmx Names\arena_bytes_count\intern(arena "linux" 5U)
+                if: target = 0
+                    result := 3
+                if: result = 0 && (UnitDeclarations\arena_module_target_out_to_int\includes(arena tree\root target decls) != 0 || UnitDeclarations\arena_module_target_out_to_int\registries(arena tree\root target decls) != 0)
+                    result := 11
+            # 4. FROM L1 TO C: the two texts read by the same parser into the same arena, then the unit printed
+            printed :@char 0
+            if: result = 0
+                # TODO(Haiku) L1Graph\arena_bytes_count\read(arena :@KernelArena, bytes :@char, count :size_t) return: @KernelLmx
+                #   the graph of an L1 text, read by the Reader in this Thread; 0 where refused. Today L1Graph\read\source asks
+                #   sys.fromLmx, which goes to the parser service (kernel/l1_graph.lm2:18).
+                @KernelLmx:
+                    declarations := L1Graph\arena_bytes_count\read(arena decls\bytes decls\used)
+                    methods := L1Graph\arena_bytes_count\read(arena unit\bytes unit\used)
+                if: declarations = 0 || methods = 0
+                    result := 12
+                if: result = 0
+                    detail :@char 0
+                    culprit :@KernelLmx 0
+                    # no walk of Binding and no work: TODO(Sonnet) L1EmitFn\listed\test takes every CODE method of the methods root as a
+                    #   function where no work is given (kernel/l1_emit_fn.lm2:277-287)
+                    printed := L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := program_path, refused_rule := @detail, refused_node := @culprit)
+                    if: printed = 0
+                        if: detail != 0
+                            Platform\text\line(detail)
+                        result := 13
+            # 5. THE PRODUCT
+            if: result = 0
+                # TODO(coder) Platform\folder_name_bytes_count\write(folder :@char, name :@KernelLmx, bytes :@char, count :size_t) return: int
+                #   writes the bytes as the file `folder/name`: to a temporary file beside it, which then takes its place
+                #   (L1Platform replace_file, kernel/l1_platform.lm2:28-63); 0 written, 1 where it fails
+                if: Platform\folder_name_bytes_count\write(product_folder product printed Memory\text\measure(printed)) != 0
+                    result := 14
+            # what was taken is given back; the graphs stay in the arena, which the stub releases
+            Memory\address\free(printed)
+            if: tree != 0
+                Parser\document\close(tree)
+            if: recipe != 0
+                Parser\document\close(recipe)
+            Memory\address\free(recipe_text)
+            if: whole != 0
+                LowerOut\text_to_int\release(whole)
+            if: unit != 0
+                LowerOut\text_to_int\release(unit)
+            if: decls != 0
+                LowerOut\text_to_int\release(decls)
+            return: result
+    ---
+---
+
+# R0, the root of the file: no DATA and no user arguments (html/LMX_semantics.en.md, 17.1). Its last expression is the exit value
+# of the program.
+# TODO(Sonnet) how the root code reads its two runtime values. The stub calls R0's function with the root and with the address of
+#   the launch record (the lead, 19 December: «a runtime concern», docs/spec/kernel-implementation.en.md:933-935), and the root has
+#   no name for either. Until item 6a the arena is found as below; the launch record has no such way yet.
+thread :@KernelLmx Thread\ref_lmx\current()
+arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+launch :@KernelLmx 0
+Tool\arena_launch\run(arena launch)

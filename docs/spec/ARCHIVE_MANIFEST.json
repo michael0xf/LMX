@@ -33,13 +33,13 @@
   "files": [
     {
       "path": "ARRAY_EXPRESSIONS.en.md",
-      "bytes": 24289,
-      "sha256": "5e99040e5e490e8a93ea07fb0fbc761458cf1c2eda6adb958dd272b3316e6511"
+      "bytes": 24283,
+      "sha256": "700bf76f569ac762a294c6c7132c6af52141a57d2b4cd43bbaed5039946b4bbf"
     },
     {
       "path": "ARRAY_EXPRESSIONS.ru.md",
-      "bytes": 40523,
-      "sha256": "f839ca6d526a0ffe97be7931eeac08d4d3ca776ede7fd93bf0a6a4db3a9f6425"
+      "bytes": 40517,
+      "sha256": "9c2c0a26f0e43ca8ae02def0e492845aa3e9e30cd6183334e1bc7f07f521b59e"
     },
     {
       "path": "ARRAY_STORAGE.en.md",
@@ -138,13 +138,13 @@
     },
     {
       "path": "L1_spec_en.md",
-      "bytes": 51702,
-      "sha256": "39a2185a85b0c272adb54d2cee223c23ec6086a35f2cdd64e6838cee8dbd3302"
+      "bytes": 52261,
+      "sha256": "a42ee9b0ae08c32146f5338c3dd346f32e8fdd331d8b82c49180af3d467891a5"
     },
     {
       "path": "L1_spec_ru.md",
-      "bytes": 87186,
-      "sha256": "126319fc8e43f9f7881821bd57909039cbc965a11b9df7bea1ea04c707afeddd"
+      "bytes": 88041,
+      "sha256": "415acc2097468792d5b28e034ee27a64a7d35a3f0a75ca57fabcf4e261c1aaf1"
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
@@ -168,13 +168,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 131220,
-      "sha256": "3b2c33d770380fc6579a8d5cc5ef9fea3f07b74ca46ca3efbf8a5eae569881b4"
+      "bytes": 131363,
+      "sha256": "197c80bdbc3e692078b66ff0b66dfc3f3158d835beb730a4cd4bcc53019ed3db"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 209366,
-      "sha256": "b005eb6579f57806e1509ee2b0bb80d6066aafcd566bce5e55e326041d4d8787"
+      "bytes": 209616,
+      "sha256": "4ff4ebc10014c8749c7efc804f6c86dc1cacc09a1093457c5a1f5760cf86c84c"
     },
     {
       "path": "LMX_semantics.en.md",
@@ -278,8 +278,8 @@
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
-      "bytes": 449728,
-      "sha256": "7688a5b487836552a4570929009cdfaa8f5cccd83fda636ba99c4e5cbf350cff"
+      "bytes": 449727,
+      "sha256": "7822b3a8d637bf170626a8f0120e0634da5884d93ec8e6c69677018e8592b04c"
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",

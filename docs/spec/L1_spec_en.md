@@ -316,6 +316,12 @@ hidden arguments. Arranging this call needs no graph, call-table lookup, univers
 or trampoline. Dynamic calls select variants in call tables; their internal ABI is not mandatory
 packaging for all static calls.
 
+In generated L1 a known call, and the address of a known method, are written with the C name of the callee. That
+name is a function of the callee's full path alone, so a function, its prototype and every call of it carry one name.
+The translator resolves the callee once, while it writes the method; the translation of L1 to C looks up no name for a
+call. The grammar of L1 is that of LMX; its meaning is chosen for the intermediate translation to C
+([the author's words, 19 December 2026](../../LMX_blog/2026-12-19-l1-grammar-is-lmx-semantics-is-ours.md)).
+
 `sys.compile([@S])` supplies one entrypoint address to the receiver's single Array formal and explicitly performs clean-graph construction/checking → L1 → C → the required build/test phase (interpreted) → machine compilation,
 only if the tests passed, and entry registration; `sys.translate([@S])` returns only L1 and diagnostics through the same one-Array formal. Graph writes are not tracked
 for native: no automatic reset, reverse invalidation, or rebuild. For a direct A→B chain, updating A

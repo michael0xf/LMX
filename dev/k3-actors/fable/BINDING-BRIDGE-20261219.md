@@ -115,3 +115,32 @@ condition of "one clean graph" for the tool.
    of the path. A head that is the C name of a function of the same unit is neither a `c.` door nor a path; it is
    printed today because an unbound head is printed as written. If L1 is to stay a language with a rule for it,
    one sentence is needed in the L1 specification; if L1 is only the generated artifact, none is.
+
+## 7. The lead's decisions (Opus, 19 December), and the sentence for the L1 specification
+
+- The C name is written by the walk (form 1 of section 3). Sonnet has it.
+- The documents must say what the kernel does, so one sentence goes into the L1 specification.
+- **The author, 19 December, to fable_pc, on the point I had called silent (verbatim):** «L1 грамматика повторяет
+  LMX а семантику L1 вы выбираете сами удобную для язка промежуточной трансляции в Си». So the spelling of a known
+  call in L1 is ours to choose: the grammar is that of LMX (a word followed by its actuals is a call), and the
+  meaning (the word is the C name of a function of the unit) is the choice made here. The point is not silent and
+  is no question for the author.
+
+**The proposed text.** A new paragraph of §12, directly after the first one, which ends "…their internal ABI is not
+mandatory packaging for all static calls." (`docs/spec/L1_spec_en.md:317`), and before the paragraph that begins
+"`sys.compile([@S])`":
+
+> In generated L1 a known call, and the address of a known method, are written with the C name of the callee.
+> That name is a function of the callee's full path alone, so a function, its prototype and every call of it
+> carry one name. The translator resolves the callee once, while it writes the method; the translation of L1 to C
+> looks up no name for a call.
+
+The Russian edition, the same place: after the first paragraph of §12, which ends «…не становятся обязательной
+упаковкой всех статических вызовов.» (`docs/spec/L1_spec_ru.md:310`):
+
+> В порождённом L1 известный вызов и адрес известного метода записываются именем C вызываемого метода. Это имя
+> зависит только от полного пути метода, поэтому функция, её прототип и каждый её вызов несут одно имя.
+> Транслятор находит вызываемый метод один раз, когда пишет метод; перевод L1 в C не ищет имён для вызова.
+
+`docs/spec/L1_spec_en.md` is a normative source of the catalogue (`tools/lmx_dev/catalogue.json:8`), so after the
+edit the section is checked through `lmx-dev` (`get_spec_rule`, the text and its `sectionHash`).

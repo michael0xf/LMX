@@ -263,3 +263,5 @@ Quote (`RULES-3-5-CHAIN.md` item 3): "The test's expectation and the kernel's de
 Quote (`RULES-3-5-CHAIN.md` item 5): "The test assigns a type other than the one the layout declares: either the test or the field's type must change." The translator's message: "cannot supply @KernelLmx to @RegistryTable" (`names_index.lm2:106:27`, as cited in item 5 of the 17 December list). The line 106 that item 5 cites is the old `mark\registry := second`; commit `858055f10` (17 December 19:28, on main) replaced it with `mark\registry := table` at line 109. The refusal is recorded as the 17 December reading.
 
 The 17 December reading list (`RULES-3-5-CHAIN.md`) ends: "Items 2 to 5 are readings; none needs a change now."
+
+The native of tests/lower_run.lm2 (kernel-3): exit 5 or 0 for the same binary and output; not deterministic (helper, 19 December). The first run exits 5, reruns exit 0 with identical output; the return-5 path is the canonical `Message\chunk_size\open(4096U)` failing at the start of `LowerRunCheck\run`; the ulimit is not the cause (rc 0 under both a 1 GiB limit and none on rerun).

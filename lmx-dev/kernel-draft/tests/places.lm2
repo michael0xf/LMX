@@ -94,33 +94,6 @@ PlacesCheck:
             x := 10
             return: x
     ---
-    context_call:
-        return: int
-        run:
-            x :int 5
-            seen :int context_callee\work()
-            return: seen * 10 + x
-        run_own_default:
-            x :int 5
-            seen :int context_callee_default\work()
-            return: seen * 10 + x
-    ---
-    context_callee:
-        context: x :int
-        return: int
-        work:
-            before :int x
-            x := 9
-            return: before
-    ---
-    context_callee_default:
-        context: x :int 7
-        return: int
-        work:
-            before :int x
-            x := 9
-            return: before
-    ---
     single_eval:
         ticks :int 0
         return: int
@@ -175,10 +148,8 @@ PlacesCheck:
         # active frame of the same lexical declaration (semantics 17.3.2, source 2); the graph holds 1.
         if: change_example\outer() != 5 || change_example\outer_seven() != 5 || change_example\outer_zero() != 5
             return: 17
-        # semantics 17.3.2, sources 3 and 4: the caller fills the input only under context:, and the callee's own
-        # default takes priority; the caller's x stays 5 in both (semantics 17.2, the second example).
-        if: context_call\run() != 55 || context_call\run_own_default() != 75
-            return: 18
+        # semantics 17.3.2, sources 3 and 4: the caller fills the input only under context:; that family lives in
+        # tests/places_context.lm2, because the bootstrap of the first build translates no context: input.
         # semantics 17.4: a demanded actual runs once; tick counts once in the owner's place and returns 7,
         # so the formal read twice holds 14 and the counter is 1.
         if: single_eval\check() != 141

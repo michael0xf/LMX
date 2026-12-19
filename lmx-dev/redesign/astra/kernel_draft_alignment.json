@@ -792,7 +792,7 @@
       "target": "lmx-dev/kernel-draft/tests/flat_driver.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/flat_driver.lm2",
       "previousActiveSha256": null,
-      "sha256": "b9b9604396d2715ebc01288781e5818849f610ab10def432b666806ade6411ef"
+      "sha256": "edf72c39c8b2d492232dad2f77889662a2cfab35d2c16af0fb70dc6055a27c90"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/flat_unit_probe.lm2",
@@ -2225,7 +2225,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/flat_driver.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/flat_driver.lm2",
       "previousActiveSha256": null,
-      "sha256": "b9b9604396d2715ebc01288781e5818849f610ab10def432b666806ade6411ef"
+      "sha256": "edf72c39c8b2d492232dad2f77889662a2cfab35d2c16af0fb70dc6055a27c90"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/flat_unit_probe.lm2",

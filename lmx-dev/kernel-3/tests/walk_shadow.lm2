@@ -825,6 +825,9 @@ WalkShadow:
                 at := at + 1U
             if: key[at] = 0
                 return: 0
+            # the module `layout` holds the records of the unit's declarations (UnitDeclarations prints them); a registry is no code of the unit
+            if: at = 6U && Memory\left_right_count\compare(key "layout" 6U) = 0 && groups[0] = '*'
+                return: 0
             at := at + 1U
             stop :size_t at
             while: key[stop] != 0 && key[stop] != '|'
@@ -835,6 +838,9 @@ WalkShadow:
                 if: width = 6U && Memory\left_right_count\compare(key + at "layout" 6U) = 0
                     return: 0
                 if: width = 3U && Memory\left_right_count\compare(key + at "tls" 3U) = 0
+                    return: 0
+                # the group `run` of a module is the program of a test module (its own top-level code), no code of the unit: its places stand with expressions that are no DATA
+                if: width = 3U && Memory\left_right_count\compare(key + at "run" 3U) = 0
                     return: 0
                 return: 1
             first :size_t 0U

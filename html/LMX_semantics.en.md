@@ -1812,7 +1812,7 @@ The distinction matters when passing a structure to an expression:
 
 The link value and its place address are distinct. A directly supplied pointer retains its value; `@link` passes the place address, and `@link@` returns the link stored there. `p := link` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
 
-A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged.
+A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn.
 
 Pointer depth counts successive pointer levels; Array rank counts its axes. A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer. These counts describe different relationships.
 
@@ -1835,6 +1835,8 @@ An assignment first resolves its destination and obtains the required right-hand
 | Ordinary pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
 | Pointer to Array and Array value | Copy elements into the target Array's existing storage. |
 | Array place and Array value | Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer. |
+
+| Declared Structure name and a group or another Structure name | The group assignment: values into the existing places, by position. |
 
 For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell. A failed address check does not change that interpretation. Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use its explicit dereferenced place, for example `p@ := 16384`.
 
@@ -2312,6 +2314,13 @@ Numeric typing applies to all numeric types. The interpreter and L3 do not check
 <a id="group-assign"></a>
 For `(a b c) := (c d a)`, the grouper passes one left group and one right group to assignment. The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. Earlier evaluation effects are not rolled back. Matching is positional, independent of field names, and each destination occurrence is resolved once.
 
+A bare name of a declared Structure on either side is first evaluated in the standard way (section 11.1): it stands for the group of its contents. Nothing is stored into the name: the values go into the existing places, and the Structure keeps its slots, addresses, parent and TypeRefs. Two declared Structures of two int fields each, `A` and `B`:
+
+```lmx
+A := B          # A and B are declared Structures with the int fields x and y
+A\x, A\y        # now hold the values of B\x and B\y
+```
+
 ```lmx
 int:
     a := 1
@@ -2760,7 +2769,7 @@ Linking selects explicit operations or construction recipes and obtains physical
 
 When executed, `import` reads one or more explicit sources and exposes their root constant declarations. Its sources follow the CODE-argument contract. An `import` record may be stored in DATA, but it acts only when reached by the consumer. Root declarations follow the ordinary declaration and modifier rules, so a declaration under a modifier can still belong to the source’s root level.
 
-An ordinary user Structure's name is intrinsically constant: it is not an assignable variable. A `const` primitive or reference and a root name created by `name :: signature` are also eligible. Importing a named signature does not import its declaration operator. Ordinary mutable primitive/reference places are excluded, and nested names are not lifted out of an imported Structure.
+An ordinary user Structure's name is intrinsically constant: it is not an assignable variable. `S := T` does not assign the name; it is the group assignment (see [group assignment](#group-assign)). A `const` primitive or reference and a root name created by `name :: signature` are also eligible. Importing a named signature does not import its declaration operator. Ordinary mutable primitive/reference places are excluded, and nested names are not lifted out of an imported Structure.
 
 ```lmx
 Library:

@@ -1140,6 +1140,7 @@ light\(choose(type(pixel)))\white()
 ```lmx
 (a b c) := (c a b)
 (a b) := (copy(@Pair))
+Pair := Other
 values[::-1] := values
 values[:] := 0
 matrix[:][:] .: row

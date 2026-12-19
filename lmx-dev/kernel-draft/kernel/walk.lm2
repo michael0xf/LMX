@@ -2197,6 +2197,8 @@ Walk:
                 return: Walk\state_form_to_int\note(state "path_index_element")
             state\pathtype := element
             state\steptype := element
+            state\byvalue := (cast: (int) (Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0))
+            state\byvalue_name := member
             return: 0
     ---
     state_slot_group_to_int:
@@ -2884,14 +2886,34 @@ Walk:
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
                 return: Walk\state_slot_text_to_int\called(state slot text)
             # a path that names a place of a group, `PlacesCheck\x\x`, is the place the graph stores, which no C parameter of any call is: the flat route has no object for it yet, so it is a form not written
+            element_value :int 0
+            element_name :@KernelLmx 0
             if: state\flat != 0
                 graph_cell :@WalkType Walk\state_to_ref_type\cell(state)
                 if: graph_cell = 0
                     return: Walk\state_form_to_int\note(state "depth")
+                state\byvalue := 0
+                state\byvalue_name := 0
                 graph_outcome :int Walk\state_slot_out_to_int\type(state slot graph_cell)
                 state\top := state\top - 1U
                 if: graph_outcome = 0 && state\path_cell != 0
                     return: Walk\state_form_to_int\note(state "flat_graph_place")
+                element_value := state\byvalue
+                element_name := state\byvalue_name
+            # where a step follows an element of an array of records by value (`grouping\lists[0]\count`, `lists :@BindingList`), the address of the element is taken, `@(grouping\lists[0])\count`, so that every
+            # step of the unit is a step through a pointer (L1 writes a path with no TYPE: the TYPE walk is the one that knows)
+            wrap_to :size_t 0U
+            if: element_value != 0 && element_name != 0
+                scan_step :size_t length(holder)
+                while: scan_step > 1U && wrap_to = 0U
+                    scan_step := scan_step - 1U
+                    scan_name :@KernelLmx Names\arena_slot\lookup(arena operands + scan_step)
+                    if: scan_name != 0 && length(scan_name) > 1U && ((cast: (@char) scan_name\storage))[length(scan_name) - 1U] = '['
+                        if: scan_step + 1U < length(holder) && Names\arena_bytes_count\intern(arena (cast: (@char) scan_name\storage) length(scan_name) - 1U) = element_name
+                            wrap_to := scan_step
+                        scan_step := 0U
+            if: wrap_to != 0U && LowerOut\text_word_to_int\add(text "@(") != 0
+                return: 2
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
             if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
@@ -2917,6 +2939,8 @@ Walk:
                     if: index_part != 0
                         return: index_part
                     if: LowerOut\text_char_to_int\put(text ']') != 0
+                        return: 2
+                    if: at = wrap_to && LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     at := at + 1U
                     continue

@@ -1,6 +1,6 @@
 external:
     return: int
     main:
-        canonical :@KernelArena Message\chunk_size\open(4096U)
-        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
-        return: FlatDriver\arena_to_int\unit(arena)
+        canonical :@KernelArena {{Message\chunk_size\open}}(4096U)
+        arena :@KernelArena {{Message\canonical_chunk_size\open}}(canonical 4096U)
+        return: {{FlatDriver\arena_to_int\unit}}(arena)

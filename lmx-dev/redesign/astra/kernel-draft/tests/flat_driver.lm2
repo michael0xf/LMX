@@ -63,10 +63,27 @@ FlatDriver:
             raw :@char TestFile\root_path_out_count\read(root entry @count)
             if: raw = 0
                 return: 6
-            if: LowerOut\text_bytes_count_to_int\add(sink raw count) != 0 || LowerOut\text_char_to_int\put(sink '\n') != 0
+            # the entry file names a method of the program as {{Module\group\method}}, which stands in the text as the C name of that path (L1CName: the name of a method is a function of its path, and the entry
+            # is written by hand, so it cannot spell a hash)
+            at := 0U
+            while: at < count
+                if: raw[at] = '{' && at + 1U < count && raw[at + 1U] = '{'
+                    stop := at + 2U
+                    while: stop + 1U < count && (raw[stop] != '}' || raw[stop + 1U] != '}')
+                        stop := stop + 1U
+                    c_name :@char L1CName\name(path := raw + at + 2U, path_count := stop - at - 2U)
+                    if: c_name = 0 || LowerOut\text_word_to_int\add(sink c_name) != 0
+                        return: 7
+                    Memory\address\free(c_name)
+                    at := stop + 2U
+                else:
+                    if: LowerOut\text_char_to_int\put(sink raw[at]) != 0
+                        return: 7
+                    at := at + 1U
+            if: LowerOut\text_char_to_int\put(sink '\n') != 0
                 return: 7
             Memory\address\free(raw)
             Platform\text\line("---C---")
-            return: FlatUnitProbe\arena_text_to_int\print(arena sink\bytes decls\bytes)
+            return: FlatUnitProbe\arena_text_to_int\flat(arena sink\bytes decls\bytes)
     ---
 end: FlatDriver

@@ -127,7 +127,7 @@ WalkShadow:
                     return: 1
                 if: Platform\name\environment("LMX_WALK_BENCH") != 0
                     WalkShadow\state_holder_key_to_int\bench(state document\root key)
-                if: WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
+                if: Platform\name\environment("LMX_FLAT_DECLS_ONLY") = 0 && WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
                     return: 1
                 # the declarations of the unit (fable_pc's UNIT-DECLARATIONS, item 2): the includes, and the records of a layout registry as struct forms, of what the tree holds at its root, for the target named by
                 # LMX_TARGET (linux where none is); the driver gives them to L1Unit as its declarations
@@ -142,7 +142,25 @@ WalkShadow:
                         return: 1
                     if: target = 0 || UnitDeclarations\arena_module_target_out_to_int\includes(own document\root target decls) != 0
                         return: 1
-                    if: UnitDeclarations\arena_module_target_out_to_int\registries(own document\root target decls) != 0
+                    registered :int UnitDeclarations\arena_module_target_out_to_int\registries(own document\root target decls)
+                    if: registered != 0
+                        # the text of the declarations so far ends before the record or the field that has no spelling: its tail is the place
+                        fail_line :@LowerText LowerOut\to_ref_text\new()
+                        if: fail_line != 0
+                            LowerOut\text_word_to_int\add(fail_line "DECLS-FAIL|")
+                            LowerOut\text_number_to_int\write(fail_line (cast: (size_t) registered))
+                            LowerOut\text_char_to_int\put(fail_line '|')
+                            fail_at :size_t 0U
+                            if: decls\used > 400U
+                                fail_at := decls\used - 400U
+                            while: fail_at < decls\used
+                                if: decls\bytes[fail_at] = '\n'
+                                    LowerOut\text_char_to_int\put(fail_line '~')
+                                else:
+                                    LowerOut\text_char_to_int\put(fail_line decls\bytes[fail_at])
+                                fail_at := fail_at + 1U
+                            Platform\text\line(fail_line\bytes)
+                            LowerOut\text_to_int\release(fail_line)
                         return: 1
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
@@ -333,16 +351,19 @@ WalkShadow:
             if: state\unit != 0
                 if: WalkShadow\key_to_int\selected(key\bytes) = 0
                     return: 0
-                depth :size_t (cast: (size_t) WalkShadow\state_holder_to_int\depth(state holder))
-                WalkShadow\unit_key_to_int\header(state\unit key\bytes depth)
+                WalkShadow\unit_key_to_int\header(state\unit key\bytes 0U)
+                # every group stands at one level in the unit's text, under the names of its owners joined by `_` (Walk chain): the C name of a method is a function of that path
+                LowerOut\text_count_to_int\spaces(state\unit 4U)
+                Walk\state_group_text_to_int\chain(state holder state\unit)
+                LowerOut\text_word_to_int\add(state\unit ":\n")
                 if: printed != 0
-                    WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 4U * (depth + 1U) 0)
+                    WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 8U 0)
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
                 while: up != 0 && up\parent != 0 && up\parent\parent != 0
                     above :@KernelLmx WalkShadow\state_holder_to_ref_lmx\printed(state up)
                     if: above != 0
-                        WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 4U * (depth + 1U) 1)
+                        WalkShadow\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 8U 1)
                     up := up\parent
             characters :@char 0
             if: printed != 0
@@ -765,7 +786,7 @@ WalkShadow:
                                 shown_at := shown_at + 1U
             # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
             if: outcome != 0 && outcome != 2 && state\unit != 0 && Platform\name\environment("LMX_FLAT_STUB") != 0 && WalkShadow\key_to_int\selected(key) != 0
-                stub_indent :size_t 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1))
+                stub_indent :size_t 8U
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent)
                 LowerOut\text_lmx_to_int\add(state\unit Names\arena_slot\lookup(arena slot))
                 LowerOut\text_word_to_int\add(state\unit ":\n")
@@ -776,7 +797,7 @@ WalkShadow:
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
                 LowerOut\text_word_to_int\add(state\unit "c.abort()\n")
             if: outcome = 0 && state\unit != 0 && WalkShadow\key_to_int\selected(key) != 0
-                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 4U * (cast: (size_t) (WalkShadow\state_holder_to_int\depth(state state\group) + 1)))
+                WalkShadow\unit_text_to_int\lines(state\unit made\bytes made\used 8U)
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)
@@ -858,9 +879,6 @@ WalkShadow:
             if: unit\used = 0U || lastline + first >= unit\used || unit\bytes[lastline + first] != ':' || Memory\left_right_count\compare(unit\bytes + lastline key first) != 0
                 LowerOut\text_bytes_count_to_int\add(unit key first)
                 LowerOut\text_word_to_int\add(unit ":\n")
-            LowerOut\text_count_to_int\spaces(unit 4U * depth)
-            LowerOut\text_bytes_count_to_int\add(unit key + previous + 1U latest - previous - 1U)
-            LowerOut\text_word_to_int\add(unit ":\n")
             return: 0
     ---
     chars_width_to_int:

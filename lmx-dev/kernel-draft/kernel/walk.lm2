@@ -195,6 +195,34 @@ Walk:
                     at := at + 1U
             return: 0
     ---
+    state_group_text_to_int:
+        state :@WalkState
+        group :@KernelLmx
+        text :@LowerText
+        return: int
+        # the names of the groups from the outermost one down to `group`, joined by `_` (`x_edit` for the group edit inside the group x): the unit's text holds every group at one level, so a nested group is
+        # written under this one name, in its header and in the C name of every method it holds; 0, 1 where memory is short
+        chain:
+            arena :@KernelArena state\arena
+            levels :size_t 0U
+            up :@KernelLmx group
+            while: up != 0 && up\parent != 0 && up\parent\parent != 0
+                levels := levels + 1U
+                up := up\parent
+            level :size_t levels
+            while: level != 0U
+                walker :@KernelLmx group
+                step :size_t 1U
+                while: step < level
+                    walker := walker\parent
+                    step := step + 1U
+                if: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) walker))) != 0
+                    return: 1
+                if: level != 1U && LowerOut\text_char_to_int\put(text '_') != 0
+                    return: 1
+                level := level - 1U
+            return: 0
+    ---
     lmx_system_to_int:
         name :@KernelLmx
         return: int
@@ -2525,27 +2553,30 @@ Walk:
             if: pathed != 0
                 return: pathed
             return: Walk\state_slot_text_to_int\emit(state frame text)
-        # the path of the method in state callee, from the module down: `PlacesCheck\pair\sum`
+        # the C name of the method in state callee, which L1CName gives to its full path from the module down (kernel/l1_cname.lm2: one method has one name wherever it is named): the path is the module, the
+        # groups from the outermost one to the group of the method joined by `_` (the unit's text stands in one level of groups, see chain), and the method, `PlacesCheck\x_edit\set`; the call is written by that
+        # name and L1 prints a head that no binding names as it stands (fable_pc's BINDING-BRIDGE note, Opus's decision of 19 December)
         named_path:
             arena :@KernelArena state\arena
-            depth :size_t 0U
-            up :@KernelLmx state\callee
-            while: up != 0 && up\parent != 0
-                depth := depth + 1U
-                up := up\parent
-            level :size_t depth
-            while: level != 0U
-                walker :@KernelLmx state\callee
-                step :size_t 1U
-                while: step < level
-                    walker := walker\parent
-                    step := step + 1U
-                if: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) walker))) != 0
-                    return: 2
-                if: level != 1U && LowerOut\text_char_to_int\put(text '\\') != 0
-                    return: 2
-                level := level - 1U
-            return: 0
+            scratch :@LowerText LowerOut\to_ref_text\new()
+            if: scratch = 0
+                return: 2
+            module :@KernelLmx state\callee\parent
+            while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                module := module\parent
+            if: module = 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) module))) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
+                LowerOut\text_to_int\release(scratch)
+                return: 2
+            if: Walk\state_group_text_to_int\chain(state state\callee\parent scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) state\callee))) != 0
+                LowerOut\text_to_int\release(scratch)
+                return: 2
+            c_name :@char L1CName\name(path := scratch\bytes, path_count := scratch\used)
+            LowerOut\text_to_int\release(scratch)
+            if: c_name = 0
+                return: 2
+            added :int LowerOut\text_word_to_int\add(text c_name)
+            Memory\address\free(c_name)
+            return: added
         # the actuals of the call Frame at slot, in brackets, each an expression, a comma and a space between them; a named actual (a pair `y := value`) is a form not written yet
         emit:
             arena :@KernelArena state\arena

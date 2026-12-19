@@ -32,6 +32,9 @@ L1EmitFn:
     # the work of the binding of the unit (section 7q): every entry and every Structure the entries call is a function of the unit;
     # 0 where no work is given, and then only the exported members of the external groups are functions
     work :@BindingWork 0
+    # 1 where no work is given and every CODE member of a top-level group is a function of the unit (the text of the new route holds the groups at one level, and the calls name their methods by their C names, so no
+    # binding is needed to know which Structures are functions); 0 keeps the rule above
+    every :int 0
     # 1 makes unit_text print the prototype of each CODE method of unit_body (its static part, section 7p) instead of its function
     prototypes :int 0
     return: @char
@@ -279,7 +282,12 @@ L1EmitFn:
         return: int
         test:
             if: work = 0
-                return: 0
+                if: every = 0
+                    return: 0
+                every_group :@KernelLmx fnode\parent
+                if: every_group = 0 || every_group\parent = 0 || (cast: (@byte) every_group\parent) != (cast: (@byte) unit_body)
+                    return: 0
+                return: 1
             k :size_t 0U
             while: k < work\count
                 if: (cast: (@KernelLmx) work\items[k]) = fnode

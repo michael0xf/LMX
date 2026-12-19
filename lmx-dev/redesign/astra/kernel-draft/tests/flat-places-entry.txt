@@ -1,26 +1,26 @@
 external:
     return: int
     lm_probe:
-        if: PlacesCheck\pair\sum(1, PlacesCheck\pair\sum(10, 20)) != 31
+        if: {{PlacesCheck\pair\sum}}(1, {{PlacesCheck\pair\sum}}(10, 20)) != 31
             return: 1
-        if: PlacesCheck\pair\sum(5, PlacesCheck\doubled\sum(1, 2)) != 11
+        if: {{PlacesCheck\pair\sum}}(5, {{PlacesCheck\doubled\sum}}(1, 2)) != 11
             return: 2
-        if: PlacesCheck\n\kept(5) != 120
+        if: {{PlacesCheck\n\kept}}(5) != 120
             return: 3
-        if: PlacesCheck\n\shared(5) != 120
+        if: {{PlacesCheck\n\shared}}(5) != 120
             return: 4
-        if: PlacesCheck\n\check(1) != 1201
+        if: {{PlacesCheck\n\check}}(1) != 1201
             return: 5
-        if: PlacesCheck\a\fill(0) != 11
+        if: {{PlacesCheck\a\fill}}(0) != 11
             return: 6
-        if: PlacesCheck\x\lexical_check(0) != 7
+        if: {{PlacesCheck\x\lexical_check}}(0) != 7
             return: 7
-        if: FlatCalls\caller\go() != 41
+        if: {{FlatCalls\caller\go}}() != 41
             return: 8
-        if: FlatCalls\same\set_then_read(0) != 5
+        if: {{FlatCalls\same\set_then_read}}(0) != 5
             return: 9
-        if: FlatCalls\other\go(0) != 7
+        if: {{FlatCalls\other\go}}(0) != 7
             return: 10
-        if: FlatCalls\reader\go() != 5
+        if: {{FlatCalls\reader\go}}() != 5
             return: 11
         return: 0

@@ -99,5 +99,23 @@ FlatUnitProbe:
             Memory\address\free(refusal\path)
             Memory\address\free(refusal)
             return: 0
+        # the C of a unit that the walk wrote (the driver's route): no binding at all; the calls name their methods by their C names (Walk named_path) and every CODE member of a group is a function (L1Unit
+        # every); the entries are the members of the `external:` group, exported under their written names
+        flat:
+            @KernelLmx:
+                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations_text))
+                methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena text))
+            if: declarations = 0 || methods = 0
+                return: 8
+            detail :@char 0
+            culprit :@KernelLmx 0
+            printed :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "flat.txt", every := 1, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 11
+            Platform\text\line(printed)
+            Memory\address\free(printed)
+            return: 0
     ---
 end: FlatUnitProbe

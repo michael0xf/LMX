@@ -1,0 +1,14 @@
+# Three spellings of a recipe, for one run of the kernel-3 Reader (fable_pc, 19 December): which cells and names each gives.
+one:
+    components: kernel
+    product: "lmx.c"
+    checks:
+many:
+    components: arena types records
+    product: "lmx.c"
+    checks:
+paired:
+    components:
+        arena: "arena.c"
+        types: "types.c"
+    checks:

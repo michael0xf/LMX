@@ -97,7 +97,7 @@
       "target": "lmx-dev/bootstrap/check_kernel_draft.py",
       "sourceSha256": "1ae4b0cdbf670700f29e9556e88d6a25081260191326d365141818b14f022db0",
       "action": "copied_for_migration",
-      "activeSha256": "6f40bdeb3e51c1e5cb2ec7d6ed8ebc0d462246fe551c6cb76443f1f62b274df0",
+      "activeSha256": "dd8e988472106f569f0a7f0436c031889bb812accfacba2ed643c9c56f931b42",
       "activeDiffersFromArchive": true
     },
     {

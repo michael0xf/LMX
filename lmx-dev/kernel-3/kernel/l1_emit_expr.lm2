@@ -337,9 +337,7 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
-            # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it, so the printer does too
-            if: n > 0U && ((cast: (int) chars[0]) = 34 || (cast: (int) chars[0]) = 39)
-                return: refusal\refuse(rule\literal(), 0)
+            # a spelling that starts with a quote is a C literal written as spelled: a character constant or a string (grammar 2.5, the C profile)
             # c.name is the foreign C symbol (L1_spec section 21): the symbol is written without its door
             word_text :@char chars
             word_size :size_t n
@@ -473,9 +471,39 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
+            # a hexadecimal, octal or floating number that the graph holds as its spelling is written as spelled (grammar 2.5: the ANSI C/C99 model)
+            if: spelled_number\is(value) != 0
+                spelling :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+                bytes\add((cast: (@char) spelling\storage) length(spelling))
+                return: operand_done\mark(was_deref)
             if: digits\write(value) != 0
                 return: 1
             return: operand_done\mark(was_deref)
+    ---
+    # the spelling of a number that the graph holds as written: hexadecimal (x), octal (a 0 before more digits) or floating (a point or an exponent)
+    spelled_number:
+        value :@KernelLmx
+        return: int
+        is:
+            spelling :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            if: spelling = 0 || length(spelling) = 0U
+                return: 0
+            chars :@char (cast: (@char) spelling\storage)
+            n :size_t length(spelling)
+            first :char chars[0]
+            if: first != '.' && (first < '0' || first > '9')
+                return: 0
+            int: marked := 0, digits_only := 1
+            size_t: i := 0U
+            while: i < n
+                if: chars[i] = 'x' || chars[i] = 'X' || chars[i] = '.' || chars[i] = 'e' || chars[i] = 'E'
+                    marked := 1
+                if: chars[i] < '0' || chars[i] > '9'
+                    digits_only := 0
+                i := i + 1U
+            if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')
+                return: 1
+            return: 0
     ---
     # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
     # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do

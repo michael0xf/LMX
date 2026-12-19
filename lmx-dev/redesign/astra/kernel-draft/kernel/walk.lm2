@@ -1212,6 +1212,8 @@ Walk:
                 return: 1
             if: field != Printer\field\frame
                 return: 0
+            if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
+                return: 1
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             if: name = 0 || row = 0
                 return: 0
@@ -1456,6 +1458,8 @@ Walk:
             label :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: label != 0 && length(label) > 1U && ((cast: (@char) label\storage))[length(label) - 1U] = '['
                 return: index()
+            if: label != 0 && Walk\lmx_text_to_int\among(label "var[]") != 0
+                return: indexed()
             if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length sys.alignof") != 0
                 return: sized()
             if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
@@ -1504,6 +1508,45 @@ Walk:
             out\sort := Expression\sorts\value
             out\type := 0
             if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
+                state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)"
+                return: 0
+            if: Walk\arena_type_to_int\pointer(arena held) != 0
+                out\type := Walk\arena_type_to_ref_lmx\target(arena held)
+                state\rule := "an element of what a pointer points to is of the TYPE it points to (C99 6.5.2.1)"
+                return: 0
+            if: Walk\arena_type_to_int\array(arena held) != 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: shape = 0 || length(shape) != 1U
+                    return: Walk\state_form_to_int\note(state "square")
+                out\type := (cast: (@KernelLmx) (fields\target)@)
+                state\rule := "an element of an Array of one axis is of the TYPE the Array holds"
+            return: 0
+        # the index of a complete item, `(cast: (@@) x)[0]`, `m[i][j]`, `f(a)[i]` (the reader makes ONE Frame of it, named `var[]`: its first cell is the item that is indexed, its second the index): the TYPE is
+        # what the item points to or what an Array of one axis holds, as for `base[i]` (C99 6.5.2.1: «a[i] is *(a + i)»); the index must be an integer. A slice (more cells) is a form not written yet
+        indexed:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(holder) != 2U
+                return: Walk\state_form_to_int\note(state "square")
+            cells :@@ (cast: (@@) holder\storage)
+            if: state\top + 2U > state\room
+                return: Walk\state_form_to_int\note(state "depth")
+            at :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state cells at)
+            held :@KernelLmx at\type
+            state\top := state\top - 1U
+            if: outcome != 0
+                return: outcome
+            at := Walk\state_to_ref_type\cell(state)
+            outcome := Walk\state_slot_out_to_int\type(state cells + 1U at)
+            integral :int (at\type != 0 && Walk\arena_type_to_int\integral(arena at\type) != 0)
+            state\top := state\top - 1U
+            if: outcome != 0
+                return: outcome
+            out\sort := Expression\sorts\value
+            out\type := 0
+            if: held = 0 || integral = 0
                 state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)"
                 return: 0
             if: Walk\arena_type_to_int\pointer(arena held) != 0
@@ -2432,6 +2475,23 @@ Walk:
             if: LowerOut\text_char_to_int\put(text ']') != 0
                 return: 2
             return: 0
+        # the index of a complete item, `item[index]` (the Frame `var[]`: the item, then the index): the item as an operand, then the index in square brackets
+        indexed_text:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(holder) != 2U
+                return: Walk\state_form_to_int\note(state "operand_square")
+            cells :@@ (cast: (@@) holder\storage)
+            outcome :int Walk\state_slot_text_to_int\node(state cells text)
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text '[') != 0
+                return: 2
+            outcome := Walk\state_slot_text_to_int\node(state cells + 1U text)
+            if: outcome != 0
+                return: outcome
+            if: LowerOut\text_char_to_int\put(text ']') != 0
+                return: 2
+            return: 0
         # a group that wraps one expression keeps its brackets
         grouped:
             inner :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -2534,6 +2594,8 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
+                return: indexed_text()
             if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
                 if: Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof") != 0 || Walk\lmx_system_to_int\is(name) != 0 || Binding\arena_name_to_int\door(arena name) != 0

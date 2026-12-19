@@ -896,3 +896,21 @@ structure fields=1
       structure fields=1
         atom "b"
       atom "c"
+== disabled_frame_then_field 29 208 0
+#skip:
+    z :int 1
+x :int 5
+structure fields=2
+  frame head="#skip" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "z"
+      atom "1"
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+== disabled_without_colon_refused 5 71 0
+#abc
+REFUSED 34 1:1 a hash glued to what is no Structure head (grammar 2.7)
+== disabled_hash_no_word_refused 3 71 0
+#)
+REFUSED 34 1:1 a hash glued to what is no Structure head (grammar 2.7)

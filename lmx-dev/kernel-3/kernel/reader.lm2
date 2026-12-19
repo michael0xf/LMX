@@ -946,11 +946,35 @@ Reader:
                 return: separator()
             if: c = '"' || c = '\'' || c = '`'
                 return: quoted()
+            # a disabled Structure (grammar 2.7): a hash glued to a word that a colon follows is the head of a Frame, named with its hash
+            if: c = '#' && state\open\square = 0
+                return: disabled()
             if: c = '@'
                 return: address()
             if: c != '.' && Text\value\is_sign(c) != 0
                 return: sign()
             return: piece()
+        # A disabled Structure (grammar 2.7): `#skip:` is the head of a Frame whose name keeps the hash, and the fields after it are its body, as for any head (`#block: a b` too).
+        # A hash glued to a bracket is not written yet; a hash with no colon after its word (`#abc`), or glued to no word or bracket (`#)`), is an error.
+        disabled:
+            text :@char state\text
+            if: at + 1U >= stop
+                return: Reader\state_code_at_message\refuse(state 34 at "a hash glued to what is no Structure head (grammar 2.7)")
+            if: text[at + 1U] = '(' || text[at + 1U] = '[' || text[at + 1U] = '{'
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled bracket group")
+            past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
+            # a call or an index as the head (`#f(a)`, `#g[1]`, `#a[i]: 1`) is a Structure too (grammar 2.7); its reading is not written yet
+            if: past > at + 1U && past < stop && (text[past] = '(' || text[past] = '[')
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled Structure whose head is a call or an index")
+            if: past <= at + 1U || past >= stop || text[past] != ':' || (past + 1U < stop && (text[past + 1U] = ':' || text[past + 1U] = '='))
+                return: Reader\state_code_at_message\refuse(state 34 at "a hash glued to what is no Structure head (grammar 2.7)")
+            head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+            if: head = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
+                return: 1
+            state\at := past + 1U
+            return: 0
         # A ( or a [ or a { where a field starts (after a space, a separator, a colon or another bracket): a group, the Structure named [, or the Structure named { (a Mix
         # mark that holds fields; one that is a comment, `{#`, is not written yet). A [ after a ] is a Square of its own (a[i][j] is the index a[ and then the Square [j]).
         # One glued to a word is the call or the index of that word, which `piece` reads; a bracket glued to anything else is a form that is not written yet.

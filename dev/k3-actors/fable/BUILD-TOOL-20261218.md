@@ -7,6 +7,9 @@ the methods named here and ran none of them.
 
 ## (a) The stub's `main`
 
+**Superseded on 19 December by section (f): the smallest Thread is the bare one of `message.lm2`, and R0 is handed
+the launch record beside the root. The table below is the first design, kept for the record.**
+
 The sentences: "R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user
 arguments, and the pointer to the graph is its local" (`CORE.md:66`); "The first build has the first four in their
 smallest form: one Thread, one Message, the roots its own run needs" (`CORE.md:154`); "The arena of the first
@@ -156,3 +159,40 @@ means by what the program and its C show. Every place below is my proposal (D).
 - **The order of the files of a folder:** by name, compared as bytes.
 - **The folders:** component folders are the form of `src/`. Nothing is moved before the generations are equal.
   The table of the 105 modules by component is [COMPONENTS-20261218.md](COMPONENTS-20261218.md).
+
+## (f) The stub with the bare Thread (the lead's decision, 19 December)
+
+The first design made the Thread by `Thread\arena_graph_limit\create`. That method also makes a mailbox, a
+schedule and the `API` tables (`thread.lm2:178-181`, `:233`), and by my trace it pulled 268 kernel methods into
+the tool. The lead found the smallest Thread already written: `Message\arena_graph\thread(arena graph)`
+(`message.lm2:67-70`, the record made at `:86-137`). It builds the record with its Message fields (`running`,
+`graph`) and every Thread field empty (mail 0, slot 0, api 0, mail_api 0, manager 0), and enters it in the roots
+of the arena as `owner` and `thread`. That is `docs/spec/CORE.md:154` to the letter: "one Thread, one Message,
+the roots its own run needs".
+
+| # | Step | Existing method |
+| --- | --- | --- |
+| 1 | Open the Message with its arena. | `Message\chunk_size\open` (`message.lm2:6`) |
+| 2 | Read the program's text into it. | `Reader\arena_source_count\read` (`reader.lm2:34`); a whole-file read in `kernel/` is still «absent» (section (c), step 2) |
+| 3 | Make the bare Thread on that graph. | `Message\arena_graph\thread` (`message.lm2:67`) |
+| 4 | Write the launch values into the same arena. | The payload `{mainArgs, environment}`: `ExecutorMail … create` (`executor_mail.lm2:74-96`) |
+| 5 | Make the Thread current; call R0 directly with the root, and with the address of the launch record beside it. | `Thread\item\make_current` (`thread.lm2:64`); R0's function: «absent» |
+| 6 | Release; return R0's value. | `Arena\arena\release` (`arena.lm2:163`) |
+
+The address of the launch record is "a runtime concern", not a user argument of R0: "Internal Thread launch
+parameters and the native method's local graph pointer are runtime concerns, not user arguments or hidden graph
+fields." (`docs/spec/kernel-implementation.en.md:933-935`). When real mail arrives, the same record arrives by the
+mailbox. This replaces the decision of section (e) that R0 takes it from the mailbox of the one Thread.
+
+**Checked by my textual call graph** (19 December; it follows no call through a pointer): the six steps reach 25
+kernel methods beyond the reach of the translation itself, and none of `Post`, `Manager`, `Settle`, `ThreadMail`,
+`Collection`, `Service`, `Child`, `Reparent`. Of `Schedule` only one reader of fields is reached
+(`Schedule\item_to_ref_ScheduleFields\fields`, through `GraphTransfer\arena_address\find` from
+`Message\arena_item_view\graph`, `message.lm2:94`), and no scheduling. No `API` table is named, so the program's
+graph is not needed for them.
+
+**One point for whoever writes it.** Step 4 cannot make a second Message RECORD in the same arena with the
+method that exists: `Message … create` refuses when the roots already have an owner (`message.lm2:98-99`), and the
+launch letter of today is made by `Message\arena_graph\plain` in a donor arena (`executor_mail.lm2:48-59`). So in
+one arena the launch values are the payload Structure itself, and its address is what R0 is handed; or the order
+of the two records has to be looked at with the code in hand.

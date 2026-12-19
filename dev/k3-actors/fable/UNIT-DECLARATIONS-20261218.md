@@ -397,3 +397,15 @@ suggest, and it depends on which of `Settle` and `ThreadMail … close` the smal
    first such places found, and they stand on the stub's path. So either the program's graph is there at start
    (A3 of the first note), or these tables need another home; the author's words of 18 December say where a
    table lies: «Куда вы например таблицы положите? Они могут лежать только в графе в виде структур.»
+
+### 7.5 The lead's decisions on the two findings (Opus, 19 December)
+
+- **The `API` tables are not needed in the first build.** The smallest Thread is `Message\arena_graph\thread`
+  (`message.lm2:67-70`), which leaves the mail, the schedule and the manager empty; the stub uses it
+  ([BUILD-TOOL](BUILD-TOOL-20261218.md), section (f)). By my graph it reaches no `API` table and none of `Post`,
+  `Manager`, `Settle`. So no function-pointer typedef is printed in the first self-translation, and the tool names
+  no place of its own graph: D1 of [the first note](FIRST-SELF-TRANSLATION-20261218.md) stands.
+- **An arena must not know a platform callback.** The release of the packet and of the context moves from
+  `arena.lm2` to a method beside `open_context` in `thread.lm2`, and `Arena … release` refuses while a context is
+  set. Then the unit of the first build names no `lmx_callback_*`. The callers that change are listed in
+  [CONTEXT-RELEASE-CALLERS-20261219.md](CONTEXT-RELEASE-CALLERS-20261219.md).

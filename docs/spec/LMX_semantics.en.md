@@ -166,7 +166,7 @@ Arrays store values of their declared element type. `[]int` stores integers, `[]
 
 A typed pointer to an Array supplies the target Array in an Array context. A function pointer supplies the target function where a function is expected. A pointer context receives the pointer itself with its TYPE. A pointer also supports operations on its target Structure. Expression boundaries are preserved through pointer access. Assignment differs from the other transparent target operations: its contract is selected by the RHS type. Graph paths such as `S[i]\[j]\[k]` follow successive structures; they do not describe the flat rectangular dimensions of `[][][]int`.
 
-A bare reference to a visible Structure is an lmx link, not an implicit call. In DATA, `S: Other` retains the written link and its original target parent; following it can expose `Other`'s body to a consumer without rewriting the lexical graph. In an Expression, a reached lmx is matched against explicit registration in `sys.operators`; a link to data retains its own group. A bare or computed result preserves that occurrence as an actual. `@link` explicitly produces the address of the link variable’s place. Use `@Other` to pass that Structure whole as a pointer. An anonymous group is also an LMX Structure and Array. Parentheses delimit its contents; they do not introduce a separate container kind.
+A bare reference to a visible Structure is an lmx link, not an implicit call. In DATA, `S: Other` retains the written link and its original target parent; following it can expose `Other`'s body to a consumer without rewriting the lexical graph. In an Expression, a reached lmx is matched against explicit registration in `sys.operators`; a link to data retains its own group. A bare or computed result preserves that occurrence as an actual. `@link` explicitly produces the address of the link variable’s place. Use `@Other` to pass that Structure whole as a pointer. An anonymous group is also an LMX Structure and Array. Parentheses delimit its contents; they do not introduce a separate container kind. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn. ([the author's words, 19 December 2026](../../LMX_blog/2026-12-19-structure-assignment-is-group-assignment.md)).
 
 Field names identify the addresses of storage slots. Replacing a stored pointer changes a slot's content, not its name. A named place write preserves its TypeRef and changes its admitted value; an indexed storage write changes the declared element at the selected slot. In particular, copy copies the **address held in a slot**, not the slot's own address and not a fresh `{type value}` record. Reparenting uses the explicit sys operation. See [Array storage](ARRAY_STORAGE.en.md) and [composition](#composition).
 
@@ -181,6 +181,8 @@ The assignment consumer resolves its destination and obtains the demanded RHS on
 | Ordinary pointer place; numeric RHS | Treat the number as an address candidate and apply pointer admission through the existing conversion table. `satisfies` checks the address against the receiving pointer requirement. |
 | Pointer to Array; Array RHS | Assign to the target Array by element copy into its existing storage, with admission, exact shape and snapshot-before-writes. |
 | Array place; Array RHS | Copy into the existing destination storage; preserve descriptor, parent, TypeRef, length and storage pointer. |
+
+| Declared Structure name; group or another Structure name RHS | The group assignment: values into the existing places, by position. |
 
 For `p :@int`, `p := 16384` checks **address 16384** for the @int requirement; it neither rejects it merely because the source has int type nor stores the number 16384 into the pointee. A bare `@` accepts numeric addresses; address 0 passes ordinary address admission as null. Thus `p := 0` remains valid without a special assignment branch or an obligatorily typed null. Failed address admission is a refusal, not permission to reinterpret the number as a pointee value. To assign a number to an explicitly selected scalar target, use its ordinary dereferenced place, for example `p@ := 16384`. Other values and conversions retain their existing contracts; this table adds no blanket fallback or converter.
 
@@ -833,7 +835,7 @@ Holder:
 
 `Holder\anon()` returns 4: the unnamed block executes in that activation. A standalone `()` does nothing. On the left of `:=`, an unnamed Structure is a sequence of places for [elementwise group assignment](#group-assign).
 
-An assignment updates resolved primitive or reference-variable places. Names of structural declarations are constant bindings and are not assignable variables: `Model := KnownStruct` is invalid when `Model` names a Structure. `ptr :@ @KnownStruct` declares a reference variable; `ptr := @Other` can update it when Other names another Structure. `Model: KnownStruct` in DATA contains a reference atom without copying or reparenting `KnownStruct`; in CODE it calls `Model` ([colon declares](#colon-declares)).
+An assignment updates resolved primitive or reference-variable places. Names of structural declarations are constant bindings and are not assignable variables: `Model := KnownStruct` is invalid when `Model` names a Structure. `ptr :@ @KnownStruct` declares a reference variable; `ptr := @Other` can update it when Other names another Structure. `Model: KnownStruct` in DATA contains a reference atom without copying or reparenting `KnownStruct`; in CODE it calls `Model` ([colon declares](#colon-declares)). `S := T` does not assign the name; it is the group assignment (see [group assignment](#group-assign)).
 
 Input places and defaults belong to `parent(C)`; `args` in `call` is supplied argument material, not another formal-description part. The `return` field of DATA describes a result without assigning it. `name :: data` creates a named signature description, not code. The removed separate DATA parameter, executable `fn`, `sub` and `fncall` have no current built-in meaning ([migration note](#removed-builtins)).
 
@@ -1396,6 +1398,20 @@ Grouping determines which operation receives the arguments. The common LMX rules
 The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647` the sum `a + 1` is `-2147483648`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every integer type; power grouping shared with Python does not import Python's other numeric policies into LMX.
 
 
+
+A bare name of a declared Structure on either side is first evaluated in the standard way (the bare-reference rule above): it stands for the group of its contents. Nothing is stored into the name: the values go into the existing places, and the Structure keeps its slots, addresses, parent and TypeRefs. For two declared Structures of two int fields each:
+
+```lmx
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+A := B
+```
+
+The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
 <a id="group-assign"></a>
 #### Group positional assignment
 

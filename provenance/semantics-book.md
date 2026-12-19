@@ -215,7 +215,7 @@ An ordinary callable Structure is named like other fields. `Name :: DATA` declar
 
 Типизированный указатель на массив в позиции массива предоставляет массив, а указатель на функцию предоставляет функцию там, где ожидается вызываемое значение. В позиции указателя передаётся сам указатель со своим TYPE. Через указатель также доступны операции целевой Structure. Границы Expression сохраняются и при доступе через указатель. Присваивание отличается от остальных операций прозрачной цели: его договор определяется типом RHS. Путь `S[i]\[j]\[k]` проходит по последовательным структурам и не описывает плоские прямоугольные измерения `[][][]int`.
 
-Голая ссылка на видимую структуру — lmx-link, не неявный вызов. В DATA запись `S: Other` сохраняет ссылку и исходный parent цели; потребитель может пройти по ней к содержимому Other, не переписывая лексический граф. В Expression достигнутый lmx сопоставляется с явной регистрацией `sys.operators`; ссылка на данные обрабатывается внутри собственной группы. Это правило сохраняет одно вхождение и для вычисленного результата, и для RHS присваивания. Для передачи структуры целиком указателем используется `@Other`. Безымянная группа также является LMX-структурой и массивом. Скобки задают границу её содержимого, а не отдельный вид контейнера.
+Голая ссылка на видимую структуру — lmx-link, не неявный вызов. В DATA запись `S: Other` сохраняет ссылку и исходный parent цели; потребитель может пройти по ней к содержимому Other, не переписывая лексический граф. В Expression достигнутый lmx сопоставляется с явной регистрацией `sys.operators`; ссылка на данные обрабатывается внутри собственной группы. Это правило сохраняет одно вхождение и для вычисленного результата, и для RHS присваивания. Для передачи структуры целиком указателем используется `@Other`. Безымянная группа также является LMX-структурой и массивом. Скобки задают границу её содержимого, а не отдельный вид контейнера. В любом вычисляемом выражении голое имя объявленной структуры обозначает группу её содержимого, а член, который сам является голым именем объявленной структуры, раскрывается дальше. ([слова автора, 19 декабря 2026](../../LMX_blog/2026-12-19-structure-assignment-is-group-assignment.md)).
 
 Имя поля связано с адресом значения, который хранится в storage. Замена хранящегося указателя выбирает другую запись значения; имя читается по её адресу. Сам слот отдельной привязки имени не имеет. Запись через имя сохраняет TypeRef места и меняет допустимое value; индексная запись меняет элемент объявленного типа в выбранном слоте. В частности, copy копирует **адрес, хранящийся в слоте**, а не адрес самого слота и не новую запись `{type value}`. Смена parent выполняется явной операцией sys. См. [хранение массивов](ARRAY_STORAGE.ru.md) и [композицию](#composition).
 
@@ -230,6 +230,8 @@ An ordinary callable Structure is named like other fields. `Name :: DATA` declar
 | Место обычного указателя; числовой RHS | Рассмотреть число как кандидат адреса и применить обычный указательный допуск через таблицу конверсий. `satisfies` проверяет адрес по требованию принимающего указателя. |
 | Указатель на Array; RHS Array | Присвоить цели копированием элементов в её существующий storage: допуск, точная форма, сохранение RHS до записей. |
 | Место Array; RHS Array | Скопировать в существующий storage, сохранив дескриптор, parent, TypeRef, length и указатель storage. |
+
+| Голое имя объявленной структуры; группа или имя другой структуры в RHS | Групповое присваивание: значения в существующие места по позиции. |
 
 При `p :@int` запись `p := 16384` проверяет именно **адрес 16384** по требованию @int; она не отвергается лишь потому, что исходный тип int, и не записывает число 16384 в pointee. Голый `@` принимает числовые адреса; адрес 0 проходит обычный адресный допуск как null. Поэтому `p := 0` допустимо без специальной ветви присваивания и обязательного typed-null. Отказ допуска адреса не разрешает переинтерпретировать число как значение цели. Для записи числа в явно выбранную скалярную цель используется обычное разыменованное место, например `p@ := 16384`. Прочие значения и конверсии сохраняют существующие договоры; таблица не вводит общего fallback или нового конвертера.
 
@@ -413,7 +415,7 @@ Arrays store values of their declared element type. `[]int` stores integers, `[]
 
 A typed pointer to an Array supplies the target Array in an Array context. A function pointer supplies the target function where a function is expected. A pointer context receives the pointer itself with its TYPE. A pointer also supports operations on its target Structure. Expression boundaries are preserved through pointer access. Assignment differs from the other transparent target operations: its contract is selected by the RHS type. Graph paths such as `S[i]\[j]\[k]` follow successive structures; they do not describe the flat rectangular dimensions of `[][][]int`.
 
-A bare reference to a visible Structure is an lmx link, not an implicit call. In DATA, `S: Other` retains the written link and its original target parent; following it can expose `Other`'s body to a consumer without rewriting the lexical graph. In an Expression, a reached lmx is matched against explicit registration in `sys.operators`; a link to data retains its own group. A bare or computed result preserves that occurrence as an actual. `@link` explicitly produces the address of the link variable’s place. Use `@Other` to pass that Structure whole as a pointer. An anonymous group is also an LMX Structure and Array. Parentheses delimit its contents; they do not introduce a separate container kind.
+A bare reference to a visible Structure is an lmx link, not an implicit call. In DATA, `S: Other` retains the written link and its original target parent; following it can expose `Other`'s body to a consumer without rewriting the lexical graph. In an Expression, a reached lmx is matched against explicit registration in `sys.operators`; a link to data retains its own group. A bare or computed result preserves that occurrence as an actual. `@link` explicitly produces the address of the link variable’s place. Use `@Other` to pass that Structure whole as a pointer. An anonymous group is also an LMX Structure and Array. Parentheses delimit its contents; they do not introduce a separate container kind. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn. ([the author's words, 19 December 2026](../../LMX_blog/2026-12-19-structure-assignment-is-group-assignment.md)).
 
 Field names identify the addresses of storage slots. Replacing a stored pointer changes a slot's content, not its name. A named place write preserves its TypeRef and changes its admitted value; an indexed storage write changes the declared element at the selected slot. In particular, copy copies the **address held in a slot**, not the slot's own address and not a fresh `{type value}` record. Reparenting uses the explicit sys operation. See [Array storage](ARRAY_STORAGE.en.md) and [composition](#composition).
 
@@ -428,6 +430,8 @@ The assignment consumer resolves its destination and obtains the demanded RHS on
 | Ordinary pointer place; numeric RHS | Treat the number as an address candidate and apply pointer admission through the existing conversion table. `satisfies` checks the address against the receiving pointer requirement. |
 | Pointer to Array; Array RHS | Assign to the target Array by element copy into its existing storage, with admission, exact shape and snapshot-before-writes. |
 | Array place; Array RHS | Copy into the existing destination storage; preserve descriptor, parent, TypeRef, length and storage pointer. |
+
+| Declared Structure name; group or another Structure name RHS | The group assignment: values into the existing places, by position. |
 
 For `p :@int`, `p := 16384` checks **address 16384** for the @int requirement; it neither rejects it merely because the source has int type nor stores the number 16384 into the pointee. A bare `@` accepts numeric addresses; address 0 passes ordinary address admission as null. Thus `p := 0` remains valid without a special assignment branch or an obligatorily typed null. Failed address admission is a refusal, not permission to reinterpret the number as a pointee value. To assign a number to an explicitly selected scalar target, use its ordinary dereferenced place, for example `p@ := 16384`. Other values and conversions retain their existing contracts; this table adds no blanket fallback or converter.
 
@@ -1284,7 +1288,7 @@ Holder:
 
 `Holder\anon()` возвращает 4: безымянный блок исполняется в этой активации. Самостоятельное `()` ничего не делает. Слева от `:=` безымянная Structure является последовательностью мест для [поэлементного группового присваивания](#group-assign).
 
-Присваивание обновляет разрешённые места примитивов или переменных-ссылок. Имена структурных объявлений являются константными связываниями и не являются присваиваемыми переменными: `Model := KnownStruct` недопустимо, когда `Model` называет Structure. `ptr :@ @KnownStruct` объявляет переменную-ссылку; `ptr := Other` может её обновить. `Model: KnownStruct` в DATA содержит атом ссылки без копирования или смены родителя `KnownStruct`; в CODE оно вызывает `Model` ([двоеточие объявляет](#colon-declares)).
+Присваивание обновляет разрешённые места примитивов или переменных-ссылок. Имена структурных объявлений являются константными связываниями и не являются присваиваемыми переменными: `Model := KnownStruct` недопустимо, когда `Model` называет Structure. `ptr :@ @KnownStruct` объявляет переменную-ссылку; `ptr := Other` может её обновить. `Model: KnownStruct` в DATA содержит атом ссылки без копирования или смены родителя `KnownStruct`; в CODE оно вызывает `Model` ([двоеточие объявляет](#colon-declares)). `S := T` не присваивает имя; это групповое присваивание (см. [групповое присваивание](#group-assign)).
 
 Входные места и умолчания принадлежат `parent(C)`; `args` в `call` — это поданный материал аргументов, а не ещё одна часть описания формалов. Поле `return` в DATA описывает результат, не присваивая его. `name :: data` создаёт именованное описание сигнатуры, а не код. Удалённый отдельный параметр DATA, исполняемые `fn`, `sub` и `fncall` не имеют текущего встроенного смысла ([примечание о миграции](#removed-builtins)).
 
@@ -1830,6 +1834,20 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 Интерпретатор и L3 не проверяют целочисленную операцию на переполнение, как не проверяет его и JVM: результат сохраняет младшие разряды, поэтому при `a :int 2147483647` сумма `a + 1` равна `-2147483648`. Машинный профиль [L2](L2_spec_ru.md) использует машинный договор. Эти правила применяются к каждому целому типу; сходство группировки степени с Python не переносит в LMX остальные числовые правила Python.
 
 
+
+Голое имя объявленной структуры с любой стороны сначала вычисляется обычным образом (правило голой ссылки выше): оно обозначает группу её содержимого. В имя ничего не записывается: значения попадают в существующие места, а структура сохраняет свои слоты, адреса, parent и TypeRef. Для двух объявленных структур с двумя int-полями:
+
+```lmx
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+A := B
+```
+
+Итоговые значения: `A\x` = 7 и `A\y` = 8; `B` не меняется.
 <a id="group-assign"></a>
 #### Групповое позиционное присваивание
 
@@ -2043,7 +2061,7 @@ Holder:
 
 `Holder\anon()` returns 4: the unnamed block executes in that activation. A standalone `()` does nothing. On the left of `:=`, an unnamed Structure is a sequence of places for [elementwise group assignment](#group-assign).
 
-An assignment updates resolved primitive or reference-variable places. Names of structural declarations are constant bindings and are not assignable variables: `Model := KnownStruct` is invalid when `Model` names a Structure. `ptr :@ @KnownStruct` declares a reference variable; `ptr := @Other` can update it when Other names another Structure. `Model: KnownStruct` in DATA contains a reference atom without copying or reparenting `KnownStruct`; in CODE it calls `Model` ([colon declares](#colon-declares)).
+An assignment updates resolved primitive or reference-variable places. Names of structural declarations are constant bindings and are not assignable variables: `Model := KnownStruct` is invalid when `Model` names a Structure. `ptr :@ @KnownStruct` declares a reference variable; `ptr := @Other` can update it when Other names another Structure. `Model: KnownStruct` in DATA contains a reference atom without copying or reparenting `KnownStruct`; in CODE it calls `Model` ([colon declares](#colon-declares)). `S := T` does not assign the name; it is the group assignment (see [group assignment](#group-assign)).
 
 Input places and defaults belong to `parent(C)`; `args` in `call` is supplied argument material, not another formal-description part. The `return` field of DATA describes a result without assigning it. `name :: data` creates a named signature description, not code. The removed separate DATA parameter, executable `fn`, `sub` and `fncall` have no current built-in meaning ([migration note](#removed-builtins)).
 
@@ -2606,6 +2624,20 @@ Grouping determines which operation receives the arguments. The common LMX rules
 The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647` the sum `a + 1` is `-2147483648`. The machine [L2](L2_spec_en.md) profile uses the machine contract. These rules apply to every integer type; power grouping shared with Python does not import Python's other numeric policies into LMX.
 
 
+
+A bare name of a declared Structure on either side is first evaluated in the standard way (the bare-reference rule above): it stands for the group of its contents. Nothing is stored into the name: the values go into the existing places, and the Structure keeps its slots, addresses, parent and TypeRefs. For two declared Structures of two int fields each:
+
+```lmx
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+A := B
+```
+
+The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
 <a id="group-assign"></a>
 #### Group positional assignment
 

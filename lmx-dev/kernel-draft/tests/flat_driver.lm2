@@ -84,6 +84,12 @@ FlatDriver:
                 return: 7
             Memory\address\free(raw)
             Platform\text\line("---C---")
+            # LMX_FLAT_DUMP: the L1 text of the methods and of the declarations are printed between the marks `---L1---` and `---DECLS---` before the C, so that a text that does not read can be looked at
+            if: Platform\name\environment("LMX_FLAT_DUMP") != 0
+                Platform\text\line("---L1---")
+                Platform\text\line(sink\bytes)
+                Platform\text\line("---DECLS---")
+                Platform\text\line(decls\bytes)
             return: FlatUnitProbe\arena_text_to_int\flat(arena sink\bytes decls\bytes)
     ---
 end: FlatDriver

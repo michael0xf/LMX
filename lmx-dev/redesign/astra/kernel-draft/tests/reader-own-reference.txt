@@ -588,16 +588,28 @@ structure fields=1
       atom "b"
     structure fields=1
       atom "c"
-== blank_after_waiting_sign 12 70 0
+== blank_after_waiting_sign 12 172 0
 x := a +
 
 b
-REFUSED 207 2:1 an expression that the rules of the operations refuse
-== marker_after_waiting_sign 15 70 0
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    frame head="+" body=structure fields=2
+      atom "a"
+      PositionalSkip atom ""
+  atom "b"
+== marker_after_waiting_sign 15 172 0
 x := a +
 ---
 b
-REFUSED 207 2:1 an expression that the rules of the operations refuse
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    frame head="+" body=structure fields=2
+      atom "a"
+      PositionalSkip atom ""
+  atom "b"
 == backslash_scope_value 8 87 0
 x := \\
 structure fields=1
@@ -875,3 +887,12 @@ structure fields=1
 == slice_of_call 10 82 0
 f(a)[1:2]
 REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+== question_is_one_operation 15 176 0
+y: a ? (b) : c
+structure fields=1
+  frame head="y" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "a"
+      structure fields=1
+        atom "b"
+      atom "c"

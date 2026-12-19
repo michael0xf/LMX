@@ -412,6 +412,10 @@ Executor:
                     return: settle_outcome
                 if: settle_outcome != 0
                     return: 1
+                # the stub Thread's activation context is its own: closed before the roots are cleared (the thread stepped
+                # its turns at :192 above, so the packet has run and the close cannot refuse)
+                if: Thread\arena_item\close_context(parent_arena) != 0
+                    return: 1
                 @KernelRootFields:
                     parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
                     context_roots := (cast: (@KernelRootFields) canonical\root\storage)

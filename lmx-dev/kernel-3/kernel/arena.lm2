@@ -163,8 +163,8 @@ Arena:
         release:
             if: arena = 0
                 return: 0
-            # the sync packet of the arena must have run before anything moves: a refusal here changes nothing and the arena stays alive
-            if: attached_ready() = 0
+            # an arena with an activation context is closed by its Thread (Thread\arena_item\close_context): a refusal here changes nothing and the arena stays alive
+            if: arena\context != 0
                 return: 1
             # the count goes back to the Thread that created the arena, whoever is current now (the preflight above holds, so the next call succeeds)
             if: arena\creator != 0
@@ -186,23 +186,10 @@ Arena:
             Arena\chunk\release(sealed)
             Memory\address\free(arena)
             return: 0
-        attached_ready:
-            # 1 when the sync packet of the arena can be released now: no packet, or its OS thread has run it (Platform callback_release done)
-            if: arena\context = 0
-                return: 1
-            return: Platform\callback_release\done(arena\context\packet)
         release_attached:
-            # refused before any change while the sync packet has not run: the index, the context and the scratch stay as they are
-            if: attached_ready() = 0
-                return: 1
-            # the page index, the activation context of the arena's Thread and the scratch of its collections go with it
+            # the page index and the scratch of the arena's collections go with it; the activation context is the
+            # Thread's (Thread\arena_item\close_context) and is closed before this call
             unindex()
-            if: arena\context != 0
-                # the preflight above holds, so the release does not refuse; a refusal would keep the context (the status is returned)
-                if: Platform\callback_release\release(arena\context\packet) != 0
-                    return: 1
-                Memory\address\free(arena\context)
-                arena\context := 0
             if: arena\scratch != 0
                 # a scratch has no context or scratch of its own: an index and its two chains of chunks are all it holds
                 Arena\pages\release(arena\scratch\pages)

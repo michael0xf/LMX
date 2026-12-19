@@ -47,9 +47,9 @@ Ownership:
             # changed anything (lmx_arena_blocks_can_move), so the list check stays; the thread-state refusals do not
             if: arena\valid_chain(destination) = 0 || arena\valid_chain(source) = 0
                 return: status\invalid
-            # the sync packet of the source arena goes with it in the splice (Arena\arena\release_attached): a packet whose OS thread
-            # has not run it refuses here, before any change; done only moves from 0 to 1, so the release after the appends succeeds
-            if: source\context != 0 && Platform\callback_release\done(source\context\packet) = 0
+            # the activation context of the source arena is the source Thread's (Thread\arena_item\close_context): a packet whose
+            # OS thread has not run it refuses here, before any change; done only moves from 0 to 1, so the release after the appends succeeds
+            if: Thread\arena_item\context_ready(source) = 0
                 return: status\refused
             return: status\ok
         splice:

@@ -131,6 +131,10 @@ Settle:
                     return: status\invalid
             # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
                 ---
+            # the child's activation context is its Thread's: closed before the first change of the block (the packet
+            # has run by the join above, so the close cannot refuse)
+            if: Thread\arena_item\close_context(child_arena) != 0
+                return: status\invalid
             # the first change is the capacity row of the owner's Array, made before the mail closes; it changes no membership
             if: Thread\parent_child\keep(owner target) != Thread\status\ok
                 return: status\invalid

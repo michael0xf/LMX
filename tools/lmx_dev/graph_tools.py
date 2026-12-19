@@ -12,9 +12,9 @@ import time
 import uuid
 
 from .catalogue_export import open_export
-from .new_sources import source_set,settings
+from .new_sources import CATALOGUE_WAIT_SECONDS,source_set,settings,run_slot,work_key
 from .process import execute
-from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
+from .runner import Runner,Unavailable,machine_lock,refusal,sha,snapshot,write_json
 from .source_catalogue import SourceCatalogue,producer_hash,page
 from .tree_selection import DEFAULT_TREE,DRAFT_TREE,select_tree
 
@@ -106,7 +106,12 @@ class GraphTools:
             names.append(actual.relative_to(self.root).as_posix())
         return names,entry,model,manifests,next(iter(named)) if len(named)==1 else ''
 
-    def ingest_export(self,path,request):
+    def ingest_export(self,path,request,wait=CATALOGUE_WAIT_SECONDS):
+        """Write one export into the catalogue under the catalogue's own exclusive lock.
+
+        The lock is waited for up to `wait` seconds; a catalogue that stays busy refuses with Unavailable and the
+        caller decides what that means for its own verdict."""
+        from .runner import Unavailable
         mapping=request.get('sourceMapping',{})
         hashes={}
         for name,value in request.get('sourceHashes',{}).items():
@@ -117,6 +122,11 @@ class GraphTools:
         if not producer or producer!=producer_hash(self.root):raise ValueError('Bootstrap producer changed before catalogue publication')
         selected=request.get('treeRoot',DEFAULT_TREE)
         catalogue=self.catalogue if selected == DEFAULT_TREE else SourceCatalogue(self.root,selected)
+        catalogue.path.parent.mkdir(parents=True,exist_ok=True)
+        with machine_lock(catalogue.path.with_name(catalogue.path.name+'.lock.d'),[],wait):
+            return self._ingest(catalogue,path,request,mapping,hashes,producer)
+
+    def _ingest(self,catalogue,path,request,mapping,hashes,producer):
         with open_export(Path(path)) as export:
             files = iter(export["files"])
             try:
@@ -134,7 +144,13 @@ class GraphTools:
         config=settings(self.runner)
         run_dir=None
         try:
-            with machine_lock(Path(config['lock']),[Path(p) for p in config.get('busy_markers',[])]):
+            # One slot of the machine for the worker (slots.py), announcing the peak the receipts of the same work measured;
+            # the catalogue, when the operation writes it, keeps its own exclusive lock in ingest_export.
+            key=work_key(self.root,sources,operation,(extra or {}).get('phase',''),(extra or {}).get('treeRoot',''))
+            slot=run_slot(config,operation,False,str(len(sources))+' sources',self.root,key=key,
+                          folders=[self.root/'build/lmx_dev/graph_runs'])
+            with slot:
+                if any(Path(p).exists() for p in config.get('busy_markers',[])):raise Unavailable('The existing docs/timing pipeline marker is present.')
                 producer=producer_hash(self.root)
                 watched=[self._path(name) for name in sources] if operation!='graph_diff' else []
                 watched+=list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))+list(watch_extra)
@@ -153,9 +169,10 @@ class GraphTools:
                 if ledger is not None:
                     request['ledgerHash']=before[str(ledger)]
                 write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
+                observer=slot.observer()
                 state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
                     self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
-                    cancel or self.cancel,config.get('memory_floor_mb',0))
+                    cancel or self.cancel,config.get('memory_floor_mb',0),observer)
                 watched=list(set(watched+list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))))
                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
                 membership_changed=False
@@ -171,7 +188,8 @@ class GraphTools:
                     except (ValueError,OSError):membership_changed=True
                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
-                        'runDirectory':run_dir.relative_to(self.root).as_posix()}
+                        'runDirectory':run_dir.relative_to(self.root).as_posix(),'slot':slot.number,'peakRssMiB':observer.peak_mb,
+                        'workKey':key}
                 if ledger is not None:
                     result.update(treeRoot=request['treeRoot'],ledgerHash=request['ledgerHash'])
                 if state=='completed' and code in (0,2) and (run_dir/'result.json').is_file():
@@ -189,7 +207,8 @@ class GraphTools:
                 result.update(page(items,offset,limit))
                 return result
         except (ValueError,OSError,Unavailable) as error:
-            return {'result':'notRun','execution':'unavailable','message':str(error),'items':[],'truncated':False,'nextOffset':None,'executesProgram':False}
+            # a run that was not admitted names the holders and the numbers beside its message
+            return {'result':'notRun','execution':'unavailable','message':str(error),'items':[],'truncated':False,'nextOffset':None,'executesProgram':False,**refusal(error)}
 
     def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100,tree_root=DEFAULT_TREE):
         if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')

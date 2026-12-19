@@ -16,7 +16,8 @@ When the pin is missing or does not match, check:syntax answers "native route un
 in its place.
 
 The build has three phases. The second runs on WSL and is started by the coordinator; this code never starts it:
-  1. python -m tools.lmx_dev rebuild-syntax          translate the entry and write the request (takes the machine lock)
+  1. python -m tools.lmx_dev rebuild-syntax          translate the entry and write the request (a slot for the translation;
+                                                      the exclusive lock of the build, one for the machine)
   2. wsl.exe -d Ubuntu -- sh <repo>/tools/lmx_dev/syntax_build_wsl.sh <request directory, as /mnt/c/...>
                                                       compile with the pinned tcc, write result.txt
   3. python -m tools.lmx_dev rebuild-syntax --finish  check the result against the request, write the pin
@@ -360,7 +361,10 @@ def translated_files(run_dir: Path) -> list[str]:
 
 def rebuild(runner) -> dict:
     """Phase 1: translate the entry with the bootstrap (it publishes the C and the closure of the entry) and write the request.
-    The machine lock is held for the translation; nothing is compiled on Windows."""
+    The translation takes a slot of the machine like any source check (slots.py). The binary is one for the whole machine,
+    so the lock of its build is one for the machine too: it lies in the directory of the slots, whatever root asks.
+    Nothing is compiled on Windows."""
+    from . import slots
     from .new_sources import run as bootstrap_run, settings
     from .runner import machine_lock
 
@@ -368,8 +372,8 @@ def rebuild(runner) -> dict:
     config = settings(runner)
     markers = [Path(p) for p in config.get("busy_markers", [])]
     (root / BUILD_DIR).mkdir(parents=True, exist_ok=True)
-    with machine_lock(Path(config["lock"]), markers):
-        translated = bootstrap_run(runner, "check:translate", ENTRY, Event(), "", ENTRY_NAME, None, False, None, True)
+    with machine_lock(slots.settings({})["directory"] / "syntax-build.lock.d", markers):
+        translated = bootstrap_run(runner, "check:translate", ENTRY, Event(), "", ENTRY_NAME, None, False, None)
         if translated.get("result") != "passed":
             raise RuntimeError(f"the translation of the entry did not pass: {translated.get('result')}")
         run_dir = Path(translated["runDirectory"])

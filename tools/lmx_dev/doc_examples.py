@@ -94,13 +94,25 @@ def _exceptions(root: Path) -> list[dict]:
     return listed if isinstance(listed, list) else []
 
 
+def _slot(root: Path, config: Path | None, fences: int):
+    """The slot of the machine for the call into the VM (slots.py): taken by the service configuration of the checkout
+    (`config`), nothing without one. A run that may not start now raises NotAdmitted (runner.py)."""
+    from contextlib import nullcontext
+    if config is None:
+        return nullcontext(None)
+    from .new_sources import native_slot
+    return native_slot(config, root, "check_doc_examples", f"{fences} fences")
+
+
 def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | None = None,
-         runner=subprocess.run) -> dict:
+          runner=subprocess.run, config: Path | None = None) -> dict:
     """Check one page of the LMX fences of the named documents by the native kernel-3 checker.
 
     Every fence of the documents is found; the page is the fences from `offset`, at most `limit`. While the pin of the
     checker is not fresh nothing runs and the answer says so (`execution` "unavailable"); otherwise each fence of the page is
-    accepted, refused or unavailable, and the answer is passed, rejected or indeterminate."""
+    accepted, refused or unavailable, and the answer is passed, rejected or indeterminate. The call into the VM takes a
+    slot of the machine by the service configuration (`config`): a run that may not start now is answered notRun with
+    the holders and the numbers."""
     if not isinstance(offset, int) or offset < 0 or not isinstance(limit, int) or not 1 <= limit <= 1000:
         raise ValueError("offset must be nonnegative and limit must be 1..1000")
     root = Path(root).resolve()
@@ -130,17 +142,26 @@ def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | No
     answer["execution"] = "completed"
     rows = []
     if window:
-        folder = root / CHECK_DIR / (time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12])
-        folder.mkdir(parents=True)
+        from .runner import Unavailable, refusal
         try:
-            written = []
-            for number, fence in enumerate(window, 1):
-                path = folder / f"f{number:06d}.lm2"
-                path.write_bytes(fence["text"].encode("utf-8"))
-                written.append(path)
-            run = native_syntax.check_many(root, written, state, runner)
-        finally:
-            shutil.rmtree(folder, ignore_errors=True)  # the files of this call alone, read already
+            slot = _slot(root, config, len(window))
+        except Unavailable as error:
+            answer.update(execution="unavailable", reason=str(error), **refusal(error))
+            return answer
+        with slot as held:
+            if held is not None:
+                answer["slot"] = held.number
+            folder = root / CHECK_DIR / (time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12])
+            folder.mkdir(parents=True)
+            try:
+                written = []
+                for number, fence in enumerate(window, 1):
+                    path = folder / f"f{number:06d}.lm2"
+                    path.write_bytes(fence["text"].encode("utf-8"))
+                    written.append(path)
+                run = native_syntax.check_many(root, written, state, runner)
+            finally:
+                shutil.rmtree(folder, ignore_errors=True)  # the files of this call alone, read already
         if run["execution"] != "completed":
             answer.update(execution="unavailable", reason=run.get("reason"))
             return answer

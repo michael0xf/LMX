@@ -9,5 +9,9 @@
     "enabled": true,
     "timeout": 3600,
     "keepRuns": 20
+  },
+  "slots": {
+    "limit": 8,
+    "reserveMb": 512
   }
 }

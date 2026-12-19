@@ -146,6 +146,39 @@ class NativeSyntaxTest(unittest.TestCase):
         (self.root / ns.BUILD_DIR / ns.PIN).write_text("{not json", encoding="utf-8")
         self.assertEqual(ns.pin_status(self.root), {"pin": "unreadable"})
 
+    def test_the_native_check_holds_a_slot_while_it_runs_and_a_full_machine_refuses_it(self):
+        """Through the runner the native check is a run of the machine (slots.py): it holds a slot while the checker runs
+        and releases it; a machine whose slots are all taken starts the checker nowhere and is answered notRun."""
+        from unittest import mock
+        from tools.lmx_dev import runner as service
+        from tools.lmx_dev.tests import slots_helper
+        self.make_pin(SHA_A)
+        service_runner = service.Runner(self.root, self.root / "config.json")  # no configuration file: the default slots
+        fresh = dict(state="fresh", binarySha256=SHA_A)
+        seen = []
+        def fake_check(root, file, state, *args, **kwargs):
+            seen.append(slots_helper.names())  # the slots that exist while the checker runs
+            return {"operation": "check:syntax", "file": file, "result": "passed"}
+        with mock.patch.object(ns, "route", lambda root, operation, file, runner=None: dict(fresh)), \
+                mock.patch.object(ns, "check", fake_check):
+            answer = service_runner.run("check:syntax", "lmx-dev/kernel-3/tests/sample.lm2")
+            self.assertEqual(answer["result"], "passed")
+            self.assertEqual(seen, [["1.d"]])
+            self.assertEqual(slots_helper.names(), [])  # released
+            taken = slots_helper.fill()
+            try:
+                answer = service_runner.run("check:syntax", "lmx-dev/kernel-3/tests/sample.lm2")
+            finally:
+                slots_helper.empty(taken)
+        self.assertEqual({key: answer[key] for key in ("operation", "file", "execution", "result", "syntax", "exitCode", "executesProgram")},
+                         {"operation": "check:syntax", "file": "lmx-dev/kernel-3/tests/sample.lm2", "execution": "unavailable",
+                          "result": "notRun", "syntax": None, "exitCode": None, "executesProgram": False}, answer)
+        self.assertIn("All 8 slots are taken", answer["message"])
+        self.assertEqual(len(answer["holders"]), 8)
+        self.assertEqual(answer["numbers"]["needsMiB"], 64 + 512)  # the peak of check:syntax beside the reserve
+        self.assertEqual(answer["nativeSyntax"]["state"], "fresh")
+        self.assertEqual(seen, [["1.d"]])  # the checker was not started again
+
     def test_parse_line_reads_the_three_fields_and_keeps_other_text(self):
         self.assertEqual(ns.parse_line("3:5: expected ':'"), {"line": 3, "column": 5, "message": "expected ':'"})
         self.assertEqual(ns.parse_line("usage"), {"text": "usage"})

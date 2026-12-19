@@ -157,6 +157,32 @@ class DocExamplesTests(unittest.TestCase):
         self.assertEqual(self.checker.calls, [])
         self.assertEqual(doc_examples.check(self.root, [], state=FRESH, runner=self.checker)["result"], "passed")
 
+    def test_by_the_service_configuration_the_call_takes_a_slot_and_a_full_machine_refuses_it(self):
+        """With the service configuration the call into the VM is a run of the machine (slots.py): it holds a slot while it
+        runs and releases it; a machine whose slots are all taken starts nothing and is answered with the reason."""
+        from tools.lmx_dev.tests import slots_helper
+        config = self.root / "build/lmx_dev/config.json"  # no configuration file: the default slots
+        checker = Checker(binary_sha=SHA, refused_in="nothing")
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH, runner=checker, config=config)
+        self.assertEqual((answer["execution"], answer["result"], answer["slot"]), ("completed", "passed", 1), answer)
+        self.assertEqual(slots_helper.names(), [])  # released at the end of the call
+        # without a service configuration (the unit tests of this module, a plain call) nothing is asked of the slots
+        self.assertNotIn("slot", doc_examples.check(self.root, ["docs/examples.md"], state=FRESH, runner=checker))
+        self.assertEqual(slots_helper.names(), [])
+        taken = slots_helper.fill(operation="check:translate")
+        self.addCleanup(slots_helper.empty, taken)
+        checker = Checker(binary_sha=SHA, refused_in="nothing")
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH, runner=checker, config=config)
+        self.assertEqual((answer["execution"], answer["result"], answer["items"], answer["nativeSyntax"]["state"]),
+                         ("unavailable", "notRun", [], "fresh"), answer)
+        self.assertIn("All 8 slots are taken", answer["reason"])
+        self.assertEqual([holder["slot"] for holder in answer["holders"]], list(range(1, 9)))
+        self.assertEqual((answer["numbers"]["freeSlots"], answer["numbers"]["notYetTakenMiB"]), (0, 8 * 600))
+        self.assertEqual(checker.calls, [])
+        # no fence was written for the refused call: the folder of the fence checks holds nothing
+        left = self.root / doc_examples.CHECK_DIR
+        self.assertEqual([path.name for path in left.iterdir()] if left.is_dir() else [], [])
+
     def test_blocks_follow_the_languages_the_anchors_and_the_closing_fence(self):
         text = ('# One\n```lmx\na\n```\n~~~lm2\nb\n```\n~~~\n```text\nkept\n```\n````lm3\n```\ninside\n````\n'
                 '<a id="explicit"></a>\n```lmx\nc\n')

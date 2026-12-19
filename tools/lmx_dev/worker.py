@@ -69,7 +69,7 @@ def _graph(root: Path, config: Path, args: dict) -> dict:
         # The fences of the documents go through the native kernel-3 checker, a page in one call; the JavaScript parser of
         # lmx-dev/js-parser is the highlighter of the site and answers nothing here.
         from .doc_examples import check
-        return check(root, *args.get("arguments", []))
+        return check(root, *args.get("arguments", []), config=config)
     from .graph_tools import GraphTools
     method = getattr(GraphTools(root, config, cancel=STOP), args["name"])
     return method(*args.get("arguments", []))

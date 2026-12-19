@@ -1,4 +1,5 @@
-"""Reclaim of the machine lock whose holder no longer exists (H9).
+"""Reclaim of a lock directory whose holder no longer exists (H9): the machine lock of the legacy pipeline, the exclusive
+lock of a shared result, a slot of the machine (slots.py) and the admission mutex.
 
 A lock directory holds the owner file `lmx-dev-owner.json` with the holder's `pid` and `created` time.
 The lock is reclaimed only when the recorded holder is gone or the pid was reused (its process started
@@ -21,6 +22,7 @@ from pathlib import Path
 OWNER = "lmx-dev-owner.json"
 OWNERLESS_SECONDS = 60.0
 START_SLACK_SECONDS = 2.0  # process start times have coarse granularity (boot time in whole seconds on Linux)
+RELEASE_SECONDS = 2.0  # how long the end of a hold waits for a reader that still holds the owner file
 
 _WINDOWS = os.name == "nt"
 
@@ -91,10 +93,46 @@ def process_state(pid: int):
     return _windows_state(pid) if _WINDOWS else _posix_state(pid)
 
 
+def read_shared(path: Path) -> str:
+    """The text of a file through a handle that lets another process delete or replace the file meanwhile.
+
+    Windows refuses a deletion and a replacement while a reader holds the file without FILE_SHARE_DELETE, and the
+    ordinary open of Python is such a reader: a holder that releases its lock while another process reads the owner
+    record would leave the lock behind. Nowhere else is the difference visible.
+    """
+    if not _WINDOWS:
+        return path.read_text(encoding="utf-8-sig")
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateFileW.restype = wintypes.HANDLE
+    kernel32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD,
+                                     wintypes.DWORD, wintypes.HANDLE]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    generic_read = 0x80000000
+    share_read_write_delete = 0x1 | 0x2 | 0x4
+    open_existing = 3
+    handle = kernel32.CreateFileW(str(path), generic_read, share_read_write_delete, None, open_existing, 0, None)
+    if handle == wintypes.HANDLE(-1).value:
+        code = ctypes.get_last_error()
+        if code in (2, 3):  # ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND
+            raise FileNotFoundError(code, os.strerror(code), str(path))
+        raise OSError(code, os.strerror(code), str(path))
+    try:
+        descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY)
+    except OSError:
+        kernel32.CloseHandle(handle)
+        raise
+    with os.fdopen(descriptor, "r", encoding="utf-8-sig") as stream:  # closing the file closes the handle
+        return stream.read()
+
+
 def _read_owner(path: Path):
     owner = path / OWNER
     try:
-        value = json.loads(owner.read_text(encoding="utf-8-sig"))
+        value = json.loads(read_shared(owner))
     except FileNotFoundError:
         return None
     except (OSError, ValueError):
@@ -102,6 +140,11 @@ def _read_owner(path: Path):
     if not isinstance(value, dict):
         return "unreadable"
     return value
+
+
+def read_owner(path: Path):
+    """The owner record of a lock directory: a dict, None where there is no owner file, "unreadable" where it is not one."""
+    return _read_owner(path)
 
 
 def holder_report(path: Path, now: float | None = None) -> dict:
@@ -143,6 +186,27 @@ def reclaim(path: Path) -> bool:
     except OSError:
         return False
     return True
+
+
+def release(path: Path) -> bool:
+    """Remove the owner file, then the directory: the end of a hold, by the holder itself.
+
+    Waits up to RELEASE_SECONDS for a reader that still holds the owner file without sharing its deletion — a reader
+    of another program: an editor, a shell; the readers of this service share it. False when something else stays in
+    the directory or the reader does not let go: what is left is reclaimed from a dead holder by the next taker.
+    """
+    deadline = time.monotonic() + RELEASE_SECONDS
+    while True:
+        try:
+            (path / OWNER).unlink(missing_ok=True)
+            path.rmdir()
+            return True
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.02)
+        except OSError:
+            return False
 
 
 def describe(report: dict) -> str:

@@ -40,9 +40,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev"), str(ROOT / "lmx-dev/bootstrap"
 
 from c99 import Compiler, PROFILES, native_compiler, native_flags
 import atomic_provider
+from tools.lmx_dev import slots
 from tools.lmx_dev.new_sources import NAME, settings, source_set
 from tools.lmx_dev.process import execute
-from tools.lmx_dev.runner import Runner, machine_lock, sha, write_json
+from tools.lmx_dev.runner import Runner, sha, write_json
 from tools.lmx_dev.tree_selection import DEFAULT_TREE, KERNEL_TREES, select_tree
 
 
@@ -177,6 +178,8 @@ ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 SERVICE_RUNS_KEPT = 60
 # The batch translation of all cases of a run, in one service call: seconds (one analysis, then each case).
 BATCH_TIMEOUT = 3600
+# What one native at work announces at most, in MiB: a compiled check of the pinned TinyCC takes 100 to 400 MiB.
+NATIVE_PEAK_MB = 400
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
 
@@ -260,6 +263,18 @@ class MemorySampler:
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def acceptance_peak_mb(args, config: dict) -> int:
+    """The peak an acceptance run announces to the slots of the machine, in MiB: --peak-mb where it is given, else the
+    greater of its translations and of the natives at work together. The two never overlap in time."""
+    peak = getattr(args, "peak_mb", None)
+    if peak is not None:
+        return peak
+    peaks = slots.settings(config)["peaksMb"]
+    translations = peaks.get("check:translate", peaks["default"]) * max(1, getattr(args, "translate_jobs", 1))
+    natives = NATIVE_PEAK_MB * max(1, getattr(args, "run_jobs", None) or getattr(args, "jobs", 1))
+    return max(translations, natives)
 
 
 def children_peak_rss_mb() -> float | None:
@@ -1076,7 +1091,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
 
 def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
                 flags: list[str], cancel: Event, output: Path, translator: dict, cases: list[dict]) -> None:
-    """Reuse the verified translator and compile the C it writes under the already-held machine lock."""
+    """Reuse the verified translator and compile the C it writes in the slot this run already holds."""
     tree_root = getattr(args, "tree_root", DEFAULT_TREE)
     for case in cases:
         if cancel.is_set():
@@ -1241,13 +1256,16 @@ def build_argument_parser() -> argparse.ArgumentParser:
                              "one service translation per case, as before.")
     parser.add_argument("--translate-jobs", type=int, default=1, metavar="N",
                         help="with the batch: fork N translation workers after the one analysis (Linux only; default 1).")
+    parser.add_argument("--peak-mb", type=int, metavar="N",
+                        help="The peak this run announces to the slots of the machine, in MiB. Default: the greater of the "
+                             "translations and of the natives at work together.")
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="Check this target instead of the one in bootstrap-check.json; it must be the host platform "
                              "because the executable is run here. Needs --data-model.")
     parser.add_argument("--data-model", choices=("lp64", "llp64", "ilp32"),
                         help="C data model of the explicit --target-os.")
     parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json",
-                        help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
+                        help="Service configuration, including bootstrapSourceChecks.timeout and the slots of the machine.")
     return parser
 
 
@@ -1396,8 +1414,17 @@ def main(argv=None) -> int:
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
         config = settings(runner)
-        # One machine lock for the whole run. The translations take it held by this process, so they do not wait on it.
-        with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
+        # One slot of the machine for the whole run (tools/lmx_dev/slots.py). The translations take it held by this
+        # process, so they announce nothing more and do not wait.
+        try:
+            slot = slots.admit(slots.settings(config), "acceptance", acceptance_peak_mb(args, config),
+                               f"{tree.name} {run_id}", ROOT)
+        except slots.Busy as error:
+            report["slots"] = {"holders": error.holders, "numbers": error.numbers}  # who holds the machine, with the numbers
+            raise RuntimeError(str(error)) from None
+        with slot:
+            if any(Path(path).exists() for path in config.get("busy_markers", [])):
+                raise RuntimeError("The existing docs/timing pipeline marker is present.")
             run_cases(ledger, runner, target, args, config, compiler, flags, cancel, output, report["cases"])
             if lowered:
                 run_lowered(ledger, runner, target, args, config, compiler, flags, cancel, output,

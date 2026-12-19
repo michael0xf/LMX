@@ -15,7 +15,7 @@ from threading import Event
 from .closures import (Refused, admit, key as same_path, listing, require, select, stage_inventory, validate,
                        verify_pins, verify_producer)
 from .diagnostics import check_evidence, collect, is_hosted_p0_rejection
-from .lock_owner import describe, holder_report, reclaim
+from .lock_owner import describe, holder_report, reclaim, release
 from .process import available_memory_mb, execute
 
 
@@ -59,6 +59,19 @@ def snapshot(paths: list[Path]) -> dict:
 
 class Unavailable(Exception):
     pass
+
+
+class NotAdmitted(Unavailable):
+    """No run may start now: the slots, the memory or the admission of the machine are taken (slots.py). The message names
+    the holders and the numbers; they are kept for the answer."""
+    def __init__(self, busy):
+        super().__init__(str(busy))
+        self.holders, self.numbers = busy.holders, busy.numbers
+
+
+def refusal(error) -> dict:
+    """The holders and the numbers of a run that was not admitted, for its answer; nothing for another refusal."""
+    return {"holders": error.holders, "numbers": error.numbers} if isinstance(error, NotAdmitted) else {}
 
 
 CHECK_ADAPTER = "hosted-check-v1"
@@ -132,7 +145,8 @@ def public_result(result: dict) -> dict:
             "runId", "exitCode", "logicalExitCode", "durationSeconds", "log", "receipt", "diagnostics",
             "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles",
             "entry", "dataModel", "targetOs", "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
-            "bootstrapProducerSha256", "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax")
+            "bootstrapProducerSha256", "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax",
+            "slot", "peakRssMiB", "holders", "numbers")
     answer = {key: result[key] for key in keys if key in result}
     if result.get("artifacts"):
         answer["artifactFiles"] = list(result["artifacts"])
@@ -140,20 +154,30 @@ def public_result(result: dict) -> dict:
 
 
 @contextmanager
-def machine_lock(path: Path, markers: list[Path]):
+def machine_lock(path: Path, markers: list[Path], wait: float = 0.0):
+    """The exclusive lock of one shared result, as a directory: one holder at a time.
+
+    The legacy pipeline, application builds, the catalogue and the syntax pin hold it, each by its own directory. A holder
+    that died is reclaimed (lock_owner.py). A holder that runs is waited for up to `wait` seconds, then refused. The runs
+    that need no exclusive result ask slots.py for a slot instead.
+    """
     if any(p.exists() for p in markers):
         raise Unavailable("The existing docs/timing pipeline marker is present.")
     path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        path.mkdir()
-    except FileExistsError:
-        report = holder_report(path)
-        if report["action"] != "reclaim" or not reclaim(path):
-            raise Unavailable(f"Pipeline busy: {path} ({describe(report)})") from None
+    deadline = time.monotonic() + wait
+    while True:
         try:
             path.mkdir()
+            break
         except FileExistsError:
-            raise Unavailable(f"Pipeline busy: {path}") from None
+            report = holder_report(path)
+            if report["action"] == "reclaim" and reclaim(path):
+                continue
+            if report["reason"] == "lock directory vanished":
+                continue
+            if time.monotonic() >= deadline:
+                raise Unavailable(f"Pipeline busy: {path} ({describe(report)})") from None
+            time.sleep(0.1)
     owner = path / "lmx-dev-owner.json"
     try:
         write_json(owner, {"pid": os.getpid(), "created": time.time()})
@@ -161,23 +185,7 @@ def machine_lock(path: Path, markers: list[Path]):
             raise Unavailable("Another pipeline marker appeared; no command was started.")
         yield
     finally:
-        owner.unlink(missing_ok=True)
-        path.rmdir()  # Never remove someone else's files or recursively delete a lock.
-
-
-@contextmanager
-def held_machine_lock(path: Path, markers: list[Path]):
-    """The machine lock this same process already holds for its whole run. It takes nothing and releases nothing."""
-    owner = path / "lmx-dev-owner.json"
-    try:
-        holder = json.loads(owner.read_bytes()).get("pid")
-    except (OSError, ValueError, AttributeError):
-        holder = None
-    if holder != os.getpid():
-        raise Unavailable("The machine lock is not held by this process; the run did not take it")
-    if any(p.exists() for p in markers):
-        raise Unavailable("The existing docs/timing pipeline marker is present.")
-    yield
+        release(path)  # Never remove someone else's files or recursively delete a lock.
 
 
 class Runner:
@@ -233,6 +241,7 @@ class Runner:
             permit = None
         lock = config.get("lock")
         from .new_sources import status as bootstrap_status
+        source_checks = bootstrap_status(self)
         return {"compilerWindow": "permitted" if ready else "closed", "reason": reason,
                 "pipelineBusy": bool(lock and Path(lock).exists()), "config": str(self.config),
                 "operations": {name: {"description": op.get("description"),
@@ -240,7 +249,9 @@ class Runner:
                                       "reason": op.get("unavailable")}
                                for name, op in config.get("operations", {}).items()},
                 # admitted: the permit names the closure and its registered content; the window is compilerWindow.
-                "closures": listing(config, permit), "sourceChecks": bootstrap_status(self)}
+                # The slots are one for the machine whatever root the service is started from (slots.py).
+                "closures": listing(config, permit), "sourceChecks": source_checks,
+                "slots": source_checks.get("slots", {"unavailable": source_checks.get("reason")})}
 
     def translate_batch(self, file: str, cases: list[tuple[str, str]], cancel: Event | None = None,
                         target: dict | None = None, keep_runs: int | None = None, held_lock: bool = False,
@@ -250,20 +261,30 @@ class Runner:
         return run_batch(self, file, cancel or Event(), cases, target, keep_runs, held_lock, jobs, timeout)
 
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
-            entry: str = "", target: dict | None = None, catalogue: bool = True,
+            entry: str = "", target: dict | None = None, catalogue: bool = False,
             keep_runs: int | None = None, held_lock: bool = False) -> dict:
-        # check:syntax of lmx-dev/ and src/ is answered by the native kernel-3 parser while its pin matches. Otherwise the
-        # answer says that the native route is unavailable and names the state; no other route answers in its place.
+        # check:syntax of any .lm2, .lm3 or .lmx source of the repository is answered by the native kernel-3 parser while
+        # its pin is fresh. Otherwise the answer says that the native route is unavailable and names the state; no other
+        # route answers in its place. The check takes a slot of the machine like every run (slots.py).
         from . import native_syntax
         native = native_syntax.route(self.root, operation, file)
-        if native is not None and native["state"] == "fresh":
-            return native_syntax.check(self.root, file, native)
-        if native is not None:
+        if native is None:
+            return self._run(operation, file, cancel, closure, entry, target, catalogue, keep_runs, held_lock)
+        if native["state"] != "fresh":
             return native_syntax.unavailable(file, native)
-        return self._run(operation, file, cancel, closure, entry, target, catalogue, keep_runs, held_lock)
+        from .new_sources import native_slot
+        try:
+            slot = native_slot(self.config, self.root, "check:syntax", file, held_lock)
+        except Unavailable as error:
+            return {"operation": "check:syntax", "file": file.replace("\\", "/"), "execution": "unavailable",
+                    "result": "notRun", "syntax": None, "diagnostics": [], "exitCode": None, "executesProgram": False,
+                    "message": str(error), "nativeSyntax": dict(native, producer=native_syntax.NATIVE_UNAVAILABLE),
+                    **refusal(error)}
+        with slot:
+            return native_syntax.check(self.root, file, native)
 
     def _run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
-             entry: str = "", target: dict | None = None, catalogue: bool = True,
+             entry: str = "", target: dict | None = None, catalogue: bool = False,
              keep_runs: int | None = None, held_lock: bool = False) -> dict:
         cancel = cancel or Event()
         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
@@ -278,8 +299,8 @@ class Runner:
         try:
             if entry or target is not None:
                 raise ValueError("entry and target apply only to the Python bootstrap source-check route")
-            if not catalogue or keep_runs is not None or held_lock:
-                raise ValueError("catalogue, keep_runs and held_lock apply only to the Python bootstrap source-check route")
+            if keep_runs is not None or held_lock:
+                raise ValueError("keep_runs and held_lock apply only to the Python bootstrap source-check route")
             config = self.load()
             op = config.get("operations", {}).get(operation)
             if op is None or op.get("unavailable"):

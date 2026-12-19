@@ -1,7 +1,8 @@
 """Checks of the new LMX source tree by the temporary Python bootstrap.
 
 This is a source-only route. It never grants a legacy compiler permit, runs a C
-compiler, or executes LMX. Both routes still use the same machine lock.
+compiler, or executes LMX. Each run takes a slot of the machine and is admitted by memory (slots.py); it does not wait
+for the legacy pipeline. The catalogue it may write keeps its own exclusive lock.
 """
 from __future__ import annotations
 
@@ -15,8 +16,12 @@ import sys
 import time
 import uuid
 
+from . import slots
 from .process import available_memory_mb, execute
 from .tree_selection import DRAFT_TREE, tree_for_source
+
+# How long a run whose verdict stands waits for the catalogue's exclusive lock before it reports the catalogue busy.
+CATALOGUE_WAIT_SECONDS = 30.0
 
 # The folder name written by run(): UTC second, then twelve hex digits. Lexical order is chronological.
 RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
@@ -139,7 +144,94 @@ def settings(runner) -> dict:
         return dict(config, _bootstrap_timeout=options.get("timeout", 300), _keep_runs=keep)
     return {"lock": str(runner.root / "build/lmx_dev/machine.lock.d"),
             "runs": str(runner.root / "build/lmx_dev/runs"), "busy_markers": [],
-            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": 3}
+            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": 3, "slots": {}}
+
+
+# How many of the newest run folders have their receipt read for the expected peak of a work.
+RECEIPTS_READ = 40
+
+
+def work_key(root: Path, sources, entry: str, *what) -> str:
+    """What identifies the work of a run for its expected peak: the repository-relative sources, the entry and what else
+    changes the memory the work takes (the catalogue export, the jobs of a batch, the tree of the graph routes)."""
+    names = sorted(path.relative_to(root).as_posix() if path.is_absolute() else path.as_posix()
+                   for path in (Path(source) for source in sources))
+    # what is not there names nothing: a work asked without its catalogue has the key of the plain work
+    told = [part for part in what if part != ""]
+    return hashlib.sha256(json.dumps([names, entry, *told], separators=(",", ":")).encode()).hexdigest()[:16]
+
+
+def measured_peak(receipt: dict) -> int | None:
+    """The peak of one receipt, in MiB: the translator's own measure (timings.peakRssBytes), else the service's sampling of
+    the worker tree (peakRssMiB); None where the receipt has neither."""
+    exact = (receipt.get("timings") or {}).get("peakRssBytes") if isinstance(receipt.get("timings"), dict) else None
+    if type(exact) is int and exact > 0:
+        return -(-exact // (1024 * 1024))
+    sampled = receipt.get("peakRssMiB")
+    return sampled if type(sampled) is int and sampled > 0 else None
+
+
+def expected_peak_mb(folders: list[Path], key: str, default: int) -> int:
+    """The peak a run of a work announces to the slots: the greatest its own receipts measured for the same work
+    (receipt.workKey), rounded up to 16 MiB; the default where the work has no receipt of a completed run yet. The receipts
+    are those of the newest run folders: single runs beside the cases of a batch."""
+    best = None
+    for folder in folders:
+        try:
+            receipts = sorted((path for path in folder.glob("*/receipt.json") if RUN_FOLDER.match(path.parent.name)),
+                              key=lambda path: path.parent.name)[-RECEIPTS_READ:]
+            receipts += sorted(path for path in folder.glob("*/*/service-receipt.json") if RUN_FOLDER.match(path.parents[1].name))
+        except OSError:
+            continue
+        for path in receipts:
+            try:
+                receipt = json.loads(path.read_bytes())
+            except (OSError, ValueError):
+                continue  # a receipt being written or gone
+            if not isinstance(receipt, dict) or receipt.get("workKey") != key or receipt.get("execution") != "completed":
+                continue
+            peak = measured_peak(receipt)
+            if peak is not None:
+                best = peak if best is None else max(best, peak)
+    return -(-best // 16) * 16 if best else default
+
+
+def run_slot(config: dict, operation: str, held_lock: bool, detail: str = "", root: Path | None = None,
+             jobs: int = 1, key: str | None = None, folders: list[Path] | None = None):
+    """The slot of one run (slots.py): the one this process holds for its whole run when `held_lock`, else a new one.
+    The peak it announces is the one its own receipts measured for the work (`key`, read in `folders`), else the
+    configuration's peak of the operation, times the workers of a batch. A run that may not start now is refused with
+    NotAdmitted: the reason slots.py names, with the holders and the numbers."""
+    from .runner import NotAdmitted
+    slot_settings = slots.settings(config)
+    try:
+        if held_lock:
+            return slots.held(slot_settings)
+        peaks = slot_settings["peaksMb"]
+        peak = peaks.get(operation, peaks["default"]) * jobs
+        if key is not None:
+            peak = expected_peak_mb(folders or [], key, peak)
+        return slots.admit(slot_settings, operation, peak, detail, root)
+    except slots.Busy as error:
+        raise NotAdmitted(error) from None
+
+
+def native_slot(config: Path, root: Path, operation: str, detail: str, held_lock: bool = False):
+    """The slot of a check by the native checker: one source, or the fences of a page. It needs nothing of the service
+    configuration but its slots, so the configuration is read for them alone: a file that is no configuration leaves
+    the defaults. A run that may not start now is refused with NotAdmitted."""
+    from .runner import NotAdmitted
+    try:
+        data = json.loads(config.read_bytes()) if config.exists() else {}
+    except (OSError, ValueError):
+        data = {}
+    try:
+        found = slots.settings(data if isinstance(data, dict) else {})
+        if held_lock:
+            return slots.held(found)
+        return slots.admit(found, operation, found["peaksMb"].get(operation, found["peaksMb"]["default"]), detail, root)
+    except slots.Busy as error:
+        raise NotAdmitted(error) from None
 
 
 def prune_runs(runs: Path, keep: int, current: str) -> list[str]:
@@ -203,15 +295,19 @@ def status(runner) -> dict:
               "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}
     try:
         config = settings(runner)
-        answer.update(lock=config["lock"], pipelineBusy=Path(config["lock"]).exists())
+        answer.update(lock=config.get("lock"), pipelineBusy=bool(config.get("lock")) and Path(config["lock"]).exists(),
+                      slots=slots.status(slots.settings(config)))
     except Exception as error:
         answer.update(configured=False, reason=str(error))
     return answer
 
 
 def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None,
-        catalogue: bool = True, keep_runs: int | None = None, held_lock: bool = False) -> dict:
-    from .runner import Unavailable, held_machine_lock, machine_lock, sha, snapshot, write_json
+        catalogue: bool = False, keep_runs: int | None = None, held_lock: bool = False) -> dict:
+    """One check by the Python bootstrap. A translation writes its C and its closure manifest; it writes the source
+    catalogue (the whole graph of the closure, most of the memory of such a run) only when `catalogue` is asked:
+    catalogue_build is the route that writes it."""
+    from .runner import Unavailable, refusal, sha, snapshot, write_json
     result = {"operation": operation, "execution": "unavailable", "result": "notRun",
               "achievedPhase": None, "stale": None, "executesProgram": False}
     run_dir = None
@@ -231,14 +327,17 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
         if not (bootstrap / "bootstrap.py").is_file():
             raise Unavailable("The temporary Python bootstrap translator is missing")
         config = settings(runner)
-        lock = held_machine_lock if held_lock else machine_lock
-        with lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
+        key = work_key(runner.root, request["sources"], request["entry"], "catalogue" if catalogue else "")
+        slot = run_slot(config, operation, held_lock, request["entry"], runner.root, key=key, folders=[Path(config["runs"])])
+        with slot:
+            if any(Path(p).exists() for p in config.get("busy_markers", [])):
+                raise Unavailable("The existing docs/timing pipeline marker is present.")
             if runner.config.exists():
                 if config.get("_loadedHash") != sha(runner.config):
                     raise Unavailable("Service configuration changed before the source check; retry on the current configuration")
             elif config.get("_loadedHash"):
                 raise Unavailable("Service configuration disappeared before the source check")
-            # Re-read after taking the shared lock; an edited manifest is never silently
+            # Re-read after taking the slot; an edited manifest is never silently
             # combined with an earlier source list.
             request = source_set(runner.root, source, entry, target)
             available = available_memory_mb()
@@ -254,7 +353,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
             bootstrap_hash = hashlib.sha256(json.dumps(bootstrap_hashes, sort_keys=True,
                                                        separators=(",", ":")).encode()).hexdigest()
             result.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
-                          log=str(run_dir / "output.log"), entry=request["entry"],
+                          log=str(run_dir / "output.log"), entry=request["entry"], slot=slot.number, workKey=key,
                           dataModel=request["data_model"], targetOs=request["target_os"],
                           sourceFiles=request["sources"], sourceManifest=request["manifest"],
                           bootstrapProducerSha256=bootstrap_hash,
@@ -294,9 +393,10 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                                         "source membership and hashes are checked again after the run.")
             write_json(run_dir / "receipt.json", dict(result, execution="running", result="indeterminate"))
             started = time.monotonic()
+            observer = slot.observer()
             state, code = execute(argv, runner.root, env, run_dir / "output.log", config["_bootstrap_timeout"],
-                                  cancel, config.get("memory_floor_mb", 0))
-            result.update(execution=state, exitCode=code, result="indeterminate",
+                                  cancel, config.get("memory_floor_mb", 0), observer)
+            result.update(execution=state, exitCode=code, result="indeterminate", peakRssMiB=observer.peak_mb,
                           durationSeconds=round(time.monotonic() - started, 3))
             timings_path = run_dir / "timings.json"
             if phase == "translate" and timings_path.is_file():
@@ -340,10 +440,16 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                 export = Path(request["catalogue_output"])
                 if export.is_file():
                     from .graph_tools import GraphTools
-                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(
-                        export, dict(request, catalogueResult=result["result"]))
+                    # The catalogue is one shared result and keeps its own exclusive lock. A translation whose verdict
+                    # stands does not fail because the catalogue is being written: the state of the catalogue is reported
+                    # beside the verdict.
+                    try:
+                        result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(
+                            export, dict(request, catalogueResult=result["result"]))
+                    except Unavailable as error:
+                        result["catalogue"] = {"result": "busy", "message": str(error)}
     except Unavailable as error:
-        result["message"] = str(error)
+        result.update(message=str(error), **refusal(error))
     except KeyboardInterrupt:
         result.update(execution="cancelled", result="indeterminate", message="Interrupted; owned process tree terminated")
     except Exception as error:
@@ -379,12 +485,15 @@ def case_requests(runner, source: Path, cases: list[tuple[str, str]], target: di
 
 
 def case_receipt(summary: dict, case: str, entry: str, directory: Path, event: dict | None, stale: bool,
-                 analysis: dict | None) -> dict:
-    """The receipt of one case of a batch: the same fields run() gives a single entry, with the case's own verdict."""
+                 analysis: dict | None, work_key_of_entry: str | None = None) -> dict:
+    """The receipt of one case of a batch: the same fields run() gives a single entry, with the case's own verdict, and
+    the work key of a single run of that entry (`work_key_of_entry`)."""
     from .runner import sha
     receipt = {key: summary[key] for key in ("operation", "mode", "jobs", "runId", "runDirectory", "log", "dataModel",
                                              "targetOs", "sourceFiles", "sourceManifest", "bootstrapProducerSha256",
                                              "closure", "argv", "cwd", "inputSnapshot", "inputCoverage")}
+    if work_key_of_entry is not None:
+        receipt["workKey"] = work_key_of_entry
     for key in ("treeRoot", "ledgerHash"):
         if key in summary:
             receipt[key] = summary[key]
@@ -415,7 +524,7 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
     is written with a receipt of the kind run() gives a single entry. Returns (the run's summary, the receipts by case).
     The receipts are empty when the batch gave no verdict; the summary then says why, and the caller translates the cases
     one by one. Nothing is deleted during the run; the run's folder is pruned after its receipts are final, as in run()."""
-    from .runner import Unavailable, held_machine_lock, machine_lock, sha, snapshot, write_json
+    from .runner import Unavailable, refusal, sha, snapshot, write_json
     summary = {"operation": "check:translate", "mode": "batch", "jobs": jobs, "execution": "unavailable",
                "result": "notRun", "achievedPhase": None, "stale": None, "executesProgram": False}
     receipts: dict[str, dict] = {}
@@ -433,8 +542,14 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
         if not (bootstrap / "bootstrap.py").is_file():
             raise Unavailable("The temporary Python bootstrap translator is missing")
         config = settings(runner)
-        lock = held_machine_lock if held_lock else machine_lock
-        with lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
+        # the work of the batch for its expected peak: one closure, its cases and its workers
+        first_source = source_set(runner.root, source, cases[0][1], target)
+        key = work_key(runner.root, first_source["sources"], "batch", jobs, sorted(entry for _case, entry in cases))
+        slot = run_slot(config, "check:translate", held_lock, f"batch of {len(cases)} cases", runner.root, jobs, key=key,
+                        folders=[Path(config["runs"])])
+        with slot:
+            if any(Path(p).exists() for p in config.get("busy_markers", [])):
+                raise Unavailable("The existing docs/timing pipeline marker is present.")
             if runner.config.exists():
                 if config.get("_loadedHash") != sha(runner.config):
                     raise Unavailable("Service configuration changed before the source check; retry on the current configuration")
@@ -455,7 +570,7 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
             bootstrap_hash = hashlib.sha256(json.dumps(bootstrap_hashes, sort_keys=True,
                                                        separators=(",", ":")).encode()).hexdigest()
             summary.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
-                           log=str(run_dir / "output.log"), cases=[case for case, _ in cases],
+                           log=str(run_dir / "output.log"), cases=[case for case, _ in cases], slot=slot.number, workKey=key,
                            dataModel=first["data_model"], targetOs=first["target_os"],
                            sourceFiles=first["sources"], sourceManifest=first["manifest"],
                            bootstrapProducerSha256=bootstrap_hash,
@@ -500,9 +615,10 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
                                          "source membership and hashes are checked again after the run.")
             write_json(run_dir / "receipt.json", dict(summary, execution="running", result="indeterminate"))
             started = time.monotonic()
+            observer = slot.observer()
             state, code = execute(argv, runner.root, env, run_dir / "output.log",
-                                  timeout or config["_bootstrap_timeout"], cancel, config.get("memory_floor_mb", 0))
-            summary.update(execution=state, exitCode=code, result="indeterminate",
+                                  timeout or config["_bootstrap_timeout"], cancel, config.get("memory_floor_mb", 0), observer)
+            summary.update(execution=state, exitCode=code, result="indeterminate", peakRssMiB=observer.peak_mb,
                            durationSeconds=round(time.monotonic() - started, 3))
             events_path = run_dir / "events.jsonl"
             events = read_events(events_path) if events_path.is_file() else []
@@ -537,12 +653,14 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
                     by_case = {event["case"]: event for event in events if event.get("event") == "case"}
                     for case, entry in cases:
                         directory = run_dir / case
-                        receipt = case_receipt(summary, case, entry, directory, by_case.get(case), stale, analysis)
+                        # a case is also the work of a single run of its entry: its receipt lets that run learn its peak
+                        receipt = case_receipt(summary, case, entry, directory, by_case.get(case), stale, analysis,
+                                               work_key(runner.root, first["sources"], entry, ""))
                         write_json(directory / "service-receipt.json", receipt)
                         receipts[case] = receipt
                     summary["result"] = "passed" if all(r["result"] == "passed" for r in receipts.values()) else "rejected"
     except Unavailable as error:
-        summary["message"] = str(error)
+        summary.update(message=str(error), **refusal(error))
     except KeyboardInterrupt:
         summary.update(execution="cancelled", result="indeterminate", message="Interrupted; owned process tree terminated")
     except Exception as error:

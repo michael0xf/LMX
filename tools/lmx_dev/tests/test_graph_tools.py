@@ -9,6 +9,7 @@ import unittest
 
 from tools.lmx_dev import doc_examples
 from tools.lmx_dev.graph_tools import GraphTools
+from tools.lmx_dev.tests import slots_helper
 
 ROOT=Path(__file__).resolve().parents[3]
 SOURCE='''P:
@@ -131,10 +132,23 @@ class GraphToolsTests(unittest.TestCase):
         self.assertEqual(len(moved),1,result)
         self.assertNotEqual(moved[0]['oldParent'],moved[0]['newParent'])
 
-    def test_shared_lock_and_path_boundary(self):
+    def test_a_slot_of_the_machine_and_the_path_boundary(self):
+        # The graph routes take a slot of the machine (slots.py), not the lock of the legacy pipeline: beside that lock
+        # they run, and a machine whose slots are all taken starts nothing.
         lock=self.root/'build/lmx_dev/machine.lock.d';lock.mkdir(parents=True)
+        taken=slots_helper.fill()
+        try:
+            result=self.tools.catalogue_build('lmx-dev/sample')
+            self.assertEqual(result['result'],'notRun',result)
+            self.assertIn('slots are taken',result['message'])
+            self.assertEqual([holder['slot'] for holder in result['holders']],list(range(1,9)))
+            self.assertTrue(lock.is_dir())
+        finally:
+            slots_helper.empty(taken)
         result=self.tools.catalogue_build('lmx-dev/sample')
-        self.assertEqual(result['result'],'notRun');self.assertTrue(lock.is_dir())
+        self.assertEqual(result['result'],'passed',result);self.assertEqual(result['slot'],1)
+        self.assertTrue(lock.is_dir())
+        self.assertEqual(slots_helper.names(),[])
         lock.rmdir()
         # the LMX fences of the documents are checked by their own module (test_doc_examples.py), with the same boundary
         with self.assertRaises(ValueError):doc_examples.check(self.root,['../outside.md'])

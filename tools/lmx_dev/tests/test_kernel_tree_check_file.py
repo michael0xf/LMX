@@ -51,7 +51,7 @@ class KernelTreeCheckFile(unittest.TestCase):
     def test_check_file_routes_to_selected_catalogue_and_records_ledger(self):
         with patch('tools.lmx_dev.runner.machine_lock', no_lock), \
                 patch('tools.lmx_dev.new_sources.execute', side_effect=self.fake_worker):
-            result = self.runner.run('check:syntax', str(self.source))
+            result = self.runner.run('check:syntax', str(self.source), catalogue=True)  # the catalogue is written when asked
         self.assertEqual((result['execution'], result['result'], result['stale']), ('completed', 'passed', False), result)
         self.assertEqual(result['treeRoot'], DRAFT_TREE)
         self.assertEqual(result['ledgerHash'], hashlib.sha256(self.ledger.read_bytes()).hexdigest())
@@ -88,7 +88,7 @@ class KernelTreeCheckFile(unittest.TestCase):
 
         with patch('tools.lmx_dev.runner.machine_lock', no_lock), \
                 patch('tools.lmx_dev.new_sources.execute', side_effect=mutate):
-            result = self.runner.run('check:syntax', str(self.source))
+            result = self.runner.run('check:syntax', str(self.source), catalogue=True)
         self.assertTrue(result['stale'], result)
         self.assertEqual(result['result'], 'indeterminate')
         self.assertFalse(SourceCatalogue(self.root, DRAFT_TREE).path.exists())

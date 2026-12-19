@@ -12,8 +12,10 @@ from unittest.mock import patch
 from tools.lmx_dev.incidents import category, record
 from tools.lmx_dev.graph_tools import GraphTools
 from tools.lmx_dev.new_sources import MANIFEST, source_set
+from tools.lmx_dev import new_sources
 from tools.lmx_dev.runner import Runner, machine_lock, write_json
 from tools.lmx_dev.sandbox import run as sandbox_run
+from tools.lmx_dev.tests import slots_helper
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -54,6 +56,15 @@ class NewSourceTests(unittest.TestCase):
                 self.assertEqual((run / "closure.json").exists(), phase == "translate")
                 self.assertEqual(json.loads(Path(answer["receipt"]).read_text()), answer)
                 self.assertFalse((self.root / "must-not-execute").exists())
+                self.assertNotIn("catalogue", answer)  # a check writes no catalogue unless it is asked for
+                self.assertFalse((self.root / "build/lmx_dev/catalogue/catalogue.sqlite").exists())
+        self.assertFalse(self.config.exists(), "source checks must not manufacture a legacy config or permit")
+        # the catalogue of the closure, most of the memory of a run, is written by a check only when it is asked: the same
+        # three phases then publish it
+        for phase in ("syntax", "static", "translate"):
+            with self.subTest(phase=phase, catalogue=True):
+                answer = self.check(phase, catalogue=True)
+                self.assertEqual(answer["result"], "passed", answer)
                 self.assertEqual(answer["catalogue"]["filesUpdated"], 1)
                 self.assertEqual(answer["catalogue"]["producer"], answer["bootstrapProducerSha256"])
                 with closing(sqlite3.connect(self.root / answer["catalogue"]["path"])) as db:
@@ -63,7 +74,6 @@ class NewSourceTests(unittest.TestCase):
                         self.assertGreater(db.execute('SELECT count(*) FROM decl').fetchone()[0], 0)
                     if phase == "translate":
                         self.assertGreater(db.execute('SELECT count(*) FROM csym').fetchone()[0], 0)
-        self.assertFalse(self.config.exists(), "source checks must not manufacture a legacy config or permit")
 
     def test_actual_bootstrap_diagnostics_and_unsupported_form_not_silently_passed(self):
         self.source.write_text("Check:\n    return: int\n    run:\n        return: unknown()\n")
@@ -167,33 +177,51 @@ class NewSourceTests(unittest.TestCase):
         self.assertIs(answer["stale"], False)
         self.assertEqual((answer["dataModel"], answer["targetOs"]), ("llp64", "win"))
 
-    def test_legacy_route_keeps_permit_and_shared_lock(self):
+    def test_the_legacy_route_keeps_its_permit_and_lock_and_the_source_route_takes_a_slot(self):
         legacy = self.runner.run("check:syntax", str(self.source), closure="accepted")
         self.assertEqual(legacy["result"], "notRun", legacy)
         lock = self.root / "shared/machine.lock.d"
         write_json(self.config, {"version": 1, "lock": str(lock), "runs": str(self.root / "runs"),
                                  "permit": str(self.root / "permit.json"), "operations": {}})
+        # The source route waits for no lock of the legacy pipeline: beside its lock it runs (slots.py). A machine whose
+        # slots are all taken starts it nowhere, and the answer names the holders and the numbers.
         with machine_lock(lock, []):
-            answer = self.check("syntax")
+            first = self.check("syntax")
+            self.assertEqual(first["result"], "passed", first)
+            taken = slots_helper.fill()
+            try:
+                answer = self.check("syntax")
+            finally:
+                slots_helper.empty(taken)
             self.assertEqual(answer["result"], "notRun", answer)
-            self.assertIn("Pipeline busy", answer["message"])
+            self.assertIn("slots are taken", answer["message"])
+            self.assertEqual([holder["slot"] for holder in answer["holders"]], list(range(1, 9)))
+            # the run announces what the receipt of its own work measured (the first run), rounded up to 16 MiB, beside the reserve
+            measured = -(-first["peakRssMiB"] // 16) * 16
+            self.assertEqual((answer["numbers"]["needsMiB"], answer["numbers"]["peakMiB"], answer["numbers"]["reserveMb"]),
+                             (measured + 512, measured, 512))
+            self.assertNotIn("runDirectory", answer)
         self.assertEqual(self.check("syntax")["result"], "passed")
         self.assertFalse((self.root / "permit.json").exists())
         status = self.runner.status()
         self.assertEqual(status["compilerWindow"], "closed")
         self.assertTrue(status["sourceChecks"]["configured"])
+        self.assertEqual((status["slots"]["freeSlots"], status["slots"]["limit"]), (8, 8))
+        # the configuration is read again after the slot is taken: one edited meanwhile starts no run
+        real = new_sources.run_slot
         @contextmanager
-        def changed_before_start(path, markers):
-            with machine_lock(path, markers):
+        def changed_before_start(*args, **kwargs):
+            with real(*args, **kwargs):
                 data = json.loads(self.config.read_bytes())
                 data["description"] = "changed after configuration was loaded"
                 write_json(self.config, data)
                 yield
-        with patch("tools.lmx_dev.runner.machine_lock", changed_before_start):
+        with patch("tools.lmx_dev.new_sources.run_slot", changed_before_start):
             refused = self.check("syntax")
         self.assertEqual(refused["result"], "notRun")
         self.assertIn("configuration changed", refused["message"])
         self.assertNotIn("runDirectory", refused)
+        self.assertEqual(slots_helper.names(), [])  # the slot of the refused run is released
 
     def test_keep_runs_cleanup_runs_after_a_completed_request(self):
         runs = self.root / "build/lmx_dev/runs"
@@ -282,9 +310,9 @@ class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
                     answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": phase,
                                                                   "closure": "python-bootstrap"})
                     self.assertEqual(answer["result"], "passed", answer)
-                    self.assertEqual(answer["catalogue"]["filesUpdated"], 1)
-                    self.assertEqual(answer["catalogue"]["producer"], answer["bootstrapProducerSha256"])
-                    self.assertEqual(answer["catalogue"]["path"], "build/lmx_dev/catalogue/catalogue.sqlite")
+                    self.assertNotIn("catalogue", answer)  # a check through the service writes no catalogue
+                    self.assertEqual(answer["slot"], 1)  # the run took the first slot of the machine and released it
+                self.assertFalse((fixture.root / "build/lmx_dev/catalogue/catalogue.sqlite").exists())
                 fixture.source.write_text("Check:\n    return: int\n    run:\n        return: missing()\n")
                 reply = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"}, raw=True)
                 answer = reply["structuredContent"]

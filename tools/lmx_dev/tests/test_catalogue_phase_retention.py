@@ -245,7 +245,7 @@ class PhaseRetentionTests(unittest.TestCase):
         with patch.object(GraphTools, 'ingest_export', autospec=True, side_effect=record):
             self.assertEqual(self.build('translate')['result'], 'passed')                              # GraphTools payload
             runner = Runner(self.root, self.root / 'build/lmx_dev/config.json')
-            answer = runner.run('check:syntax', str(self.path))                                         # new_sources report
+            answer = runner.run('check:syntax', str(self.path), catalogue=True)                           # new_sources report, the catalogue asked
             self.assertEqual(answer['result'], 'passed', answer)
         self.assertEqual(seen, ['passed', 'passed'])
         self.assertEqual(self.facts()['phase'], 'translate')          # the check route kept it too: the same closure

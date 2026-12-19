@@ -31,8 +31,147 @@ def available_memory_mb() -> int | None:
     return min(status.available, status.free_commit) // (1024 * 1024)
 
 
+def tree_working_set_mb(pid: int) -> int | None:
+    """The working set of a process and of every process under it, in MiB.
+
+    None where the process is gone or one of them cannot be read: a caller that must not guess then counts the whole
+    memory the process announced. Process checks never call os.kill on Windows.
+    """
+    if type(pid) is not int or pid <= 0:
+        return None
+    return _windows_tree_mb(pid) if os.name == "nt" else _posix_tree_mb(pid)
+
+
+def _windows_tree_mb(pid: int) -> int | None:
+    import ctypes
+    from ctypes import wintypes
+
+    class Entry(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("usage", wintypes.DWORD), ("pid", wintypes.DWORD),
+                    ("heap", ctypes.c_size_t), ("module", wintypes.DWORD), ("threads", wintypes.DWORD),
+                    ("parent", wintypes.DWORD), ("priority", wintypes.LONG), ("flags", wintypes.DWORD),
+                    ("exe", wintypes.WCHAR * 260)]
+
+    class Counters(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
+            (name, ctypes.c_size_t) for name in ("peak", "working", "paged_peak", "paged", "nonpaged_peak", "nonpaged",
+                                                 "pagefile", "pagefile_peak", "private")]
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    kernel32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    kernel32.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+    kernel32.Process32FirstW.argtypes = [wintypes.HANDLE, ctypes.POINTER(Entry)]
+    kernel32.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(Entry)]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+
+    snapshot_flags_process = 0x2  # TH32CS_SNAPPROCESS
+    process_query_limited = 0x1000
+    error_invalid_parameter = 87  # ERROR_INVALID_PARAMETER: no process has this pid any more
+    invalid_handle = wintypes.HANDLE(-1).value
+    snapshot = kernel32.CreateToolhelp32Snapshot(snapshot_flags_process, 0)
+    if snapshot == invalid_handle:
+        return None
+    parents: dict[int, int] = {}
+    try:
+        entry = Entry()
+        entry.size = ctypes.sizeof(Entry)
+        more = kernel32.Process32FirstW(snapshot, ctypes.byref(entry))
+        while more:
+            parents[entry.pid] = entry.parent
+            more = kernel32.Process32NextW(snapshot, ctypes.byref(entry))
+    finally:
+        kernel32.CloseHandle(snapshot)
+    children: dict[int, list[int]] = {}
+    for child, parent in parents.items():
+        children.setdefault(parent, []).append(child)
+    total, waiting, seen = 0, [pid], set()
+    while waiting:
+        current = waiting.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        handle = kernel32.OpenProcess(process_query_limited, False, current)
+        if not handle:
+            if current != pid and ctypes.get_last_error() == error_invalid_parameter:
+                continue  # a child that ended between the snapshot and this read
+            return None
+        try:
+            counters = Counters()
+            counters.size = ctypes.sizeof(Counters)
+            if not psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.size):
+                return None
+        finally:
+            kernel32.CloseHandle(handle)
+        total += counters.working
+        waiting.extend(children.get(current, ()))
+    return total // (1024 * 1024)
+
+
+def _posix_tree_mb(pid: int) -> int | None:
+    page = os.sysconf("SC_PAGE_SIZE")
+    parents: dict[int, int] = {}
+    resident: dict[int, int] = {}
+    try:
+        names = os.listdir("/proc")
+    except OSError:
+        return None
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open(f"/proc/{name}/stat", encoding="ascii") as source:
+                text = source.read()
+            # after the name in parentheses: state, parent pid, …; the resident size is the 22nd field from there
+            fields = text[text.rindex(")") + 2:].split()
+            parents[int(name)] = int(fields[1])
+            resident[int(name)] = int(fields[21]) * page
+        except (OSError, ValueError, IndexError):
+            continue  # ended or not readable while listed; a process of the tree that stays unreadable is missed
+    if pid not in resident:
+        return None
+    children: dict[int, list[int]] = {}
+    for child, parent in parents.items():
+        children.setdefault(parent, []).append(child)
+    total, waiting, seen = 0, [pid], set()
+    while waiting:
+        current = waiting.pop()
+        if current in seen or current not in resident:
+            continue
+        seen.add(current)
+        total += resident[current]
+        waiting.extend(children.get(current, ()))
+    return total // (1024 * 1024)
+
+
+def ended_peak_mb(process) -> int | None:
+    """The greatest working set the process itself had while it ran, read once it has ended, in MiB.
+
+    The system keeps that figure for a process whose handle is still held (Windows: PeakWorkingSetSize) and for the
+    children a process has waited for (POSIX: RUSAGE_CHILDREN, the greatest of them). None where it cannot be read. A
+    sampling that runs about once a second can miss the top of a short run; this figure cannot.
+    """
+    try:
+        if os.name == "nt":
+            import win32process
+            return int(win32process.GetProcessMemoryInfo(process)["PeakWorkingSetSize"]) // (1024 * 1024)
+        import resource
+        return int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) // 1024
+    except (OSError, KeyError, ValueError, TypeError, ImportError, AttributeError):
+        return None
+
+
 def execute(argv: list[str], cwd: Path, env: dict, log: Path, timeout: float,
-            cancel: Event, memory_floor_mb: int = 0) -> tuple[str, int | None]:
+            cancel: Event, memory_floor_mb: int = 0, observe=None) -> tuple[str, int | None]:
+    """Run one owned process tree to its end: (how it ended, its exit code).
+
+    `observe`, when given, is told the pid of the process once it runs, is asked to poll about ten times a second while
+    it runs, and is told that it ended, with the greatest working set the process itself had (ended_peak_mb). It observes
+    and writes nothing of the process itself.
+    """
     start = time.monotonic()
     with log.open("wb", buffering=0) as output, open(os.devnull, "rb") as stdin:
         if cancel.is_set():
@@ -70,11 +209,17 @@ def execute(argv: list[str], cwd: Path, env: dict, log: Path, timeout: float,
                 win32job.AssignProcessToJobObject(job, process)
                 assigned = True
                 win32process.ResumeThread(thread)
+                if observe is not None:
+                    observe.started(win32process.GetProcessId(process))
                 def poll():
                     if win32event.WaitForSingleObject(process, 0) == win32event.WAIT_OBJECT_0:
                         return win32process.GetExitCodeProcess(process)
                     return None
-                return monitor(poll, start, timeout, cancel, memory_floor_mb)
+                try:
+                    return monitor(poll, start, timeout, cancel, memory_floor_mb, observe)
+                finally:
+                    if observe is not None:
+                        observe.finished(ended_peak_mb(process))  # the handle is still held here
             finally:
                 if process:
                     # Also terminates descendants left behind by a normally exited parent.
@@ -97,7 +242,13 @@ def execute(argv: list[str], cwd: Path, env: dict, log: Path, timeout: float,
             process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=stdin, stdout=output,
                                        stderr=subprocess.STDOUT, shell=False, start_new_session=True)
             try:
-                return monitor(process.poll, start, timeout, cancel, memory_floor_mb)
+                if observe is not None:
+                    observe.started(process.pid)
+                try:
+                    return monitor(process.poll, start, timeout, cancel, memory_floor_mb, observe)
+                finally:
+                    if observe is not None:
+                        observe.finished(ended_peak_mb(process))  # poll has waited for the child that ended
             finally:
                 try:
                     os.killpg(process.pid, signal.SIGKILL)
@@ -106,7 +257,7 @@ def execute(argv: list[str], cwd: Path, env: dict, log: Path, timeout: float,
                 process.wait()
 
 
-def monitor(poll, start: float, timeout: float, cancel: Event, floor: int) -> tuple[str, int | None]:
+def monitor(poll, start: float, timeout: float, cancel: Event, floor: int, observe=None) -> tuple[str, int | None]:
     while True:
         code = poll()
         if code is not None:
@@ -119,4 +270,6 @@ def monitor(poll, start: float, timeout: float, cancel: Event, floor: int) -> tu
             available = available_memory_mb()
             if available is not None and available < floor:
                 return "resourceLimit", None
+        if observe is not None:
+            observe.poll()
         cancel.wait(0.1)

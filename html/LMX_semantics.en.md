@@ -1812,7 +1812,7 @@ The distinction matters when passing a structure to an expression:
 
 The link value and its place address are distinct. A directly supplied pointer retains its value; `@link` passes the place address, and `@link@` returns the link stored there. `p := link` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
 
-A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn..
+A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn.
 
 Pointer depth counts successive pointer levels; Array rank counts its axes. A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer. These counts describe different relationships.
 
@@ -2314,6 +2314,16 @@ Numeric typing applies to all numeric types. The interpreter and L3 do not check
 <a id="group-assign"></a>
 For `(a b c) := (c d a)`, the grouper passes one left group and one right group to assignment. The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. Earlier evaluation effects are not rolled back. Matching is positional, independent of field names, and each destination occurrence is resolved once.
 
+```lmx
+int:
+    a := 1
+    b := 2
+    c := 3
+(c b a) := (a b c)
+```
+
+The final values are c = 1, b = 2 and a = 3. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis. A separate non-group RHS follows the assignment rules. An lmx value is grouped within the RHS; assignment reads its elements under its own contract.
+
 A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. For two declared Structures of two int fields each:
 
 ```lmx
@@ -2327,16 +2337,6 @@ A := B
 ```
 
 The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
-
-```lmx
-int:
-    a := 1
-    b := 2
-    c := 3
-(c b a) := (a b c)
-```
-
-The final values are c = 1, b = 2 and a = 3. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis. A separate non-group RHS follows the assignment rules. An lmx value is grouped within the RHS; assignment reads its elements under its own contract.
 
 Assignment to an Array or slice writes values into existing storage. The destination extent and descriptor remain unchanged, and shape and value admission are checked before the first store. Filling with a scalar and assigning a one-element Array are different operations.
 

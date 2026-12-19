@@ -98,10 +98,28 @@ PlacesCheck:
         ticks :int 0
         return: int
         check:
-            r :int twice\sum(tick())
+            r :int twice\sum(count\tick())
             if: r != 14
                 return: -1
             if: ticks != 1
+                return: -2
+            return: r * 10 + ticks
+        ---
+        count:
+            return: int
+            tick:
+                ticks := ticks + 1
+                return: 7
+    ---
+    sibling_tick:
+        ticks :int 0
+        return: int
+        check:
+            r :int twice\sum(tick())
+            if: r != 14
+                return: -1
+            # the sibling of the same group owns its input: its write leaves the caller's counter at 0
+            if: ticks != 0
                 return: -2
             return: r * 10 + ticks
         ---
@@ -150,9 +168,11 @@ PlacesCheck:
             return: 17
         # semantics 17.3.2, sources 3 and 4: the caller fills the input only under context:; that family lives in
         # tests/places_context.lm2, because the bootstrap of the first build translates no context: input.
-        # semantics 17.4: a demanded actual runs once; tick counts once in the owner's place and returns 7,
-        # so the formal read twice holds 14 and the counter is 1.
-        if: single_eval\check() != 141
+        # semantics 17.4: a demanded actual runs once; the counting helper stands in a nested group without the
+        # input (the free name writes the lexical owner's place, the second example of 17.2), so the formal read
+        # twice holds 14 and the counter is 1. The same-group sibling variant (sibling_tick) leaves the caller's
+        # counter at 0, by the first example of 17.2.
+        if: single_eval\check() != 141 || sibling_tick\check() != 140
             return: 19
         # the base checks, item 3: a written declaration without an initializer constructs the Array with its
         # descriptor; the dynamic TYPE is empty (length 0), the complete fixed TYPE holds its full length;

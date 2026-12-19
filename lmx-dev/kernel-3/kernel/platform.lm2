@@ -81,6 +81,102 @@ Platform:
         write:
             return: c.fputs(text stream)
         ---
+    # the whole file of a path read into an allocation of exactly its size (a read past the end stays visible);
+    # its byte count in out_count@, and 0 where it cannot be opened or read or the memory is short. The caller frees.
+    path_out_count:
+        @char: path
+        out_count :@size_t
+        return: @char
+        read:
+            stream :@ Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 0
+            size_t: capacity := 4096U, bytes := 0U
+            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
+            if: buffer = 0
+                Platform\stream\close(stream)
+                return: 0
+            while: 1
+                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+                if: bytes = capacity
+                    if: capacity > (cast: (size_t) -1) / 2U
+                        Memory\address\free(buffer)
+                        Platform\stream\close(stream)
+                        return: 0
+                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                    if: grown = 0
+                        Memory\address\free(buffer)
+                        Platform\stream\close(stream)
+                        return: 0
+                    Memory\destination_source_count\copy(grown buffer bytes)
+                    Memory\address\free(buffer)
+                    buffer := grown
+                    capacity := capacity * 2U
+            Platform\stream\close(stream)
+            room :size_t bytes
+            if: room = 0U
+                room := 1U
+            whole :@char (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: whole = 0
+                Memory\address\free(buffer)
+                return: 0
+            Memory\destination_source_count\copy(whole buffer bytes)
+            Memory\address\free(buffer)
+            out_count@ := bytes
+            return: whole
+        ---
+    # count bytes written as the file folder/name, through a temporary file beside it that takes its place;
+    # 0 written, 1 where anything fails. `name` is a KernelLmx char Array: its bytes sit at name\storage,
+    # length(name) of them, with no closing zero. The separator is the chosen branch's own.
+    folder_name_bytes_count:
+        @char: folder
+        name :@KernelLmx
+        bytes :@char
+        count :size_t
+        return: int
+        write:
+            if: folder = 0 || bytes = 0
+                return: 1
+            fsize :size_t Memory\text\measure(folder)
+            nsize :size_t length(name)
+            # no second separator after one: `out/` and `out` name the same folder
+            marks :size_t 1U
+            if: fsize != 0U && (folder[fsize - 1U] = 47 || folder[fsize - 1U] = 92)
+                marks := 0U
+            total :size_t fsize + marks + nsize
+            joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U, 1U))
+            tmp :@char (cast: (@char) Memory\count_size\allocate(total + 5U, 1U))
+            if: joined = 0 || tmp = 0
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            Memory\destination_source_count\copy(joined folder fsize)
+            if: marks = 1U
+                joined[fsize] := Platform\separator_byte\read()
+            Memory\destination_source_count\copy(joined + fsize + marks, (cast: (@char) name\storage), nsize)
+            joined[total] := 0
+            Memory\destination_source_count\copy(tmp joined total)
+            Memory\destination_source_count\copy(tmp + total, ".tmp", 4U)
+            tmp[total + 4U] := 0
+            stream :@ Platform\path_mode\open(tmp "wb")
+            if: stream = 0
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            wrote :size_t Platform\stream_bytes_count\write(stream, bytes, count)
+            Platform\stream\close(stream)
+            if: wrote != count
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            failed :int L1Platform\replace_file\run(tmp joined)
+            Memory\address\free(joined)
+            Memory\address\free(tmp)
+            return: failed
+        ---
     path:
         path :@char
         return: @
@@ -176,6 +272,11 @@ Platform:
                 current:
                     return: c._getcwd(buffer, (cast: (int) size))
                 ---
+            separator_byte:
+                return: int
+                read:
+                    return: 92
+                ---
             ---
         default:
             size_t:
@@ -236,3 +337,9 @@ Platform:
                 return: @char
                 current:
                     return: c.getcwd(buffer size)
+                ---
+            separator_byte:
+                return: int
+                read:
+                    return: 47
+                ---

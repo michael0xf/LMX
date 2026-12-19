@@ -2,9 +2,8 @@
 
 Ordered by Opus: item 2 of [the order](FIRST-SELF-TRANSLATION-20261218.md), on paper, so that it can be written
 without a second reading. No code. I read the methods and the lines named here and ran nothing. **D** marks a
-derivation of mine; **silent** means that no document sentence decides the point. Cells marked *asked* wait for an
-inventory by Haiku (the record TYPEs the reach names, the includes of `os:` blocks, the doors that only Python
-declares, the constants).
+derivation of mine; **silent** means that no document sentence decides the point. The cells that waited for an
+inventory are filled from section 7, which I made myself on 19 December at the lead's order.
 
 Scope: the 64 kernel modules that today's chain program reaches ([COMPONENTS](COMPONENTS-20261218.md)). Lines are
 those of `lmx-dev/kernel-3/kernel` at `main`.
@@ -46,12 +45,12 @@ In the order in which the C text has to appear.
 
 | # | Part | The record today | From the record to the L1 root | From the L1 root to C |
 | --- | --- | --- | --- | --- |
-| 1 | The includes of system headers | An `include: "<…>"` item at the top of a module: 57 lines in 42 reached modules, eight different headers (`<stddef.h>`, `<stdint.h>`, `<string.h>`, `<stdlib.h>`, `<stdio.h>`, `<float.h>`, `<limits.h>`, `<dirent.h>`; Haiku's census, section 3), and `<time.h>` in `layout.lm2:3`. Includes inside an `os:` block: *asked*. | `LowerPlan\unit_arena_text_to_int\includes` (`lower_unit.lm2:355-396`): for every module that holds a method of the unit or a registry, its `include` items, each written once (`…\lines`, `:487-519`), and those of the branch of an `os:` block that the target selects, else `default`. | `L1EmitHeader parts\includes` (`l1_emit_header.lm2:241`), which calls the receiver `L1Receivers\include_text`. |
+| 1 | The includes of system headers | An `include: "<…>"` item at the top of a module: 57 lines in 42 reached modules, eight different headers (`<stddef.h>`, `<stdint.h>`, `<string.h>`, `<stdlib.h>`, `<stdio.h>`, `<float.h>`, `<limits.h>`, `<dirent.h>`; Haiku's census, section 3), and `<time.h>` in `layout.lm2:3`. Includes inside an `os:` block: section 7.2. | `LowerPlan\unit_arena_text_to_int\includes` (`lower_unit.lm2:355-396`): for every module that holds a method of the unit or a registry, its `include` items, each written once (`…\lines`, `:487-519`), and those of the branch of an `os:` block that the target selects, else `default`. | `L1EmitHeader parts\includes` (`l1_emit_header.lm2:241`), which calls the receiver `L1Receivers\include_text`. |
 | 2 | Foreign types: the header and the check of a foreign scalar | `timespec` and `time_t` with `foreign: "<time.h>"` and `scalar: longlong` (`layout.lm2:7-13`) | `…\records` leaves a record that holds `foreign` to its include (`lower_unit.lm2:459-465`). | The receiver of `sys.c\layout:` (`layout.lm2:1137`): `L1Receivers\layout_unit_text` (`l1_receivers.lm2:302-348`) prints each foreign header once and the C99 assertions of a foreign scalar (`scalar_check\write`, `:186`). Who calls it for a unit I have not traced: the header writer itself prints nothing for a foreign item (`l1_emit_header.lm2:6`). |
-| 3 | The layouts of the records | One registry: the group `layout:` of `layout.lm2:4-1136`, 115 records, every one a group of typed fields in the order of the C layout. All the record TYPEs I looked up are there (`KernelLmx`, `KernelArena`, `ThreadFields`, `P0Document`, `WalkState`, `LowerText`, `BindingWalk`, `L1CUses`, …). Which of them the reach names, and whether any record TYPE is declared outside it: *asked*. | `…\registries` (`:397-425`) finds a `layout` group at the root of a module and gives it to `…\records` (`:449-486`), which writes `struct: Name` and each field as `name :TYPE 0`. It writes the WHOLE registry, not the records that the methods touch. | `L1EmitHeader parts\forwards` (`:268`: a forward declaration of every struct) and `parts\definitions` (`:298`: the definitions), by `L1EmitDecl\struct_forward_text` and `struct_def_text`. |
-| 4 | Type aliases, enumerations, function-pointer types | Signatures written `Name :: DATA` (for example `Calls\Host`, used as `entry :@Calls\Host`). The constant groups that methods read by path (`Executor\state\opened`): *asked*, whether they become C text at all. | For function-pointer types: «absent» as a general writer. The old plan writes its own `fnptr:` lines as literals for its frame protocol (`lower_unit.lm2:254`, `:642`), which go. | `parts\aliases` (`:255`), `parts\enums` (`:281`), `parts\definitions` (`:298`, the `fnptr:` items). |
+| 3 | The layouts of the records | One registry: the group `layout:` of `layout.lm2:4-1136`, 115 records, every one a group of typed fields in the order of the C layout. All the record TYPEs I looked up are there (`KernelLmx`, `KernelArena`, `ThreadFields`, `P0Document`, `WalkState`, `LowerText`, `BindingWalk`, `L1CUses`, …). Which of them the reach names: section 7.2. No record TYPE is declared outside it. | `…\registries` (`:397-425`) finds a `layout` group at the root of a module and gives it to `…\records` (`:449-486`), which writes `struct: Name` and each field as `name :TYPE 0`. It writes the WHOLE registry, not the records that the methods touch. | `L1EmitHeader parts\forwards` (`:268`: a forward declaration of every struct) and `parts\definitions` (`:298`: the definitions), by `L1EmitDecl\struct_forward_text` and `struct_def_text`. |
+| 4 | Type aliases, enumerations, function-pointer types | Signatures written `Name :: DATA` (for example `Calls\Host`, used as `entry :@Calls\Host`). The constant groups that methods read by path (`Executor\state\opened`): section 7.2; they need no C text. | For function-pointer types: «absent» as a general writer. The old plan writes its own `fnptr:` lines as literals for its frame protocol (`lower_unit.lm2:254`, `:642`), which go. | `parts\aliases` (`:255`), `parts\enums` (`:281`), `parts\definitions` (`:298`, the `fnptr:` items). |
 | 5 | Prototypes of C doors | None is needed where a system header declares the symbol: 26 of the 38 doors of the reach (`c.malloc`, `c.fopen`, `c.memcpy`, …). | — | A `prototype:` item would be printed by `parts\prototypes` (`:354`); the kernel's sources hold none that I saw. |
-| 6 | The doors that no system header declares | Atomics, 6 names used in `memory.lm2:141-162`: no record. The tls places, 3 names: the registry `tls:` under `sys.c\tls:` (`thread_tls.lm2:1-5`). The callback carrier, 2 names (`platform.lm2:117-120`): no record. `c.L1CUses`: the record `layout.lm2:504`, reached through the door. Where Python declares each today: *asked*. | The `tls` registry is copied as written by `…\registries` (`:415-420`). | `L1Headers\arena_unit\tls` and `L1Receivers\tls_unit_text` (`l1_unit.lm2:30`, `:39`), with `tls_fields` (`l1_receivers.lm2:268`) and `tls_runtime` (`:289`); `L1Receivers\atomic_text\unit` (`:259-262`). Both are printed only when a function of the unit uses them (`c_uses`, `l1_unit.lm2:31-45`). |
+| 6 | The doors that no system header declares | Atomics, 6 names used in `memory.lm2:141-162`: no record. The tls places, 3 names: the registry `tls:` under `sys.c\tls:` (`thread_tls.lm2:1-5`). The callback carrier, 2 names (`platform.lm2:117-120`): no record. `c.L1CUses`: the record `layout.lm2:504`, reached through the door. Where Python declares each today: section 7.2. | The `tls` registry is copied as written by `…\registries` (`:415-420`). | `L1Headers\arena_unit\tls` and `L1Receivers\tls_unit_text` (`l1_unit.lm2:30`, `:39`), with `tls_fields` (`l1_receivers.lm2:268`) and `tls_runtime` (`:289`); `L1Receivers\atomic_text\unit` (`:259-262`). Both are printed only when a function of the unit uses them (`c_uses`, `l1_unit.lm2:31-45`). |
 | 7 | The prototypes of the unit's own functions | No record is needed: they follow from the methods. | — | `L1EmitFn\unit_text` with `prototypes := 1` (`l1_unit.lm2:26`): "one line each, static unless exported, so that every method is declared before its use" (`l1_unit.lm2:3-5`). |
 
 ## 2. The order C needs, and who gives it
@@ -109,7 +108,7 @@ The lead asked for the list of the reach, not of the whole kernel. Three of the 
 - **The record layouts** come as one registry of 115 records. `…\records` prints all of them. Printing only the
   touched ones would need the closure of the TYPEs that the functions name, through fields by value and by
   pointer; no method does that today, and an unused struct definition costs nothing in C. **D:** print the whole
-  registry in the first self-translation. The number the reach really names: *asked*.
+  registry in the first self-translation. The reach names 58 of the 115 (section 7.2).
 - **The tls and atomic texts** are already printed only when used.
 
 ## 5. What the three methods of the old plan need
@@ -231,8 +230,8 @@ follows from one rule: its parameters are the inputs of that group in their orde
 Of these files the tool's program keeps `thread.lm2` and `thread_mail.lm2` (the mailbox of the one Thread); `calls`,
 `manager`, `callback`, `process_deadline`, `running_work` and `actual_attempt` are not reached today, and `post` and
 `deliver` leave with the parser service ([COMPONENTS](COMPONENTS-20261218.md)). So the general printer has at
-most eight signatures to print in the first self-translation, those of `Thread` and `ThreadMail`. Which of the
-eight a reached method really names, and the typedef text of each: *asked* (Haiku's trace).
+most eight signatures to print in the first self-translation, those of `Thread` and `ThreadMail`. The trace is in
+section 7.4; it changes this estimate.
 
 ### 6.4 Does the tool reach the callback carrier and the thread parts of `platform.lm2`?
 
@@ -243,14 +242,12 @@ What the source shows (`platform.lm2:112-238`):
   `:219-232`), which starts an OS thread.
 - The thread parts are the `os:` block's `id` (`c.pthread_self`), `read` (`c.clock_gettime`), `ms\milliseconds`
   (`c.nanosleep`, `c.sched_yield`).
-- The `os:` block holds no include: `<pthread.h>`, `<sched.h>` and `<windows.h>` are named by no `include:` item of
-  `platform.lm2` (its four are `<stdio.h>`, `<stdlib.h>`, `<limits.h>`, `<dirent.h>`). Where they come from today:
-  *asked*. If only Python adds them, they are a fifth thing written by hand (section 3).
+- Corrected 19 December: I wrote here that the `os:` block holds no include. It does: `platform.lm2` has a second
+  `os:` block at its top (`:5-13`) with the includes of each branch (section 7.2). They are records, not written
+  by hand.
 
-Which chain of calls reaches each, and whether every chain passes through the parts that leave the tool (the
-parser service, `Post`, `Deliver`, `Schedule`, `Settle`, `ThreadMail`): *asked*. My expectation, **not verified**:
-the carrier and the sleep are reached only through them, and the clock through `Clock` from the turn limit of a
-Thread, which `Thread … create` takes even for the one Thread.
+Which chain of calls reaches each: section 7.3. My expectation written here before the trace was half wrong: the
+carrier IS reached without the mail, through the release of an arena.
 
 ### 6.5 Road c: does a method FIND its current Thread, or receive it?
 
@@ -277,7 +274,7 @@ And the Thread is reachable from what a kernel method already receives: the root
 one Message and is "not accessed concurrently by several threads" (`K:257-258`). Most kernel methods take the arena
 as their first formal.
 
-**Who reads the three places today** (the whole kernel; the reach of each is Haiku's, *asked*):
+**Who reads the three places today** (the whole kernel; the reach of each is in section 7.3):
 
 | Place | Written | Read | For what |
 | --- | --- | --- | --- |
@@ -303,3 +300,100 @@ as the hidden context argument, and never searched. The counters leave the produ
 them; where a test of today needs such a count, the test gets it another way or goes, decided test by test. So
 the `tls:` registry, the key and its runtime text, and `counts.lm2` are removed. The work is item 6a of
 [the order](FIRST-SELF-TRANSLATION-20261218.md), with the call sites.
+
+## 7. The inventory and the two traces (fable_pc, 19 December, at the lead's order)
+
+**How it was made.** A call graph of my own, by text: every method of `kernel/` and `tests/` (3 036), every path in
+a method's body that resolves to a method, absolute or relative, and the calls `sys.fromLmx(…)`. From
+`FlatDriver\arena_to_int\unit` it reaches 1 236 kernel methods; Haiku's census, made from resolved names, has
+1 246, and the counts by module are equal or within a few for every module. **The tool's reach** below is the same
+graph with `sys\fromLmx` and `ParserService` cut, as the lead decided: 1 160 kernel methods (76 leave: `post` 17,
+`ownership` 8, `runtime_records` 6, `memory` 6, `message` 5, `types` 5, …).
+
+**What only a run can confirm.** The graph follows no call through a pointer, and a method that is named but
+never executed counts as reached. Where a sentence below depends on a value at run time, it says so.
+
+### 7.2 The inventory
+
+1. **The record TYPEs.** Of the 115 records of `layout.lm2` the tool's reach names 58 (the most named: `KernelLmx`
+   in 824 methods, `KernelArena` 787, `BindingWalk` 274, `L1CUses` 134, `WalkState` 88, `KernelTypeFields` 74).
+   Eight more are named only through `sys.fromLmx` (`BuilderStep`, the four `Post…Fields`, `ScheduleFields`,
+   `time_t`, `timespec`). 49 are named by no reached method (the `Executor…`, `P0…`, `Lower…`, `Reparent…`,
+   `Service…`, `Translation…` records and the like). **No record TYPE is declared outside the registry:** every
+   other pointer TYPE written in `kernel/` is a signature or an `API` table (7.4), or stands in a literal of the
+   old lowering.
+2. **The includes of an `os:` block.** `platform.lm2:5-13`: under `win:` `<windows.h>`, `<direct.h>`; under
+   `default:` `<pthread.h>`, `<sched.h>`, `<time.h>`, `<unistd.h>`. `l1_platform.lm2:11-15`: `<windows.h>`,
+   `<direct.h>`; `<unistd.h>`. No other module has one. `LowerPlan … includes` takes the branch the target names
+   (`lower_unit.lm2:374-394`). So the headers of `pthread_self`, `sched_yield`, `nanosleep`, `clock_gettime` are
+   records.
+3. **The doors that no system header declares.**
+
+   | Door | Its LMX source | Its Python source |
+   | --- | --- | --- |
+   | `LMX_ATOMIC_*` (6) | none; the literal of `l1_receivers.lm2:262` | `lmx-dev/bootstrap/runtime.py:943-955` |
+   | `lmx_thread_current`, `lmx_counts`, `lmx_unattributed` | the registry `thread_tls.lm2:1-5` | `runtime.py:963` (`thread_local_declarations`), with the pthread text at `:975` |
+   | `lmx_callback_done`, `lmx_callback_release` | none in the new route; as L1 text in a literal of the old lowering, `lower_callback.lm2:34-54` | `runtime.py:736`, `:778`: C functions with bodies |
+   | `L1CUses` | the record `layout.lm2:504` | — |
+
+4. **The constants.** `kernel/` has 69 groups that hold only typed literals. The tool's reach reads 23 of them at
+   1 247 places (`Printer\field` 332, `Static\operators` 139, `Static\states` 107, `Expression\kinds` 85,
+   `Binding\denotes` 80, `Operand\uses` 62, …). They need no C text: the kernel's own note says a path to "places
+   of literal values only … is replaced by the literal (the group of constants)" (`record_words.lm2:8`). Whether
+   the walk does so for each of the 23 is for Sonnet's run to show; I read the note, not the walk.
+
+### 7.3 Trace A: the callback carrier, the thread parts and the tls places
+
+| Door | Method | In the tool's reach | The chain |
+| --- | --- | --- | --- |
+| `lmx_callback_done` | `Platform\callback_release\done` (`platform.lm2:119`) | **Yes, without the mail** | `Arena\arena\release` → `attached_ready` (`arena.lm2:190-193`) |
+| `lmx_callback_release` | `Platform\callback_release\release` (`:116`) | **Yes, without the mail** | `Arena\arena\release` → `release_attached` (`arena.lm2:194-202`) |
+| `lmx_callback_arm`, `pthread_create` | `Platform\carrier_callback\start` (`:220`) | No | — |
+| `pthread_self` | `Platform\id` (`:183`) | No | — |
+| `clock_gettime` | `Platform\read` (`:188`) | No | — |
+| `sched_yield`, `nanosleep` | `Platform\ms\milliseconds` (`:202`) | Only through what leaves | `sys\fromLmx` → `ParserService … awaited`; and in today's driver `Settle … one_level` (`tests/flat_driver.lm2:26`) |
+| `lmx_thread_current` | `Thread\ref_lmx\current` (`thread.lm2:59`) | Yes | `Arena\chunk_size\create` (`arena.lm2:33`) |
+| `lmx_counts`, `lmx_unattributed` | `Counts\add\run` (`counts.lm2:19`) | Yes | `Memory\count_size\allocate` → `Memory\observed\allocation` (`memory.lm2:94`, `:127`) |
+| the atomics | `Memory\cell\acquire` (`memory.lm2:186`), `Memory\cell_value\release` (`:193`) | Yes | `Arena\arena\release` (`arena.lm2:176`); `Arena … allocate` (`arena.lm2:107`) |
+| the atomics | the other seven methods of `memory.lm2:139-176` | Only through what leaves | the parser service; in today's driver `Settle` and `ThreadMail … close` |
+
+**The callback carrier is the finding.** Releasing an arena asks `Platform\callback_release\done` and
+`…\release` for the arena's packet, both under `if: arena\context != 0` (`arena.lm2:191`, `:199`). `arena\context`
+is set in one place, `thread.lm2:673` (`sys.c\callback`), which the tool does not reach. So with one Thread the
+two calls are never executed (a run confirms it), but the C of the unit still names two functions that must be
+declared and LINKED. Their bodies exist today only in Python, or as a literal of the old lowering. This is one
+more thing written by hand (section 3), and the one of them that a unit of the new route cannot leave out.
+
+### 7.4 Trace B: the function-pointer types
+
+**No method reached from the unit entry names any of the thirty signatures.** They are used in one place each: the
+`API` table at the top of its module, a record of method pointers:
+
+- `Thread\API` (`thread.lm2:6-10`): `enter`, `leave`, `running` of TYPE `@Call`; `current` of TYPE `@Current`;
+- `ThreadMail\API` (`thread_mail.lm2:8-12`): `accept`, `take`, `count`, `close`;
+- `Post\API` (`post.lm2:30-34`), `Deliver\API` (`deliver.lm2:17`), `Manager\API` (`manager.lm2:9`),
+  `manager_running.lm2:3`.
+
+A method takes the ADDRESS of such a table when a Thread is made: `(fields\mail_api)@ := @(ThreadMail\API)`
+(`thread.lm2:178`, in `Thread\arena_graph_limit_view\create`), `(fields\api)@ := @API` (`thread.lm2:233`),
+`Post\arena\create` (`post.lm2:66`), `Manager\arena_owner\create` (`manager.lm2:42`). The one call through such a
+pointer in the kernel is `manager.lm2:198`.
+
+Making the one Thread is not in the reach of the unit entry, but the stub's `main` does it. With
+`Thread\arena_graph_limit\create` and the close of the mailbox added (today's `FlatDriver\run`, the parser
+service cut), the reach grows by 268 kernel methods: `thread` 45, `post` 31, `collection` 29, `reparent` 17,
+`service` 13, `graph_transfer` 13, `manager` 13, `retention` 11, `arena` 9, `thread_mail` 8, `ownership` 8,
+`child` 8, `message` 7, … So what the stub really pulls in is far more than the six steps of the build-tool note
+suggest, and it depends on which of `Settle` and `ThreadMail … close` the smallest stub keeps.
+
+**Two consequences, for the lead.**
+
+1. **What the general printer must print**, once a Thread is made: the typedefs of `Thread\Call` and
+   `Thread\Current`, of the four of `ThreadMail` and the four of `Post`, and of `Manager`'s six if
+   `Manager\arena_owner\create` stays reached. Each follows from one rule: `Name :: @(Group\data)` gives
+   `typedef R (*Name)(the inputs of Group\data in order)`, `R` its `return:`.
+2. **The `API` tables are places of the program's own graph that the tool's code names.** `@API` is "the address
+   of a directly named Structure itself" (`html/LMX_semantics.en.md:2114`). After `RecordWords` these are the
+   first such places found, and they stand on the stub's path. So either the program's graph is there at start
+   (A3 of the first note), or these tables need another home; the author's words of 18 December say where a
+   table lies: «Куда вы например таблицы положите? Они могут лежать только в графе в виде структур.»

@@ -97,12 +97,6 @@ L1EmitExpr:
         zero_type:
             return: "sys\\c\\zero takes one foreign object TYPE c.T (L2 section 21)"
         ---
-        unwritten_operation:
-            return: "an operation of this use (a suffix, a conditional, a path of steps) is not written yet (section 7l)"
-        ---
-        address_operation:
-            return: "the address @ written as an operation of the table is not written yet (section 7l)"
-        ---
         not_type:
             return: "the first actual of sys\\alignof and sys\\c\\zero is a TYPE in binding's log; this word is bound to another kind (section 7s)"
         ---
@@ -261,10 +255,6 @@ L1EmitExpr:
         kind :int
         return: int
         write:
-            if: kind = 3 || kind = 4 || kind = 5
-                return: refusal\refuse(rule\unwritten_operation(), name)
-            if: kind = 6
-                return: refusal\refuse(rule\address_operation(), name)
             int: nested := 0
             if: count != 0U
                 parent :@L1ExprJob (jobs + (count - 1U))

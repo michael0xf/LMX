@@ -46,17 +46,15 @@ L1Graph:
                 return: 0
             if: Operations\list_name_to_ref_sign\row(list name) = 0
                 return: 0
+            # a name that begins with @ is an address or a dereference: it keeps its present branch, whatever its kind in the table
             if: first = '@'
-                return: 6
+                return: 0
+            # the operation writer writes a two-sided sign (kind 1) and a prefix (kind 2); a suffix, a conditional and a path keep their present branches
             kind :int Operations\list_node_to_int\usage(list node)
             if: kind = 1 && length(node) = 2U
                 return: 1
-            if: (kind = 2 || kind = 3) && length(node) = 1U
-                return: kind
-            if: kind = 4 && length(node) = 3U
-                return: 4
-            if: kind = 5 && length(node) >= 2U
-                return: 5
+            if: kind = 2 && length(node) = 1U
+                return: 2
             return: 0
     ---
     operation_sign:

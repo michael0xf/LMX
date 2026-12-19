@@ -168,8 +168,8 @@ L1EmitExprCheck:
             # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
             if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
                 return: 52
-            # sys\alignof of a TYPE needs the binding log (section 7s); the TYPE spellings are checked by the unit case of sys\alignof
-            if: refused\expect("x: sys\\alignof(@byte)" L1EmitExpr\rule\type_class()) != 0
+            # a pointer TYPE needs no binding log: its size and alignment are a pointer's, so sys\alignof(@byte) is written as the offsetof of a struct
+            if: written\expect("x: sys\\alignof(@byte)" "offsetof(struct { char c; unsigned char * v; }, v)") != 0
                 return: 53
             if: refused\expect("x: sys\\alignof(@)" L1EmitExpr\rule\type_class()) != 0
                 return: 54

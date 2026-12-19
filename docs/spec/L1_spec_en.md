@@ -483,6 +483,10 @@ A bare `[]:` field of a C record is a language Array (§20), not a C array. Head
 <a id="lowlevel-expression"></a>
 ## 22. Expressions and control
 
+A literal that the graph still holds as its spelling is lowered as that spelling, wherever an expression stands: the
+numbers and character constants of LMX follow the C99 model ([grammar 1.3](../../html/LMX_grammar.en.md#numbers)), and the
+TYPE of the value is chosen before the L1 text is written. A block string and a raw string are written by their value.
+
 L1 lowers C arithmetic, logic, bitwise operations, `++/--`, and ordinary control flow. Source `=` in a comparison becomes `==`; assignment is `target := expression` (§19). `target: expression` is the same Frame as `target(expression)`, a call, because the clean graph keeps no written form ([grammar 2.2](../../html/LMX_grammar.en.md#empty-colon): `f: ()` is `f(())`). `switch` permits C fallthrough, unlike L3 `match`. L1 `throw/catch/finally` with a machine service payload does not define typed L2/L3 failures.
 
 <a id="lowlevel-sync"></a>

@@ -1897,29 +1897,35 @@ Walk:
                 source := Names\arena_bytes_count\intern(arena (cast: (@char) source\storage) + ats length(source) - ats)
             if: source = 0
                 return: 0
-            top :@KernelLmx state\method
-            while: top != 0 && top\parent != 0
-                top := top\parent
-            if: top = 0
-                return: 0
-            roots :@@ (cast: (@@) top\storage)
+            # the root that the import names is one fact of the tree: the last one found is kept (no table), and the cells are asked their NAME first, the cheap question, the kind only of a cell of that name
             owner :@KernelLmx 0
-            at :size_t 0U
-            while: at < length(top) && owner = 0
-                if: Printer\arena_place\field(arena roots + at) = Printer\field\frame && Names\arena_slot\lookup(arena roots + at) = source
-                    owner := (cast: (@KernelLmx) (roots + at)@)
-                at := at + 1U
-            if: owner = 0
-                return: 0
+            if: state\import_word = source && state\import_owner != 0
+                owner := state\import_owner
+            else:
+                top :@KernelLmx state\method
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                if: top = 0
+                    return: 0
+                roots :@@ (cast: (@@) top\storage)
+                at :size_t 0U
+                while: at < length(top) && owner = 0
+                    if: Names\arena_slot\lookup(arena roots + at) = source && Printer\arena_place\field(arena roots + at) = Printer\field\frame
+                        owner := (cast: (@KernelLmx) (roots + at)@)
+                    at := at + 1U
+                if: owner = 0
+                    return: 0
+                state\import_word := source
+                state\import_owner := owner
             cells :@@ (cast: (@@) owner\storage)
             first :@KernelLmx 0
-            at := 0U
-            while: at < length(owner)
-                if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = name
+            count :size_t 0U
+            while: count < length(owner)
+                if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
                     state\named := state\named + 1
                     if: first = 0
-                        first := (cast: (@KernelLmx) (cells + at)@)
-                at := at + 1U
+                        first := (cast: (@KernelLmx) (cells + count)@)
+                count := count + 1U
             return: first
     ---
     state_holder_name_to_ref_lmx:

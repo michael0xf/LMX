@@ -716,3 +716,162 @@ REFUSED 207 1:13 an expression that the rules of the operations refuse
 == sign_assign_glued_refused 5 70 0
 x:=5
 REFUSED 207 1:2 an expression that the rules of the operations refuse
+== index_on_group 7 115 0
+(x)[0]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    structure fields=1
+      atom "x"
+    atom "0"
+== index_on_cast_group 30 339 0
+(cast: (@char) x\\storage)[0]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    structure fields=1
+      frame head="cast" body=structure fields=2
+        structure fields=1
+          frame head="@" body=structure fields=1
+            atom "char"
+        frame head="\" body=structure fields=2
+          atom "x"
+          atom "storage"
+    atom "0"
+== index_after_neq 12 178 0
+a != (x)[0]
+structure fields=1
+  frame head="!=" body=structure fields=2
+    atom "a"
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+== index_before_neq 12 178 0
+(x)[0] != b
+structure fields=1
+  frame head="!=" body=structure fields=2
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+    atom "b"
+== index_in_or_chain 22 316 0
+a || (x)[0] != c || b
+structure fields=1
+  frame head="||" body=structure fields=2
+    frame head="||" body=structure fields=2
+      atom "a"
+      frame head="!=" body=structure fields=2
+        frame head="var[]" body=structure fields=2
+          structure fields=1
+            atom "x"
+          atom "0"
+        atom "c"
+    atom "b"
+== index_on_address_group 8 162 0
+(@e)[i]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    structure fields=1
+      frame head="@" body=structure fields=1
+        atom "e"
+    atom "i"
+== index_word_under_address 6 119 0
+@e[i]
+structure fields=1
+  frame head="@" body=structure fields=1
+    frame head="e[" body=structure fields=1
+      atom "i"
+== index_then_postfix_address 8 167 0
+(x)[0]@
+structure fields=1
+  frame head="var@" body=structure fields=1
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+== index_chained_group 10 181 0
+(x)[0][1]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+    atom "1"
+== index_spaced_array_stays 8 94 0
+(x) [0]
+structure fields=2
+  structure fields=1
+    atom "x"
+  Square structure fields=1
+    atom "0"
+== index_on_call 8 135 0
+f(a)[i]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "i"
+== index_chained_word 8 136 0
+m[i][j]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="m[" body=structure fields=1
+      atom "i"
+    atom "j"
+== index_word_stays 5 74 0
+m[i]
+structure fields=1
+  frame head="m[" body=structure fields=1
+    atom "i"
+== index_in_assignment 17 265 0
+a := m[i][j] + 1
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "a"
+    frame head="+" body=structure fields=2
+      frame head="var[]" body=structure fields=2
+        frame head="m[" body=structure fields=1
+          atom "i"
+        atom "j"
+      atom "1"
+== index_chained_call 11 201 0
+f(a)[i][j]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="var[]" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "a"
+      atom "i"
+    atom "j"
+== index_call_argument 11 184 0
+f(g(a)[i])
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="var[]" body=structure fields=2
+      frame head="g" body=structure fields=1
+        atom "a"
+      atom "i"
+== index_path_step 11 198 0
+s\\m[i][j]
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "s"
+    frame head="var[]" body=structure fields=2
+      frame head="m[" body=structure fields=1
+        atom "i"
+      atom "j"
+== index_then_path_step 9 82 0
+(x)[0]\y
+REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+== index_under_address_call 9 184 0
+@f(a)[i]
+structure fields=1
+  frame head="@" body=structure fields=1
+    frame head="var[]" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "a"
+      atom "i"
+== slice_of_call 10 82 0
+f(a)[1:2]
+REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch

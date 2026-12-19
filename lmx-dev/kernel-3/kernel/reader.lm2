@@ -217,6 +217,44 @@ Reader:
             list\ops := 0
             return: 0
     ---
+    state_list_index_to_int:
+        state :@ReadState
+        list :@ReadList
+        size_t: at
+        return: int
+        # A closer that a [ is glued to (`(x)[0]`, `f(a)[i]`, `m[i][j]`, `(cast: (@char) x\storage)[0]`): the item the closer completes is complete, and the [ begins its index
+        # (grammar 2.5 :503, :745). The list is not closed: it is reopened as that index, its head `var[]` and its first position the item; the contents of the brackets follow
+        # and the closer `]` closes it as any list does, into the place the item had, so that `m[i][j]` is the index of `m[i]`. The head `var[]` is the derivation of opus
+        # (19 December: OPERATION_FORMS 7.2 and 301, after the postfix forms `var++` and `var@`); it cannot collide with a word's index `word[` or with a standalone Array `[`
+        reopen:
+            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
+            if: made = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            # the name of the closed list goes to the item as `close` gives it to a headed list (`f` of `f(a)`, `m[` of `m[i]`): the item keeps its own head
+            # as the first position of the index; the head `var[]` is the head of the index only
+            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            head :@KernelLmx Names\arena_bytes_count\intern(state\arena "var[]" 5U)
+            if: head = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            # the made Structure has taken the operations of the list: `made` released them (and cleared list\ops) when it closed the list. The reopened list gets fresh
+            # operations, as a pushed list does, so that nothing of the closed expression waits in it
+            list\ops := Operations\list_to_ref_list\fresh(state\template)
+            if: list\ops = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            outcome :int Operations\list_item_to_int\value(list\ops (cast: (@) made))
+            if: outcome < 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: outcome != 0
+                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            list\head := head
+            list\kind := Reader\kind\bracket
+            list\closer := ']'
+            list\opened := at + 1U
+            list\mark := 1
+            state\at := at + 2U
+            return: 0
+    ---
     state_list_event_to_int:
         state :@ReadState
         list :@ReadList
@@ -918,6 +956,10 @@ Reader:
             # (the byte @ is a word byte of the scanner but no word: `(p)@` is the dereference of a group, a suffix sign)
             if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
                 return: Reader\state_code_at_message\refuse(state 99 at + 1U "form not written yet: a word glued after a closing bracket")
+            # a [ glued to the closer that closes this list: the item that the closer completes is complete, and the [ begins its index (grammar 2.5 :503, :745), so the
+            # list is reopened as that index, and not closed here (state_list_to_int\reopen)
+            if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
+                return: Reader\state_list_index_to_int\reopen(state list at)
             if: state\column_count > list\level
                 state\column_count := list\level
             lead :int (list\closer = '}' && list\tail != 0)

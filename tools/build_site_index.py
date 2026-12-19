@@ -1404,7 +1404,9 @@ def stage_site(target, docs, search_inputs):
     # Keep the normal site tree. Other project trees stay outside.
     # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
     # sync verify rejects non-site top-level paths under public lmx/.
+    # html/ may cite LMX_blog/; stage only those linked journal files.
     site_roots = {"docs", "html"}
+    linked_extra_roots = {"LMX_blog"}
     # Adapter plan/catalog and native bodies are huge. Bulk-copy still skips
     # bindings/source|native, but linked_documents() must keep the few paths
     # operator pages open in the reader — omitting them made those fetches 404.
@@ -1422,7 +1424,7 @@ def stage_site(target, docs, search_inputs):
     filters = jekyll_filters()
     published = set()
     for name in linked_documents(seeds, base, filters):
-        if name.parts[0] not in site_roots:
+        if name.parts[0] not in site_roots and name.parts[0] not in linked_extra_roots:
             continue
         published.add(name)
         dest = target / name

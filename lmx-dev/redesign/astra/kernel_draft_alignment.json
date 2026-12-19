@@ -798,7 +798,7 @@
       "target": "lmx-dev/kernel-draft/tests/flat_unit_probe.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/flat_unit_probe.lm2",
       "previousActiveSha256": null,
-      "sha256": "55b83474231b0c69b16ee866b6bf2f90fd1f77988256ae1411dd32a458c4f44e"
+      "sha256": "88e8a56bb78ce0ea5f2a7c456f98b120a943d2e7169ec280816e102406455de2"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/kernel_lines_check.lm2",
@@ -2231,7 +2231,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/flat_unit_probe.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/flat_unit_probe.lm2",
       "previousActiveSha256": null,
-      "sha256": "55b83474231b0c69b16ee866b6bf2f90fd1f77988256ae1411dd32a458c4f44e"
+      "sha256": "88e8a56bb78ce0ea5f2a7c456f98b120a943d2e7169ec280816e102406455de2"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/kernel_lines_check.lm2",

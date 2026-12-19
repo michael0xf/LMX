@@ -14,7 +14,7 @@ FlatUnitProbe:
         arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
         if: arena = 0
             return: 3
-        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 3600000U)
         if: thread = 0
             return: 4
         if: ParserService\arena_thread\start(arena thread) != 0
@@ -44,6 +44,21 @@ FlatUnitProbe:
             Memory\destination_source_count\copy(text raw count)
             text[count] := 0
             Memory\address\free(raw)
+            # LMX_FLAT_DECLS names the file of the declarations (below the root, as the source is): the unit is then printed the way the driver of the flat route prints it, with no Binding, from the two
+            # texts that the driver dumped (LMX_FLAT_DUMP): the L1 writers are tried on them without the walk
+            decl_path :@char Platform\name\environment("LMX_FLAT_DECLS")
+            if: decl_path != 0
+                decl_count :size_t 0U
+                decl_raw :@char TestFile\root_path_out_count\read(root decl_path @decl_count)
+                if: decl_raw = 0
+                    return: 6
+                decl_text :@char (cast: (@char) Memory\count_size\allocate(decl_count + 1U 1U))
+                if: decl_text = 0
+                    return: 7
+                Memory\destination_source_count\copy(decl_text decl_raw decl_count)
+                decl_text[decl_count] := 0
+                Memory\address\free(decl_raw)
+                return: FlatUnitProbe\arena_text_to_int\flat(arena text decl_text)
             return: FlatUnitProbe\arena_text_to_int\print(arena text "include: \"<stddef.h>\"\n")
     ---
     arena_text_to_int:

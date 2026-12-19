@@ -1,10 +1,8 @@
 """Fresh-process reader of bootstrap graphs; no LMX or C program execution."""
 from __future__ import annotations
-import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 
@@ -89,63 +87,6 @@ def build(request):
     return result
 
 
-def blocks(text):
-    anchor=''; fence=None; body=[]; start=0; found=[]
-    for line_number,line in enumerate(text.splitlines(keepends=True),1):
-        if fence is not None:
-            if re.match(r'^ {0,3}'+re.escape(fence[0])+r'{'+str(fence[1])+r',}\s*$',line):
-                if fence[2] in ('lmx','lm2','lm3'):
-                    found.append({'line':start,'anchor':anchor,'language':fence[2], 'text':''.join(body)})
-                fence=None;body=[]
-            else:
-                body.append(line)
-            continue
-        explicit=re.search(r'<a\s+(?:id|name)=["\']([^"\']+)["\']\s*>',line)
-        if explicit:anchor=explicit[1]
-        heading=re.match(r'^#{1,6}\s+(.+?)\s*#*\s*$',line)
-        if heading and not explicit:
-            # Explicit anchors immediately above headings remain authoritative.
-            if line_number==1 or not re.search(r'<a\s+(?:id|name)=',text.splitlines()[line_number-2]):
-                anchor=re.sub(r'[^\w\- ]','',heading[1].lower()).replace(' ','-')
-        opening=re.match(r'^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^\n]*$',line)
-        if opening:
-            fence=(opening[1][0],len(opening[1]),opening[2].lower());start=line_number+1;body=[]
-    return found
-
-
-def examples(request):
-    from syntax import BootstrapError,parse_source
-    root=Path(request['root']); items=[]
-    exceptions_path=root/'tools/lmx_dev/doc_examples.json'
-    exceptions=json.loads(exceptions_path.read_text(encoding='utf-8')) if exceptions_path.is_file() else {'examples':[]}
-    listed=exceptions.get('examples',[]) if isinstance(exceptions,dict) else exceptions
-    used=set()
-    for name in request['sources']:
-        text=(root/name).read_text(encoding='utf-8-sig')
-        for block in blocks(text):
-            body=block.pop('text');sha=hashlib.sha256(body.encode()).hexdigest()
-            item=dict(block,file=name,sha256=sha,diagnostics=[])
-            expected=next((i for i,r in enumerate(listed) if r.get('file')==name and r.get('anchor')==block['anchor'] and r.get('sha256')==sha),None)
-            try:
-                parse_source(body,name)
-                item['status']='accepted'
-            except BootstrapError as error:
-                item['status']='refused'
-                diag=diagnostic(error,name,'syntax');diag['line']+=block['line']-1;item['diagnostics']=[diag]
-            if expected is not None:
-                used.add(expected)
-                declared=listed[expected]
-                wanted=declared.get('expected','refused')
-                message=declared.get('messageContains','')
-                item['expected']=wanted
-                item['matchesExpectation']=(item['status']==wanted and (not message or any(message in d['message'] for d in item['diagnostics'])))
-            else:item['matchesExpectation']=item['status']=='accepted'
-            items.append(item)
-    stale=[dict(entry,issue='Exception does not match a current block hash') for i,entry in enumerate(listed) if i not in used and entry.get('file') in request['sources']]
-    return {'result':'passed' if not stale and all(i['matchesExpectation'] for i in items) else 'rejected',
-            'items':items,'staleExceptions':stale,'coverage':'Syntax of fenced lmx/lm2/lm3 examples only; text fences are ignored. No execution or full semantic admission.'}
-
-
 def read_revision(root,rev,name):
     environment=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
     result=subprocess.run(['git','cat-file','blob',rev+':'+name],cwd=root,capture_output=True,env=environment)
@@ -216,7 +157,7 @@ def difference(request):
 def main():
     request=json.loads(Path(sys.argv[1]).read_bytes())
     sys.path.insert(0,str(Path(request['root'])/'lmx-dev/bootstrap'))
-    functions={'catalogue_build':build,'check_doc_examples':examples,'graph_diff':difference}
+    functions={'catalogue_build':build,'graph_diff':difference}
     try: result=functions[request['operation']](request)
     except Exception as error:result={'result':'indeterminate','message':str(error),'items':[]}
     Path(request['output']).write_text(json.dumps(result,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')

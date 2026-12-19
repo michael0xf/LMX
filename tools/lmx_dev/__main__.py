@@ -103,8 +103,8 @@ def main() -> int:
     index = SpecIndex(root, Path(__file__).with_name("catalogue.json"))
     try:
         if args.command == "serve":
-            from .stdlib_server import serve
-            asyncio.run(serve(root, config))
+            from .server import create_server
+            create_server(runner).run(transport="stdio", show_banner=False)
             return 0
         if args.command == "mcp-config":
             result = {"mcpServers": {"lmx-dev": {"type": "stdio", "command": sys.executable,
@@ -117,14 +117,19 @@ def main() -> int:
                 raise ValueError("Configuration already exists; review/edit it instead of overwriting producer pins")
             result = accepted_w3(root, config)
         elif args.command == "status":
-            from .stdlib_server import status
-            result = asyncio.run(status(root, config))
+            from .server import create_server
+            result = asyncio.run(create_server(runner).call_tool("service_status", {})).structured_content
             result["server"]["session"] = "one-shot CLI process; query MCP for an already running server"
         elif args.command == "check-docs-edit":
             from .docs_audit import DocsAudit
             result = DocsAudit(root, index.catalogue).run(args.files, args.budget, args.offset,
                                                         args.limit, args.report_id)
-        elif args.command in {"catalogue-build", "query-catalogue", "check-doc-examples", "graph-diff"}:
+        elif args.command == "check-doc-examples":
+            # The fences of the documents by the native kernel-3 checker, as the service answers; the JavaScript parser
+            # of lmx-dev/js-parser is the highlighter of the site and answers nothing here.
+            from .doc_examples import check as check_examples
+            result = check_examples(root, args.files, args.offset, args.limit)
+        elif args.command in {"catalogue-build", "query-catalogue", "graph-diff"}:
             from .graph_tools import GraphTools
             graph = GraphTools(root, config)
             if args.command == "catalogue-build":
@@ -135,9 +140,6 @@ def main() -> int:
                     raise ValueError("Named query parameters must be a JSON object")
                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
                                                args.limit, args.timeout_ms, args.tree_root)
-            elif args.command == "check-doc-examples":
-                from tools.astra_mcp.documentation_backend import check_examples
-                result = check_examples(root, args.files, args.offset, args.limit)
             else:
                 result = graph.graph_diff(args.revA, args.revB, args.files, args.offset, args.limit)
         elif args.command == "permit":

@@ -55,9 +55,10 @@ class NativeSyntaxTest(unittest.TestCase):
     def make_pin(self, sha=SHA_A, closure=None):
         closure = self.closure if closure is None else closure
         inputs = ns.input_paths(self.root)
+        translator = ns.translator_hash(self.root)
         pin = {"format": ns.PIN_FORMAT, "closure": closure, "inputs": inputs, "binarySha256": sha, "sourceCommit": "c0ffee",
-               "runId": "r1", "built": "2026-12-18T07:00:00",
-               "fingerprint": ns.fingerprint(self.root, closure, ns.translator_hash(self.root), inputs)}
+               "runId": "r1", "built": "2026-12-18T07:00:00", "translator": translator,
+               "fingerprint": ns.fingerprint(self.root, closure, translator, inputs)}
         (self.root / ns.BUILD_DIR).mkdir(parents=True, exist_ok=True)
         (self.root / ns.BUILD_DIR / ns.PIN).write_text(json.dumps(pin), encoding="utf-8")
         return pin
@@ -65,11 +66,85 @@ class NativeSyntaxTest(unittest.TestCase):
     def sha_line(self, sha):
         return Done(0, f"{sha}  {ns.BINARY}\n".encode())
 
-    def test_applies_to_lm2_under_lmx_dev_and_src_only(self):
-        self.assertTrue(ns.applies("lmx-dev/kernel-3/kernel/reader.lm2"))
-        self.assertTrue(ns.applies("src\\main.lm2"))
-        self.assertFalse(ns.applies("docs/x.lm2"))
-        self.assertFalse(ns.applies("lmx-dev/notes.txt"))
+    def test_applies_to_every_lmx_source_of_the_repository(self):
+        for name in ("lmx-dev/kernel-3/kernel/reader.lm2", "src\\main.lm2", "./docs/x.lm2", "dev/k3-actors/fable/tool-draft.lm2",
+                     "docs/a.lm3", "a.lmx", "docs/A.LM2"):
+            with self.subTest(name=name):
+                self.assertTrue(ns.applies(name), name)
+        for name in ("lmx-dev/notes.txt", "docs/a.md", "C:/x.lm2", "/abs/x.lm2", "../x.lm2", "a/../x.lm2", "docs/", "x.lm2.bak"):
+            with self.subTest(name=name):
+                self.assertFalse(ns.applies(name), name)
+
+    def test_a_source_elsewhere_in_the_repository_is_answered_by_the_native_checker(self):
+        self.make_pin(SHA_A)
+        write(self.root, "dev/fable/tool.lm2", "Tool:\n    return: int\n")
+        write(self.root, "docs/example.lm3", "x :int 1\n")
+        runner = Recorder(self.sha_line(SHA_A), Done(0, b"producer: kernel-3 reader\n"), Done(0, b"producer: kernel-3 reader\n"))
+        for name in ("dev/fable/tool.lm2", "docs/example.lm3"):
+            answer = ns.check(self.root, name, ns.status(self.root, runner), runner)
+            self.assertEqual((answer["execution"], answer["result"], answer["producer"]), ("completed", "passed", "kernel-3 reader"), answer)
+            self.assertEqual(answer["file"], name)
+        # while the pin does not match, the same source is answered «unavailable» and nothing else answers in its place
+        ns._VERIFIED.clear()  # the SHA of the binary is read once per pin for the process
+        stale = ns.status(self.root, Recorder(self.sha_line(SHA_B)))
+        answer = ns.check(self.root, "dev/fable/tool.lm2", stale, Recorder())
+        self.assertEqual((answer["execution"], answer["result"], answer["producer"]), ("unavailable", "notRun", ns.NATIVE_UNAVAILABLE), answer)
+        self.assertIn("stale", answer["reason"])
+
+    def test_check_many_reads_a_list_in_one_call_and_keeps_the_order(self):
+        files = []
+        for number in range(3):
+            path = self.root / ns.BUILD_DIR / "page" / f"f{number}.lm2"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("x :int 1\n", encoding="utf-8")
+            files.append(path)
+        text = ("### 1 0\nproducer: kernel-3 reader\n### 2 2\nproducer: kernel-3 reader\n3:5: unexpected dot\n"
+                "### 3 1\nrefused: cannot read the file\n")
+        runner = Recorder(Done(0, text.encode()))
+        answer = ns.check_many(self.root, files, {"state": "fresh", "binarySha256": SHA_A}, runner)
+        argv, _kwargs = runner.calls[0]
+        self.assertEqual(argv[:6], ["wsl.exe", "-d", "Ubuntu", "--exec", "sh", ns.wsl_path(self.root / ns.WSL_MANY_SCRIPT)])
+        self.assertEqual(argv[6:], [ns.wsl_path(files[0].parent / "files.txt"), SHA_A])
+        listed = (files[0].parent / "files.txt").read_text(encoding="utf-8")
+        self.assertEqual(listed.splitlines(), [ns.wsl_path(path) for path in files])
+        self.assertEqual(answer["execution"], "completed")
+        self.assertEqual([row["exitCode"] for row in answer["results"]], [0, 2, 1])
+        self.assertEqual(answer["results"][1]["diagnostics"], [{"line": 3, "column": 5, "message": "unexpected dot"}])
+        self.assertEqual(answer["results"][2]["diagnostics"], [{"text": "refused: cannot read the file"}])
+        self.assertEqual([row["producer"] for row in answer["results"]], ["kernel-3 reader", "kernel-3 reader", ns.PRODUCER])
+
+    def test_check_many_answers_unavailable_without_the_list_or_with_a_refusing_script(self):
+        folder = self.root / ns.BUILD_DIR / "page"
+        folder.mkdir(parents=True)
+        files = [folder / "f1.lm2"]
+        files[0].write_text("x :int 1\n", encoding="utf-8")
+        runner = Recorder()
+        answer = ns.check_many(self.root, files, {"state": "stale", "reason": "a file changed"}, runner)
+        self.assertEqual((answer["execution"], answer["reason"]), ("unavailable", "native route unavailable (stale): a file changed"))
+        self.assertEqual(runner.calls, [])
+        for code, output in ((3, b"binary sha256 x differs from the pinned a; nothing run\n"), (4, b"no list of files\n"), (1, b"sh: not found\n")):
+            runner = Recorder(Done(code, b"", output))
+            answer = ns.check_many(self.root, files, {"state": "fresh", "binarySha256": SHA_A}, runner)
+            self.assertEqual((answer["execution"], answer["results"]), ("unavailable", []))
+            self.assertIn(output.decode().strip().split("\n")[0][:40], answer["reason"])
+        runner = Recorder(Done(0, b"### 1 0\n### 3 0\n"))
+        answer = ns.check_many(self.root, files + [folder / "f2.lm2"], {"state": "fresh", "binarySha256": SHA_A}, runner)
+        self.assertEqual(answer["execution"], "unavailable")
+        self.assertIn("2 of 2 files", answer["reason"])
+        self.assertEqual(ns.check_many(self.root, [], {"state": "fresh", "binarySha256": SHA_A}, Recorder())["execution"], "completed")
+
+    def test_pin_status_reads_the_pin_without_starting_anything(self):
+        self.assertEqual(ns.pin_status(self.root), {"pin": "missing"})
+        pin = self.make_pin(SHA_A)
+        status = ns.pin_status(self.root)
+        self.assertEqual((status["pin"], status["filesMatch"], status["binarySha256"], status["sourceCommit"]),
+                         ("present", True, SHA_A, "c0ffee"))
+        self.assertEqual((status["built"], "translator" in (self.root / ns.BUILD_DIR / ns.PIN).read_text(encoding="utf-8")),
+                         ("2026-12-18T07:00:00", True))
+        write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "reader changed\n")
+        self.assertFalse(ns.pin_status(self.root)["filesMatch"])
+        (self.root / ns.BUILD_DIR / ns.PIN).write_text("{not json", encoding="utf-8")
+        self.assertEqual(ns.pin_status(self.root), {"pin": "unreadable"})
 
     def test_parse_line_reads_the_three_fields_and_keeps_other_text(self):
         self.assertEqual(ns.parse_line("3:5: expected ':'"), {"line": 3, "column": 5, "message": "expected ':'"})

@@ -214,15 +214,6 @@ class GraphTools:
         result['treeRoot']=tree.name
         result['revision']=self._revision();return result
 
-    def check_doc_examples(self,files,offset=0,limit=100):
-        sources=[]
-        for name in files:
-            path=self._path(name)
-            if path.suffix.lower()!='.md':raise ValueError('Document examples require Markdown files')
-            sources.append(path.relative_to(self.root).as_posix())
-        extra=self.root/'tools/lmx_dev/doc_examples.json'
-        return self._work('check_doc_examples',sources,watch_extra=[extra] if extra.exists() else [],offset=offset,limit=limit)
-
     def graph_diff(self,revA,revB,files,offset=0,limit=100):
         revisions={'revA':self._revision(revA),'revB':self._revision(revB)}
         sources=[self._path(name,False).relative_to(self.root).as_posix() for name in files]

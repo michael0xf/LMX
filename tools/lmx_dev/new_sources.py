@@ -187,12 +187,18 @@ def prune_runs(runs: Path, keep: int, current: str) -> list[str]:
 
 
 def status(runner) -> dict:
+    from . import native_syntax
     producer = runner.root / "lmx-dev/bootstrap/bootstrap.py"
     answer = {"name": NAME, "automaticRoots": ["src/", "lmx-dev/"],
               "producer": str(producer), "configured": producer.is_file(),
               "legacyPermitRequired": False, "executesProgram": False,
               "phases": PHASES,
-              "defaultSyntax": "current JS parser, outside this explicit bootstrap route",
+              # the native kernel-3 checker answers check:syntax of every .lm2, .lm3 and .lmx source of the repository while
+              # its pin is fresh (native_syntax.py); the JavaScript parser of lmx-dev/js-parser is the highlighter of the site
+              "defaultSyntax": "the native kernel-3 checker for every .lm2, .lm3 and .lmx source of the repository; "
+                               "outside a fresh pin this route answers no syntax",
+              # what the pin records, read without starting anything: the state of the binary in the VM is asked by a check
+              "nativeSyntax": native_syntax.pin_status(runner.root),
               "modelStatus": "partial repair: source spelling and direct declarations; full kernel-3 graph/runtime acceptance pending",
               "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}
     try:

@@ -5,6 +5,8 @@ The shell (server.py) starts this module for every call, in the repository root:
 It writes one JSON request to stdin and reads one JSON reply line from stdout, then the process exits.
 Implementation modules are imported here, not in the shell, so a change to them takes effect on the next
 call without a reconnect. The shell keeps the tool declarations, the middleware and the start snapshot.
+The shell starts the worker with `-s`, which keeps the site packages of the user out: the worker imports nothing
+that needs one.
 
 Reply: {"ok": true, "payload": {...}} or {"ok": false, "error": "ValueError", "message": "..."}.
 Test-only operations (_probe, _sleep) exist only when LMX_DEV_TEST_OPS=1 is set in the environment.
@@ -64,8 +66,10 @@ def _docs_check(root: Path, config: Path, args: dict) -> dict:
 
 def _graph(root: Path, config: Path, args: dict) -> dict:
     if args["name"] == "check_doc_examples":
-        from tools.astra_mcp.documentation_backend import check_examples
-        return check_examples(root, *args.get("arguments", []))
+        # The fences of the documents go through the native kernel-3 checker, a page in one call; the JavaScript parser of
+        # lmx-dev/js-parser is the highlighter of the site and answers nothing here.
+        from .doc_examples import check
+        return check(root, *args.get("arguments", []))
     from .graph_tools import GraphTools
     method = getattr(GraphTools(root, config, cancel=STOP), args["name"])
     return method(*args.get("arguments", []))

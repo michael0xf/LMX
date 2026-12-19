@@ -1,11 +1,14 @@
-"""The native syntax check of lmx-dev/ and src/ by the kernel-3 parser.
+"""The native syntax check of every LMX source of the repository by the kernel-3 parser.
 
-check:syntax for an .lm2 file under lmx-dev/ or src/ is answered by SyntaxCheck\\run (lmx-dev/kernel-3/tests/syntax_check.lm2),
-a native program built on WSL by the pinned TinyCC 0.9.27 with the flags of the kernel natives (REPORT-T-20261211, lines 64-74;
-AGENT_RULES, #tinycc-only). The binary sits at a fixed path in the VM. The check runs it through
-`wsl.exe -d Ubuntu --exec env LMX_SYNTAX_FILE=<path in WSL> <binary>`, the path of the file in the VM (/mnt/<drive>/...): the program
-opens that file, parses it with the kernel's parser alone, and prints a refusal as `line:column: message` (exit 2). It exits 0 when the file
-is accepted and 1 when it cannot be checked.
+check:syntax for any .lm2, .lm3 or .lmx file of the repository, wherever it lies, is answered by SyntaxCheck\\run
+(lmx-dev/kernel-3/tests/syntax_check.lm2), a native program built on WSL by the pinned TinyCC 0.9.27 with the flags of the
+kernel natives (REPORT-T-20261211, lines 64-74; AGENT_RULES, #tinycc-only). The binary sits at a fixed path in the VM. The
+check runs it through `wsl.exe -d Ubuntu --exec env LMX_SYNTAX_FILE=<path in WSL> <binary>`, the path of the file in the VM
+(/mnt/<drive>/...): the program opens that file, parses it with the kernel's parser alone, and prints a refusal as
+`line:column: message` (exit 2). It exits 0 when the file is accepted and 1 when it cannot be checked. The LMX fences of
+Markdown documents go through the same checker, a whole page of them in one call (doc_examples.py, check_many).
+
+The JavaScript parser of lmx-dev/js-parser is the site's highlighter and answers nothing here.
 
 The route is trusted only while its pin matches. The pin (build/lmx_dev/syntax_check_kernel3.pin.json) records the SHA-256 of the
 binary, of the compiler and of libatomic, the source commit, and the fingerprint of the translation closure and the translator.
@@ -28,7 +31,7 @@ import re
 import subprocess
 import time
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from threading import Event
 
 ENTRY = "lmx-dev/kernel-3/tests/syntax_check.lm2"
@@ -45,9 +48,11 @@ PIN_FORMAT = "lmx-syntax-pin-3"
 CHECK_MANIFEST = "lmx-dev/kernel-3/bootstrap-check.json"
 CHECK_FORMAT = "lmx-bootstrap-check-1"
 WSL_BUILD_SCRIPT = "tools/lmx_dev/syntax_build_wsl.sh"
-ROUTE_PREFIXES = ("lmx-dev/", "src/")
+WSL_MANY_SCRIPT = "tools/lmx_dev/syntax_many_wsl.sh"
+ROUTE_SUFFIXES = (".lm2", ".lm3", ".lmx")
 DIAGNOSTIC = re.compile(r"^(\d+):(\d+): (.*)$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
+MANY_TIMEOUT = 600.0
 
 # The WSL side: the pinned TinyCC 0.9.27 (Ubuntu 22.04, LP64) and the flags of the kernel natives (REPORT-T-20261211, lines 64-74).
 WSL = "wsl.exe"
@@ -68,11 +73,15 @@ _VERIFIED: dict[str, bool] = {}
 
 
 def applies(file: str) -> bool:
-    """True for the sources the native route answers: .lm2 files under lmx-dev/ or src/."""
+    """True for the sources the native route answers: every .lm2, .lm3 and .lmx file named inside the repository, wherever it
+    lies. An absolute name or one that leaves the repository is not a source of it: the runner refuses it by its own rule."""
     normal = file.replace("\\", "/")
     if normal.startswith("./"):
         normal = normal[2:]
-    return normal.startswith(ROUTE_PREFIXES) and normal.endswith(".lm2")
+    parts = PurePosixPath(normal).parts
+    if normal.startswith("/") or ":" in normal or ".." in parts or normal.endswith("/"):
+        return False
+    return normal.lower().endswith(ROUTE_SUFFIXES)
 
 
 def _sha(path: Path) -> str:
@@ -177,6 +186,23 @@ def status(root: Path, runner=subprocess.run) -> dict:
             "sourceCommit": pin.get("sourceCommit"), "builtAt": pin.get("built"), "runId": pin.get("runId")}
 
 
+def pin_status(root: Path) -> dict:
+    """What the pin records and whether the files it names are still the ones on disk, read without running anything:
+    for the status of the service, which starts no program. The binary in the VM is not compared here; status() does that."""
+    path = root / BUILD_DIR / PIN
+    if not path.is_file():
+        return {"pin": "missing"}
+    try:
+        pin = json.loads(path.read_text(encoding="utf-8"))
+        inputs = input_paths(root)
+        matched = (pin.get("format") == PIN_FORMAT and inputs == sorted(pin["inputs"])
+                   and fingerprint(root, pin["closure"], pin.get("translator") or "", inputs) == pin.get("fingerprint"))
+    except (OSError, KeyError, TypeError, ValueError):
+        return {"pin": "unreadable"}
+    return {"pin": "present", "filesMatch": matched, "binarySha256": pin.get("binarySha256"),
+            "sourceCommit": pin.get("sourceCommit"), "built": pin.get("built")}
+
+
 def route(root: Path, operation: str, file: str | None, runner=subprocess.run) -> dict | None:
     """The native state of a check:syntax request, or None where the native route does not apply."""
     if operation != "check:syntax" or not file or not applies(file):
@@ -214,8 +240,8 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
               "execution": "completed", "syntax": None, "result": "notRun", "diagnostics": [], "exitCode": None,
               "executesProgram": False}
     source = (root / file).resolve()
-    if not source.is_file():
-        result.update(execution="unavailable", reason="the file does not exist")
+    if not source.is_relative_to(root.resolve()) or not source.is_file():
+        result.update(execution="unavailable", reason="the file is not a file inside the repository")
         return result
     argv = [WSL, "-d", DISTRO, "--exec", "env", f"LMX_SYNTAX_FILE={wsl_path(source)}", BINARY]
     try:
@@ -237,6 +263,57 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
         result["producer"] = producers[0]
     result["diagnostics"] = [parse_line(line) for line in lines if not line.startswith(PRODUCER_LINE)]
     return result
+
+
+MANY_HEAD = re.compile(r"^### (\d+) (-?\d+)$")
+
+
+def check_many(root: Path, files: list[Path], state: dict, runner=subprocess.run,
+               timeout: float = MANY_TIMEOUT) -> dict:
+    """Run the pinned checker on many files in one call into the VM: the exit code, the producer and the diagnostics of each,
+    in the order of `files` (execution "completed", results), or why none ran (execution "unavailable", reason).
+
+    `files` lie inside the repository and were written by the caller (the fences of a page, doc_examples.py). They are named
+    in a list file beside them, so that a path with a space is one path, and syntax_many_wsl.sh runs the checker over the list
+    after comparing the binary with the pinned SHA-256. A state that is not fresh runs nothing."""
+    answer: dict = {"execution": "unavailable", "results": [], "reason": None}
+    if state.get("state") != "fresh":
+        answer["reason"] = f"{NATIVE_UNAVAILABLE} ({state['state']}): {state['reason']}"
+        return answer
+    if not files:
+        answer["execution"] = "completed"
+        return answer
+    listing = files[0].parent / "files.txt"
+    listing.write_text("".join(wsl_path(path) + "\n" for path in files), encoding="utf-8", newline="\n")
+    argv = [WSL, "-d", DISTRO, "--exec", "sh", wsl_path(root / WSL_MANY_SCRIPT), wsl_path(listing),
+            state["binarySha256"]]
+    try:
+        done = runner(argv, capture_output=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired:
+        answer["reason"] = f"the native check of {len(files)} files ran over {timeout:.0f} s"
+        return answer
+    stdout, stderr = _text(done.stdout), _text(done.stderr)
+    if done.returncode != 0:
+        answer["reason"] = (stderr.strip() or stdout.strip())[-400:] or f"exit {done.returncode}"
+        return answer
+    results, lines = [], None
+    for line in stdout.split("\n"):
+        head = MANY_HEAD.match(line)
+        if head is not None:
+            lines = []
+            results.append({"number": int(head.group(1)), "exitCode": int(head.group(2)), "lines": lines})
+        elif lines is not None and line.strip():
+            lines.append(line.rstrip("\r"))
+    if len(results) != len(files) or [row["number"] for row in results] != list(range(1, len(files) + 1)):
+        answer["reason"] = (f"the native check answered for {len(results)} of {len(files)} files: "
+                            + stdout.strip()[-300:])
+        return answer
+    for row in results:
+        producers = [line[len(PRODUCER_LINE):] for line in row["lines"] if line.startswith(PRODUCER_LINE)]
+        row["producer"] = producers[0] if producers else PRODUCER
+        row["diagnostics"] = [parse_line(line) for line in row["lines"] if not line.startswith(PRODUCER_LINE)]
+    answer.update(execution="completed", results=results)
+    return answer
 
 
 def write_request(root: Path, c_file: Path, closure: list[str], commit: str) -> dict:

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from tools.lmx_dev import doc_examples
 from tools.lmx_dev.graph_tools import GraphTools
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -119,39 +120,6 @@ class GraphToolsTests(unittest.TestCase):
         self.assertEqual(result['result'],'rejected',result)
         self.assertIn('interrupted',result['message'])
 
-    def test_document_examples_positions_and_exact_exception(self):
-        document=self.root/'examples.md'
-        document.write_text('''<a id="valid"></a>
-## Valid
-```lm2
-Document:
-    if: 1
-        return: 1
-    end: if
-    return: 0
-```
-<a id="invalid"></a>
-```lm2
-P:
-    return: item.length.extra
-```
-```text
-P: ) item.length.extra
-```
-''')
-        result=self.tools.check_doc_examples(['examples.md'])
-        self.assertEqual(result['result'],'rejected',result)
-        self.assertEqual(len(result['items']),2)
-        good,bad=result['items']
-        self.assertEqual(good['status'],'accepted');self.assertEqual(good['anchor'],'valid')
-        self.assertEqual(bad['status'],'refused');self.assertEqual(bad['diagnostics'][0]['line'],13)
-        exceptions={'format':'lmx-doc-example-exceptions-1','examples':[{'file':'examples.md','anchor':'invalid','sha256':bad['sha256'],'expected':'refused','messageContains':'unexpected dot'}]}
-        (self.root/'tools/lmx_dev/doc_examples.json').write_text(json.dumps(exceptions))
-        self.assertEqual(self.tools.check_doc_examples(['examples.md'])['result'],'passed')
-        document.write_text(document.read_text().replace('item.length.extra','other.length.extra'))
-        result=self.tools.check_doc_examples(['examples.md'])
-        self.assertEqual(result['result'],'rejected');self.assertEqual(len(result['staleExceptions']),1)
-
     def test_graph_diff_reports_return_parent_change(self):
         a=self.git('rev-parse','HEAD')
         self.path.write_text(SOURCE.replace('        return: x','            return: x'))
@@ -168,6 +136,7 @@ P: ) item.length.extra
         result=self.tools.catalogue_build('lmx-dev/sample')
         self.assertEqual(result['result'],'notRun');self.assertTrue(lock.is_dir())
         lock.rmdir()
-        with self.assertRaises(ValueError):self.tools.check_doc_examples(['../outside.md'])
+        # the LMX fences of the documents are checked by their own module (test_doc_examples.py), with the same boundary
+        with self.assertRaises(ValueError):doc_examples.check(self.root,['../outside.md'])
 
 if __name__=='__main__':unittest.main()

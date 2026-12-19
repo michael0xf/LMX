@@ -7,7 +7,7 @@ import json
 from typing import Literal
 
 from fastmcp import FastMCP
-from fastmcp.exceptions import NotFoundError, ValidationError
+from fastmcp.exceptions import NotFoundError, ToolError, ValidationError
 from fastmcp.server.middleware import Middleware
 from fastmcp.tools.base import ToolResult
 from mcp.types import TextContent
@@ -16,11 +16,22 @@ from .incidents import record
 from .server_state import ServerState, declared_tools, relative_paths
 from .worker_client import WorkerError, call_worker
 
+# An answer that is no verdict is marked as an error of the call, so that a client does not mistake it for one: the
+# execution of the answer says it (a run that was unavailable, timed out, crashed or broke its protocol, a check of the
+# rules that was asked wrongly). A refusal of a source or of a document is a verdict: it is not marked.
+FAILED_EXECUTION = ("protocolError", "crash", "unavailable", "timeout", "resourceLimit")
+FAILED_STATUS = ("invalidRequest", "indexError")
+
+
+class RequestError(ToolError):
+    """The request was refused by its own rule (a name, a path, an argument): the rule is in the message."""
+
 
 def _raise_worker_error(error: WorkerError):
-    """Keep the request/server split of the middleware: a ValueError in the worker is a request error."""
+    """Keep the request/server split of the middleware: a ValueError in the worker is a refused request, the rest a
+    server error."""
     if error.kind == "ValueError":
-        raise ValueError(str(error)) from None
+        raise RequestError(str(error)) from None
     raise RuntimeError(f"{error.kind}: {error}") from None
 
 
@@ -37,7 +48,8 @@ def create_server(runner) -> FastMCP:
                 result = await call_next(context)
                 payload = result.structured_content
             except Exception as error:
-                kind = "requestError" if isinstance(error, (NotFoundError, ValidationError, ValueError)) else "serverError"
+                kind = ("requestError" if isinstance(error, (NotFoundError, ValidationError, RequestError))
+                        else "serverError")
                 payload = {"execution": "protocolError", "result": "indeterminate", "message": str(error)}
                 result = ToolResult(structured_content=payload, is_error=True)
             if not isinstance(payload, dict):
@@ -57,9 +69,10 @@ def create_server(runner) -> FastMCP:
             if context.message.name != "service_status" and status["stale"]:
                 meta.update(serverStale=True, action=status["action"])
             public = relative_paths(result.structured_content, runner.root)
+            failed = result.is_error or payload.get("execution") in FAILED_EXECUTION or payload.get("status") in FAILED_STATUS
             result = ToolResult(content=[TextContent(type="text", text=json.dumps(public, ensure_ascii=False)),
                                          *result.content[1:]],
-                                structured_content=public, meta=meta or None, is_error=result.is_error)
+                                structured_content=public, meta=meta or None, is_error=failed)
             return result
 
     mcp.add_middleware(Incidents())
@@ -84,14 +97,16 @@ def create_server(runner) -> FastMCP:
     @mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
     async def check_file(file: str, phase: Literal["syntax", "static", "translate"] = "syntax",
                          closure: str = "", entry: str = "") -> dict:
-        """Check source without executing its body/tests or compiling machine code.
+        """Check source without execution or machine-code compilation.
 
-        The syntax of a source under lmx-dev/ or src/ is checked by the native kernel-3 parser while its pin is fresh; the answer
-        names the producer. Otherwise the answer says that the native route is unavailable and names the state of the native checker; no other route answers in its place. static validates
-        the bootstrap subset (including C lowering in memory, discarded); translate publishes C and a closure
-        manifest. A nearby bootstrap-check.json declares the source closure and entry; entry may also be given
-        explicitly. The supported subset is not full sys\\check. No entry is guessed. This source-only route
-        shares the machine lock and leaves the legacy permit unchanged.
+        The syntax of any .lm2, .lm3 or .lmx source of the repository, wherever it lies, is checked by the native
+        kernel-3 parser while its pin is fresh; the answer names the producer that decided it. Otherwise the
+        answer says that the native route is unavailable and names the state of the native checker; no other
+        route answers in its place. static validates the bootstrap subset (including C lowering in memory,
+        discarded); translate publishes C and a closure manifest. A nearby bootstrap-check.json declares the
+        source closure and entry; entry may also be given explicitly. The supported subset is not full
+        sys\\check, and a pass is not full semantic or runtime admission. No entry is guessed. This source-only
+        route shares the machine lock and leaves the legacy permit unchanged.
 
         Other files keep the configured legacy route: syntax=P0, static=hosted CHECK where declared,
         translate=L1. Legacy static is not the normative sys\\check and has no library or machine context.
@@ -152,11 +167,13 @@ def create_server(runner) -> FastMCP:
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def check_doc_examples(files: list[str], offset: int = 0, limit: int = 100) -> dict:
-        """Parse lmx/lm2/lm3 Markdown fences with the bootstrap syntax parser, without execution.
+        """Check the LMX fences of Markdown documents with the native kernel-3 checker, without execution.
 
-        Preserved text fences are ignored. Each result names its Markdown line and nearest anchor.
-        Deliberately invalid examples must match file, anchor and exact block SHA-256 in
-        doc_examples.json. Parsing support does not establish semantic or runtime correctness.
+        Preserved text fences are ignored. Each result names its file, Markdown line and nearest anchor, and is
+        accepted, refused with the checker's positions and messages, or unavailable. Deliberately invalid examples
+        must match file, anchor and exact block SHA-256 in doc_examples.json. A page of fences is checked in one
+        call; while the pin of the checker is not fresh the answer says so and runs nothing. Parsing support does
+        not establish semantic or runtime correctness.
         """
         return await graph_operation("check_doc_examples", files, offset, limit)
 

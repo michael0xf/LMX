@@ -45,10 +45,6 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         target.mkdir(parents=True)
         for path in (ROOT / "tools/lmx_dev").glob("*.py"):
             shutil.copyfile(path, target / path.name)
-        shared = self.root / "tools/astra_mcp"
-        shared.mkdir()
-        for path in (ROOT / "tools/astra_mcp").glob("*.py"):
-            shutil.copyfile(path, shared / path.name)
         (target / "mcp.json").write_text('{}\n')
         (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
         (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
@@ -141,7 +137,7 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
                                  hashlib.sha256(tool["description"].encode()).hexdigest())
                 self.assertEqual(declared[tool["name"]]["parameters"], sorted(tool["inputSchema"].get("properties", {})))
             self.assertIn("entry", declared["check_file"]["parameters"])
-            path = self.root / "tools/lmx_dev/stdlib_server.py"
+            path = self.root / "tools/lmx_dev/server.py"
             path.write_text(path.read_text() + "\n# changed after startup\n")
             stale = await client.call_tool("service_status", {})
             self.assertTrue(stale["server"]["stale"])

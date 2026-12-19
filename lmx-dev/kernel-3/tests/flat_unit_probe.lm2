@@ -44,17 +44,18 @@ FlatUnitProbe:
             Memory\destination_source_count\copy(text raw count)
             text[count] := 0
             Memory\address\free(raw)
-            return: FlatUnitProbe\arena_text_to_int\print(arena text)
+            return: FlatUnitProbe\arena_text_to_int\print(arena text "include: \"<stddef.h>\"\n")
     ---
     arena_text_to_int:
         arena :@KernelArena
         text :@char
+        declarations_text :@char
         return: int
         # the C of the unit whose L1 text is given: the entries are the methods of its `external:` group, the calls are bound by the old Binding (a bridge, 13.x), and L1Unit prints the unit; the entry of the driver
         # (tests/flat_driver.lm2) too
         print:
             @KernelLmx:
-                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations_text))
                 methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena text))
             if: declarations = 0 || methods = 0
                 return: 8

@@ -354,9 +354,6 @@ LowerPlan:
         return: int
         includes:
             held :@@ (cast: (@@) unit\roots\storage)
-            default :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
-            if: default = 0
-                return: 1
             module :size_t 0U
             while: module < length(unit\roots)
                 top :@KernelLmx (cast: (@KernelLmx) held[module])
@@ -364,33 +361,8 @@ LowerPlan:
                 if: LowerPlan\unit_lmx_to_int\above(unit top) = 0
                     if: LowerPlan\arena_top_to_int\has_registry(arena top) = 0
                         continue
-                if: LowerPlan\unit_arena_lmx_text_to_int\lines(unit arena top out) != 0
+                if: UnitDeclarations\arena_module_target_out_to_int\includes(arena top unit\target out) != 0
                     return: 1
-                items :@@ (cast: (@@) top\storage)
-                item :size_t 0U
-                while: item < length(top)
-                    here :@@ (items + item)
-                    item := item + 1U
-                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                        continue
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "os") = 0
-                        continue
-                    branches :@KernelLmx (cast: (@KernelLmx) here@)
-                    kept :@@ (cast: (@@) branches\storage)
-                    @KernelLmx: taken := 0, otherwise := 0
-                    branch :size_t 0U
-                    while: branch < length(branches)
-                        if: Records\value\type_of((cast: (@byte) kept[branch])) = Types\arena_to_ref_lmx\structure(arena)
-                            name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
-                            if: name != 0 && name = unit\target
-                                taken := (cast: (@KernelLmx) kept[branch])
-                            if: name != 0 && name = default
-                                otherwise := (cast: (@KernelLmx) kept[branch])
-                        branch := branch + 1U
-                    if: taken = 0
-                        taken := otherwise
-                    if: taken != 0 && LowerPlan\unit_arena_lmx_text_to_int\lines(unit arena taken out) != 0
-                        return: 1
             return: 0
         # the registries that stand at the root of a module, written into the declarations of the unit as the printers read them: a layout, as the struct forms of its
         # records, and a tls registry (the OS-thread-local places) as it was written; 0 written, 1 where memory is short, 2 where a field has no spelling
@@ -398,26 +370,10 @@ LowerPlan:
             held :@@ (cast: (@@) unit\roots\storage)
             module :size_t 0U
             while: module < length(unit\roots)
-                top :@KernelLmx (cast: (@KernelLmx) held[module])
+                registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena (cast: (@KernelLmx) held[module]) unit\target out)
                 module := module + 1U
-                items :@@ (cast: (@@) top\storage)
-                item :size_t 0U
-                while: item < length(top)
-                    here :@@ (items + item)
-                    item := item + 1U
-                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                        continue
-                    name :@KernelLmx Names\arena_slot\lookup(arena here)
-                    if: Printer\arena_name_word\equals(arena name "layout") != 0
-                        written :int LowerPlan\unit_arena_lmx_text_to_int\records(unit arena (cast: (@KernelLmx) here@) out)
-                        if: written != 0
-                            return: written
-                    if: Printer\arena_name_word\equals(arena name "tls") != 0
-                        spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena here)
-                        if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
-                            return: 1
-                        if: out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out '\n') != 0
-                            return: 1
+                if: registered != 0
+                    return: registered
             return: 0
     ---
     arena_top_to_int:
@@ -434,77 +390,6 @@ LowerPlan:
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0
-                    return: 1
-            return: 0
-    ---
-    # the include items that stand directly in a Structure, as lines of the text: the literal each holds, written as it was written
-    unit_arena_lmx_text_to_int:
-        unit :@LowerUnit
-        arena :@KernelArena
-        holder :@KernelLmx
-        out :@LowerText
-        return: int
-        # the records of a layout registry as the struct forms of L1, each field typed as the place of a method is; a record that holds a foreign item is a type of a
-        # header and is left to its include; 0 written, 1 where memory is short, 2 where a field has no spelling
-        records:
-            items :@@ (cast: (@@) holder\storage)
-            item :size_t 0U
-            while: item < length(holder)
-                here :@@ (items + item)
-                item := item + 1U
-                if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                    continue
-                record :@KernelLmx (cast: (@KernelLmx) here@)
-                fields :@@ (cast: (@@) record\storage)
-                foreign :int 0
-                field :size_t 0U
-                while: field < length(record)
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena fields + field) "foreign") != 0
-                        foreign := 1
-                    field := field + 1U
-                if: foreign != 0
-                    continue
-                record_name :@KernelLmx LowerPlan\arena_record_to_ref_lmx\name(arena record)
-                if: record_name = 0
-                    return: 2
-                if: LowerOut\text_word_to_int\add(out "struct: ") != 0 || LowerOut\text_lmx_to_int\add(out record_name) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
-                    return: 1
-                field := 0U
-                while: field < length(record)
-                    kind :int Printer\arena_place\field(arena fields + field)
-                    field := field + 1U
-                    if: kind = Printer\field\comment || kind = Printer\field\skip
-                        continue
-                    field_name :@KernelLmx Lower\arena_structure_slot_to_lmx\member(arena record fields + (field - 1U))
-                    if: field_name = 0 || LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_lmx_to_int\add(out field_name) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
-                        return: 1
-                    spelled :int Lower\arena_slot_to_int\type_text(arena fields + (field - 1U) out)
-                    if: spelled != 0
-                        return: spelled
-                    if: LowerOut\text_word_to_int\add(out " 0\n") != 0
-                        return: 1
-            return: 0
-        lines:
-            items :@@ (cast: (@@) holder\storage)
-            item :size_t 0U
-            while: item < length(holder)
-                here :@@ (items + item)
-                item := item + 1U
-                if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                    continue
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "include") = 0
-                    continue
-                given :@KernelLmx (cast: (@KernelLmx) here@)
-                if: length(given) = 0U
-                    continue
-                spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena (cast: (@@) given\storage))
-                if: spelled = 0
-                    return: 1
-                stop :size_t length(spelled)
-                bytes :@char (cast: (@char) spelled\storage)
-                while: stop > 0U && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
-                    stop := stop - 1U
-                if: LowerOut\text_word_bytes_count_to_int\once(out "include: " bytes stop) != 0
                     return: 1
             return: 0
     ---

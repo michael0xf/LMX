@@ -37,7 +37,7 @@ WalkShadow:
             at := stop
             if: modules[at] = ';'
                 at := at + 1U
-        joined :int WalkShadow\text_to_int\tree(whole 0)
+        joined :int WalkShadow\text_to_int\tree(whole 0 0)
         LowerOut\text_to_int\release(whole)
         if: joined != 0
             return: 3
@@ -88,6 +88,7 @@ WalkShadow:
     text_to_int:
         whole :@LowerText
         unit :@LowerText
+        decls :@LowerText
         return: int
         # the source of the whole tree, read once in an arena of its own: the Structures of every module are the fields of its root, and each method of each group is walked in it; a source that the reader
         # refuses is told by one R line; 0, or 1 where memory is short
@@ -128,6 +129,21 @@ WalkShadow:
                     WalkShadow\state_holder_key_to_int\bench(state document\root key)
                 if: WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
                     return: 1
+                # the declarations of the unit (fable_pc's UNIT-DECLARATIONS, item 2): the includes, and the records of a layout registry as struct forms, of what the tree holds at its root, for the target named by
+                # LMX_TARGET (linux where none is); the driver gives them to L1Unit as its declarations
+                if: decls != 0
+                    target_word :@char Platform\name\environment("LMX_TARGET")
+                    target :@KernelLmx 0
+                    if: target_word = 0
+                        target := Names\arena_bytes_count\intern(own "linux" 5U)
+                    else:
+                        target := Names\arena_bytes_count\intern(own target_word Memory\text\measure(target_word))
+                    if: LowerOut\text_word_word_to_int\once(decls "include: " "\"<stddef.h>\"") != 0
+                        return: 1
+                    if: target = 0 || UnitDeclarations\arena_module_target_out_to_int\includes(own document\root target decls) != 0
+                        return: 1
+                    if: UnitDeclarations\arena_module_target_out_to_int\registries(own document\root target decls) != 0
+                        return: 1
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
             Parser\document\close(document)

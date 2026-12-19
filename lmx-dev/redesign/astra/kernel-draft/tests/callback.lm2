@@ -180,30 +180,21 @@ CallbackCheck:
                 return: 4
             context :@KernelContext arena\context
             c.lmx_callback_arm(context\packet)
+            # the armed packet refuses the close and, with the context still set, the release as well; nothing changes
             refuse_status :int Thread\arena_item\close_context(arena)
             kept :int 0
             if: arena\context = context
                 kept := 1
-            c.lmx_callback_disarm(context\packet)
-            released :int Thread\arena_item\close_context(arena)
-            still_set :int 0
-            if: arena\context != 0
-                still_set := 1
             refuse_release :int Arena\arena\release(arena)
-            # the release refused with the context closed by hand above, so it can only be the new context guard when
-            # the close was refused; reopen the context to make the guard refusal exact
-            if: still_set = 0
-                Arena\arena\release(arena)
-                Arena\arena\release(canonical)
-                return: 7
-            Thread\arena_item\close_context(arena)
-            ThreadMail\arena_item\close(arena owner)
+            c.lmx_callback_disarm(context\packet)
+            # disarmed, the close succeeds and clears the context; the release then succeeds plainly
+            released :int Thread\arena_item\close_context(arena)
             last_context :@KernelContext arena\context
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
-            if: refuse_status != 1 || kept = 0
+            if: refuse_status != 1 || kept = 0 || refuse_release != 1
                 return: 5
-            if: released != 0 || still_set = 0 || refuse_release != 1 || last_context != 0
+            if: released != 0 || last_context != 0
                 return: 6
             return: 0
         ---

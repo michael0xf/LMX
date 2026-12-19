@@ -100,8 +100,8 @@ UnitDeclarations:
         return: int
         # the include items of a module of the program, and those of the branch of its `os:` block that the target names, else the branch `default`; 0 written, 1 where memory is short
         includes:
-            default :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
-            if: default = 0
+            fallback :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
+            if: fallback = 0
                 return: 1
             if: UnitDeclarations\arena_holder_out_to_int\lines(arena top out) != 0
                 return: 1
@@ -123,7 +123,7 @@ UnitDeclarations:
                         name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
                         if: name != 0 && name = target
                             taken := (cast: (@KernelLmx) kept[branch])
-                        if: name != 0 && name = default
+                        if: name != 0 && name = fallback
                             otherwise := (cast: (@KernelLmx) kept[branch])
                     branch := branch + 1U
                 if: taken = 0

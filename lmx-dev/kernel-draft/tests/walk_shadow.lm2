@@ -349,7 +349,7 @@ WalkShadow:
             if: printed = 0 && state\unit = 0
                 return: 0
             if: state\unit != 0
-                if: WalkShadow\key_to_int\selected(key\bytes) = 0
+                if: WalkShadow\key_to_int\selected(key\bytes) = 0 || WalkShadow\state_holder_to_int\has_method(state holder) = 0
                     return: 0
                 WalkShadow\unit_key_to_int\header(state\unit key\bytes 0U)
                 # every group stands at one level in the unit's text, under the names of its owners joined by `_` (Walk chain): the C name of a method is a function of that path
@@ -439,6 +439,18 @@ WalkShadow:
                 level := level + 1
                 up := up\parent
             return: level
+        # whether the group holds a method or a group inside it (a Structure that is no block that declares): 0 where it holds only DATA, a group of constants, which the walk folds into its literals
+        # and the unit does not name (its places would stand as formals of no function, and a name like `static` or `inline` is a reserved word of C)
+        has_method:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && WalkShadow\state_name_to_int\declares(state name) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
     ---
     state_holder_to_ref_lmx:
         state :@WalkState

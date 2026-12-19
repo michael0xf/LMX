@@ -49,9 +49,33 @@ Walk:
         # the state of a walk is given back: its list, its table of signs and its cells
         release:
             Operations\list_to_int\release(state\ops)
+            Memory\address\free(state\reach)
             Memory\address\free(state\signs)
             Memory\address\free(state\cells)
             Memory\address\free(state)
+            return: 0
+        # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
+        # memory is short
+        reached:
+            if: state\flat = 0 || state\callee = 0
+                return: 0
+            at :size_t 0U
+            while: at < state\reach_count
+                if: (cast: (@byte) state\reach[at]) = (cast: (@byte) state\callee)
+                    return: 0
+                at := at + 1U
+            if: state\reach_count = state\reach_room
+                wider :size_t state\reach_room * 2U + 64U
+                grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(size_t)))
+                if: grown = 0
+                    return: 1
+                if: state\reach_count != 0U
+                    Memory\destination_source_count\copy(grown state\reach state\reach_count * sizeof(size_t))
+                Memory\address\free(state\reach)
+                state\reach := grown
+                state\reach_room := wider
+            state\reach[state\reach_count] := (cast: (@) state\callee)
+            state\reach_count := state\reach_count + 1U
             return: 0
         # whether the name that state wanted is declared where the walk looks for it, level by level from the list the statement stands in up to the method: 0 where it is declared at none; 1 where the nearest
         # level holds one declaration of it, its TYPE in state found and where it stands in state place (1 a local: a cell of a list of the CODE of the method, looked at back from the statement; 2 a place of
@@ -2576,7 +2600,9 @@ Walk:
                 return: 2
             added :int LowerOut\text_word_to_int\add(text c_name)
             Memory\address\free(c_name)
-            return: added
+            if: added != 0 || Walk\state_to_int\reached(state) != 0
+                return: 2
+            return: 0
         # the actuals of the call Frame at slot, in brackets, each an expression, a comma and a space between them; a named actual (a pair `y := value`) is a form not written yet
         emit:
             arena :@KernelArena state\arena

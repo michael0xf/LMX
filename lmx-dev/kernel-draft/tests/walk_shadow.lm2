@@ -127,8 +127,13 @@ WalkShadow:
                     return: 1
                 if: Platform\name\environment("LMX_WALK_BENCH") != 0
                     WalkShadow\state_holder_key_to_int\bench(state document\root key)
-                if: Platform\name\environment("LMX_FLAT_DECLS_ONLY") = 0 && WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
-                    return: 1
+                # LMX_FLAT_START names the methods the unit starts from (`Module\group\method`, several joined by `;`): the unit is then the methods that the calls reach from them, each once, and no other
+                if: Platform\name\environment("LMX_FLAT_START") != 0
+                    if: WalkShadow\state_root_to_int\reach(state document\root key) != 0
+                        return: 1
+                else:
+                    if: Platform\name\environment("LMX_FLAT_DECLS_ONLY") = 0 && WalkShadow\state_holder_key_to_int\modules(state document\root key) != 0
+                        return: 1
                 # the declarations of the unit (fable_pc's UNIT-DECLARATIONS, item 2): the includes, and the records of a layout registry as struct forms, of what the tree holds at its root, for the target named by
                 # LMX_TARGET (linux where none is); the driver gives them to L1Unit as its declarations
                 if: decls != 0
@@ -166,6 +171,143 @@ WalkShadow:
                 Walk\state_to_int\release(state)
             Parser\document\close(document)
             Arena\arena\release(own)
+            return: 0
+    ---
+    state_root_to_int:
+        state :@WalkState
+        root :@KernelLmx
+        key :@LowerText
+        return: int
+        # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
+        # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
+        # sinks are put together by module at the end, the modules and the groups in the order they were first reached; 0, or 1 where memory is short or a start names no method
+        reach:
+            arena :@KernelArena state\arena
+            start :@char Platform\name\environment("LMX_FLAT_START")
+            final :@LowerText state\unit
+            if: start = 0 || final = 0
+                return: 1
+            # the start methods
+            at :size_t 0U
+            while: start[at] != 0
+                segments :@KernelLmx root
+                step :int 0
+                while: step < 3 && segments != 0
+                    piece :@LowerText LowerOut\to_ref_text\new()
+                    if: piece = 0
+                        return: 1
+                    while: start[at] != 0 && start[at] != '\\' && start[at] != ';'
+                        LowerOut\text_char_to_int\put(piece start[at])
+                        at := at + 1U
+                    found :@KernelLmx 0
+                    cells :@@ (cast: (@@) segments\storage)
+                    cell :size_t 0U
+                    while: cell < length(segments) && found = 0
+                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + cell) piece\bytes) != 0 && Printer\arena_place\field(arena cells + cell) = Printer\field\frame
+                            found := (cast: (@KernelLmx) cells[cell])
+                        cell := cell + 1U
+                    LowerOut\text_to_int\release(piece)
+                    segments := found
+                    step := step + 1
+                    if: start[at] = '\\'
+                        at := at + 1U
+                if: segments = 0
+                    return: 1
+                state\callee := segments
+                if: Walk\state_to_int\reached(state) != 0
+                    return: 1
+                if: start[at] = ';'
+                    at := at + 1U
+            state\callee := 0
+            # the groups reached, each with its sink
+            gnodes :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
+            gsinks :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
+            if: gnodes = 0 || gsinks = 0
+                return: 1
+            groups :size_t 0U
+            done :size_t 0U
+            while: done < state\reach_count
+                node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
+                done := done + 1U
+                group :@KernelLmx node\parent
+                g :size_t 0U
+                while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
+                    g := g + 1U
+                # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
+                top :@KernelLmx group\parent
+                while: top != 0 && top\parent != 0 && top\parent\parent != 0
+                    top := top\parent
+                if: top = 0 || groups >= 4096U
+                    return: 1
+                groupkey :@LowerText LowerOut\to_ref_text\new()
+                if: groupkey = 0
+                    return: 1
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) top)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                if: g = groups
+                    sink :@LowerText LowerOut\to_ref_text\new()
+                    if: sink = 0
+                        return: 1
+                    gnodes[groups] := (cast: (@) group)
+                    gsinks[groups] := (cast: (@) sink)
+                    groups := groups + 1U
+                    state\unit := sink
+                    if: WalkShadow\state_holder_key_to_int\data(state group groupkey) != 0
+                        return: 1
+                state\unit := (cast: (@LowerText) gsinks[g])
+                # the cell of the method in its group and the key of the method
+                members :@@ (cast: (@@) group\storage)
+                member :size_t 0U
+                while: member < length(group) && (cast: (@byte) members[member]) != (cast: (@byte) node)
+                    member := member + 1U
+                if: member = length(group)
+                    return: 1
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(made groupkey\bytes)
+                LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
+                state\method := node
+                state\group := group
+                outcome :int WalkShadow\state_list_key_to_int\visit(state node made\bytes 0U)
+                if: outcome = 0
+                    outcome := WalkShadow\state_slot_key_to_int\block(state members + member made\bytes)
+                LowerOut\text_to_int\release(made)
+                LowerOut\text_to_int\release(groupkey)
+                if: outcome != 0
+                    return: outcome
+            # the groups put together by module
+            state\unit := final
+            first :size_t 0U
+            while: first < groups
+                if: gsinks[first] != 0
+                    module :@KernelLmx (cast: (@KernelLmx) gnodes[first])
+                    while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                        module := module\parent
+                    LowerOut\text_lmx_to_int\add(final Names\arena_address\lookup(arena (cast: (@) module)))
+                    LowerOut\text_word_to_int\add(final ":\n")
+                    other :size_t first
+                    while: other < groups
+                        if: gsinks[other] != 0
+                            same :@KernelLmx (cast: (@KernelLmx) gnodes[other])
+                            while: same != 0 && same\parent != 0 && same\parent\parent != 0
+                                same := same\parent
+                            if: (cast: (@byte) same) = (cast: (@byte) module)
+                                text :@LowerText (cast: (@LowerText) gsinks[other])
+                                skip :size_t 0U
+                                while: skip < text\used && text\bytes[skip] != '\n'
+                                    skip := skip + 1U
+                                if: skip < text\used
+                                    skip := skip + 1U
+                                LowerOut\text_bytes_count_to_int\add(final text\bytes + skip text\used - skip)
+                                LowerOut\text_to_int\release(text)
+                                gsinks[other] := 0
+                        other := other + 1U
+                first := first + 1U
+            Memory\address\free(gnodes)
+            Memory\address\free(gsinks)
             return: 0
     ---
     state_name_to_int:

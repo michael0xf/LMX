@@ -153,13 +153,13 @@
     },
     {
       "path": "L2_spec_en.md",
-      "bytes": 110950,
-      "sha256": "450628fd39463b2a0cb00416f8f81fd62d1a1e7cfeae849fefdfdc8d7d0de4b3"
+      "bytes": 111006,
+      "sha256": "06cc0cc225d89c1bece5a7984c603315cf8b1a742f1c87074b922300722a996e"
     },
     {
       "path": "L2_spec_ru.md",
-      "bytes": 185375,
-      "sha256": "570b26b5fa63a62627bd56ba759ea119f20823a37f255c40a9404e0a0e286310"
+      "bytes": 185465,
+      "sha256": "7e657d85202b97d837a9f3298d932e65e5d9a007f55ab1426d4aba7b6d5cfb21"
     },
     {
       "path": "LMX_dynamic_binding_revision_2026-11-29.md",
@@ -178,13 +178,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 535216,
-      "sha256": "1b26462a7c30584616b7ca241fd2913efe6300399467b0f428f98f07a8a78766"
+      "bytes": 535206,
+      "sha256": "495f61ec02e23b415a289f5c8a25918a21b64f1877a36044cae1c2fb2eeadf32"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 905440,
-      "sha256": "5ec24198920ecd89c267e02af0d0e9dc1fbeb7814cf9929a7bb9fcbf80a51a2d"
+      "bytes": 905470,
+      "sha256": "db7bb1535b87468149cfb2707f76807a75ec6fd9bbbe621781fb728e90d2050b"
     },
     {
       "path": "LMX_semantics_guide.en.md",

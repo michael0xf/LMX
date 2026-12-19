@@ -871,8 +871,8 @@ address `void **`: it cannot arbitrarily be read as `Lmx **`, whereas S.parent i
 really has type `Lmx *`. Even if S.parent and S share a numeric address, an explicit
 dereference reads the field by its type. Loading and writing are general for any finite
 pointer depth, including references and function pointers. Explicit `S\field := value`
-and dereferenced writes are not assignment through a bare Structure or function name
-and are not prohibited by that rule.
+and dereferenced writes store into the one selected place. A bare `S := T` is the group
+assignment over the places of `S` ([group assignment](LMX_semantics.en.md#group-assign)).
 
 A pointer head types a new name in the same way as any other type head.
 `p :@ 0` and `p :@Model 0` initialize null pointers with different requirements.

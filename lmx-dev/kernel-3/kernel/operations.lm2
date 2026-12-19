@@ -140,6 +140,7 @@ Operations:
                     at := at + 1U
             return: 0
     ---
+    ---
     list_to_int:
         list :@OperationList
         return: int
@@ -178,7 +179,12 @@ Operations:
                     if: list\slot = 2U
                         return: 4
                     return: 1
-                return: 7
+                # an operation that closes with its operand empty is kept with the empty operand (a ruling of fable_pc: semantics 630-637, the graph is valid and its
+                # walk refuses the value where a method needs it); a conditional keeps its refusals above. Its waiting state ends with the expression: the next
+                # expression that follows the comma or the closer does not become its operand
+                list\waiting := 0
+                list\slot := 0U
+                return: 0
             return: unfinished()
         # the expression that was read ends at a comma: what a list that ends refuses (an operand that waits, a question mark that no colon closed) is refused here, and the
         # next value begins the next expression
@@ -284,6 +290,11 @@ Operations:
                 return: list\decrement
             if: name = list\post_address
                 return: list\address
+            # the head of a square operation is its Structure, bound to its key of the table (`[*]`): the key is the sign that the table is searched by, for its priority and its uses
+            if: Records\value\type_of((cast: (@byte) name)) = list\structure
+                key :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) name))
+                if: key != 0
+                    return: key
             return: name
         # the prefix operation of a sign: of one operand, which waits at the position that operand of list_node_to_size_t names, headed by the sign, or by `++var` and `--var`
         # where the sign has a suffix use of its own; 0 where memory is short

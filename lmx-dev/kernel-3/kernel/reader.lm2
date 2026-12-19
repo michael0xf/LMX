@@ -200,9 +200,9 @@ Reader:
         # the place of an anonymous list that got no field leaves the list below, and what stands after it (comments) moves up. The place was a root of that list: nothing waits
         # at a line that opens an anonymous list
         drop:
-            # the place of the list is the empty operand of a sign that waits (`x := a +` and a marker after it): the sign has no operand, E7
+            # the place of the list is the empty operand of a sign that waits (`x := a +` and a marker after it): the operand stays empty, and the operation is kept with it
             if: list\pholder != 0
-                return: Reader\state_code_at_message\refuse(state 207 list\opened "an expression that the rules of the operations refuse")
+                return: 0
             ops :@OperationList list\below\ops
             at :size_t list\pindex
             while: at + 1U < ops\root_count
@@ -255,6 +255,22 @@ Reader:
             state\at := at + 2U
             return: 0
     ---
+    state_expression_end_to_int:
+        state :@ReadState
+        list :@ReadList
+        size_t: at
+        return: int
+        # The end of an expression at a boundary that keeps its list: a comma or a semicolon, a blank line, a fence (grammar 2.3, 14, 16). The operations that wait in the
+        # list close: one that closes with its operand empty is kept with the absent operand, which the printer shows as PositionalSkip. What follows starts a new expression.
+        # This is the one path for every such boundary, with the same refusal (200 + the outcome of the operations) wherever an expression cannot end so.
+        expression_done:
+            outcome :int Operations\list_to_int\split(list\ops)
+            if: outcome < 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: outcome != 0
+                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            return: 0
+    ---
     state_list_event_to_int:
         state :@ReadState
         list :@ReadList
@@ -286,6 +302,39 @@ Reader:
                 if: Reader\state_list_to_int\close(state state\open) != 0
                     return: 0
             return: Reader\state_list_to_ref_lmx\made(state state\open)
+    ---
+    state_square_to_int:
+        state :@ReadState
+        list :@ReadList
+        size_t: at stop
+        return: int
+        # A square operation closes: its Structure is no field of the list below. It is the head of the operation that its sign makes with its operands, as a sign does
+        # (grammar 3.2 and 5.7): two-sided when a left operand stands before it and it is spaced on both sides, prefix when nothing stands before it and it is glued to the
+        # operand after it; any other glue is refused as a malformed sign (207). The head is bound to its key, `[*]`, which the table of the signs holds.
+        close:
+            below :@ReadList list\below
+            state\open := below
+            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
+            if: made = 0
+                return: 1
+            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            behind :int Reader\text_index_stop_to_int\glued_before(state\text list\opened stop)
+            ahead :int Reader\text_index_stop_to_int\glued_after(state\text at + 1U stop)
+            ops :@OperationList below\ops
+            outcome :int 7
+            if: behind = 0 && ahead != 0
+                outcome := Operations\list_name_to_int\prefix(ops made)
+            else:
+                if: behind = 0 && ahead = 0
+                    outcome := Operations\list_name_to_int\infix(ops made)
+            if: outcome < 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: outcome != 0
+                return: Reader\state_code_at_message\refuse(state 200 + outcome list\opened "an expression that the rules of the operations refuse")
+            made\parent := ops\waiting
+            below\mark := 1
+            return: 0
     ---
     state_list_to_ref_lmx:
         state :@ReadState
@@ -518,11 +567,8 @@ Reader:
                     return: 1
             # the roots written since the last blank line end a fragment: a semicolon parts what stands between two blank lines alone (grammar 2.3: a segment spans nonblank lines);
             # the expression in progress ends first, and a sign that still waits is E7
-            outcome :int Operations\list_to_int\split(state\open\ops)
-            if: outcome < 0
-                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
+            if: Reader\state_expression_end_to_int\expression_done(state state\open state\at) != 0
+                return: 1
             hash :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
             if: hash = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -687,6 +733,9 @@ Reader:
             top :@ReadList state\open
             if: top\level < level && level != top\level + 1U
                 return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
+            # the fence ends the expression that waits in its list, as a blank line and a comma do: nothing waits into the Structure it opens (the one closing path)
+            if: Reader\state_expression_end_to_int\expression_done(state top first) != 0
+                return: 1
             # the comment that ends the fence line stands in the body of its level
             text :@char state\text
             size_t: from := first, lend := Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
@@ -838,8 +887,13 @@ Reader:
                     break
                 if: Scan\text_end_index_start_to_int\comment_at(text stop state\at) != 0
                     return: Reader\state_at_stop_to_int\trailing(state state\at stop)
+                size_t: before := state\at
                 if: Reader\state_at_stop_to_int\element(state state\at stop) != 0
                     return: 1
+                # the progress check: an element that returned without advancing the position would read the same text again, forever. Code 98 is a kernel error of the reader
+                # (the position of the element is the position given). Every element of the present forms advances, so no source reaches it now: it is the guard of the loop
+                if: state\code = 0 && state\at <= before
+                    return: Reader\state_code_at_message\refuse(state 98 before "a kernel error: the reader did not advance past this element")
             return: state\code != 0
     ---
     state_at_stop_to_int:
@@ -852,9 +906,38 @@ Reader:
             while: home\kind = Reader\kind\body && home\line = state\line
                 home := home\below
             return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) stop - at - 1U)
+        # the head of a square operation: the sign right after its [, an atom, or the head of a Frame when a colon is glued after it (`[*: 1:0]`); what follows it in the square
+        # is square-level (element, piece): no word or number heads a Frame there
+        square_head:
+            text :@char state\text
+            past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at)
+            if: past <= at
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign of no width")
+            if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
+                frame :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+                if: frame = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body frame state\open\level + 1U) = 0
+                    return: 1
+                state\open\square := 1
+                state\at := past + 1U
+                return: 0
+            state\at := past
+            return: Reader\state_at_past_to_int\word(state at past)
         # what stands at the position: a bracket, a closer, a separator, or a piece
         element:
             c :char state\text[at]
+            # a square operation (`[*]`, `[+: 1:]`, `[-]`): the sign right after its [ is its head, and the separators of its arguments (`:`, `::`, `=`, `->`) are atoms, not signs
+            if: state\open\square != 0
+                if: state\open\square = 1 && at = state\open\opened + 1U && state\open\kind = Reader\kind\bracket
+                    return: square_head()
+                past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(state\text stop at)
+                width :size_t past - at
+                # the separators are atoms: `::` in any square, and in an operation square also `:`, `=` and `->`; an index square's single colon goes to sign, which closes an
+                # open question mark or makes the atom (grammar 5.5.1: a colon with no head on its left, after a number, or at the start is an atom)
+                if: (c = ':' && width = 2U && state\text[at + 1U] = ':') || (state\open\square = 1 && ((c = ':' && width = 1U) || (c = '=' && width = 1U) || (c = '-' && width = 2U && state\text[at + 1U] = '>')))
+                    state\at := past
+                    return: Reader\state_at_past_to_int\word(state at past)
             if: c = '(' || c = '[' || c = '{'
                 return: open()
             if: c = ')' || c = ']' || c = '}'
@@ -913,11 +996,37 @@ Reader:
                 closing := ']'
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            # a square operation: a [ that a sign of the table of matrix operations follows (`[*]`, `[+: 1:]`, `[-]`), the sign ending at the closer, at a glued (, or at a glued colon
+            # that is no `::` or `:=`; the square takes the key of the table for it (`[*]`) as its head
+            square :int 0
+            if: text[at] = '[' && at + 1U < stop && Text\value\is_sign(text[at + 1U]) != 0 && text[at + 1U] != '.'
+                sign_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at + 1U)
+                if: sign_end > at + 1U && sign_end < stop && (text[sign_end] = ']' || text[sign_end] = '(' || (text[sign_end] = ':' && (sign_end + 1U >= stop || (text[sign_end + 1U] != ':' && text[sign_end + 1U] != '='))))
+                    size_t: width := sign_end - at + 1U
+                    spelled :@char (cast: (@char) Memory\count_size\allocate(width 1U))
+                    if: spelled = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    spelled[0] := '['
+                    size_t: k := 1U
+                    while: k < width - 1U
+                        spelled[k] := text[at + k]
+                        k := k + 1U
+                    spelled[width - 1U] := ']'
+                    key :@KernelLmx Names\arena_bytes_count\intern(state\arena spelled width)
+                    Memory\address\free(spelled)
+                    if: key = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    if: Operations\list_name_to_ref_sign\row(state\open\ops key) != 0
+                        square := 1
+                        head := key
+            if: square = 0 && closing = ']'
+                square := 2
             list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
             if: list = 0
                 return: 1
             list\closer := closing
             list\opened := at
+            list\square := square
             # a Mix mark that begins its line: the rest of the line goes with it (the old reader makes one anonymous Structure of them), which is not written yet
             size_t: k := at
             while: k > 0U && Text\value\is_horizontal_space(text[k - 1U]) != 0
@@ -954,7 +1063,7 @@ Reader:
             # a word glued after a ) or a ] (`(1)x`, `S\(1)int\x`, `[n]int: z`) is read as another field of the list by the old reader: the form is not written yet, and the new reader refuses it as such
             # instead of reading it wrongly
             # (the byte @ is a word byte of the scanner but no word: `(p)@` is the dereference of a group, a suffix sign)
-            if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
+            if: list\square != 1 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
                 return: Reader\state_code_at_message\refuse(state 99 at + 1U "form not written yet: a word glued after a closing bracket")
             # a [ glued to the closer that closes this list: the item that the closer completes is complete, and the [ begins its index (grammar 2.5 :503, :745), so the
             # list is reopened as that index, and not closed here (state_list_to_int\reopen)
@@ -963,8 +1072,13 @@ Reader:
             if: state\column_count > list\level
                 state\column_count := list\level
             lead :int (list\closer = '}' && list\tail != 0)
-            if: Reader\state_list_to_int\close(state list) != 0
-                return: 1
+            # a square operation is no field of the list below: its Structure is the head of the operation that its sign makes (state_square_to_int)
+            if: list\square = 1
+                if: Reader\state_square_to_int\close(state list at stop) != 0
+                    return: 1
+            else:
+                if: Reader\state_list_to_int\close(state list) != 0
+                    return: 1
             # a bracket that went over several lines: the short forms directly below it were opened on its first line, and the rest of this line is read on the line it ends on
             if: list\line != state\line
                 held :@ReadList state\open
@@ -990,11 +1104,8 @@ Reader:
                 if: Reader\state_list_to_int\close(state list) != 0
                     return: 1
                 list := state\open
-            outcome :int Operations\list_to_int\split(list\ops)
-            if: outcome < 0
-                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            if: Reader\state_expression_end_to_int\expression_done(state list at) != 0
+                return: 1
             if: list\mark = 0
                 skip :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\absent_pointer(state\arena))
                 if: skip = 0
@@ -1030,11 +1141,8 @@ Reader:
                 below\mark := 0
                 state\at := at + 1U
                 return: 0
-            outcome :int Operations\list_to_int\split(top\ops)
-            if: outcome < 0
-                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+            if: Reader\state_expression_end_to_int\expression_done(state top at) != 0
+                return: 1
             # where nothing stands since the last separator a semicolon keeps a skipped position, as a comma does
             if: top\mark = 0
                 skip :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\absent_pointer(state\arena))
@@ -1073,6 +1181,22 @@ Reader:
             outcome :int 0
             if: size = 1U && text[at] = ':' && behind = 0 && ahead != 0
                 return: declaration()
+            # a colon of an index or a slice (square 2): glued to what is next to it it is an atom; spaced, it closes the question mark that stands open, or else it is an atom (grammar 5.5.1)
+            if: size = 1U && text[at] = ':' && state\open\kind = Reader\kind\bracket && state\open\square = 2
+                if: behind != 0 || ahead != 0
+                    state\at := past
+                    return: Reader\state_at_past_to_int\word(state at past)
+                outcome := Operations\list_to_int\colon(ops)
+                if: outcome = 0
+                    state\open\mark := 1
+                    state\at := past
+                    return: 0
+                if: outcome = 5
+                    state\at := past
+                    return: Reader\state_at_past_to_int\word(state at past)
+                if: outcome < 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
             if: size = 1U && (text[at] = '?' || text[at] = ':')
                 if: behind != 0 || ahead != 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a question mark or a colon glued to what is next to it")
@@ -1093,9 +1217,16 @@ Reader:
                 if: behind = 0 && ahead = 0 && Reader\text_index_stop_to_int\left_operand(text at stop) != 0
                     use := 3
                 if: text[at] = '\\'
+                    # a backslash directly after a backslash is an empty step, which no path holds: refused at this backslash (the own record
+                    # backslash_doubled_refused, 1:5, source `x: \\\\y`); the waiting-sign rule below must not make it a prefix step
+                    if: at > 0U && text[at - 1U] = '\\'
+                        return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                     use := 0
                     if: behind != 0 && ahead != 0
                         use := 3
+                        # a step glued to a sign that waits for its operand is the start of that operand: `!\loaded`, `@\state`, `a +\b` (grammar 5.7: the path is the whole operand)
+                        if: ops\waiting != 0
+                            use := 1
                     if: behind = 0 && ahead != 0
                         use := 1
                     # A backslash that touches nothing after it is a value, the lexical scope, as the standalone @ is the TYPE @ (FABLE-BACKSLASH-1217): `a \ b` is three values, `p := \`,
@@ -1324,14 +1455,24 @@ Reader:
                 return: Reader\state_at_past_to_int\bracketed(state at past)
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
-                head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
-                if: head = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
-                    return: 1
-                state\at := past + 1U
-                return: 0
+                    if: state\open\square = 0
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
+                    # in a square a number is never a head: its colon is a separator, an atom (grammar 5.5.1)
+                    state\at := past
+                    return: Reader\state_at_past_to_int\word(state at past)
+                if: state\open\square != 1
+                    parent :int state\open\square
+                    head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+                    if: head = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
+                        return: 1
+                    state\open\square := parent
+                    state\at := past + 1U
+                    return: 0
+                # in an operation square no word heads a Frame: the word and the colon after it are atoms
+                state\at := past
+                return: Reader\state_at_past_to_int\word(state at past)
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
     ---
@@ -1603,7 +1744,7 @@ Reader:
                     state\open\opened := past
                     state\at := past + 1U
                 return: outcome
-            if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
+            if: state\open\square = 0 && past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
                 head :@KernelLmx Names\arena_bytes_count\intern(state\arena buffer have)
@@ -1703,6 +1844,8 @@ Reader:
             if: list = 0
                 return: 1
             list\closer := sign
+            if: sign = ']'
+                list\square := 2
             list\opened := past
             state\at := past + 1U
             return: 0

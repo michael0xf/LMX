@@ -211,8 +211,28 @@ interface, and `L1EmitHeader parts\definitions` prints an `fnptr:` item as a typ
 `L1EmitDecl\fnptr_def_text`). The step between, from a signature in the graph to an `fnptr:` item of the root,
 has no general writer (section 1, row 4).
 
-Which signatures the tool reaches, and the typedef of each: *asked* (Haiku traces every `Name :: DATA` of
-`kernel/` against the reach).
+**The signatures of the kernel** (my search of `kernel/*.lm2`, 19 December): thirty, in ten files, all of one
+form, `Name :: @(Group\data)`, a pointer to a method whose DATA is the named group. So the typedef of each
+follows from one rule: its parameters are the inputs of that group in their order, and its result is the group's
+`return:`.
+
+| File | Signatures (the group of each) |
+| --- | --- |
+| `calls.lm2:3-4` | `Body` (`Calls\body_data`), `Host` (`Calls\host_data`) |
+| `thread.lm2:3-5` | `Call` (`Thread\item_to_int`), `Current` (`Thread\ref_lmx`), `Enter` (`Thread\payload`) |
+| `thread_mail.lm2:3-7` | `Accept`, `Take`, `Count`, `Close`, `ReceiveAdmit` |
+| `post.lm2:17-23` | `Accept`, `Take`, `Count`, `Close`, `OwnedMatch` |
+| `manager.lm2:3-8` | `Init`, `Pair`, `Take`, `Count`, `Step`, `Round` |
+| `deliver.lm2:14-16` | `Send`, `Find`, `Turn` |
+| `running_work.lm2:3-4` | `Call`, `Bridge` |
+| `callback.lm2:7`, `process_deadline.lm2:5` | `Entry`, `Entry` |
+| `actual_attempt.lm2:19-20` | `Produce`, `ReadPlace` |
+
+Of these files the tool's program keeps `thread.lm2` and `thread_mail.lm2` (the mailbox of the one Thread); `calls`,
+`manager`, `callback`, `process_deadline`, `running_work` and `actual_attempt` are not reached today, and `post` and
+`deliver` leave with the parser service ([COMPONENTS](COMPONENTS-20261218.md)). So the general printer has at
+most eight signatures to print in the first self-translation, those of `Thread` and `ThreadMail`. Which of the
+eight a reached method really names, and the typedef text of each: *asked* (Haiku's trace).
 
 ### 6.4 Does the tool reach the callback carrier and the thread parts of `platform.lm2`?
 

@@ -908,9 +908,9 @@ structure fields=2
   frame head="int" body=structure fields=2
     atom "x"
     atom "5"
-== disabled_without_colon_refused 5 71 0
+== disabled_without_colon_refused 5 70 0
 #abc
-REFUSED 34 1:1 a hash glued to what is no Structure head (grammar 2.7)
-== disabled_hash_no_word_refused 3 71 0
+REFUSED 6 1:1 a hash glued to what is no Structure head (grammar 2.7)
+== disabled_hash_no_word_refused 3 70 0
 #)
-REFUSED 34 1:1 a hash glued to what is no Structure head (grammar 2.7)
+REFUSED 6 1:1 a hash glued to what is no Structure head (grammar 2.7)

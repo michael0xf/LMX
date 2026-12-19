@@ -1083,6 +1083,13 @@ WalkShadow:
         # the DATA of a group as L1 holds it: a block `int: a b` declares the first name only in L1, so it is written one declaration `a :int` for each name; any other line as it is
         data:
             at :size_t 0U
+            # a block that the Printer writes over several lines, as the DATA of a group holds it: `return:` with the TYPE below it (`@: char` is `@char`), `import:` (no L1), `const:` over declarations,
+            # a block of pointers `@: n :T` (the declaration `n :@T`) and a block of a TYPE with `:=: n v` below it (the declaration `n :TYPE v`); the head stands alone on its line and its
+            # children are the lines that stand deeper (kind: 1 return, 2 import, 3 const, 4 pointers, 5 TYPE)
+            block_kind :int 0
+            block_own :size_t 0U
+            block_start :size_t 0U
+            block_width :size_t 0U
             while: at < count
                 stop :size_t at
                 while: stop < count && chars[stop] != '\n'
@@ -1090,6 +1097,85 @@ WalkShadow:
                 lead :size_t at
                 while: lead < stop && chars[lead] = ' '
                     lead := lead + 1U
+                own :size_t lead - at
+                if: block_kind != 0 && stop > lead && own > block_own
+                    # a child of the block at the head above
+                    mark :size_t lead
+                    while: mark < stop && chars[mark] = '@'
+                        mark := mark + 1U
+                    if: block_kind = 1 && pointers = 0
+                        LowerOut\text_count_to_int\spaces(unit indent + block_own)
+                        LowerOut\text_word_to_int\add(unit "return: ")
+                        if: mark > lead && mark + 1U < stop && chars[mark] = ':'
+                            LowerOut\text_bytes_count_to_int\add(unit chars + lead mark - lead)
+                            LowerOut\text_bytes_count_to_int\add(unit chars + mark + 2U stop - mark - 2U)
+                        else:
+                            LowerOut\text_bytes_count_to_int\add(unit chars + lead stop - lead)
+                        LowerOut\text_char_to_int\put(unit '\n')
+                    if: block_kind = 3 && pointers = 0
+                        LowerOut\text_count_to_int\spaces(unit indent + block_own)
+                        LowerOut\text_bytes_count_to_int\add(unit chars + lead stop - lead)
+                        LowerOut\text_char_to_int\put(unit '\n')
+                    if: block_kind = 4 || block_kind = 5
+                        # the name, then the TYPE: a `:=: n v` child gives the name and the value, a `n :T` child the name and the TYPE after the pointers of the head
+                        base :size_t lead
+                        if: chars[lead] = ':' && lead + 3U < stop && chars[lead + 1U] = '=' && chars[lead + 2U] = ':'
+                            base := lead + 4U
+                        name_end :size_t base
+                        while: name_end < stop && chars[name_end] != ' '
+                            name_end := name_end + 1U
+                        LowerOut\text_count_to_int\spaces(unit indent + block_own)
+                        LowerOut\text_bytes_count_to_int\add(unit chars + base name_end - base)
+                        LowerOut\text_word_to_int\add(unit " :")
+                        if: pointers != 0
+                            LowerOut\text_char_to_int\put(unit '@')
+                        if: block_kind = 4
+                            kept :size_t 0U
+                            while: kept < block_width
+                                LowerOut\text_char_to_int\put(unit '@')
+                                kept := kept + 1U
+                            # the rest of the child after ` :` is the TYPE (and a value)
+                            rest :size_t name_end
+                            while: rest < stop && (chars[rest] = ' ' || chars[rest] = ':')
+                                rest := rest + 1U
+                            LowerOut\text_bytes_count_to_int\add(unit chars + rest stop - rest)
+                        else:
+                            LowerOut\text_bytes_count_to_int\add(unit chars + block_start block_width)
+                            if: chars[lead] = ':' && name_end < stop
+                                LowerOut\text_char_to_int\put(unit ' ')
+                                LowerOut\text_bytes_count_to_int\add(unit chars + name_end + 1U stop - name_end - 1U)
+                        LowerOut\text_char_to_int\put(unit '\n')
+                    at := stop + 1U
+                    continue
+                block_kind := 0
+                if: stop > lead && chars[stop - 1U] = ':' && stop - 1U > lead
+                    block_start := lead
+                    block_width := stop - 1U - lead
+                    block_own := own
+                    scan :size_t lead
+                    while: scan < stop - 1U && chars[scan] = '@'
+                        scan := scan + 1U
+                    if: scan = stop - 1U
+                        block_kind := 4
+                    else:
+                        if: block_width = 6U && Memory\left_right_count\compare(chars + lead "return" 6U) = 0
+                            block_kind := 1
+                        if: block_width = 6U && Memory\left_right_count\compare(chars + lead "import" 6U) = 0
+                            block_kind := 2
+                        if: block_width = 5U && Memory\left_right_count\compare(chars + lead "const" 5U) = 0
+                            block_kind := 3
+                        if: block_kind = 0
+                            word_only :int 1
+                            for_scan :size_t lead
+                            while: for_scan < stop - 1U
+                                if: chars[for_scan] = ' '
+                                    word_only := 0
+                                for_scan := for_scan + 1U
+                            if: word_only != 0
+                                block_kind := 5
+                    if: block_kind != 0
+                        at := stop + 1U
+                        continue
                 tail :size_t lead
                 while: tail < stop && ((chars[tail] >= 'a' && chars[tail] <= 'z') || (chars[tail] >= 'A' && chars[tail] <= 'Z') || chars[tail] = '_')
                     tail := tail + 1U

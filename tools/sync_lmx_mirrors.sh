@@ -261,12 +261,10 @@ pages, bitbucket, gitlab = map(Path, sys.argv[1:])
 errors = []
 
 # lmx-dev holds the reader highlighter modules published beside html/.
-# LMX_blog is staged only when html/ cites a journal entry.
-allowed = {"404.html", "docs", "html", "index.html", "lmx-dev", "robots.txt", "sitemap.xml", "LMX_blog"}
-required = allowed - {"LMX_blog"}
+allowed = {"404.html", "docs", "html", "index.html", "lmx-dev", "robots.txt", "sitemap.xml"}
 top = {p.name for p in pages.iterdir() if p.name != ".DS_Store"}
 extra = sorted(top - allowed)
-missing = sorted(required - top)
+missing = sorted(allowed - top)
 if extra:
     errors.append("Pages lmx/ has non-site paths: " + ", ".join(extra))
 if missing:

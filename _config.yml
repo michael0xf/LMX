@@ -404,11 +404,6 @@ include:
   - '[C]ATALOG.md'
   - '[R]EADME.md'
   - '[L]MX_regression_examples.to_fable.en.md'
-  # html/ cites this author's technical journal entry. Jekyll 3 matches nested
-  # names by basename, so include the directory and the linked file.
-  # Keep exclude: LMX_blog so unlinked journal notes stay unpublished.
-  - '[L]MX_blog'
-  - '[2]026-12-19-structure-assignment-is-group-assignment.md'
   # Comparison sources and their nested directories. Keep docs/tasks excluded.
   - '[S]BCL_comparison'
   - '[a]lternatives'

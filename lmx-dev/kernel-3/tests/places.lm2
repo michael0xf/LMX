@@ -75,6 +75,73 @@ PlacesCheck:
         sum:
             return: PlacesCheck\pair\sum(a, b) * 2
     ---
+    change_example:
+        x :int 1
+        return: int
+        outer:
+            x := 5
+            change()
+            return: x
+        outer_seven:
+            x := 5
+            change(7)
+            return: x
+        outer_zero:
+            x := 5
+            change(0)
+            return: x
+        change:
+            x := 10
+            return: x
+    ---
+    context_call:
+        return: int
+        run:
+            x :int 5
+            seen :int context_callee\work()
+            return: seen * 10 + x
+        run_own_default:
+            x :int 5
+            seen :int context_callee_default\work()
+            return: seen * 10 + x
+    ---
+    context_callee:
+        context: x :int
+        return: int
+        work:
+            before :int x
+            x := 9
+            return: before
+    ---
+    context_callee_default:
+        context: x :int 7
+        return: int
+        work:
+            before :int x
+            x := 9
+            return: before
+    ---
+    single_eval:
+        ticks :int 0
+        return: int
+        check:
+            r :int twice\sum(tick())
+            if: r != 14
+                return: -1
+            if: ticks != 1
+                return: -2
+            return: r * 10 + ticks
+        ---
+        tick:
+            ticks := ticks + 1
+            return: 7
+    ---
+    twice:
+        v :int
+        return: int
+        sum:
+            return: v + v
+    ---
     Shape:
         int: a b
         return: int
@@ -103,5 +170,25 @@ PlacesCheck:
         chosen :@S @(PlacesCheck\pair\sum)
         if: pair\sum(1, pair\sum(10, 20)) != 31 || pair\sum(5, doubled\sum(1, 2)) != 11 || chosen(1, chosen(10, 20)) != 31
             return: 15
+        # semantics 17.2, the first example: change owns its formal and writes 10 to it; outer keeps 5 with no
+        # actual, with 7 and with 0. x is one declaration for both, so the omitted formal is filled from the
+        # active frame of the same lexical declaration (semantics 17.3.2, source 2); the graph holds 1.
+        if: change_example\outer() != 5 || change_example\outer_seven() != 5 || change_example\outer_zero() != 5
+            return: 17
+        # semantics 17.3.2, sources 3 and 4: the caller fills the input only under context:, and the callee's own
+        # default takes priority; the caller's x stays 5 in both (semantics 17.2, the second example).
+        if: context_call\run() != 55 || context_call\run_own_default() != 75
+            return: 18
+        # semantics 17.4: a demanded actual runs once; tick counts once in the owner's place and returns 7,
+        # so the formal read twice holds 14 and the counter is 1.
+        if: single_eval\check() != 141
+            return: 19
+        # the base checks, item 3: a written declaration without an initializer constructs the Array with its
+        # descriptor; the dynamic TYPE is empty (length 0), the complete fixed TYPE holds its full length;
+        # the elements are not promised to be zero and none is read here (TYPE_DECLARATION_FORMS 276-277, KI 283-284).
+        d :[]int
+        f :[2][3]int
+        if: length(d) != 0 || length(f) != 6
+            return: 20
         Platform\text\line("DATA places: PASS")
         return: 0

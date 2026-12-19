@@ -63,7 +63,7 @@ probe:
     return: int
     run:
         return: pair\sum(5 doubled\sum(1 2))
-== fill_shares_the_frame 11 218
+== a_call_owns_its_place 11 218
 a:
     int: a
     return: int
@@ -100,7 +100,7 @@ probe:
     return: int
     run:
         return: n\check(1)
-== recursion_on_the_shared_place 120 420
+== recursion_owns_its_input 120 420
 n:
     int: n
     return: int

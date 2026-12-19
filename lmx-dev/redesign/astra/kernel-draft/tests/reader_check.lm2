@@ -307,6 +307,9 @@ ReaderCheck:
                     signs := 1
                 if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
                     signs := 1
+                # an index glued to a closer (`(x)[0]`, `a[i][j]`) is an operation of the reader (var[] of grammar 2.5 :503): read otherwise than the old reference
+                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
+                    signs := 1
                 i := i + 1U
             if: matched = 0 && show != 0
                 Platform\text\line("expected:")

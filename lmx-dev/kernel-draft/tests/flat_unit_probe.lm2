@@ -128,6 +128,24 @@ FlatUnitProbe:
             if: printed = 0
                 if: detail != 0
                     Platform\text\line(detail)
+                # where it was refused: the names of the node and of the Structures above it, and the text of the node
+                trail :@LowerText LowerOut\to_ref_text\new()
+                if: trail != 0
+                    above :@KernelLmx culprit
+                    while: above != 0
+                        shown :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
+                        if: shown != 0
+                            LowerOut\text_lmx_to_int\add(trail shown)
+                        LowerOut\text_char_to_int\put(trail ' ')
+                        above := above\parent
+                    Platform\text\line(trail\bytes)
+                    LowerOut\text_to_int\release(trail)
+                if: culprit != 0
+                    node_text :@LowerText LowerOut\to_ref_text\new()
+                    shown_text :@KernelLmx Printer\arena_structure\text(arena culprit)
+                    if: node_text != 0 && shown_text != 0
+                        LowerOut\text_lmx_to_int\add(node_text shown_text)
+                        Platform\text\line(node_text\bytes)
                 return: 11
             Platform\text\line(printed)
             Memory\address\free(printed)

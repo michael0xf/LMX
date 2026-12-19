@@ -234,7 +234,8 @@ WalkShadow:
                 while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
                     g := g + 1U
                 # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
-                top :@KernelLmx group\parent
+                # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
+                top :@KernelLmx group
                 while: top != 0 && top\parent != 0 && top\parent\parent != 0
                     top := top\parent
                 if: top = 0 || groups >= 4096U

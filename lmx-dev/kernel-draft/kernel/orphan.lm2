@@ -138,6 +138,10 @@ Orphan:
                     return: status\deferred
                 if: join_outcome != 0
                     return: status\invalid
+                # the orphaned child's activation context is its Thread's: closed before the first change of the block,
+                # because the statements after it have no rollback (a refusal here leaves everything as it was)
+                if: Thread\arena_item\close_context(arena) != 0
+                    return: status\invalid
                 if: (thread\mail)@ != 0
                     if: ThreadMail\arena_item\close(arena child) != 0
                         return: status\invalid

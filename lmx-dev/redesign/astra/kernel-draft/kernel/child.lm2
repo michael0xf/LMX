@@ -198,6 +198,9 @@ Child:
                 return: status\invalid
             return: status\ok
         hand:
+            # the child's activation context is the child Thread's: closed before the splice and the release (the preflight
+            # above holds, so the packet has run and the close cannot refuse)
+            Thread\arena_item\close_context(child_arena)
             Ownership\destination_source_to_int\splice(parent_arena child_arena)
             Arena\arena\release(child_arena)
             return: status\ok

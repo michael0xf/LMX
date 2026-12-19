@@ -84,6 +84,10 @@ RunningWork:
                     # below frees it, so nothing is written through the work after that release. Then the child's mailbox is closed,
                     # which gives back its private arena, and the arena is released: the same pair parent.discard runs for each row
                     (work_fields\child)@ := 0
+                    # the settled child's activation context is its Thread's: closed before the mailbox close (the join
+                    # above guarantees the packet has run, so the close cannot refuse)
+                    if: Thread\arena_item\close_context(settled_arena) != 0
+                        return: 1
                     if: ThreadMail\arena_item\close(settled_arena settled) != Post\status\ok
                         return: 1
                     if: Ownership\arena\release(settled_arena) != 0

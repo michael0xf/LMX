@@ -673,6 +673,24 @@ Thread:
             context\packet := sys.c\callback(target context)
             arena\context := context
             return: 0
+        # the Thread gives its activation context back: refused while the packet has not run, otherwise the packet is
+        # released, the context is freed and the arena names none; 0 when there was no context
+        close_context:
+            if: arena\context = 0
+                return: 0
+            if: Platform\callback_release\done(arena\context\packet) = 0
+                return: 1
+            if: Platform\callback_release\release(arena\context\packet) != 0
+                return: 1
+            Memory\address\free(arena\context)
+            arena\context := 0
+            return: 0
+        # the readiness answer for a checker that must name no callback: 1 when the arena holds no context or its
+        # packet has run
+        context_ready:
+            if: arena\context = 0
+                return: 1
+            return: Platform\callback_release\done(arena\context\packet)
         ---
     activation:
         activation :@KernelContext

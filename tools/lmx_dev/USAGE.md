@@ -9,12 +9,12 @@ python3 -B tools/lmx_dev/entry.py mcp-config
 python3 -B tools/lmx_dev/entry.py status
 ```
 
-Первая команда выдаёт готовую клиентскую конфигурацию с абсолютными путями текущего Python и checkout. Stdio MCP запускается `entry.py serve`; стандартному транспорту не нужны `fastmcp`, `mcp` или `anyio`. Для текущего JS syntax нужен Node.js. Launchers `start.sh`/`start.bat` доступны без установки venv.
+Первая команда выдаёт готовую клиентскую конфигурацию с абсолютными путями текущего Python и checkout. Stdio MCP — сервер FastMCP, он запускается `entry.py serve`; его зависимость `fastmcp` ставится в `.venv/lmx-dev` ([`install.ps1`](install.ps1)). Синтаксис проверяет нативный парсер ядра kernel-3 на WSL, пока его pin свеж ([проверки текущего кода](README.md#python-bootstrap-checks)). Launchers `start.sh`/`start.bat` берут Python из `.venv/lmx-dev`, затем `LMX_DEV_PYTHON`, затем `python` в Windows и `python3` в Linux.
 
 <a id="running-server"></a>
 ## Проверьте отвечающий сервер
 
-В `service_status.server` проверьте implementation, доступные tools, загруженные файлы и stale. Штатная реализация — `lmx-dev-stdlib`; дополнительный Astra-вход использует тот же backend и текущий каталог. После правок загруженного transport-кода переподключите MCP. Если менялась команда клиента, перечитайте конфигурацию. CLI status описывает только процесс CLI.
+В `service_status.server` проверьте implementation, доступные tools, загруженные файлы и stale. Реализация — `python`: сервер FastMCP `tools/lmx_dev/server.py`, все инструменты отвечают через общий worker и текущий `tools/lmx_dev/catalogue.json`. После правок загруженного кода сервера переподключите MCP. Если менялась команда клиента, перечитайте конфигурацию. CLI status описывает только процесс CLI.
 
 ## Найдите норму
 
@@ -38,7 +38,7 @@ python3 -B tools/lmx_dev/entry.py check example.lm2 --phase static --entry 'Exam
 python3 -B tools/lmx_dev/entry.py check example.lm2 --phase translate --entry 'Example\run'
 ```
 
-Syntax без entry/closure использует текущий JS frontend. `parsed` подтверждает разбор, `partial`/`unsupported` отмечают границу инструмента, `invalid` — найденную ошибку записи. Static/translate используют исправленную Python-затравку с неполным lowering нового графа. Они не исполняют программу и не подменяют normative `sys.check`/`sys.translate`.
+Syntax без entry/closure использует нативный парсер ядра kernel-3 для любого `.lm2`-, `.lm3`- или `.lmx`-файла репозитория. `passed` подтверждает разбор, и ответ называет producer (`kernel-3 reader` либо `kernel-3 P0 …`); `refused` — найденная ошибка записи с позицией и сообщением; `unavailable`/`notRun` — pin не свеж (`missing`, `stale`) либо файл не внутри репозитория, и другой маршрут вместо него не отвечает. Static/translate используют исправленную Python-затравку с неполным lowering нового графа. Они не исполняют программу и не подменяют normative `sys.check`/`sys.translate`.
 
 Для программы ядра entry и замыкание читаются из `bootstrap-check.json`. По умолчанию каталог работает с kernel-3; вторичный kernel-draft выбирается явно и имеет отдельные snapshots. Не смешивайте receipt разных деревьев, ABI или producer. Старый exact stdout в `historical_expectation` не является ожидаемым деревом kernel-3: статус такого случая `PENDING_KERNEL3`.
 
@@ -55,6 +55,6 @@ python3 -B tools/lmx_dev/entry.py check-docs-edit changed.md
 python3 -B tools/lmx_dev/verify.py --rule astra.declarations
 ```
 
-Первая команда проверяет примеры, вторая — канонические источники/рендер/manifests/каталог, третья сверяет точный текст и хеш через настоящий stdio MCP. Фактические результаты сохраняйте отдельно: отсутствие зависимости или новой ожидаемой выдачи нельзя обозначать PASS.
+Первая команда проверяет синтаксис LMX-блоков документа нативным парсером kernel-3, вторая — канонические источники/рендер/manifests/каталог, третья сверяет точный текст и хеш через настоящий stdio MCP. Фактические результаты сохраняйте отдельно: отсутствие зависимости или новой ожидаемой выдачи нельзя обозначать PASS.
 
 Все инструменты и детали состояния описаны в [README](README.md), [свежем отчёте восстановления](../../lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md) и [машинной описи](../../lmx-dev/redesign/astra/script_inventory.json). Авторские исходники/заметки живут в соответствующей подсистеме; build предназначен для производных результатов.

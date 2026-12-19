@@ -1826,8 +1826,8 @@ Binding:
             if: walk\target = 0
                 return: 0
             arena :@KernelArena walk\arena
-            default :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
-            if: default = 0 && walk\lookup_failed != 0
+            fallback :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
+            if: fallback = 0 && walk\lookup_failed != 0
                 (walk\lookup_failed)@ := 1
             @@: slots := (cast: (@@) receiver\storage), found := 0
             i :size_t 0U
@@ -1836,7 +1836,7 @@ Binding:
                     name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
                     if: name = walk\target
                         return: slots + i
-                    if: name = default && found = 0
+                    if: name = fallback && found = 0
                         found := slots + i
                 i := i + 1U
             return: found

@@ -133,6 +133,7 @@ Message:
                 thread\counts := RuntimeRecords\arena_value_to_ref_ref\make(arena counts)
                 # the Thread that was current when this one was entered, given back by leave: a slot like the others, made here
                 thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                thread\launch := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\callback_packet := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0

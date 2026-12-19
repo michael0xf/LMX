@@ -873,6 +873,9 @@ Walk:
                 if: LowerOut\text_char_to_int\put(text '\n') != 0
                     return: 2
                 return: 0
+            # a `const:` block in a body holds declarations that stand in the method as written (the modifier protects the binding, the translator writes the places as it writes any other): its cells are the statements
+            if: state\flat != 0 && Walk\lmx_text_to_int\among(name "const") != 0
+                return: Walk\state_slot_indent_text_to_int\cells(state slot indent text)
             if: state\flat != 0
                 # a block that declares (`@int: a := 1, b`) is no call: the flat route writes one declaration for each name, `a :@int 1`
                 declares :int block_declares()
@@ -2644,6 +2647,23 @@ Walk:
             if: LowerOut\text_char_to_int\put(text '0') != 0
                 return: 2
             return: 0
+        # whether the node at slot is a door of C or holds one among its parts: the TYPE of a door is the adapter's declaration, which the walk does not hold, so an expression that names a door has no TYPE
+        # and is written as it stands (the old Lowerer writes it so)
+        door_inside:
+            arena :@KernelArena state\arena
+            door_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: door_name != 0 && length(door_name) != 0U && Binding\arena_name_to_int\door(arena door_name) != 0
+                return: 1
+            door_field :int Printer\arena_place\field(arena slot)
+            if: door_field = Printer\field\frame || door_field = Printer\field\group
+                door_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                door_cells :@@ (cast: (@@) door_holder\storage)
+                door_at :size_t 0U
+                while: door_at < length(door_holder)
+                    if: Walk\state_slot_text_to_int\door_inside(state door_cells + door_at text) != 0
+                        return: 1
+                    door_at := door_at + 1U
+            return: 0
         # the places of the owners above the group of the method that is called, as hidden actuals after the others: `edit\set()` of the group x has no x of its own and writes the x of its lexical owner, so
         # the call passes the address of that place (`@x` where the caller is the owner itself, the hidden formal `x` where the caller is another group below the owner); a caller that is not below the
         # owner is a form not written yet. The count of the actuals written is in state want_at
@@ -2803,8 +2823,8 @@ Walk:
                     void_sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(state\arena slot))
                     if: void_sign = 0 || Operations\list_node_to_int\usage(state\ops void_holder) = 5
                         return: 0
-                # a call of a door of C has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes the call as it stands, by the name of the door): written, with no TYPE
-                if: state\flat != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame && (Binding\arena_name_to_int\door(state\arena Names\arena_slot\lookup(state\arena slot)) != 0 || Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0)
+                # an expression that names a door of C, or holds one, has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes it as it stands, by the name of the door): written, with no TYPE
+                if: state\flat != 0 && (Walk\state_slot_text_to_int\door_inside(state slot text) != 0 || (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0))
                     return: 0
                 state\wanted := Names\arena_slot\lookup(state\arena slot)
                 return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")

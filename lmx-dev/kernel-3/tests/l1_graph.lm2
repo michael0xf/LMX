@@ -135,7 +135,8 @@ L1GraphCheck:
                 return: 47
             wide :@KernelLmx third@
             @@: group_cell := L1Graph\slot_at\address(wide 1U)
-            if: L1Graph\slots\count(wide) != 2U || L1Graph\cell_name\lookup(arena group_cell) != 0 || L1Graph\slots\count(group_cell@) != 3U
+            # the group holds one operation of two fields: CORE says the binary sign «wraps what it reached as its left operand» (one-pass reader); the flat stream of P0 is no longer the shape
+            if: L1Graph\slots\count(wide) != 2U || L1Graph\cell_name\lookup(arena group_cell) != 0 || L1Graph\slots\count(group_cell@) != 1U
                 return: 48
             # the fields of a struct: one cell each, the declarations among them
             line :@KernelLmx fourth@

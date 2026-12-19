@@ -32,6 +32,8 @@ L1EmitStmt:
     @KernelLmx: unit_declarations := 0, tls_registry := 0
     c_uses :@L1CUses 0
     callee_root :@KernelLmx 0
+    # the list of the operations of the unit, handed in by the one who begins it (L1Graph\operation\open)
+    operations :@OperationList 0
     # Explicit internal L1 label/jump records of this one function. Both arrays
     # are released before returning, including on a malformed or missing label.
     control_names :@@KernelLmx 0
@@ -307,7 +309,7 @@ L1EmitStmt:
                                     if: previous = 3
                                         refusal\refuse(rule\deref_step(), part_name)
                                     else:
-                                        index_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                                        index_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                                         if: index_text = 0
                                             failed := 1
                                         else:
@@ -355,7 +357,7 @@ L1EmitStmt:
             # a target with a nameless part (a dereferenced group) is a place of the expression printer (H5); the other targets are
             # written by the prefix writer, as before
             if: nameless_target\check(source := source, from := at, to := op) != 0
-                place_text :@char L1EmitExpr\expr_text(arena := arena, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
+                place_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
                 if: place_text = 0
                     failed := 1
                     return: end + 1U
@@ -377,7 +379,7 @@ L1EmitStmt:
                 if: deref_head != 0
                     word\add(")")
             word\add(" = ")
-            value_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
@@ -498,7 +500,7 @@ L1EmitStmt:
             if: typed != 0
                 value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
             else:
-                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, from := value_from, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                value_text := L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, from := value_from, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: 1
@@ -550,7 +552,7 @@ L1EmitStmt:
                 if: prefix\write(source := name, from := 0U, to := L1Graph\slots\count(name)) != 0
                     return: invoked + 1U
                 value :@KernelLmx cell@
-                actuals :@char L1EmitExpr\actuals_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                actuals :@char L1EmitExpr\actuals_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                 if: actuals = 0
                     failed := 1
                     return: invoked + 1U
@@ -561,7 +563,7 @@ L1EmitStmt:
             from_at :size_t invoked
             if: method_call != 0
                 from_at := at
-            call_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            call_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: call_text = 0
                 failed := 1
                 return: invoked + 1U
@@ -708,6 +710,10 @@ L1EmitStmt:
             cell :@@ L1Graph\slot_at\address(source at)
             name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
             if: name = 0
+                # an operation statement (CORE, one-pass reader): the Frame of a sign, such as `x := a + b`, is one unnamed cell, written as an expression
+                if: L1Graph\operation_use\use(arena operations cell) != 0
+                    spaces\add()
+                    return: operation_statement\body(source := source, at := at, end := end)
                 # a statement whose first cell has no name is an assignment when := follows: its target is a place (H5)
                 nameless_op :size_t assign_at\find(source := source, at := at, end := end)
                 if: nameless_op <= end
@@ -739,7 +745,7 @@ L1EmitStmt:
                 returned :@KernelLmx cell@
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
                     word\add("return ")
-                    value_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                    value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                     if: value_text = 0
                         failed := 1
                         return: end + 1U
@@ -832,7 +838,7 @@ L1EmitStmt:
                 word\add("if (")
             else:
                 word\add("while (")
-            condition_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            condition_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: condition_text = 0
                 return: 1
             word\add(condition_text)
@@ -889,6 +895,21 @@ L1EmitStmt:
     # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused.
     # The walk keeps the bodies of the blocks in the explicit stack of frames: a block pushes its body, and a body whose
     # statements are all written ends with its closing brace, so a nested block never recurses
+    # an operation statement (CORE, one-pass reader): the Frame of a sign is one cell of its list; the expression writer writes it, and the statement ends with its semicolon
+    operation_statement:
+        source :@KernelLmx
+        size_t: at end
+        return: size_t
+        body:
+            statement_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := at, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            if: statement_text = 0
+                failed := 1
+                return: end + 1U
+            word\add(statement_text)
+            Memory\address\free(statement_text)
+            word\add(";\n")
+            return: end + 1U
+    ---
     block_text:
         if: list = 0 || last < first
             refusal\refuse(rule\head_shape(), 0)
@@ -921,7 +942,7 @@ L1EmitStmt:
                 stop :size_t (frame\count - 1U)
                 cell :@@ L1Graph\slot_at\address(frame\list frame\at)
                 @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), group := cell@
-                if: name = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)
+                if: name = 0 && L1Graph\operation_use\use(arena operations cell) = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)
                     # a group at the start of a statement is a statement of its own: a comma ends an expression, and the
                     # expressions it separates are groups of the list (grammar 2.3); its cells are walked with no brace
                     frame\at := frame\at + 1U

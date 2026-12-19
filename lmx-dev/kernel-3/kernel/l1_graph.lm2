@@ -1,5 +1,5 @@
 # The reader of the L1 text's clean graph for phase P2 of stage 3. The former L1 writer reached its nodes through P0
-# (c.LmP0Node, c.LmP0Field); here the nodes are the cells of the clean graph that sys\fromLmx reads. A cell is the
+# (c.LmP0Node, c.LmP0Field); here the nodes are the cells of the clean graph that the Builder makes of the Reader's document. A cell is the
 # address of an element of a Structure's storage; its record is a {type value}; its name comes from the name rows
 # (Names\arena_slot\lookup). A name that begins with # marks a disabled Structure, which the translator ignores
 # (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"). A head written @type is a pointer: its depth is
@@ -7,17 +7,103 @@
 # former tests of adjacent spans and of raw or block strings have no counterpart here: a string is its value.
 L1Graph:
     import: @layout
+    # THE OPERATION OF A CELL, as the Reader builds it (CORE, one-pass reader): a Frame named by a sign of Operations, whose fields are its operands. The test
+    # is the row of the sign and the usage of Operations (the one table of the language). The table and the list are opened once by the one who begins a unit
+    # (open) and given back at its end (close); the writers receive the list as an actual, since the DATA of a group belongs to each call.
+    operation_list:
+        arena :@KernelArena
+        return: @OperationList
+        open:
+            signs_count :size_t 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+            if: signs = 0
+                return: 0
+            return: Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+    ---
+    operation_release:
+        list :@OperationList
+        return: int
+        release:
+            if: list != 0
+                Operations\list_to_int\release(list)
+            return: 0
+    ---
+    operation_use:
+        arena :@KernelArena
+        list :@OperationList
+        cell :@@
+        return: int
+        use:
+            if: list = 0 || cell = 0 || cell@ = 0
+                return: 0
+            node :@KernelLmx cell@
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+            if: name = 0 || length(name) = 0U
+                return: 0
+            chars :@char (cast: (@char) name\storage)
+            first :char chars[0]
+            if: (first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z') || (first >= '0' && first <= '9') || first = '_'
+                return: 0
+            if: Operations\list_name_to_ref_sign\row(list name) = 0
+                return: 0
+            if: first = '@'
+                return: 6
+            kind :int Operations\list_node_to_int\usage(list node)
+            if: kind = 1 && length(node) = 2U
+                return: 1
+            if: (kind = 2 || kind = 3) && length(node) = 1U
+                return: kind
+            if: kind = 4 && length(node) = 3U
+                return: 4
+            if: kind = 5 && length(node) >= 2U
+                return: 5
+            return: 0
+    ---
+    operation_sign:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        name:
+            if: cell = 0 || cell@ = 0
+                return: 0
+            return: Names\arena_address\lookup(arena (cast: (@) cell@))
+    ---
+    arena_bytes_count:
+        arena :@KernelArena
+        const: bytes :@char
+        count :size_t
+        return: @KernelLmx
+        # THE READING OF AN L1 TEXT IN THIS THREAD: the one Reader reads the text into its parser document, and the Builder then
+        # makes the clean graph in the same arena, with no child Thread. 0 where the arena has no root, the source is refused or
+        # the Builder fails; the document is closed in every case.
+        read:
+            if: Names\arena\own_spellings(arena) != 0
+                return: 0
+            document :@P0Document Reader\arena_source_count\read(arena bytes count)
+            if: document = 0
+                return: 0
+            if: document\code != 0
+                Parser\document\close(document)
+                return: 0
+            graph :@KernelLmx document\root
+            Parser\document\close(document)
+            if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
+                return: 0
+            return: graph
+    ---
     read:
         text :@KernelLmx
         return: @KernelLmx
-        # THE READING OF AN L1 TEXT: the clean graph that sys.fromLmx builds, as the Builder made it, with nothing rewritten. A single declaration is in it as the
+        # THE READING OF AN L1 TEXT: the clean graph of its one Reader document, as the Builder makes it, with nothing rewritten. A single declaration is in it as the
         # one reading of the language gives it: a typed record where its TYPE is a system TYPE and its value a literal (`k :int 5`), and otherwise ONE cell, the
         # Structure named by the variable (the table, by its address) whose first cell is the head of the TYPE, `:T`, and then what it is given (`b :@Point 0` is
         # `b{ :@Point 0 }`). A bare `TYPE: name` is a Frame headed by its TYPE. The writers below read all three through declaration_cell, declaration_head,
         # declaration_name and declaration_type, never by the shape of one of them.
         source:
-            graph :@KernelLmx sys.fromLmx(text)
-            return: graph
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0 || text = 0
+                return: 0
+            return: L1Graph\arena_bytes_count\read(arena (cast: (@char) text\storage) length(text))
     ---
     cell_name:
         arena :@KernelArena

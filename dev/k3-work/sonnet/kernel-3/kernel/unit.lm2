@@ -87,7 +87,7 @@ Unit:
                     if: outcome != 0 && length(state\refused) != 0U
                         outcome := 1
             if: outcome = 0
-                outcome := Unit\state_root_to_int\reach(state root key)
+                outcome := Unit\state_root_key_to_int\from(state root key 0)
                 # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
                 if: outcome != 0 && length(state\refused) = 0U
                     outcome := 2
@@ -271,10 +271,21 @@ Unit:
         return: int
         # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
         # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
-        # sinks are put together by module at the end, the modules and the groups in the order they were first reached; 0, or 1 where memory is short or a start names no method
+        # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
+    # memory is short or a start names no method. The operator's route reads no environment (U4,
+    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
+    # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
         reach:
+            return: Unit\state_root_key_to_int\from(state root key Platform\name\environment("LMX_FLAT_START"))
+    ---
+    state_root_key_to_int:
+        state :@WalkState
+        root :@KernelLmx
+        key :@LowerText
+        start :@char
+        return: int
+        from:
             arena :@KernelArena state\arena
-            start :@char Platform\name\environment("LMX_FLAT_START")
             final :@LowerText state\unit
             if: (start = 0 && state\r0 = 0) || final = 0
                 return: 1
@@ -339,7 +350,12 @@ Unit:
                 LowerOut\text_bytes_count_to_int\add(r0made r0body\bytes r0body\used)
                 LowerOut\text_to_int\release(r0body)
                 if: r0outcome != 0 && state\refused != 0
-                    Unit\state_to_int\refuse(state)
+                    # the diagnostic goes into the Array of the refusals; where it cannot be made, the walk could not work (U2: its
+                    # answer was not read, and a method then stood in no unit and in no diagnostic)
+                    if: Unit\state_to_int\refuse(state) != 0
+                        LowerOut\text_to_int\release(r0sink)
+                        LowerOut\text_to_int\release(r0made)
+                        return: 1
                 if: r0outcome != 0
                     # where a form of the root code waits, the shadow says which (the name it wanted too)
                     if: state\lines != 0
@@ -1238,7 +1254,10 @@ Unit:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
             if: outcome != 0 && outcome != 2 && state\refused != 0
-                Unit\state_to_int\refuse(state)
+                if: Unit\state_to_int\refuse(state) != 0
+                    LowerOut\text_to_int\release(made)
+                    LowerOut\text_to_int\release(line)
+                    return: 1
             # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
             if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
                 stub_indent :size_t 8U

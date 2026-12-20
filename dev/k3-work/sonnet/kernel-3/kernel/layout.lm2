@@ -386,7 +386,7 @@ layout:
         close_deadline :@size_t
         orphaned :@int
         orphan_started :@ulong, orphan_limit :@ulong
-        result :@@, manager :@@, api :@@, mail_api :@@
+        result :@@, manager :@@
         # the requests this Thread has sent to the parser service, which number their replies
         requests :@size_t
         # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
@@ -407,14 +407,12 @@ layout:
     ManagerFields:
         owner :@@
         cursor :@size_t
-        api :@@
     PostFields:
         inbox :@@, inbox_arena :@@
         inbox_head :@size_t, inbox_tail :@size_t, monitor_owner :@size_t, monitor_depth :@size_t
         monitor_held :@int
         outbox :@@, outbox_tail :@@, staged :@@, staged_tail :@@, free_nodes :@@
         inbox_count :@size_t, outbox_count :@size_t, staged_count :@size_t
-        api :@@
     PostInboxSlotFields:
         target :@@, source_arena :@@
     PostLinkFields:
@@ -429,7 +427,7 @@ layout:
     ServiceEntryFields:
         address :@@, target :@@, arena :@@, service :@@, state :@int, ended :@int, body :@int, success :@int, overdue :@int
     DeliverServiceFields:
-        postman :@@, registry :@@, api :@@
+        postman :@@, registry :@@
     CheckpointFields:
         arena :@@, last :@@
         used :@size_t, owned :@size_t
@@ -1044,6 +1042,8 @@ layout:
         want_required :int, mod_required :int
         # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
         want_const :int, mod_const :int
+        # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
+        kept_door :int, unknown_door :int
         bind_required :@int
         # the locals at the head of the method being written (lm_h1 ...): a place of another module that the call must give its address is held there at its declared source; the serial numbers them
         heads :@LowerText

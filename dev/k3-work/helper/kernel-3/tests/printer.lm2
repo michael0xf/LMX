@@ -109,7 +109,12 @@ PrinterCheck:
             # the number is written, so what is printed reads back to the same records — the decimal and
             # octal and hexadecimal records spell their values their own way
             zeros :@KernelLmx sys.toLmx(arena sys.fromLmx(arena PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
-            if: zeros = 0 || length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0
+            if: zeros = 0
+                Platform\text\line("written zeros: not read")
+                return: 30
+            if: length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0
+                Platform\text_code\line("written zeros of length" (cast: (int) length(zeros)))
+                Platform\text\line((cast: (@char) zeros\storage))
                 return: 30
             # A named operand is not an identifier. A changed number must
             # not print an obsolete name as its current value.

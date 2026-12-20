@@ -28,10 +28,6 @@ Arena:
             arena\mark_used := 0U
             arena\mark_owned := 0U
             arena\pages := 0
-            # the arena counts on the Thread that creates it (none, for a C carrier): its release takes the count back there
-            arena\creator := Thread\ref_lmx\current()
-            if: arena\creator != 0
-                Thread\count\adjust\run(arena\creator, 1)
             return: arena
     ---
     arena_count_alignment:
@@ -161,10 +157,6 @@ Arena:
             # an arena with an activation context is closed by its Thread (Thread\arena_item\close_context): a refusal here changes nothing and the arena stays alive
             if: arena\context != 0
                 return: 1
-            # the count goes back to the Thread that created the arena, whoever is current now (the preflight above holds, so the next call succeeds)
-            if: arena\creator != 0
-                Thread\count\adjust\run(arena\creator, -1)
-                arena\creator := 0
             if: release_attached() != 0
                 return: 1
             @KernelChunk: chunk sealed

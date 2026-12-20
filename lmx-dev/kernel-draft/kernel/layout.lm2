@@ -299,7 +299,6 @@ layout:
         bytes :size_t
         owner :@KernelLmx
     KernelArena:
-        creator :@KernelLmx
         first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
         run :int
         chunk_size :size_t
@@ -381,7 +380,7 @@ layout:
         graph :@@, mail :@@, slot :@@
         turn :@uint
         state :@int, body_status :@int
-        prepared :@@, parent :@@, service :@@, children :@@, counts :@@
+        prepared :@@, parent :@@, service :@@, children :@@
         alive :@size_t
         stopped :@ulong
         close_deadline :@size_t
@@ -444,12 +443,6 @@ layout:
     RunningWorkFields:
         entry :@@, argument :@@, thread :@@, callback :@@
         finished :@int, started :@int, status :@int
-        child :@@, payload :@@
-        # the ticket of the request, numbered by the starter, which the reply carries back; the starter and the arena of its thread, to post to
-        ticket :@size_t
-        starter :@@, starter_arena :@@
-        # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
-        reply_donor :@@
     ProcessDeadlineFields:
         thread :@@, callback :@@
         # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)

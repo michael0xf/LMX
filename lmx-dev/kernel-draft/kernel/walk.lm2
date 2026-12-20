@@ -720,7 +720,8 @@ Walk:
                     type := Walk\state_head_to_ref_lmx\pointed(state head)
             known :int 1
             if: type = 0 || status != 0
-                if: levels = 0U
+                # a head that is a TYPE of C (a door path `c.timespec:`) declares its names though the walk knows no TYPE for it: the names are found, the TYPE is not told
+                if: levels = 0U && Binding\arena_name_to_int\door(arena head) = 0
                     return: 0
                 known := 2
             else:

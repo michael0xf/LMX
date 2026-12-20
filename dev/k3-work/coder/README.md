@@ -1,6 +1,6 @@
 # coder: the folder of the new order (the author, 20 December 2026)
 
-Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders).
+Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first line is the full name of the commit, as tools/k3_work.sh reads it).
 A run takes its small copy of it: `sh tools/k3_work.sh run coder /tmp/k3-work-coder --wsl` — the commit of `BASE` (lmx-dev/kernel-3,
 lmx-dev/bootstrap, tools/lmx_dev) with these files over it, about 10 MB, in the VM; two agents in one tree:
 `sh tools/k3_work.sh run sonnet+coder /tmp/k3-work-both --wsl`. Then, in the VM:
@@ -8,7 +8,7 @@ lmx-dev/bootstrap, tools/lmx_dev) with these files over it, about 10 MB, in the 
 
 ## What is here, and in which state (20 December 2026, 12:10)
 
-`BASE` = f408b24b2 (main).
+`BASE` = 23be43bbb (main of 12:17; f408b24b2 before: main changed one comment line of stub.lm2 in between).
 
 | the file | what it changes against main | state |
 | --- | --- | --- |

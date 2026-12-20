@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
 # the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
 # others. start makes the Thread the program runs on: one Message with its arena, the bare Thread (a Thread record and nothing of the
-# mail, the schedule, the manager or the API tables), and the launch record {mainArgs, environment} — the arguments of the program and
+# mail, the schedule or the manager), and the launch record {mainArgs, environment} — the arguments of the program and
 # its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases what it took and answers 0, and
 # `main` answers 70. finish releases what start took and answers the exit value of the program. Between the two, `main` calls the
 # function of R0 with the Thread as its one runtime parameter (nothing is made current).
@@ -111,7 +111,9 @@ Stub:
         # ending of its last part changed to `.lmx` (`lmx` gives `lmx.lmx`, `a/lmx.exe` gives `a/lmx.lmx`); the folder stays. 0 where
         # memory is short. The tool names the file it writes the same way (kernel/tool.lm2, Tool\arena_lmx_to_ref_lmx\text_name)
         name:
-            head :size_t count
+            # kept: the bytes of the name before the ending of its last part (the whole name where it has none); the folder stays.
+            # (Until 12:15 a name without an ending, as every binary of ours — `lmx` — kept only its folder.)
+            kept :size_t count
             at :size_t count
             stop :int 0
             while: at > 0U && stop = 0
@@ -119,17 +121,13 @@ Stub:
                 if: program[at] = 47 || program[at] = 92
                     stop := 1
                 else:
-                    if: program[at] = 46 && head = count
-                        head := at
-            if: head = count
-                head := 0
-                if: stop != 0
-                    head := at + 1U
-            made :@char (cast: (@char) Memory\count_size\allocate(head + 5U, 1U))
+                    if: program[at] = 46 && kept = count
+                        kept := at
+            made :@char (cast: (@char) Memory\count_size\allocate(kept + 5U, 1U))
             if: made = 0
                 return: 0
-            Memory\destination_source_count\copy(made program head)
-            Memory\destination_source_count\copy(made + head ".lmx" 4U)
+            Memory\destination_source_count\copy(made program kept)
+            Memory\destination_source_count\copy(made + kept ".lmx" 4U)
             return: made
         ---
     program_to_ref_lmx:

@@ -708,20 +708,13 @@ static void lmx_callback_disarm(LmxCallback *packet) {
     if (packet) packet->threaded = 0;
 }
 
-/* The thread flag is one int, written and read through the same atomic provider as the other runtime atomics: the GNU libatomic
- * generic ABI where LMX_USE_LIBATOMIC selects it (TinyCC), the GCC builtins elsewhere. The provider's prototypes come from the
- * atomic declarations, which a unit carries before this code when it uses atomics or callbacks. */
-#if defined(LMX_USE_LIBATOMIC) && LMX_USE_LIBATOMIC
+/* The thread flag is one int, written and read through libatomic's generic ABI (TinyCC runs the tests with
+ * LMX_USE_LIBATOMIC; the provider's prototypes come from the atomic declarations, which a unit carries
+ * before this code when it uses atomics or callbacks). */
 #define LMX_THREAD_RELEASE 3
 #define LMX_THREAD_ACQUIRE 2
 #define LMX_THREAD_STORE(place, value, order) __atomic_store(sizeof(int), place, value, order)
 #define LMX_THREAD_LOAD(place, result, order) __atomic_load(sizeof(int), place, result, order)
-#else
-#define LMX_THREAD_RELEASE __ATOMIC_RELEASE
-#define LMX_THREAD_ACQUIRE __ATOMIC_ACQUIRE
-#define LMX_THREAD_STORE(place, value, order) __atomic_store(place, value, order)
-#define LMX_THREAD_LOAD(place, result, order) __atomic_load(place, result, order)
-#endif
 static void lmx_callback_mark_done(LmxCallback *packet) {
     if (!packet) return;
 #ifdef _WIN32
@@ -934,26 +927,11 @@ def core_prelude(has_square_names: bool = False, atomics: bool = False) -> str:
 
 
 ATOMIC_DECLARATIONS = r"""
-/* LMX atomic operations used by this translation unit. */
-#if defined(LMX_USE_LIBATOMIC) && LMX_USE_LIBATOMIC
-/* GNU libatomic generic ABI, with an explicit object size and typed buffers. */
+/* The atomic operations of libatomic: the generic ABI with an explicit object size and typed buffers;
+   the kernel names the doors __atomic_load/store/exchange and the orders are its own constants. */
 extern void __atomic_load(size_t, const volatile void *, void *, int);
 extern void __atomic_store(size_t, volatile void *, void *, int);
 extern void __atomic_exchange(size_t, volatile void *, void *, void *, int);
-#define LMX_ATOMIC_RELAXED 0
-#define LMX_ATOMIC_ACQUIRE 2
-#define LMX_ATOMIC_RELEASE 3
-#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(size, place, result, order)
-#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(size, place, value, order)
-#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(size, place, value, result, order)
-#else
-#define LMX_ATOMIC_RELAXED __ATOMIC_RELAXED
-#define LMX_ATOMIC_ACQUIRE __ATOMIC_ACQUIRE
-#define LMX_ATOMIC_RELEASE __ATOMIC_RELEASE
-#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(place, result, order)
-#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(place, value, order)
-#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(place, value, result, order)
-#endif
 """
 
 

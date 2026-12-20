@@ -375,9 +375,6 @@ L1EmitExpr:
                     if: type_name = 0 || L1Headers\declared\named(arena unit_declarations (cast: (@char) type_name\storage) length(type_name) 1) = 0
                         return: refusal\refuse(rule\call_place(), name)
                     return: tls_place\write(symbol count)
-                if: c_uses != 0
-                    if: L1Text\words\equals\text(symbol count "LMX_ATOMIC_LOAD") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_STORE") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_EXCHANGE") != 0
-                        c_uses\atomics := 1
                 return: bytes\add(symbol count)
             return: bytes\add(chars n)
     ---

@@ -63,8 +63,7 @@ TCC_SHA256 = "fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89"
 TCC_LIBDIR = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc"
 LIBATOMIC = "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0"
 LIBATOMIC_SHA256 = "d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
-# The generated C takes the libatomic builtins only with LMX_USE_LIBATOMIC (without it, it uses the GNU-family builtins, which tcc lacks);
-# the kernel natives set both flags.
+# The generated C takes the libatomic generic ABI; the kernel natives set both flags.
 CFLAGS = "-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 LDFLAGS = "-pthread"
 BINARY = "/opt/apps/lmx-syntax/syntax_check_kernel3"

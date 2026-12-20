@@ -48,12 +48,10 @@ L1Unit:
         else:
             if: process_entry != 0
                 places := "#define LMX_TLS_RELEASE() ((void)0)\n"
-        atomics :@char 0
-        if: c_uses\atomics != 0
-            atomics := L1Receivers\atomic_text\unit()
+        # the atomic doors stand as records in the unit (the prototype: group of kernel/atomic_doors.lm2); no hand-written text
         unit_out :@char 0
         if: c_uses\tls = 0 || places != 0
-            unit_out := join\text(head := head places := places atomics := atomics statics := statics functions := functions)
+            unit_out := join\text(head := head places := places statics := statics functions := functions)
         if: c_uses\tls != 0 && places != 0
             Memory\address\free(places)
         Memory\address\free(head)
@@ -93,7 +91,6 @@ L1Unit:
         @char:
             head
             places
-            atomics := 0
             statics
             functions
         return: @char
@@ -101,24 +98,20 @@ L1Unit:
             size_t: head_size := Memory\text\measure(head), places_size := 0U
             if: places != 0
                 places_size := Memory\text\measure(places)
-            atomics_size :size_t 0U
-            if: atomics != 0
-                atomics_size := Memory\text\measure(atomics)
             size_t:
                 statics_size := Memory\text\measure(statics)
                 functions_size := Memory\text\measure(functions)
-                total := head_size + places_size + atomics_size + statics_size + 1U + functions_size
+                total := head_size + places_size + statics_size + 1U + functions_size
             joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
             if: joined = 0
                 return: 0
             Memory\destination_source_count\copy(joined head head_size)
             Memory\destination_source_count\copy(joined + head_size places places_size)
             after_places :size_t (head_size + places_size)
-            Memory\destination_source_count\copy(joined + after_places atomics atomics_size)
-            after_atomics :size_t (after_places + atomics_size)
-            Memory\destination_source_count\copy(joined + after_atomics statics statics_size)
-            joined[after_atomics + statics_size] := 10
-            Memory\destination_source_count\copy(joined + after_atomics + statics_size + 1U functions functions_size)
+            Memory\destination_source_count\copy(joined + after_places statics statics_size)
+            after_statics :size_t (after_places + statics_size)
+            joined[after_statics] := 10
+            Memory\destination_source_count\copy(joined + after_statics + 1U functions functions_size)
             joined[total] := 0
             return: joined
         ---

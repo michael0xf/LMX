@@ -128,11 +128,16 @@ L1UnitCheck:
             if: used_tls = 0 || c.strstr(used_tls "LMX_TLS_PLACE(tls_counter) = 11") = 0 || c.strstr(used_tls "&LMX_TLS_PLACE(tls_counter)") = 0 || c.strstr(used_tls "return LMX_TLS_PLACE(tls_counter)") = 0
                 return: 183
             Memory\address\free(used_tls)
-            atomic_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    atomic_probe:\n        state :int 0\n        next :int 7\n        c.LMX_ATOMIC_STORE(sizeof(int) @state @next c.LMX_ATOMIC_RELEASE)\n        return\n"))
+            # the atomic doors as a unit of its own carries them: the doors' record in a prototype group of the
+            # declarations, the call spelled as the door itself (the generic ABI; the order constants are their numbers)
+            atomic_declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\nprototype:\n    __atomic_store:\n        size :size_t\n        place :@\n        value :@\n        order :int\n"))
+            if: atomic_declarations = 0
+                return: 186
+            atomic_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    atomic_probe:\n        state :int 0\n        next :int 7\n        c.__atomic_store(sizeof(int) @state @next 3)\n        return\n"))
             if: atomic_methods = 0
                 return: 184
-            used_atomics :@char L1Unit\write(arena := arena, declarations := declarations, methods := atomic_methods, source := "unit.lm2")
-            if: used_atomics = 0 || c.strstr(unit_text "LMX_USE_LIBATOMIC") != 0 || c.strstr(used_atomics "extern void __atomic_store(size_t") = 0 || c.strstr(used_atomics "LMX_ATOMIC_STORE(sizeof(int), &state, &next, LMX_ATOMIC_RELEASE)") = 0
+            used_atomics :@char L1Unit\write(arena := arena, declarations := atomic_declarations, methods := atomic_methods, source := "unit.lm2")
+            if: used_atomics = 0 || c.strstr(unit_text "LMX_USE_LIBATOMIC") != 0 || c.strstr(used_atomics "void __atomic_store(size_t") = 0 || c.strstr(used_atomics "__atomic_store(sizeof(int), &state, &next, 3)") = 0
                 return: 185
             Memory\address\free(used_atomics)
             tls_callable :int TLS\run(arena)

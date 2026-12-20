@@ -14,6 +14,7 @@ the leaves into eight categories and 24 subcategories.
 | `connections.json` | Reciprocal connections, with an explanation and a section position for each direction. |
 | `collection-bookmarks.json` | Additional free illustration collections linked at the end of the reading index. |
 | `art/` | Original CC0 character parts, derived sprites, original licence files and checksummed provenance. |
+| `index-prototypes/` | Approved full-size originals and hashes for the 16 unchanged index miniatures; these remain independent of later topic layout changes. |
 | `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources, including declaration provenance omitted from the reading pages. Retained source URLs and labels remain inputs on later runs. |
 
 Technical terms retain their English spelling in Russian prose. In both Russian
@@ -69,14 +70,23 @@ Public-domain and CC0 material must have verified provenance. A manual must
 never be attributed to Wikipedia merely because older passages came from it.
 
 Each SVG declares its own display width and height. The lettering has a fixed
-physical size: Nunito Black at weight 1000, 28 px for labels and 36 px for titles. Boxes,
+physical size: Nunito Black at weight 1000, 21 px for labels and 27 px for titles. Boxes,
 spacing and canvas size adapt to the measured text; the renderer never shrinks
 the letters to fit a predetermined picture. The font is embedded locally as
 a small WOFF subset, with a separately licensed DejaVu symbol fallback.
 Each SVG carries the complete licence text for the subsets it actually embeds;
 an unused fallback adds no duplicate licence payload.
-Large glyph specimens in typography, Unicode and arithmetic diagrams keep
-their fixed teaching sizes; they are the objects being explained, not labels.
+All topic lettering and authored geometry are reduced to 75% of the previous
+sizes, including the large teaching glyphs in typography, Unicode and arithmetic
+diagrams. Letters are measured and laid out at these sizes, without a text
+transform. The complete ink bounds of every multiline caption must fit its
+panel, including captions drawn separately from a rectangle. Captions inside
+round nodes are centred by their ink bounds and checked against the circle's
+inner edge. A wide caption spanning adjacent highlighted cells is checked
+against their complete band. Multiple labels in one panel keep their authored
+order. Canvas dimensions follow the resulting content; space for unchanged
+decorations can make their reduction smaller than
+25%.
 The canvas (`#7ca5ca`) and teal, gold, sage and lavender panels are sampled from
 the approved mockup. Text uses a foreground colour chosen for its background; dark numeric cells
 use a light foreground.
@@ -91,6 +101,9 @@ Each illustration has two to seven very small decorations, mixed from
 at least two of the four collections, in unused space. At least two are friendly
 characters; the remaining places can hold planets and other details. The bank contains 262 distinct
 decorations, including all ten original finished planets; no animals are used.
+Their actual dimensions are unchanged: each is 30 px high, with its original
+aspect ratio. Compact topic layouts can move the decorations to free space,
+but must not shrink, stretch, clip or replace them.
 Individual sprites share the selection pool proportionally, so a small source
 pack is not repeated on every page. A topic does not repeat a character across
 its six figures. Stable seeds keep both language editions consistent and
@@ -98,12 +111,14 @@ prevent regeneration from randomly rearranging the cast. Across the topic
 figures each count occurs equally often. Characters do not encode data values
 and must not obstruct labels, arrows or meaningful shapes.
 
-`../tools/reading_teasers.py` copies one actual small topic diagram for each of
-the eight index categories, in each language. Only the SVG display dimensions
-change, to exactly half width and height; the complete drawing, its lettering,
-characters and viewBox stay identical to the topic figure. The index adds no
-caption. These are the miniature's intrinsic dimensions; it can scale down
-further to fit a narrow screen, just like a topic diagram.
+`../tools/reading_teasers.py` uses one approved topic diagram for each of the
+eight index categories, in each language. Its full-size original is pinned in
+`index-prototypes/`; the manifest records the source revision and hashes of both
+the original and its miniature. Only the original SVG display dimensions are
+halved; its complete drawing, lettering, characters and viewBox are retained.
+The 16 published index images therefore remain byte-for-byte unchanged when
+topic lettering and geometry are reduced. The index adds no caption. A miniature
+can still scale down to fit a narrow screen, just like a topic diagram.
 
 ## Navigation
 
@@ -172,7 +187,8 @@ complete documentation parents at the bottom, both related-material lists,
 reciprocal cross-links, hierarchy coverage, retained context, filtered displayed
 sources, source links after each quoted paragraph, local targets and SVG syntax. A visual pass must also
 check actual rendered diagrams after a meaningful drawing change. The validator
-also checks exact half-size index copies, paired examples, all 262 decorations,
+also checks exact half-size copies of the pinned index originals, complete
+caption containment, paired examples, all 262 decorations,
 two-to-seven decorations per main figure and identical selection in both
 language editions. Video sources for H.264, MPEG-1 and WebM lead to the video
 topic; audio coding retains its own page.

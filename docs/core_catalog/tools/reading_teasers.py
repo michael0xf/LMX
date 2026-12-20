@@ -1,14 +1,22 @@
-"""Half-size copies of actual teaching figures for the reading contents.
+"""Preserved half-size copies of teaching figures for the reading contents.
 
 The SVG payload is kept byte for byte. Only its root display dimensions and
 explicit provenance attributes change; the original viewBox, lettering,
-geometry and characters are retained. No separate symbolic teaser is drawn.
+geometry and characters are retained. Approved originals are pinned separately
+so reducing topic lettering does not shrink the existing index miniatures.
+No separate symbolic teaser is drawn.
 """
 from __future__ import annotations
 
 from html import escape
+import hashlib
+import json
+from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+
+
+PROTOTYPE_ROOT = Path('docs/core_catalog/reading/index-prototypes')
 
 
 TEASERS = {
@@ -51,6 +59,32 @@ def source_name(category, language):
 def display_size(svg):
     root = ET.fromstring(svg)
     return float(root.get('width')), float(root.get('height'))
+
+
+def load_index_prototype(root, category, language):
+    """Return the approved full-size original, checking both original and copy."""
+    directory = Path(root) / PROTOTYPE_ROOT
+    manifest = json.loads((directory / 'manifest.json').read_bytes())
+    if manifest.get('format') != 'lmx.reading-index-prototypes.v1':
+        raise ValueError('Unknown reading index prototype format')
+    matches = [row for row in manifest['prototypes']
+               if row['category'] == category and row['language'] == language]
+    if len(matches) != 1:
+        raise ValueError('Missing or repeated index prototype: '+category+'.'+language)
+    row = matches[0]
+    if (row['file'] != source_name(category, language)
+            or row['source'] != 'html/reading/images/'+source_name(category, language)
+            or row['preview'] != 'html/reading/images/'+image_name(category, language)
+            or row['scale'] != TEASERS[category]['scale']):
+        raise ValueError('Index prototype provenance differs: '+category+'.'+language)
+    source = (directory / row['file']).read_bytes()
+    if hashlib.sha256(source).hexdigest() != row['source_sha256']:
+        raise ValueError('Approved index prototype bytes changed: '+row['file'])
+    preview = render_teaser(category, language, source).encode()
+    if (hashlib.sha256(preview).hexdigest() != row['preview_sha256']
+            or display_size(preview) != (row['width'], row['height'])):
+        raise ValueError('Approved index miniature changed: '+row['preview'])
+    return source
 
 
 def render_teaser(category, language, source_svg):

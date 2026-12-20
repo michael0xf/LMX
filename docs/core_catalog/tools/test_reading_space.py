@@ -1,5 +1,6 @@
 """Regression checks for real topic previews and source-linked LMX fragments."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,7 +9,8 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as build
 from reading_examples import render_example, validate_examples
 from reading_illustrations import render_figure
-from reading_teasers import render_teaser, validate_teaser
+from reading_teasers import (TEASERS, PROTOTYPE_ROOT, image_name, source_name,
+                            load_index_prototype, render_teaser, validate_teaser)
 from reading_art_typography import font_bundle, font_provenance
 
 
@@ -54,6 +56,28 @@ class ReadingSpaceTests(unittest.TestCase):
         self.assertTrue(validate_teaser(copy, original, 'systems', 'ru')['exact_figure_copy'])
         with self.assertRaises(ValueError):
             validate_teaser(copy.replace('Length: 3', 'Decorative shapes'), original, 'systems', 'ru')
+
+    def test_approved_index_previews_remain_exact_copies_of_frozen_originals(self):
+        root = Path(__file__).resolve().parents[3]
+        for category in TEASERS:
+            for language in ('en', 'ru'):
+                with self.subTest(category=category, language=language):
+                    original = load_index_prototype(root, category, language)
+                    preview = (root/'html/reading/images'/image_name(category, language)).read_bytes()
+                    validate_teaser(preview, original, category, language)
+
+    def test_an_edited_index_prototype_cannot_silently_change_the_miniature(self):
+        root = Path(__file__).resolve().parents[3]
+        with tempfile.TemporaryDirectory() as directory:
+            copied = Path(directory)/PROTOTYPE_ROOT
+            copied.mkdir(parents=True)
+            manifest = json.loads((root/PROTOTYPE_ROOT/'manifest.json').read_bytes())
+            (copied/'manifest.json').write_text(json.dumps(manifest))
+            name = source_name('systems', 'ru')
+            original = load_index_prototype(root, 'systems', 'ru')
+            (copied/name).write_bytes(original+b'\n')
+            with self.assertRaisesRegex(ValueError, 'prototype bytes changed'):
+                load_index_prototype(directory, 'systems', 'ru')
 
     def test_documentation_source_keeps_its_real_author_and_terms(self):
         quote = {'en': 'A checked excerpt.', 'ru': 'Проверенная выдержка.',

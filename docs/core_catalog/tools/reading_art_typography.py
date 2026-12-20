@@ -23,8 +23,14 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 
-BODY_SIZE = 28
-TITLE_SIZE = 36
+# Authored diagram coordinates and exceptional letter specimens use the
+# original design units.  The article renderer converts them once to these
+# smaller physical font sizes; no SVG/CSS transform scales the text later.
+DESIGN_BODY_SIZE = 28
+DESIGN_TITLE_SIZE = 36
+ART_SCALE = .75
+BODY_SIZE = DESIGN_BODY_SIZE * ART_SCALE
+TITLE_SIZE = DESIGN_TITLE_SIZE * ART_SCALE
 LINE_HEIGHT = 1.22
 FONT_ROOT = Path(__file__).with_name('reading_art_fonts')
 FONT_FILES = {
@@ -110,6 +116,34 @@ def measure_text(value, size=BODY_SIZE):
     metrics = line_metrics(str(value), size)
     left, _, right, _ = metrics['box']
     return max(metrics['advance'], right) - min(0, left)
+
+
+@lru_cache(maxsize=4096)
+def _glyph_control_points(which, char):
+    font = _font(which)
+    shape = font['glyf'][_cmap(which)[ord(char)]]
+    coordinates, _, _ = shape.getCoordinates(font['glyf'])
+    return tuple(coordinates)
+
+
+@lru_cache(maxsize=4096)
+def line_control_points(value, size=BODY_SIZE):
+    """Return the glyph control hull relative to a line's left baseline.
+
+    Every quadratic outline stays in the convex hull of its control points.
+    Testing this hull against a round card is conservative, without treating
+    the empty corners of a rectangular ink box as parts of a letter.
+    """
+    cursor = 0.0
+    result = []
+    for run, which in text_runs(str(value)):
+        for char in run:
+            advance, _, units = _glyph(which, char)
+            factor = size/units
+            result.extend((cursor+x*factor, -y*factor)
+                          for x,y in _glyph_control_points(which,char))
+            cursor += advance*factor
+    return tuple(result)
 
 
 def wrap_text(value, width, size=BODY_SIZE):

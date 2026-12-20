@@ -23,8 +23,12 @@ names are unique to the glyph subset, so several inline illustrations can
 coexist safely. The SVG also includes the complete license text in its
 provenance metadata and retains visible, accessible text nodes.
 
-Body labels are **28 physical CSS pixels**, and titles are **36 physical CSS
-pixels**. Large letters in the typography and Unicode teaching diagrams are
-intentional specimens. Layout may wrap words, enlarge cards, continue a
-pipeline vertically, or grow the canvas; it never shrinks the letters or
-sets a smaller intrinsic SVG size than the viewBox.
+Topic labels are **21 physical CSS pixels**, and titles are **27 physical CSS
+pixels**, exactly 75% of the previous 28/36 px sizes. Large letters in typography
+and Unicode diagrams are intentional specimens; their authored sizes are also
+multiplied by 0.75. Layout measures these sizes directly and may wrap words,
+enlarge cards, continue a pipeline vertically or grow the canvas; it never
+shrinks a particular label to make it fit or scales the text through a transform.
+Topic SVG display dimensions match their viewBox. The 16 index miniatures use
+separate pinned originals at the previous sizes and remain byte-for-byte
+unchanged; their display dimensions are still half of those originals.

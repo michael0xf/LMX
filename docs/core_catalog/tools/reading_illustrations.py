@@ -9,7 +9,9 @@ from __future__ import annotations
 import math
 
 from reading_art_layout import Drawing, INK, PAPER, BLANK, COLORS, STROKES
-from reading_art_typography import BODY_SIZE, LINE_HEIGHT, measure_text, wrap_text
+from reading_art_typography import (
+    DESIGN_BODY_SIZE as BODY_SIZE, LINE_HEIGHT, measure_text, wrap_text,
+)
 
 
 def _labels(figure, language):
@@ -20,7 +22,7 @@ def _labels(figure, language):
 
 
 def _card_size(label, preferred=190, minimum=130):
-    """Allocate a rounded card around the physical 28 px letters."""
+    """Allocate a card in authored units, before the shared compact layout."""
     longest = max(measure_text(word, BODY_SIZE) for word in label.split())
     width = math.ceil(max(minimum, longest+32,
                           min(preferred, measure_text(label, BODY_SIZE)+32)))

@@ -20,8 +20,9 @@ import reading_links
 import reading_routes as routes
 from reading_illustrations import render_figure
 from reading_art_assets import get_collections
-from reading_art_typography import font_provenance
-from reading_teasers import TEASERS, image_name as teaser_name, source_name as teaser_source, render_teaser
+from reading_art_typography import BODY_SIZE, TITLE_SIZE, font_provenance
+from reading_teasers import (TEASERS, PROTOTYPE_ROOT, image_name as teaser_name,
+                            load_index_prototype, render_teaser)
 from reading_examples import is_adapter_source_url, render_example, validate_examples
 
 
@@ -503,7 +504,8 @@ def prepared_outputs(root):
                    Path('docs/core_catalog/tools/rebuild_space_art.py'),
                    Path('docs/core_catalog/tools/requirements-reading-art.txt')]
     art_inputs += [INPUT/'collection-bookmarks.json']
-    for directory in (INPUT/'art',Path('docs/core_catalog/tools/reading_art_fonts')):
+    for directory in (INPUT/'art', PROTOTYPE_ROOT,
+                      Path('docs/core_catalog/tools/reading_art_fonts')):
         art_inputs += sorted(path.relative_to(root) for path in (root/directory).rglob('*')
                              if path.is_file() and path.suffix!='.pyc')
     # Removed art is an explicit projection migration. Missing unrelated inputs
@@ -528,9 +530,9 @@ def prepared_outputs(root):
                                         taxonomy,language,connections))
         for category in taxonomy['categories']:
             if category['id'] in TEASERS:
-                source = 'html/reading/images/' + teaser_source(category['id'], language)
                 outputs['html/reading/images/'+teaser_name(category['id'], language)] = render_teaser(
-                    category['id'], language, outputs[source]).encode()
+                    category['id'], language,
+                    load_index_prototype(root, category['id'], language)).encode()
         outputs['html/reading/index.'+language+'.md']=render_index(taxonomy,language)
         outputs.update(entry_pages(root,language))
     inputs=[INPUT/'topics.json',INPUT/'connections.json',*content_inputs]
@@ -544,6 +546,10 @@ def prepared_outputs(root):
             'diagrams':sum(len(topic['figures']) for topic in content.values())*2,
             'index_teasers':len([row for row in taxonomy['categories'] if row['id'] in TEASERS])*2,
             'index_teaser_scale': .5,
+            'index_prototypes': PROTOTYPE_ROOT.as_posix(),
+            'topic_lettering_px': {'body': BODY_SIZE, 'title': TITLE_SIZE},
+            'topic_authored_scale': .75,
+            'decoration_height_px': 30,
             'lmx_examples':sum(len(topic.get('examples', ())) for topic in content.values()),
             'creatures_per_diagram':[2,3,4,5,6,7],
             'creature_collections':len(get_collections()),

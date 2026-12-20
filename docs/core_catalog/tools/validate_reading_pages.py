@@ -16,7 +16,8 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as build
 import reading_links
 import reading_routes as routes
-from reading_teasers import TEASERS, image_name as teaser_name, source_name as teaser_source, validate_teaser
+from reading_teasers import (TEASERS, PROTOTYPE_ROOT, image_name as teaser_name,
+                            source_name as teaser_source, load_index_prototype, validate_teaser)
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -145,7 +146,7 @@ def validate_introduction(markdown, language):
     return 1
 
 
-def validate_art_svg(svg, name, *, teaser=False):
+def validate_art_svg(svg, name, *, teaser=False, index_prototype=False):
     """Inspect the saved SVG's actual text and image attributes, offline."""
     namespace = "{http://www.w3.org/2000/svg}"
     width, height = float(svg.get('width')), float(svg.get('height'))
@@ -194,12 +195,33 @@ def validate_art_svg(svg, name, *, teaser=False):
         raise ValueError('Illustration lacks its layout or font provenance: '+name)
     report=json.loads(meta.text)
     rights=json.loads(provenance.text)
+    body_size, title_size = (28, 36) if index_prototype else (21, 27)
+    specimen_minimum = 42 if index_prototype else 31.5
+    if not index_prototype and (report.get('schema') != 2
+            or report.get('style') != 'cartoon-fixed-type-v2'
+            or svg.get('data-reading-style') != 'cartoon-fixed-type-v2'
+            or report.get('authored_scale') != .75
+            or report.get('body_size') != body_size or report.get('title_size') != title_size):
+        raise ValueError('Topic illustration lacks its compact layout contract: '+name)
     if report['clipped'] or report['overlaps'] or report['text_scale']!=1:
         raise ValueError('Illustration reports clipped, overlapping or scaled labels: '+name)
     if (report['creature_count']!=len(creatures)
             or [(row['id'],row['collection']) for row in report['creatures']]!=creatures):
         raise ValueError('Creature metadata differs from the actual drawing: '+name)
     labels={row['id']:row for row in report['labels']}
+    panels = {}
+    panel_colors = {}
+    for node in svg.iter():
+        ident = node.get('data-shape-id')
+        if not ident:
+            continue
+        if node.tag == namespace+'rect':
+            x, y, w, h = (float(node.get(key)) for key in ('x', 'y', 'width', 'height'))
+            panels[ident] = ('rect', (x, y, x+w, y+h))
+            panel_colors[ident] = node.get('fill')
+        elif node.tag == namespace+'circle':
+            x, y, radius = (float(node.get(key)) for key in ('cx', 'cy', 'r'))
+            panels[ident] = ('circle', (x-radius, y-radius, x+radius, y+radius))
     actual_sizes={float(node.get('font-size')) for node in text_nodes}
     if len(text_nodes)!=len(labels) or actual_sizes!=set(report['text_sizes']):
         raise ValueError('Illustration lettering disagrees with its size record: '+name)
@@ -210,9 +232,10 @@ def validate_art_svg(svg, name, *, teaser=False):
         role=node.get('data-text-role')
         size=float(node.get('font-size'))
         if (role!=label.get('role') or size!=label['size']
-                or role not in ('title','body','specimen')
-                or (role=='title' and size!=36) or (role=='body' and size!=28)
-                or (role=='specimen' and size<42)):
+                or role not in ('title','body','specimen','annotation')
+                or (role=='title' and size!=title_size)
+                or (role in ('body','annotation') and size!=body_size)
+                or (role=='specimen' and size<specimen_minimum)):
             raise ValueError('Title, body label or teaching specimen has the wrong fixed size: '+name)
         if (box[0]<-.01 or box[1]<-.01 or box[2]>width+.01 or box[3]>height+.01
                 or node.get('fill')!=label['color']
@@ -220,6 +243,36 @@ def validate_art_svg(svg, name, *, teaser=False):
             raise ValueError('A text label is clipped or disagrees with its colour record: '+name)
         if any(overlaps(box,creature_box) for creature_box in creature_boxes):
             raise ValueError('A creature covers a label: '+name)
+        if not index_prototype and label.get('container') is not None:
+            container = tuple(label['container_box'])
+            actual_container = tuple(map(float, node.get('data-container-box', '').split(',')))
+            panel = panels.get(str(label['container']))
+            if (len(container) != 4 or len(actual_container) != 4 or panel is None
+                    or any(abs(a-b) > .02 for a,b in zip(actual_container, container))
+                    or any(abs(a-b) > .02 for a,b in zip(actual_container, panel[1]))
+                    or node.get('data-container-type') != panel[0]
+                    or label.get('container_type') != panel[0]
+                    or node.get('data-container-id') != str(label['container'])
+                    or box[0] < container[0]-.01 or box[1] < container[1]-.01
+                    or box[2] > container[2]+.01 or box[3] > container[3]+.01):
+                raise ValueError('A complete label spills out of its panel: '+name)
+        if role == 'annotation':
+            ids = node.get('data-annotation-shapes', '').split()
+            reason = node.get('data-annotation-reason')
+            if (len(ids) < 2 or len(ids) != len(set(ids))
+                    or ids != label.get('annotation_shapes')
+                    or not reason or reason != label.get('annotation_reason')
+                    or any(ident not in panels or panels[ident][0] != 'rect' for ident in ids)
+                    or any(panel_colors.get(ident) != label['background'] for ident in ids)):
+                raise ValueError('A wide annotation lacks its actual highlighted cells: '+name)
+            cells = sorted((panels[ident][1] for ident in ids), key=lambda value: value[0])
+            band = (cells[0][0], cells[0][1], cells[-1][2], cells[0][3])
+            if (any(abs(cell[1]-band[1]) > .02 or abs(cell[3]-band[3]) > .02 for cell in cells)
+                    or any(right[0]-left[2] > min(left[2]-left[0], right[2]-right[0])*.25
+                           for left,right in zip(cells,cells[1:]))
+                    or box[0] < band[0]-.02 or box[1] < band[1]-.02
+                    or box[2] > band[2]+.02 or box[3] > band[3]+.02):
+                raise ValueError('A wide annotation spills out of its highlighted band: '+name)
         label_boxes.append(box)
     if any(overlaps(a,b) for i,a in enumerate(label_boxes) for b in label_boxes[i+1:]):
         raise ValueError('Two labels overlap: '+name)
@@ -336,10 +389,10 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
             href = 'images/' + teaser_name(category['id'], language)
             name='html/reading/'+href
             if name not in teaser_paths:
-                source='html/reading/images/'+teaser_source(category['id'], language)
-                original=(project/source).read_bytes()
+                source=(PROTOTYPE_ROOT/teaser_source(category['id'], language)).as_posix()
+                original=load_index_prototype(project,category['id'],language)
                 exact=validate_teaser((project/name).read_bytes(),original,category['id'],language)
-                report=validate_art_svg(ET.fromstring(original),source)
+                report=validate_art_svg(ET.fromstring(original),source,index_prototype=True)
                 art_reports[name]={**report,**exact,'labels':0}
                 teaser_paths.add(name)
         hierarchy = []

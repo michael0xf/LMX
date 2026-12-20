@@ -1,0 +1,81 @@
+include: "<stddef.h>"
+
+# The entry of generation 1: the bootstrap's side of the start of the build tool (dev/k3-actors/fable/GENERATIONS-20261219.md,
+# section 1; decided by the lead in its section 7). The Python bootstrap prints a main that takes no arguments and enters a
+# method, so the stub of the new route, which hands R0 the launch record, is not there for generation 1: this method stands in
+# its place. It opens the Message, makes the bare Thread, reads the four launch values from the environment, makes in the arena
+# the record the stub makes {mainArgs, environment} (ExecutorSettingsFields), sets it as the launch of the Thread, calls the
+# tool: Tool\arena_launch\run(arena launch), and releases the arenas. It is no input of generations 2 and 3: the recipe of
+# the first build names the component `kernel` alone.
+#
+# THE FOUR ENVIRONMENT VALUES: LMX_TOOL_RECIPE, the path of the recipe; LMX_TOOL_SOURCES, the folder that holds the folders of
+# the components; LMX_TOOL_PROGRAM, the file whose root is R0; LMX_TOOL_PRODUCT, the folder the product is written into.
+#
+# WHAT IT RETURNS: the tool's own value. 2 no canonical arena; 3 no arena; 4 no Thread; 5 a launch value is missing or the record
+# could not be made; 8 an arena was not released. What went wrong is printed once, with the tool's own value.
+ToolEntry:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        # the bare Thread of the first build: a Thread record in the arena and nothing of the mail, the schedule, the manager
+        # or the API tables. The walk reads the graph in no Thread, and the Reader reads an L1 text in the current one
+        thread :@KernelLmx Message\arena_graph\thread(arena Graph\arena_parent_count\create(arena 0 0U))
+        if: thread = 0
+            return: 4
+        Thread\item\make_current(thread)
+        launch :@KernelLmx ToolEntry\arena_to_ref_lmx\launch(arena)
+        result :int 5
+        if: launch != 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            (fields\launch)@ := launch
+            result := Tool\arena_launch\run(arena launch)
+        Thread\item\make_current(0)
+        # what went wrong is said here, once: the entry is a driver, and its caller reads the exit code
+        if: launch = 0
+            Platform\text\line("tool_entry: no launch record: a value of the environment is missing or memory is short")
+        if: result != 0
+            Platform\text_code\line("tool_entry: the tool answered", result)
+        # the bare Thread has no mail, no schedule and no service: there is nothing to settle and nothing to close; its arenas are released
+        if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            Platform\text\line("tool_entry: an arena was not released")
+            return: 8
+        return: result
+    ---
+    # the launch record {mainArgs, environment} from the four environment values: five arguments, the name of the program
+    # first, then the recipe, the folder of the components, the program file and the folder of the product. 0 where a value is
+    # missing or memory is short
+    arena_to_ref_lmx:
+        arena :@KernelArena
+        return: @KernelLmx
+        launch:
+            @char: recipe := Platform\name\environment("LMX_TOOL_RECIPE"), sources := Platform\name\environment("LMX_TOOL_SOURCES"), program := Platform\name\environment("LMX_TOOL_PROGRAM"), product := Platform\name\environment("LMX_TOOL_PRODUCT")
+            if: recipe = 0 || sources = 0 || program = 0 || product = 0
+                return: 0
+            record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorSettingsFields) / sizeof(@))
+            if: record = 0
+                return: 0
+            @KernelLmx:
+                arguments := RuntimeRecords\arena_parent_count\create_array(arena record 5U)
+                environment := ExecutorMail\arena\create(arena)
+            if: arguments = 0 || environment = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            slots[0] := ExecutorMail\arena_parent_bytes_count\create(arena arguments "lmx" 3U)
+            slots[1] := ExecutorMail\arena_parent_bytes_count\create(arena arguments recipe Memory\text\measure(recipe))
+            slots[2] := ExecutorMail\arena_parent_bytes_count\create(arena arguments sources Memory\text\measure(sources))
+            slots[3] := ExecutorMail\arena_parent_bytes_count\create(arena arguments program Memory\text\measure(program))
+            slots[4] := ExecutorMail\arena_parent_bytes_count\create(arena arguments product Memory\text\measure(product))
+            fields :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            fields\mainArgs := arguments
+            fields\environment := environment
+            if: slots[0] = 0 || slots[1] = 0 || slots[2] = 0 || slots[3] = 0 || slots[4] = 0
+                return: 0
+            return: record
+    ---
+---

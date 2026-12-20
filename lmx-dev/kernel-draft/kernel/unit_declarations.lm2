@@ -1,5 +1,6 @@
 # The declarations of a unit, written as the root of L1 declarations that L1Unit\write prints the head of the C unit from (fable_pc's UNIT-DECLARATIONS note, item 2 of the first self-translation): the
 # include items of the modules (and those of the branch of an `os:` block that the target selects), the records of a `layout` registry as the struct forms of L1, and a `tls` registry as it was written.
+# A registry holds records only: a Structure named `layout` or `tls` that holds methods is a group, whatever its name, and is left alone.
 # They were the methods of the old plan of the lowering (LowerPlan, lower_unit.lm2), which calls them from here: one copy.
 UnitDeclarations:
     import: @layout
@@ -132,7 +133,7 @@ UnitDeclarations:
                     return: 1
             return: 0
         # the registries that stand at the root of a module, written into the declarations as the printers read them: a layout, as the struct forms of its records, and a tls registry (the OS-thread-local
-        # places) as it was written; 0 written, 1 where memory is short, 2 where a field has no spelling
+        # places) as it was written; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
         registries:
             items :@@ (cast: (@@) top\storage)
             item :size_t 0U
@@ -142,15 +143,62 @@ UnitDeclarations:
                 if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena here)
-                if: Printer\arena_name_word\equals(arena name "layout") != 0
-                    written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
-                    if: written != 0
-                        return: written
-                if: Printer\arena_name_word\equals(arena name "tls") != 0
-                    spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena here)
-                    if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
-                        return: 1
-                    if: out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out '\n') != 0
-                        return: 1
+                if: (Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0
+                    if: Printer\arena_name_word\equals(arena name "layout") != 0
+                        written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
+                        if: written != 0
+                            return: written
+                    if: Printer\arena_name_word\equals(arena name "tls") != 0
+                        spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena here)
+                        if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
+                            return: 1
+                        if: out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out '\n') != 0
+                            return: 1
             return: 0
     ---
+    # whether a Structure holds methods: one of its cells is a method (arena_slot_to_int is_method). The rule the walk reads a group by:
+    # a group that holds methods is a group, whatever its name; a registry holds records only. 1 where it holds one, 0 where it holds none
+    arena_holder_to_int:
+        arena :@KernelArena
+        holder :@KernelLmx
+        return: int
+        holds_methods:
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+        ---
+    # whether a cell is a method: a Structure with CODE. CODE is a cell that is no field: an unnamed Structure (an operation statement), a
+    # Structure named by a path (a call), or one named by a word of control; the cells of a record are fields, each named by a word. The
+    # cells of a field are not read: a declaration is no method whatever it holds
+    arena_slot_to_int:
+        arena :@KernelArena
+        cell :@@
+        return: int
+        is_method:
+            if: cell = 0 || cell@ = 0
+                return: 0
+            kind :int Printer\arena_place\field(arena cell)
+            if: kind != Printer\field\frame && kind != Printer\field\group
+                return: 0
+            held :@KernelLmx cell@
+            cells :@@ (cast: (@@) held\storage)
+            at :size_t 0U
+            while: at < length(held)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name = 0
+                    return: 1
+                if: Walk\lmx_text_to_int\among(name "return if else while break continue") != 0
+                    return: 1
+                bytes :@char (cast: (@char) name\storage)
+                i :size_t 0U
+                while: i < length(name)
+                    if: bytes[i] = '\\'
+                        return: 1
+                    i := i + 1U
+                at := at + 1U
+            return: 0
+        ---

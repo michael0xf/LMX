@@ -23,3 +23,18 @@ sys:
         if: arena = 0 || operand = 0
             return: 0
         return: Printer\arena_structure\text(arena operand)
+    # The L1 text of the unit of the entries and its diagnostics: an ordinary Structure with `l1` and `errors`
+    # (kernel-implementation.en.md:1100-1101). The operand is the Array of the addresses of the entries in a graph that is
+    # read already (docs/spec/CORE.md:844); the operator keeps no count of them. A refused source is told by `errors`, never
+    # by 0, and the operator prints nothing; 0 where no arena was given, no operand was given or memory is short. The
+    # work is the translator's (kernel/translator.lm2), as the parser's is the service's above.
+    translate:
+        if: arena = 0 || operand = 0
+            return: 0
+        return: Translator\arena_entries_to_ref_lmx\translate(arena operand)
+    # The same Structure with the C text of the unit in the field `c`: compile is translate and its next phase. In the first
+    # build it writes no file, runs no compiler and registers nothing.
+    compile:
+        if: arena = 0 || operand = 0
+            return: 0
+        return: Translator\arena_entries_to_ref_lmx\compile(arena operand)

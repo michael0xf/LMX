@@ -15,6 +15,183 @@ include: "<stddef.h>"
 # move and become flags of the walk's state that the test sets, apart.
 Unit:
     import: @layout
+    # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
+    # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
+    # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
+    # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
+    # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
+    # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
+    # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
+    # without a spelling): the two texts are not to be read; 2 the walk could not work for want of memory
+    arena_entries_declarations_methods_errors_to_int:
+        arena :@KernelArena
+        entries :@KernelLmx
+        declarations :@LowerText
+        methods :@LowerText
+        errors :@@KernelLmx
+        return: int
+        write:
+            errors@ := 0
+            state :@WalkState Walk\arena_to_ref_state\open(arena)
+            if: state = 0
+                return: 2
+            state\flat := 1
+            state\unit := methods
+            # every group of the tree but the registries, which the declarations print (as the shadow is given LMX_FLAT_GROUPS=*)
+            state\groups := "*"
+            # the walk collects its refusals (the lead, 19 December: a method whose form is not written is one diagnostic, and the walk goes on to collect the others)
+            state\refused := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+            key :@LowerText LowerOut\to_ref_text\new()
+            if: key = 0 || state\refused = 0
+                LowerOut\text_to_int\release(key)
+                Walk\state_to_int\release(state)
+                return: 2
+            outcome :int 0
+            cells :@@ (cast: (@@) entries\storage)
+            at :size_t 0U
+            root :@KernelLmx 0
+            while: at < length(entries) && outcome = 0
+                entry :@KernelLmx (cast: (@KernelLmx) cells[at])
+                top :@KernelLmx entry
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                if: top = 0
+                    # an entry that stands in no tree of the arena is a refusal that names the entry
+                    outcome := 2
+                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "an entry stands in no tree of the arena" entry) = 0
+                        outcome := 1
+                if: outcome = 0
+                    root := top
+                    if: top = entry
+                        # the root itself: the code of the root, R0
+                        state\r0 := 1
+                    else:
+                        state\callee := entry
+                        if: Walk\state_to_int\reached(state) != 0
+                            outcome := 2
+                at := at + 1U
+            state\callee := 0
+            if: outcome = 0
+                outcome := Unit\state_root_to_int\reach(state root key)
+                # the loop answers 1 where it collected a refusal and where memory was short: the Array of the refusals tells them apart
+                if: outcome != 0 && length(state\refused) = 0U
+                    outcome := 2
+                if: outcome != 0 && length(state\refused) != 0U
+                    outcome := 1
+            if: outcome = 0 && state\r0 != 0
+                # the entry of the program after the groups: `main`, which calls the function of R0 with the Thread
+                if: Unit\out_to_int\entry(methods) != 0
+                    outcome := 2
+            if: outcome = 0 && declarations != 0 && root != 0
+                # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
+                # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include
+                # items of the files first, with those of the branch of an `os:` block that the target names; then the registries among the Structures of the root,
+                # `layout` and `tls` by name (the modules layout.lm2 and thread_tls.lm2)
+                word :@char Target\target\name()
+                target :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+                if: target = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
+                    outcome := 2
+                if: outcome = 0 && UnitDeclarations\arena_module_target_out_to_int\includes(arena root target declarations) != 0
+                    outcome := 2
+                if: outcome = 0
+                    registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
+                    if: registered = 1
+                        outcome := 2
+                    if: registered = 2
+                        # a record of the layout has a field with no spelling (that answer is the layout's alone): the refusal names the layout registry
+                        outcome := 2
+                        registry :@KernelLmx 0
+                        looked :size_t 0U
+                        rootcells :@@ (cast: (@@) root\storage)
+                        while: looked < length(root) && registry = 0
+                            one :@@ rootcells + looked
+                            if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "layout") != 0
+                                registry := (cast: (@KernelLmx) rootcells[looked])
+                            looked := looked + 1U
+                        if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a record of the layout has a field with no spelling" registry) = 0
+                            outcome := 1
+            if: outcome = 1
+                errors@ := state\refused
+            LowerOut\text_to_int\release(key)
+            Walk\state_to_int\release(state)
+            return: outcome
+    ---
+    # THE ENTRY of the program, after the groups: the stub's `main`, a member of `external:` (dev/k3-actors/fable/BUILD-TOOL-20261218.md,
+    # section (f) as the lead changed it on 20 December). It reads no program text: one Message with its arena, one empty root Structure, the
+    # bare Thread on it, and the launch record {mainArgs, environment} made in that arena and written into the slot `launch` of the Thread;
+    # the function of R0 is called directly with the Thread as its one runtime parameter (nothing is made current); the arena is released and
+    # the value of R0 is the exit value of the program. Where the stub cannot start, it answers 70. 0, or 1 where memory is short
+    out_to_int:
+        out :@LowerText
+        return: int
+        entry:
+            LowerOut\text_word_to_int\add(out "external:\n    return: int\n    main:\n        argc :int\n        argv :@@char\n")
+            # one Message with its arena and one empty root Structure
+            LowerOut\text_word_to_int\add(out "        arena :@KernelArena Message\\chunk_size\\open(4096U)\n        if: arena = 0\n            return: 70\n")
+            LowerOut\text_word_to_int\add(out "        root :@KernelLmx Graph\\arena_parent_count\\create(arena 0 0U)\n")
+            # the bare Thread on that root: a Thread record and nothing of the mail, the schedule, the manager or the API tables
+            LowerOut\text_word_to_int\add(out "        thread :@KernelLmx Message\\arena_graph\\thread(arena root)\n")
+            # the launch record: the arguments of the program and its environment
+            LowerOut\text_word_to_int\add(out "        record :@KernelLmx RuntimeRecords\\arena_parent_count\\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))\n")
+            LowerOut\text_word_to_int\add(out "        @KernelLmx:\n            arguments := RuntimeRecords\\arena_parent_count\\create_array(arena record (cast: (size_t) argc))\n            environment := ExecutorMail\\arena\\create(arena)\n")
+            LowerOut\text_word_to_int\add(out "        if: thread = 0 || record = 0 || arguments = 0 || environment = 0\n            Arena\\arena\\release(arena)\n            return: 70\n")
+            LowerOut\text_word_to_int\add(out "        slots :@@ (cast: (@@) arguments\\storage)\n        index :int 0\n        while: index < argc\n")
+            LowerOut\text_word_to_int\add(out "            bytes :@char argv[index]\n            argument :@KernelLmx ExecutorMail\\arena_parent_bytes_count\\create(arena arguments bytes Memory\\text\\measure(bytes))\n")
+            LowerOut\text_word_to_int\add(out "            if: argument = 0\n                Arena\\arena\\release(arena)\n                return: 70\n            slots[index] := argument\n            index += 1\n")
+            LowerOut\text_word_to_int\add(out "        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\\storage)\n        settings\\mainArgs := arguments\n        settings\\environment := environment\n")
+            # the record is the launch of the Thread, and the function of R0 is called with the Thread
+            LowerOut\text_word_to_int\add(out "        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)\n        (fields\\launch)@ := RuntimeRecords\\arena_value_to_ref_ref\\make(arena record)\n")
+            LowerOut\text_word_to_int\add(out "        result :int R0\\R0\\R0(thread)\n        Arena\\arena\\release(arena)\n        return: result\n")
+            return: out\failed
+    ---
+    # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+    arena_refused_word_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        word :@char
+        node :@KernelLmx
+        return: int
+        note:
+            rule :@LowerText LowerOut\to_ref_text\new()
+            if: rule = 0
+                return: 1
+            LowerOut\text_word_to_int\add(rule word)
+            noted :int Unit\arena_refused_text_node_to_int\note(arena refused rule node)
+            LowerOut\text_to_int\release(rule)
+            return: noted
+    ---
+    # one diagnostic put into the Array of the refusals of the walk, which becomes one longer: its rule from the text given, its node the Structure
+    # the rule refuses; the diagnostic holds its own Array of char, the text is not kept. 0, or 1 where memory is short
+    arena_refused_text_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        text :@LowerText
+        node :@KernelLmx
+        return: int
+        note:
+            held :@KernelLmx refused@
+            longer :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 length(held) + 1U)
+            if: longer = 0
+                return: 1
+            kept :@@ (cast: (@@) held\storage)
+            slots :@@ (cast: (@@) longer\storage)
+            at :size_t 0U
+            while: at < length(held)
+                slots[at] := kept[at]
+                at := at + 1U
+            made :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena longer sizeof(SysDiagnosticFields) / sizeof(@))
+            if: made = 0
+                return: 1
+            slots[at] := (cast: (@) made)
+            fields :@SysDiagnosticFields (cast: (@SysDiagnosticFields) made\storage)
+            fields\node := node
+            fields\rule := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) made text\used)
+            if: fields\rule = 0
+                return: 1
+            Memory\destination_source_count\copy(fields\rule\storage text\bytes text\used)
+            refused@ := longer
+            return: 0
+    ---
     state_root_to_int:
         state :@WalkState
         root :@KernelLmx
@@ -604,13 +781,27 @@ Unit:
                 j := j + 1U
             return: 0
     ---
+    # THE REFUSALS of the kernel's path (the lead, 19 December: where the operator asks for a unit, a method whose form is not written is one diagnostic
+    # of `errors`, and the walk goes on to collect the others; the stub stays a means of the shadow's test). The walk calls `refuse` where it met a form
+    # it does not write; the state then holds the method, the form and the name wanted. A diagnostic is an ordinary Structure (the shape of a diagnostic
+    # of sys, layout.lm2): its rule `a form is not written yet: <form> <name>` and its node, the method. 0, or 1 where memory is short
     state_to_int:
         state :@WalkState
         return: int
-        # one diagnostic for the method whose form is not written (rule: «a form is not written yet: <form> <name>», node: state method) put in the Array state refused; this is the place of the seam's
-        # method (coder writes it: the shape of SysDiagnosticFields); until then it records nothing; 0
         refuse:
-            return: 0
+            if: state\refused = 0
+                return: 0
+            rule :@LowerText LowerOut\to_ref_text\new()
+            if: rule = 0
+                return: 1
+            LowerOut\text_word_to_int\add(rule "a form is not written yet: ")
+            LowerOut\text_word_to_int\add(rule state\form)
+            if: state\form_name != 0
+                LowerOut\text_char_to_int\put(rule ' ')
+                LowerOut\text_lmx_to_int\add(rule state\form_name)
+            noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\refused) rule state\method)
+            LowerOut\text_to_int\release(rule)
+            return: noted
     ---
     state_list_key_to_int:
         state :@WalkState

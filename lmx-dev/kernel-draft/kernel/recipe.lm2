@@ -14,6 +14,7 @@ include: "<stddef.h>"
 # The first package of this file is helper's (k3 package 2); the reading of the cells and the shape are coder's correction
 # after the first native run.
 Recipe:
+    import: @layout
     arena_root:
         arena :@KernelArena
         root :@KernelLmx

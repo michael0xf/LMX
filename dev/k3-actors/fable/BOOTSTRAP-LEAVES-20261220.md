@@ -41,6 +41,17 @@ TYPEs the sources name. One place is **not traced**: the translator builds its t
 a win target. So before the target becomes a field of the recipe, that table must take its widths from the target.
 This is a task of the windows C, after the leaving.
 
+**Corrected on 20 December by the author's words.** «Не надо никакие настройки нигде хранить -- Live Graph
+сохраняетс toLmx и из него же восстанавливается, там этот introduction не для красоты словца написан -- мы его реализуем
+_в точности как написано_». And the introduction: the C99 snapshot of the kernel «компилируется на целевой системе и
+самостоятельно разворачивает остальное окружение» (`html/introduction.ru.md`). So the table and the script below are
+too much: `seed/toolchain.env` and `seed/MANIFEST.sha256` are stores of settings beside the graph, and they are
+**withdrawn**. The seed for a target is the C99 snapshot and the text of the kernel's graph that `sys.fromLmx`
+restores (the author on `toLmx` and `fromLmx`, the same day); what the tool has to know stands in that graph, the
+recipe included, which is LMX data already. The script compiles the C with the C compiler of the machine and starts
+the tool; the pinned TinyCC is our discipline for the tests, not a part of the seed. The table and the script are left
+as they were written, to show what was withdrawn.
+
 **The seed, three files and one more:**
 
 | File | What |

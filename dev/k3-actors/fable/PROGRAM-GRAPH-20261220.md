@@ -36,14 +36,27 @@ restores the graph") and `C:94-96`, `C:147` still describe a loader that the tra
 
 **The open points.**
 
-1. *Where the text lies.* One file beside the product, written by the tool in the same run: the bytes of the sources
-   it read, joined in the order it read them. Name: the product's, with `.lmx` (`lmx.c` → `lmx.lmx`). Not printed by
-   the Printer, so no round trip has to be trusted. The stub finds it from the path the program was started by, which
-   `main` has; a supervising parent may name it in the launch record later. **To show by the executor:** the joined
-   text read as one gives the root the walk walked.
-2. *That it is the text that was translated.* By construction, the tool wrote it. And the start call in `main`
-   carries its length and a 64-bit hash (the FNV-1a of `kernel/l1_cname.lm2`); the stub compares after reading and
-   does not start on a difference. One check, in the stub; a method still checks nothing.
+1. *Where the text lies, and what restores it.* **Corrected on 20 December by the author's word:** «в introduction
+   в html заявлено что граф сериализется и восстанавливается, toLmx fromLmx описаны в документации подробно». I had
+   written a form of my own here (the bytes of the sources joined into one file, not printed by the Printer). The
+   documents already have the pair, and the start of a program is its second half:
+   - "`sys.fromLmx(text)` constructs a pure graph from LMX text. Ordinary source files, in-memory Message text and
+     `toLmx` output use the same grammar rules." (`H:2843`)
+   - "Restoring a graph after a restart on the same platform does not require retranslating the entire program.
+     Saved native descriptors bind to ready binary modules and named entries for a compatible machine interface; old
+     machine addresses are not copied." (`H:2847`)
+   - "Saving a Thread also includes its arena's legitimate tables, including call/native descriptors. … `sys.fromLmx`
+     uses the common parser/builder, canonical strings, and link restoration. Module/entry identifiers and source
+     paths persist rather than old-process machine addresses." (`KI:1191-1196`)
+
+   So the text beside the binary is LMX text that `sys.fromLmx` reads: the program's source, or what `sys.toLmx`
+   saved of its Thread, which is the same grammar. The start is `sys.fromLmx`, by the common parser and builder; the
+   compiled methods are bound to their Structures by the saved descriptors, by module and entry name, never by an
+   address. Neither operator stands in `lmx-dev/kernel-3/kernel` today (I searched the names); the Reader and the
+   Builder are the «common parser/builder» they are made of.
+2. *That it is the text that was translated.* The length and hash that I put into `main` are **withdrawn**: no
+   document has them, and they were my addition. What the documents give is the rule of the binding: "Native entries
+   bind only to a matching TypeRef-width/alignment ABI" (`KI:1199`).
 3. *How a method reaches the root.* R0 receives the Thread, and the root is the Thread's graph: today the empty
    Structure of `kernel/stub.lm2:28-29`, then the built one. Another method reaches it through the Thread, by the one
    spelling `Thread\ref_lmx\current()`, which later becomes the hidden context parameter
@@ -67,9 +80,16 @@ restores the graph") and `C:94-96`, `C:147` still describe a loader that the tra
 
 - *The fill of an omitted input.* `H:1448` lets the translator take the number only for a `const`. The author,
   15 December: «Конечные примитивы кладутся один раз при построении графа и при вызовах заполняется только кадр»,
-  «граф меняется только явно в коде». So after `PlacesCheck\x\x := 5` the call `x\read()` returns 5. The walk
-  may keep the number where the unit neither writes the place by a path nor takes its address (`KI:128`); for the
-  other places the fill loads the graph. `places.lm2:25` takes `@(PlacesCheck\x\x)`.
+  «граф меняется только явно в коде». So after `PlacesCheck\x\x := 5` the call `x\read()` returns 5.
+  **Confirmed by the author on 20 December, against a proposal of mine** (that compiled code hold the declared value
+  until the next explicit compilation): «оба этих твоих предложения разрушают архитектуру, в примерах в docs уже полно
+  кода который использует граф для публикации, _компиляция не имеет никакого отношения к публикации в граф_. Граф тут
+  вместе с Messages заменяет ООП … каким образом изменения в объекты могут попадать толкьо с какой-то компиляцией, где
+  тогда по-твоему эти изменения должны храниться и откуда компилятор будет их брать???? Компилятор берет только чистый
+  граф и ничего ни про какие кадры не знает -- он удаляет старую нативную реализаию целиком». So the fill of an
+  omitted input reads the place of the graph at the call, always; only a `const` gives its number (`H:1448`). My
+  allowance «the walk may keep the number where the unit neither writes the place nor takes its address» is
+  withdrawn: code that is loaded later may write the place, and the unit cannot know it.
 - *A call through the address of a method.* `places.lm2:161-162`: `chosen :@S @(PlacesCheck\pair\sum)`, then
   `chosen(1, …)`. With a graph that address is a graph address, and the call finds its function by the table
   "`{Structure address → native implementation descriptor}`" (`KI:1142-1144`), which is the other half of condition 4

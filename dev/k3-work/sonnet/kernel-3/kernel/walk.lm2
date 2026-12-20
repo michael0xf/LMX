@@ -1128,6 +1128,12 @@ Walk:
             if: Walk\lmx_text_to_int\among(name "return") != 0
                 if: length(body) > 1U
                     return: Walk\state_form_to_int\note(state "return_values")
+                # a value given by `return: x` has nowhere to go where the group of the method declares no result: «`return: int` in DATA describes the requirement for an int result. Each activation
+                # obtains its own result when `return: value` executes in CODE» (html LMX_semantics, 1265), and a group with no result description gives none («No result can be obtained», :949): the
+                # method is refused with its name, never emitted as a function that drops the value. The code of the root (no group) takes the last value for the file's exit value
+                if: length(body) = 1U && state\group != 0 && Walk\state_group_to_int\declares_result(state state\group) = 0
+                    state\wanted := Names\arena_slot\lookup(state\arena slot)
+                    return: Walk\state_form_to_int\note(state "return_no_result")
                 state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
@@ -2842,6 +2848,23 @@ Walk:
             if: owner = 0
                 return: 0
             return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) owner 0 0 0 0)
+    ---
+    state_group_to_int:
+        state :@WalkState
+        group :@KernelLmx
+        return: int
+        # whether the DATA of the group holds a result description, a Frame `return` (the TYPE of it is the business of the result method): 1 where it does
+        declares_result:
+            arena :@KernelArena state\arena
+            if: group = 0
+                return: 0
+            slots :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at) "return") != 0
+                    return: 1
+                at := at + 1U
+            return: 0
     ---
     state_group_to_ref_lmx:
         state :@WalkState

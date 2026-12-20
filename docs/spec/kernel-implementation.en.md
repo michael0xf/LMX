@@ -350,9 +350,11 @@ current element address from them. An L2 pointer remains a raw address. Neither
 representation adds per-element TYPE prefixes to dense storage. Production
 P0/translator/runtime acceptance of this revision remains **NOT_RUN**.
 
+<a id="collection"></a>
 ### 2.4. Collection
 
-GC follows reachability from the live graph, Message/Thread state, mail, and live execution roots,
+The collector of an arena runs at every `endturn` of the L3 Thread that owns it
+([the author, 20 December 2026](../../LMX_blog/2026-12-20-returned-local-storage.md)). GC follows reachability from the live graph, Message/Thread state, mail, and live execution roots,
 including call-local places, pending actuals/results, and the state needed by active cleanups or
 continuations. It reads graph record types rather than classifying addresses by type. It follows
 Structure/reference-Array slots, reference cells, parent links, and necessary ordinary metadata.
@@ -1111,7 +1113,8 @@ required to maintain hypothetical future execution.
 `sys.endturn()` exits through registered finally cleanups in reverse order to the ordinary turn
 boundary. Catch does not intercept this system exit; it neither returns to its call site nor
 retains that stack continuation. The receiver itself changes neither running nor success and
-does not complete a Message. A later scheduled turn starts at its ordinary entry.
+does not complete a Message. At the turn boundary the collector of the arena runs ([§2.4](#collection)). A
+later scheduled turn starts at its ordinary entry.
 
 An edit is written straight into the clean graph, and an explicit read takes the current graph; the interpreter therefore sees the edit at once and goes on interpreting by the ordinary rules, with no automatic synchronization of the current frame. Only the acceptance of the prepared machine implementation waits: after a successful explicit compilation the next entry uses it at `endturn`. `endturn` alone detects no changes, checks no graph, compiles nothing and publishes no locals. This boundary concerns the native part only; it is not a universal sequence with an exception at its end. Old native frames and their cleanups finish before their machine code is released.
 

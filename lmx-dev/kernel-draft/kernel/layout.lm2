@@ -1021,6 +1021,8 @@ layout:
         path_head :int
         # the name that the next step of a call has where the word written is `sys.name` and the module sys holds the method `name` (the operator is the kernel's own method of the group sys, spelled with the dot): 0 otherwise
         sys_name :@KernelLmx
+        # 1 while the operand of an operation or the item of an index is written: a call there answers its own TYPE (a pointer is stepped by the size of what it points to, which `void *` does not know)
+        cast_call :int
         # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
         # return of the root has been written
         ret_word :int, ret_done :int

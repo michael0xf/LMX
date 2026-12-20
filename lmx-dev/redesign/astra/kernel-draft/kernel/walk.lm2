@@ -2778,7 +2778,9 @@ Walk:
             if: length(holder) != 2U
                 return: Walk\state_form_to_int\note(state "operand_square")
             cells :@@ (cast: (@@) holder\storage)
+            state\cast_call := state\flat
             outcome :int Walk\state_slot_text_to_int\node(state cells text)
+            state\cast_call := 0
             if: outcome != 0
                 return: outcome
             if: LowerOut\text_char_to_int\put(text '[') != 0
@@ -2948,6 +2950,8 @@ Walk:
             frame :@@ slot
             after :size_t state\call_at
             state\call_at := 0U
+            want_cast :int state\cast_call
+            state\cast_call := 0
             if: Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops holder) = 5
                 steps :@@ (cast: (@@) holder\storage)
                 frame := steps + (length(holder) - 1U)
@@ -2973,7 +2977,7 @@ Walk:
             # (`((cast: (@KernelLmx) f(x)))\storage`), which the TYPE walk of the path has taken for the result
             result_head :@KernelLmx 0
             result_count :size_t 0U
-            if: after != 0U
+            if: (after != 0U || want_cast != 0) && state\callee != 0
                 result_group :@KernelLmx state\callee\parent
                 result_cells :@@ (cast: (@@) result_group\storage)
                 result_find :size_t 0U
@@ -2996,6 +3000,9 @@ Walk:
                                 result_head := Names\arena_slot\lookup(arena result_slot)
                                 result_count := result_stars
                     result_find := result_find + 1U
+                # an operand that is no step takes the cast only where the call answers a pointer (what is stepped by the size of its target)
+                if: result_head != 0 && after = 0U && result_count = 0U && (length(result_head) = 0U || ((cast: (@char) result_head\storage))[0] != '@')
+                    result_head := 0
                 if: result_head != 0 && LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 2
                 result_star :size_t 0U
@@ -3009,7 +3016,12 @@ Walk:
             if: pathed != 0
                 return: pathed
             if: after = 0U
-                return: Walk\state_slot_text_to_int\emit(state frame text)
+                plain_text :int Walk\state_slot_text_to_int\emit(state frame text)
+                if: plain_text != 0
+                    return: plain_text
+                if: result_head != 0 && LowerOut\text_word_to_int\add(text "))") != 0
+                    return: 2
+                return: 0
             called_text :int Walk\state_slot_text_to_int\emit(state frame text)
             if: called_text != 0
                 return: called_text
@@ -3466,7 +3478,10 @@ Walk:
                 state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 0U assigning)
             if: assigning != 0 && state\flat != 0 && Walk\state_slot_text_to_int\constant_target(state operands text) != 0
                 return: 1
+            sum_sign :int (cast: (int) (state\flat != 0 && assigning = 0))
+            state\cast_call := sum_sign
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
+            state\cast_call := 0
             state\open_type := outer
             if: outcome != 0
                 return: outcome
@@ -3478,7 +3493,9 @@ Walk:
                 return: 2
             if: Walk\state_slot_to_int\open_operand(state operands + 1U) != 0
                 state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 1U assigning)
+            state\cast_call := sum_sign
             outcome := Walk\state_slot_text_to_int\node(state operands + 1U text)
+            state\cast_call := 0
             state\open_type := outer
             if: outcome != 0
                 return: outcome

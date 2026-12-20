@@ -1,5 +1,6 @@
 # Кукушка учит Мартышку программировать
-# Для первых опытов мастерская даёт нам перо и команду walk.
+# Мастерская предоставляет перо для опытов Lesson и окружение для Launch.
+# Анимация: Application\Launch\start(environment). Остановка: Escape.
 Application:
     Lesson:
         walk :@
@@ -21,7 +22,7 @@ Application:
             distance :double 4.0
             for: (i :int 0) (i < 8) (i := i + 1)
                 walk(distance 90)
-    # Здесь у нас пока только два маршрута.
+    # Первый вариант рисовальщика знает только квадрат и треугольник.
     Polygon:
         walk :@
         corners :int
@@ -73,38 +74,6 @@ Application:
             test: chosen @(ShapeCheck\check)
             chosen := figure
             return: chosen
-    # У каждого маршрута свой журнал прибытий.
-    Flight:
-        away :int 0
-        arrivals :size_t 0
-    Observation:
-        flight :@Flight
-        departure :int
-        atHome :int
-        record:
-            if: departure
-                flight\away := 1
-                return
-            if: atHome && flight\away
-                flight\arrivals += 1
-                flight\away := 0
-    FlightTest:
-        return: int
-        run:
-            flight :@Flight (merge(@Flight, ()))
-            for: (i :int 0) (i < 9) (i := i + 1)
-                Observation\record(flight 0 1)
-            if: flight\arrivals != 0
-                return: 0
-            Observation\record(flight 1 0)
-            for: (i :int 0) (i < 9) (i := i + 1)
-                Observation\record(flight 0 1)
-                Observation\record(flight 0 0)
-            if: flight\arrivals != 1
-                return: 0
-            Observation\record(flight 1 0)
-            Observation\record(flight 0 1)
-            return: flight\arrivals = 2
     ScaledAngle:
         base :int
         k :int
@@ -178,75 +147,58 @@ Application:
         pen :@Pen
         throws: copy(@LibraryFailures)
     Route:
-        corners :int 0
-        distance :double 0.0
-        angleOf :@AngleInput 0
-        stroke :@StrokeInput 0
-        side :int 1
-        previousAngle :int 0
         moves :[]@StepInput []
+    # Записываем в массив действия для одного полного обхода фигуры.
     Preparation:
         shape :@Shape
         sine :@Trig
         cosine :@Trig
+        stepsPerSide :int
         return: @Route
         make:
             throws: copy(@LibraryFailures)
+            if: stepsPerSide < 1
+                return: 0
             figure :@Shape Checked\select(shape)
             route :@Route (merge(@Route, ()))
-            route\corners := figure\corners
-            route\distance := figure\distance
-            route\angleOf := partial(@(ScaledAngle\compute), prefix := (figure\turn))
-            route\stroke := partial(@(Corner\walk), prefix := (sine cosine))
+            angleOf :@AngleInput partial(@(ScaledAngle\compute), prefix := (figure\turn))
+            stroke :@StrokeInput partial(@(Corner\walk), prefix := (sine cosine))
+            count :double stepsPerSide
+            distance :double figure\distance / count
+            straight :@StepInput partial(stroke, prefix := (distance 0))
+            previousAngle :int 0
+            for: (side :int 1) (side <= figure\corners) (side := side + 1)
+                target :int angleOf(side)
+                turn :int target - previousAngle
+                for: (i :int 1) (i < stepsPerSide) (i := i + 1)
+                    append(@(route\moves) [straight])
+                last :@StepInput partial(stroke, prefix := (distance turn))
+                append(@(route\moves) [last])
+                previousAngle := target
             return: route
-    NextMove:
-        route :@Route
-        return: @StepInput
-        prepare:
-            throws: copy(@LibraryFailures)
-            target :int route\angleOf(route\side)
-            turn :int target - route\previousAngle
-            action :@StepInput partial(route\stroke, prefix := (route\distance turn))
-            append(@(route\moves) [action])
-            route\previousAngle := target
-            route\side += 1
-            if: route\side > route\corners
-                route\side := 1
-                route\previousAngle := 0
-            return: action
     Rehearsal:
         route :@Route
         pen :@Pen
-        draw:
-            throws: copy(@LibraryFailures)
-            for: (i :int 0) (i < route\corners) (i := i + 1)
-                action :@StepInput NextMove\prepare(route)
-                action(pen)
         replay:
             throws: copy(@LibraryFailures)
             for: (i :size_t 0) (i < length(route\moves)) (i := i + 1)
                 action :@StepInput route\moves[i]
                 action(pen)
-    # У каждого рисовальщика на экране своя стоянка.
+    # Видимая часть рисунка и число всех исполненных шагов.
     Track:
         owner :@ 0
         pen :@Pen 0
-        flight :@Flight 0
         color :uint 0U
         homeX :double 0.0
         homeY :double 0.0
+        drawn :size_t 0
         awaitingPaint :int 0
-    Reading:
+    NewPen:
         track :@Track
-        departure :int
-        take:
-            dx :double track\pen\x - track\homeX
-            dy :double track\pen\y - track\homeY
-            atHome :int dx * dx + dy * dy <= 0.0625
-            Observation\record(track\flight departure atHome)
-    Totals:
-        segments :size_t 0
-        arrivals :size_t 0
+        reset:
+            track\pen := merge(@Pen, ())
+            track\pen\x := track\homeX
+            track\pen\y := track\homeY
     TrackLookup:
         screen :@
         owner :@
@@ -274,10 +226,7 @@ Application:
                 track\color := color
                 track\homeX := x
                 track\homeY := y
-                track\pen := merge(@Pen, ())
-                track\pen\x := x
-                track\pen\y := y
-                track\flight := merge(@Flight, ())
+                NewPen\reset(track)
                 append(@(screen\tracks) [track])
                 screen\window := window
                 window\requestPaint()
@@ -287,15 +236,17 @@ Application:
         Walk:
             owner :@
             action :@StepInput
-            departure :int
+            first :int
             apply:
                 throws: copy(@LibraryFailures)
                 screen :@ parent(\)
                 track :@Track TrackLookup\find(screen owner)
                 if: track = 0
                     return
+                if: first && track\drawn != 0
+                    NewPen\reset(track)
                 action(track\pen)
-                Reading\take(track departure)
+                track\drawn += 1
                 track\awaitingPaint := 1
                 screen\window\requestPaint()
         Frame:
@@ -320,18 +271,15 @@ Application:
                                 track\owner\Next\step()
         Retirement:
             owner :@
-            return: @Totals
+            return: size_t
             finish:
                 screen :@ parent(\)
                 track :@Track TrackLookup\find(screen owner)
-                totals :@Totals (merge(@Totals, ()))
                 if: track = 0
-                    return: totals
-                totals\segments := length(track\pen\segments)
-                totals\arrivals := track\flight\arrivals
+                    return: 0
                 track\awaitingPaint := 0
                 track\owner := 0
-                return: totals
+                return: track\drawn
     KeyInput:
         key :int
         return: int
@@ -381,6 +329,7 @@ Application:
         output :@ 0
         label :@[]char 0
         route :@Route 0
+        nextIndex :size_t 0
         started :int 0
         stopping :int 0
         Start:
@@ -408,23 +357,26 @@ Application:
                 painter\label := label
                 painter\route := route
                 rule :@KeyInput partial(@(EscapeRule\handle), prefix := (selfAddress))
-                # И при ранней остановке экран получит заявку на перо первой.
+                # Регистрируем перо до того, как клавиатура сможет прислать Stop.
                 post:
                     ask:
                         screen\Registration\add(selfAddress window x y color)
                         keyboard\Registration\add(rule)
         Next:
             step:
-                throws: copy(@LibraryFailures)
                 painter :@ parent(\)
                 if: painter\stopping
                     return
-                # prepare передвинет счётчик, поэтому смотрим на него заранее.
-                departure :int painter\route\side = 1
-                action :@StepInput NextMove\prepare(painter\route)
+                route :@Route painter\route
+                i :size_t painter\nextIndex
+                action :@StepInput route\moves[i]
+                first :int i = 0
+                painter\nextIndex := i + 1
+                if: painter\nextIndex = length(route\moves)
+                    painter\nextIndex := 0
                 post:
                     ask:
-                        painter\screen\Walk\apply(painter\selfAddress action departure)
+                        painter\screen\Walk\apply(painter\selfAddress action first)
         Stop:
             finish:
                 painter :@ parent(\)
@@ -437,26 +389,27 @@ Application:
                     answer:
                         painter\selfAddress\Retired\report
         Retired:
-            totals :@Totals
+            steps :size_t
             report:
                 painter :@ parent(\)
+                period :size_t length(painter\route\moves)
+                laps :size_t steps / period
                 post:
                     ask:
-                        painter\journal\Report\accept(painter\label painter\output totals)
+                        painter\journal\Report\accept(painter\label painter\output steps laps)
                 success := 1
     Journal:
         received :int 0
-        segments :size_t 0
-        arrivals :size_t 0
+        totalSteps :size_t 0
         Report:
             label :@[]char
             output :@
-            totals :@Totals
+            steps :size_t
+            laps :size_t
             accept:
                 journal :@ parent(\)
-                output\line(label "рисунок сохранён" totals\segments totals\arrivals)
-                journal\segments += totals\segments
-                journal\arrivals += totals\arrivals
+                output\line(label "шагов и полных обходов" steps laps)
+                journal\totalSteps += steps
                 journal\received += 1
                 if: journal\received = 2
                     success := 1
@@ -471,8 +424,11 @@ Application:
             \started := 1
             sine :@Trig environment\sine
             cosine :@Trig environment\cosine
-            square :@Route Preparation\make(@Square sine cosine)
-            triangle :@Route Preparation\make(@Triangle sine cosine)
+            stepsPerSide :int 16
+            square :@Route Preparation\make(@Square sine cosine stepsPerSide)
+            triangle :@Route Preparation\make(@Triangle sine cosine stepsPerSide)
+            if: square = 0 || triangle = 0
+                return
             worker :@ environment\lanes\worker
             ui :@ environment\lanes\ui
             life :@ environment\lifecycle
@@ -513,3 +469,35 @@ Application:
                         y := 0.0
                         color := 0xFF8800U
                     )
+    # Отдельный опыт Директории. Для него не нужны окно и перья.
+    Flight:
+        away :int 0
+        arrivals :size_t 0
+    Observation:
+        flight :@Flight
+        departure :int
+        atHome :int
+        record:
+            if: departure
+                flight\away := 1
+                return
+            if: atHome && flight\away
+                flight\arrivals += 1
+                flight\away := 0
+    FlightTest:
+        return: int
+        run:
+            flight :@Flight (merge(@Flight, ()))
+            for: (i :int 0) (i < 9) (i := i + 1)
+                Observation\record(flight 0 1)
+            if: flight\arrivals != 0
+                return: 0
+            Observation\record(flight 1 0)
+            for: (i :int 0) (i < 9) (i := i + 1)
+                Observation\record(flight 0 1)
+                Observation\record(flight 0 0)
+            if: flight\arrivals != 1
+                return: 0
+            Observation\record(flight 1 0)
+            Observation\record(flight 0 1)
+            return: flight\arrivals = 2

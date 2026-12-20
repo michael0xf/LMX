@@ -2,11 +2,14 @@ include: "<stddef.h>"
 
 # coder: the proof of the pair sys\toLmx / sys\fromLmx. Every text build/probe/cases/list.txt names by a line is read as sys\fromLmx reads it (the Reader, then
 # the Builder, in place), written by the writer of sys\toLmx, and read again; the two graphs are compared cell by cell: the TYPE of every cell, its name and its
-# value, a Structure under a Structure. A text the Reader refuses is passed over with its message. For every text the graph read first is printed on one line (every
-# cell by its kind in <> and its name, a Structure name{cells}, a group (cells), a square name[cells]) and then the text written; where the pair fails, the two graphs
-# are printed the same way and the cell it failed on is in brackets; at the end the census of the cells of the graphs read first, by their kind.
+# value, a Structure under a Structure. A text the Reader refuses is passed over with its message. For every text the graph read first is printed on one line
+# (every cell by its kind in <> and its name, a Structure name{cells}, a group (cells), a square name[cells], a comment #text) and then the text written; where
+# the writer fails, the cell it failed on is in brackets [[ ]], a failing comment with every byte of its text; where the graphs differ, the cells about the first
+# difference in both graphs and the two cells themselves (the TYPE, its width, the value or the text). At the end comes the census of the cells of the graphs read
+# first, by their kind.
 # Exit: 0 where every text that reads is written and read back into an equal graph; 1 where one is not written, is not read back or differs; 2 where there is no
 # list or no arena; 3 where memory is short.
+# Pair\pair compares two texts: the two lines of build/probe/scratch/pair.txt, each read and built as above; 0 where the two graphs are alike.
 Pair:
     import: @layout
     return: int
@@ -49,6 +52,56 @@ Pair:
         if: outcome = 0
             Platform\text\line("kernel pair: PASS")
         return: outcome
+    ---
+    pair:
+        # two texts, the two lines of build/probe/scratch/pair.txt: each is read and built as the run reads a text, the two graphs are printed, and the comparer says
+        # whether they are alike. Exit: 0 alike; 1 where they differ or one is refused; 2 where there is no file or no second line; 3 where memory is short
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        bytes :@char Platform\path_out_count\read("build/probe/scratch/pair.txt" @count)
+        if: bytes = 0
+            Platform\text\line("Pair: no file at build/probe/scratch/pair.txt")
+            return: 2
+        cut :size_t 0U
+        while: cut < count && bytes[cut] != '\n'
+            cut := cut + 1U
+        if: cut = 0U || cut >= count
+            Platform\text\line("Pair: the file needs two lines")
+            return: 2
+        first_cut :size_t cut
+        if: bytes[first_cut - 1U] = '\r'
+            first_cut := first_cut - 1U
+        rest :@char bytes + cut + 1U
+        rest_count :size_t count - cut - 1U
+        while: rest_count > 0U && (rest[rest_count - 1U] = '\n' || rest[rest_count - 1U] = '\r')
+            rest_count := rest_count - 1U
+        first :@P0Document Reader\arena_source_count\read(arena bytes first_cut)
+        second :@P0Document Reader\arena_source_count\read(arena rest rest_count)
+        if: first = 0 || second = 0
+            return: 3
+        if: first\code != 0
+            Platform\text\line("--- the first text is refused by the Reader")
+            Platform\text\line(first\message)
+            return: 1
+        if: second\code != 0
+            Platform\text\line("--- the second text is refused by the Reader")
+            Platform\text\line(second\message)
+            return: 1
+        if: Builder\arena_root\graph(arena first\root) != 0
+            Platform\text\line("--- the first text is refused by the Builder")
+            return: 1
+        if: Builder\arena_root\graph(arena second\root) != 0
+            Platform\text\line("--- the second text is refused by the Builder")
+            return: 1
+        Pair\arena_root_failing\shown(arena first\root 0)
+        Pair\arena_root_failing\shown(arena second\root 0)
+        if: Pair\arena_left_right\equal(arena first\root second\root) = 0
+            Platform\text\line("--- the graphs differ")
+            return: 1
+        Platform\text\line("--- the graphs are alike")
+        return: 0
     ---
     arena_path_number_census:
         arena :@KernelArena
@@ -118,7 +171,7 @@ Pair:
                 Parser\document\close(first)
                 return: 1
             if: Pair\arena_left_right\equal(arena first\root second\root) = 0
-                Pair\arena_root_failing\shown(arena first\root 0)
+                Platform\text\line("--- the graphs differ; the graph read again")
                 Pair\arena_root_failing\shown(arena second\root 0)
                 Parser\document\close(second)
                 Parser\document\close(first)
@@ -281,9 +334,9 @@ Pair:
                             same := 0
                             continue
                         Memory\destination_source_count\copy(grown lefts open * sizeof(@))
-                        Memory\destination_source_count\copy(grown + room rights open * sizeof(@))
-                        Memory\destination_source_count\copy(grown + (2U * room) places open * sizeof(size_t))
-                        Memory\destination_source_count\copy(grown + (3U * room) named open * sizeof(size_t))
+                        Memory\destination_source_count\copy(grown + wider rights open * sizeof(@))
+                        Memory\destination_source_count\copy(grown + (2U * wider) places open * sizeof(size_t))
+                        Memory\destination_source_count\copy(grown + (3U * wider) named open * sizeof(size_t))
                         Memory\address\free(stack)
                         stack := grown
                         room := wider
@@ -310,13 +363,13 @@ Pair:
                             named[open] := 1U
                             open := open + 1U
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                    i := i + 1U
                     if: fields\family = Types\arena_to_ref_lmx\structure(arena)
                         lefts[open] := (cast: (@KernelLmx) x_value)
                         rights[open] := (cast: (@KernelLmx) y_value)
-                        places[open] := i - 1U
+                        places[open] := i
                         named[open] := 0U
                         open := open + 1U
+                        i := i + 1U
                         continue
                     if: Pair\arena_type_left_right\records(arena type x_value y_value) = 0
                         Pair\arena_left_right_at_part\difference(arena x y i 0)
@@ -365,15 +418,151 @@ Pair:
                 LowerOut\text_word_to_int\add(line ", in its name")
             Pair\arena_at_line\window(arena at line left)
             Pair\arena_at_line\window(arena at line right)
+            if: at < length(left) && at < length(right)
+                # the two cells themselves: the TYPE, its width, the value or the text
+                ls :@@ (cast: (@@) left\storage)
+                rs :@@ (cast: (@@) right\storage)
+                LowerOut\text_word_to_int\add(line "    the cell read first: ")
+                Pair\arena_type_line\shown(arena line Records\value\type_of((cast: (@byte) ls[at])) (cast: (@byte) ls[at]))
+                LowerOut\text_char_to_int\put(line '\n')
+                LowerOut\text_word_to_int\add(line "    the cell read again:  ")
+                Pair\arena_type_line\shown(arena line Records\value\type_of((cast: (@byte) rs[at])) (cast: (@byte) rs[at]))
+                LowerOut\text_char_to_int\put(line '\n')
             Platform\text_count\line(line\bytes line\used)
             LowerOut\text_to_int\release(line)
+    ---
+    arena_type_line:
+        arena :@KernelArena
+        line :@LowerText
+        type :@KernelLmx
+        value :@byte
+        # on the line: the name of the TYPE of a record and its width, then the record itself: its text where it is a literal, its bytes as a number where it is
+        # a scalar of eight bytes at most
+        shown:
+            if: type = 0
+                LowerOut\text_word_to_int\add(line "no TYPE")
+                return
+            LowerOut\text_word_to_int\add(line "TYPE ")
+            Pair\line_type\described(arena line type 0U)
+            width :size_t Types\item\bytes(type)
+            LowerOut\text_word_to_int\add(line ", ")
+            LowerOut\text_number_to_int\write(line width)
+            LowerOut\text_word_to_int\add(line " bytes")
+            if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                LowerOut\text_word_to_int\add(line ", the text ")
+                held :@@ (cast: (@@) value)
+                spelled :@KernelLmx (cast: (@KernelLmx) held@)
+                if: spelled != 0
+                    LowerOut\text_bytes_count_to_int\add(line (cast: (@char) spelled\storage) length(spelled))
+                return
+            if: width = 0U || width > 8U || value = 0
+                return
+            bytes :@char (cast: (@char) value)
+            number :size_t 0U
+            i :size_t width
+            while: i > 0U
+                i := i - 1U
+                number := number * 256U + ((cast: (size_t) bytes[i]) & 255U)
+            LowerOut\text_word_to_int\add(line ", the value ")
+            LowerOut\text_number_to_int\write(line number)
+    ---
+    line_type:
+        arena :@KernelArena
+        line :@LowerText
+        type :@KernelLmx
+        depth :size_t
+        # a TYPE on the line: a word for the TYPEs every graph is made of, its name where it has one; else its fields, the family and the target by the same rule
+        # two levels deep: TYPE[family …, bytes N, alignment N, target …, axes N, requirements N, the numeric part, the template, the rank]
+        described:
+            if: type = 0
+                LowerOut\text_word_to_int\add(line "-")
+                return
+            word :@char Pair\line_type_word\word(arena type)
+            if: word != 0
+                LowerOut\text_word_to_int\add(line word)
+                return
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) type))
+            if: name != 0 && length(name) != 0U
+                Pair\line_name\written(arena line name Printer\field\atom)
+                return
+            if: depth >= 2U
+                LowerOut\text_word_to_int\add(line "…")
+                return
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            LowerOut\text_word_to_int\add(line "TYPE[family ")
+            Pair\line_type\described(arena line fields\family depth + 1U)
+            LowerOut\text_word_to_int\add(line ", bytes ")
+            LowerOut\text_number_to_int\write(line Types\item\bytes(type))
+            LowerOut\text_word_to_int\add(line ", alignment ")
+            LowerOut\text_number_to_int\write(line Types\item\alignment(type))
+            LowerOut\text_word_to_int\add(line ", target ")
+            Pair\line_type\described(arena line (cast: (@KernelLmx) (fields\target)@) depth + 1U)
+            # whether the fields of pointers hold one: axes, requirements, the numeric part, the template, the rank
+            LowerOut\text_word_to_int\add(line ", axes ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) Pair\line_type_held\held((cast: (@KernelLmx) (fields\axes)@))))
+            LowerOut\text_word_to_int\add(line ", requirements ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) Pair\line_type_held\held((cast: (@KernelLmx) (fields\requirements)@))))
+            LowerOut\text_word_to_int\add(line ", numeric ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) Pair\line_type_held\held((cast: (@KernelLmx) (fields\numeric)@))))
+            LowerOut\text_word_to_int\add(line ", template ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) Pair\line_type_held\held((cast: (@KernelLmx) (fields\template)@))))
+            LowerOut\text_word_to_int\add(line ", rank ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) Pair\line_type_held\held((cast: (@KernelLmx) (fields\rank)@))))
+            LowerOut\text_char_to_int\put(line ']')
+    ---
+    line_type_word:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: @char
+        # the word of a TYPE every graph is made of; 0 where it is another one
+        word:
+            if: type = Types\arena_to_ref_lmx\structure(arena)
+                return: "structure"
+            if: type = Types\arena_to_ref_lmx\name(arena)
+                return: "name"
+            if: type = Types\arena_to_ref_lmx\characters(arena)
+                return: "characters"
+            if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: "literal"
+            if: type = Types\arena_to_ref_lmx\pointer(arena)
+                return: "pointer"
+            if: type = Types\arena_to_ref_lmx\absent_size(arena)
+                return: "absent"
+            if: type = Types\arena_to_ref_lmx\integer(arena)
+                return: "int"
+            if: type = Types\arena_to_ref_lmx\unsigned_integer(arena)
+                return: "uint"
+            if: type = Types\arena_to_ref_lmx\long_integer(arena)
+                return: "long"
+            if: type = Types\arena_to_ref_lmx\real(arena)
+                return: "real"
+            if: type = Types\arena_to_ref_lmx\decimal(arena)
+                return: "decimal"
+            if: type = Types\arena_to_ref_lmx\hex(arena)
+                return: "hex"
+            if: type = Types\arena_to_ref_lmx\octal(arena)
+                return: "octal"
+            if: type = Types\arena_to_ref_lmx\quoted(arena)
+                return: "quoted"
+            if: type = Types\arena_to_ref_lmx\size(arena)
+                return: "size"
+            return: 0
+    ---
+    line_type_held:
+        pointer :@KernelLmx
+        return: int
+        # whether a field of a TYPE that is a pointer holds one: 0 where it holds none, else 1
+        held:
+            if: pointer = 0
+                return: 0
+            return: 1
     ---
     arena_at_line:
         arena :@KernelArena
         at :size_t
         line :@LowerText
         node :@KernelLmx
-        # the cells about the cell at of a Structure, the cell itself in brackets
+        # the cells about the cell at of a Structure, the cell itself in brackets [[ ]]
         window:
             cells :@@ (cast: (@@) node\storage)
             first :size_t 0U
@@ -388,10 +577,10 @@ Pair:
             i :size_t first
             while: i < stop
                 if: i = at
-                    LowerOut\text_char_to_int\put(line '[')
+                    LowerOut\text_word_to_int\add(line "[[")
                 Pair\line_place_limit\cell(arena line cells + i 160U)
                 if: i = at
-                    LowerOut\text_char_to_int\put(line ']')
+                    LowerOut\text_word_to_int\add(line "]]")
                 LowerOut\text_char_to_int\put(line ' ')
                 i := i + 1U
             if: stop != length(node)
@@ -403,9 +592,9 @@ Pair:
         root :@KernelLmx
         failing :@KernelLmx
         # the whole graph on one line by a stack, as the probe of texts writes it, every cell by its kind and its name; the cell the writer failed on, where it
-        # is given, in brackets
+        # is given, in brackets, a comment among them with every byte of its text
         shown:
-            room :size_t 16384U
+            room :size_t 4096U
             slots :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
             modes :@char (cast: (@char) Memory\count_size\allocate(room 1U))
             line :@LowerText LowerOut\to_ref_text\new()
@@ -415,33 +604,37 @@ Pair:
                 LowerOut\text_to_int\release(line)
                 return
             LowerOut\text_word_to_int\add(line "   ")
-            inside :@@ (cast: (@@) root\storage)
+            top :@@ (cast: (@@) root\storage)
             count :size_t length(root)
             if: count > room
                 LowerOut\text_word_to_int\add(line "… the root is too long for the stack here")
                 count := 0U
-            at :size_t count
-            while: at > 0U
-                at := at - 1U
-                slots[at] := inside[at]
-                modes[at] := '\0'
+            put :size_t count
+            while: put > 0U
+                put := put - 1U
+                slots[put] := top[put]
+                modes[put] := '\0'
             while: count != 0U
                 count := count - 1U
                 place :@@ slots + count
                 kind :int Printer\arena_place\field(arena place)
                 marked :int 0
-                if: kind != Printer\field\comment && kind != Printer\field\skip && (cast: (@KernelLmx) place@) = failing
+                if: kind != Printer\field\skip && (cast: (@KernelLmx) place@) = failing
                     marked := 1
-                    LowerOut\text_word_to_int\add(line "[")
+                    LowerOut\text_word_to_int\add(line "[[")
                 if: modes[count] != '\0'
                     if: kind = Printer\field\group
                         LowerOut\text_char_to_int\put(line ')')
                     if: kind = Printer\field\square
-                        LowerOut\text_char_to_int\put(line ']')
+                        LowerOut\text_word_to_int\add(line "]]")
                     if: kind = Printer\field\frame || kind = Printer\field\declaration
                         LowerOut\text_char_to_int\put(line '}')
                 else:
-                    Pair\line_name\written(arena line Names\arena_slot\lookup(arena place) kind)
+                    if: marked != 0 && kind = Printer\field\comment
+                        # the text of the failing comment as it is held, a line break shown as n after a backslash
+                        Pair\line_place\raw(arena line place)
+                    else:
+                        Pair\line_name\written(arena line Names\arena_slot\lookup(arena place) kind)
                     if: kind = Printer\field\square && Names\arena_slot\lookup(arena place) != 0
                         LowerOut\text_char_to_int\put(line ' ')
                     if: kind = Printer\field\record
@@ -456,9 +649,26 @@ Pair:
                         body :@KernelLmx (cast: (@KernelLmx) place@)
                         full :int 0
                         if: count + length(body) + 1U > room
-                            LowerOut\text_word_to_int\add(line " … the stack is full here")
-                            full := 1
-                            count := 0U
+                            # the stack grows: what is open goes to the new one
+                            wider :size_t 2U * room
+                            if: wider < count + length(body) + 16U
+                                wider := count + length(body) + 16U
+                            grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                            grown_modes :@char (cast: (@char) Memory\count_size\allocate(wider 1U))
+                            if: grown = 0 || grown_modes = 0
+                                Memory\address\free(grown)
+                                Memory\address\free(grown_modes)
+                                LowerOut\text_word_to_int\add(line " … the stack is full here")
+                                full := 1
+                                count := 0U
+                            if: full = 0
+                                Memory\destination_source_count\copy(grown slots count * sizeof(@))
+                                Memory\destination_source_count\copy(grown_modes modes count)
+                                Memory\address\free(slots)
+                                Memory\address\free(modes)
+                                slots := grown
+                                modes := grown_modes
+                                room := wider
                         if: full = 0
                             slots[count] := place@
                             modes[count] := 'x'
@@ -471,7 +681,7 @@ Pair:
                                 modes[count] := '\0'
                                 count := count + 1U
                 if: marked != 0
-                    LowerOut\text_word_to_int\add(line "]")
+                        LowerOut\text_char_to_int\put(line ']')
             LowerOut\text_char_to_int\put(line '\n')
             Platform\text_count\line(line\bytes line\used)
             LowerOut\text_to_int\release(line)
@@ -575,6 +785,27 @@ Pair:
             Pair\line_name\written(arena line Names\arena_slot\lookup(arena place) kind)
             if: kind = Printer\field\record
                 LowerOut\text_char_to_int\put(line ':')
+        ---
+        # a comment with every byte of its text: # and the text, a line break and a carriage return by n and r after a backslash, | at the end
+        raw:
+            kind :int Printer\arena_place\field(arena place)
+            LowerOut\text_char_to_int\put(line '#')
+            if: kind != Printer\field\comment
+                LowerOut\text_word_to_int\add(line "(no comment)")
+                return
+            text :@KernelLmx (cast: (@KernelLmx) place@)
+            bytes :@char (cast: (@char) text\storage)
+            i :size_t 0U
+            while: i < length(text)
+                if: bytes[i] = '\n'
+                    LowerOut\text_word_to_int\add(line "\\n")
+                else:
+                    if: bytes[i] = '\r'
+                        LowerOut\text_word_to_int\add(line "\\r")
+                    else:
+                        LowerOut\text_char_to_int\put(line bytes[i])
+                i := i + 1U
+            LowerOut\text_char_to_int\put(line '|')
     ---
     line_name:
         arena :@KernelArena

@@ -19,7 +19,7 @@ Writer:
         operation :int 5
         # a typed assignment: the TYPE, then the := it holds
         assigned :int 6
-        # a single declaration: the name, the head of its TYPE, then what follows on the line
+        # a single declaration: the name, the head of its TYPE (its word, its parts, or its word and the \ and the steps of a path), then what follows on the line
         declaration :int 7
         # the last cell of a head, a group written as the lines of the body
         block :int 8
@@ -43,6 +43,8 @@ Writer:
         block :int 16
         # an operation headed var[]: an item that is no word with its index glued after it, a(1)[2]; [ opens before the second cell
         index :int 32
+        # a declaration after the \ of its TYPE path: the step that follows is glued to it
+        glued :int 64
     # why a cell has no text: the writer fails with the number, and with the kind of the cell added where the kind has no form
     failure:
         memory :int 1
@@ -182,7 +184,7 @@ Writer:
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\declaration || role = Writer\role\assigned
-                if: at != 0U
+                if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || Writer\state_to_int\mark(state) = 0)
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\operation
@@ -380,6 +382,10 @@ Writer:
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
+            if: form\role != Writer\role\operation
+                # the form has brackets of its own or a line of its own: its tree stays in them, and no sign of it climbs to the operation that waits for the form
+                form\outer := 0
+                form\stopped := 0
             Writer\form\open(state form)
     ---
     form:
@@ -585,14 +591,25 @@ Writer:
                 if: Writer\state_form_at_to_int\terminal(state form form\written - 1U) != 0
                     Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
                     return
-                if: form\role = Writer\role\declaration && form\written = 1U
-                    # the head of the TYPE of a declaration, as the graph holds it: its word with the colon, or its parts side by side
-                    if: Printer\arena_name\composite(state\page\arena state\walk\name) != 0
-                        Printer\state_name_column\written(state\page state\walk\name state\page\column)
-                        Printer\state\run(state\page)
+                if: form\role = Writer\role\declaration
+                    if: (form\flags & Writer\flag\glued) != 0
+                        # the step of a TYPE path, glued after its \
+                        form\flags := form\flags - Writer\flag\glued
+                        Writer\state_name\written(state state\walk\name)
                         return
-                    Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
-                    return
+                    if: form\written = 1U
+                        # the head of the TYPE of a declaration, as the graph holds it: its word with the colon, or its parts side by side
+                        if: Printer\arena_name\composite(state\page\arena state\walk\name) != 0
+                            Printer\state_name_column\written(state\page state\walk\name state\page\column)
+                            Printer\state\run(state\page)
+                            return
+                        Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
+                        return
+                    if: Writer\state_to_int\mark(state) != 0
+                        # the mark of a TYPE path: the step that follows is glued to it
+                        Printer\state_word\write(state\page "\\")
+                        form\flags := form\flags | Writer\flag\glued
+                        return
                 Writer\state_name\written(state state\walk\name)
                 return
             if: kind = Printer\field\literal
@@ -608,7 +625,8 @@ Writer:
                 text :@KernelLmx (cast: (@KernelLmx) slot@)
                 bytes :@char (cast: (@char) text\storage)
                 count :size_t length(text)
-                if: count = 0U || (bytes[0] != ' ' && bytes[0] != '\t')
+                # `#` alone is a comment with no text (LMX_grammar 2.7: # followed by a space, a tab or the line end starts a comment)
+                if: count != 0U && bytes[0] != ' ' && bytes[0] != '\t'
                     state\page\failed := Writer\failure\comment
                     return
                 i :size_t 0U
@@ -671,6 +689,11 @@ Writer:
             if: state\page\used = 0U
                 return: 0
             return: state\page\out[state\page\used - 1U] = '.'
+        # whether the cell the walk is on is the atom \: the mark of a TYPE path in the body of a declaration (a path of names is a Structure headed by the same sign)
+        mark:
+            if: state\walk\kind != Printer\field\atom || state\walk\name = 0
+                return: 0
+            return: length(state\walk\name) = 1U && ((cast: (@char) state\walk\name\storage))@ = '\\'
     ---
     arena_list_to_int:
         arena :@KernelArena

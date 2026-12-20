@@ -74,3 +74,22 @@ Text:
             if: run < 3U
                 return: 0
             return: (cast: (int) run)
+    ---
+    # whether a word (bytes, count) is one of the words of a text parted by single spaces: one question, compared
+    # by bytes, for the word lists two writers share (the C reserved words of L1Text, the binary operators of L1EmitExpr)
+    words:
+        bytes :@char
+        count :size_t
+        text :@char
+        return: int
+        among:
+            i :size_t 0U
+            while: text[i] != 0
+                start :size_t i
+                while: text[i] != 0 && text[i] != ' '
+                    i := i + 1U
+                if: i - start = count && Memory\left_right_count\compare(bytes text + start count) = 0
+                    return: 1
+                if: text[i] = ' '
+                    i := i + 1U
+            return: 0

@@ -15,19 +15,19 @@ L1Text:
                 n :size_t Memory\text\measure(word)
                 return: count = n && Memory\left_right_count\compare(bytes word count) = 0
         ---
-        # the C reserved words (C99): a printed identifier that is one of them must not be written, so it is refused
+        # the C reserved words (C99): a printed identifier that is one of them must not be written, so it is refused;
+        # one text of words parted by single spaces, one bytes question (Text\words\among)
         reserved:
             bytes :@char
             count :size_t
             return: int
             name:
-                names :[]@char ["auto" "break" "case" "char" "const" "continue" "default" "do" "double" "else" "enum" "extern" "float" "for" "goto" "if" "inline" "int" "long" "register" "restrict" "return" "short" "signed" "sizeof" "static" "struct" "switch" "typedef" "union" "unsigned" "void" "volatile" "while" "_Bool" "_Complex" "_Imaginary"]
-                i :size_t 0U
-                while: i < length(names)
-                    if: L1Text\words\equals\text(bytes count names[i]) != 0
-                        return: 1
-                    i := i + 1U
-                return: 0
+                return: Text\words\among(bytes, count, reserved_text\words())
+        ---
+        reserved_text:
+            return: @char
+            words:
+                return: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Complex _Imaginary"
         ---
     ---
     # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec
@@ -43,18 +43,42 @@ L1Text:
     # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
     # are the spellings of their TYPEs. The record lmx of the layout is spelled Lmx, the C struct the runtime declares (runtime.py:
     # struct Lmx); a text that is no system name gives 0.
+    # the process-wide buffer that holds the answer NUL-terminated (the callers print a C string; the emission is
+    # single-threaded, and the value is consumed before the next call). A group of its own with no methods: a DATA cell
+    # of a group that holds methods becomes the hidden first formal of every one of them (the bootstrap binds the
+    # actuals to the parent's fields), and the callers of ctype\of pass two actuals
+    ctype_state:
+        buffer :@char 0
+    ---
     ctype:
+        # the C spelling answered for the name the caller passed: one text of pairs, each entry `lmxname cspelling`
+        # parted by a line end (the differing spellings are the point of the table; the alike ones carry themselves)
+        pairs:
+            return: @char
+            text:
+                return: "void void\nbool _Bool\nchar char\nschar signed char\nuchar unsigned char\nshort short\nushort unsigned short\nint int\nuint unsigned int\nlong long\nulong unsigned long\nlonglong long long\nulonglong unsigned long long\nfloat float\ndouble double\nldouble long double\nsize_t size_t\nptrdiff_t ptrdiff_t\nintptr_t intptr_t\nuintptr_t uintptr_t\nwchar_t wchar_t\nint8_t int8_t\nuint8_t uint8_t\nint16_t int16_t\nuint16_t uint16_t\nint32_t int32_t\nuint32_t uint32_t\nint64_t int64_t\nuint64_t uint64_t\nbyte unsigned char\nsbyte signed char\nssize_t ptrdiff_t\nlmx Lmx\n"
+        ---
         name :@char
         count :size_t
         return: @char
         of:
-            []@char:
-                lmx_names := ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
-                c_names := ["void" "_Bool" "char" "signed char" "unsigned char" "short" "unsigned short" "int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long" "float" "double" "long double" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "unsigned char" "signed char" "ptrdiff_t" "Lmx"]
+            if: L1Text\ctype_state\buffer = 0
+                L1Text\ctype_state\buffer := (cast: (@char) Memory\bytes\allocate(32))
+            text :@char pairs\text()
             i :size_t 0U
-            while: i < length(lmx_names)
-                if: L1Text\words\equals\text(name count lmx_names[i]) != 0
-                    return: c_names[i]
+            while: text[i] != 0
+                start :size_t i
+                while: text[i] != 0 && text[i] != '\n'
+                    i := i + 1U
+                k :size_t start
+                while: text[k] != ' '
+                    k := k + 1U
+                if: k - start = count && Memory\left_right_count\compare(name, text + start, count) = 0
+                    vstart :size_t k + 1U
+                    vcount :size_t i - vstart
+                    Memory\destination_source_count\copy(L1Text\ctype_state\buffer, text + vstart, vcount)
+                    (cast: (@byte) L1Text\ctype_state\buffer)[vcount] := 0
+                    return: L1Text\ctype_state\buffer
                 i := i + 1U
             return: 0
     ---

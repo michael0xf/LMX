@@ -167,19 +167,19 @@ L1EmitExpr:
         add:
             return: bytes\add(text Memory\text\measure(text))
     ---
-    # the words of the operators that are written with a space on each side, by their C spelling in the graph
+    # the words of the operators that are written with a space on each side, by their C spelling in the graph:
+    # one text of words parted by single spaces, one bytes question (Text\words\among)
     operator_list:
         chars :@char
         n :size_t
         return: int
+        binary_words:
+            return: @char
+            text:
+                return: "+ - * / % < = > & | ^ != <= >= == && || << >>"
+        ---
         binary:
-            spellings :[]@char ["+" "*" "/" "%" "<" ">" "&" "|" "^" "!=" "<=" ">=" "==" "&&" "||" "<<" ">>"]
-            k :size_t 0U
-            while: k < length(spellings)
-                if: L1Text\words\equals\text(chars n spellings[k]) != 0
-                    return: 1
-                k := k + 1U
-            return: 0
+            return: Text\words\among(chars, n, binary_words\text())
     ---
     # the job stack: a job for a stream, group, square, call, actual or cast body, pushed on top
     push:

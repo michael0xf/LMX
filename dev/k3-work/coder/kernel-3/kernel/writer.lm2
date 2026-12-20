@@ -3,7 +3,9 @@ include: "<stddef.h>"
 # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
 # writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
 # An operation is written plainly, and the table of the signs (Operations) says where a cell written plainly would be read back as another tree: there, and only there,
-# the cell gets a bracket of one element. A record, a literal, a TYPE and a comment are written by the spellers of kernel/printer.lm2.
+# the cell gets a bracket of one element. A record, a literal, a TYPE and a comment are written by the spellers of kernel/printer.lm2. A Mix mark inside a string
+# stays in the text of its literal, which is written as an ordinary string with its braces as they are; the cells the Reader made of it are passed over, and reading
+# the text makes them again.
 Writer:
     import: @layout
     # how the cells of an open form are written
@@ -151,6 +153,7 @@ Writer:
         state :@WriterState
         # every step of the walk to the writer of its form, until the walk is over or a cell fails
         run:
+            passed :@WriterForm 0
             while: state\page\failed = 0
                 step :int GraphWalk\walk_to_int\step(state\walk)
                 if: step = GraphWalk\step\over
@@ -158,6 +161,12 @@ Writer:
                 if: step = GraphWalk\step\short
                     state\page\failed := Writer\failure\memory
                     return
+                if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\string_mark && Writer\state_form_to_int\stringed(state state\forms + (state\count - 1U)) != 0
+                    # a Mix mark inside a string (LMX_grammar 2.8.3): the literal before it keeps the mark in its text, and reading that text makes it again
+                    GraphWalk\walk\skip(state\walk)
+                    passed := state\forms + (state\count - 1U)
+                    passed\written := passed\written + 1U
+                    continue
                 if: step = GraphWalk\step\begin
                     Writer\state\begin(state)
                 else:
@@ -285,7 +294,10 @@ Writer:
             node :@KernelLmx form\node
             cells :@@ (cast: (@@) node\storage)
             kind :int Printer\arena_place\field(state\page\arena cells + at)
+            # the marks of a string are not written: the last cell written may stand before them
             last :size_t length(node) - 1U
+            while: last != 0U && Printer\arena_place\field(state\page\arena cells + last) = Printer\field\string_mark
+                last := last - 1U
             if: Writer\state_form_at_to_int\terminal(state form at) != 0
                 last := at
             if: kind = Printer\field\comment
@@ -492,6 +504,65 @@ Writer:
                 if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) = SquareParts\status\present
                     return: 1
             return: 0
+        # whether the cell the form is on is a mark of a string: the nearest cell before it, marks apart, is a literal
+        stringed:
+            cells :@@ (cast: (@@) form\node\storage)
+            i :size_t form\written
+            while: i != 0U
+                i := i - 1U
+                kind :int Printer\arena_place\field(state\page\arena cells + i)
+                if: kind = Printer\field\literal
+                    return: 1
+                if: kind != Printer\field\string_mark
+                    return: 0
+            return: 0
+        # a literal with a Mix mark after it (LMX_grammar 2.8.3): the string is written as an ordinary string with its braces as they are, so that the Reader reads
+        # the mark again from the text; 1 where it was written, 0 where no mark follows or the literal is no string
+        marked:
+            cells :@@ (cast: (@@) form\node\storage)
+            if: form\written >= length(form\node) || Printer\arena_place\field(state\page\arena cells + form\written) != Printer\field\string_mark
+                return: 0
+            arena :@KernelArena state\page\arena
+            type :@KernelLmx state\walk\type
+            if: type = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            array :@KernelLmx (cast: (@KernelLmx) state\walk\value)
+            Writer\page_units_count_element\string(state\page (cast: (@byte) array\storage) length(array) Arrays\arena_description\dense(arena type))
+            return: 1
+    ---
+    page_units_count_element:
+        page :@PrinterState
+        units :@byte
+        count :size_t
+        element :@KernelLmx
+        # a string of characters with a Mix mark inside it, as an ordinary string: L before units of wchar_t, every character as the printer writes it between the
+        # quotes of a string, a brace as it is
+        string:
+            arena :@KernelArena page\arena
+            width :size_t Types\item\bytes(element)
+            wide :int element != Types\arena_to_ref_lmx\character(arena)
+            if: wide != 0
+                Printer\state_word\write(page "L")
+            Printer\state_word\write(page "\"")
+            hexed :int 0
+            i :size_t 0U
+            while: i < count
+                code :ulonglong Printer\source_width\read(units + i * width, width)
+                i := i + 1U
+                if: width = 2U && code >= 55296ULL && code < 56320ULL && i < count
+                    low :ulonglong Printer\source_width\read(units + i * width, width)
+                    if: low >= 56320ULL && low < 57344ULL
+                        code := 65536ULL + (code - 55296ULL) * 1024ULL + (low - 56320ULL)
+                        i := i + 1U
+                    ---
+                if: hexed != 0 && Literal\character_to_int\digit((cast: (char) code)) >= 0 && code < 128ULL
+                    Printer\state_code\octal(page code)
+                    continue
+                hexed := Printer\state_code_mark_wide\character(page code '"' wide)
+            Printer\state_word\write(page "\"")
     ---
     state_form_parent_to_int:
         state :@WriterState
@@ -616,7 +687,8 @@ Writer:
                 if: Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0
                     Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
                     return
-                Printer\state_value\literal(state\page state\walk\value)
+                if: Writer\state_form_to_int\marked(state form) = 0
+                    Printer\state_value\literal(state\page state\walk\value)
                 return
             if: kind = Printer\field\comment
                 if: Writer\state_form_to_int\holds(state form) = 0
@@ -707,9 +779,13 @@ Writer:
             answer :int 1
             step :int GraphWalk\walk_to_int\step(walk)
             while: step != GraphWalk\step\over && step != GraphWalk\step\short
-                if: walk\kind = Printer\field\comment
-                    answer := 0
-                    break
+                if: step != GraphWalk\step\begin || walk\kind != Printer\field\string_mark
+                    if: walk\kind = Printer\field\comment
+                        answer := 0
+                        break
+                if: step = GraphWalk\step\begin && walk\kind = Printer\field\string_mark
+                    # the tree of a mark inside a string is no comment of the form
+                    GraphWalk\walk\skip(walk)
                 step := GraphWalk\walk_to_int\step(walk)
             if: step = GraphWalk\step\short
                 answer := -1

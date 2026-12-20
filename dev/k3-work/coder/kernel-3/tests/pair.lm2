@@ -2,7 +2,9 @@ include: "<stddef.h>"
 
 # coder: the proof of the pair sys\toLmx / sys\fromLmx. Every text build/probe/cases/list.txt names by a line is read as sys\fromLmx reads it (the Reader, then
 # the Builder, in place), written by the writer of sys\toLmx, and read again; the two graphs are compared cell by cell: the TYPE of every cell, its name and its
-# value, a Structure under a Structure. A text the Reader refuses is passed over with its message. For every text the graph read first is printed on one line
+# value, a Structure under a Structure. One rule of the comparer makes two cells one where their TYPEs differ: a finished primitive and a numeral that still waits
+# as a spelling, of one name, one value and one TYPE; it is said after the verdict of a text where it held, and the census counts what it held (numerals_counted),
+# so that the rule cannot grow unseen. A text the Reader refuses is passed over with its message. For every text the graph read first is printed on one line
 # (every cell by its kind in <> and its name, a Structure name{cells}, a group (cells), a square name[cells], a comment #text) and then the text written; where
 # the writer fails, the cell it failed on is in brackets [[ ]], a failing comment with every byte of its text; where the graphs differ, the cells about the first
 # difference in both graphs and the two cells themselves (the TYPE, its width, the value or the text). At the end comes the census of the cells of the graphs read
@@ -97,10 +99,19 @@ Pair:
             return: 1
         Pair\arena_root_failing\shown(arena first\root 0)
         Pair\arena_root_failing\shown(arena second\root 0)
-        if: Pair\arena_left_right\equal(arena first\root second\root) = 0
+        census :@int (cast: (@int) Memory\count_size\allocate(20U sizeof(int)))
+        if: census = 0
+            return: 3
+        if: Pair\arena_left_right_census\equal(arena first\root second\root census) = 0
             Platform\text\line("--- the graphs differ")
+            Memory\address\free(census)
             return: 1
-        Platform\text\line("--- the graphs are alike")
+        if: census[19] = 0
+            Platform\text\line("--- the graphs are alike")
+        else:
+            Platform\text\line("--- the graphs are alike by the rule of the numeral that waits")
+            Pair\census_count\counted(census[19])
+        Memory\address\free(census)
         return: 0
     ---
     arena_path_number_census:
@@ -170,13 +181,17 @@ Pair:
                 Parser\document\close(second)
                 Parser\document\close(first)
                 return: 1
-            if: Pair\arena_left_right\equal(arena first\root second\root) = 0
+            counted :int census[19]
+            if: Pair\arena_left_right_census\equal(arena first\root second\root census) = 0
                 Platform\text\line("--- the graphs differ; the graph read again")
                 Pair\arena_root_failing\shown(arena second\root 0)
                 Parser\document\close(second)
                 Parser\document\close(first)
                 return: 1
-            Platform\text\line("--- alike")
+            if: census[19] = counted
+                Platform\text\line("--- alike")
+            else:
+                Pair\census_count\counted(census[19] - counted)
             Parser\document\close(second)
             Parser\document\close(first)
             c.fflush(c.NULL)
@@ -259,7 +274,23 @@ Pair:
                 return: "composite_names"
             if: number = 17
                 return: "structures"
-            return: "records_made"
+            if: number = 18
+                return: "records_made"
+            return: "numerals_counted"
+    ---
+    census_count:
+        count :int
+        # the line of a verdict where cells were counted one by the rule of the comparer
+        counted:
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                Platform\text\line("--- alike; cells counted by the rule of the numeral that waits")
+                return
+            LowerOut\text_word_to_int\add(line "--- alike; ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) count))
+            LowerOut\text_word_to_int\add(line " cell(s) counted by the rule of the numeral that waits")
+            Platform\text_count\line(line\bytes line\used)
+            LowerOut\text_to_int\release(line)
     ---
     arena_structure:
         arena :@KernelArena
@@ -280,12 +311,14 @@ Pair:
             GraphWalk\walk\close(walk)
             return: count
     ---
-    arena_left_right:
+    arena_left_right_census:
         arena :@KernelArena
         @KernelLmx: left right
+        census :@int
         return: int
         # whether two graphs are equal, the pairs of Structures still to compare on a stack: 1 equal; 0 where they differ or memory is short, and the first
-        # difference is said
+        # difference is said. One rule makes two cells one where their TYPEs differ: a finished primitive and a numeral that still waits as a spelling, of one
+        # name, one value and one TYPE (Pair arena_type_value_name… settled); every cell counted by it is counted in the last place of the census
         equal:
             room :size_t 64U
             stack :@@ (cast: (@@) Memory\count_size\allocate(4U * room sizeof(@)))
@@ -319,9 +352,16 @@ Pair:
                     x_value :@byte (cast: (@byte) xs[i])
                     y_value :@byte (cast: (@byte) ys[i])
                     type :@KernelLmx Records\value\type_of(x_value)
-                    if: Records\value\type_of(y_value) != type
-                        Pair\arena_left_right_at_part\difference(arena x y i 0)
-                        same := 0
+                    other :@KernelLmx Records\value\type_of(y_value)
+                    if: other != type
+                        x_name :@KernelLmx Names\arena_slot\lookup(arena xs + i)
+                        y_name :@KernelLmx Names\arena_slot\lookup(arena ys + i)
+                        if: Pair\arena_type_value_name_type_value_name_to_int\settled(arena type x_value x_name other y_value y_name) = 0 && Pair\arena_type_value_name_type_value_name_to_int\settled(arena other y_value y_name type x_value x_name) = 0
+                            Pair\arena_left_right_at_part\difference(arena x y i 0)
+                            same := 0
+                            continue
+                        census[19] := census[19] + 1
+                        i := i + 1U
                         continue
                     if: type = 0
                         i := i + 1U
@@ -379,6 +419,11 @@ Pair:
                 ---
             Memory\address\free(stack)
             return: same
+    ---
+    arena_left_right:
+        arena :@KernelArena
+        @KernelLmx: left right
+        return: int
         # whether two names that are not one are equal: two Structures are compared as a pair, characters are equal byte by byte
         names:
             if: Pair\arena_left_right\composite(arena left right) != 0
@@ -389,6 +434,37 @@ Pair:
         # whether two names are both Structures
         composite:
             return: Pair\arena_slot\structure(arena (cast: (@byte) left)) != 0 && Pair\arena_slot\structure(arena (cast: (@byte) right)) != 0
+    ---
+    arena_type_value_name_type_value_name_to_int:
+        arena :@KernelArena
+        type :@KernelLmx
+        value :@byte
+        name :@KernelLmx
+        other :@KernelLmx
+        other_value :@byte
+        other_name :@KernelLmx
+        return: int
+        # the rule of the comparer: a finished primitive (type, value, name) and a numeral that still waits as a spelling (other, other_value, other_name) are one
+        # cell where the TYPE of the numeral's target is the TYPE of the primitive, both take one width and their bytes are equal, and their names are one.
+        # html/LMX_semantics.en.md 179: «the graph builder stores all fully determined primitives in `{type value}` records»; 195: «its numeral remains a typed
+        # spelling in the graph»; 199: «For a standalone number obtained by computation the canonical spelling of the result supplies the name». Anything else differs
+        settled:
+            if: type = 0 || other = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) other\storage)
+            if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
+                return: 0
+            if: name = 0 || other_name = 0
+                return: 0
+            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            if: target != type
+                return: 0
+            width :size_t Types\item\bytes(type)
+            if: width = 0U || width != Types\item\bytes(other)
+                return: 0
+            if: Memory\left_right_count\compare(value other_value width) != 0
+                return: 0
+            return: Pair\arena_left_right\names(arena name other_name)
     ---
     arena_slot:
         arena :@KernelArena

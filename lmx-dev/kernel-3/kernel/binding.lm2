@@ -205,7 +205,7 @@ Binding:
             if: Binding\walk_text_class_to_int\rows(walk "os" Binding\receivers\platform) != 0 || Binding\walk_text_class_to_int\rows(walk "const" Binding\receivers\modifier) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
-            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "priority" Binding\receivers\system) != 0 || Binding\walk_text_class_to_int\rows(walk RecordWords\spellings Binding\receivers\system) != 0
+            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "priority" Binding\receivers\system) != 0 || Binding\walk_text_class_to_int\rows(walk RecordWords\RecordText\spellings Binding\receivers\system) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             # the receivers whose value the translator knows before the program runs: the contract marks them, and Extent reads the mark

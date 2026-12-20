@@ -2,7 +2,7 @@
 # length and storage (semantics: "An Array has a stable instance descriptor with `parent`, `length`, and `storage`"), and the word
 # before every value is its type, the descriptor address, which type(x) returns as the lmx value (semantics 1091 and 2032). This
 # module is the only place where the spellings of these words are compared: the binder registers the spellings through
-# RecordWords\spellings, and the expression walk, the typing and the lowerer ask RecordWords\RecordWord\code for the code of a word.
+# RecordWords\RecordText\spellings, and the expression walk, the typing and the lowerer ask RecordWords\RecordWord\code for the code of a word.
 RecordWords:
     import: @layout
     # the four codes are places of literal values only, so a path to one is replaced by the literal (the group of constants); they stand in a group of their own, as the other constants of the kernel do
@@ -12,7 +12,10 @@ RecordWords:
         length_word :int 2
         type_word :int 3
     ---
-    spellings :@char "parent length type"
+    # the words as one text, which the binder registers: a place of a literal value only, in a group of constants like the codes, so that a path to it from another module is the literal
+    RecordText:
+        spellings :@char "parent length type"
+    ---
     RecordWord:
         arena :@KernelArena
         word :@KernelLmx

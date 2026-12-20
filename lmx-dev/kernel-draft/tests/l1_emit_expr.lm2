@@ -168,10 +168,11 @@ L1EmitExprCheck:
             # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
             if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
                 return: 52
-            # sys\alignof of a TYPE needs the binding log (section 7s); the TYPE spellings are checked by the unit case of sys\alignof
-            if: refused\expect("x: sys\\alignof(@byte)" L1EmitExpr\rule\type_class()) != 0
+            # a pointer TYPE needs no binding log: its size and alignment are a pointer's, so sys\alignof(@byte) is written as the offsetof of a struct
+            if: written\expect("x: sys\\alignof(@byte)" "offsetof(struct { char c; unsigned char * v; }, v)") != 0
                 return: 53
-            if: refused\expect("x: sys\\alignof(@)" L1EmitExpr\rule\type_class()) != 0
+            # a bare @ is a pointer TYPE as well (as @byte in case 53): its size and alignment are a pointer's
+            if: written\expect("x: sys\\alignof(@)" "offsetof(struct { char c; void * v; }, v)") != 0
                 return: 54
             # sys\c\zero(c.T) takes the class of c.T from binding's log (section 7s): without a log it is refused
             if: refused\expect("x: sys\\c\\zero(c.timespec)" L1EmitExpr\rule\type_class()) != 0
@@ -181,8 +182,8 @@ L1EmitExprCheck:
                 return: 56
             if: refused\expect("x: sys\\c\\zero(int)" L1EmitExpr\rule\zero_type()) != 0
                 return: 57
-            # the TYPE argument of sizeof has its class from binding: with no binding log an @ argument is refused
-            if: refused\expect("x: sizeof(@)" L1EmitExpr\rule\type_class()) != 0
+            # a pointer TYPE needs no binding log: sizeof of a bare @ is the size of a pointer, written as the C type void *
+            if: written\expect("x: sizeof(@)" "sizeof(void *)") != 0
                 return: 58
             # an octal number keeps its radix, and an unsigned one its suffix
             if: written\expect("x: 017" "017") != 0

@@ -896,3 +896,25 @@ structure fields=1
       structure fields=1
         atom "b"
       atom "c"
+== disabled_frame_then_field 29 208 0
+#skip:
+    z :int 1
+x :int 5
+structure fields=2
+  frame head="#skip" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "z"
+      atom "1"
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+== disabled_without_colon_refused 5 49 0
+#abc
+REFUSED 6 1:1 unexpected character in field list
+== disabled_hash_no_word_refused 3 49 0
+#)
+REFUSED 6 1:1 unexpected character in field list
+== empty_call_frame 4 60 0
+f()
+structure fields=1
+  frame head="f" body=structure fields=0

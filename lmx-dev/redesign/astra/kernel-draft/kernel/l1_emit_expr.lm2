@@ -43,6 +43,8 @@ L1EmitExpr:
     @KernelLmx: unit_declarations := 0, tls_registry := 0
     c_uses :@L1CUses 0
     callee_root :@KernelLmx 0
+    # the list of the operations of the unit, opened by the one who begins it and given to the writer as an actual (L1Graph\operation\open)
+    operations :@OperationList 0
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
     rule:
@@ -218,12 +220,75 @@ L1EmitExpr:
                 word\add(")")
             if: kind = 2
                 word\add("]")
+            if: kind = 6 && job\closer != 0
+                word\add(")")
             last_kind := 0
             deref_state := 0
             if: kind = 1 && wait != 0
                 deref_state := 2
             return: 0
         ---
+    ---
+    # an operation of the table as the expression writes it: its fields are its operands; the sign goes between the two of a two-sided operation and before the one
+    # of a prefix; a nested operation is in C brackets, one that is the whole value, argument or condition has none. The writer decides no priority: the Reader did
+    # the job of an operation (kind 6): its operands are its cells, and its sign and brackets are the writer's
+    push_operation:
+        list :@KernelLmx
+        sign :@KernelLmx
+        mode :int
+        closer :int
+        return: int
+        body:
+            if: push\body(6 list 0) != 0
+                return: 1
+            job :@L1ExprJob (jobs + (count - 1U))
+            job\sign := sign
+            job\mode := mode
+            job\closer := closer
+            return: 0
+    ---
+    # an operation of the table as the expression writes it: its fields are its operands; the sign goes between the two of a two-sided operation and before the one
+    # of a prefix; a nested operation is in C brackets, one that is the whole value, argument or condition has none. The writer decides no priority: the Reader did
+    operation_write:
+        cell :@@
+        name :@KernelLmx
+        kind :int
+        return: int
+        write:
+            int: nested := 0
+            if: count != 0U
+                parent :@L1ExprJob (jobs + (count - 1U))
+                if: parent\kind = 6
+                    nested := 1
+                if: operand_begin\check(name) != 0
+                    return: 1
+                parent\operands := parent\operands + 1U
+            if: nested != 0
+                word\add("(")
+            if: kind = 2
+                chars :@char (cast: (@char) name\storage)
+                bytes\add(chars length(name))
+                last_kind := 1
+            return: push_operation\body(list := (cast: (@KernelLmx) cell@), sign := name, mode := kind, closer := nested)
+    ---
+    # the sign between the two operands of a two-sided operation, spaced as the atom writes a binary operator; `:=` is the C assignment, `=` the C equality
+    operation_infix:
+        name :@KernelLmx
+        return: int
+        infix:
+            chars :@char (cast: (@char) name\storage)
+            n :size_t length(name)
+            if: n = 2U && chars[0] = ':' && chars[1] = '='
+                word\add(" = ")
+            else:
+                if: n = 1U && chars[0] = '='
+                    word\add(" == ")
+                else:
+                    word\add(" ")
+                    bytes\add(chars n)
+                    word\add(" ")
+            last_kind := 1
+            return: 0
     ---
     # an operand is written: it counts in the job on top, and it is the last token
     operand_done:
@@ -262,9 +327,7 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
-            # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it, so the printer does too
-            if: n > 0U && ((cast: (int) chars[0]) = 34 || (cast: (int) chars[0]) = 39)
-                return: refusal\refuse(rule\literal(), 0)
+            # a spelling that starts with a quote is a C literal written as spelled: a character constant or a string (grammar 2.5, the C profile)
             # c.name is the foreign C symbol (L1_spec section 21): the symbol is written without its door
             word_text :@char chars
             word_size :size_t n
@@ -398,9 +461,39 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
+            # a hexadecimal, octal or floating number that the graph holds as its spelling is written as spelled (grammar 2.5: the ANSI C/C99 model)
+            if: spelled_number\is(value) != 0
+                spelling :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+                bytes\add((cast: (@char) spelling\storage) length(spelling))
+                return: operand_done\mark(was_deref)
             if: digits\write(value) != 0
                 return: 1
             return: operand_done\mark(was_deref)
+    ---
+    # the spelling of a number that the graph holds as written: hexadecimal (x), octal (a 0 before more digits) or floating (a point or an exponent)
+    spelled_number:
+        value :@KernelLmx
+        return: int
+        is:
+            spelling :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            if: spelling = 0 || length(spelling) = 0U
+                return: 0
+            chars :@char (cast: (@char) spelling\storage)
+            n :size_t length(spelling)
+            first :char chars[0]
+            if: first != '.' && (first < '0' || first > '9')
+                return: 0
+            int: marked := 0, digits_only := 1
+            size_t: i := 0U
+            while: i < n
+                if: chars[i] = 'x' || chars[i] = 'X' || chars[i] = '.' || chars[i] = 'e' || chars[i] = 'E'
+                    marked := 1
+                if: chars[i] < '0' || chars[i] > '9'
+                    digits_only := 0
+                i := i + 1U
+            if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')
+                return: 1
+            return: 0
     ---
     # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
     # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do
@@ -748,6 +841,9 @@ L1EmitExpr:
             top :size_t (count - 1U)
             job :@L1ExprJob (jobs + top)
             kind :int job\kind
+            # the second operand of a two-sided operation is written after its sign, which is the operation's own, not a cell
+            if: kind = 6 && job\mode = 1 && job\operands = 1U
+                operation_infix\infix(job\sign)
             @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), value := cell@
             int: was_deref := deref_state, was_sys := sys_name
             deref_state := 0
@@ -762,6 +858,10 @@ L1EmitExpr:
                     return: push\body(4 value 0)
             if: name = 0 && value = 0
                 return: refusal\refuse(rule\empty(), 0)
+            # an operation of the table (CORE, one-pass reader): a Frame named by a sign, whose fields are its operands; its cell has no name in its slot
+            op_kind :int L1Graph\operation_use\use(arena operations cell)
+            if: op_kind != 0
+                return: operation_write\write(cell L1Graph\operation_sign\name(arena cell) op_kind)
             # a group, opened by (; a dereference before it applies to the whole group
             if: name = 0
                 if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
@@ -1017,6 +1117,10 @@ L1EmitExpr:
         return: int
         is:
             if: calls = 0
+                # with no binding log an argument whose name starts with @ is a pointer TYPE (the same reading as sizeof's class)
+                argument :@KernelLmx L1Graph\cell_name\lookup(arena slot)
+                if: argument != 0 && length(argument) > 0U && (cast: (int) ((cast: (@byte) argument\storage)[0])) = 64
+                    return: 1
                 refusal\refuse(rule\type_class(), 0)
                 return: 0
             bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, slot)
@@ -1078,9 +1182,9 @@ L1EmitExpr:
             if: child_name = 0 || length(child_name) = 0U
                 return: 0
             if: calls = 0
+                # with no binding log an argument that starts with @ is a pointer TYPE, of the size and alignment of a pointer either way (L1 semantics is ours)
                 if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
-                    refusal\refuse(rule\type_class(), child_name)
-                    return: 2
+                    return: 1
                 return: 0
             bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, child_slot)
             if: bound != 0 && bound\kind = Binding\denotes\type

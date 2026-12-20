@@ -516,6 +516,10 @@ layout:
         list :@KernelLmx
         at :size_t, operands :size_t, ops :size_t
         deref_wait :int
+        # an operation of Operations (kind 6): its sign, its mode (1 two-sided, 2 prefix) and whether its brackets are written
+        sign :@KernelLmx
+        mode :int
+        closer :int
     # a name given to a method of a unit by the function emission (L1EmitFn, section 7n): the C name and the path it was given
     # for, both as bytes with their sizes; a name is kept until the unit ends
     L1FnName:

@@ -231,3 +231,16 @@ instructions of the agents ("команды сборки в инструкция
    producer is made before the leaving, by coder (row 7 of section 4).
 5. The install of the pinned TinyCC is being looked up by the lead.
 6. The scripts of rows 3, 5, 6, 7, 8 of section 4 are given out when coder's verdict on the generations is there.
+7. Section 2 and its measure (zero methods by `unit_reach.py`) are accepted; the five bridges are in
+   `work_plan.md#old-road-bridges`.
+8. Bridge 1: a count that holds `sizeof` stays as written, and the fold learns nothing new. The lead's ground: "The
+   builder knows built-in operations and folds final primitive computations … A frame-dependent value, call or user
+   operation remains a computation Structure" (`docs/spec/kernel-implementation.en.md:96`; I opened it, and `:95` beside
+   it: "A computed form keeps its complete written Structure"); a width belongs to the
+   target machine, so for the tool it is no known integer.
+9. `service.lm2`, `parser_service.lm2` and the `translation_*` shells are old road. The split into Threads starts from
+   `sys.compile` in a Thread of its own, started by the one road (reserve, publish, executor).
+10. Before a shell leaves: where a test of the shells is the only one that runs a method of mail, executor or settle,
+    that method gets a test of its own. The list is asked of Haiku (table 3 of BOOTSTRAP-USERS).
+11. Executors: Sonnet takes bridges 1, 3 and 4, Haiku 2 (after the switch of the L1 reading to the Reader) and 5.
+    Sonnet sends the design of bridge 1 to fable_pc before writing it.

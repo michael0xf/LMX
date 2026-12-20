@@ -124,16 +124,9 @@ WalkShadow:
                 state\source := (cast: (int) (Platform\name\environment("LMX_WALK_SOURCE") != 0))
                 state\stub := (cast: (int) (Platform\name\environment("LMX_FLAT_STUB") != 0))
                 state\groups := Platform\name\environment("LMX_FLAT_GROUPS")
-                # LMX_FLAT_R0 names the number of cells that the last text of the graph (the program file) adds to the root: the unit then starts with the code of the root
-                r0_cells :@char Platform\name\environment("LMX_FLAT_R0")
-                if: r0_cells != 0
-                    r0_count :size_t 0U
-                    r0_at :size_t 0U
-                    while: r0_cells[r0_at] >= '0' && r0_cells[r0_at] <= '9'
-                        r0_count := r0_count * 10U + (cast: (size_t) (r0_cells[r0_at] - '0'))
-                        r0_at := r0_at + 1U
+                # LMX_FLAT_R0 (any value): the unit starts with the code of the root, all its cells in order (the program file is the last text of the one graph)
+                if: Platform\name\environment("LMX_FLAT_R0") != 0
                     state\r0 := 1
-                    state\r0_first := length(document\root) - r0_count
                 if: Platform\name\environment("LMX_WALK_FLAT") != 0 || unit != 0
                     state\flat := 1
                 state\unit := unit

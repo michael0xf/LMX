@@ -61,7 +61,7 @@ Unit:
                 if: start[at] = ';'
                     at := at + 1U
             state\callee := 0
-            # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are the cells of the root from r0_first;
+            # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are all the cells of the root, in order, by the rule of CODE (a module, an include and a comment write nothing);
             # its text is written first, so that the calls it makes are on the work list, and stands at the end of the unit
             r0sink :@LowerText 0
             if: state\r0 != 0
@@ -78,8 +78,9 @@ Unit:
                 state\group := 0
                 state\form := 0
                 state\top := 0U
-                state\from_cell := state\r0_first
                 r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
+                if: r0outcome != 0 && state\refused != 0
+                    Unit\state_to_int\refuse(state)
                 if: r0outcome != 0
                     # where a form of the root code waits, the shadow says which (the name it wanted too)
                     if: state\lines != 0
@@ -561,6 +562,14 @@ Unit:
                 j := j + 1U
             return: 0
     ---
+    state_to_int:
+        state :@WalkState
+        return: int
+        # one diagnostic for the method whose form is not written (rule: «a form is not written yet: <form> <name>», node: state method) put in the Array state refused; this is the place of the seam's
+        # method (coder writes it: the shape of SysDiagnosticFields); until then it records nothing; 0
+        refuse:
+            return: 0
+    ---
     state_list_key_to_int:
         state :@WalkState
         list :@KernelLmx
@@ -824,6 +833,8 @@ Unit:
                                 else:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
+            if: outcome != 0 && outcome != 2 && state\refused != 0
+                Unit\state_to_int\refuse(state)
             # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
             if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
                 stub_indent :size_t 8U

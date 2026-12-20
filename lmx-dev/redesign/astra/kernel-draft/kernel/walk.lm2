@@ -2305,6 +2305,9 @@ Walk:
             state\top := state\top - (i - marks)
             if: outcome != 0
                 return: outcome
+            # the actuals were paths of their own (`Expression\forms\conditional`): the place of the last of them is no place of this call, which is no constant of the program
+            state\path_cell := 0
+            state\path_owner := 0
             state\container := 0
             state\pathtype := result
             state\steptype := result

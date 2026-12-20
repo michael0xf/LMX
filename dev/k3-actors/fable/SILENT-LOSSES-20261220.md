@@ -147,3 +147,29 @@ logic of Mix?
 | M2 | walk `statement` and `type` (`statement_mark`, `operand_mark`, `operand_string_mark`) | a mark that stands as a statement or as an operand is refused with a note | right: the base reads the kind of the cell and stops |
 | M3 | `l1_emit_expr.lm2:1345` | a disabled Structure writes nothing | right; it is the `#` of the grammar, not Mix |
 | M4 | the Reader: eleven refusals «form not written yet» that are Mix (Haiku's list, `dev/k3-work/haiku/P0-FALLBACK-FORMS.md`) | the base refuses them and the syntax checker gives them to P0 | right for the base. But it holds P0: by section 2 of BOOTSTRAP-LEAVES the old parser leaves before the accepted build, and a page with Mix then has no checker until the superstructure exists. For the lead to weigh |
+
+## The declaration writer and the header writer (read 20 December, evening)
+
+Read by groups and by every plain exit: `lmx-dev/kernel-3/kernel/l1_emit_decl.lm2` (782 lines, 90 refusals) and
+`l1_emit_header.lm2` (371 lines, 35 refusals), at main 3e8a3128a. I ran nothing.
+
+- The plain `return: 0` exits are of three kinds only: a job that succeeded, a buffer that had room, and the answer
+  «no» of a classifier (`modifier\kind`, `code_child\check`, `dependency`). I found no place where a cell is passed
+  over without being written or refused. In `signature\write` a child of DATA is either `return`, or a parameter
+  written by `declaration\write`, or a method (`code_child\check` != 0) that `l1_emit_fn.lm2` stacks.
+- The header's passes each take the items of one head (`include`, `type`, `struct`, `enum`, …). An item of another
+  head is the affair of `L1Headers\check\item`, which `parts\check` calls first for every item; I did not read
+  `L1Headers`.
+
+**D1 (mine). One classifier decides by a list of words.** `code_child\holds` (l1_emit_decl.lm2, under
+`code_child`) answers whether a group named by a TYPE word (`size_t:` in clock.lm2:7, `uint64_t:` in Platform) is a
+group of methods or a typed block of declarations. It says «methods» when a child Structure other than `return`
+holds a declaration or a Frame named `if else while until return break continue os`. Its own comment: «the word
+alone does not tell».
+
+- The case it can miss: a group named by a TYPE word whose method holds only assignments and calls, with no
+  declaration and none of those words. The answer is then «typed block», and the method is written as a declaration
+  or refused; which of the two I did not trace.
+- The introduction has both forms on one page: `int: last := 0, total := 0` and `case:` / `int:` / `white:` with
+  `return: 255`. So the split is the language's own, and the Builder already makes it for the clean graph. The
+  writer should ask the same rule, not keep a second one made of statement words.

@@ -657,6 +657,11 @@ L1EmitExpr:
                 number := number + (cast: (ulonglong) data[at]) * place
                 place := place * 256ULL
                 at := at + 1U
+            # a negative number of a signed TYPE (`code :long -1`): its top bit is set, and it is written as a minus and its magnitude: place is 256 to the width (0 at eight bytes, where the wrap is the answer)
+            if: radix = 10U && width > 0U && width <= 8U && data[width - 1U] >= 128 && Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(arena)
+                if: word\add("-") != 0
+                    return: 1
+                number := place - number
             # the digits in the radix of the literal, least significant first; a hexadecimal one has the prefix 0x, an octal one the
             # prefix 0 unless its value is 0 (section 7r)
             prefix :size_t 0U

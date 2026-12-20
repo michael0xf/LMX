@@ -336,10 +336,10 @@ Reader:
             below\mark := 1
             return: 0
     ---
-    state_list_to_ref_lmx:
+    state_list_to_int:
         state :@ReadState
         list :@ReadList
-        return: @KernelLmx
+        return: int
         # The list is parted where a root that is no standalone is followed by a semicolon (`lm_p0_group_segments` of the former parser, `grouped` of the old reader): every block
         # of roots, the last one too, becomes an anonymous Structure; a root that stands by itself, and a comment, stand as they are between the blocks; a comment at the end of a
         # block stays outside it. A list with no such semicolon stays as it is. 0 where it is done, 1 where it is refused.
@@ -438,6 +438,11 @@ Reader:
             ops\root_count := placed
             ops\root_room := count + 1U
             return: 0
+    ---
+    state_list_to_ref_lmx:
+        state :@ReadState
+        list :@ReadList
+        return: @KernelLmx
         # the Structure of a list as it closes: its roots, itself the parent of the Structures and the Arrays in them (the names are bound to the values already). What the
         # rules refuse of the last expression (a question mark that no colon closed, an operand that waits) is refused here
         made:
@@ -453,7 +458,7 @@ Reader:
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
             if: list\mark_count != 0U
-                if: part() != 0
+                if: Reader\state_list_to_int\part(state list) != 0
                     return: 0
             made :@KernelLmx Graph\arena_parent_count\create(arena 0 ops\root_count)
             if: made = 0

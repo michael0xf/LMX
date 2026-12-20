@@ -1,0 +1,65 @@
+            # THE SHAPE OF THE RECIPE'S GRAPH (the scratch copy alone): for the root, for the Structure named `recipe` of it
+            # and for the cells of that Structure, the kind of every cell and the text of an Array of char; then what the
+            # three readers of the recipe answer
+            shape_root :@KernelLmx recipe\root
+            shape_pass :int 0
+            while: shape_pass < 2
+                shape_i :size_t 0U
+                Platform\text_code\line("shape: pass 0 is the root, pass 1 the Structure named recipe", shape_pass)
+                if: shape_root != 0
+                    Platform\text_code\line("shape: count of cells", (cast: (int) length(shape_root)))
+                while: shape_root != 0 && shape_i < length(shape_root)
+                    cell :@@ L1Graph\slot_at\address(shape_root shape_i)
+                    held :@KernelLmx 0
+                    if: cell != 0
+                        held := (cast: (@KernelLmx) cell@)
+                    kind :int Tool_shape\arena_value_to_int\kind(arena held)
+                    Platform\text_code\line("shape: kind (1 Structure, 2 char Array, 3 literal spelling, 4 number, 0 other)", kind)
+                    if: kind = 2
+                        Platform\text_count\line((cast: (@char) held\storage) length(held))
+                    if: kind = 3
+                        shape_slot :@@ (cast: (@@) held)
+                        shape_written :@KernelLmx (cast: (@KernelLmx) shape_slot@)
+                        if: shape_written != 0
+                            Platform\text_count\line((cast: (@char) shape_written\storage) length(shape_written))
+                    if: cell != 0 && held != 0
+                        named :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                        if: named != 0 && Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\characters(arena)
+                            Platform\text_count\line((cast: (@char) named\storage) length(named))
+                    if: kind = 1 && shape_pass = 1
+                        shape_j :size_t 0U
+                        while: shape_j < length(held)
+                            inner :@@ L1Graph\slot_at\address(held shape_j)
+                            inner_held :@KernelLmx 0
+                            if: inner != 0
+                                inner_held := (cast: (@KernelLmx) inner@)
+                            inner_kind :int Tool_shape\arena_value_to_int\kind(arena inner_held)
+                            Platform\text_code\line("shape: inner kind (1 Structure, 2 char Array, 3 literal spelling, 4 number, 5 atom, 6 wide Array, 0 other)", inner_kind)
+                            if: inner_held != 0
+                                Platform\text_code\line("shape: inner units", (cast: (int) length(inner_held)))
+                            if: inner_kind = 5 || inner_kind = 0
+                                # the name bound to the value, where there is one: the spelling of an atom
+                                inner_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) inner_held))
+                                if: inner_name != 0 && Records\value\type_of((cast: (@byte) inner_name)) = Types\arena_to_ref_lmx\characters(arena)
+                                    Platform\text_count\line((cast: (@char) inner_name\storage) length(inner_name))
+                            if: inner_kind = 6
+                                inner_k :size_t 0U
+                                while: inner_k < length(inner_held)
+                                    Platform\text_code\line("shape: wide unit", (cast: (int) (cast: (@wchar_t) inner_held\storage)[inner_k]))
+                                    inner_k := inner_k + 1U
+                            if: inner_kind = 2
+                                Platform\text_count\line((cast: (@char) inner_held\storage) length(inner_held))
+                            if: inner_kind = 3
+                                inner_slot :@@ (cast: (@@) inner_held)
+                                inner_written :@KernelLmx (cast: (@KernelLmx) inner_slot@)
+                                if: inner_written != 0
+                                    Platform\text_count\line((cast: (@char) inner_written\storage) length(inner_written))
+                            shape_j := shape_j + 1U
+                    shape_i := shape_i + 1U
+                if: shape_pass = 0
+                    shape_root := Recipe\arena_root_to_lmx\recipe(arena recipe\root)
+                    Platform\text_code\line("shape: the Structure named recipe is found (1) or not (0)", Tool_shape\arena_value_to_int\found(arena shape_root))
+                shape_pass := shape_pass + 1U
+            Platform\text_code\line("shape: components answers a Structure (1) or 0", Tool_shape\arena_value_to_int\found(arena Recipe\arena_root\components(arena recipe\root)))
+            Platform\text_code\line("shape: product answers a Structure (1) or 0", Tool_shape\arena_value_to_int\found(arena Recipe\arena_root\product(arena recipe\root)))
+            Platform\text_code\line("shape: checks answers", Recipe\arena_root_to_int\checks(arena recipe\root))

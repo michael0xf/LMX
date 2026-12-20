@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# A helper of the shape print of the scratch copy alone (first_native.py --shape): what kind a value of a clean graph is.
+# Only the copy of the tree that first_native.py makes holds this file: the kernel never does.
+Tool_shape:
+    import: @layout
+    arena_value_to_int:
+        arena :@KernelArena
+        value :@KernelLmx
+        return: int
+        # 1 where the value is there, 0 where it is none
+        found:
+            if: value = 0
+                return: 0
+            return: 1
+        ---
+        # the kind of a value of a clean graph: 1 a Structure, 2 an Array of char, 3 a literal spelling, 4 a number,
+        # 5 an atom (the TYPE name), 6 an Array of wide characters, 0 another thing or none
+        kind:
+            if: value = 0
+                return: 0
+            if: Admission\arena_value\number(arena, (cast: (@byte) value)) != 0
+                return: 4
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                return: 2
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: 3
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                return: 5
+            if: Records\value\type_of((cast: (@byte) value)) = Literal\arena_to_ref_lmx\wide_characters(arena)
+                return: 6
+            return: 0
+        ---
+    ---
+---

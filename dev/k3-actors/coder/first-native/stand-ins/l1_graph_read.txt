@@ -1,0 +1,17 @@
+    # A STAND-IN for the reading of an L1 text in the Thread, inserted into l1_graph.lm2 of the copy of the tree by
+    # first_native.py (Haiku's L1Graph\arena_bytes_count\read is not on main yet): the text as an Array of char, read by the
+    # parser service of the Thread as L1Graph\read\source reads one. first_native.py gives ToolEntry the Thread with a
+    # parser service that this needs, as tests/flat_driver.lm2 opens it.
+    arena_bytes_count:
+        arena :@KernelArena
+        bytes :@char
+        count :size_t
+        return: @KernelLmx
+        read:
+            if: arena = 0 || (count != 0U && bytes = 0)
+                return: 0
+            text :@KernelLmx Translator\arena_parent_bytes_count\text(arena 0 bytes count)
+            if: text = 0
+                return: 0
+            return: sys.fromLmx(arena text)
+    ---

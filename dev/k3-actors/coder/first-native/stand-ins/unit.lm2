@@ -1,0 +1,86 @@
+include: "<stddef.h>"
+
+# A STAND-IN for the walk of the unit, for the native runs of generation 1 of the build tool before the walk itself is on
+# main (it is Sonnet's, kernel/unit.lm2). It keeps the one call the translator makes (kernel/translator.lm2): the arena, the
+# Array of the entries and the two texts in, the diagnostics of a refusal out. It writes no declarations and, as the methods,
+# the entry of the first build alone: the group `external:` with a `main` that answers 0. The C of the unit is then the
+# smallest program. With LMX_STAND_IN_REFUSE set it refuses the unit with two diagnostics, made by the same two methods as
+# the seam of the kernel (copied here from the seam's draft): the path of a refusal of the translator and of the tool is run
+# before the walk can refuse. Only the copy of the tree that first_native.py makes holds this file: the kernel never does.
+Unit:
+    import: @layout
+    arena_entries_declarations_methods_errors_to_int:
+        arena :@KernelArena
+        entries :@KernelLmx
+        declarations :@LowerText
+        methods :@LowerText
+        errors :@@KernelLmx
+        return: int
+        write:
+            errors@ := 0
+            if: arena = 0 || entries = 0 || declarations = 0 || methods = 0
+                return: 2
+            # the test of a refusal: two diagnostics, as the walk makes them where two methods have a form that is not written
+            if: Platform\name\environment("LMX_STAND_IN_REFUSE") != 0
+                errors@ := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+                if: errors@ = 0
+                    return: 2
+                cells :@@ (cast: (@@) entries\storage)
+                if: Unit\arena_refused_word_node_to_int\note(arena errors "the first method of the stand-in has a form that is not written" (cast: (@KernelLmx) cells[0])) != 0
+                    return: 2
+                if: Unit\arena_refused_word_node_to_int\note(arena errors "the second method of the stand-in has a form that is not written" 0) != 0
+                    return: 2
+                return: 1
+            if: LowerOut\text_word_to_int\add(methods "external:\n    return: int\n    main:\n        return: 0\n") != 0
+                return: 3
+            return: 0
+    ---
+    # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+    arena_refused_word_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        word :@char
+        node :@KernelLmx
+        return: int
+        note:
+            rule :@LowerText LowerOut\to_ref_text\new()
+            if: rule = 0
+                return: 1
+            LowerOut\text_word_to_int\add(rule word)
+            noted :int Unit\arena_refused_text_node_to_int\note(arena refused rule node)
+            LowerOut\text_to_int\release(rule)
+            return: noted
+    ---
+    # one diagnostic put into the Array of the refusals of the walk, which becomes one longer: its rule from the text given,
+    # its node the Structure the rule refuses; the diagnostic holds its own Array of char, the text is not kept
+    arena_refused_text_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        text :@LowerText
+        node :@KernelLmx
+        return: int
+        note:
+            held :@KernelLmx refused@
+            longer :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 length(held) + 1U)
+            if: longer = 0
+                return: 1
+            kept :@@ (cast: (@@) held\storage)
+            slots :@@ (cast: (@@) longer\storage)
+            at :size_t 0U
+            while: at < length(held)
+                slots[at] := kept[at]
+                at := at + 1U
+            made :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena longer sizeof(SysDiagnosticFields) / sizeof(@))
+            if: made = 0
+                return: 1
+            slots[at] := (cast: (@) made)
+            fields :@SysDiagnosticFields (cast: (@SysDiagnosticFields) made\storage)
+            fields\node := node
+            fields\rule := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) made text\used)
+            if: fields\rule = 0
+                return: 1
+            Memory\destination_source_count\copy(fields\rule\storage text\bytes text\used)
+            refused@ := longer
+            return: 0
+    ---
+---

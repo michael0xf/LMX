@@ -377,7 +377,7 @@ ExpressionCheck:
                     used := used + 1U
                     levels := levels - 1U
                 above :@KernelLmx owner\parent
-                at :size_t Binding\arena_list_child_to_size_t\position(arena above owner)
+                at :size_t Records\arena_list_child_to_size_t\position(arena above owner)
                 if: at < length(above)
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at))
             if: type = 0 && owner = 0

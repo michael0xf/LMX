@@ -258,7 +258,7 @@ BindingDraftCheck:
             while: number < length(roots) && (cast: (@KernelLmx) held[number]) != top
                 number := number + 1U
             path :@char BindingDraftCheck\modules_at\path(modules number)
-            position :size_t Binding\arena_list_child_to_size_t\position(arena data method)
+            position :size_t Records\arena_list_child_to_size_t\position(arena data method)
             head :@KernelLmx 0
             if: position < length(data)
                 head := Names\arena_slot\lookup(arena (cast: (@@) data\storage) + position)
@@ -308,7 +308,7 @@ BindingDraftCheck:
                     Memory\address\free(spelled)
             # the fields round the one refused, three before it and three after it, the refused one marked
             if: where != 0 && refusal\slot != 0
-                at :size_t Binding\arena_list_slot_to_size_t\index(arena where refusal\slot)
+                at :size_t Records\arena_list_slot_to_size_t\index(arena where refusal\slot)
                 held :@@ (cast: (@@) where\storage)
                 from :size_t at
                 if: from > 3U
@@ -383,7 +383,7 @@ BindingDraftCheck:
                 if: Expression\walk_node_to_ref\depth(grouping item) != 0
                     written[used] := 'd'
                     used := used + 1U
-                used := BindingDraftCheck\written_used_value\spaced(written used Binding\arena_list_slot_to_size_t\index(arena list Expression\walk_node_to_ref\slot(grouping item)))
+                used := BindingDraftCheck\written_used_value\spaced(written used Records\arena_list_slot_to_size_t\index(arena list Expression\walk_node_to_ref\slot(grouping item)))
                 stack[top] := 1048576U + (cast: (size_t) ')')
                 top := top + 1U
                 if: form = Expression\forms\conditional
@@ -440,11 +440,11 @@ BindingDraftCheck:
             Memory\address\free(path)
             @KernelLmx: data := method\parent, above := data\parent
             if: above != 0
-                at_data :size_t Binding\arena_list_child_to_size_t\position(arena above data)
+                at_data :size_t Records\arena_list_child_to_size_t\position(arena above data)
                 if: at_data < length(above)
                     line[used] := ' '
                     used := BindingCheck\written_at_lmx\copy(line used + 1U Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at_data))
-            at_method :size_t Binding\arena_list_child_to_size_t\position(arena data method)
+            at_method :size_t Records\arena_list_child_to_size_t\position(arena data method)
             if: at_method < length(data)
                 line[used] := ' '
                 used := BindingCheck\written_at_lmx\copy(line used + 1U Names\arena_slot\lookup(arena (cast: (@@) data\storage) + at_method))

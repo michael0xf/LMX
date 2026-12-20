@@ -12,6 +12,10 @@ include: "<stddef.h>"
 # (L1 и C)»): the walk from the entry, the L1 text, the unit. The operator prints nothing: a refusal of the source is told by
 # its `errors`, the tool reports them with their place, and they have one exit code here.
 #
+# THE TREE IS THE BUILDER'S. The recipe and the sources are read by the ONE method that reads a text for the kernel (kernel/l1_graph.lm2,
+# L1Graph\arena_bytes_count_refusal\read: the Reader, then the Builder; a refused text leaves the reader's document to the tool, which
+# tells the place and closes it). The tool reads no environment variable: its product depends on its four launch values alone.
+#
 # WHO OWNS WHAT. There is ONE arena: that of the one Message, opened and released by the stub (for generation 1, by
 # ToolEntry\run). Everything the tool reads and builds lives in it: the graph of the recipe and the graph of the sources. The
 # tool opens no arena and releases none. What it takes from the heap it gives back before it returns: the texts of the launch
@@ -21,8 +25,6 @@ include: "<stddef.h>"
 # arena and hands R0 its address. mainArgs is an Array of char Arrays WITHOUT a closing zero (kernel/executor_mail.lm2):
 #   [0] the name of the program; [1] the path of the recipe; [2] the folder that holds the folders of the components;
 #   [3] the file whose root is R0, the tool's own source in a self-translation; [4] the folder the product is written into.
-#   A fifth value of the environment, LMX_TOOL_KEEP_UNIT, is optional (the entry of generation 1 reads it): a folder where the tool keeps
-#   the text of the unit as the walk wrote it, as unit.l1, where compile refused: a means of diagnosis.
 #
 # WHAT IT RETURNS: 0 the product is written. 2 fewer than five launch values. 3 no memory. 4 the recipe is unreadable. 5 the
 # recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
@@ -272,9 +274,8 @@ Tool:
         ---
     # the diagnostics the operator answers in `errors`, each with its place: the rule on one line, then the node it refuses:
     # its path from the root of the file where it is a Structure; a name (an Array of characters: a cell of a path that the writer
-    # of the L1 refused), told as it is; another record is not printed yet. The operator prints nothing; the tool that called it
-    # reports. The text of a Structure is not printed here: the printer of the canonical text of a Structure with fields did not
-    # answer in the first native run (19 December)
+    # of the L1 refused), told as it is; another record is not printed. The operator prints nothing; the tool that called it
+    # reports. The text of a Structure is not printed: its path is
     arena_errors:
         arena :@KernelArena
         errors :@KernelLmx
@@ -292,7 +293,7 @@ Tool:
                             if: Tool\arena_node_text_to_int\path(arena diagnostic\node place) = 0 && place\used != 0U
                                 Platform\text_count\line(place\bytes place\used)
                             LowerOut\text_to_int\release(place)
-                    # the printer of a Structure is not asked for a name: it reads cells where the name keeps its bytes (the eighth run of the tool crashed there, 20 December)
+                    # a name is not given to the printer of a Structure: it reads cells where the name keeps its bytes
                     if: Records\value\type_of((cast: (@byte) diagnostic\node)) = Types\arena_to_ref_lmx\characters(arena)
                         named :@LowerText LowerOut\to_ref_text\new()
                         if: named != 0
@@ -302,26 +303,6 @@ Tool:
                                 Platform\text_count\line(named\bytes named\used)
                             LowerOut\text_to_int\release(named)
                 at := at + 1U
-        ---
-    # the text of the unit as the walk wrote it, kept where LMX_TOOL_KEEP_UNIT names a folder (as unit.l1): a means of diagnosis, asked
-    # for by the one who runs the tool. 0 kept or not asked; 1 the folder does not take the file
-    arena_text_to_int:
-        arena :@KernelArena
-        text :@KernelLmx
-        return: int
-        kept:
-            folder :@char Platform\name\environment("LMX_TOOL_KEEP_UNIT")
-            if: folder = 0
-                return: 0
-            name :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena "unit.l1" 7U))
-            if: name = 0
-                return: 1
-            outcome :int Platform\folder_name_bytes_count\write(folder name (cast: (@char) text\storage) length(text))
-            if: outcome = 0
-                Platform\text\line("the text of the unit as the walk wrote it is kept, as unit.l1, in the folder that LMX_TOOL_KEEP_UNIT names")
-            else:
-                Platform\text\line("the text of the unit is not kept: LMX_TOOL_KEEP_UNIT names a folder that does not take unit.l1")
-            return: outcome
         ---
     # the place of a node of the tree: `in` and its path from the root of the file, each ancestor named by the table of names from the
     # module to the node (at most sixteen levels; `?` where a name is not found); the root itself is the code of the root, R0. 0, or 1
@@ -373,22 +354,27 @@ Tool:
             # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
             @KernelLmx: components := 0, product := 0
             recipe_text :@char 0
-            recipe :@P0Document 0
+            # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
+            # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
+            # which tells the place and closes it
+            recipe :@KernelLmx 0
+            recipe_refusal :@P0Document 0
             if: result = 0
                 recipe_text := Platform\path_out_count\read(recipe_path @count)
                 if: recipe_text = 0
                     result := 4
             if: result = 0
-                recipe := Reader\arena_source_count\read(arena recipe_text count)
-                if: recipe = 0
+                recipe := L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @recipe_refusal)
+                if: recipe = 0 && recipe_refusal = 0
                     result := 3
-            if: result = 0 && recipe\code != 0
-                Platform\path_line_text_detail\report(recipe_path recipe\line recipe\message "")
+            if: result = 0 && recipe_refusal != 0
+                Platform\path_line_text_detail\report(recipe_path recipe_refusal\line recipe_refusal\message "")
+                Parser\document\close(recipe_refusal)
                 result := 5
             if: result = 0
-                components := Recipe\arena_root\components(arena recipe\root)
-                product := Recipe\arena_root\product(arena recipe\root)
-                checks :int Recipe\arena_root_to_int\checks(arena recipe\root)
+                components := Recipe\arena_root\components(arena recipe)
+                product := Recipe\arena_root\product(arena recipe)
+                checks :int Recipe\arena_root_to_int\checks(arena recipe)
                 if: components = 0 || product = 0 || checks < 0
                     result := 6
                 if: result = 0 && checks != 0
@@ -409,21 +395,26 @@ Tool:
                 if: result = 0 && (LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0)
                     result := 3
                 Memory\address\free(program_text)
-            tree :@P0Document 0
+            # THE TREE IS THE BUILDER'S: the sources are read by the one method (the Reader, then the Builder). A refused text leaves
+            # the reader's document to the tool: the place is told here and the document closed
+            root :@KernelLmx 0
+            refusal :@P0Document 0
             if: result = 0
-                tree := Reader\arena_source_count\read(arena whole\bytes whole\used)
-                if: tree = 0
+                root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
+                if: root = 0 && refusal = 0
                     result := 3
-            if: result = 0 && tree\code != 0
+            if: result = 0 && refusal != 0
+                refused :@P0Document refusal
                 # the place of the refusal: the file among the sources and the line inside it; the folder and the line of the
                 # one text where the index does not hold the line
                 where :@char 0
                 inner :size_t 0U
-                if: Tool\arena_index_line_out_out_to_int\locate(arena index tree\line @where @inner) = 0
-                    Platform\path_line_text_detail\report(where inner tree\message "")
+                if: Tool\arena_index_line_out_out_to_int\locate(arena index refused\line @where @inner) = 0
+                    Platform\path_line_text_detail\report(where inner refused\message "")
                     Memory\address\free(where)
                 else:
-                    Platform\path_line_text_detail\report(sources_folder tree\line tree\message "")
+                    Platform\path_line_text_detail\report(sources_folder refused\line refused\message "")
+                Parser\document\close(refused)
                 result := 9
             # 3. THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one
             #    (its code is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by
@@ -436,7 +427,7 @@ Tool:
                     result := 10
                 if: result = 0
                     slots :@@ (cast: (@@) entries\storage)
-                    slots[0] := tree\root
+                    slots[0] := root
                     made := sys.compile(arena entries)
                     if: made = 0
                         result := 10
@@ -444,10 +435,6 @@ Tool:
                     answer := (cast: (@SysCompileFields) made\storage)
                     if: length(answer\errors) != 0U
                         result := 11
-                        # where the walk wrote the unit and the reader or L1Unit refused it, its text is kept first, to be read by other means: a fault while the
-                        # diagnostics are reported must not lose it (the eighth run of the tool, 20 December, kept nothing after a fault in the report)
-                        if: answer\l1 != 0
-                            Tool\arena_text_to_int\kept(arena answer\l1)
                         Tool\arena_errors\report(arena answer\errors)
             # 4. THE PRODUCT
             if: result = 0
@@ -458,10 +445,6 @@ Tool:
             if: result != 0
                 Platform\text_code\line("tool: exit", result)
             # what was taken is given back; the graphs stay in the arena, which the stub releases
-            if: tree != 0
-                Parser\document\close(tree)
-            if: recipe != 0
-                Parser\document\close(recipe)
             Memory\address\free(recipe_text)
             if: whole != 0
                 LowerOut\text_to_int\release(whole)

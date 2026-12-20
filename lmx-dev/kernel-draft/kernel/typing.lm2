@@ -770,7 +770,7 @@ Typing:
                 head :@KernelLmx 0
                 if: skip = 0
                     head := Names\arena_slot\lookup(arena slots + i)
-                    if: head = 0 || Binding\arena_name_to_int\modifier(arena head) != 0 || Types\arena_word_lmx_to_int\test(arena head) != 0 || Printer\arena_name_word\equals(arena head "return") != 0
+                    if: head = 0 || Modifiers\arena_name_to_int\modifier(arena head) != 0 || Types\arena_word_lmx_to_int\test(arena head) != 0 || Printer\arena_name_word\equals(arena head "return") != 0
                         skip := 1
                 if: skip = 0
                     body :@KernelLmx (cast: (@KernelLmx) (slots + i)@)
@@ -1090,7 +1090,7 @@ Typing:
             above :@KernelLmx head\parent
             if: above = 0
                 return: 0
-            at :size_t Binding\arena_list_child_to_size_t\position(arena above head)
+            at :size_t Records\arena_list_child_to_size_t\position(arena above head)
             if: at >= length(above)
                 return: 0
             return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "const")

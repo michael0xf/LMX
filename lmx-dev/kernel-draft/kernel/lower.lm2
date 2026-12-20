@@ -43,7 +43,7 @@ Lower:
             above :@KernelLmx structure\parent
             if: above = 0
                 return: 0
-            at :size_t Binding\arena_list_child_to_size_t\position(arena above structure)
+            at :size_t Records\arena_list_child_to_size_t\position(arena above structure)
             if: at >= length(above)
                 return: 0
             return: Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at)
@@ -1074,7 +1074,7 @@ Lower:
                         LowerOut\text_number_to_int\write(rowline (cast: (size_t) row\place))
                         LowerOut\text_char_to_int\put(rowline '|')
                         if: row\container != 0 && row\target != 0
-                            LowerOut\text_number_to_int\write(rowline Binding\arena_list_slot_to_size_t\index(arena row\container row\target))
+                            LowerOut\text_number_to_int\write(rowline Records\arena_list_slot_to_size_t\index(arena row\container row\target))
                         LowerOut\text_char_to_int\put(rowline ';')
                     row_at := row_at + 1U
                 Platform\text\line(rowline\bytes)

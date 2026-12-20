@@ -63,6 +63,8 @@ UnitText:
             block_own :size_t 0U
             block_start :size_t 0U
             block_width :size_t 0U
+            alias_on :int 0
+            alias_own :size_t 0U
             while: at < count
                 stop :size_t at
                 while: stop < count && chars[stop] != '\n'
@@ -71,6 +73,17 @@ UnitText:
                 while: lead < stop && chars[lead] = ' '
                     lead := lead + 1U
                 own :size_t lead - at
+                # a TYPE alias (`S :: @Shape`) is printed as a block headed `:::` with the name and the TYPE below it: it declares no place, and the block ends where a line stands no deeper than its head
+                if: alias_on != 0 && stop > lead && own <= alias_own
+                    alias_on := 0
+                if: alias_on != 0
+                    at := stop + 1U
+                    continue
+                if: stop - lead = 3U && chars[lead] = ':' && chars[lead + 1U] = ':' && chars[lead + 2U] = ':'
+                    alias_on := 1
+                    alias_own := own
+                    at := stop + 1U
+                    continue
                 # the lines under a `const:` head are ordinary DATA, written one level up (the modifier protects the binding only)
                 if: in_const != 0 && stop > lead && own <= const_own
                     in_const := 0

@@ -478,14 +478,14 @@ WalkCheck:
             list :@KernelLmx method
             slot :@@ ((cast: (@@) method\storage) + (length(method) - 1U))
             held :@@ WalkCheck\state_slot_to_ref_slot\declared(state slot)
-            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && Binding\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0 && WalkCheck\state_slot_to_int\system_word(state slot) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
+            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && CDoor\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0 && WalkCheck\state_slot_to_int\system_word(state slot) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
                 if: held != 0
                     slot := held
                 list := (cast: (@KernelLmx) slot@)
                 slot := (cast: (@@) list\storage) + (length(list) - 1U)
                 held := WalkCheck\state_slot_to_ref_slot\declared(state slot)
             state\list := list
-            state\index := Binding\arena_list_slot_to_size_t\index(arena list slot)
+            state\index := Records\arena_list_slot_to_size_t\index(arena list slot)
             return: slot
     ---
     state_slot_to_ref_slot:

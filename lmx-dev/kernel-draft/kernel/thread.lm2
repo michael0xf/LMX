@@ -39,6 +39,12 @@ Thread:
             if: fields = 0
                 return: 0
             return: (cast: (@KernelLmx) (fields\parent)@)
+        # the graph of the program: the root that Message\arena_graph\thread(arena root) put in the field graph of the Thread, the Structure that the explicit paths of the program start from
+        graph:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\graph)@)
         # the launch record of the first build, which the stub sets before it calls R0; 0 where it set none
         launch:
             fields :@ThreadFields item_to_ref_ThreadFields\fields(item)

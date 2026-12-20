@@ -899,7 +899,7 @@ Walk:
                 if: head_name != 0
                     name := head_name
             if: kind = 0
-                kind := Lower\arena_slot_to_lmx\recorded(arena slot)
+                kind := WalkText\arena_slot_to_lmx\recorded(arena slot)
             if: name = 0 || kind = 0
                 return: Walk\state_form_to_int\note(state "array_form")
             fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
@@ -926,7 +926,7 @@ Walk:
             element_text :@LowerText LowerOut\to_ref_text\new()
             if: element_text = 0
                 return: 2
-            spelled_element :int Lower\arena_type_text_to_int\spelled(arena element element_text)
+            spelled_element :int WalkText\arena_type_text_to_int\spelled(arena element element_text)
             if: spelled_element != 0
                 LowerOut\text_to_int\release(element_text)
                 if: spelled_element = 1
@@ -946,7 +946,7 @@ Walk:
                     return: Walk\state_form_to_int\note(state "array_library_open")
                 return: Walk\state_form_to_int\note(state "array_library_array")
             # the elements as the record prints them, `name :TYPE [e e e]`: a literal each; none where the declaration has no initializer
-            spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+            spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
             if: spelled = 0
                 LowerOut\text_to_int\release(element_text)
                 return: 2
@@ -954,7 +954,7 @@ Walk:
             size :size_t length(spelled)
             size_t: elements := 0U, scan := 0U, first := 0U
             listed :int 0
-            at :size_t Lower\arena_text_to_size_t\value_start(spelled)
+            at :size_t WalkText\arena_text_to_size_t\value_start(spelled)
             if: at < size && at + 1U < size && written[at] = '['
                 listed := 1
                 at := at + 1U
@@ -1076,11 +1076,11 @@ Walk:
                 return: Walk\state_form_to_int\note(state "statement_word")
             if: field = Printer\field\record
                 # a text of the root that is held as an Array of characters (the comments of a file) is no statement of the code of the root
-                if: state\r0 != 0 && state\list = state\method && state\method\parent = 0 && LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                if: state\r0 != 0 && state\list = state\method && state\method\parent = 0 && WalkText\arena_slot_array_to_int\array(arena slot) != 0
                     return: 0
-                if: LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                     return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
-                spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+                spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                 if: spelled = 0
                     return: Walk\state_form_to_int\note(state "record_text")
                 LowerOut\text_count_to_int\spaces(text indent)
@@ -1286,7 +1286,7 @@ Walk:
             if: Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\name(arena)
                 # a declaration with no value (`arena :@KernelArena`): the head the Reader gives is no word of its own; the declaration is written as the Printer holds it, one line
                 if: body_cells = 1U
-                    whole :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+                    whole :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: whole != 0 && length(whole) != 0U
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text whole)
@@ -1349,12 +1349,12 @@ Walk:
                 if: LowerOut\text_bytes_count_to_int\add(text head_chars length(state\want_head)) != 0
                     return: 1
                 return: 0
-            held_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
+            held_item :@KernelLmx WalkText\arena_slot_to_lmx\item(arena state\want_cell)
             if: held_item = 0
                 return: 2
             held_chars :@char (cast: (@char) held_item\storage)
-            held_from :size_t Lower\arena_text_to_size_t\type_start(held_item)
-            held_to :size_t Lower\arena_text_to_size_t\value_start(held_item)
+            held_from :size_t WalkText\arena_text_to_size_t\type_start(held_item)
+            held_to :size_t WalkText\arena_text_to_size_t\value_start(held_item)
             if: held_to > length(held_item)
                 held_to := length(held_item)
             while: held_to > held_from && held_chars[held_to - 1U] = ' '
@@ -1388,7 +1388,7 @@ Walk:
                     break
                 LowerOut\text_count_to_int\spaces(text indent)
                 if: state\want_head = 0
-                    line_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
+                    line_item :@KernelLmx WalkText\arena_slot_to_lmx\item(arena state\want_cell)
                     if: line_item = 0
                         state\wanted := state\want_name
                         Walk\state_form_to_int\note(state "header_type")
@@ -3209,7 +3209,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "declaration")
             if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
                 return: open_text()
-            shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+            shown :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2
             return: 0
@@ -3240,7 +3240,7 @@ Walk:
             if: made = 0
                 return: 2
             cell :@byte made
-            shown :@KernelLmx Lower\arena_slot_to_lmx\item(arena (cast: (@@) @cell))
+            shown :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) @cell))
             if: shown = 0 || LowerOut\text_lmx_to_int\add(text shown) != 0
                 return: 2
             return: 0
@@ -3361,7 +3361,7 @@ Walk:
                     return: 2
                 if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 2
-                held_spelled :int Lower\arena_type_text_to_int\spelled(arena held_pointer text)
+                held_spelled :int WalkText\arena_type_text_to_int\spelled(arena held_pointer text)
                 if: held_spelled = 1
                     return: 2
                 if: held_spelled != 0
@@ -3497,7 +3497,7 @@ Walk:
                             shown_type := LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena cursor))
                         else:
                             if: stars = 0
-                                shown_type := Lower\arena_type_text_to_int\spelled(arena made text)
+                                shown_type := WalkText\arena_type_text_to_int\spelled(arena made text)
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0
@@ -3851,10 +3851,10 @@ Walk:
             cell :@@ state\want_cell
             field :int Printer\arena_place\field(arena cell)
             if: field = Printer\field\record
-                source_text :@KernelLmx Lower\arena_slot_to_lmx\item(arena cell)
+                source_text :@KernelLmx WalkText\arena_slot_to_lmx\item(arena cell)
                 if: source_text = 0
                     return: 2
-                begin :size_t Lower\arena_text_to_size_t\value_start(source_text)
+                begin :size_t WalkText\arena_text_to_size_t\value_start(source_text)
                 if: begin < length(source_text)
                     if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) source_text\storage) + begin length(source_text) - begin) != 0
                         return: 2
@@ -4072,14 +4072,14 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0 || state\path_cell = 0
                 return: 0
-            if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
+            if: WalkText\arena_group_to_int\constants(arena state\path_owner) = 0
                 return: 0
             # a place of a pointer is a variable even where its value is the literal 0 (`buffer :@char 0`): it is written, so its path is no constant of the program
             constant_name :@KernelLmx 0
             constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\path_cell @constant_name)
             if: constant_head != 0 && Builder\word\ats(constant_head) != 0U
                 return: 0
-            if: Lower\arena_slot_to_int\value_text(arena state\path_cell text) != 0
+            if: WalkText\arena_slot_to_int\value_text(arena state\path_cell text) != 0
                 return: 2
             return: 1
         # a path to a place of a group that no constant stands for, read, stored or taken by its address: the place of the PROGRAM GRAPH, which the program holds as the root of its Thread's graph and one load
@@ -4115,7 +4115,7 @@ Walk:
             element_text :@LowerText LowerOut\to_ref_text\new()
             if: element_text = 0
                 return: 2
-            written_type :int Lower\arena_type_text_to_int\spelled(arena place_type element_text)
+            written_type :int WalkText\arena_type_text_to_int\spelled(arena place_type element_text)
             if: written_type != 0
                 LowerOut\text_to_int\release(element_text)
                 if: written_type = 1

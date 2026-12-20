@@ -1072,7 +1072,7 @@ Unit:
                     LowerOut\text_word_to_int\add(line "P|")
                 LowerOut\text_word_to_int\add(line key)
                 LowerOut\text_char_to_int\put(line '|')
-                if: cell\type = 0 || Lower\arena_type_text_to_int\spelled(arena cell\type line) = 2
+                if: cell\type = 0 || WalkText\arena_type_text_to_int\spelled(arena cell\type line) = 2
                     LowerOut\text_char_to_int\put(line '?')
                 LowerOut\text_char_to_int\put(line '|')
                 if: written = 0

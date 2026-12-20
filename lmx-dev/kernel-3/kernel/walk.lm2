@@ -1729,9 +1729,15 @@ Walk:
             base :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\start(state operands base)
             at :size_t 1U
+            kept_callee :@KernelLmx 0
             while: outcome = 0 && at < length(holder)
                 outcome := Walk\state_step_to_int\advance(state operands + at)
+                # a call in the middle of a path, `characters(arena)\storage`: the steps after it clear the method that was called; the last one that a step named is the callee of the path
+                if: state\callee != 0
+                    kept_callee := state\callee
                 at := at + 1U
+            if: outcome = 0 && state\callee = 0
+                state\callee := kept_callee
             current :@KernelLmx state\pathtype
             if: outcome = 0 && state\container != 0
                 outcome := Walk\state_form_to_int\note(state "path_end")
@@ -2257,6 +2263,15 @@ Walk:
             group :@KernelLmx state\container
             state\wanted := name
             callee :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state group name)
+            # a call by the bare name of a method that the group of the method does not hold: «a direct reference atom can resolve backward and upward through the visible lexical tree» (semantics, #reference-atoms),
+            # so the groups above it are asked in turn, up to the module (the cells of the root are no level of a name)
+            if: state\named = 0 && group = state\group
+                above_level :@KernelLmx group\parent
+                while: state\named = 0 && above_level != 0 && above_level\parent != 0
+                    callee := Walk\state_holder_name_to_ref_lmx\level(state above_level name)
+                    if: state\named = 1
+                        group := above_level
+                    above_level := above_level\parent
             if: state\named != 1
                 state\wanted := name
                 return: Walk\state_form_to_int\note(state "call_method")
@@ -2272,7 +2287,13 @@ Walk:
                 return: Walk\state_form_to_int\note(state "depth")
             outcome :int 0
             i :size_t 0U
+            marks :size_t 0U
             while: outcome = 0 && i < length(invoked)
+                # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
+                if: Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark
+                    marks := marks + 1U
+                    i := i + 1U
+                    continue
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 target :@@ actuals + i
                 # a named actual gives its value to the input the label names: the value is walked, the label is no expression
@@ -2281,7 +2302,7 @@ Walk:
                     target := (cast: (@@) pair\storage) + 1U
                 outcome := Walk\state_slot_out_to_int\type(state target shown)
                 i := i + 1U
-            state\top := state\top - i
+            state\top := state\top - (i - marks)
             if: outcome != 0
                 return: outcome
             state\container := 0

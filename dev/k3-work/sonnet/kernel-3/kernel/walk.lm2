@@ -2581,20 +2581,44 @@ Walk:
                     return: 0
                 holder := holder\parent
             return: 0
-        # the TYPE alias that a name stands for (`S :: @Shape`: the cells `S`, `::` and a word with its @ in a row of one list), looked up as a Structure is, from the method upward: the word the alias gives,
-        # with its @, or 0
+        # the TYPE alias that a name stands for (`S :: @Shape`: the Frame `::` of the list that declares it, with the name and the TYPE it gives, here the @ over a word), looked up as a Structure is, from
+        # the method upward: the word the alias gives with its @ written before it, or 0
         aliased:
             arena :@KernelArena state\arena
             holder :@KernelLmx state\method
             if: state\origin != 0
                 holder := state\origin
             colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
+            stars :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
             while: holder != 0
                 cells :@@ (cast: (@@) holder\storage)
                 at :size_t 0U
-                while: at + 2U < length(holder)
-                    if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\atom && Names\arena_slot\lookup(arena cells + at + 1U) = colons && Printer\arena_place\field(arena cells + at + 2U) = Printer\field\atom
-                        return: Names\arena_slot\lookup(arena cells + at + 2U)
+                while: at < length(holder)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = colons
+                        pair :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        inner :@@ (cast: (@@) pair\storage)
+                        if: length(pair) = 2U && Names\arena_slot\lookup(arena inner) = name
+                            given :@@ inner + 1U
+                            pointers :size_t 0U
+                            while: Printer\arena_place\field(arena given) = Printer\field\frame && Names\arena_slot\lookup(arena given) = stars
+                                step :@KernelLmx (cast: (@KernelLmx) given@)
+                                if: length(step) != 1U
+                                    return: 0
+                                pointers := pointers + 1U
+                                given := (cast: (@@) step\storage)
+                            word :@KernelLmx Names\arena_slot\lookup(arena given)
+                            if: word = 0 || length(word) = 0U
+                                return: 0
+                            spelled_text :@LowerText LowerOut\to_ref_text\new()
+                            if: spelled_text = 0
+                                return: 0
+                            while: pointers > 0U
+                                LowerOut\text_char_to_int\put(spelled_text '@')
+                                pointers := pointers - 1U
+                            LowerOut\text_lmx_to_int\add(spelled_text word)
+                            joined :@KernelLmx Names\arena_bytes_count\intern(arena spelled_text\bytes spelled_text\used)
+                            LowerOut\text_to_int\release(spelled_text)
+                            return: joined
                     at := at + 1U
                 holder := holder\parent
             return: 0

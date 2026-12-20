@@ -2764,9 +2764,13 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             frame :@@ slot
+            after :size_t state\call_at
+            state\call_at := 0U
             if: Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops holder) = 5
                 steps :@@ (cast: (@@) holder\storage)
                 frame := steps + (length(holder) - 1U)
+                if: after != 0U
+                    frame := steps + after
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             if: cell = 0
                 return: Walk\state_form_to_int\note(state "depth")
@@ -2786,7 +2790,18 @@ Walk:
             pathed :int named_path()
             if: pathed != 0
                 return: pathed
-            return: Walk\state_slot_text_to_int\emit(state frame text)
+            if: after = 0U
+                return: Walk\state_slot_text_to_int\emit(state frame text)
+            called_text :int Walk\state_slot_text_to_int\emit(state frame text)
+            if: called_text != 0
+                return: called_text
+            result_steps :@@ (cast: (@@) holder\storage)
+            result_at :size_t after + 1U
+            while: result_at < length(holder)
+                if: LowerOut\text_char_to_int\put(text '\\') != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena result_steps + result_at)) != 0
+                    return: 2
+                result_at := result_at + 1U
+            return: 0
         # the C name of the method in state callee, which L1CName gives to its full path from the module down (kernel/l1_cname.lm2: one method has one name wherever it is named): the path is the module, the
         # groups from the outermost one to the group of the method joined by `_` (the unit's text stands in one level of groups, see chain), and the method, `PlacesCheck\x_edit\set`; the call is written by that
         # name and L1 prints a head that no binding names as it stands (fable_pc's BINDING-BRIDGE note, Opus's decision of 19 December)
@@ -3056,6 +3071,23 @@ Walk:
                 return: 0
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
                 return: Walk\state_slot_text_to_int\called(state slot text)
+            # a call that is followed by steps, `Types\arena_to_ref_lmx\characters(arena)\storage`: the last Frame of the path is the call, the steps after it are those of its result
+            if: state\flat != 0
+                last_call :size_t length(holder)
+                look :size_t 1U
+                while: look < length(holder)
+                    if: Printer\arena_place\field(arena operands + look) = Printer\field\frame
+                        last_call := look
+                    look := look + 1U
+                tail_ok :int (cast: (int) (last_call < length(holder)))
+                look := last_call + 1U
+                while: tail_ok != 0 && look < length(holder)
+                    if: Printer\arena_place\field(arena operands + look) != Printer\field\atom
+                        tail_ok := 0
+                    look := look + 1U
+                if: tail_ok != 0
+                    state\call_at := last_call
+                    return: Walk\state_slot_text_to_int\called(state slot text)
             # a path that names a place of a group, `PlacesCheck\x\x`, is the place the graph stores, which no C parameter of any call is: the flat route has no object for it yet, so it is a form not written
             element_value :int 0
             element_name :@KernelLmx 0

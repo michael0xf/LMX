@@ -36,3 +36,46 @@ The gate: dev/k3-work/helper/kernel-3/tests/form_gate.lm2 (commit ce0f7a2af), tr
 The run: 113 files of kernel + tool-program.lm2 + recipe.lm2 — 110 clean, 5 findings, all inherent tree ambiguities (3 method heads named `call:` — calls.lm2:40, post.lm2:783, walk.lm2:1803; 2 accepted `:@`+group initializers — names.lm2:227, platform.lm2:259). Rows 3/4/5/6: zero in the kernel. The refused spellings the reader refuses itself (char@:, int[]:, size_t[3]:, :[limit]char, []([2 3])int:, one :[1U]char) never reach the tree; `empty :[0]int` and `line :[64]char # fixed:` fire strict row 6 (left unescaped per opus); near_forms.lm2 refuses at line 1 as a file (`***`).
 The tree vocabulary that made the rules (dumps in /tmp/k3-formgate/dumps, kept until opus says done): `char@` in a cast's TYPE group parses as a frame named var@ holding the word; `@T` in a type parses as a frame named @; the multi-name formal `@T: a b` holds its names as atoms (recursively — the prepass of data hunts them); `x@` expression derefs and cast type constructors are the same var@ shape, so only the cast's first slot is searched. The path of a finding = the DFS chain of names written at the pop.
 THE BOOTSTRAP BUG (repro fg_shadow_prog.lm2 + fg_shadow_shad.lm2, sent to coder): a method that shadows the block's formals reads garbage instead of the arguments (out 137851664 / in 4223310 in the smallest repro; −67448 constant delta once; exit-0 crashes once). Fixed in the gate by using the block formals directly. Smaller subset note: a method head inside a method body is refused ("vertical call actuals", completion.py:283).
+
+## The gate reworked by the lead's ruling, 21 December (helper)
+
+The five findings of 20 December were ruled: the tree tells them apart. The reworked gate
+(form_gate.lm2, shared as 2b05fc184) reads:
+
+- Row 2, the `:@` declaration: the value group holds two cells or more AND the first cell is a word
+  of the system types (int char byte size_t ulong uint ulonglong longlong long short float double
+  ldouble void), with or without @. The kernel's two findings were one-cell groups — `(bytes + i *
+  width)` is one `+` frame, `(cast: (@) slot)` is one `cast` frame — so they pass. `p :@ (int @x)`
+  still fires. The old cast rule (var@ anywhere in the cast) is gone; the new cast rule reads the
+  cast's OWN type group: the prefix forms hold plain atoms (@, @@, @char, size_t) or the frame named
+  @ around the base; the refused forms are the frame named var@ around the base (char@) or a cell
+  whose letters carry a bracket (int[). The bare @ atom is not a decoration (`(@@)` is the valid
+  pointer to pointer: the first false positive of the rework was 599 kernel casts, the trailing-@
+  test fired on @@).
+- Row 1, `call` with three arguments: a launch holds actuals, a method named call holds statements.
+  The gate scans the frame's cells: a declaration (kind 14), an assignment (:=), or a control frame
+  (if else while until return break continue) makes it a body and it does not fire.
+- Row 6: a limit written as a NUMBER, no `# fixed:` escape. The axes check already fires only on the
+  size family (number) and passes absent_size; named extents cannot reach the tree — the reader
+  refuses `:[limit]` as not written yet. The near_forms lines `line :[64]char`, `empty :[0]int`,
+  `one :[1U]char` are number extents and FIRE under the ruling — the accepted file predates the
+  no-escape ruling and needs the lead's word (its `***` block does not read today anyway).
+
+The battery stands in dev/k3-work/helper/kernel-3/tests/fg_probes (36 per-line probes) and the tree
+dump tool beside it (fg_dump.lm2); both kept in dev now — the earlier copies in /tmp died with the
+VM's cleanup. The shapes behind the rules, from the dumps: `p :@ (int @x)` = value slots [:@, group],
+group cells [int, @-frame]; `bytes + 1` parses as ONE `+` frame; `x := data\count` is a := frame over
+a \ frame; the method named call holds if/return frames; `table :[4]int` parses to a k4 RECORD (the
+axes path), not a k14 with a bracketed type word.
+
+The kernel run: 115 files, 115 clean, 0 findings. The battery: every refused probe fires its row,
+every clean probe passes, 10 reader refusals reported apart. The one command:
+`sh tools/lmx_dev/form_gate_wsl.sh <checkout>` (shared as 20cb89948) — builds the gate once, runs the
+whole tree and the battery, one table, verdict.txt, exit 0 clean / 1 wrong / 2 a failed step; tested
+on the WSL clone at 20cb89948: 129 clean, 10 refused, 23 expected fires, 0 wrong. The gate source
+moves to lmx-dev/kernel-3/tests/ when the lead promotes it — the command already prefers that path.
+
+The reader-refused list went to dev/k3-work/haiku/READER-AFTER-SWITCH.md. The gen-2 run of the
+shadow repro (fg_shadow_*) waits for the tool's bridges: build/ and build2/ hold no generations in
+the clone yet (coder's plan of today says bridges 1, 3 and 4 are down); if generation 2 reads the
+garbage too, it goes to Sonnet at once.

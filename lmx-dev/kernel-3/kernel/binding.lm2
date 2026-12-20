@@ -316,7 +316,7 @@ Binding:
                 if: row\name = name
                     return: row\class
                 i := i + 1U
-            if: Binding\arena_name_to_int\modifier(arena name) != 0
+            if: Modifiers\arena_name_to_int\modifier(arena name) != 0
                 return: Binding\receivers\modifier
             if: spelled() != 0
                 return: Binding\receivers\declaring
@@ -823,7 +823,7 @@ Binding:
             # that TYPE and a value, never the address of x, and x @ is a word and that TYPE. In a VALUE position it is the postfix dereference only right after a field that ends with ) or with the closing backtick of an exact name,
             # or after a postfix ++ or --, (p)@ (a word takes a glued @ into its own atom, x@); in a TYPE position (the TYPE of a cast, of a sizeof) and everywhere else it is the TYPE, which an operation refuses (E7) or an actual list counts
             if: walk\typing = 0 && Printer\arena_name_word\equals(arena name "@") != 0
-                if: Binding\arena_list_at_to_int\suffix(arena top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                if: Binding\arena_list_at_to_int\suffix(arena top\list Records\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
                     return: sign()
             # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
             if: Printer\arena_name\composite(arena name) != 0
@@ -869,7 +869,7 @@ Binding:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             # an atom that begins an expression of a declaration group is the NAME it declares, bound where it stands
             if: top\class = Binding\classes\grouped && top\prev != Operand\class\operation
-                at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+                at :size_t Records\arena_list_slot_to_size_t\index(arena top\list slot)
                 if: Binding\walk_container_at_coded_to_int\declares(walk top\list at walk\coded) = 1
                     return: item()
             if: top\class = Binding\classes\declaring && top\count = 1U
@@ -1136,7 +1136,7 @@ Binding:
                 walk\refusal\rule := "B6"
                 walk\refusal\slot := slot
                 return: 1
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\placed top\opener)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena top\placed top\opener)
             outcome :int Binding\walk_container_at_to_int\declare(walk top\placed at)
             if: outcome != 0
                 return: outcome
@@ -1164,7 +1164,7 @@ Binding:
         # a field that is a record: a declaration of the variable it names
         record:
             arena :@KernelArena walk\arena
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena top\list slot)
             outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
             if: outcome != 0
                 return: outcome
@@ -1174,7 +1174,7 @@ Binding:
         # list of the cell is read after it as the arguments of a TYPE are, class declared; it leaves no value before the next field
         cell:
             arena :@KernelArena walk\arena
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena top\list slot)
             outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
             if: outcome != 0
                 return: outcome
@@ -1233,7 +1233,7 @@ Binding:
         # grouping, which makes of it the operand of the := that may follow
         item:
             arena :@KernelArena walk\arena
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena top\list slot)
             outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
             if: outcome != 0
                 return: outcome
@@ -1372,7 +1372,7 @@ Binding:
             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
             # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c). It is the address of its operand, a value: the field
             # leaves the class of its position, so that the operation before it has its right argument (x := @(S\p), a = @(S\p))
-            if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+            if: Binding\walk_container_at_to_int\operand(walk top\list Records\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
                 return: 0
@@ -1701,7 +1701,7 @@ Binding:
             arena :@KernelArena walk\arena
             if: list = 0 || slot = 0
                 return: -1
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena list slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena list slot)
             if: at >= length(list)
                 return: -1
             items :@@ (cast: (@@) list\storage)
@@ -1725,15 +1725,6 @@ Binding:
             if: Printer\arena_name_word\equals(arena middle "resize") != 0 || Printer\arena_name_word\equals(arena middle "reserve") != 0
                 return: Binding\arena_name_text_to_int\listed(arena word "throws")
             return: 0
-    ---
-    arena_list_slot_to_size_t:
-        arena :@KernelArena
-        list :@KernelLmx
-        slot :@@
-        return: size_t
-        # the number of the field of list that slot is
-        index:
-            return: (cast: (size_t) (slot - (cast: (@@) list\storage)))
     ---
     arena_body_to_int:
         arena :@KernelArena
@@ -2134,7 +2125,7 @@ Binding:
                 # two same-named places of one DATA are the same-named members of the bracket contract, section 10: the
                 # declaration binds, and the access without its occurrence is refused by the count of the members (B5). The
                 # redeclaration of one local of the CODE stays B4
-                before :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container earlier)
+                before :size_t Records\arena_list_slot_to_size_t\index(arena walk\container earlier)
                 if: Binding\walk_container_at_coded_to_int\declares(walk walk\container before walk\coded) = 1
                     walk\refusal\rule := "B4"
                     walk\refusal\slot := first
@@ -2424,7 +2415,7 @@ Binding:
         # between them, and the Frame stands after the last of them (a path head); 1 where it does, 0 otherwise
         ends:
             arena :@KernelArena walk\arena
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena container first)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena container first)
             items :@@ (cast: (@@) container\storage)
             j :size_t at
             while: j + 2U < length(container) && Binding\arena_place_to_int\backslash(arena items + (j + 1U)) != 0
@@ -2446,7 +2437,7 @@ Binding:
         declares:
             arena :@KernelArena walk\arena
             items :@@ (cast: (@@) container\storage)
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena container slot)
             while: at >= 2U && Binding\arena_place_to_int\backslash(arena items + (at - 1U)) != 0
                 at := at - 2U
             return: Binding\walk_path_frame_to_int\ends(walk container items + at)
@@ -2501,7 +2492,7 @@ Binding:
             if: Binding\arena_name_to_int\system(arena tail) != 0
                 walk\kind := Binding\denotes\system
                 return: 1
-            if: Binding\arena_name_to_int\door(arena word) != 0
+            if: CDoor\arena_name_to_int\door(arena word) != 0
                 # a door names a TYPE where its tail is a record of a layout, as c.timespec does
                 walk\slot := Binding\walk_name\door(walk word)
                 walk\kind := Binding\denotes\type
@@ -2555,7 +2546,7 @@ Binding:
                     slot :@@ Names\arena_structure_name_index\field(arena module tail 0U)
                     declares :int 0
                     if: slot != 0
-                        declares := Binding\walk_container_at_coded_to_int\declares(walk module Binding\arena_list_slot_to_size_t\index(arena module slot) 0)
+                        declares := Binding\walk_container_at_coded_to_int\declares(walk module Records\arena_list_slot_to_size_t\index(arena module slot) 0)
                     if: slot != 0 && declares != 0 && declares != 5
                         walk\container := module
                         Binding\walk_slot_level\found(walk slot outer)
@@ -2620,7 +2611,7 @@ Binding:
         # the record of a layout that a door word names by its tail, `c.` or `py.` before it; 0 where it names none
         door:
             arena :@KernelArena walk\arena
-            from :size_t (cast: (size_t) Binding\arena_name_to_int\door(arena name))
+            from :size_t (cast: (size_t) CDoor\arena_name_to_int\door(arena name))
             if: from = 0U || from >= length(name)
                 return: 0
             tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) + from length(name) - from)
@@ -2638,7 +2629,7 @@ Binding:
         # level is, in the DATA of the method (input), in a Structure above it (group), at the root of a module, or in CODE
         found:
             arena :@KernelArena walk\arena
-            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container slot) level\coded)
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Records\arena_list_slot_to_size_t\index(arena walk\container slot) level\coded)
             walk\slot := slot
             walk\place := 0
             walk\kind := Binding\denotes\structure
@@ -2689,7 +2680,7 @@ Binding:
                     coded := 0
                 above :@KernelLmx level\parent
                 if: above != 0
-                    at := Binding\arena_list_child_to_size_t\position(arena above level)
+                    at := Records\arena_list_child_to_size_t\position(arena above level)
                     # a declaration of ONE cell is processed to complete itself: its head squares and its value are read before its name is introduced (declaration visibility;
                     # the extent is obtained before the declaration is made), so the list that holds it does not see it from inside it, as it does not see a Frame from inside its head
                     if: at < length(above) && Builder\arena_place_declared_to_ref_lmx\head(arena (cast: (@@) above\storage) + at 0) != 0
@@ -2744,7 +2735,7 @@ Binding:
             walk\container := container
             if: kind = Binding\denotes\variable
                 return: Binding\walk_slot_to_int\owner(walk target)
-            if: (kind = Binding\denotes\structure || kind = Binding\denotes\type) && Binding\walk_container_at_coded_to_int\declares(walk container Binding\arena_list_slot_to_size_t\index(arena container target) 0) = Binding\denotes\structure
+            if: (kind = Binding\denotes\structure || kind = Binding\denotes\type) && Binding\walk_container_at_coded_to_int\declares(walk container Records\arena_list_slot_to_size_t\index(arena container target) 0) = Binding\denotes\structure
                 walk\owner := (cast: (@KernelLmx) target@)
                 return: 1
             return: 0
@@ -2796,7 +2787,7 @@ Binding:
                 frame_outer :@KernelLmx frame\parent
                 frame_at :size_t 0U
                 if: frame_outer != 0
-                    frame_at := Binding\arena_list_slot_to_size_t\index(arena frame_outer stands)
+                    frame_at := Records\arena_list_slot_to_size_t\index(arena frame_outer stands)
                 if: frame_outer != 0 && frame_at >= 1U && frame_at < length(frame_outer) && Binding\arena_place_to_int\backslash(arena (cast: (@@) frame_outer\storage) + (frame_at - 1U)) != 0
                     saved_container :@KernelLmx walk\container
                     walk\container := frame_outer
@@ -2810,7 +2801,7 @@ Binding:
             if: field = Printer\field\frame
                 # a TYPE written as a path, @Name\Name: x, is no TYPE that its Frame names alone: path reads it
                 if: walk\container != 0
-                    at :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container slot)
+                    at :size_t Records\arena_list_slot_to_size_t\index(arena walk\container slot)
                     if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
                         return: Binding\walk_slot_to_int\path(walk slot)
                 head := Names\arena_slot\lookup(arena slot)
@@ -2823,7 +2814,7 @@ Binding:
         path:
             arena :@KernelArena walk\arena
             list :@KernelLmx walk\container
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena list slot)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena list slot)
             items :@@ (cast: (@@) list\storage)
             back :size_t at
             while: back >= 2U && Binding\arena_place_to_int\backslash(arena items + (back - 1U)) != 0 && (Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\atom || Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\frame)
@@ -2874,7 +2865,7 @@ Binding:
                 step :@@ walk\slot
                 step_container :@KernelLmx walk\container
                 current := 0
-                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Records\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
                     current := (cast: (@KernelLmx) step@)
                 # a member declared with the TYPE lmx is dynamic: the steps after it are not checked at bind, and they are accepted
                 if: current = 0 && made != 0U && made != (cast: (size_t) -1) && step != 0
@@ -2891,7 +2882,7 @@ Binding:
             if: current != 0
                 made_alias :size_t Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
                 if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0
-                    member_kind :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0)
+                    member_kind :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Records\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0)
                     if: member_kind != 0
                         found_last := 1
                     if: member_kind = 3
@@ -3024,7 +3015,7 @@ Binding:
             arena :@KernelArena walk\arena
             walk\place := 0
             walk\kind := Binding\denotes\structure
-            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container slot) 0)
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Records\arena_list_slot_to_size_t\index(arena walk\container slot) 0)
             if: declares = 3
                 walk\kind := Binding\denotes\type
             if: declares = 1
@@ -3057,7 +3048,7 @@ Binding:
                 if: base = 0
                     return: -1
             record :@@ Binding\walk_name\record(walk base)
-            if: record = 0 && Binding\arena_name_to_int\door(arena base) != 0
+            if: record = 0 && CDoor\arena_name_to_int\door(arena base) != 0
                 record := Binding\walk_name\door(walk base)
             if: record != 0
                 walk\shape := Binding\shapes\record
@@ -3141,7 +3132,7 @@ Binding:
                 return: -1
             if: found = 0 || target = 0
                 return: 0
-            declares :int Binding\walk_container_at_coded_to_int\declares(walk target_container Binding\arena_list_slot_to_size_t\index(arena target_container target) 0)
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk target_container Records\arena_list_slot_to_size_t\index(arena target_container target) 0)
             if: seen = Binding\denotes\structure && declares = Binding\denotes\structure
                 walk\shape := Binding\shapes\model
                 walk\owner := (cast: (@KernelLmx) target@)
@@ -3194,7 +3185,7 @@ Binding:
                 return: 0
             # a head that stands after a \ is the last word of a path: the path rules resolve it, and the first step they do not find is refused there; path is the one resolver
             if: Printer\arena_name\composite(arena head) = 0 && container != 0
-                at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
+                at :size_t Records\arena_list_slot_to_size_t\index(arena container slot)
                 items :@@ (cast: (@@) container\storage)
                 if: at >= 1U && at < length(container) && Binding\arena_place_to_int\backslash(arena items + (at - 1U)) != 0
                     path_held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
@@ -3245,7 +3236,7 @@ Binding:
             @KernelLmx: callee := (cast: (@KernelLmx) slot@), level := callee\parent
             while: level != 0 && level\parent != 0 && level\parent\parent != 0
                 @KernelLmx: receiver := level\parent, above := receiver\parent
-                at :size_t Binding\arena_list_child_to_size_t\position(arena above receiver)
+                at :size_t Records\arena_list_child_to_size_t\position(arena above receiver)
                 if: at >= length(above) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "os") = 0
                     break
                 level := above
@@ -3261,7 +3252,7 @@ Binding:
             fields :@@
             fields := (cast: (@@) line\storage)
             size_t:
-                at := Binding\arena_list_slot_to_size_t\index(arena line walk\alias)
+                at := Records\arena_list_slot_to_size_t\index(arena line walk\alias)
                 sign := Binding\arena_list_at_to_size_t\after(arena line at + 1U)
                 i := Binding\arena_list_at_to_size_t\after(arena line sign + 1U)
                 past := Binding\arena_list_at_to_size_t\expression(arena line i)
@@ -3287,7 +3278,7 @@ Binding:
                 step :@@ walk\slot
                 step_container :@KernelLmx walk\container
                 current := 0
-                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Records\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
                     current := (cast: (@KernelLmx) step@)
                 i := i + 2U
             if: i < past
@@ -3327,7 +3318,7 @@ Binding:
                 step :@@ walk\slot
                 step_container :@KernelLmx walk\container
                 current := 0
-                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Records\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
                     current := (cast: (@KernelLmx) step@)
                 i := i + 2U
             if: i != length(frame)
@@ -3571,7 +3562,7 @@ Binding:
                 held := held - 1U
                 frame :@BindingFrame (walk\frames + held)
                 if: frame\opening = Binding\openings\head && frame\opener != 0 && Names\arena_slot\lookup(arena frame\opener) = level
-                    walk\bridge_at := Binding\arena_list_slot_to_size_t\index(arena frame\placed frame\opener)
+                    walk\bridge_at := Records\arena_list_slot_to_size_t\index(arena frame\placed frame\opener)
                     return: frame\placed
             return: 0
     ---
@@ -3773,7 +3764,7 @@ Binding:
                     modifier_slot :@@ Binding\walk_container_to_ref_slot\frame_slot(walk here)
                     if: modifier_slot != 0
                         modifier_head :@KernelLmx Names\arena_slot\lookup(arena modifier_slot)
-                        if: modifier_head != 0 && Binding\arena_name_to_int\modifier(arena modifier_head) != 0
+                        if: modifier_head != 0 && Modifiers\arena_name_to_int\modifier(arena modifier_head) != 0
                             declares := 0
                 # a name of an lmx group that another declaration of the DATA takes as its TYPE is a descriptor, not a position of a call (section 11)
                 if: word = 0 && coded = 0 && declares != 0 && (Printer\arena_place\field(arena slots + index) = Printer\field\atom || Printer\arena_place\field(arena slots + index) = Printer\field\declaration)
@@ -3945,7 +3936,7 @@ Binding:
                     modifier_slot :@@ Binding\walk_container_to_ref_slot\frame_slot(walk here)
                     if: modifier_slot != 0
                         modifier_head :@KernelLmx Names\arena_slot\lookup(arena modifier_slot)
-                        if: modifier_head != 0 && Binding\arena_name_to_int\modifier(arena modifier_head) != 0
+                        if: modifier_head != 0 && Modifiers\arena_name_to_int\modifier(arena modifier_head) != 0
                             vars := 0
                     if: vars != 0 && Binding\walk_formal_descriptor_to_int\used(walk level here at) != 0
                         vars := 0
@@ -4295,20 +4286,6 @@ Binding:
                 return: 0
             return: (cast: (int) (Binding\arena_list_at_to_size_t\after(arena square second + 1U) >= end))
     ---
-    arena_list_child_to_size_t:
-        arena :@KernelArena
-        @KernelLmx: list child
-        return: size_t
-        # the number of the field of list that is the Structure child, the length of list where none is
-        position:
-            slots :@@ (cast: (@@) list\storage)
-            i :size_t 0U
-            while: i < length(list)
-                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) slots[i]) = child
-                    return: i
-                i := i + 1U
-            return: length(list)
-    ---
     arena_name_to_int:
         arena :@KernelArena
         name :@KernelLmx
@@ -4357,26 +4334,6 @@ Binding:
         # the words the language tells under the namespace c, as sys\c\NAME and as sys.c\NAME
         c_member:
             return: Binding\arena_name_text_to_int\listed(arena name "zero callback layout tls include")
-        # a modifier, which holds declarations
-        modifier:
-            if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "context") != 0
-                return: 1
-            if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
-                return: 1
-            return: (cast: (int) (Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0))
-        # where the tail of a door word starts, 0 where the name is none: `c.` or `py.` after a pointer series @
-        door:
-            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
-                return: 0
-            text :@char (cast: (@char) name\storage)
-            size_t: size := length(name), from := 0U
-            while: from < size && text[from] = '@'
-                from := from + 1U
-            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
-                return: (cast: (int) (from + 2U))
-            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
-                return: (cast: (int) (from + 3U))
-            return: 0
         # a name of the portable form: an ASCII letter or an underscore, then letters, digits and underscores
         portable:
             if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
@@ -4563,7 +4520,7 @@ Binding:
             formal\slot := place
             if: place = 0 || container = 0
                 return: 1
-            at :size_t Binding\arena_list_slot_to_size_t\index(arena container place)
+            at :size_t Records\arena_list_slot_to_size_t\index(arena container place)
             formal\name := Binding\walk_container_at_to_lmx\declared(walk container at)
             # the kind of its head, classified here with the container of the DATA that declares the place (the scan left the walk in it, and it is put there again), for an owner
             # and a target alike

@@ -5,18 +5,22 @@
 #   generation 1  the Python bootstrap translates ToolEntry\run of the checkout; the pinned TinyCC builds it;
 #   generation 2  generation 1 translates the kernel's own sources into C: build directory A;
 #   generation 3  generation 2 translates them again, started in build directory B, whose absolute path is another one;
-#   the verdict   the C of generation 2 and the C of generation 3 compared byte for byte; the hashes of the two texts and the two
-#                 binaries; then generation 1 is started once more and its two products compared: a difference from run to run stands
-#                 apart from a difference of the generations.
-# It runs INSIDE WSL Ubuntu, on a checkout with nothing uncommitted under lmx-dev/kernel-3 and lmx-dev/bootstrap:
+#   the verdict   the C of generation 2 and the C of generation 3 compared byte for byte; the hashes of the two C texts and the two
+#                 binaries; the texts of the program (lmx.lmx beside each C, where the tool writes it) compared the same way; then
+#                 generation 1 is started once more and its two products compared: a difference from run to run stands apart from a
+#                 difference of the generations.
+# It runs INSIDE WSL Ubuntu, on a checkout with nothing uncommitted under lmx-dev/kernel-3 and lmx-dev/bootstrap, or on a small
+# checkout without git (tools/k3_work.sh: the commit is read from its file .k3-work):
 #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/generations_wsl.sh /mnt/c/<checkout>
 # Usage (in the VM): sh tools/lmx_dev/generations_wsl.sh <the checkout> [<out folder: build/generations of the checkout>]
 # Exit: 0 GENERATIONS EQUAL; 1 GENERATIONS DIFFER; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
 # The out folder holds a/1 (the C, the binary and the timings of generation 1), a/2 (generation 2), b/3 (generation 3), again/ (the
 # second product of generation 1) and verdict.txt (the commit, the hashes, the exit, the peak and the seconds of every step).
-# Two switches by the environment:
+# Three switches by the environment:
 #   LMX_GENERATIONS_FROM_BINARY=<a binary of generation 1 that stands already>   the bootstrap is not run; the chain starts there
 #   LMX_GENERATIONS_NO_AGAIN=1                                                   generation 1 is not started a second time
+#   LMX_GENERATIONS_BOUND=<seconds>                                              the bound of one run of the tool (1800): on 20 December a run took
+#                                                                                 392 s on the Reader's tree and 651 s on the Builder's, and 900 took it on a loaded VM
 # Every step is bounded in time and in address space and is measured; the free memory is printed first and the command refuses to
 # start with less than 2500 MiB available (the bootstrap takes about 600 MiB).
 set -u
@@ -38,6 +42,7 @@ ATOMIC_SHA256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
 CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 LDFLAGS="-pthread"
 PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
+RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
 
 # the git of the VM; where the checkout stands on /mnt/c and its `.git` names a Windows path (a worktree), the git of Windows through interop
 git_of() {
@@ -72,7 +77,9 @@ measure() {
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 
 echo "=== the generations of $CHECKOUT"
-HEAD=$(git_of rev-parse HEAD 2>/dev/null || echo none)
+# the commit of the checkout: by its git, or — a small checkout of tools/k3_work.sh has none — the commit named in its file .k3-work
+HEAD=$(git_of rev-parse HEAD 2>/dev/null || sed -n 's/^base=//p' "$CHECKOUT/.k3-work" 2>/dev/null | head -n 1)
+[ -n "$HEAD" ] || HEAD=none
 echo "the commit: $HEAD"
 if [ -n "$(git_of status --porcelain -- lmx-dev/kernel-3 lmx-dev/bootstrap 2>/dev/null)" ]; then
     echo "the checkout has changes not committed under lmx-dev/kernel-3 or lmx-dev/bootstrap: commit them first, the verdict names a commit" >&2
@@ -121,7 +128,7 @@ measure "$A/1/compile.time" "generation 1 built by TinyCC ($(grep -c warning "$A
 
 # 2. GENERATION 2: generation 1 translates the sources with the four launch values of its entry
 ( cd "$A/2" && LMX_TOOL_RECIPE="$SOURCES/recipe.lm2" LMX_TOOL_SOURCES="$SOURCES" LMX_TOOL_PROGRAM="$SOURCES/tool-program.lm2" \
-    LMX_TOOL_PRODUCT="$A/2" bounded 1212 900 "$A/2/run.time" "$A/1/lmx" > "$A/2/run.out" 2> "$A/2/run.err" )
+    LMX_TOOL_PRODUCT="$A/2" bounded 1212 "$RUN_BOUND" "$A/2/run.time" "$A/1/lmx" > "$A/2/run.out" 2> "$A/2/run.err" )
 code=$?
 measure "$A/2/run.time" "generation 1 on the sources: the C of generation 2" "$code"
 echo "    what generation 1 said: $(wc -l < "$A/2/run.out") lines on the output, $(wc -l < "$A/2/run.err") on the error output"
@@ -133,7 +140,7 @@ measure "$A/2/compile.time" "generation 2 built by TinyCC ($(grep -c warning "$A
 [ "$code" = 0 ] || { head -20 "$A/2/compile.out"; echo "verdict=REFUSED: the C of generation 2 is not built" >> "$OUT/verdict.txt"; exit 2; }
 
 # 3. GENERATION 3: generation 2 translates them again, started in the other build directory with four arguments
-( cd "$B" && bounded 1212 900 "$B/3/run.time" "$A/2/lmx" "$SOURCES/recipe.lm2" "$SOURCES" "$SOURCES/tool-program.lm2" 3 > "$B/3/run.out" 2> "$B/3/run.err" )
+( cd "$B" && bounded 1212 "$RUN_BOUND" "$B/3/run.time" "$A/2/lmx" "$SOURCES/recipe.lm2" "$SOURCES" "$SOURCES/tool-program.lm2" 3 > "$B/3/run.out" 2> "$B/3/run.err" )
 code=$?
 measure "$B/3/run.time" "generation 2 on the sources: the C of generation 3" "$code"
 echo "    what generation 2 said: $(wc -l < "$B/3/run.out") lines on the output, $(wc -l < "$B/3/run.err") on the error output"
@@ -163,13 +170,37 @@ else
     echo "    lines that differ: $(diff "$A/2/lmx.c" "$B/3/lmx.c" | grep -c '^[<>]')"; diff "$A/2/lmx.c" "$B/3/lmx.c" | head -12 | cut -c1-240
     echo "verdict=GENERATIONS DIFFER" >> "$OUT/verdict.txt"; code=1
 fi
+# THE TEXTS OF THE PROGRAM: where the tool writes lmx.lmx beside the C (the graph of the program; the program is its graph and its binary;
+# dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md). Compared like the C texts (the lead, 20 December). A tool that writes none is a tool
+# from before the program graph: said, and left out of the verdict
+if [ -f "$A/2/lmx.lmx" ] || [ -f "$B/3/lmx.lmx" ]; then
+    if [ -f "$A/2/lmx.lmx" ] && [ -f "$B/3/lmx.lmx" ]; then
+        T2=$(sha "$A/2/lmx.lmx"); T3=$(sha "$B/3/lmx.lmx")
+        echo "generation2_text_sha256=$T2" >> "$OUT/verdict.txt"
+        echo "generation3_text_sha256=$T3" >> "$OUT/verdict.txt"
+        echo "--- the texts of the program: generation 2 $(wc -c < "$A/2/lmx.lmx") bytes, sha256 $T2"
+        echo "                            generation 3 $(wc -c < "$B/3/lmx.lmx") bytes, sha256 $T3"
+        if cmp -s "$A/2/lmx.lmx" "$B/3/lmx.lmx"; then
+            echo "=== THE TEXTS OF THE PROGRAM EQUAL"; echo "verdict_texts=THE TEXTS OF THE PROGRAM EQUAL" >> "$OUT/verdict.txt"
+        else
+            echo "=== THE TEXTS OF THE PROGRAM DIFFER"; cmp "$A/2/lmx.lmx" "$B/3/lmx.lmx" | head -2
+            echo "verdict_texts=THE TEXTS OF THE PROGRAM DIFFER" >> "$OUT/verdict.txt"; code=1
+        fi
+    else
+        echo "=== ONE OF THE TWO TEXTS OF THE PROGRAM IS NOT THERE (a/2/lmx.lmx, b/3/lmx.lmx)"
+        echo "verdict_texts=ONE OF THE TWO TEXTS IS MISSING" >> "$OUT/verdict.txt"; code=2
+    fi
+else
+    echo "--- this tool writes no text of the program beside the C (a tool from before the program graph): not compared"
+    echo "verdict_texts=NONE WRITTEN" >> "$OUT/verdict.txt"
+fi
 # generation 1 against itself: the same binary again on the same sources (a difference here is from run to run, not of the generations)
 if [ "${LMX_GENERATIONS_NO_AGAIN:-0}" = 1 ]; then
     echo "--- generation 1 is not started again (LMX_GENERATIONS_NO_AGAIN=1)"
 else
     mkdir -p "$OUT/again/product"
     ( cd "$OUT/again" && LMX_TOOL_RECIPE="$SOURCES/recipe.lm2" LMX_TOOL_SOURCES="$SOURCES" LMX_TOOL_PROGRAM="$SOURCES/tool-program.lm2" \
-        LMX_TOOL_PRODUCT="$OUT/again/product" bounded 1212 900 "$OUT/again/run.time" "$A/1/lmx" > "$OUT/again/run.out" 2> "$OUT/again/run.err" )
+        LMX_TOOL_PRODUCT="$OUT/again/product" bounded 1212 "$RUN_BOUND" "$OUT/again/run.time" "$A/1/lmx" > "$OUT/again/run.out" 2> "$OUT/again/run.err" )
     again=$?
     measure "$OUT/again/run.time" "generation 1 AGAIN on the sources" "$again"
     if [ "$again" = 0 ] && [ -f "$OUT/again/product/lmx.c" ]; then

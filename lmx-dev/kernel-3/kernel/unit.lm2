@@ -87,7 +87,7 @@ Unit:
                     if: outcome != 0 && length(state\refused) != 0U
                         outcome := 1
             if: outcome = 0
-                outcome := Unit\state_root_to_int\reach(state root key)
+                outcome := Unit\state_root_key_to_int\from(state root key 0)
                 # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
                 if: outcome != 0 && length(state\refused) = 0U
                     outcome := 2
@@ -271,10 +271,21 @@ Unit:
         return: int
         # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
         # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
-        # sinks are put together by module at the end, the modules and the groups in the order they were first reached; 0, or 1 where memory is short or a start names no method
+        # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
+    # memory is short or a start names no method. The operator's route reads no environment (U4,
+    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
+    # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
         reach:
+            return: Unit\state_root_key_to_int\from(state root key Platform\name\environment("LMX_FLAT_START"))
+    ---
+    state_root_key_to_int:
+        state :@WalkState
+        root :@KernelLmx
+        key :@LowerText
+        start :@char
+        return: int
+        from:
             arena :@KernelArena state\arena
-            start :@char Platform\name\environment("LMX_FLAT_START")
             final :@LowerText state\unit
             if: (start = 0 && state\r0 = 0) || final = 0
                 return: 1
@@ -327,9 +338,24 @@ Unit:
                 state\group := 0
                 state\form := 0
                 state\top := 0U
-                r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
+                r0body :@LowerText LowerOut\to_ref_text\new()
+                if: r0body = 0
+                    return: 1
+                state\heads := 0
+                r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0body)
+                if: state\heads != 0
+                    LowerOut\text_bytes_count_to_int\add(r0made state\heads\bytes state\heads\used)
+                    LowerOut\text_to_int\release(state\heads)
+                    state\heads := 0
+                LowerOut\text_bytes_count_to_int\add(r0made r0body\bytes r0body\used)
+                LowerOut\text_to_int\release(r0body)
                 if: r0outcome != 0 && state\refused != 0
-                    Unit\state_to_int\refuse(state)
+                    # the diagnostic goes into the Array of the refusals; where it cannot be made, the walk could not work (U2: its
+                    # answer was not read, and a method then stood in no unit and in no diagnostic)
+                    if: Unit\state_to_int\refuse(state) != 0
+                        LowerOut\text_to_int\release(r0sink)
+                        LowerOut\text_to_int\release(r0made)
+                        return: 1
                 if: r0outcome != 0
                     # where a form of the root code waits, the shadow says which (the name it wanted too)
                     if: state\lines != 0
@@ -505,7 +531,7 @@ Unit:
                         if: op = 3U
                             sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
                         if: op = 4U
-                            sink := sink + (cast: (size_t) Binding\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+                            sink := sink + (cast: (size_t) Modifiers\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
                         if: op = 5U
                             sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0))
                         if: op = 6U
@@ -869,7 +895,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                 return: 0
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
@@ -886,7 +912,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                 return: 0
             inner :@KernelLmx (cast: (@KernelLmx) slot@)
             members :@@ (cast: (@@) inner\storage)
@@ -961,7 +987,7 @@ Unit:
             if: field = Printer\field\frame
                 if: Unit\state_slot_key_to_int\declaring(state slot key) != 0
                     return: Unit\state_slot_key_to_int\declared(state slot key)
-                if: name != 0 && (Binding\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
+                if: name != 0 && (CDoor\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
                     return: 0
                 if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
                     statement :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -1144,7 +1170,18 @@ Unit:
             LowerOut\text_word_to_int\add(made ":\n")
             state\form := 0
             state\top := 0U
-            outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U made)
+            # the body is written first, since its calls decide which locals stand at the head of the method (the places of other modules that they give by address)
+            body_text :@LowerText LowerOut\to_ref_text\new()
+            if: body_text = 0
+                return: 1
+            state\heads := 0
+            outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
+            if: state\heads != 0
+                LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
+                LowerOut\text_to_int\release(state\heads)
+                state\heads := 0
+            LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
+            LowerOut\text_to_int\release(body_text)
             line :@LowerText LowerOut\to_ref_text\new()
             if: line = 0
                 return: 1
@@ -1188,7 +1225,10 @@ Unit:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
             if: outcome != 0 && outcome != 2 && state\refused != 0
-                Unit\state_to_int\refuse(state)
+                if: Unit\state_to_int\refuse(state) != 0
+                    LowerOut\text_to_int\release(made)
+                    LowerOut\text_to_int\release(line)
+                    return: 1
             # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
             if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
                 stub_indent :size_t 8U

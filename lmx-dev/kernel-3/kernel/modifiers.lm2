@@ -63,3 +63,15 @@ Modifiers:
                     return: 1
                 i += 1U
             return: 0
+    ---
+    arena_name_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        # a modifier, which holds declarations
+        modifier:
+            if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "context") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
+                return: 1
+            return: (cast: (int) (Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0))

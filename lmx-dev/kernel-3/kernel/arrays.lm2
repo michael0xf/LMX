@@ -299,3 +299,59 @@ Arrays:
                 return: 1
             (roots\reserves)@ := row
             return: 0
+    ---
+    # the pieces that a local Array of the language is made of (the walk writes the calls, one rule for the axes and for the elements, any rank): the record of the
+    # axes of a given rank, each extent stored through a pointer in written order, then the Array of its element TYPE (the translator gave its offset among the
+    # system TYPEs and its levels of pointers) and of those axes, in the arena of the current Thread
+    rank_to_ref_lmx:
+        rank :size_t
+        return: @KernelLmx
+        axes:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0 || rank = 0U
+                return: 0
+            return: Graph\arena_parent_count\create(arena 0 rank)
+    ---
+    extent_to_ref_byte:
+        extent :size_t
+        return: @byte
+        known:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0
+                return: 0
+            return: (cast: (@byte) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent))
+    ---
+    to_ref_byte:
+        return: @byte
+        open:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0
+                return: 0
+            return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+    ---
+    offset_levels_axes_count_to_ref_lmx:
+        size_t: offset levels
+        axes :@KernelLmx
+        count :size_t
+        return: @KernelLmx
+        array:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: arena = 0 || canonical = 0 || axes = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+            element :@KernelLmx roots\pointer
+            if: offset != length(roots\types)
+                element := Types\system_types_offset\description(roots\types offset)
+                if: element = 0
+                    return: 0
+            depth :size_t 0U
+            while: depth < levels
+                element := Types\arena_item\pointer(arena element)
+                if: element = 0
+                    return: 0
+                depth += 1U
+            description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+            if: description = 0
+                return: 0
+            return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)

@@ -1044,6 +1044,12 @@ L1EmitExpr:
                     base_text := (cast: (@char) inner_name\storage) + own_stars
                     base_size :size_t 0U
                     base_size := length(inner_name) - own_stars
+                    # a door name c.T is the foreign C type T, written without its door (L1_spec section 21)
+                    door_cast :int 0
+                    if: base_size > 2U && base_text[0] = 'c' && base_text[1] = '.'
+                        base_text := base_text + 2U
+                        base_size := base_size - 2U
+                        door_cast := 1
                     spelled :@char L1Text\ctype\of(base_text base_size)
                     # the bare @ is the pointer of no TYPE: (@) is void *, (@@) is void ** (L1_spec section 19), a base of no bytes after the stars (H9)
                     if: spelled = 0 && base_size = 0U && stars > 0U
@@ -1055,6 +1061,9 @@ L1EmitExpr:
                         declared_record := 1
                     # a function pointer type the unit declares is cast to by value, by its name: the cast of a raw address to a callable (H10)
                     if: spelled = 0 && stars = 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
+                        declared_record := 1
+                    # the C type of a door is written as it is named: any name the platform's headers give (time_t)
+                    if: spelled = 0 && declared_record = 0 && door_cast != 0 && stars = 0U
                         declared_record := 1
                     if: spelled = 0 && declared_record = 0
                         return: refusal\refuse(rule\cast_type(), name)

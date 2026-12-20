@@ -367,7 +367,7 @@ BindingCheck:
                 slot :@@ Binding\walk_result_size_t_to_ref\formal(context result i)
                 written[made] := ' '
                 made := made + 1U
-                made := BindingCheck\written_at_lmx\copy(written made Binding\walk_container_at_to_lmx\declared(context context\container Binding\arena_list_slot_to_size_t\index(arena context\container slot)))
+                made := BindingCheck\written_at_lmx\copy(written made Binding\walk_container_at_to_lmx\declared(context context\container Records\arena_list_slot_to_size_t\index(arena context\container slot)))
                 i := i + 1U
             if: Binding\walk_result_to_ref\returned(context result) != 0
                 returns :@char " returns"

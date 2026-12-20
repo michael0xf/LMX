@@ -86,7 +86,7 @@ LowerRef:
                 return: 0
             if: Builder\word\ats(word) != 1U
                 return: 0
-            return: (cast: (int) (Binding\walk_container_at_coded_to_int\declares(binding result\container Binding\arena_list_slot_to_size_t\index(arena result\container result\target) 0) = 3))
+            return: (cast: (int) (Binding\walk_container_at_coded_to_int\declares(binding result\container Records\arena_list_slot_to_size_t\index(arena result\container result\target) 0) = 3))
     ---
     # whether the node at item is a TYPE that names a signature, as a cast writes its TYPE: a word, or a path of words, whose first has the one @ and whose
     # last is an alias of the program, a name before ::

@@ -1021,6 +1021,31 @@ layout:
         sys_name :@KernelLmx
         # 1 while the operand of an operation or the item of an index is written: a call there answers its own TYPE (a pointer is stepped by the size of what it points to, which `void *` does not know)
         cast_call :int
+        graph_type :@KernelLmx
+        # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
+        method_ref :@KernelLmx
+        # the TYPE of the Array that a declaration cell heads (a declaration the Builder did not admit as a record), given to array_local: 0 where the cell is a record that holds its own TYPE
+        array_kind :@KernelLmx
+        # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
+        method_ref_seen :int
+        # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
+        want_head :@KernelLmx
+        want_levels :size_t
+        # the binding of the actuals of the call being written (emit): the names and the cells of the inputs of the actual parent of the method in the order of their declaration, and the cell of the actual that each took (0 where none): three buffers of bind_count entries, the method and the group of the call
+        bind_names :@@
+        bind_cells :@@
+        bind_values :@@
+        bind_count :size_t
+        bind_callee :@KernelLmx
+        bind_group :@KernelLmx
+        # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required); bind_required: the same for each input of the call being written
+        want_required :int, mod_required :int
+        bind_required :@int
+        # the locals at the head of the method being written (lm_h1 ...): a place of another module that the call must give its address is held there at its declared source; the serial numbers them
+        heads :@LowerText
+        heads_serial :size_t
+        # the number of the local Arrays written so far: the names of their pieces (lm_a1, lm_x1, lm_e1) stand apart in a method
+        array_serial :size_t
         # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
         # return of the root has been written
         ret_word :int, ret_done :int

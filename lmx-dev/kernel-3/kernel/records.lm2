@@ -220,3 +220,26 @@ Records:
             if: bytes != 0U
                 Memory\destination_source_count\move(destination value bytes)
             return: 0
+    ---
+    arena_list_child_to_size_t:
+        arena :@KernelArena
+        @KernelLmx: list child
+        return: size_t
+        # the number of the field of list that is the Structure child, the length of list where none is
+        position:
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t 0U
+            while: i < length(list)
+                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) slots[i]) = child
+                    return: i
+                i := i + 1U
+            return: length(list)
+    ---
+    arena_list_slot_to_size_t:
+        arena :@KernelArena
+        list :@KernelLmx
+        slot :@@
+        return: size_t
+        # the number of the field of list that slot is
+        index:
+            return: (cast: (size_t) (slot - (cast: (@@) list\storage)))

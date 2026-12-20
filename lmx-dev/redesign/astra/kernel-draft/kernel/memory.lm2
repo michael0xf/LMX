@@ -95,46 +95,18 @@ Memory:
         size_t: count size
         return: @
         allocate:
-            Memory\observed\allocation()
             return: c.calloc(count size)
         ---
     bytes:
         bytes :size_t
         return: @
         allocate:
-            Memory\observed\allocation()
             return: c.malloc(bytes)
         ---
     address:
         address :@
         free:
             c.free(address)
-        ---
-    # what the checks count on this OS thread: the heap taken (by the kernel and for activation contexts), the part of it
-    # a collection scratch outgrew its earlier size by, the searches (walks of a table or of a chunk chain), and the rows
-    # of name tables looked at
-    statistics:
-        return: size_t
-        allocations:
-            return: Counts\value\run(0)
-        growth:
-            return: Counts\value\run(1)
-        searches:
-            return: Counts\value\run(2)
-        name_rows:
-            return: Counts\value\run(3)
-        unattributed:
-            return: Counts\value\run(4)
-        ---
-    observed:
-        allocation:
-            Counts\add\run(0)
-        growth:
-            Counts\add\run(1)
-        search:
-            Counts\add\run(2)
-        name_row:
-            Counts\add\run(3)
         ---
     # Supply the providers with the actual size, aligned place, and typed local buffers.
     flag:

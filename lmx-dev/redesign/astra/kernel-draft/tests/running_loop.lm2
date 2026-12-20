@@ -16,7 +16,7 @@ RunningLoopCheck:
             return: 3
         Thread\item\make_current(root)
         # each start and join gives back every arena it made: the arenas counted on R0 return to their value before the loop
-        arenas_before :size_t Thread\count\value\run(5)
+        arenas_before :size_t Thread\count\value\run()
         looped :uint 0U
         while: looped < 3U
             work :@KernelLmx RunningWork\arena_entry\start(root_arena @(RunningCheck\argument\run))
@@ -27,7 +27,7 @@ RunningLoopCheck:
             if: work = 0 || loop_join != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
                 return: 4
             looped += 1U
-        if: Thread\count\value\run(5) != arenas_before
+        if: Thread\count\value\run() != arenas_before
             return: 5
         Thread\item\make_current(0)
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0

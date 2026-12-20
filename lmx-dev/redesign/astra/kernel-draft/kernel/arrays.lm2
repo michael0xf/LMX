@@ -255,7 +255,6 @@ Arrays:
         item :@KernelLmx
         return: @size_t
         find:
-            Memory\observed\search()
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             row :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
             while: row != 0
@@ -273,7 +272,6 @@ Arrays:
         put:
             if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
                 return: 1
-            Memory\observed\search()
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             previous :@@ roots\reserves
             row :@KernelLmx (cast: (@KernelLmx) previous@)

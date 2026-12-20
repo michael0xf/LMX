@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# Standalone process entry: its OS thread has fresh zero-initialized Counts TLS.
+# Standalone process entry.
 # Do not invoke this check from an existing Thread or an arbitrary caller.
 ArraySnapshotOOMCheck:
     import: @layout
@@ -14,46 +14,21 @@ ArraySnapshotOOMCheck:
         @KernelArena:
             owner := Message\canonical_chunk_size\open(canonical 32768U)
             scratch := Message\canonical_chunk_size\open(canonical 32768U)
-            counters := Message\canonical_chunk_size\open(canonical 32768U)
-        if: owner = 0 || scratch = 0 || counters = 0
-            Ownership\arena\release(counters)
+        if: owner = 0 || scratch = 0
             Ownership\arena\release(scratch)
             Ownership\arena\release(owner)
             Ownership\arena\release(canonical)
             return: 3
-        result :int ArraySnapshotOOMCheck\owner_scratch_counters_to_int\check(owner scratch counters)
-        Counts\set\run(0)
-        cleanup :int Ownership\arena\release(counters)
-        cleanup := cleanup + Ownership\arena\release(scratch)
+        result :int ArraySnapshotOOMCheck\owner_scratch_to_int\check(owner scratch)
+        cleanup :int Ownership\arena\release(scratch)
         cleanup := cleanup + Ownership\arena\release(owner)
         cleanup := cleanup + Ownership\arena\release(canonical)
         if: cleanup != 0
             return: 4
         return: result
     ---
-    owner_scratch_counters_to_int:
-        @KernelArena: owner scratch counters
-        return: int
-        check:
-            @KernelLmx:
-                shape := ArrayCheck\arena_first_known_first_second_known_second\pair(counters 1 5U 1 1U)
-                counter_type := Types\arena_element_axes\intern(counters Types\arena_to_ref_lmx\size(counters) shape)
-                record := Arrays\arena_description_parent_count_source\create(counters counter_type 0 5U 0)
-            if: shape = 0 || counter_type = 0 || record = 0 || length(record) != 5U || record\storage = 0 || Records\value\type_of((cast: (@byte) record)) != counter_type
-                return: 10
-            Memory\destination_value_count\fill(record\storage 0 5U * sizeof(size_t))
-            counter_root :@KernelLmx ExecutionRoots\arena_value\retain(counters (cast: (@byte) record))
-            if: counter_root = 0
-                return: 11
-            result :int ArraySnapshotOOMCheck\owner_scratch_record_to_int\check(owner scratch record)
-            Counts\set\run(0)
-            if: ExecutionRoots\arena_token\release(counters counter_root) != 0
-                return: 12
-            return: result
-    ---
-    owner_scratch_record_to_int:
+    owner_scratch_to_int:
         @KernelArena: owner scratch
-        record :@KernelLmx
         return: int
         check:
             source :@KernelLmx RuntimeRecords\arena_parent_count\create_array(owner 0 8192U)
@@ -89,13 +64,13 @@ ArraySnapshotOOMCheck:
             if: top <= tail\used || top - tail\used < 8192U || tail\next != 0
                 return: 26
             original_size :size_t OwnershipCheck\arena_room_to_size_t\squeeze(owner 4096U)
-            result :int ArraySnapshotOOMCheck\owner_scratch_record_source_tail_to_int\measure(owner scratch record source tail)
+            result :int ArraySnapshotOOMCheck\owner_scratch_source_tail_to_int\measure(owner scratch source tail)
             owner\chunk_size := original_size
             return: result
     ---
-    owner_scratch_record_source_tail_to_int:
+    owner_scratch_source_tail_to_int:
         @KernelArena: owner scratch
-        @KernelLmx: record source
+        @KernelLmx: source
         tail :@KernelChunk
         return: int
         measure:
@@ -135,12 +110,8 @@ ArraySnapshotOOMCheck:
             if: owner\first != first || owner\last != tail || tail\next != 0 || tail\bytes != chunk_bytes || tail\capacity != capacity || tail\used != used || tail\owned != owned || owner\chunk_size != chunk_size || (roots\execution_roots)@ != prior || owner\pages = 0 || source\storage != backing
                 return: 37
             @KernelLmx: snapshot := source, token := source
-            Counts\set\run(record)
-            before :size_t Memory\statistics\allocations()
             outcome :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(owner source @snapshot @token)
-            after :size_t Memory\statistics\allocations()
-            Counts\set\run(0)
-            if: outcome = 0 || snapshot != 0 || token != 0 || after - before != 2U
+            if: outcome = 0 || snapshot != 0 || token != 0
                 return: 38
             if: owner\last != tail || tail\next != 0 || (roots\execution_roots)@ != prior || source\storage != backing || length(source) != 8192U || Records\value\type_of((cast: (@byte) source)) != description
                 return: 39

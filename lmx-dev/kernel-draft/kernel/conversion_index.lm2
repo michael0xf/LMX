@@ -44,7 +44,6 @@ ConversionIndex:
                 slots :@@ (cast: (@@) buckets\storage)
                 row := (cast: (@KernelLmx) slots[ConversionIndex\address_count\bucket(key, length(buckets))])
             while: row != 0
-                Memory\observed\name_row()
                 fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
                 if: (fields\key)@ = key
                     return: row
@@ -101,7 +100,6 @@ ConversionIndex:
             held :size_t 0U
             other :@KernelLmx row
             while: other != 0 && held <= 8U
-                Memory\observed\name_row()
                 held := held + 1U
                 walked :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) other\storage)
                 other := (cast: (@KernelLmx) (walked\chain)@)

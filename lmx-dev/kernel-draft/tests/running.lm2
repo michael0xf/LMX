@@ -150,7 +150,7 @@ RunningCheck:
             return: 92
         Thread\item\make_current(root)
         # the creation of R0 itself runs before any Thread is current (the process has none yet): the diagnostic is read from here on
-        size_t: unattributed_at_root := Memory\statistics\unattributed(), before := Clock\size_t\now()
+        size_t: before := Clock\size_t\now()
         if: before = 0U || Clock\size_t\half() = 0U
             return: 1
         if: Clock\start_now\between(100U 99U) != 0U || Clock\start_now\between(10U 25U) != 15U
@@ -244,7 +244,7 @@ RunningCheck:
         if: RunningWork\item\join(work) != 0 || RunningWork\item\result(work) != 23
             return: 98
         # the loop: each start and join gives back every arena it made, so the arenas counted on the starter return to their value before the loop
-        arenas_before :size_t Thread\count\value\run(5)
+        arenas_before :size_t Thread\count\value\run()
         looped :uint 0U
         while: looped < 3U
             round :@KernelLmx RunningWork\arena_entry\start(arena @(RunningCheck\argument\run))
@@ -255,7 +255,7 @@ RunningCheck:
             if: round = 0 || round_join != 0 || RunningWork\item\running(round) != 0 || RunningWork\item\result(round) != 23
                 return: 96
             looped += 1U
-        if: Thread\count\value\run(5) != arenas_before
+        if: Thread\count\value\run() != arenas_before
             return: 97
         if: Post\arena_box_to_int\close(arena, (cast: (@KernelLmx) (fields\mail)@)) != 0
             return: 16
@@ -270,9 +270,6 @@ RunningCheck:
         if: counted_result != 0
             return: counted_result
         Platform\text\line("kernel running lanes, TLS, clocks and deadline disarm: PASS")
-        # from the first R0 on, every increment of kernel code had a current Thread: the diagnostic did not grow
-        if: Memory\statistics\unattributed() != unattributed_at_root
-            return: 68
         Thread\item\make_current(0)
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
             return: 93
@@ -397,24 +394,15 @@ RunningCheck:
             return: 54
         # the statistics are the current Thread's: the parent is made current for the measured steps, and reset after them
         Thread\item\make_current(parent)
-        size_t: taken := Memory\statistics\allocations(), searched := Memory\statistics\searches()
         if: Thread\item_ticks_now\step(parent 2U 100U) != 0
             Thread\item\make_current(root)
             return: 55
-        if: Memory\statistics\allocations() = taken || Memory\statistics\searches() = searched
-            Thread\item\make_current(root)
-            return: 56
-        taken := Memory\statistics\allocations()
-        searched := Memory\statistics\searches()
         index :uint 0U
         while: index < 8U
             if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
                 Thread\item\make_current(root)
                 return: 57
             index += 1U
-        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
-            Thread\item\make_current(root)
-            return: 58
         Thread\item\make_current(root)
         grand_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(grandchild)
         if: parent_value@ != 9 || child_value@ != 9 || (grand_fields\turn)@ != 9U
@@ -431,23 +419,14 @@ RunningCheck:
             return: 63
         # the collection of the child's scratch is counted on the child, the Thread that runs it: the counters are read with the child current
         Thread\item\make_current(child)
-        taken := Memory\statistics\allocations()
-        grown :size_t Memory\statistics\growth()
         if: Thread\item_ticks_now\step(parent 2U 110U) != 0
             Thread\item\make_current(root)
             return: 64
         Thread\item\make_current(child)
-        if: Memory\statistics\growth() = grown || Memory\statistics\allocations() - taken != Memory\statistics\growth() - grown
-            Thread\item\make_current(root)
-            return: 65
-        taken := Memory\statistics\allocations()
         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
             Thread\item\make_current(root)
             return: 66
         Thread\item\make_current(child)
-        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
-            Thread\item\make_current(root)
-            return: 67
         Thread\item\make_current(root)
         if: Thread\parent_child\remove(child grandchild) != 0 || Thread\parent_child\remove(parent child) != 0 || Thread\parent_child\remove(parent bare) != 0
             return: 60

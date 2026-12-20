@@ -442,7 +442,6 @@ Collection:
             # the same, asked by a reader that is not collecting: a walk of the mutable chain
             if: arena = 0 || address = 0
                 return: 0
-            Memory\observed\search()
             at :uintptr_t (cast: (uintptr_t) address)
             chunk :@KernelChunk Memory\cell\acquire(@(arena\first))
             while: chunk != 0

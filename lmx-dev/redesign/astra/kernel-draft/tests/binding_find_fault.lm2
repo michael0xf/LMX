@@ -62,9 +62,6 @@ BindingFindFaultCheck:
             walk\code := simple,
             walk\coded := 1,
             walk\refusal := refusal
-            # Initialize the TLS path before the interposer is armed. The
-            # count is a count of attempts, not evidence of the failure site.
-            warm :size_t Memory\statistics\unattributed()
             result :int BindingFindFaultCheck\walk_deep_simple_name_to_int\measure(walk deep simple absent)
             Binding\walk_to_int\release(walk)
             Memory\address\free(refusal\path)
@@ -76,31 +73,23 @@ BindingFindFaultCheck:
         @KernelLmx: deep simple absent
         return: int
         measure:
-            before :size_t Memory\statistics\unattributed()
             Platform\name\environment("LMX_BIND_FIND_ARM_INITIAL")
             failed :int 0
             found :@@ Binding\walk_level_limit_word_coded_checked\find(walk deep length(deep) absent 0 @failed)
-            after :size_t Memory\statistics\unattributed()
-            if: found != 0 || failed != 1 || after - before != 1U
+            if: found != 0 || failed != 1
                 return: 10
-            before := Memory\statistics\unattributed()
             Platform\name\environment("LMX_BIND_FIND_ARM_DECLARE")
             declared :int Binding\walk_container_at_to_int\declare(walk simple 0U)
-            after := Memory\statistics\unattributed()
-            if: declared != -1 || after - before != 1U
+            if: declared != -1
                 return: 11
-            before := Memory\statistics\unattributed()
             Platform\name\environment("LMX_BIND_FIND_ARM_LOOKUP")
             looked :int Binding\walk_word_container_first\lookup(walk absent simple (cast: (@@) simple\storage))
-            after := Memory\statistics\unattributed()
-            if: looked != -1 || after - before != 1U
+            if: looked != -1
                 return: 12
-            before := Memory\statistics\unattributed()
             Platform\name\environment("LMX_BIND_FIND_ARM_GROW")
             failed := 0
             found := Binding\walk_level_limit_word_coded_checked\find(walk deep length(deep) absent 0 @failed)
-            after := Memory\statistics\unattributed()
-            if: found != 0 || failed != 1 || after - before != 2U
+            if: found != 0 || failed != 1
                 return: 13
             return: 0
         ---

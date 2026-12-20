@@ -349,3 +349,42 @@ L1Graph:
                 current := (cast: (@KernelLmx) (fields\target)@)
             return: current
     ---
+    # the written TYPE of a cell that a result names: the run of pointer marks, then the word or the door it names. The reader gives
+    # each `@` as a Frame of its own, with the next level as its operand, so the cell of `@T` is named `@` and holds `T`; the old form
+    # gives `@T` as one word. steps gets the number of marks; the result is the word after them, or 0 for a bare `@` (a pointer to void)
+    written_type:
+        arena :@KernelArena
+        cell :@@
+        steps :@size_t
+        return: @KernelLmx
+        read:
+            size_t: depth := 0U
+            current :@@ cell
+            while: depth < 16U
+                if: current = 0
+                    steps@ := depth
+                    return: 0
+                name :@KernelLmx L1Graph\cell_name\lookup(arena current)
+                if: name = 0
+                    steps@ := depth
+                    return: 0
+                marks :size_t L1Graph\pointer_depth\leading(arena name)
+                if: marks = 0U
+                    steps@ := depth
+                    return: name
+                if: marks < length(name)
+                    steps@ := depth + marks
+                    return: Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + marks, length(name) - marks)
+                depth := depth + marks
+                @KernelLmx: value := current@
+                if: value = 0
+                    steps@ := depth
+                    return: 0
+                first :size_t L1Graph\first_active\index(arena value 0U)
+                if: first >= L1Graph\slots\count(value)
+                    steps@ := depth
+                    return: 0
+                current := L1Graph\slot_at\address(value first)
+            steps@ := depth
+            return: 0
+    ---

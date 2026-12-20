@@ -864,10 +864,6 @@ Walk:
                 spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
                 if: spelled = 0
                     return: Walk\state_form_to_int\note(state "record_text")
-                bytes :@char (cast: (@char) spelled\storage)
-                value_at :size_t Lower\arena_text_to_size_t\value_start(spelled)
-                if: value_at + 1U < length(spelled) && bytes[value_at] = '"'
-                    return: Walk\state_form_to_int\note(state "record_string")
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_lmx_to_int\add(text spelled)
                 if: LowerOut\text_char_to_int\put(text '\n') != 0

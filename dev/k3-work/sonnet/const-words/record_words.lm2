@@ -1,0 +1,36 @@
+# The words that a record holds, which the expressions of a value read. An Array has a stable instance descriptor with parent,
+# length and storage (semantics: "An Array has a stable instance descriptor with `parent`, `length`, and `storage`"), and the word
+# before every value is its type, the descriptor address, which type(x) returns as the lmx value (semantics 1091 and 2032). This
+# module is the only place where the spellings of these words are compared: the binder registers the spellings through
+# RecordWords\RecordText\spellings, and the expression walk, the typing and the lowerer ask RecordWords\RecordWord\code for the code of a word.
+RecordWords:
+    import: @layout
+    # the four codes are places of literal values only, so a path to one is replaced by the literal (the group of constants); they stand in a group of their own, as the other constants of the kernel do
+    RecordCode:
+        const:
+            absent :int 0
+            parent_word :int 1
+            length_word :int 2
+            type_word :int 3
+    ---
+    # the words as one text, which the binder registers: a place of a literal value only, in a group of constants like the codes, so that a path to it from another module is the literal
+    RecordText:
+        const:
+            spellings :@char "parent length type"
+    ---
+    RecordWord:
+        arena :@KernelArena
+        word :@KernelLmx
+        return: int
+        # the code of a record word: 1 parent (field 0 of the record), 2 length (field 1, size_t), 3 type (the word before the value,
+        # lmx); 0 for any other word and for no word
+        code:
+            if: word = 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena word "parent") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena word "length") != 0
+                return: 2
+            if: Printer\arena_name_word\equals(arena word "type") != 0
+                return: 3
+            return: 0

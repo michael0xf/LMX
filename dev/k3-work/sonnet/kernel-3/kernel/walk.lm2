@@ -727,6 +727,7 @@ Walk:
                 if: levels = 0U && Walk\state_door_to_ref_lmx\layout(state head) = 0
                     return: 0
                 known := 2
+                state\kept_door := 1
             else:
                 if: levels != 0U
                     type := Builder\arena_type_count\pointers(arena type levels 0)
@@ -1332,7 +1333,8 @@ Walk:
             arena :@KernelArena state\arena
             if: state\bind_callee = 0
                 return: 1
-            stack :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
+            capacity :size_t 64U
+            stack :@@ (cast: (@@) Memory\count_size\allocate(capacity sizeof(@)))
             if: stack = 0
                 return: 2
             stack[0] := slot
@@ -1361,9 +1363,18 @@ Walk:
                         answer := 1
                 if: item_field = Printer\field\frame || item_field = Printer\field\group || item_field = Printer\field\square || item_field = Printer\field\declaration
                     item_holder :@KernelLmx (cast: (@KernelLmx) item@)
-                    if: top + length(item_holder) > 256U
-                        answer := 1
-                    else:
+                    # the stack grows with the source: a limit that answered «names a place» would be a wrong answer
+                    if: top + length(item_holder) > capacity
+                        wider :size_t capacity * 2U + length(item_holder)
+                        bigger :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                        if: bigger = 0
+                            answer := 2
+                        else:
+                            Memory\destination_source_count\copy(bigger stack top * sizeof(@))
+                            Memory\address\free(stack)
+                            stack := bigger
+                            capacity := wider
+                    if: answer = 0
                         item_cells :@@ (cast: (@@) item_holder\storage)
                         item_at :size_t 0U
                         while: item_at < length(item_holder)

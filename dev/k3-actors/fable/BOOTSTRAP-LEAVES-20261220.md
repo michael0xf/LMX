@@ -285,6 +285,22 @@ bootstrap as its producer), `server_state.py`, `source_catalogue.py`. Twelve tes
 it. Some thirty scripts under `lmx-dev/redesign/` and `lmx-dev/review/` call it too; they are working files of
 finished steps and are not carried over.
 
-**Table 3 must be made again.** I gave Haiku `service.lm2` among the shells, so its set of tests took in `mail`,
-`executor`, `thread` and `ownership`, and the rows marked NONE say nothing yet. Asked again with the seven real
-shells.
+**Table 3, what only the shells run** (made again by Haiku with the seven real shells, 5c16e43af; my first brief
+had `service.lm2` among them). 44 methods of the components that stay are called by path from the shells and their
+16 tests. Two of them have no other caller at all, in `kernel/` or in `tests/` (I checked both with a search):
+
+| Method | Its callers |
+| --- | --- |
+| `Deliver\arena_postman_letter_destination_donor\send` (`kernel/deliver.lm2:56-61`) | `parser_service.lm2:88`, `translation_service.lm2:211` |
+| `Post\arena_box_model_match_result\select_owned` (`kernel/post.lm2:643`) | `translation_service.lm2:86`, and four lines of `tests/translation_service_mail.lm2` |
+
+When the shells leave, these two are called by nobody. **Decided by the lead (20 December):** both leave with the
+shells, each in the commit after which nobody calls it; `select_owned` with its alias `OwnedMatch` and the four lines
+of its test. `ThreadMail\arena_item_model_admit_result\select` stays: it is the direct receive of
+`html/LMX_semantics.en.md:3033`.
+
+Five more have no test outside the shells' set that calls them by path, but a file that stays calls them, so a
+staying test may run them through it: `Deliver\letter\read`, `Deliver\record_to_ref_lmx\thread`,
+`Thread\arena_parent_count\reserve`, `Thread\item_to_int\lane_ended`, `Thread\parent_child\keep`. A search by path
+cannot say whether they are run. The lead: whoever removes the shells shows it by a run, with a counter in a copy of
+the C of the natives that stay; a method that no native runs gets a test.

@@ -25,9 +25,12 @@ running_loop 4, running_reply 10; 0 before). Case 2 is withdrawn.
 4. **The selective receive of the mail.** `ThreadMail\arena_item_model_admit_result\select`
    (`kernel/thread_mail.lm2:101`) loses its only caller in `kernel/` when the start of a work with a child leaves
    `RunningWork` (the lead's decision of 20 December); only `tests/mail.lm2:243-255` calls it then. The lead keeps
-   it for now: it belongs to the mail and keeps no state beside `children`. Whether the language's `receive` needs
-   it in this form is judged with the split into Threads and the interpreter, with the documents on messages in
-   hand. I did not open those documents for it.
+   it for now: it belongs to the mail and keeps no state beside `children`. It stays by a sentence (the lead,
+   20 December; I opened it): "Direct receive supports address filtering, obtaining all available mail, and its `0`
+   end marker." (`html/LMX_semantics.en.md:3033`, 15.11.3, "One mail mechanism"). What is open is only its form,
+   judged with the split into Threads and the interpreter. The second selective receive,
+   `Post\arena_box_model_match_result\select_owned`, leaves with the shells of the old road: the same section says
+   "`post`, `send`, and `receive` share one inbox and one publication/ownership mechanism".
 
 5. **The lane of a child.** `kernel/manager_running.lm2` leaves with the API tables (the lead, 20 December): it had no
    installer, no caller and no test. Its own work was one thing: its `step` started a lane for a child that the

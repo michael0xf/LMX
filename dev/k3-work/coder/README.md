@@ -10,16 +10,17 @@ folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses 
 together). GENERATIONS EQUAL on the tree of main there with the folder as it stood at b97fc1e1f (the C of generations 2 and 3 sha256
 d9a31dcb…, the binaries 50515abb…). The tool of that kernel for the fast loop: `/tmp/k3-coder-tools/lmx-gen2-main6f1dd2e2d` in the VM.
 
-State: **the pair is ready for the lead** (20 December, the evening). `sys.toLmx` writes the base grammar with the walk apart from the
-writer. GENERATIONS EQUAL on 7c896d5ce (the C of generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…), and the kernel's files are as
-at 7c896d5ce still. The proof, `tests/pair.lm2` on `tests/pair-sources.txt`, and the printer gate, `tests/printer.lm2` by the Reader, are
-green through the Python bootstrap on BASE + the folder. With the Reader's own refusals and the two known refusals of the writer counted by
-name and passed over: the corpus of reader_check (1508 texts) 951 alike, 0 that differ, 38 known, 519 refused by the Reader; the 425
-samples 383 / 0 / 0 / 42; `pair-sources.txt` 70 alike, 42 refused, 1 written text the Reader refuses; the one graph of the 117 files of the
-kernel alike. `lower_draft`: exit 0 on BASE alone and with the folder. The lead's two words of 17:05 are done (below). Open: the port of Mix
-(37 marks outside a string); the home of the 425 samples and of the corpus in the tests (asked of the lead); the binding of compiled methods
-(the next piece); the tool (it waits for the page of fable_pc). (The folder first went to main at b166ad77b, whose message is the one of my
-share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
+State: **the pair is taken by the lead** (20 December: he took 32f711332 with Sonnet's de0345eb4); the second file of sources and the
+kernel's files as cases came after it. `sys.toLmx` writes the base grammar with the walk apart from the writer. GENERATIONS EQUAL on
+7c896d5ce (the C of generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…), and the kernel's files are as at 7c896d5ce still. The
+proof, `tests/pair.lm2`, and the printer gate, `tests/printer.lm2` by the Reader, are green through the Python bootstrap on BASE + the
+folder. With the Reader's own refusals and the two known refusals of the writer counted by name and passed over, the pair test reads three
+kinds of sources: the 117 files of the kernel (by the module list of the driver): 117 alike; `tests/pair-sources.txt` (113): 70 alike, 42
+refused by the Reader, 1 written text the Reader refuses; `tests/pair-corpus.txt` (1815: the 308 samples of the study and the texts of the
+corpus of reader_check): 1217 alike, 0 that differ, 38 known, 560 refused by the Reader. `lower_draft`: exit 0 on BASE alone and with the
+folder. The lead's two words of 17:05 are done (below). Open: the port of Mix (37 marks outside a string); **the author's tool, by the
+lead's word after the pair** (the binding of compiled methods comes after the tool). (The folder first went to main at b166ad77b, whose
+message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
 
@@ -63,8 +64,9 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 | `kernel-3/kernel/writer.lm2` | `Writer`: the writer of a form on a stack of 16-or-more forms (`WriterForm`). `Writer\arena_structure\text(arena structure)` is what `sys.toLmx` calls; `Writer\arena_structure_to_int\refusal(arena structure @text @place)` gives 0 and the text, or the number of the failure (`Writer\failure`) with the cell it failed on. A composite name and the head of a TYPE are written by the jobs of the old Printer on the page of the writer. |
 | `kernel-3/kernel/layout.lm2` | main's file and three records after `PrinterJob`: `GraphWalkState`, `WriterForm`, `WriterState` |
 | `kernel-3/kernel/sys.lm2` | `toLmx:` calls the writer |
-| `kernel-3/tests/pair.lm2` | the proof: `Pair\run` reads `lmx-dev/kernel-3/tests/pair-sources.txt` under `LMX_KERNEL_TEST_ROOT` (the form of printer-sources.txt: a source after `== ` on its first line, its next lines after `=+ `; any other line is passed over). For every source: the graph the Reader and the Builder make (as the start by `sys.fromLmx` reads a source), the text `sys.toLmx` writes, the graph read from it, and the two compared cell by cell (the TYPE of a cell, its name, a Structure under a Structure) by four named rules: the numeral that waits against a finished primitive; the three known differences of the Reader (a real computed, an open integer computed, the least long long). A source the Reader refuses is passed over with its message and counted by the code; two refusals of the writer are known and counted by name (a mark of Mix outside a string; a name in quotes: case 124); a written text that the Reader refuses back is the Reader's, counted apart by its code. For every source the graph read first is printed on one line (every cell `<kind>name`, a Structure `name{…}`, a group `(…)`, a square `name[…]`, a comment `#text`), then the text written; where the writer fails otherwise or the graphs differ, the cell in `[[ ]]` (a comment with every byte of its text) and the cells about the first difference in both graphs. Exit 0 where every source that reads is written and read back into an equal graph or passed over and counted; 1; 2 no root, no file or no arena; 3 memory short. The census (the cells of the graphs by their kind, the counts by name, the codes of the Reader) is one line at the end. The second entry, `pair.lm2:Pair\pair`, compares two texts (the two lines of `build/probe/scratch/pair.txt`, or two texts of any number of lines with a line `===` between them): a means of development, not a gate; the comparer is checked by pairs meant to differ. |
+| `kernel-3/tests/pair.lm2` | the proof: `Pair\run` reads three kinds of sources: `lmx-dev/kernel-3/tests/pair-sources.txt` and `lmx-dev/kernel-3/tests/pair-corpus.txt` under `LMX_KERNEL_TEST_ROOT` (the form of printer-sources.txt: a source after `== ` on its first line, its next lines after `=+ `; any other line is passed over), and every file of the kernel that `LMX_KERNEL_TEST_MODULES` names, a file a source read whole (as `lower_draft.lm2` takes its modules; without the list they are no cases and it is said). For every source: the graph the Reader and the Builder make (as the start by `sys.fromLmx` reads a source), the text `sys.toLmx` writes, the graph read from it, and the two compared cell by cell (the TYPE of a cell, its name, a Structure under a Structure) by four named rules: the numeral that waits against a finished primitive; the three known differences of the Reader (a real computed, an open integer computed, the least long long). A source the Reader refuses is passed over with its message and counted by the code; two refusals of the writer are known and counted by name (a mark of Mix outside a string; a name in quotes: case 124); a written text that the Reader refuses back is the Reader's, counted apart by its code. For every source the graph read first is printed on one line (every cell `<kind>name`, a Structure `name{…}`, a group `(…)`, a square `name[…]`, a comment `#text`), then the text written; where the writer fails otherwise or the graphs differ, the cell in `[[ ]]` (a comment with every byte of its text) and the cells about the first difference in both graphs. Exit 0 where every source that reads is written and read back into an equal graph or passed over and counted; 1; 2 no root, no file or no arena; 3 memory short. The census (the cells of the graphs by their kind, the counts by name, the codes of the Reader) is one line at the end. The second entry, `pair.lm2:Pair\pair`, compares two texts (the two lines of `build/probe/scratch/pair.txt`, or two texts of any number of lines with a line `===` between them): a means of development, not a gate; the comparer is checked by pairs meant to differ. |
 | `kernel-3/tests/pair-sources.txt` | the 113 sources of the proof in the form of printer-sources.txt: g01–g17, the sources of main's printer test whose text of `sys.toLmx` it expected (a source and its graph are the pair now), and the 96 squares q_001–q_096 of printer-sources.txt |
+| `kernel-3/tests/pair-corpus.txt` | the samples of the study (six batches: i, h, t, k, m, n; 308) and the texts of the corpus of reader_check (1507 of its 1508: one holds a NUL byte, which a tracked text file cannot carry, and is named in the head of the file), in the same form; made by `mk_pair_corpus.py` of the scratch |
 | `kernel-3/tests/printer.lm2` | the printer gate by the Reader (the lead, on Q1): its whole set kept (the 17 sources of its own, the parser set with its 1100, the stream with its 149, the 96 squares); the spellers of records, literals and TYPEs that the walk uses are checked as before (checks 21–45); the former-text cases are out (they are the pairs of pair.lm2). A source the Reader refuses is counted by the code of its refusal and printed, never as a failure of the writer; the two known refusals of the writer are counted by name; a written text that the Reader refuses back is counted apart. Exit 0 with the census and the codes at the end. |
 | `kernel-3/tests/text_probe.lm2` | the oracle of the study: the graph of every text on one line; not a gate |
 | `drafts/stub.start-by-fromLmx.lm2` | the start by fromLmx, written 12:10 and held; Sonnet takes the draft over (the lead, 17:20) |
@@ -85,17 +87,9 @@ is the Reader's too, counted apart by its code. Nothing else is passed over (the
 | `tests/pair-sources.txt`: its 113 sources | 113 | 70 | 0 | 0 | 0 | 42 | 1 |
 | — the 17 sources of the printer test (g01–g17) | 17 | 15 | 0 | 0 | 0 | 2 | 0 |
 | — the 96 squares of printer-sources.txt | 96 | 55 | 0 | 0 | 0 | 40 | 1 |
-| `probe/samples.lm2` (i) | 73 | 73 | 0 | 0 | 0 | 0 | 0 |
-| `probe/samples_h.lm2` (h) | 48 | 30 | 0 | 0 | 0 | 18 | 0 |
-| `probe/samples_t.lm2` (t: typed forms, dot paths, composites, squares, returns, methods) | 90 | 79 | 0 | 0 | 0 | 11 | 0 |
-| `probe/samples_k.lm2` (k: the forms of a call and of a head, skips, names with dots and in backticks, TYPE heads with squares, an index glued to an item) | 82 | 72 | 0 | 0 | 0 | 10 | 0 |
-| `probe/samples_m.lm2` (m: a TYPE written as a path) | 6 | 3 | 0 | 0 | 0 | 3 | 0 |
-| `probe/samples_n.lm2` (n: chains of one sign, a chain in an operand, a TYPE path, `#` alone, the fold) | 19 | 19 | 0 | 0 | 0 | 0 | 0 |
-| the 425 samples (i, h, t, k, m, n: `probe/all.list`) | 425 | 383 | 0 | 0 | 0 | 42 | 0 |
-| the 117 files of the kernel of the checkout, each a case of its own | 117 | 117 | 0 | 0 | 0 | 0 | 0 |
-| the one graph: the 117 files as one text of 3.13 MB | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| the corpus of reader_check (the texts of its four reference files) | 1508 | 951 | 0 | 0 | 38 | 519 | 0 |
-
+| the samples of the study (six batches: i, h, t, k, m, n), in `tests/pair-corpus.txt` | 308 | 266 | 0 | 0 | 0 | 42 | 0 |
+| the corpus of reader_check (the texts of its four reference files; one with a NUL byte is not in the file), in `tests/pair-corpus.txt` | 1507 | 951 | 0 | 0 | 38 | 518 | 0 |
+| the 117 files of the kernel of the checkout, each a case of its own, by the module list of the driver | 117 | 117 | 0 | 0 | 0 | 0 | 0 |
 Of the 951 alike of the corpus, 32 stand by a named rule of the comparer and say so after their verdict: 13 by the rule of the numeral that
 waits, 15 a real computed, 2 an open integer computed, 2 the least long long (the three last: known differences of the Reader). Of the 38
 known refusals of the writer: 37 a mark of Mix outside a string, 1 a name in quotes. The one written text the Reader refuses is
@@ -251,8 +245,10 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
   957–964). The lead, on Q2: «one rule as for every bracket: the writer writes a group where the graph holds a group, and nothing else; no
   `;` spelling. If the Reader refuses the text that rule gives for q_033 while the grammar says nested brackets show the same boundaries,
   it is the Reader's, on Haiku's list» (I sent it to him).
-- **The pair** (`Pair\run` on `pair-sources.txt`): exit 0; the bootstrap 119 s / 873384 KiB; the native 0.09 s / 5740 KiB; 70 alike, 42
-  refused by the Reader (g01, g12 and 40 squares: code 207 ×19, 99 ×20, 6, 201, 34), 1 written text refused (the square above).
+- **The pair** (`Pair\run`: both files and the kernel's files): exit 0; the bootstrap 153 s / 874224 KiB; the native 50 s / 207824 KiB;
+  the 117 files of the kernel 117 alike; `pair-sources.txt` 70 alike, 42 refused by the Reader (g01, g12 and 40 squares: code 207 ×19,
+  99 ×20, 6, 201, 34), 1 written text refused (the square above); `pair-corpus.txt` 1217 alike, 38 known, 560 refused by the Reader, 0
+  failed.
 - **lower_draft:** exit 0 on BASE alone (268 s, 339 MiB, 12270 lines) and with the folder (289 s, 348 MiB, 12582 lines), «kernel
   lower_draft: census, refusals stand». My 139 of the evening before was my harness's: a `;` at the end of the module list left an empty
   module name; six of six runs stopped at once with it, and the census of the test does not see that a module's text was not read.
@@ -335,6 +331,12 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
     the 425).
 37. A method rewritten with one more exit is read path by path: one path without `return` is «method finished without a result» only at
     the run (exit 70), not by the bootstrap.
+38. A tracked text file cannot carry a NUL byte: its path would need `-text` in `.gitattributes`, and `tools/check_docs.py` says «git
+    reads it as binary». A source with that byte is left out of a file of sources and named in its head.
+39. A native of the bootstrap reads its files of sources at the run: `gate_native2.sh` runs it again on the same checkout without the
+    bootstrap.
+40. In the VM a command with quotes inside `wsl … sh -c '…'` loses them, and `$'\x00'` of Git Bash is an empty string (a grep with it
+    matches every line): a question with quotes or a NUL byte is a script file or a Python one-liner.
 
 ## The runs
 
@@ -367,5 +369,7 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
 - 20 December, the evening: the gates by the Reader (above): the printer gate exit 0; the pair exit 0 on `pair-sources.txt`; the corpus,
   the 425, the 17 and the 96 by the native of the bootstrap (`pair_run.sh` of the scratch): 951 / 0 / 38 / 519, 383 / 0 / 0 / 42, 15 /
   2, 55 / 40 / 1; the one graph of the 117 files alike (38.7 s, 223.6 MiB at the peak).
-- Not run on the folder: the generations since 7c896d5ce (the kernel's files did not change); `WalkText\…` and Lower's texts byte for
+- 20 December, the night: the second file of sources and the kernel's files by the module list: the pair gate exit 0 (the bootstrap 153 s
+  / 874224 KiB; the native 50 s / 207824 KiB; 2045 cases: 1404 alike, 38 known, 602 refused by the Reader, 1 written text refused).
+- Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.

@@ -1,9 +1,10 @@
 include: "<stddef.h>"
 
-# coder: the proof of the pair sys\toLmx / the Reader. Every source of tests/pair-sources.txt is read as sys\fromLmx reads a source: the
-# Reader, then the Builder, in place; written by the writer of sys\toLmx; and read again; the two graphs are compared cell by cell: the TYPE
-# of every cell, its name and its value, a Structure under a Structure. pair-sources.txt stands under the root that LMX_KERNEL_TEST_ROOT names,
-# in the form of printer-sources.txt: each source after ==, continued on its =+ lines; a line that is no marker is passed over.
+# coder: the proof of the pair sys\toLmx / the Reader. Every source is read as sys\fromLmx reads a source: the Reader, then the Builder, in
+# place; written by the writer of sys\toLmx; and read again; the two graphs are compared cell by cell: the TYPE of every cell, its name and
+# its value, a Structure under a Structure. The sources are of two kinds: the files tests/pair-sources.txt and tests/pair-corpus.txt, under
+# the root that LMX_KERNEL_TEST_ROOT names, in the form of printer-sources.txt (each source after ==, continued on its =+ lines; a line that
+# is no marker is passed over); and every file of the kernel that LMX_KERNEL_TEST_MODULES names, a file a source read whole.
 # One rule of the comparer makes two cells one where their TYPEs differ: a finished primitive and a numeral that still waits as a spelling, of
 # one name, one value and one TYPE; it is said after the verdict of a source where it held, and the census counts what it held
 # (numerals_counted), so that the rule cannot grow unseen. Three counts more are known differences of the Reader, not of the writer (the lead,
@@ -17,8 +18,10 @@ include: "<stddef.h>"
 # a group (cells), a square name[cells], a comment #text) and then the text written; where the writer fails or the graphs differ, the source,
 # the cell it failed on in brackets [[ ]] and the cells about the first difference in both graphs. At the end come the census of the cells of
 # the graphs read first, by their kind, and the codes of the Reader's refusals.
-# Exit: 0 where every source that reads is written and read back into an equal graph; 1 where the writer refuses one and the refusal is not
-# known, or the text of one is not read back into an equal graph; 2 where there is no root, no file or no arena; 3 where memory is short.
+# Exit: 0 where every source that reads is written and read back into an equal graph or is passed over and counted; 1 where the writer
+# refuses one and the refusal is not known, where the text of one is not read back into an equal graph, or where the module list names no
+# file of the kernel; 2 where there is no root, no file or no arena; 3 where memory is short. Without the module list (a run of development)
+# the files of the kernel are no cases here, and it is said.
 # Pair\pair is a means of development, not a gate: two texts of build/probe/scratch/pair.txt, each read and built as above, two graphs printed
 # and compared; the first line and the second, or two texts of any number of lines with a line that holds only === between them; 0 where the
 # two graphs are alike.
@@ -33,24 +36,13 @@ Pair:
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
-        count :size_t 0U
-        sources :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/pair-sources.txt" @count)
-        if: sources = 0
-            Platform\text\line("Pair: no file at lmx-dev/kernel-3/tests/pair-sources.txt under the root")
-            return: 2
         # the census of the run: the cells of the graphs by their kind, four counts said apart from 15, the four names of the comparer from 19,
         # four counts more from 23; from 32 thirty-two places of two (a code and its count) for the codes of the Reader's refusals of a source;
         # from 96 sixteen places of two for the codes of its refusals of a written text
         census :@int (cast: (@int) Memory\count_size\allocate(128U sizeof(int)))
         rules :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
-        source :@char (cast: (@char) Memory\count_size\allocate(count + 2U 1U))
-        if: census = 0 || rules = 0 || source = 0
+        if: census = 0 || rules = 0
             return: 3
-        at :size_t 0U
-        outcome :int 0
-        number :int 0
-        size :size_t 0U
-        end :size_t 0U
         rule :size_t 0U
         while: rule < 128U
             census[rule] := 0
@@ -59,32 +51,144 @@ Pair:
         while: rule < 4U
             rules[rule] := 0
             rule := rule + 1U
-        while: at < count
-            if: Pair\reference_count_at_mark\marked(sources count at "== ")
-                number := number + 1
-                end := Pair\reference_count_at\line_end(sources count at)
-                size := end - at - 3U
-                Memory\destination_source_count\copy(source sources + at + 3U size)
-                at := end + 1U
-                while: Pair\reference_count_at_mark\marked(sources count at "=+ ")
-                    source[size] := '\n'
-                    size := size + 1U
-                    end := Pair\reference_count_at\line_end(sources count at)
-                    Memory\destination_source_count\copy(source + size sources + at + 3U end - at - 3U)
-                    size := size + end - at - 3U
-                    at := end + 1U
-                verdict :int Pair\arena_source_number_census_rules\case(arena source size number census rules)
-                if: verdict = 3
-                    return: 3
-                if: verdict != 0 && outcome = 0
-                    outcome := 1
-            else:
-                at := Pair\reference_count_at\line_end(sources count at) + 1U
-        Memory\address\free(source)
+        outcome :int 0
+        verdict :int Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-sources.txt")
+        if: verdict = 2 || verdict = 3
+            return: verdict
+        outcome := verdict
+        verdict := Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-corpus.txt")
+        if: verdict = 2 || verdict = 3
+            return: verdict
+        if: verdict != 0
+            outcome := 1
+        verdict := Pair\arena_root_census\kernel(arena root census rules)
+        if: verdict = 2 || verdict = 3
+            return: verdict
+        if: verdict != 0
+            outcome := 1
         Pair\census\say(census)
         if: outcome = 0
             Platform\text\line("kernel pair: PASS")
         return: outcome
+    ---
+    arena_root_census_rules_path:
+        arena :@KernelArena
+        root :@char
+        census :@int
+        rules :@int
+        path :@char
+        return: int
+        # a file of sources in the form of printer-sources.txt, its cases numbered from 1: 0 where every source is written and read back
+        # into an equal graph or passed over and counted; 1 otherwise; 2 where there is no such file under the root; 3 where memory is short
+        file:
+            count :size_t 0U
+            sources :@char TestFile\root_path_out_count\read(root path @count)
+            if: sources = 0
+                Platform\text\line("Pair: no file under the root:")
+                Platform\text\line(path)
+                return: 2
+            Platform\text\line("=== file")
+            Platform\text\line(path)
+            source :@char (cast: (@char) Memory\count_size\allocate(count + 2U 1U))
+            if: source = 0
+                return: 3
+            at :size_t 0U
+            outcome :int 0
+            number :int 0
+            size :size_t 0U
+            end :size_t 0U
+            verdict :int 0
+            while: at < count
+                if: Pair\reference_count_at_mark\marked(sources count at "== ")
+                    number := number + 1
+                    end := Pair\reference_count_at\line_end(sources count at)
+                    size := end - at - 3U
+                    Memory\destination_source_count\copy(source sources + at + 3U size)
+                    at := end + 1U
+                    while: Pair\reference_count_at_mark\marked(sources count at "=+ ")
+                        source[size] := '\n'
+                        size := size + 1U
+                        end := Pair\reference_count_at\line_end(sources count at)
+                        Memory\destination_source_count\copy(source + size sources + at + 3U end - at - 3U)
+                        size := size + end - at - 3U
+                        at := end + 1U
+                    verdict := Pair\arena_source_number_census_rules\case(arena source size number census rules)
+                    if: verdict = 3
+                        Memory\address\free(source)
+                        return: 3
+                    if: verdict != 0
+                        outcome := 1
+                else:
+                    at := Pair\reference_count_at\line_end(sources count at) + 1U
+            Memory\address\free(source)
+            return: outcome
+    ---
+    arena_root_census:
+        arena :@KernelArena
+        root :@char
+        census :@int
+        rules :@int
+        return: int
+        # every file of the kernel that LMX_KERNEL_TEST_MODULES names (the list of the acceptance driver: paths under the root, by ;), a
+        # file a source read whole, the cases numbered from 1: 0 where every one is written and read back into an equal graph or passed
+        # over and counted; 1 otherwise, and where the list names no file of the kernel; 2 where there is no such file under the root; 3
+        # where memory is short. Without the list the files of the kernel are no cases here, and it is said
+        kernel:
+            modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+            Platform\text\line("=== file")
+            if: modules = 0
+                Platform\text\line("the files of the kernel are no cases here: no list in LMX_KERNEL_TEST_MODULES")
+                return: 0
+            Platform\text\line("the files of the kernel, by LMX_KERNEL_TEST_MODULES")
+            at :size_t 0U
+            end :size_t 0U
+            outcome :int 0
+            number :int 0
+            verdict :int 0
+            path :@char 0
+            while: modules[at] != 0
+                end := at
+                while: modules[end] != 0 && modules[end] != ';'
+                    end := end + 1U
+                if: end - at > 24U && Memory\left_right_count\compare(modules + at "lmx-dev/kernel-3/kernel/" 24U) = 0
+                    path := (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+                    if: path = 0
+                        return: 3
+                    Memory\destination_source_count\copy(path modules + at end - at)
+                    path[end - at] := 0
+                    number := number + 1
+                    verdict := Pair\arena_root_path_number_census_rules\one(arena root path number census rules)
+                    Memory\address\free(path)
+                    if: verdict = 2 || verdict = 3
+                        return: verdict
+                    if: verdict != 0
+                        outcome := 1
+                at := end + 1U
+            if: number = 0
+                Platform\text\line("Pair: the module list names no file under lmx-dev/kernel-3/kernel/")
+                return: 1
+            return: outcome
+    ---
+    arena_root_path_number_census_rules:
+        arena :@KernelArena
+        root :@char
+        path :@char
+        number :int
+        census :@int
+        rules :@int
+        return: int
+        # one file of the kernel as one source, read whole: what arena_source_number_census_rules\case says; 2 where there is no such file
+        # under the root; 3 where memory is short
+        one:
+            count :size_t 0U
+            sources :@char TestFile\root_path_out_count\read(root path @count)
+            if: sources = 0
+                Platform\text\line("Pair: no file under the root:")
+                Platform\text\line(path)
+                return: 2
+            verdict :int Pair\arena_source_number_census_rules\case(arena sources count number census rules)
+            Memory\address\free(sources)
+            return: verdict
     ---
     pair:
         # two texts of build/probe/scratch/pair.txt: each is read and built as the run reads a text, the two graphs are printed, and the comparer says whether

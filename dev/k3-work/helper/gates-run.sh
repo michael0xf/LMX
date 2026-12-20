@@ -1,0 +1,29 @@
+#!/bin/bash
+# The gate loop of the one-constructor slice (helper, 20 December): one translation of the whole
+# kernel+tests closure with the combined entry, the pinned tcc build, one run with the reference
+# root of the main checkout. The run folder goes when its results are read.
+set -u
+cd /mnt/c/Nyasha_Planet/LMX || exit 9
+RUN=dev/k3-work/helper/run
+mkdir -p "$RUN"
+rm -f "$RUN"/gates.c "$RUN"/gates.log "$RUN"/gates.bin "$RUN"/gates.rc "$RUN"/gates-timings.json
+
+ulimit -v 4000000
+timeout 1800 python3 -B lmx-dev/bootstrap/bootstrap.py \
+  dev/k3-work/helper/kernel-3/kernel dev/k3-work/helper/kernel-3/tests \
+  --entry 'HelperGates\run' --data-model lp64 --target-os linux \
+  -o "$RUN/gates.c" --timings "$RUN/gates-timings.json" > "$RUN/gates.log" 2>&1
+T=$?
+echo "translate rc $T" >> "$RUN/gates.log"
+if [ $T -ne 0 ]; then exit $T; fi
+
+TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
+TCCB=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
+timeout 300 "$TCC" -B"$TCCB" -O0 -o "$RUN/gates.bin" "$RUN/gates.c" -lm >> "$RUN/gates.log" 2>&1
+T=$?
+echo "tcc rc $T" >> "$RUN/gates.log"
+if [ $T -ne 0 ]; then exit $T; fi
+
+cd /mnt/c/Nyasha_Planet/LMX
+LMX_KERNEL_TEST_ROOT=/mnt/c/Nyasha_Planet/LMX timeout 600 "$RUN/gates.bin" > "$RUN/gates.out" 2>&1
+echo "run rc $?" >> "$RUN/gates.out"

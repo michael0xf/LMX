@@ -961,11 +961,11 @@ Reader:
             if: at + 1U >= stop
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             if: text[at + 1U] = '(' || text[at + 1U] = '[' || text[at + 1U] = '{'
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled bracket group")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
             # a call or an index as the head (`#f(a)`, `#g[1]`, `#a[i]: 1`) is a Structure too (grammar 2.7); its reading is not written yet
             if: past > at + 1U && past < stop && (text[past] = '(' || text[past] = '[')
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled Structure whose head is a call or an index")
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
             if: past <= at + 1U || past >= stop || text[past] != ':' || (past + 1U < stop && (text[past + 1U] = ':' || text[past + 1U] = '='))
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)

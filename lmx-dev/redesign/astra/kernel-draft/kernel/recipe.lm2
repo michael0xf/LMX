@@ -6,8 +6,9 @@ include: "<stddef.h>"
 # THE SHAPE OF THE GRAPH, as the native Reader built it on 19 December (dev/k3-actors/coder/first-native, --shape): the root
 # holds one Structure for the top group, named `recipe`; that Structure holds one Structure per field, named by the head of
 # the field (`components`, `product`, `checks`), and the CELLS of that Structure are the body of the field, its positional
-# values: `components: kernel` is a Structure of one cell, the atom `kernel`; `product: "lmx.c"` of one cell, the atom of the
-# text as it is written, with its quotes; `checks:` with an empty body is a Structure of no cell. So a field is read as the
+# values: `components: kernel` is a Structure of one cell, the atom `kernel`; `product: "lmx.c"` of one cell, the record of the
+# text's characters, typed as it is read (since 20 December: before, an atom named by the text as written, with its quotes);
+# `checks:` with an empty body is a Structure of no cell. So a field is read as the
 # readers of a clean graph read any cell (L1Graph: the address of the cell, then the name bound to what it holds).
 #
 # The first package of this file is helper's (k3 package 2); the reading of the cells and the shape are coder's correction
@@ -25,23 +26,17 @@ Recipe:
                 return: 0
             return: frame
         ---
-        # the char Array of the value of `product`. In the graph of the Reader a text of a field is an ATOM whose spelling
-        # is the text as it is written, with its quotes (the first native run showed it, 19 December); its bytes come from
-        # the kernel's own step for a string word, the one the parser uses (kernel/parser.lm2:410). 0 where the field is
-        # absent, its body holds no atom or the word is no text
+        # the char Array of the value of `product`. A text of a field is the record of its characters: the one Reader types a
+        # string as it is read, as the old reader does (the lead, 20 December). 0 where the field is absent or its body's first
+        # cell holds no text
         product:
             frame :@KernelLmx Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "product")
             if: frame = 0 || length(frame) = 0U
                 return: 0
             cell :@@ L1Graph\slot_at\address(frame 0U)
-            spelling :@KernelLmx Names\arena_slot\lookup(arena cell)
-            if: spelling = 0
+            if: cell = 0 || cell@ = 0 || Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
-            text :@char (cast: (@char) spelling\storage)
-            decoded :@byte Literal\arena_text_count\string(arena, text, length(spelling))
-            if: decoded = 0
-                return: 0
-            return: (cast: (@KernelLmx) decoded)
+            return: cell@
         ---
     ---
     # the number of cells of the body of the field `checks`; -1 where the root is no recipe or names no such field, 0 for

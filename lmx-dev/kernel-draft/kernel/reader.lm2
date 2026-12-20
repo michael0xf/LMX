@@ -1527,12 +1527,17 @@ Reader:
         state :@ReadState
         size_t: at past
         return: @byte
-        # One written word as a record that no list holds yet. A number keeps its spelling, as a record of a literal spelling named by it, which the builder types; any other
-        # word is an atom named by its spelling.
+        # One written word as a record that no list holds yet. A string takes the record of its characters as it is read, as the old reader makes it
+        # (Parser\document_body_text_count\word): the two routes of the reading of one text must give one graph. A number keeps its spelling, as a record of a
+        # literal spelling named by it, which the builder types; any other word is an atom named by its spelling.
         value:
             text :@char (state\text + at)
             count :size_t past - at
             literal :@byte 0
+            if: count != 0U && text[0] = '"'
+                literal := Literal\arena_text_count\string(state\arena text count)
+                if: literal != 0
+                    return: literal
             if: Literal\text_count\literal(text count) != 0
                 if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
                     numeric :@KernelLmx Names\arena_bytes_count\intern(state\arena text count)

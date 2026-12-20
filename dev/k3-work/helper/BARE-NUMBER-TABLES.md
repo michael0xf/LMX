@@ -1,5 +1,10 @@
 # The tables of bare numbers as they stand in the kernel — for fable_pc
 
+The kernel's DESIGNATED one table is `lmx-dev/kernel-3/kernel/numbers.lm2:3–17` (rows 0–7, made on 17
+December from the same words of the author; `dev/k3-frames/sonnet/NUMBER-TABLE-1217.md`). The four
+tables below are the paths the callers follow TODAY — the builder and the fold do not ask Numbers yet;
+that gap is what the work closes, and BARE-SPELLINGS-TABLE.md says which rows change.
+
 Opus, 20 December: the fold does not change before your reading; this is the state of the kernel, with
 the disagreements, so the one table can be weighed against the author's words. Every row names the
 method that gives it, with file and line in `lmx-dev/kernel-3/`.

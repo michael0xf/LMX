@@ -1,51 +1,71 @@
-# The one table of bare spellings — the rows (for fable_pc; then the semantics beside :654)
+# The one table of bare spellings — numbers.lm2 and the rows that change (for fable_pc, second edition)
 
-Opus's ruling, 20 December: a spelling without a suffix gets an AUTOMATIC type from ONE table — the
-exact family of its kind of spelling, never int → long → longlong, never double. ONE constructor makes
-the record of an automatic number, (family, exact value) in, record out; both the Reader's reading of a
-numeral and the fold call it, so `1.5 + 2.5` and `4.0` are one record by construction. An automatic
-operand beside a typed one, or in a typed place, is converted to that TYPE at its precision from the
-exact value, with no double between; a value no carrier holds exactly is not rounded — the operation
-stays as read. Typed operands follow C's usual conversions with wrapped overflow. The exact computation
-of the fold stays; nothing of it goes.
+Corrected by your first reading: the kernel already holds the table — `lmx-dev/kernel-3/kernel/numbers.lm2:3–17`,
+rows 0–7, made on 17 December from the same words of the author. This page is no second list of rows: it
+says which of those rows change, and why, and what the record of an automatic number is. The one place
+stays numbers.lm2; the builder, the TYPE walk, the fold and the Printer ask it and no longer look at the
+digits themselves — that sentence of its header is the rule the work implements.
 
-The author's words the rows serve: «надо сделать максимально полную коллекцию возможных записей голых
-чисел и группировщик будет те группы, которые вычисляются, считать по стандартным правилам приведения
-соответствующих примитивных типов»; «просто используем весь ассортимент максимальноточных типов которые
-есть в языке … Делайте общие решения и не сводите все к какому-то одному типу»; «Никаких привзок ни к
-какому int!»; «просто брать самое большое и точное чтобы вычислять».
+Opus's ruling, 20 December: a spelling without a suffix gets an AUTOMATIC type from the ONE table; ONE
+constructor makes the record of an automatic number, (family, exact value) in, record out, and both the
+Reader's reading of a numeral and the fold call it; an automatic operand beside a typed one, or in a
+typed place, is converted to that TYPE at its precision from the exact value, with no double between; a
+value no carrier holds exactly is not rounded — the operation stays as read; typed operands follow C's
+usual conversions with wrapped overflow; the exact computation of the fold stays, nothing of it goes.
 
-## The rows
+## What the record of an automatic number is
 
-A row gives the kind of spelling, the automatic family (how the number is written), the exact value the
-record keeps, the carrier (the storage TYPE of the record — not a binding), and the name. The carrier
-walk is ONE walk for every row and every radix: the first of int → long → longlong → ulonglong, by the
-widths of the target, that holds the exact value (Static `holding` today, static.lm2:236).
+The author, 30 November (LMX_blog/2026-11-30-data-and-assignment.md:133): «кладите их в
+`{typeDecimal value}` (или `typeHex value`)» and «только не путать с `{int value}` `{long value}` первое
+это КАК написано число в тексте а второе -- какой тип переменной объявлен ресивером». So:
 
-| # | spelling, no suffix | family | exact value kept as | carrier | name |
-| --- | --- | --- | --- | --- | --- |
-| 1 | decimal integer (`2147483648`, `4`) | decimal | sign + 64-bit magnitude | the first of int → long → longlong → ulonglong that holds it; above: no record while the kernel has no bigint — the spelling stays a spelling | the written spelling at a reading; the canonical digits at a computation |
-| 2 | octal integer (`010`) | octal | the same | the same walk | the same |
-| 3 | hex integer (`0x10`) | hex | the same | the same walk | the same |
-| 4 | character constant (`'a'`) | quoted | the code point, an exact integer | char (a value of one byte) | the written constant |
-| 5 | decimal fraction (`12.5`, `.5`, `0.000125`) | decimal | sign + coefficient (≤ 64 bits, last digit no zero) + decimal exponent | ldouble: the record's value is the exact spelling read at ldouble precision; the exactness lives in the name, and a place reads the digits at its own precision | the exact decimal at a computation; the written spelling at a reading |
-| 6 | decimal with exponent (`1e21`, `1.25e-7`) | decimal | the same | the same | the same |
-| 7 | hex floating (`0x1.8p3`) | hex | a binary fraction — exact in an ldouble | ldouble | the written spelling at a reading; the exact decimal at a computation |
-| 8 | no carrier holds the exact value (a coefficient above 64 bits, an exponent beyond the limits, an integer above ulonglong) | — | — | none: no record; an operation of it stays as read, nothing is rounded | — |
+- The TYPE of the record of an automatic number says **how the number is written** — the row's family:
+  `{typeDecimal value}`, `{typeHex value}`, `{typeOctal value}`, … The record of an automatic `4` is
+  **not** `{int 4}`.
+- The **carrier** of the record is only the width of its value — the row's walk, the first TYPE of the
+  row that holds the value exactly. It is storage, not a binding: no place inherits it; the conversion
+  at reception gives the place's TYPE.
+- The **value** of the record holds the exact number itself. For rows 4–6 that is the fold's own form —
+  a sign, a coefficient of at most 64 bits, a decimal exponent. The architecture forbids the other way:
+  lmx-dev/redesign/astra/03-KERNEL-3-ARCHITECTURE.ru.md:44 «получение цифр из таблицы имён исключены» —
+  nothing reads the digits back from the name. The record's name stays the spelling (:199: the written
+  spelling at a reading, the canonical spelling of the result at a computation); it names the record, it
+  does not carry the value.
 
-Suffixed spellings are not rows of this table: the suffix names the TYPE, as it does today — `u/U` and
-`l/ll` the integer ranks (the reader's `Literal\arena_radix_value_suffix\target`, from the suffix's rank
-up), `f` float, `l/L` ldouble (`Literal\arena_literal_text_count\floating`). A wide character constant
-(`L'a'`) keeps its `wchar_t` record. The declared-place read stays as it is: suffixless digits are read
-at the place's precision («no double stands between the digits and a float or an ldouble»).
+## The rows as numbers.lm2 has them, and what changes
 
-## The automatic families and their standard conversions
+| row | spelling | assigned type (the carrier walk, as it stands) | change |
+| --- | --- | --- | --- |
+| 1 | decimal integer `0 123 2147483648` | int, long, longlong, ulonglong; above 2^64 − 1 bigint (not written) | none |
+| 2 | octal integer `0123` | int, uint, long, ulong, longlong, ulonglong; above → bigint | none |
+| 3 | hexadecimal integer `0x7B 0xFFFFFFFF` | as row 2 | none |
+| 4 | decimal fraction `0.5 .25 1. 0.1` | decimal (the exact fold, 64 bits of coefficient; beyond it not written) | the row stands; the VALUE FORM of its record changes: the exact number itself — sign, coefficient, exponent — not an ldouble read back from the name |
+| 5 | decimal exponent form `1e9 1.25e-3` | decimal as row 4; a power of ten beyond its exponent: real (not written) | the same value-form change |
+| 6 | hexadecimal floating `0x1.8p+2 0x1p-4` | ldouble where it is exact, else real (not written) | the same value-form change |
+| 7 | character constant `'a' '\n' L'w'` | int (a character constant of C99), wchar_t for L'w' | none — my draft's char carrier withdraws; the table's int stands |
+| 0 | anything else `08 0x 1e abc` | none: it stays a spelling | none |
 
-The automatic type of a row is its family: an automatic integer (rows 1–4), an automatic decimal (rows
-5–7). The grouper computes a group of automatic operands exactly and the result is automatic, of the
-family the standard conversion of the two families gives:
+Withdrawn from my first edition: the ONE carrier walk for every row and radix. Rows 2–3 keep the
+unsigned mid-ranks — each row's walk is the walk of that row, and numbers.lm2 is the one place. What the
+correction changes is not the walks but what the walk produces: a carrier width, over a TYPE that says
+how the number is written, and a value that holds the number exactly.
 
-| operands | result family |
+The header wording of numbers.lm2 changes with the same edit: the column «assigned type (the first that
+holds the value exactly)» becomes the carrier of the value; the assigned TYPE is the row's family, per
+«только не путать с {int value} {long value} …». No row's walk changes.
+
+## The ldouble the rows lean on
+
+The pinned TinyCC on WSL Ubuntu (`/home/mtk/.local/opt/lmx-tcc-jammy`, checked today): sizeof(long
+double) = 16, LDBL_MANT_DIG = 64 (x87 80-bit extended; `0.1L` prints
+0.1000000000000000000013553, LDBL_MAX = 1.18973e+4932). The Windows tcc is not in the checkout — its
+long double is still to be measured before anything relies on 16 bytes there. The value-form above makes
+the carrier less critical: the exact number lives in the record's value; the carrier holds the working
+value and its width.
+
+## The standard conversions of the automatic types
+
+| operands | result |
 | --- | --- |
 | automatic integer × automatic integer | automatic integer, exact |
 | automatic decimal × automatic decimal | automatic decimal, exact |
@@ -54,28 +74,27 @@ family the standard conversion of the two families gives:
 
 An automatic operand beside a typed one, or in a typed place, is converted to that operation's TYPE at
 its precision, from the exact value, with no double between; the operation is C's, with the wrapped
-overflow of the kernel (Static `wrapped`). Where the conversion cannot keep the exact value in the
-TYPE (a decimal that no precision of the TYPE holds is read at the TYPE's precision — one rounding,
-the same on every host), the record's name carries the exact digits and the place reads them.
+overflow of the kernel. What no carrier holds exactly is not rounded — the operation stays as read.
 
-## What each table that stands today gives way to
+## What gives way in the callers (one constructor, both callers)
 
-| stands today | gives way to |
+| caller today | change |
 | --- | --- |
-| the reader's no-suffix integer walk, decimal int → long → longlong, beyond it no record (`Literal\arena_radix_value_suffix\target` by suffix 0) | rows 1–3: the ONE carrier walk (holding) — the numeral `9223372036854775808` gets the record the fold's result has |
-| the reader's no-suffix float: real/double, 8 bytes, value rounded at the read (`Literal\arena_literal_text_count\floating`) | rows 5–7: the ONE constructor — the numeral `4.0` is the automatic decimal record the fold's result is |
-| the reader's hex walk through the unsigned ranks (`0xFFFFFFFF` → uint) | row 3: the ONE carrier walk (long for 2^32−1 on a 4-byte-int target) |
-| the fold's carrier of an open side beside a typed one (holding) and the exact float machinery | they STAY — item 5 of the ruling: the exact computation stays, the typed path follows C with wrapped overflow |
-| Static `holding` as the fold's result carrier | it stays, as the ONE carrier walk of rows 1–3 |
+| the builder's settling of a bare numeral (`Literal\arena_literal\typed` → `arena_literal_text_count`), suffixless floats → real/double 8 bytes, integers by the C99 radix walk | asks numbers.lm2's row and the ONE constructor: an automatic record of the row's family, the row's carrier, the exact value; the suffixless-double and the C99 refusal beyond longlong go |
+| the fold's `known` (the C99 radix walk for suffixed numerals, exact floats refused beside a suffix) | asks the same row and constructor; suffixed spellings stay typed by their suffix |
+| the fold's result records (decimal-family over the carrier, the exact decimal only in the NAME; floats stored as an ldouble) | the record's value holds the exact number itself (rows 4–6: sign, coefficient, exponent); the name only names |
+| the declared-place read (`Literal\arena_type_text_count_negate\written`) | stays as it is — the rule about places, not the table |
 
-## The seams this closes
+## The seams, said the corrected way
 
 - R (corpus 1431, 1432, 1465–1479): the result of `1.5 + 2.5` and the numeral `4.0` are one record by
-  construction — the constructor is the same call on both sides.
-- I (corpus 1447, 1450): `1 << 63` → the automatic integer over ulonglong named `9223372036854775808`;
-  the numeral `9223372036854775808` reads into the same record (row 1, the one walk).
-- `0xFFFFFFFF + 0` (automatic integer over long named `4294967295`) and the numeral `0xFFFFFFFF`
-  (today decimal-over-uint): one record by rows 3 and the one walk.
-- S (corpus 1444, 1456) is not a table row: its operands are typed (`LL`, `1`); the typed path gives
-  the TYPE C gives (long long). The name `-9223372036854775808LL` reading back as a negation over a
-  numeral no TYPE holds stays the Reader's known difference, counted by the comparer as today.
+  construction — the same constructor call, the same row, the same value form.
+- I (corpus 1447, 1450): `1 << 63` → the automatic integer of row 1 over ulonglong named
+  `9223372036854775808`; the numeral `9223372036854775808` reads into the same record.
+- What must be one record is the result and the numeral of **its own canonical name**: `0xFFFFFFFF + 0`
+  computes to written-as-decimal `4294967295` (row 1, carrier long), and the numeral `4294967295` reads
+  into the same record; the numeral `0xFFFFFFFF` is written-as-hex (row 3, carrier uint) and is its own
+  cell.
+- S (corpus 1444, 1456) is not a table row: its operands are typed (`LL`, `1`); the typed path gives the
+  TYPE C gives. The name `-9223372036854775808LL` reading back as a negation over a numeral no TYPE
+  holds stays the Reader's known difference, counted by the comparer as today.

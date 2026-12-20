@@ -105,16 +105,11 @@ PrinterCheck:
             if: at_shown = 0 || Memory\left_right\compare(at_shown "structure fields=2\n  frame head=\"@[\" body=structure fields=1\n    atom \"1\"\n  frame head=\"@@[\" body=structure fields=1\n    atom \"b\"\n") != 0
                 return: 31
             Memory\address\free(at_shown)
-            # each written zero is its record now (the ruling of 20 December): the record's TYPE says how
-            # the number is written, so what is printed reads back to the same records — the decimal and
-            # octal and hexadecimal records spell their values their own way
+            # different written zeros retain their spellings even when they have the same magnitude (the
+            # pass of Builder types each numeral, and the printer writes the record by its own bound
+            # spelling where the spelling names the same number: the ruling of 20 December keeps this text)
             zeros :@KernelLmx sys.toLmx(arena sys.fromLmx(arena PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
-            if: zeros = 0
-                Platform\text\line("written zeros: not read")
-                return: 30
-            if: length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0
-                Platform\text_code\line("written zeros of length" (cast: (int) length(zeros)))
-                Platform\text\line((cast: (@char) zeros\storage))
+            if: zeros = 0 || length(zeros) != 18U || Memory\left_right_count\compare(zeros\storage "f: 0 00 010 0u 0x0" 18U) != 0
                 return: 30
             # A named operand is not an identifier. A changed number must
             # not print an obsolete name as its current value.
@@ -134,7 +129,7 @@ PrinterCheck:
             retyped_slots :@@ (cast: (@@) retyped\storage)
             retyped_slots[0] := retyped_slots[1]
             retyped_text :@KernelLmx sys.toLmx(arena retyped)
-            if: retyped_text = 0 || length(retyped_text) != 4U || Memory\left_right_count\compare(retyped_text\storage "0U\n0" 4U) != 0
+            if: retyped_text = 0 || length(retyped_text) != 4U || Memory\left_right_count\compare(retyped_text\storage "0u\n0" 4U) != 0
                 return: 42
             explicit :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "x :int 5\n"))
             if: explicit = 0 || length(explicit) != 1U

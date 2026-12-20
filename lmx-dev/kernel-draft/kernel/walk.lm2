@@ -1432,6 +1432,12 @@ Walk:
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
                 return: Walk\state_form_to_int\note(state "refused B5")
+            # a variable declared by a TYPE of C (`c.timespec: reading := …`) is a value of the adapter's TYPE, which the walk does not hold: found, with no TYPE, as a door's word is
+            if: seen = 2
+                out\sort := Expression\sorts\value
+                out\type := 0
+                state\rule := "the TYPE of a variable of C is the adapter's (L2 specification, c.name)"
+                return: 0
             if: seen != 1
                 return: Walk\state_form_to_int\note(state "name")
             out\type := state\found

@@ -10,27 +10,32 @@ The author, 20 December (verbatim): «форматирование при fromLm
 надстройки, чтобы не накодить трудномодифицируемый слишком сложный хардкорный комок»
 ([the entry](../../../LMX_blog/2026-12-20-base-and-superstructure.md); the rule: `AGENT_RULES.md#base-and-superstructure`).
 
-## 1. A mark belongs on the atom, at a position inside it
+## 1. How a mark is kept: as the documents say, and as the old parsers do it
 
-**Decided by the lead.** No list of the base holds a cell of its own for a mark.
+**Withdrawn: my verdict that a mark must not be a cell of a list, and the lead's decision built on it.** I wrote it
+before I had opened the section of the semantics on Mix. It says the opposite, in the present tense
+(`html/LMX_semantics.ru.md:3052-3054`, 15.12):
 
-Today a mark inside a string stands as a cell after the literal, of the kind `Printer\field\string_mark`
-(`kernel/printer.lm2:35`), in the same list as the actuals of a call or the cells of a declaration. So every base
-consumer of such a list has to pass it over, and one that forgets counts a mark as an actual. The grammar does not
-ask for that cell: "Mix marks inside a string belong to that string and remain in its text. Their positions are
-counted in characters" (`html/LMX_grammar.en.md:692`). The text of the string holds the mark already.
+- «Один проход исходного текста строит обычные Структуры и привязывает метки.»
+- «В `{…}` записывается структура, описывающая метку.»
+- «Метод, которому нужны только обычные структурные данные, может игнорировать узлы с признаком Mix. Метод работы с
+  документом читает эти узлы как слой активных меток».
 
-The places that pass the cell over, or read it, today (searched by the name of the kind; lines of main, and method
-names for the walk, whose working copy moves):
+So a mark is a node of the graph, an ordinary Structure with the sign of Mix, and a method of the base passes it
+over. The walk's tests of `Printer\field\string_mark` in `advance`, `bind_write`, `declaration` and `initial`, and
+the Printer's at `kernel/printer.lm2:256`, `:328`, `:357`, `:1290`, `:1298`, are that passing over. They are right
+by the document; I had called them a leak.
 
-| File | Where |
-| --- | --- |
-| `kernel/walk.lm2` | `advance` (the count of the actuals), `bind_write` (the pass over the actuals), `declaration` and `initial` (the count of the cells of a declaration) |
-| `kernel/printer.lm2` | `:256`, `:328`, `:357`, `:1290`, `:1298`; the kind itself is told at `:1163`, from the record, and declared at `:35` |
-| `kernel/binding.lm2` | one line; the file is old road and leaves before |
+No new record is designed, and no table: the author ruled on 7 December against side tables beside the graph, «Не
+нужна никакая таблица в арене ни про какие разделители, вся логика заключена в графе. Вы опять заводите теневые
+структуры». What the Reader has to build is what the old parser builds, and the port brings it.
 
-When the superstructure exists, the Reader makes no such cell, and these tests go. A search of `kernel/` for
-`string_mark` must then find nothing.
+Two rulings on particular forms stand beside the general one: a mark inside a word is cut out and leaves no field,
+`fo{# c}r` is the atom `for` (the author, 10 December); marks inside a string "belong to that string and remain in
+its text. Their positions are counted in characters" (`html/LMX_grammar.en.md:692`).
+
+One thing a helper can check, and it is not a design: that every base consumer of a list which may hold a node of
+Mix passes it over. The walk does it in four methods; a fifth consumer that forgets would count a mark as an actual.
 
 ## 2. What the base does with a mark it meets
 
@@ -71,8 +76,8 @@ Reader reads the forms of Mix before the old parser leaves.
 
 ## 4. Open, for the day it is built
 
-1. How a mark is attached to a node and to a position inside an atom: the author's sentence says where, not by what
-   record. I did not design it.
+1. Nothing of the record: it is the old parser's, by section 1. What is open is only what the document layer does
+   with the nodes, which is the superstructure.
 2. What `sys.toLmx` writes of the marks: `html/LMX_semantics.en.md:2832` says "Mix marks are placed at their defined
    source anchors". With formatting not kept by default, that sentence belongs to the superstructure, and is to be
    read with the author before it is built.

@@ -67,9 +67,15 @@ decides whether it goes into this commit.
 
 ## The runs so far
 
-- **12:50, part one alone (BASE 23be43bbb + part1/; /tmp/k3-work-part1):** in flight at 12:55 — the five light checks passed first (the
+- **12:51, part one alone (BASE 23be43bbb + part1/; /tmp/k3-work-part1): THE GENERATIONS ARE IN FLIGHT at 13:00.** Part one is
+  shared as bca5eb56d and the lead merged it into his joined tree (d3f058588). The five light checks passed before the run (the
   kernel's reader, the bootstrap's parser, the call paths and the scope probe with main's thirteen and five, a head with nothing of its
-  own 0).
+  own 0). The run is detached in the VM (its parent is the VM's own init: it lives without my session): the log
+  `/tmp/k3-coder-part1-generations.log`, the out `/tmp/k3-work-part1/build/generations/` (`verdict.txt`). At 13:00: generation 1
+  translated (182 s, 601 MiB) and built (0 warnings), the run of generation 1's tool began at 12:54:45; three runs of other agents
+  share the VM — expect the end near 13:25. **WHEN IT ENDS (the session that reads it first):** read the end of the log and
+  `verdict.txt`; write the verdict here and in part1/README.md; share (`generations equal: …` or `red: …`); tell the lead; then
+  delete `/tmp/k3-work-part1` and the Windows checkout `%TEMP%\lmx_coder_assemble\k3-part1`.
 - **12:17, the start by toLmx and fromLmx (BASE 23be43bbb + this folder; /tmp/k3-work-coder-3): THE PAIR DOES NOT HOLD.** The tool
   wrote `lmx.c` (1,890,668 bytes) and `lmx.lmx` (4,031,760 bytes, 90,743 lines); its check read the file back (the same bytes) and
   the Reader refused it: `lmx.lmx:19:5: an expression that the rules of the operations refuse` — the first TYPE alias of module
@@ -87,3 +93,22 @@ decides whether it goes into this commit.
   'graph_places'» (the seam of that hour read it).
 - 12:02, the small checkout with the start by bytes and hash (the order of 11:55, replaced at 12:05): the tool THE SAME, 308,601
   cells; generation 2 did not start (the name of the text beside the program kept only its folder — repaired).
+
+## THE PRINTER PIECE — the study at 13:00 (written so that a restart of the session loses nothing)
+
+- **The corpus of reader_check** (kernel-3/tests): `parser-set-reference.txt` — 1,100 cases, `== <index> <path bytes> <expected
+  bytes> <mode>`, then the path and the expected dump (the SOURCE is not in the file: it is `tests/parser/current/<path>.lmx`);
+  `reader-own-reference.txt` — 120 cases with the source and the expected inline; `reader-numbers-reference.txt` — 139 cases;
+  `parser-stream-reference.txt` — 172 cases, the head holds no byte counts (my splitter does not take it yet). The dump:
+  `structure fields=N`, `frame head="H" body=structure fields=N`, `atom "T"`, `comment "T"` (`tests/graph_dump.lm2`).
+- **The plan (not shown to the lead yet):** a new writer, and `sys.toLmx` goes to it: one rule for each kind of cell, by the lead's
+  rules above. The old `Printer\…` primitives stay as they are (285 uses of `Printer\arena_place\field`, 231 of
+  `Printer\arena_name_word\equals`, …) and `Lower\arena_slot_to_lmx\item` stays byte-equal. The proof is a program in tests/: read
+  the source by the one method → R1; T1 = toLmx(R1); read T1 → R2; compare R1 and R2 cell for cell and print the first differences
+  by path; `alike` and `digest` live there, not in the tool. First the corpus, then the kernel's sources, then the generations.
+- **To learn by experiment** (a generation-2 binary on a probe, `tools/lmx_dev/natives_by_tool_wsl.sh`): how the tree of the Reader
+  holds a path, an index, a call, an operation of two operands, a sign of one operand, a typed block, a conditional; where the
+  single-element wrapper is taken away (the Reader or the Builder); what the comparison keeps (the graph keeps no formatting; whether
+  a place — line, column — is part of what R1 and R2 must share is for the test to say).
+- **Owed:** the verdict of `check-docs-edit` on part1/tools/lmx_dev/USAGE.md (UNKNOWN: my reading of its output crashed; re-run from
+  the shared checkout with the raw output).

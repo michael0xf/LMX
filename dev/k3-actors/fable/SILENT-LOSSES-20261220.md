@@ -89,3 +89,17 @@ and W7 are repaired as one ordered pass over the actuals.
   "without `return:` the result is `void`, and an empty list" (`docs/spec/L1_spec_en.md:479`).
 - Haiku read 7 of the 60 loops of these files by pattern. The bodies are still to be read; I do it when the chain of
   repairs is on main.
+
+**Sonnet, the walk and the unit** (letter of 20 December; the repairs are Sonnet's commit 6e8c76667 with
+`tests/losses.lm2`, not read by me yet).
+
+- Confirmed by the line and repaired: W1, W2, W3, W16, W17 (one ordered pass over the actuals; any `name := value`
+  actual is a label).
+- Confirmed, to be repaired next, each as a refusal and never a default: W4, W5, W6, W7, W8, W9, W10, W12, W13, W14,
+  W15, U1, U2, U3, T1, T2, D3. For U1: the unit selects by what a registry IS, not by its name.
+- Agreed as no loss: U4, U5.
+- Not confirmed without a case: W11 (on the Reader's tree a comment has its own kind, so the exception for a record
+  that is an Array of characters served the tree of the parser service; to check again on the tool's tree), T3 (Sonnet
+  knows no literal that the Printer writes over several lines), D1, D2.
+- The order Sonnet follows by the lead: the refusals of W4, W5, W7; the order in which actuals are evaluated; the
+  inputs of a method by one method (T2, W8, U3); the small rows; each with a case in `tests/losses.lm2`.

@@ -272,12 +272,10 @@ The first build is accepted when all of the following hold.
    translator refuses a source that needs an executed check; it never skips the check and never hands it to
    the former runtime. The phase itself enters the build chain with the interpreter.
    In the first build the build tool calls `sys.compile([@S])` for the entry of the program, and the operator ends
-   with the C text: it returns the Structure of the descriptor, which holds that text in the arena of the Thread.
-   The tool writes the product from it, and the build script runs the C compiler. The operator installs and
-   registers nothing, because the product is another program and not code of the running tool. (Derived from the
-   chain of [`sys.compile`](kernel-implementation.en.md#runtime-backend) and from the role of the translator as the
-   executor of its L1 and C part; machine compilation and registration join the operator together with the path that
-   loads its result.)
+   with the C text: it returns the Structure of the descriptor that holds this text. The tool writes the product
+   from it, and the build script runs the C compiler. The operator installs and registers nothing, since the
+   product is another program. Machine compilation and registration join
+   [`sys.compile`](kernel-implementation.en.md#runtime-backend) together with the path that loads its result.
 8. **The seed restores on a clean clone** ([§0.6](#generations)).
 
 After the first build every extension stage is accepted by the evidence table of the

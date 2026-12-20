@@ -1,7 +1,6 @@
 # sonnet — files on top of main (BASE)
 
-Written against BASE. The chain of 20 December is on main (05cb1180f); this folder holds what came after it:
-`layout`, `walk`, `unit`, `unit_text` (the agreement of the header's formals with the graph's inputs for every group of the unit, `const` and `required`
-per input, buffers of a call by the count, the name scan of the header writer takes digits, two answers for an unknown TYPE: a door is written as it stands, any other
-word is the refusal `name_type`; the source of an omitted input is read for names of the callee's scope, `input_source_named`) and `platform` (`import: @layout`
-inside the module: it uses `KernelLmx`).
+Written against BASE. The chain up to 17054034e is on main (6f1dd2e2d). This folder holds what came after it, three files:
+`layout` (array_name, array_square), `unit` (the typedefs `fnptr: S (…) result` of the aliases of signatures in the declarations of the unit) and `walk`
+(the typedef writer `aliases`, a variable declared with an alias written as the alias, the alias `@` is no level of the TYPE, the elements of a local Array and of a typed
+block of Arrays read from the cells of the graph, the refusal `array_of_structure`).

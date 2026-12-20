@@ -1,0 +1,77 @@
+# A probe, not a gate: how the cells of a tree stand that the one Reader and the Builder give for a text read as ONE text (the tool's
+# tree): for every cell of the root its kind and its name; then for the modules named on the command words below, every cell of the
+# module: its kind and its name. Started from the root of a checkout; the text is build/probe/a.lmx of it.
+TreeProbe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        bytes :@char Platform\path_out_count\read("build/probe/a.lmx" @count)
+        if: bytes = 0
+            return: 2
+        document :@P0Document Reader\arena_source_count\read(arena bytes count)
+        if: document = 0
+            return: 2
+        if: document\code != 0
+            Platform\path_line_text_detail\report("build/probe/a.lmx" document\line document\message "")
+            return: 2
+        # with the environment ALIKE_NO_BUILD set the tree is NOT given to the Builder: the Reader's tree alone (the tool's step 2 did so
+        # until 20 December; every test gives the tree to the Builder)
+        built :int 0
+        if: Platform\name\environment("ALIKE_NO_BUILD") = 0
+            built := Builder\arena_root\graph(arena document\root)
+        root :@KernelLmx document\root
+        if: Platform\name\environment("ALIKE_NO_BUILD") = 0
+            Platform\text\line("the tree: the Reader's, then the Builder's")
+        else:
+            Platform\text\line("the tree: the Reader's alone, no Builder")
+        Tool\arena_size_t_to_out\counted("the hash of the root: " Tool\arena_lmx_to_uint64_t\digest(arena root))
+        if: root\parent = 0
+            Platform\text\line("the parent of the root: 0")
+        else:
+            Platform\text\line("THE ROOT HAS A PARENT")
+        cells :@@ (cast: (@@) root\storage)
+        at :size_t 0U
+        while: at < length(root)
+            one :@@ cells + at
+            kind :int Printer\arena_place\field(arena one)
+            name :@KernelLmx Names\arena_slot\lookup(arena one)
+            # the four modules the walk's library finder is asked for
+            if: name != 0 && (Printer\arena_name_word\equals(arena name "Arrays") != 0 || Printer\arena_name_word\equals(arena name "Graph") != 0 || Printer\arena_name_word\equals(arena name "Stub") != 0 || Printer\arena_name_word\equals(arena name "Message") != 0)
+                said :@LowerText LowerOut\to_ref_text\new()
+                if: said != 0
+                    LowerOut\text_word_to_int\add(said "the module ")
+                    LowerOut\text_lmx_to_int\add(said name)
+                    LowerOut\text_word_to_int\add(said " is a cell of the root of kind ")
+                    LowerOut\text_number_to_int\write(said (cast: (size_t) kind))
+                    LowerOut\text_char_to_int\put(said '\n')
+                    Platform\text_count\line(said\bytes said\used)
+                    LowerOut\text_to_int\release(said)
+                module :@KernelLmx (cast: (@KernelLmx) one@)
+                members :@@ (cast: (@@) module\storage)
+                member :size_t 0U
+                while: member < length(module)
+                    inner :@@ members + member
+                    inner_kind :int Printer\arena_place\field(arena inner)
+                    inner_name :@KernelLmx Names\arena_slot\lookup(arena inner)
+                    line :@LowerText LowerOut\to_ref_text\new()
+                    if: line != 0
+                        LowerOut\text_word_to_int\add(line "    cell of kind ")
+                        LowerOut\text_number_to_int\write(line (cast: (size_t) inner_kind))
+                        LowerOut\text_word_to_int\add(line " named ")
+                        if: inner_name != 0
+                            LowerOut\text_lmx_to_int\add(line inner_name)
+                        else:
+                            LowerOut\text_word_to_int\add(line "(no name)")
+                        LowerOut\text_char_to_int\put(line '\n')
+                        Platform\text_count\line(line\bytes line\used)
+                        LowerOut\text_to_int\release(line)
+                    member := member + 1U
+            at := at + 1U
+        Parser\document\close(document)
+        return: built
+    ---
+end: TreeProbe

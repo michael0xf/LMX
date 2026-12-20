@@ -1,0 +1,98 @@
+# A probe, not a gate: two texts read as ONE text each by the Reader and the Builder, in one arena, and the two roots compared cell for
+# cell by the tool's own comparison (Tool\arena_left_right_to_int\alike: the showing of the program graph, dev/k3-actors/fable/
+# PROGRAM-GRAPH-20261220.md), with the hash of each root (Tool\arena_lmx_to_uint64_t\digest). Started from the root of a checkout;
+# the texts are build/probe/a.lmx and build/probe/b.lmx of it. The environment ALIKE_TRANSLATE, where set, names a text that is
+# TRANSLATED between the two readings (`self`: the first tree itself): the same text must give the same root whether or not a
+# translation ran in the arena before it (the lead, 20 December: a defect of the first order where it does not).
+# The exit: 0 the same; 1 a difference, said; 2 no memory or a text is not read.
+AlikeProbe:
+    import: @layout
+    return: int
+    run:
+        # WHAT STANDS IN THE ARENA BEFORE THE FIRST READING (the environment ALIKE_BEFORE): `none` — a bare arena, as at the start of
+        # this probe; `stub` — what the stub of a program makes before R0 runs (the Message, the bare Thread, one record of a schedule);
+        # `stub-recipe` — that and then the recipe of the tool read by the same Reader, as the tool reads it before the sources.
+        # The hash of the first root says which of them changes the reading of the same text
+        arena :@KernelArena 0
+        setup :@char Platform\name\environment("ALIKE_BEFORE")
+        if: setup = 0 || Memory\left_right\compare(setup "none") = 0
+            arena := Arena\chunk_size\create(4096U)
+            if: arena = 0
+                Platform\text\line("the probe's arena is not made")
+        else:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                Platform\text\line("the canonical arena is not opened")
+            if: canonical != 0
+                arena := Message\canonical_chunk_size\open(canonical 4096U)
+                if: arena = 0
+                    Platform\text\line("the arena of the Message is not opened")
+                if: arena != 0
+                    root :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+                    thread :@KernelLmx Message\arena_graph\thread(arena root)
+                    if: thread = 0
+                        Platform\text\line("the bare Thread is not made")
+                        arena := 0
+                    if: thread != 0
+                        slot :@KernelLmx Schedule\arena_owner_limit\create(arena thread 3600000U)
+                        if: slot = 0
+                            Platform\text\line("the record of the schedule is not made")
+                            arena := 0
+        # a bare arena starts the tables of the TYPEs itself; a Message has started them
+        if: arena != 0 && (setup = 0 || Memory\left_right\compare(setup "none") = 0) && Types\arena_to_int\start(arena) != 0
+            Platform\text\line("the tables of the TYPEs are not started")
+            arena := 0
+        if: arena = 0
+            return: 2
+        if: setup != 0 && Memory\left_right\compare(setup "stub-recipe") = 0
+            recipe :@KernelLmx AlikeProbe\arena_path_to_ref_lmx\read(arena "lmx-dev/kernel-3/recipe.lm2")
+            if: recipe = 0
+                return: 2
+        first :@KernelLmx AlikeProbe\arena_path_to_ref_lmx\read(arena "build/probe/a.lmx")
+        if: first = 0
+            return: 2
+        before :uint64_t Tool\arena_lmx_to_uint64_t\digest(arena first)
+        # the translation between the two readings, where one is asked for
+        between :@char Platform\name\environment("ALIKE_TRANSLATE")
+        if: between != 0
+            small :@KernelLmx first
+            if: Memory\left_right\compare(between "self") != 0
+                small := AlikeProbe\arena_path_to_ref_lmx\read(arena between)
+            entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 1U)
+            if: small = 0 || entries = 0
+                return: 2
+            slots :@@ (cast: (@@) entries\storage)
+            slots[0] := (cast: (@) small)
+            made :@KernelLmx Translator\arena_entries_to_ref_lmx\compile(arena entries)
+            if: made = 0
+                Platform\text\line("the translation between the two readings could not work")
+                return: 2
+            fields :@SysCompileFields (cast: (@SysCompileFields) made\storage)
+            Tool\arena_size_t_to_out\counted("the translation between the two readings: its diagnostics: " length(fields\errors))
+        after :uint64_t Tool\arena_lmx_to_uint64_t\digest(arena first)
+        second :@KernelLmx AlikeProbe\arena_path_to_ref_lmx\read(arena "build/probe/b.lmx")
+        if: second = 0
+            return: 2
+        again :uint64_t Tool\arena_lmx_to_uint64_t\digest(arena second)
+        Tool\arena_two_uint64_to_out\said(before after again)
+        return: Tool\arena_left_right_to_int\alike(arena first second)
+    ---
+    arena_path_to_ref_lmx:
+        arena :@KernelArena
+        path :@char
+        return: @KernelLmx
+        # the root the ONE method gives for the text of the file (L1Graph\arena_bytes_count_refusal\read: the Reader, then the Builder,
+        # as the tool reads); 0 where it is not read or the reader refuses it (said, and the document closed here)
+        read:
+            count :size_t 0U
+            bytes :@char Platform\path_out_count\read(path @count)
+            if: bytes = 0
+                return: 0
+            refusal :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes count @refusal)
+            if: root = 0 && refusal != 0
+                Platform\path_line_text_detail\report(path refusal\line refusal\message "")
+                Parser\document\close(refusal)
+            return: root
+        ---
+end: AlikeProbe

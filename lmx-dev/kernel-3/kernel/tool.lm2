@@ -108,7 +108,7 @@ Tool:
             at :size_t 0U
             while: left[at] != 0 && left[at] = right[at]
                 at := at + 1U
-            return: (cast: (int) (cast: (@byte) left[at])) - (cast: (int) (cast: (@byte) right[at]))
+            return: (cast: (int) (cast: (uchar) left[at])) - (cast: (int) (cast: (uchar) right[at]))
     ---
     pointers_kept_count:
         names :@@char

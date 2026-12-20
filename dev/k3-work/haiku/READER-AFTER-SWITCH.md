@@ -37,3 +37,31 @@ The eighteen further texts in coder's test are meant negatives and are not on th
   writer prints `10.0`. The case uses a double formal (`x * 4.0`); `float_fold` keeps the folded value as a case of its own.
 - `@int: item @base[1]`: the value is a cell of a typed block that is no name. The writer dropped it in silence. The case is
   `@int: item := @base[1]`; a check for the refusal of the unnamed cell is to be written (the writer refuses it with its place).
+
+## The reader-refused forms at the form gate battery, 21 December (helper)
+
+The form gate battery (dev/k3-work/helper/kernel-3/tests/fg_probes, 36 per-line probes + the gate
+samples) on main 20cb89948. The reader of this state refuses these lines with code 99 "form not
+written yet" — the spelling is not written in the reader, it is not a row of 0.8:
+
+| Line | The reader's words | Per the spec |
+| --- | --- | --- |
+| `char@: name 0` | a dereference glued before a bracket or a colon | rightly refused: the row 2 constructor after its base |
+| `int[]: values` | a question mark or a colon glued to what is next to it | rightly refused, row 2 |
+| `size_t[3]: sizes` | a question mark or a colon glued to what is next to it | rightly refused, row 2 |
+| `one :[1U]char` | a declaration whose TYPE goes on after its squares in another form | spec-valid (near_forms holds it); the suffix `U` after the bracket is not written |
+| `buffer :[limit]char` | a declaration whose TYPE goes on after its squares in another form | spec-valid: a named extent is obtained at run (html 2.7); not written |
+| `[]([2 3])int: shaped` | a bracket glued to what is no word | spec-valid: the prefix form of the 0.8 table; not written |
+| `***` raw text block (near_forms line 1) | a block text or a raw comment | spec-valid; the whole near_forms.lm2 does not read today |
+| `. . sub(reset)` (row1 sample, line 17) | a level dot | the grammar has the level dots (LMX_grammar.en.md:433, :527: leading dots set levels); this form is not written yet |
+
+The same battery, for the gate side: every refused probe fires its row (row 1 seven probes, row 2
+four, row 3 two, row 4 two, row 6 six); the clean probes pass (`p :@ (bytes + 1)`, a method named
+`call`, `created :@ (cast: (@) slot2)`, `value :@ (bytes + i * width)` among them); the kernel run
+is 115 files, 115 clean, 0 findings. The whole-file runs that the reader refuses: ref-row1 at the
+level-dot line, ref-row2 at `char@:`, ref-row6 at `[]([2 3])int:`, near_forms at the `***` block —
+the other lines of those files are covered by the per-line probes.
+
+## Moved to the helper
+
+- The TYPE of a folded number (coder's 19 texts, kinds R, I, S): Opus's word of 20 December 2026: fold.lm2 and static.lm2 belong to helper. The forms of reading (the Reader's own refusals above) stay here.

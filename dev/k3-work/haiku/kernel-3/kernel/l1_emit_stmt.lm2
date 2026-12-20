@@ -477,6 +477,10 @@ L1EmitStmt:
                             value := inside
                             value_from := 0U
                 else:
+                    # a typed block under a pointer TYPE (`@int: item := value`): its cells are the group of the Frame that holds the name
+                    @KernelLmx: typed_group := L1Graph\written_group\of(arena := arena, cell := cell)
+                    if: typed_group != 0
+                        value := typed_group
                     first :@@ L1Graph\slot_at\address(value 0U)
                     if: L1Graph\assign_sign\is(arena first) != 0
                         # int: item := value: the name is the target of the :=, and its second cell is the value
@@ -650,7 +654,7 @@ L1EmitStmt:
                 i := i + 1U
             if: held = 0
                 return: refusal\refuse(rule\control_binding(), name)
-            collision :int BindingControl\walk_code_list_slot_name_live_to_int\visible(calls list source slot name 0)
+            collision :int control_visible\visible(code := list, list := source, slot := slot, name := name)
             if: collision = -1
                 return: refusal\refuse(rule\memory(), 0)
             if: collision < 0
@@ -658,6 +662,90 @@ L1EmitStmt:
             if: collision != 0
                 return: refusal\refuse(rule\control_reserved(), name)
             return: 0
+    ---
+    # the visibility of a control name at a statement, written from the graph alone (the statement writer's own question, section 7m):
+    # a name is visible when a declaration of the lexical scope names it: the declarations before the statement in its list, and
+    # the declarations of the enclosing lists up to the method group, its formals included. 1 visible, 0 absent, -2 invalid
+    control_visible:
+        code :@KernelLmx
+        list :@KernelLmx
+        slot :@@
+        name :@KernelLmx
+        return: int
+        visible:
+            if: code = 0 || list = 0 || slot = 0 || name = 0
+                return: -2
+            if: control_rooted\of(code := code, list := list) = 0
+                return: -2
+            @KernelLmx: current := list
+            size_t: hops := 0U
+            while: current != 0 && hops < 64U
+                count :size_t L1Graph\slots\count(current)
+                size_t: at := 0U
+                while: at < count
+                    cell :@@ L1Graph\slot_at\address(current at)
+                    if: current = list && cell = slot
+                        break
+                    @KernelLmx: declared := control_declared\of(arena := arena, cell := cell)
+                    if: declared != 0 && control_same\test(a := declared, b := name) != 0
+                        return: 1
+                    at := at + 1U
+                if: current = code
+                    break
+                current := current\parent
+                hops := hops + 1U
+            return: 0
+    ---
+    # the name a cell declares: a single declaration names its own cell, a typed block (TYPE: name) names its first child
+    control_declared:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            if: L1Graph\declaration_cell\is(arena cell) != 0
+                return: L1Graph\cell_name\lookup(arena cell)
+            @KernelLmx: value := cell@
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @KernelLmx: head := L1Graph\cell_name\lookup(arena cell)
+            if: head = 0 || L1Text\ctype\of((cast: (@char) head\storage) length(head)) = 0
+                return: 0
+            first :size_t L1Graph\first_active\index(arena value 0U)
+            if: first >= L1Graph\slots\count(value)
+                return: 0
+            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+    ---
+    control_same:
+        a :@KernelLmx
+        b :@KernelLmx
+        return: int
+        test:
+            if: a = 0 || b = 0 || length(a) != length(b)
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) a\storage) (cast: (@char) b\storage) length(a)) != 0
+                return: 0
+            return: 1
+    ---
+    # the chain of parents from list reaches the method group code without a cycle (the rooted check of the binding control)
+    control_rooted:
+        code :@KernelLmx
+        list :@KernelLmx
+        return: int
+        of:
+            @KernelLmx: slow := list, fast := list
+            while: slow != code
+                if: slow = 0
+                    return: 0
+                slow := slow\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: slow != 0 && slow = fast && slow != code
+                    return: 0
+            return: 1
     ---
     control_record:
         target :@KernelLmx
@@ -723,6 +811,22 @@ L1EmitStmt:
             cell :@@ L1Graph\slot_at\address(source at)
             name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
             # an operation statement that the Builder names by its sign (the Frame of `x := a + b` is named `:=`): the table of the operations decides it
+            # an := sign with no value (`x :=`): its group holds the target only, so it is refused by its rule before the operation path
+            if: name != 0 && name_is\check(name ":=") != 0
+                @KernelLmx: sign_group := cell@
+                # the value is the second cell of the sign: absent, or a text with no bytes (the Reader's empty operand), is no value
+                size_t: no_value_count := 0U
+                if: sign_group != 0 && Records\value\type_of((cast: (@byte) sign_group)) = Types\arena_to_ref_lmx\structure(arena)
+                    no_value_count := L1Graph\slots\count(sign_group)
+                @KernelLmx: value_name := 0, value_group := 0
+                if: no_value_count >= 2U
+                    value_cell :@@ L1Graph\slot_at\address(sign_group 1U)
+                    value_name := L1Graph\cell_name\lookup(arena value_cell)
+                    value_group := value_cell@
+                if: sign_group = 0 || no_value_count < 2U || (value_name = 0 && (value_group = 0 || (Records\value\type_of((cast: (@byte) value_group)) != Types\arena_to_ref_lmx\structure(arena) && length(value_group) = 0U)))
+                    refusal\refuse(rule\no_value(), name)
+                    failed := 1
+                    return: at + 1U
             if: name != 0 && name_is\check(name ":=") != 0 && L1Graph\operation_use\use(arena operations cell) != 0
                 spaces\add()
                 return: operation_statement\body(source := source, at := at, end := end)

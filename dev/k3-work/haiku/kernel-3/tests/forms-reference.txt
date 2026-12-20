@@ -178,7 +178,7 @@ probe:
         @Ctx: e
         return: int
         run:
-            double: x 2.5
+            x :double 2.5
             return: (cast: (int) (x * 4.0))
 x * 4.0== float_fold 57 113 4
 struct: Ctx
@@ -299,7 +299,7 @@ probe:
         run:
             u :uchar 200
             return: 0
-unsigned char u = 200;== element_address 57 149 22
+unsigned char u = 200;== element_address 57 149 24
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -312,7 +312,7 @@ probe:
             base :@int 0
             @int: item := @base[1]
             return: 0
-int * item = &base[1];== door_assignment 57 117 17
+int * item = &(base[1]);== door_assignment 57 117 17
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -407,6 +407,6 @@ probe:
         return: int
         run:
             Frame_1: lm_a
-            Bridge_1: p cast: (Bridge_1) e\cells[0]
+            p :Bridge_1 cast: (Bridge_1) e\cells[0]
             return: p(e, @lm_a)
 Bridge_1 p = ((Bridge_1)(e->cells[0]));

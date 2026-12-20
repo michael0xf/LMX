@@ -429,7 +429,7 @@ L1Graph:
     ---
     # the declared name of a TYPE that a pointer heads over a Frame (`@c.FILE: f`: the pointer over the Frame `c.FILE`, which holds the name `f`):
     # the first cell of that Frame; 0 where the cell is no pointer over a Frame, so the other readers keep their own rules
-    written_name:
+    written_group:
         arena :@KernelArena
         cell :@@
         return: @KernelLmx
@@ -455,7 +455,7 @@ L1Graph:
                     word_first :size_t L1Graph\first_active\index(arena word_value 0U)
                     if: word_first >= L1Graph\slots\count(word_value)
                         return: 0
-                    return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(word_value word_first))
+                    return: word_value
                 if: marks < length(name)
                     return: 0
                 depth := depth + marks
@@ -467,4 +467,22 @@ L1Graph:
                     return: 0
                 current := L1Graph\slot_at\address(mark_value mark_first)
             return: 0
+    ---
+    # the name of a typed block that a pointer TYPE stands over (`@c.FILE: f`, `@int: item := value`): the first cell of the Frame
+    # that holds the name, or the target of its :=; 0 where the cell is no such block
+    written_name:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            @KernelLmx: group := L1Graph\written_group\of(arena := arena, cell := cell)
+            if: group = 0
+                return: 0
+            first :size_t L1Graph\first_active\index(arena group 0U)
+            if: first >= L1Graph\slots\count(group)
+                return: 0
+            first_cell :@@ L1Graph\slot_at\address(group first)
+            if: L1Graph\assign_sign\is(arena first_cell) != 0
+                return: L1Graph\assign_target\of(arena first_cell)
+            return: L1Graph\cell_name\lookup(arena first_cell)
     ---

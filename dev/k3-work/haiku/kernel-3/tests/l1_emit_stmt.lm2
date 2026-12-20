@@ -159,23 +159,22 @@ L1EmitStmtCheck:
                 return: 28
             if: written\expect("a[i] := v\n" "    a[i] = v;\n") != 0
                 return: 29
-            if: written\expect("\\p := v + 1\n" "    (*p) = v + 1;\n") != 0
+            if: written\expect("p@ := v + 1\n" "    (*p) = (v + 1);\n") != 0
                 return: 30
-            # a refused expression refuses its statement: no head is printed without its value
-            if: refused\expect("x := a b\n" L1EmitExpr\rule\operator_missing()) != 0
+            # x := a b is two statements of the list, the assignment x := a and the bare name b: the name is a link, not a statement
+            if: refused\expect("x := a b\n" L1EmitStmt\rule\not_a_statement()) != 0
                 return: 31
             if: refused\expect("return: a b\n" L1EmitExpr\rule\operator_missing()) != 0
                 return: 32
-            # the limits of := (section 7m): the graph gives a := statement no end, so its value runs to the end of the list and
-            # a statement after it meets the value where two operands meet, and is refused there
-            if: refused\expect("stack\\count := 0U\nf(0)\n" L1EmitExpr\rule\operator_missing()) != 0
+            # a := statement ends at its cell (the Reader gives its value as one cell of the list): the statement after it is its own
+            if: written\expect("stack\\count := 0U\nf(0)\n" "    (stack->count) = 0U;\n    f(0);\n") != 0
                 return: 33
-            if: refused\expect("p := 1\nq := 2\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: written\expect("p := 1\nq := 2\n" "    p = 1;\n    q = 2;\n") != 0
                 return: 34
             # regressions of the operand rule: a number and a call after an operand are refused, not written together
-            if: refused\expect("x := a 1\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: refused\expect("x := a 1\n" L1EmitStmt\rule\no_name()) != 0
                 return: 35
-            if: refused\expect("x := f(a) g(b)\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: written\expect("x := f(a) g(b)\n" "    x = f(a);\n    g(b);\n") != 0
                 return: 36
             # the rules that no case has shown yet: a := with no value, a bare name, a call through a dereference, and a step
             # after a dereferenced name (7l.4, items 4 and 10)

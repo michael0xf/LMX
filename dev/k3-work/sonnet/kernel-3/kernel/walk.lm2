@@ -1303,6 +1303,25 @@ Walk:
             LowerOut\text_count_to_int\spaces(text indent)
             LowerOut\text_lmx_to_int\add(text declared_name)
             LowerOut\text_word_to_int\add(text " :")
+            # a variable of a TYPE that an alias of a shape names (`chosen :@S …`, `S :: @Shape`): the @ of the declaration is the one level, the TYPE S is the function pointer that `fnptr: S …` makes in the
+            # declarations of the unit (the one level of the alias: semantics, the fourth example of the signatures, «S :: @SumData … passes a reference to the whole Structure»), so the word is written as S
+            word_ats :size_t Builder\word\ats(word)
+            if: word_ats != 0U && word_ats < length(word)
+                alias_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + word_ats length(word) - word_ats)
+                alias_word :@KernelLmx 0
+                if: alias_tail != 0
+                    alias_word := Walk\state_name_to_ref_lmx\aliased(state alias_tail)
+                if: alias_word != 0
+                    shape_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) alias_word\storage) + Builder\word\ats(alias_word) length(alias_word) - Builder\word\ats(alias_word))
+                    shape_found :@KernelLmx 0
+                    if: shape_tail != 0
+                        shape_found := Walk\state_name_to_ref_lmx\structure(state shape_tail)
+                    if: shape_found != 0 && Walk\state_group_to_int\declares_result(state shape_found) != 0
+                        word := alias_tail
+                        word_ats := word_ats - 1U
+                        while: word_ats > 0U
+                            LowerOut\text_char_to_int\put(text '@')
+                            word_ats := word_ats - 1U
             LowerOut\text_lmx_to_int\add(text word)
             if: body_cells = 2U
                 LowerOut\text_char_to_int\put(text ' ')
@@ -1448,6 +1467,103 @@ Walk:
                         if: LowerOut\text_lmx_to_int\add(text result_name) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
                             return: 2
                 at := at + 1U
+            return: 0
+        # the typedefs of the signatures that an alias names (`S :: @Shape`, Shape a group with inputs and a `return:`): one `fnptr: S (name :TYPE; …) result` for each, in the declarations of the unit.
+        # «Names and initializers do not participate in signature identity» (syntax.signature): the initializers are not written. Where holder is the root: the modules of the file are looked at one by
+        # one. 0 written, 1 where a refusal was made, 2 where memory is short
+        aliases:
+            arena :@KernelArena state\arena
+            colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
+            stars :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
+            modules :@@ (cast: (@@) holder\storage)
+            module_at :size_t 0U
+            while: module_at < length(holder)
+                if: Printer\arena_place\field(arena modules + module_at) = Printer\field\frame
+                    module :@KernelLmx (cast: (@KernelLmx) (modules + module_at)@)
+                    cells :@@ (cast: (@@) module\storage)
+                    at :size_t 0U
+                    while: at < length(module)
+                        if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = colons
+                            pair :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                            inner :@@ (cast: (@@) pair\storage)
+                            given :@@ inner + 1U
+                            if: length(pair) = 2U
+                                while: Printer\arena_place\field(arena given) = Printer\field\frame && Names\arena_slot\lookup(arena given) = stars
+                                    step :@KernelLmx (cast: (@KernelLmx) given@)
+                                    if: length(step) != 1U
+                                        break
+                                    given := (cast: (@@) step\storage)
+                                shape_name :@KernelLmx Names\arena_slot\lookup(arena given)
+                                shape :@KernelLmx 0
+                                look :size_t 0U
+                                while: shape_name != 0 && look < length(module) && shape = 0
+                                    if: Printer\arena_place\field(arena cells + look) = Printer\field\frame && Names\arena_slot\lookup(arena cells + look) = shape_name
+                                        shape := (cast: (@KernelLmx) (cells + look)@)
+                                    look := look + 1U
+                                if: shape != 0 && Walk\state_group_to_int\declares_result(state shape) != 0
+                                    if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
+                                        return: 2
+                                    index :size_t 0U
+                                    while: index < (cast: (size_t) -1)
+                                        state\want_name := 0
+                                        state\want_on := 1
+                                        state\want_at := index
+                                        total :size_t 0U
+                                        Walk\state_container_cell_size_to_int\before(state shape 0 @total)
+                                        state\want_on := 0
+                                        if: state\want_name = 0
+                                            break
+                                        if: index != 0U && LowerOut\text_word_to_int\add(text "; ") != 0
+                                            return: 2
+                                        if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
+                                            return: 2
+                                        typed_answer :int Walk\state_text_to_int\wanted_type(state text)
+                                        if: typed_answer = 1
+                                            return: 2
+                                        if: typed_answer != 0
+                                            state\wanted := state\want_name
+                                            Walk\state_form_to_int\note(state "header_type")
+                                            return: 1
+                                        index := index + 1U
+                                    if: LowerOut\text_word_to_int\add(text ") ") != 0
+                                        return: 2
+                                    result_text :int Walk\state_holder_text_to_int\result_type(state shape text 0U)
+                                    if: result_text != 0
+                                        return: result_text
+                                    if: LowerOut\text_char_to_int\put(text '\n') != 0
+                                        return: 2
+                        at := at + 1U
+                module_at := module_at + 1U
+            return: 0
+        # the TYPE of the `return:` of a group, a word under any number of @, written after nothing: `int`, `@char`; `void` where the group declares none or its TYPE is no word
+        result_type:
+            arena :@KernelArena state\arena
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "return") != 0
+                    result_holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: length(result_holder) = 1U
+                        result_cell :@@ (cast: (@@) result_holder\storage)
+                        pointers :size_t 0U
+                        while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "@") != 0
+                            step_holder :@KernelLmx (cast: (@KernelLmx) result_cell@)
+                            if: length(step_holder) != 1U
+                                break
+                            pointers := pointers + 1U
+                            result_cell := (cast: (@@) step_holder\storage)
+                        result_name :@KernelLmx Names\arena_slot\lookup(arena result_cell)
+                        if: result_name != 0 && length(result_name) != 0U
+                            while: pointers > 0U
+                                if: LowerOut\text_char_to_int\put(text '@') != 0
+                                    return: 2
+                                pointers := pointers - 1U
+                            if: LowerOut\text_lmx_to_int\add(text result_name) != 0
+                                return: 2
+                            return: 0
+                at := at + 1U
+            if: LowerOut\text_word_to_int\add(text "void") != 0
+                return: 2
             return: 0
     ---
     state_holder_up_text_to_int:

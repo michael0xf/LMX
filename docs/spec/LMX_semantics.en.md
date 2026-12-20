@@ -128,7 +128,7 @@ Explicit `copy`, `merge` and construction operations can create values under the
 <a id="graph-and-methods-binary"></a>
 In a Structure's representation, `parent` identifies the parent, `length` gives the number of elements and `storage` holds references to them. These relationships follow the source structure. Elements can be other Structures and primitive values in their own typed representation. Kernel tables retain their ordinary ownership.
 
-R0 holds a local pointer to its graph. Generated C contains methods and `include` directives; it has no static mirror of LMX data, global R0 pointer or artificial DATA=CODE structure; the C snapshot of the kernel also holds the commands that build its graph. Temporary references to source records and name mappings serve the current call without replacing the graph.
+R0 holds a local pointer to its graph. Generated C contains methods and `include` directives; it has no static mirror of LMX data, global R0 pointer or artificial DATA=CODE structure; the generated C of the kernel also holds the translated LMX code that builds its graph. Temporary references to source records and name mappings serve the current call without replacing the graph.
 
 <a id="pure-graph-and-execution"></a>
 ### The written graph and execution

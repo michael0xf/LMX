@@ -77,7 +77,7 @@ L3 поддерживает изменение графа, структурны�
 <a id="graph-and-methods-binary"></a>
 В представлении Structure поле `parent` задаёт родителя, `length` — число элементов, а `storage` — хранилище ссылок на них. Эти связи следуют исходной структуре. Элементами могут быть другие Structures и примитивные значения в собственном типизированном представлении. Таблицы ядра сохраняют своё обычное владение.
 
-R0 хранит локальный указатель на свой граф. Порождаемый C содержит методы и подключения `include`; в нём нет статического зеркала данных LMX, глобального указателя R0 или искусственной структуры DATA=CODE; отпечаток ядра в C содержит ещё и команды, которые строят его граф. Временные ссылки на исходные записи и отображения имён обслуживают текущий вызов и не заменяют граф.
+R0 хранит локальный указатель на свой граф. Порождаемый C содержит методы и подключения `include`; в нём нет статического зеркала данных LMX, глобального указателя R0 или искусственной структуры DATA=CODE; порождённый C ядра содержит ещё и переведённый код LMX, который строит его граф. Временные ссылки на исходные записи и отображения имён обслуживают текущий вызов и не заменяют граф.
 
 <a id="pure-graph-and-execution"></a>
 ### Записанный граф и действие при исполнении
@@ -178,7 +178,7 @@ Explicit `copy`, `merge` and construction operations can create values under the
 <a id="graph-and-methods-binary"></a>
 In a Structure's representation, `parent` identifies the parent, `length` gives the number of elements and `storage` holds references to them. These relationships follow the source structure. Elements can be other Structures and primitive values in their own typed representation. Kernel tables retain their ordinary ownership.
 
-R0 holds a local pointer to its graph. Generated C contains methods and `include` directives; it has no static mirror of LMX data, global R0 pointer or artificial DATA=CODE structure; the C snapshot of the kernel also holds the commands that build its graph. Temporary references to source records and name mappings serve the current call without replacing the graph.
+R0 holds a local pointer to its graph. Generated C contains methods and `include` directives; it has no static mirror of LMX data, global R0 pointer or artificial DATA=CODE structure; the generated C of the kernel also holds the translated LMX code that builds its graph. Temporary references to source records and name mappings serve the current call without replacing the graph.
 
 <a id="pure-graph-and-execution"></a>
 ### The written graph and execution

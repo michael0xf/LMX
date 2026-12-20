@@ -91,9 +91,9 @@ over: the code that worked through it is carried onto the mechanism that replace
 - Expansion of the DATA receivers of the source into stored fields.
 - The P0 tree kept as a second input of the translator.
 - A second model of the program inside the translator: a frontend that keeps its own description of the program,
-  lowers it by its own functions and feeds an execution route of its own. The commands that build the kernel's
-  graph in its C snapshot are not such a model: a tool of the kernel, written in LMX, prints them from the
-  one graph in memory, and they call the constructors of `graph`
+  lowers it by its own functions and feeds an execution route of its own. The code that builds
+  the kernel's graph at the start of its binary is not such a model: it is a tool written in LMX, translated as
+  any LMX, and it calls the constructors of `graph`
   ([builder and consumers](kernel-implementation.en.md#contract)).
 
 <a id="source-tree"></a>
@@ -145,7 +145,7 @@ path.
 | `records` | The one writer and the one restorer of a leaf, `uninit` of a scalar or a pointer as a TypeRef alone, the instance descriptor an Array obtains when its place is filled, the flat Lmx header, storage of Structures and Arrays, fixed and dynamic allocation, resize. | [value records](kernel-implementation.en.md#value-record) · [Lmx](kernel-implementation.en.md#lmx) · [Array storage](ARRAY_STORAGE.en.md) |
 | `names` | Canonical identifier strings and the table `{value address → name}`. The stored value address yields its name directly; the owner and occurrence number identify a particular occurrence among repeated references. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
 | `parser` | P0: one parser that reads the square brackets as written structure, with Mix documents, literals, levels and written boundaries. It keeps every Frame and group as written; indentation determines nesting without waiting for semantic terminators. `return` and `end` are ordinary names. | [grammar](../../html/LMX_grammar.en.md) · [square contract](BRACKET_SUBPARSER.en.md) |
-| `graph` | The builder of the clean graph, the constructors that the commands of the kernel's snapshot call, `sys.toLmx` and `sys.fromLmx`. The builder uses the common grouper to fold known built-in expressions and records primitive values and slot names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
+| `graph` | The builder of the clean graph, the constructors that the kernel's own start calls, `sys.toLmx` and `sys.fromLmx`. The builder uses the common grouper to fold known built-in expressions and records primitive values and slot names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
 | `expression` | The one semantic grouper, operator shapes and priorities, consumption by the operation's contract. | §5 · [grouping algorithm](EXPRESSION_ALGORITHM.md) |
 | `binding` | The namespace walker, visibility, resolution of the target, DATA frames, the one actual sequence, admission by `satisfies`, `required`, `context`, logical places. Both consumers use it. | §3, §4 · [call and DATA](kernel-implementation.en.md#call-receivers) · [DATA frames](kernel-implementation.en.md#retained-data-frame) |
 | `translator` | The same graph to L1: the general entry of a native method that takes a node of the clean graph, direct C entries for known calls and for machine L2 methods, native descriptors and their table, `sys.check`, `sys.translate`, `sys.compile`. | §8 · [native](kernel-implementation.en.md#native) · [interpreter calls native](kernel-implementation.en.md#interpreter) |

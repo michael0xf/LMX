@@ -27,10 +27,25 @@ written. Sizes wait for coder's counts and are marked so. I ran nothing; every l
 
 ([the entry](../../../LMX_blog/2026-12-20-kernel-graph-built-by-commands.md).)
 
-**Corrected by the last of these.** I had read «между L2 и Си как всегда лежит L1» as «the tool writes L1» and put
-it on this page and into the documents. It says only that L1 is the common road by which L2 is translated, the
-tool's own code included. The tool is written in LMX and prints C commands. My derivation that a native test is a
-snapshot of the same kind is withdrawn with it.
+«"Инструмент печатает C" -- тут прикол который ты никак не можешь понять. ЗАЧЕМ ЭТОМУ ИНСТРУМЕНТУ ПЕЧАТАТЬ СИ ЕСЛИ
+LMX->L1->СИ ПЕЧАТАЕТ ТРАНСЛЯТОР????!!!!!  Прикол в том что изначально это программ на LMX!!! Это тот же самый принцип что
+с Си-отпечатком ядра. Этот отпечаток не хранится нигде и не генерируется каким-то особым инструментом!!! Это тупо тот же
+самый генерированный L2->L1->Си который просто перенесли между платформами в случае необходимости запуска на новой
+платформе. С бинарником аналогичная ситуация-- вам чтобы запустить бинарник надо напечатать этот граф -- ну так эти
+команды не требуется второй раз компилировать!!! :)))) Это просто тулза на LMX которая в откомпилированном состоянии
+_СТРОИТ ГРАФ В ПАМЯТИ БЕЗ ПАРСИНГА_!!!! ЭТО ОЧЕНЬ ВАЖНО ПОТОМУ ЧТО ЭТО ПРВЕРКА ЗАЯВЛЕННЫХ ВОЗМОЖНОСТЕЙ ЯЗЫКА!!!»
+
+**The point, which I had wrong twice** («the tool writes L1», then «the tool prints C»):
+
+- The commands that build the graph are a **program in LMX**: code that calls the common constructors.
+- The ordinary translator turns it into L1 and C with the rest of the kernel. Nothing but the translator prints L1
+  or C. It is compiled once, with the kernel; at a start it only runs, and builds the graph without parsing.
+- The C snapshot of the kernel is no product of its own and no special tool makes it: it is that same generated
+  C, carried to another platform when the kernel has to start there.
+- It is a proof of the language: LMX code builds its own graph, and the kernel is an ordinary LMX program.
+
+**D**, the one thing his words leave implicit: the program for so many cells is not written by hand; the tool,
+itself LMX, writes it from the graph in memory as LMX source, and that source is translated as any other.
 
 ## 1. Where to look
 
@@ -38,7 +53,7 @@ snapshot of the same kind is withdrawn with it.
    `dev/leaf_writer/opus/l1/tree13/src/l2src/l2_graph_tool.lm2` (described in
    `design/stage-3-translator/INVENTORY.md:44` and `:170`). It walks a graph in memory and prints commands that build
    the same graph: `lm_graph_emit_name_row` (`:61`), `lm_graph_emit_node` (`:73`), `lm_graph_emit_type_reference`
-   (`:254`), `lm_graph_emit_value` (`:290`), `lm_graph_emit_parents` (`:301`). What it prints is L1 (the new tool prints C): lines such
+   (`:254`), `lm_graph_emit_value` (`:290`), `lm_graph_emit_parents` (`:301`). What it writes is source of the L2 chain of that day, which is the form wanted now: lines such
    as `l2_gv7: lmx_graph_word(l2_g, …)` and `if: lmx_graph_put_in(l2_g, holder, 2U, l2_gv7) != 0`. It shows the
    order (types, nodes, names, parents) and how a shared reference is written once (a map from an address already
    written to its number).
@@ -67,13 +82,14 @@ Take the method from 1 and 2, not the code: their names are of the former kernel
   test: the two are compared cell by cell.
 - It is a tool of the kernel like the others: a file of its own in `kernel/`, a test of its own, usable by anyone,
   maintained by us. No mode of the translator and no property of the language.
-- It is written in LMX and prints C commands. The commands are split, a function for each file of the snapshot.
+- It is written in LMX and writes LMX. Its output is split, a file of methods for each kernel file of that part.
 
 ## 3. The seam: one walk, two outputs
 
 **The tool is the walk of `sys.toLmx` with another output.** Both go over the same graph in memory, cell after cell,
 and each has to know of every cell the same five things: its kind, its name, its TYPE, its value, and whether its
-address was met before. `sys.toLmx` writes them as LMX text; the tool writes them as C calls of the constructors.
+address was met before. `sys.toLmx` writes them as LMX DATA, which is parsed again; the tool writes them as LMX CODE, calls of the
+constructors, which is compiled.
 
 How the Printer stands today (`kernel/printer.lm2`, 1300 lines): the walk and the layout are one piece. The jobs on
 its stack are jobs of the page (`lines`, `inline`, `parts`, `text`, `closed`), and the methods that take the next
@@ -108,7 +124,7 @@ text of `sys.toLmx` are equal, cell by cell. It is the proof of point 4 of
   starts, and a command names one of them, as the bootstrap's `types[]` does.
 - **The native entry of a method.** In a snapshot the graph and the functions are one C, so the command that builds
   the Structure of a method can be followed by one that gives its function to the table «Structure → native entry»,
-  by the C name of the method; the C linker resolves it and nothing is looked up by name at the start. For a
+  by naming the method in LMX, as any code names one; the C linker resolves it and nothing is looked up by name at the start. For a
   program raised by `sys.fromLmx` the binding by saved descriptors stays as in
   [PROGRAM-GRAPH](PROGRAM-GRAPH-20261220.md).
 
@@ -135,11 +151,11 @@ they save is about eleven seconds of reading at every start of the kernel's bina
 **The 148,000 cells are of the whole kernel text.** The commands cover only the files of the snapshot («ровно для
 той части ядра которая требуется как Си-отпечаток»); which files those are is the lead's list, and it sets the size.
 
-**Not measured, and it decides the form of the commands:** how long the C of the constructor calls is, how long
-TinyCC takes for it, and how long it runs at the start.
+**Not measured, and it decides the form of the commands:** how long the LMX of the constructor calls is, how long
+the translator and TinyCC take for it, and how long it runs at the start.
 
-The order of work that follows (**D**): write the plain form first, one constructor call for a cell, a function for
-each file of the snapshot, because it needs nothing new. Measure the three numbers. Only if they are heavy, make the
+The order of work that follows (**D**): write the plain form first, one constructor call for a cell, a file of
+methods for each kernel file of that part, because it needs nothing new. Measure the three numbers. Only if they are heavy, make the
 commands compact: rows of data and one ordinary method of the kernel that replays them, which is what the
 bootstrap's 3.56 ms show to be cheap. That is an optimisation, and it comes after the test of the plain form.
 

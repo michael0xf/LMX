@@ -138,7 +138,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Graph builder | Group expressions, fold known primitive values and associate names with value addresses | The Lmx graph, typed records and name table |
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
-| Program start | Build the graph from the program's text with the common parser and graph builder; restore native bindings in existing call tables | The clean graph and legitimate arena tables |
+| Snapshot of the kernel | Build the kernel's graph in memory by generated commands that call the common constructors, without parsing LMX | The one graph of its L3 Thread and legitimate arena tables |
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -148,12 +148,15 @@ The translator resolves names, applies modifiers and checks known requirements. 
 
 An explicit graph read or write in L2 becomes a memory access by address. Native L2 tracks neither reads nor writes. A newly compiled entry takes effect at `endturn` after explicit compilation. [Native L2](LMX_semantics.en.md#native-l2-addresses).
 
-A program is its graph and a binary of compiled methods; the generated C holds no graph. At start the
-common parser and graph builder build the graph once from the program's text, which lies beside the
-binary. No generated method constructs the graph, and no static DATA replica or second prepared program
-stands alongside it. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
-mail uses the common graph allocation and ownership mechanisms. The start executes no arbitrary
-initializers or `test` to prepare future calls. Constant property acquisition, admission, or DATA consumption uses its own
+The C snapshot of the kernel builds the kernel's graph in memory by commands. A tool of the kernel, written in
+LMX, prints them from the graph in memory; they call the common constructors, and no LMX is parsed at that start.
+The kernel uses the tool for one thing only: the start of the kernel's own binary, for exactly the part of the
+kernel that is its C snapshot, which is carried to another platform and completes its own build there. A graph
+built by these commands differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its
+L3 Thread: `sys.toLmx` writes it at any moment, the full self-build starts from that text through `sys.fromLmx`,
+and `sys.fromLmx` can replace it. An ordinary program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or `test` to
+prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
+mail uses the common graph allocation and ownership mechanisms. Constant property acquisition, admission, or DATA consumption uses its own
 ordinary namespace operation; its results do not replace source receivers.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a

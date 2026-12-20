@@ -194,6 +194,7 @@ def check_ctrl(listing):
         index=fields[0].decode();attrs=b' '.join(fields[2:]).decode()
         name=path.decode()
         if '-text' in attrs or name.startswith('dev/mixa_sandbox/'):continue
+        if not (ROOT/name).exists():continue  # removed in the working tree and not committed yet: no bytes to check
         data=(ROOT/name).read_bytes()
         allowed=CTRL_BYTES.get(name,set())
         if name.startswith(CTRL_C99+'vendor/cephes/') and name.endswith(('.c','.h')):allowed=allowed|{0x0C}

@@ -133,7 +133,8 @@ UnitDeclarations:
                     return: 1
             return: 0
         # the registries that stand at the root of a module, written into the declarations as the printers read them: a layout, as the struct forms of its records, and a tls registry (the OS-thread-local
-        # places) as it was written; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
+        # places) as it was written; a registry of prototypes (the C doors, kernel/atomic_doors.lm2) as it was written too, for the head of the unit prints
+        # them by its own route; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
         registries:
             items :@@ (cast: (@@) top\storage)
             item :size_t 0U
@@ -143,12 +144,12 @@ UnitDeclarations:
                 if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena here)
-                if: (Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0
+                if: (Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0 || Printer\arena_name_word\equals(arena name "prototype") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0
                     if: Printer\arena_name_word\equals(arena name "layout") != 0
                         written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
                         if: written != 0
                             return: written
-                    if: Printer\arena_name_word\equals(arena name "tls") != 0
+                    if: Printer\arena_name_word\equals(arena name "tls") != 0 || Printer\arena_name_word\equals(arena name "prototype") != 0
                         spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena here)
                         if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
                             return: 1

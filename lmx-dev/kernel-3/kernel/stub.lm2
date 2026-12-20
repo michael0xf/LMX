@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
+# the `main` of the product in two ordinary methods of the kernel, which the walk writes like every method and names as it names the
+# others. start makes the Thread the program runs on: one Message with its arena, one empty root Structure, the bare Thread on it (a
+# Thread record and nothing of the mail, the schedule, the manager or the API tables), and the launch record {mainArgs, environment} —
+# the arguments of the program and its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases
+# what it took and answers 0, and `main` answers 70. finish releases what start took and answers the exit value of the program. Between
+# the two, `main` calls the function of R0 with the Thread as its one runtime parameter (nothing is made current).
+#
+# The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
+# three calls, and reaches these two methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
+# tests/tool_entry.lm2: the bootstrap prints a `main` of its own.
+Stub:
+    import: @layout
+    start:
+        argc :int
+        argv :@@char
+        return: @KernelLmx
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 0
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Ownership\arena\release(canonical)
+                return: 0
+            root :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            thread :@KernelLmx Message\arena_graph\thread(arena root)
+            # the launch record: the arguments of the program and its environment
+            record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
+            @KernelLmx:
+                arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))
+                environment := ExecutorMail\arena\create(arena)
+            if: thread = 0 || record = 0 || arguments = 0 || environment = 0
+                Ownership\arena\release(arena)
+                Ownership\arena\release(canonical)
+                return: 0
+            # one entry of the record for each argument of the program
+            slots :@@ (cast: (@@) arguments\storage)
+            index :int 0
+            while: index < argc
+                bytes :@char argv[index]
+                argument :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
+                if: argument = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                slots[index] := argument
+                index += 1
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            settings\mainArgs := arguments
+            settings\environment := environment
+            # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit
+            # take the target of an assignment
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            fields\launch[0] := RuntimeRecords\arena_value_to_ref_ref\make(arena record)
+            return: thread
+        ---
+    finish:
+        thread :@KernelLmx
+        result :int
+        return: int
+        run:
+            # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
+            # here and nowhere before
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            if: arena = 0
+                return: result
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            Ownership\arena\release(arena)
+            if: canonical != 0
+                Ownership\arena\release(canonical)
+            return: result
+        ---
+end: Stub

@@ -1,0 +1,662 @@
+== number_integer_operand 7 88 2
+a + 1U
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "1U~"
+== number_floating_operand 8 89 2
+a + 0.1
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "0.1~"
+== number_hexadecimal_operand 9 90 2
+a & 0x10
+structure fields=1
+  frame head="&" body=structure fields=2
+    atom "a"
+    atom "0x10~"
+== number_two_operands 6 30 2
+1 + 2
+structure fields=1
+  atom "3"
+== number_under_a_sign 3 31 2
+-5
+structure fields=1
+  atom "-5"
+== number_actual_of_a_call 5 74 2
+f(5)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom "5~"
+== number_returned 10 79 2
+return: 0
+structure fields=1
+  frame head="return" body=structure fields=1
+    atom "0~"
+== character_typed_at_once 8 88 2
+a = 'x'
+structure fields=1
+  frame head="=" body=structure fields=2
+    atom "a"
+    atom "'x'"
+== number_elements_of_an_array_literal_are_read_for_the_element_type 25 172 2
+rows :[][]int [1 2; 3 4]
+structure fields=1
+  frame head="[][]int" body=structure fields=2
+    atom "rows"
+    Square structure fields=4
+      atom "1"
+      atom "2"
+      atom "3"
+      atom "4"
+== number_floating_for_an_integer_place_keeps_every_digit 31 108 2
+x :longlong 9007199254740993.0
+structure fields=1
+  frame head="longlong" body=structure fields=2
+    atom "x"
+    atom "9007199254740993"
+== number_floating_for_the_largest_integer_place_keeps_every_digit 36 113 2
+x :ulonglong 18446744073709551615.0
+structure fields=1
+  frame head="ulonglong" body=structure fields=2
+    atom "x"
+    atom "18446744073709551615"
+== fold_sum_of_two_integers_is_named_by_its_value 6 30 2
+2 + 2
+structure fields=1
+  atom "4"
+== fold_priority_is_the_grouper_s 10 30 2
+1 + 2 * 3
+structure fields=1
+  atom "7"
+== fold_a_group_around_a_folded_operand_goes_with_it 12 30 2
+(1 + 2) * 3
+structure fields=1
+  atom "9"
+== fold_a_group_around_a_folded_operand_of_an_operation_that_stays 12 86 2
+a + (1 + 2)
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "3"
+== fold_the_left_operation_stays_where_its_operand_is_a_name 10 148 2
+a + 1 + 2
+structure fields=1
+  frame head="+" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "1~"
+    atom "2~"
+== fold_an_actual_of_a_call_is_finished 9 73 2
+f(2 + 2)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom "4"
+== fold_beside_a_call_the_group_goes_and_the_call_stays 15 131 2
+f(x) + (2 + 2)
+structure fields=1
+  frame head="+" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    atom "4"
+== fold_the_right_side_of_an_assignment_is_finished 11 87 2
+x := 2 + 2
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "4"
+== fold_a_comparison_beside_a_name_has_a_finished_right_side 10 86 2
+a = 1 + 2
+structure fields=1
+  frame head="=" body=structure fields=2
+    atom "a"
+    atom "3"
+== fold_a_return_value_is_finished 14 78 2
+return: 2 + 3
+structure fields=1
+  frame head="return" body=structure fields=1
+    atom "5"
+== fold_the_declared_value_of_a_declaration_is_finished 13 88 2
+x :int 1 + 2
+structure fields=1
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "3"
+== fold_a_negative_declared_value_is_the_one_a_declaration_writes 10 101 2
+x :int -5
+structure fields=1
+  frame head="int" body=structure fields=3
+    atom "x"
+    atom "-"
+    atom "5"
+== fold_the_operation_that_has_a_name_stays_and_its_known_operand_is_finished 10 86 2
+a + 1 * 2
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "2"
+== fold_a_known_operation_is_finished_inside_an_unknown_one 14 148 2
+a * 2 + 3 * 4
+structure fields=1
+  frame head="+" body=structure fields=2
+    frame head="*" body=structure fields=2
+      atom "a"
+      atom "2~"
+    atom "12"
+== fold_division_rounds_toward_zero 6 30 2
+7 / 2
+structure fields=1
+  atom "3"
+== fold_the_remainder_has_the_sign_of_the_dividend 7 31 2
+-7 % 2
+structure fields=1
+  atom "-1"
+== fold_the_quotient_of_a_negative_number 7 31 2
+-7 / 2
+structure fields=1
+  atom "-3"
+== fold_two_signs_before_a_number 6 30 2
+-(-5)
+structure fields=1
+  atom "5"
+== fold_a_minus_before_a_sum 7 30 2
+-1 + 2
+structure fields=1
+  atom "1"
+== fold_a_hexadecimal_number_is_an_int 9 31 2
+0x10 + 1
+structure fields=1
+  atom "17"
+== fold_an_unsigned_operand_makes_the_sum_unsigned 7 31 2
+1U + 2
+structure fields=1
+  atom "3U"
+== fold_a_long_operand_makes_the_sum_long 7 31 2
+1 + 2L
+structure fields=1
+  atom "3L"
+== fold_the_sum_beyond_an_int_of_two_open_numbers_is_exact 15 39 2
+2147483647 + 1
+structure fields=1
+  atom "2147483648"
+== fold_the_sum_that_a_long_long_holds_is_finished 17 41 2
+2147483647 + 1LL
+structure fields=1
+  atom "2147483648LL"
+== fold_a_difference_of_a_long_long_is_negative_and_named_with_its_minus 17 42 2
+0 - 2147483648LL
+structure fields=1
+  atom "-2147483648LL"
+== fold_a_difference_of_an_unsigned_keeps_the_low_bits 7 40 2
+1 - 2U
+structure fields=1
+  atom "4294967295U"
+== fold_a_division_by_zero_stays 6 88 2
+1 / 0
+structure fields=1
+  frame head="/" body=structure fields=2
+    atom "1~"
+    atom "0~"
+== fold_a_remainder_by_zero_stays 6 88 2
+1 % 0
+structure fields=1
+  frame head="%" body=structure fields=2
+    atom "1~"
+    atom "0~"
+== fold_a_shift_of_an_open_number_is_exact 8 42 2
+1 << 40
+structure fields=1
+  atom "1099511627776"
+== fold_a_shift_of_a_long_long_is_finished 10 44 2
+1LL << 40
+structure fields=1
+  atom "1099511627776LL"
+== fold_a_shift_is_of_the_promoted_left_side 7 31 2
+1 << 4
+structure fields=1
+  atom "16"
+== fold_a_shift_right 9 31 2
+256 >> 4
+structure fields=1
+  atom "16"
+== fold_a_shift_to_the_top_bit_of_an_unsigned_long_long 11 51 2
+1ULL << 63
+structure fields=1
+  atom "9223372036854775808ULL"
+== fold_the_sum_of_two_unsigned_long_longs_keeps_the_low_bits 31 33 2
+18446744073709551615ULL + 1ULL
+structure fields=1
+  atom "0ULL"
+== fold_a_comparison_is_an_int 6 30 2
+1 < 2
+structure fields=1
+  atom "1"
+== fold_a_comparison_that_does_not_hold_is_zero 6 30 2
+2 < 1
+structure fields=1
+  atom "0"
+== fold_equality_is_written_with_one_sign 6 30 2
+3 = 3
+structure fields=1
+  atom "1"
+== fold_inequality 7 30 2
+3 != 3
+structure fields=1
+  atom "0"
+== fold_a_logical_and 7 30 2
+1 && 0
+structure fields=1
+  atom "0"
+== fold_a_logical_or 7 30 2
+1 || 0
+structure fields=1
+  atom "1"
+== fold_a_negation_is_an_int 3 30 2
+!5
+structure fields=1
+  atom "0"
+== fold_a_negation_of_zero 3 30 2
+!0
+structure fields=1
+  atom "1"
+== fold_a_complement_of_an_int 3 31 2
+~0
+structure fields=1
+  atom "-1"
+== fold_a_complement_of_an_unsigned 4 40 2
+~0U
+structure fields=1
+  atom "4294967295U"
+== fold_a_bit_and 8 30 2
+12 & 10
+structure fields=1
+  atom "8"
+== fold_a_bit_or 8 31 2
+12 | 10
+structure fields=1
+  atom "14"
+== fold_a_bit_xor 8 30 2
+12 ^ 10
+structure fields=1
+  atom "6"
+== fold_a_character_is_an_open_number 8 31 2
+'a' + 1
+structure fields=1
+  atom "98"
+== fold_a_minus_before_a_character 5 32 2
+-'a'
+structure fields=1
+  atom "-97"
+== fold_a_character_equals_its_code 9 30 2
+'a' = 97
+structure fields=1
+  atom "1"
+== fold_a_sum_of_two_floating_numbers_is_exact 10 32 2
+1.5 + 2.5
+structure fields=1
+  atom "4.0"
+== fold_an_integer_beside_a_floating_number_is_floating 8 32 2
+1 + 2.5
+structure fields=1
+  atom "3.5"
+== fold_the_declared_value_in_a_group_is_finished 15 88 2
+x :int (2 + 2)
+structure fields=1
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "4"
+== fold_a_return_beside_a_name_has_the_documented_graph 20 138 2
+return: x + (2 + 2)
+structure fields=1
+  frame head="return" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "x"
+      atom "4"
+== fold_the_branches_of_a_conditional_are_finished_and_the_conditional_waits_for_its_condition 18 100 2
+a ? 1 + 1 : 2 * 3
+structure fields=1
+  frame head="?:" body=structure fields=3
+    atom "a"
+    atom "2"
+    atom "6"
+== fold_a_compound_assignment_has_a_finished_right_side 11 87 2
+n += 2 * 3
+structure fields=1
+  frame head="+=" body=structure fields=2
+    atom "n"
+    atom "6"
+== fold_a_negative_number_is_assigned 8 88 2
+x := -1
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "-1"
+== fold_a_negative_number_is_returned 11 79 2
+return: -1
+structure fields=1
+  frame head="return" body=structure fields=1
+    atom "-1"
+== fold_a_logical_and_whose_right_side_is_a_call_stays_whole 10 133 2
+0 && f(x)
+structure fields=1
+  frame head="&&" body=structure fields=2
+    atom "0~"
+    frame head="f" body=structure fields=1
+      atom "x"
+== fold_a_logical_or_whose_right_side_is_a_call_stays_whole 10 133 2
+1 || f(x)
+structure fields=1
+  frame head="||" body=structure fields=2
+    atom "1~"
+    frame head="f" body=structure fields=1
+      atom "x"
+== fold_a_conditional_with_a_known_condition_drops_the_arm_that_is_a_call 13 31 2
+1 ? 2 : f(x)
+structure fields=1
+  atom "2~"
+== fold_the_least_int 16 40 2
+-2147483647 - 1
+structure fields=1
+  atom "-2147483648"
+== fold_the_complement_that_is_the_least_int 12 40 2
+~0x7fffffff
+structure fields=1
+  atom "-2147483648"
+== fold_the_least_long_long 27 51 2
+-9223372036854775807LL - 1
+structure fields=1
+  atom "-9223372036854775808LL"
+== fold_a_block_condition_is_finished 10 74 2
+if: 1 + 1
+structure fields=1
+  frame head="if" body=structure fields=1
+    atom "2"
+== fold_a_product_beyond_an_int_of_two_open_numbers_is_exact 14 39 2
+65536 * 65536
+structure fields=1
+  atom "4294967296"
+== fold_a_shift_of_an_open_number_to_the_top_bit 8 48 2
+1 << 63
+structure fields=1
+  atom "9223372036854775808"
+== fold_a_shift_of_an_open_number_by_the_widest_stays 8 90 2
+1 << 64
+structure fields=1
+  frame head="<<" body=structure fields=2
+    atom "1~"
+    atom "64~"
+== fold_a_sum_of_open_numbers_beyond_64_bits_stays 25 110 2
+18446744073709551615 + 1
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "18446744073709551615ULL~"
+    atom "1~"
+== fold_a_difference_of_open_numbers_above_the_greatest_long_long_is_exact 25 49 2
+18446744073709551615 - 1
+structure fields=1
+  atom "18446744073709551614"
+== fold_an_open_difference_is_negative 6 31 2
+0 - 5
+structure fields=1
+  atom "-5"
+== fold_an_open_value_that_no_type_holds_stays 28 106 2
+0 - 9223372036854775808 - 1
+structure fields=1
+  frame head="-" body=structure fields=2
+    atom "-9223372036854775808"
+    atom "1~"
+== fold_an_open_number_beside_an_unsigned_keeps_the_low_bits 8 31 2
+-1 + 2U
+structure fields=1
+  atom "1U"
+== fold_a_comparison_beside_an_unsigned_is_made_in_the_unsigned 8 30 2
+-1 < 1U
+structure fields=1
+  atom "0"
+== fold_zero_minus_an_unsigned_keeps_the_low_bits 7 40 2
+0 - 1U
+structure fields=1
+  atom "4294967295U"
+== fold_a_signed_overflow_keeps_the_low_bits 28 51 2
+9223372036854775807LL + 1LL
+structure fields=1
+  atom "-9223372036854775808LL"
+== fold_a_typed_shift_by_the_width_stays 9 91 2
+1U << 32
+structure fields=1
+  frame head="<<" body=structure fields=2
+    atom "1U~"
+    atom "32~"
+== fold_an_open_number_beside_a_long_long_takes_the_type_that_holds_its_value 17 41 2
+4294967296 + 1LL
+structure fields=1
+  atom "4294967297LL"
+== fold_a_character_beside_an_unsigned_is_open_then_typed 9 32 2
+'a' + 1U
+structure fields=1
+  atom "98U"
+== fold_two_characters_are_open_numbers 10 32 2
+'a' + 'b'
+structure fields=1
+  atom "195"
+== fold_the_declared_value_beyond_an_int_is_exact 27 102 2
+x :longlong 2147483647 + 1
+structure fields=1
+  frame head="longlong" body=structure fields=2
+    atom "x"
+    atom "2147483648"
+== fold_a_shift_right_of_a_negative_open_number_rounds_down 8 31 2
+-5 >> 1
+structure fields=1
+  atom "-3"
+== fold_the_complement_of_a_negative_open_number 6 30 2
+~(-5)
+structure fields=1
+  atom "4"
+== fold_a_bit_operation_on_a_negative_open_number_stays 9 90 2
+-1 & 255
+structure fields=1
+  frame head="&" body=structure fields=2
+    atom "-1"
+    atom "255~"
+== fold_a_sum_that_a_binary_floating_number_cannot_hold_is_exact 10 32 2
+0.1 + 0.2
+structure fields=1
+  atom "0.3"
+== fold_a_product_of_a_decimal_and_an_integer_is_exact 8 32 2
+0.1 * 3
+structure fields=1
+  atom "0.3"
+== fold_a_sum_of_binary_fractions 11 33 2
+0.5 + 0.25
+structure fields=1
+  atom "0.75"
+== fold_a_floating_product_whose_value_is_whole_keeps_its_point 8 32 2
+1.5 * 2
+structure fields=1
+  atom "3.0"
+== fold_a_quotient_that_is_a_finite_decimal 8 33 2
+1 / 4.0
+structure fields=1
+  atom "0.25"
+== fold_a_quotient_with_an_exponent 8 34 2
+1e3 / 8
+structure fields=1
+  atom "125.0"
+== fold_a_negative_floating_number_is_one_number 5 33 2
+-0.5
+structure fields=1
+  atom "-0.5"
+== fold_a_difference_that_is_zero 10 32 2
+0.5 - 0.5
+structure fields=1
+  atom "0.0"
+== fold_a_negative_quotient 11 33 2
+-1.5 / 0.5
+structure fields=1
+  atom "-3.0"
+== fold_the_group_of_a_floating_operation_goes_with_it 17 32 2
+(0.5 + 0.25) * 4
+structure fields=1
+  atom "3.0"
+== fold_a_large_result_takes_an_exponent 10 33 2
+1e20 * 10
+structure fields=1
+  atom "1e21"
+== fold_a_small_result_takes_an_exponent 14 33 2
+0.000001 / 10
+structure fields=1
+  atom "1e-7"
+== fold_a_small_result_keeps_a_point 15 38 2
+0.00001 * 1.25
+structure fields=1
+  atom "0.0000125"
+== fold_a_small_result_with_a_fraction_takes_an_exponent 17 36 2
+0.0000001 * 1.25
+structure fields=1
+  atom "1.25e-7"
+== fold_a_large_result_with_a_fraction_takes_an_exponent 10 35 2
+1e20 * 15
+structure fields=1
+  atom "1.5e21"
+== fold_a_comparison_of_floating_numbers_is_open_true 8 30 2
+0.5 < 1
+structure fields=1
+  atom "1"
+== fold_a_comparison_of_floating_numbers_is_open_false 8 30 2
+1.5 < 1
+structure fields=1
+  atom "0"
+== fold_the_equality_of_decimals_is_exact 16 30 2
+0.1 + 0.2 = 0.3
+structure fields=1
+  atom "1"
+== fold_not_of_a_floating_number 5 30 2
+!0.5
+structure fields=1
+  atom "0"
+== fold_not_of_a_floating_zero 5 30 2
+!0.0
+structure fields=1
+  atom "1"
+== fold_and_of_floating_numbers 9 30 2
+0.5 && 1
+structure fields=1
+  atom "1"
+== fold_or_of_floating_zero_and_zero 9 30 2
+0.0 || 0
+structure fields=1
+  atom "0"
+== fold_the_declared_value_is_a_floating_number 19 93 2
+x :float 0.1 + 0.2
+structure fields=1
+  frame head="float" body=structure fields=2
+    atom "x"
+    atom "0.3f"
+== fold_a_conditional_with_a_true_condition_is_its_first_arm 10 31 2
+1 ? 2 : 3
+structure fields=1
+  atom "2~"
+== fold_a_conditional_with_a_false_condition_is_its_second_arm 10 31 2
+0 ? 1 : 2
+structure fields=1
+  atom "2~"
+== fold_a_conditional_with_a_floating_condition 12 31 2
+0.5 ? 7 : 8
+structure fields=1
+  atom "7~"
+== fold_a_conditional_with_a_floating_zero_condition 12 31 2
+0.0 ? 7 : 8
+structure fields=1
+  atom "8~"
+== fold_a_conditional_keeps_the_arm_as_it_is 12 31 2
+1 ? 2 : 0.5
+structure fields=1
+  atom "2~"
+== fold_a_conditional_takes_the_arm_that_is_a_number_as_written 12 33 2
+0 ? 2 : 0.5
+structure fields=1
+  atom "0.5~"
+== fold_a_conditional_takes_an_arm_that_is_not_known 10 30 2
+1 ? x : y
+structure fields=1
+  atom "x"
+== fold_a_conditional_takes_an_arm_that_is_an_operation 14 87 2
+1 ? a + 1 : 2
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    atom "1~"
+== fold_a_conditional_takes_the_arm_that_was_folded 14 30 2
+1 ? 2 + 2 : 3
+structure fields=1
+  atom "4"
+== fold_a_conditional_whose_condition_was_folded 14 31 2
+1 < 2 ? 5 : 6
+structure fields=1
+  atom "5~"
+== fold_a_conditional_with_a_condition_that_is_not_known_stays 10 102 2
+a ? 2 : 3
+structure fields=1
+  frame head="?:" body=structure fields=3
+    atom "a"
+    atom "2~"
+    atom "3~"
+== fold_a_division_by_zero_of_a_floating_number_stays 8 90 2
+1.0 / 0
+structure fields=1
+  frame head="/" body=structure fields=2
+    atom "1.0~"
+    atom "0~"
+== fold_a_quotient_that_is_no_finite_decimal_stays 8 90 2
+1 / 3.0
+structure fields=1
+  frame head="/" body=structure fields=2
+    atom "1~"
+    atom "3.0~"
+== fold_a_remainder_of_a_floating_number_stays 8 90 2
+0.5 % 2
+structure fields=1
+  frame head="%" body=structure fields=2
+    atom "0.5~"
+    atom "2~"
+== fold_a_shift_of_a_floating_number_stays 9 91 2
+0.5 << 1
+structure fields=1
+  frame head="<<" body=structure fields=2
+    atom "0.5~"
+    atom "1~"
+== fold_a_floating_number_with_the_suffix_f_stays 11 93 2
+0.1f + 0.2
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "0.1f~"
+    atom "0.2~"
+== fold_a_floating_number_with_the_suffix_l_stays 9 91 2
+0.5L * 2
+structure fields=1
+  frame head="*" body=structure fields=2
+    atom "0.5L~"
+    atom "2~"
+== fold_a_coefficient_beyond_64_bits_stays 27 109 2
+12345678901234567890.5 + 1
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "12345678901234567890.5~"
+    atom "1~"
+== fold_a_sum_beyond_64_bits_stays 48 130 2
+18446744073709551615.0 + 18446744073709551615.0
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "18446744073709551615.0~"
+    atom "18446744073709551615.0~"
+== fold_a_floating_number_beyond_the_ldouble_stays 11 35 2
+1e5000 * 1
+structure fields=1
+  atom "1e5000"
+== fold_the_minus_of_a_floating_zero_stays 5 76 2
+-0.0
+structure fields=1
+  frame head="-" body=structure fields=1
+    atom "0.0~"

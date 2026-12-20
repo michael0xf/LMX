@@ -43,24 +43,24 @@
 == fold_a_hexadecimal_floating_number_is_exact 12 21
 0x1.8p1 + 0
 3.0<decimal decimal>
-== fold_a_hexadecimal_floating_number_of_no_exact_form 13 7
+== fold_a_hexadecimal_floating_number_of_no_exact_form 13 8
 0x1p-100 + 0
-<none>
++<none>
 == fold_the_biggest_unsigned_integer 25 40
 18446744073709551615 + 0
 18446744073709551615<decimal ulonglong>
-== fold_beyond_the_greatest_carrier_stays 26 7
+== fold_beyond_the_greatest_carrier_stays 26 8
 184467440737095516155 + 0
-<none>
++<none>
 == fold_an_octal_integer 9 16
 0123 + 0
 83<decimal int>
 == fold_two_quarters 12 21
 0.25 + 0.25
 0.5<decimal decimal>
-== fold_a_suffixed_float_stays 9 7
+== fold_a_suffixed_float_stays 9 8
 0.5f + 0
-<none>
-== fold_a_word_beside_a_fraction_stays 8 7
++<none>
+== fold_a_word_beside_a_fraction_stays 8 8
 a + 0.1
-<none>
++<none>

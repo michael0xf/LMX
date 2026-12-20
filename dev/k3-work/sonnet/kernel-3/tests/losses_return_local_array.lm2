@@ -1,0 +1,19 @@
+include: "<stdio.h>"
+
+# A local with its own extent, `buf :[8]char`, lives in the ARENA of the current Thread (the library makes it, `Arrays offset_levels_axes_count array`), not in the C frame: `return: buf` returns the pointer to that
+# Structure and `return: @buf[i]` the address of an element of its storage. Both translate and run (the C frame holds only the pointer to the Array).
+LossesReturnLocalArray:
+    import: @layout
+    keep:
+        return: @KernelLmx
+        make:
+            buf :[8]char
+            return: buf
+    ---
+    return: int
+    run:
+        made :@KernelLmx keep\make()
+        if: made = 0 || length(made) != 8U
+            return: 1
+        Platform\text\line("returned local array: PASS")
+        return: 0

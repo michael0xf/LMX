@@ -1242,6 +1242,12 @@ Walk:
                 if: length(body) = 1U && state\group != 0 && Walk\state_group_to_int\declares_result(state state\group) = 0
                     state\wanted := Names\arena_slot\lookup(state\arena slot)
                     return: Walk\state_form_to_int\note(state "return_no_result")
+                # the address of a place of the frame of this very call, or of the result of an expression, is no value the caller can keep («the storage for a returned local is the language's, and the collector
+                # frees it», LMX_blog 2026-12-20-returned-local-storage; html #returned-local-storage): the C would return `&x` of a frame local, a wrong program that no one is told of. The form is
+                # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
+                if: length(body) = 1U && Walk\state_slot_to_int\frame_address(state inner) != 0
+                    state\wanted := Names\arena_slot\lookup(state\arena slot)
+                    return: Walk\state_form_to_int\note(state "return_local_address")
                 state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
@@ -1720,6 +1726,53 @@ Walk:
         state :@WalkState
         slot :@@
         return: int
+        # whether the value at slot is the address of a place of the frame of the call that stands in the method: `@x` with x a local of the method or an input of its group (a C parameter of the call), or
+        # `@(expression)` over an operation or a call, whose result is a temporary of the frame. 1 where it is, 0 for any other form (an element of heap storage, a field through a pointer, a method reference `@(M)`).
+        # No flow is followed: `p :@int @x` and then `return: p` returns a pointer value, as C does, and passes; only the address taken in the `return:` itself is the case
+        frame_address:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: sign = 0 || length(holder) != 1U || Printer\arena_name_word\equals(arena sign "@") = 0
+                return: 0
+            operand :@@ (cast: (@@) holder\storage)
+            kind :int Printer\arena_place\field(arena operand)
+            named :@KernelLmx 0
+            if: kind = Printer\field\atom
+                named := Names\arena_slot\lookup(arena operand)
+            # an operation or a call under the @ (the Reader keeps no group where one is written round it): its result is a temporary of the frame; a step of a path `\` is not
+            if: kind = Printer\field\frame
+                operand_head :@KernelLmx Names\arena_slot\lookup(arena operand)
+                return: (cast: (int) (operand_head != 0 && Printer\arena_name_word\equals(arena operand_head "\\") = 0))
+            if: kind = Printer\field\group
+                group_holder :@KernelLmx (cast: (@KernelLmx) operand@)
+                if: length(group_holder) = 1U
+                    inside :@@ (cast: (@@) group_holder\storage)
+                    inside_kind :int Printer\arena_place\field(arena inside)
+                    if: inside_kind = Printer\field\atom
+                        named := Names\arena_slot\lookup(arena inside)
+                    else:
+                        # an operation or a call in the group: its result is a temporary of the frame; a path (`Module\method`) is a method reference or a place of the graph and stays
+                        if: inside_kind = Printer\field\frame
+                            inside_head :@KernelLmx Names\arena_slot\lookup(arena inside)
+                            return: (cast: (int) (inside_head != 0 && Printer\arena_name_word\equals(arena inside_head "\\") = 0))
+                        return: 0
+            if: named = 0
+                return: 0
+            # a name declared in the method (a local, at any depth of its blocks) or in its group (an input): the level that declares it is the method or the group or lies below one of them; a place of a
+            # module above them (DATA of the module, hidden) is none
+            state\wanted := named
+            found :int Walk\state_to_int\find(state)
+            if: found != 1 && found != 2
+                return: 0
+            owner :@KernelLmx state\first_owner
+            while: owner != 0
+                if: owner = state\method || (state\group != 0 && owner = state\group)
+                    return: 1
+                owner := owner\parent
+            return: 0
         # whether a source of an omitted input names a declared place: «A computed initializer is an available source even before it runs» (semantics, 17.3.2), but its names are read in the scope of the
         # declaration (the DATA of the callee's group), not of the caller, and a name of another input of the group cannot be handed over by a call of C: the form waits (the note says so). 0 where it names
         # none, 1 where it does, 2 where memory is short. Every atom of the source is asked of find with the callee's scope; no recursion (a stack of 256 cells)

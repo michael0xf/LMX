@@ -31,6 +31,8 @@ L1EmitExpr:
     deref_state :int 0
     # 1 when the last token is the name sys, whose operations are refused here
     int: sys_name := 0, failed := 0
+    # the stars that the cells of a TYPE put before its base, set by type_cells and taken (and cleared) by type_text
+    type_extra :size_t 0U
     # the index that the written cells stop before, counted from the first cell of the stream; 0 writes to its end (a
     # condition written before the body cells of its frame uses this limit)
     take :size_t 0U
@@ -915,16 +917,19 @@ L1EmitExpr:
                     type_value :@KernelLmx type_cell@
                     if: type_value = 0 || Records\value\type_of((cast: (@byte) type_value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(type_value) != 1U
                         return: refusal\refuse(rule\cast_type(), name)
-                    inner :@@ L1Graph\slot_at\address(type_value 0U)
+                    inner :@@ type_base\under(L1Graph\slot_at\address(type_value 0U))
+                    extra_stars :size_t type_extra
+                    type_extra := 0U
                     @KernelLmx: inner_name := L1Graph\cell_name\lookup(arena inner), inner_value := inner@
-                    if: inner_name = 0 || (inner_value != 0 && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\name(arena))
+                    if: inner_name = 0 || (inner_value != 0 && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\name(arena) && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\structure(arena))
                         return: refusal\refuse(rule\cast_type(), name)
-                    # a pointer type is its base name with one star for each leading @ (L1_spec section 19): (T *), (T **)
-                    stars :size_t L1Graph\pointer_depth\leading(arena inner_name)
+                    # a pointer type is its base name with one star for each leading @ (L1_spec section 19): (T *), (T **); the Frames @ that wrapped the base are stars too
+                    own_stars :size_t L1Graph\pointer_depth\leading(arena inner_name)
+                    stars :size_t own_stars + extra_stars
                     base_text :@char 0
-                    base_text := (cast: (@char) inner_name\storage) + stars
+                    base_text := (cast: (@char) inner_name\storage) + own_stars
                     base_size :size_t 0U
-                    base_size := length(inner_name) - stars
+                    base_size := length(inner_name) - own_stars
                     spelled :@char L1Text\ctype\of(base_text base_size)
                     # the bare @ is the pointer of no TYPE: (@) is void *, (@@) is void ** (L1_spec section 19), a base of no bytes after the stars (H9)
                     if: spelled = 0 && base_size = 0U && stars > 0U
@@ -1017,6 +1022,9 @@ L1EmitExpr:
             text := (cast: (@char) name\storage) + stars
             count :size_t 0U
             count := length(name) - stars
+            # the stars of the cells that stood before the base (a Frame @ over the base, written by the Reader) are the pointers of the TYPE too
+            stars := stars + type_extra
+            type_extra := 0U
             if: count = 0U
                 if: word\add("void") != 0
                     return: 1
@@ -1044,6 +1052,40 @@ L1EmitExpr:
                     return: 1
                 star := star + 1U
             return: 0
+    ---
+    # a TYPE written by the cells of the Reader (L1_spec section 19): a Frame named @ that holds one cell is one star over that cell, to any depth (`@@char` is the Frame @ over the Frame @ over char), the
+    # atom at the bottom is the base (a system TYPE, a record, c.T), and an atom of only @ is the bare pointer (void *); the parser service writes the same TYPE as one name, @char, which type_text spells itself.
+    # type_base is the cell of the base TYPE under the stars of the Frames @ that wrap it, and how many Frames @ were passed (module type_extra); the slot given where it holds no Frame @
+    type_base:
+        slot :@@
+        return: @@
+        under:
+            cell :@@ slot
+            stars :size_t 0U
+            more :int 1
+            while: more != 0
+                more := 0
+                cell_name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                cell_value :@KernelLmx cell@
+                if: cell_name != 0 && length(cell_name) = 1U && (cast: (@char) cell_name\storage)[0] = '@' && cell_value != 0 && Records\value\type_of((cast: (@byte) cell_value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(cell_value) = 1U
+                    stars := stars + 1U
+                    cell := L1Graph\slot_at\address(cell_value 0U)
+                    more := 1
+            type_extra := stars
+            return: cell
+    ---
+    # the C spelling of the TYPE at slot, as type_text writes a name; 1 where it is refused or memory is short
+    type_cells:
+        slot :@@
+        return: int
+        write:
+            under :@@ type_base\under(slot)
+            under_name :@KernelLmx L1Graph\cell_name\lookup(arena under)
+            if: under_name = 0
+                type_extra := 0U
+                refusal\refuse(rule\cast_type(), 0)
+                return: 1
+            return: type_text\write(under_name)
     ---
     # whether the cell at index of list is named expected, compared by length and bytes; 0 past the end and for a cell with no name
     named_cell:
@@ -1118,6 +1160,11 @@ L1EmitExpr:
                 argument :@KernelLmx L1Graph\cell_name\lookup(arena slot)
                 if: argument != 0 && length(argument) > 0U && (cast: (int) ((cast: (@byte) argument\storage)[0])) = 64
                     return: 1
+                # a word, with no log to say what it names: a TYPE or a place, both written as the C spelling of the word (a record, c.T or a system TYPE)
+                if: argument != 0 && length(argument) > 0U
+                    first_byte :int (cast: (int) ((cast: (@byte) argument\storage)[0]))
+                    if: (first_byte >= 65 && first_byte <= 90) || (first_byte >= 97 && first_byte <= 122) || first_byte = 95
+                        return: 1
                 refusal\refuse(rule\type_class(), 0)
                 return: 0
             bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, slot)
@@ -1148,7 +1195,7 @@ L1EmitExpr:
                     return: 1
                 if: operand_begin\check(0) != 0
                     return: 1
-                if: word\add("offsetof(struct { char c; ") != 0 || type_text\write(child_name) != 0 || word\add(" v; }, v)") != 0
+                if: word\add("offsetof(struct { char c; ") != 0 || type_cells\write(child_slot) != 0 || word\add(" v; }, v)") != 0
                     return: 1
                 return: operand_done\mark(0)
             if: named_cell\is(list fifth "callback") != 0
@@ -1161,7 +1208,7 @@ L1EmitExpr:
                 return: 1
             if: operand_begin\check(0) != 0
                 return: 1
-            if: word\add("(") != 0 || type_text\write(child_name) != 0 || word\add("){0}") != 0
+            if: word\add("(") != 0 || type_cells\write(child_slot) != 0 || word\add("){0}") != 0
                 return: 1
             return: operand_done\mark(0)
     ---
@@ -1194,8 +1241,7 @@ L1EmitExpr:
             if: word\add("sizeof(") != 0
                 return: 1
             child_slot :@@ L1Graph\slot_at\address(value 0U)
-            child_name :@KernelLmx L1Graph\cell_name\lookup(arena child_slot)
-            if: type_text\write(child_name) != 0
+            if: type_cells\write(child_slot) != 0
                 return: 1
             if: word\add(")") != 0
                 return: 1

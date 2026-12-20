@@ -86,6 +86,7 @@ Walk:
             arena :@KernelArena state\arena
             state\finds := state\finds + 1U
             state\ambiguous := 0
+            state\unknown_door := 0
             cur :@KernelLmx state\list
             limit :size_t state\index
             merged :int 0
@@ -658,6 +659,7 @@ Walk:
                 state\first_cell := state\cell
                 state\first_block := state\block
                 state\unknown := (cast: (int) (known = 2))
+                state\unknown_door := state\kept_door
             state\hits := state\hits + 1
             return: 0
     ---
@@ -768,6 +770,7 @@ Walk:
                         state\want_cell := here
                         state\want_name := Names\arena_slot\lookup(arena here)
                         state\want_required := state\mod_required
+                        state\want_const := state\mod_const
                         state\want_head := 0
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
@@ -783,10 +786,14 @@ Walk:
                         head := Names\arena_slot\lookup(arena above)
                     if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
                         outer_required :int state\mod_required
+                        outer_const :int state\mod_const
                         if: Printer\arena_name_word\equals(arena head "required") != 0
                             state\mod_required := 1
+                        if: Printer\arena_name_word\equals(arena head "const") != 0
+                            state\mod_const := 1
                         met :int Walk\state_container_cell_size_to_int\before(state block cell size)
                         state\mod_required := outer_required
+                        state\mod_const := outer_const
                         if: met != 0
                             return: 1
                     if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
@@ -808,6 +815,7 @@ Walk:
                                         state\want_cell := inner + at
                                         state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                         state\want_required := state\mod_required
+                                        state\want_const := state\mod_const
                                         state\want_head := head
                                         state\want_levels := levels
                                     size[0] := size[0] + 1U
@@ -1317,6 +1325,60 @@ Walk:
         state :@WalkState
         slot :@@
         return: int
+        # whether a source of an omitted input names a declared place: «A computed initializer is an available source even before it runs» (semantics, 17.3.2), but its names are read in the scope of the
+        # declaration (the DATA of the callee's group), not of the caller, and a name of another input of the group cannot be handed over by a call of C: the form waits (the note says so). 0 where it names
+        # none, 1 where it does, 2 where memory is short. Every atom of the source is asked of find with the callee's scope; no recursion (a stack of 256 cells)
+        source_names:
+            arena :@KernelArena state\arena
+            if: state\bind_callee = 0
+                return: 1
+            stack :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
+            if: stack = 0
+                return: 2
+            stack[0] := slot
+            top :size_t 1U
+            saved_group :@KernelLmx state\group
+            saved_method :@KernelLmx state\method
+            saved_list :@KernelLmx state\list
+            saved_index :size_t state\index
+            saved_wanted :@KernelLmx state\wanted
+            saved_found :@KernelLmx state\found
+            saved_door :int state\unknown_door
+            state\group := state\bind_callee\parent
+            state\method := state\bind_callee
+            state\list := state\bind_callee
+            state\index := 0U
+            answer :int 0
+            while: top > 0U && answer = 0
+                top := top - 1U
+                item :@@ (cast: (@@) stack[top])
+                item_field :int Printer\arena_place\field(arena item)
+                item_name :@KernelLmx Names\arena_slot\lookup(arena item)
+                if: item_field = Printer\field\atom && item_name != 0 && length(item_name) != 0U
+                    state\wanted := item_name
+                    state\found := 0
+                    if: Walk\state_to_int\find(state) != 0
+                        answer := 1
+                if: item_field = Printer\field\frame || item_field = Printer\field\group || item_field = Printer\field\square || item_field = Printer\field\declaration
+                    item_holder :@KernelLmx (cast: (@KernelLmx) item@)
+                    if: top + length(item_holder) > 256U
+                        answer := 1
+                    else:
+                        item_cells :@@ (cast: (@@) item_holder\storage)
+                        item_at :size_t 0U
+                        while: item_at < length(item_holder)
+                            stack[top] := item_cells + item_at
+                            top := top + 1U
+                            item_at := item_at + 1U
+            state\group := saved_group
+            state\method := saved_method
+            state\list := saved_list
+            state\index := saved_index
+            state\wanted := saved_wanted
+            state\found := saved_found
+            state\unknown_door := saved_door
+            Memory\address\free(stack)
+            return: answer
         # the declaration at slot that is named by the name wanted: 1 with its TYPE in state found; 2 where the walk knows no TYPE for it. A record under the name has the TYPE of its record (that of a
         # declaration without a value is the target of its absence); the one cell of a declaration whose value the TYPE did not admit has what the head of its cell writes, a system TYPE with its pointers and
         # axes, which Builder classifies, and where it gives none or says it could not tell, the walk knows no TYPE
@@ -1331,6 +1393,7 @@ Walk:
                 return: 1
             declared_name :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
+            state\kept_door := 0
             if: head = 0
                 return: 2
             status :int 0
@@ -1338,6 +1401,7 @@ Walk:
             if: type = 0 && status = 0
                 type := Walk\state_head_to_ref_lmx\pointed(state head)
             if: type = 0 || status != 0
+                state\kept_door := (cast: (int) (CDoor\arena_name_to_int\door(arena head) != 0))
                 return: 2
             state\found := type
             return: 1
@@ -1668,6 +1732,10 @@ Walk:
                 return: Walk\state_form_to_int\note(state "refused B5")
             # a variable declared by a TYPE of C (`c.timespec: reading := …`) is a value of the adapter's TYPE, which the walk does not hold: found, with no TYPE, as a door's word is
             if: seen = 2
+                # two causes with two answers: a TYPE of C (a door), whose TYPE is the adapter's and is written as it stands; and a TYPE word that the walk does not know, which is a refusal
+                if: state\unknown_door = 0
+                    state\wanted := name
+                    return: Walk\state_form_to_int\note(state "name_type")
                 out\sort := Expression\sorts\value
                 out\type := 0
                 state\rule := "the TYPE of a variable of C is the adapter's (L2 specification, c.name)"
@@ -2953,6 +3021,8 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             # a variable of a TYPE of C: the place it stands in is not told by a TYPE the walk holds, and it is written by its name
             if: seen = 2
+                if: state\unknown_door = 0
+                    return: Walk\state_form_to_int\note(state "name_type")
                 head_of_path :int state\path_head
                 state\path_head := 0
                 if: head_of_path != 0 && Walk\state_value_to_int\aggregate(state) != 0
@@ -3346,12 +3416,11 @@ Walk:
             counted :size_t 0U
             state\want_on := 0
             Walk\state_container_cell_size_to_int\before(state group 0 @counted)
-            if: counted > 64U
-                return: Walk\state_form_to_int\note(state "inputs_many")
-            names :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            cells :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            values :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            needed :@int (cast: (@int) Memory\count_size\allocate(64U sizeof(int)))
+            room :size_t counted + 1U
+            names :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            cells :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            values :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            needed :@int (cast: (@int) Memory\count_size\allocate(room sizeof(int)))
             if: names = 0 || cells = 0 || values = 0 || needed = 0
                 Memory\address\free(names)
                 Memory\address\free(cells)
@@ -3518,11 +3587,11 @@ Walk:
                     if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) source_text\storage) + begin length(source_text) - begin) != 0
                         return: 2
                     return: 0
-                # an input declared with no value: the ordinary unresolved state (CORE 0.5, source 5), written as the zero of its place
+                # an input with no source is legal: it is the fifth source of an own place (semantics 17.3.2, «the ordinary unresolved or uninitialized state»), and the language gives it no value («the runtime does not invent a type or an initial zero»); the `0` here is only the spelling of «no value» in the call of C, not a number that the language gives
                 if: LowerOut\text_char_to_int\put(text '0') != 0
                     return: 2
                 return: 0
-            # a name of a block that declares (`@KernelLmx: unit holder`): the input has no declared source, the ordinary unresolved state
+            # a name of a block that declares (`@KernelLmx: unit holder`): the input has no source: uninitialized, written as the spelling of «no value» (see above)
             if: field = Printer\field\atom
                 if: LowerOut\text_char_to_int\put(text '0') != 0
                     return: 2
@@ -3530,6 +3599,12 @@ Walk:
             if: field = Printer\field\frame
                 pair :@KernelLmx (cast: (@KernelLmx) cell@)
                 if: length(pair) = 2U
+                    names_seen :int Walk\state_slot_to_int\source_names(state (cast: (@@) pair\storage) + 1U)
+                    if: names_seen = 2
+                        return: 2
+                    if: names_seen != 0
+                        state\wanted := Names\arena_slot\lookup(arena cell)
+                        return: Walk\state_form_to_int\note(state "input_source_named")
                     return: Walk\state_slot_text_to_int\node(state (cast: (@@) pair\storage) + 1U text)
                 state\wanted := Names\arena_slot\lookup(arena cell)
                 return: Walk\state_form_to_int\note(state "input_source")
@@ -3546,6 +3621,12 @@ Walk:
                         last_cell := declared_cells + part
                     part := part + 1U
                 if: counted_cells = 2U
+                    names_seen :int Walk\state_slot_to_int\source_names(state last_cell)
+                    if: names_seen = 2
+                        return: 2
+                    if: names_seen != 0
+                        state\wanted := Names\arena_slot\lookup(arena cell)
+                        return: Walk\state_form_to_int\note(state "input_source_named")
                     return: Walk\state_slot_text_to_int\node(state last_cell text)
                 if: counted_cells = 1U
                     if: LowerOut\text_char_to_int\put(text '0') != 0
@@ -3565,12 +3646,15 @@ Walk:
             if: door_field = Printer\field\atom && door_name != 0 && length(door_name) != 0U
                 saved_wanted :@KernelLmx state\wanted
                 saved_found :@KernelLmx state\found
+                saved_door :int state\unknown_door
                 state\wanted := door_name
                 state\found := 0
                 door_seen :int Walk\state_to_int\find(state)
+                door_unknown :int state\unknown_door
                 state\wanted := saved_wanted
                 state\found := saved_found
-                if: door_seen = 2
+                state\unknown_door := saved_door
+                if: door_seen = 2 && door_unknown != 0
                     return: 1
             if: door_field = Printer\field\frame || door_field = Printer\field\group
                 door_holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -3614,7 +3698,7 @@ Walk:
                         return: Walk\state_form_to_int\note(state "flat_owner")
                     foreign := 1
                 index :size_t 0U
-                while: index < 64U
+                while: index < (cast: (size_t) -1)
                     state\want_name := 0
                     state\want_on := 1
                     state\want_at := index

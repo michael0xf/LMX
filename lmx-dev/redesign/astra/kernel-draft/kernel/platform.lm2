@@ -13,6 +13,7 @@ os:
         include: "<unistd.h>"
 
 Platform:
+    import: @layout
     text:
         text :@char
         line:

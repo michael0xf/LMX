@@ -1,7 +1,38 @@
 # Кукушка учит Мартышку программировать
-# Мастерская предоставляет перо для опытов Lesson и окружение для Launch.
-# Анимация: Application\Launch\start(environment). Остановка: Escape.
+# Испытания без окна: Application\AlarmTest\run() и Application\FlightTest\run().
+# Анимация в мастерской: Application\Launch\start(environment). Остановка: Escape.
 Application:
+    # Один заказ на побудку. Время до сближения получаем в секундах.
+    Alarm:
+        armed :int 1
+        Reading:
+            seconds :int
+            return: int
+            check:
+                if: Alarm\armed = 0
+                    return: 0
+                if: seconds > 1200
+                    return: 0
+                Alarm\armed := 0
+                return: 1
+    AlarmTest:
+        return: int
+        run:
+            Alarm\armed := 1
+            answer :int Alarm\Reading\check(1205)
+            if: answer != 0
+                return: 0
+            answer := Alarm\Reading\check(1200)
+            if: answer != 1
+                return: 0
+            answer := Alarm\Reading\check(1195)
+            if: answer != 0
+                return: 0
+            answer := Alarm\Reading\check(1190)
+            if: answer != 0
+                return: 0
+            return: Alarm\armed = 0
+    # В первых опытах мастерская даёт нам команду walk и готовое перо.
     Lesson:
         walk :@
         one:
@@ -412,6 +443,8 @@ Application:
                 journal\totalSteps += steps
                 journal\received += 1
                 if: journal\received = 2
+                    summary :[]char "Всего"
+                    output\line(@summary "шагов и отчётов" journal\totalSteps journal\received)
                     success := 1
     # Мастерская вызывает Application\Launch\start(environment).
     Launch:

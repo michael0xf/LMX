@@ -71,17 +71,38 @@ L1Graph:
         const: bytes :@char
         count :size_t
         return: @KernelLmx
-        # THE READING OF AN L1 TEXT IN THIS THREAD: the one Reader reads the text into its parser document, and the Builder then
-        # makes the clean graph in the same arena, with no child Thread. 0 where the arena has no root, the source is refused or
-        # the Builder fails; the document is closed in every case.
+        # THE READING OF A TEXT IN THIS THREAD, the refusal not kept: as arena_bytes_count_refusal\read; 0 where the source is refused
+        # (the document of the refusal is closed here)
         read:
+            refusal :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes count @refusal)
+            if: graph = 0 && refusal != 0
+                Parser\document\close(refusal)
+            return: graph
+    ---
+    arena_bytes_count_refusal:
+        arena :@KernelArena
+        const: bytes :@char
+        count :size_t
+        refusal :@@P0Document
+        return: @KernelLmx
+        # THE ONE METHOD THAT READS A TEXT FOR THE TRANSLATOR: the Reader reads the text into its parser document, and the Builder
+        # then makes the clean graph in the same arena, with no child Thread. Every route that gives a text to the kernel's translator
+        # calls it — the tool (kernel/tool.lm2: the recipe and the sources); the start of a program from the text beside it
+        # (kernel/stub.lm2) and the tests come to it with the Printer — so that no tree reaches a walk with its second half wanting.
+        # The root of the graph; 0 where the arena has no root, the source is refused or the Builder fails. Where the reader refuses the
+        # text, `refusal` takes the reader's document and that document is LEFT OPEN for the caller: the code, the line, the column and
+        # the message of the first diagnostic stand in it, and the caller closes it. `refusal` is 0 elsewhere; a document that is not
+        # refused is closed here
+        read:
+            refusal@ := 0
             if: Names\arena\own_spellings(arena) != 0
                 return: 0
             document :@P0Document Reader\arena_source_count\read(arena bytes count)
             if: document = 0
                 return: 0
             if: document\code != 0
-                Parser\document\close(document)
+                refusal@ := document
                 return: 0
             graph :@KernelLmx document\root
             Parser\document\close(document)

@@ -77,6 +77,7 @@ The example above shows an [Observer](../docs/spec/patterns/05_observer_comparis
 5. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
 6. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
 7. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
-8. [Project repository](https://github.com/michael0xf/LMX)
-9. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+8. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+9. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 10. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+11. [Project repository](https://github.com/michael0xf/LMX)

@@ -874,7 +874,7 @@ Walk:
             # the code of the root (R0): a Frame of a word that the root itself declares (a module, an `include`) writes nothing: a bare name whose declaration at this level is this cell is the declaration, a path
             # head is a call
             if: state\r0 != 0 && state\list = state\method && state\method\parent = 0 && name != 0 && Walk\lmx_text_to_int\among(name "return") = 0
-                if: Walk\lmx_text_to_int\among(name "include end") != 0
+                if: Walk\lmx_text_to_int\among(name "include end import") != 0
                     return: 0
                 # a registry of the C interface, `sys.c\layout:` and `sys.c\tls:`: the records of the unit's declarations (UnitDeclarations prints them), no code
                 if: length(body) > 0U && length(name) = 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "sys.c") != 0
@@ -2558,12 +2558,22 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
             else:
-                if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                    return: 2
+                # a cast is written as the language spells it, `(cast: (T) expression)` (L1 section 21), and no other call: the TYPE group, a space, the expression
+                if: Walk\lmx_text_to_int\among(name "cast") != 0
+                    if: LowerOut\text_word_to_int\add(text "(cast: ") != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
             at :size_t 0U
             while: at < length(holder)
-                if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
-                    return: 2
+                if: at != 0U
+                    if: Walk\lmx_text_to_int\among(name "cast") != 0
+                        if: LowerOut\text_char_to_int\put(text ' ') != 0
+                            return: 2
+                    else:
+                        if: LowerOut\text_word_to_int\add(text ", ") != 0
+                            return: 2
                 # the TYPE of a cast is the group that names it, written as the TYPE it names (a run of @ over a word is the head of a TYPE, not an operation)
                 if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0 && Printer\arena_place\field(arena operands) = Printer\field\group
                     wrapped :@KernelLmx (cast: (@KernelLmx) operands@)

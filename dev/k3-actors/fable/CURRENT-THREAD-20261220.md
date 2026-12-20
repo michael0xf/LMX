@@ -29,6 +29,12 @@ running_loop 4, running_reply 10; 0 before). Case 2 is withdrawn.
    it in this form is judged with the split into Threads and the interpreter, with the documents on messages in
    hand. I did not open those documents for it.
 
+5. **The lane of a child.** `kernel/manager_running.lm2` leaves with the API tables (the lead, 20 December): it had no
+   installer, no caller and no test. Its own work was one thing: its `step` started a lane for a child that the
+   service marks `stepped` (`RunningLane\arena_schedule\start`). When children get their lanes in the split into
+   Threads, that is one branch in `Manager\item_now\step` on the state the service already holds
+   (`Service\service_target\state`), not a second manager and not a table of references.
+
 ## 1. What the code says
 
 Read on `main`:

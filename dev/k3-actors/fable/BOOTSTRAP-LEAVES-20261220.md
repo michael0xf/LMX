@@ -152,9 +152,10 @@ the host's (section 1).
 3. The files leave, with their tests, in the commit after which no remaining file names one of their groups: first
    `translation*.lm2`, `lower_call`, `lower_callback`, `lower_control`, `lower_ref`, `lower_unit`, `lowered`, which
    are not reached today; then `typing`, `extent`, `binding_control`, `lower`, `lower_synth`, `l1_callee`,
-   `expression`, `binding`. Haiku's table of the tests is **owed**. `operator_registry.lm2` is a component ahead and
-   calls `Binding` three times: it is settled in the commit of `binding.lm2`.
-4. P0 last: `parser.lm2`, `parser_service.lm2`, `service.lm2`. Two things hold it. The generated L1 is read through the
+   `expression`, `binding`. The second measure, for the files the unit does not reach: no remaining file names the
+   group (section 6, Haiku's table 1A, column b).
+4. P0 last: `parser.lm2`, `fields.lm2` ("The field reader of P0", `kernel/fields.lm2:3`), `parser_service.lm2`. Two
+   things hold it. The generated L1 is read through the
    parser service until the switch to the Reader is published. And the syntax checker falls back to it: "kernel-3
    reader, or P0 where the reader writes no form yet" (`tools/lmx_dev/native_syntax.py:41`). So P0 leaves when the
    Reader reads every form the checker is asked for; the rare forms are in work at Haiku and Helper
@@ -168,11 +169,11 @@ exits. While the bootstrap lives, each removal also updates `bootstrap-check.jso
 mirrors.
 
 **The 45 files not reached.** Fourteen are the old road and leave in step 3 and 4: the six `lower_*` and `lowered`,
-the six `translation*`, `parser_service`, `service`. The other thirty-one are components ahead and stay: the Thread
+the six `translation*`, `parser_service`, `fields`. The other thirty-one are components ahead and stay: the Thread
 with its mail, children, executor and collection, the arrays, the callback, `cdoor_records`, `modifiers`,
-`syntax_graph`, `frame_types`, `sys` and the rest of coder's list. **For the lead:** `service.lm2`,
-`parser_service.lm2` and the `translation_*` shells were written as actors around the old parser and translator; I
-count them as old road, as your outline does. Say if the split into Threads wants one of them as its start.
+`syntax_graph`, `frame_types`, `sys`, `service` and the rest of coder's list. `parser_service.lm2` and the
+`translation_*` shells were written as actors around the old parser and translator and are old road. `service.lm2` is
+not one of them (section 6).
 
 ## 3. What takes the place of the bootstrap in the daily work
 
@@ -244,3 +245,46 @@ instructions of the agents ("команды сборки в инструкция
     that method gets a test of its own. The list is asked of Haiku (table 3 of BOOTSTRAP-USERS).
 11. Executors: Sonnet takes bridges 1, 3 and 4, Haiku 2 (after the switch of the L1 reading to the Reader) and 5.
     Sonnet sends the design of bridge 1 to fable_pc before writing it.
+
+## 6. What Haiku's tables add (20 December)
+
+[BOOTSTRAP-USERS](../haiku/BOOTSTRAP-USERS-20261220.md), three tables, a read-only search; I read tables 1 and 2 and
+the heads of the files named below.
+
+**A correction of mine.** I counted `service.lm2` as a shell of the old parser by its name, without opening it. It is
+the registry of the services of a Thread (`Service: member … status`, `kernel/service.lm2:4-14`), and `child`,
+`deliver`, `executor`, `executor_mail`, `manager`, `manager_running`, `orphan`, `running_lane` and `thread` call it.
+It stays. The lead's decision 9 stands for `parser_service.lm2` and the `translation_*` files only. In its place the
+old road has `fields.lm2`, the field reader of P0, which names `Parser` on 87 lines and which the unit does not reach.
+
+**The second measure.** `unit_reach.py` sees only what the unit holds. A file that stays and is not reached can
+still name a group that leaves, and it breaks on the day its own test is translated. Column (b) of table 1A lists
+those names. Besides the five bridges, these files that stay name a group that leaves (lines with the name, comments
+included):
+
+| File that stays | Names |
+| --- | --- |
+| `executor.lm2`, `sys.lm2` | `ParserService` 1 each; `sys.lm2` also `Binding` 1 |
+| `operator_registry.lm2` | `Binding` 6 |
+| `operand.lm2`, `operations.lm2`, `reader.lm2`, `actual_attempt.lm2` | `Expression` 2, 4, 1, 1; `Binding` 1 and 2 in the first two |
+| `translator.lm2`, `tool.lm2`, `l1_graph.lm2`, `scan.lm2` | `Parser` 4, 3, 2, 2 (the document, bridge 5); `translator.lm2` also `Binding` 1 |
+| `l1_state.lm2`, `l1_unit.lm2`, `builder.lm2` | `Binding` 1 each; `builder.lm2` also `Static` 1, which stays |
+| `layout.lm2` | the records of the old road: `Binding` 30 lines, `Expression` 6, and one each for `Typing`, `Lower`, `LowerRef`, `LowerPlan`, `Parser` |
+
+So a file of the old road leaves when both hold: `unit_reach.py` gives it no method, and no file that stays names its
+group. The records of `layout.lm2` leave in the commit of the file they serve.
+
+**The tests.** 46 files of `tests/` name a group of the old road (table 1A, column c); 79 files name none. The tests
+of the L1 writers (the fourteen `tests/l1_*.lm2`) name `ParserService` on one line each:
+they read their source through it. They stay and are moved onto the Reader before the parser service leaves.
+
+**Table 2, the service.** Six files of `tools/lmx_dev` stand on the bootstrap: `new_sources.py` (the route of the
+phases syntax, static, translate; it starts `bootstrap_worker.py`), `graph_worker.py` (`from bootstrap import
+read_source_files`: the graph export), `graph_tools.py`, `native_syntax.py:91-95` (the pin records the hash of the
+bootstrap as its producer), `server_state.py`, `source_catalogue.py`. Twelve tests of the service build fixtures on
+it. Some thirty scripts under `lmx-dev/redesign/` and `lmx-dev/review/` call it too; they are working files of
+finished steps and are not carried over.
+
+**Table 3 must be made again.** I gave Haiku `service.lm2` among the shells, so its set of tests took in `mail`,
+`executor`, `thread` and `ownership`, and the rows marked NONE say nothing yet. Asked again with the seven real
+shells.

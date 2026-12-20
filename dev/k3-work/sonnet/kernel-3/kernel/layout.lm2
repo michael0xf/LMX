@@ -1042,6 +1042,8 @@ layout:
         bind_group :@KernelLmx
         # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required); bind_required: the same for each input of the call being written
         want_required :int, mod_required :int
+        # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
+        want_const :int, mod_const :int
         bind_required :@int
         # the locals at the head of the method being written (lm_h1 ...): a place of another module that the call must give its address is held there at its declared source; the serial numbers them
         heads :@LowerText

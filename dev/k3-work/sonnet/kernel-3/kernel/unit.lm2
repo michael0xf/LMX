@@ -658,7 +658,15 @@ Unit:
                 Walk\state_group_text_to_int\chain(state holder state\unit)
                 LowerOut\text_word_to_int\add(state\unit ":\n")
                 if: printed != 0
+                    written_from :size_t state\unit\used
                     UnitText\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 8U 0)
+                    # the inputs of the group are counted by the calls from the graph and written by the header from a text: one number, or the group is refused
+                    expected :size_t 0U
+                    state\want_on := 0
+                    Walk\state_container_cell_size_to_int\before(state holder 0 @expected)
+                    if: UnitText\unit_start_to_int\formals(state\unit written_from) != (cast: (int) expected)
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "the header of the group declares other inputs than the graph counts for its calls" holder)
+                        return: 1
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
                 while: up != 0 && up\parent != 0
@@ -745,6 +753,7 @@ Unit:
                 return: 1
             UnitText\unit_text_to_int\data(made (cast: (@char) above\storage) length(above) 8U 1)
             bytes :@char made\bytes
+            written :size_t 0U
             at :size_t 0U
             while: at < made\used
                 stop :size_t at
@@ -776,8 +785,28 @@ Unit:
                     else:
                         LowerOut\text_bytes_count_to_int\add(state\unit bytes + at stop - at)
                     LowerOut\text_char_to_int\put(state\unit '\n')
+                    if: word_end > lead && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                        written := written + 1U
                 at := stop + 1U
             LowerOut\text_to_int\release(made)
+            # the calls pass the places of the owner that no nearer declaration shadows, from the graph: the header wrote as many
+            wanted_places :size_t 0U
+            place_at :size_t 0U
+            while: place_at < (cast: (size_t) -1)
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := place_at
+                place_total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state up 0 @place_total)
+                state\want_on := 0
+                if: state\want_name = 0
+                    break
+                if: Walk\state_shadow_to_int\between(state holder up state\want_name) = 0
+                    wanted_places := wanted_places + 1U
+                place_at := place_at + 1U
+            if: written != wanted_places
+                Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "the header of the group declares other places of its owner than the graph counts for its calls" holder)
+                return: 1
             return: 0
     ---
     state_holder_to_int:

@@ -768,6 +768,7 @@ Walk:
                         state\want_cell := here
                         state\want_name := Names\arena_slot\lookup(arena here)
                         state\want_required := state\mod_required
+                        state\want_const := state\mod_const
                         state\want_head := 0
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
@@ -783,10 +784,14 @@ Walk:
                         head := Names\arena_slot\lookup(arena above)
                     if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
                         outer_required :int state\mod_required
+                        outer_const :int state\mod_const
                         if: Printer\arena_name_word\equals(arena head "required") != 0
                             state\mod_required := 1
+                        if: Printer\arena_name_word\equals(arena head "const") != 0
+                            state\mod_const := 1
                         met :int Walk\state_container_cell_size_to_int\before(state block cell size)
                         state\mod_required := outer_required
+                        state\mod_const := outer_const
                         if: met != 0
                             return: 1
                     if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
@@ -808,6 +813,7 @@ Walk:
                                         state\want_cell := inner + at
                                         state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                         state\want_required := state\mod_required
+                                        state\want_const := state\mod_const
                                         state\want_head := head
                                         state\want_levels := levels
                                     size[0] := size[0] + 1U
@@ -3346,12 +3352,11 @@ Walk:
             counted :size_t 0U
             state\want_on := 0
             Walk\state_container_cell_size_to_int\before(state group 0 @counted)
-            if: counted > 64U
-                return: Walk\state_form_to_int\note(state "inputs_many")
-            names :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            cells :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            values :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-            needed :@int (cast: (@int) Memory\count_size\allocate(64U sizeof(int)))
+            room :size_t counted + 1U
+            names :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            cells :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            values :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            needed :@int (cast: (@int) Memory\count_size\allocate(room sizeof(int)))
             if: names = 0 || cells = 0 || values = 0 || needed = 0
                 Memory\address\free(names)
                 Memory\address\free(cells)
@@ -3614,7 +3619,7 @@ Walk:
                         return: Walk\state_form_to_int\note(state "flat_owner")
                     foreign := 1
                 index :size_t 0U
-                while: index < 64U
+                while: index < (cast: (size_t) -1)
                     state\want_name := 0
                     state\want_on := 1
                     state\want_at := index

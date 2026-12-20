@@ -5,8 +5,12 @@ include: "<string.h>"
 
 # Memory and atomic access for the rest of the kernel. The C door stands only in these bodies: the same methods are the
 # ones L3 provides without it. C takes a valid pointer for every argument of memcpy, memmove, memset and memcmp, even
-# where it reads or writes no byte (7.24.1); a count of 0 therefore does nothing, whatever the pointers are.
+# where it reads or writes no byte (7.24.1); a count of 0 therefore does nothing, whatever the pointers are. The atomic
+# operations are ordinary C doors: their prototypes stand in kernel/atomic_doors.lm2, and the memory orders are the
+# constants of the group `orders` below.
 Memory:
+    orders:
+        relaxed :int 0, acquire :int 2, release :int 3
     destination_source_count:
         @: destination source
         count :size_t
@@ -138,20 +142,20 @@ Memory:
         return: int
         load:
             loaded :int 0
-            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_RELAXED)
+            c.__atomic_load(sizeof(int) flag @loaded orders\relaxed)
             return: loaded
         acquire:
             loaded :int 0
-            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_ACQUIRE)
+            c.__atomic_load(sizeof(int) flag @loaded orders\acquire)
             return: loaded
         ---
     flag_value:
         flag :@int
         value :int
         store:
-            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELAXED)
+            c.__atomic_store(sizeof(int) flag @value orders\relaxed)
         release:
-            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELEASE)
+            c.__atomic_store(sizeof(int) flag @value orders\release)
         ---
     flag_value_to_int:
         flag :@int
@@ -159,7 +163,7 @@ Memory:
         return: int
         exchange:
             previous :int 0
-            c.LMX_ATOMIC_EXCHANGE(sizeof(int) flag @value @previous c.LMX_ATOMIC_ACQUIRE)
+            c.__atomic_exchange(sizeof(int) flag @value @previous orders\acquire)
             return: previous
         ---
     counter:
@@ -167,28 +171,28 @@ Memory:
         return: size_t
         load:
             loaded :size_t 0
-            c.LMX_ATOMIC_LOAD(sizeof(size_t) counter @loaded c.LMX_ATOMIC_RELAXED)
+            c.__atomic_load(sizeof(size_t) counter @loaded orders\relaxed)
             return: loaded
         ---
     counter_value:
         counter :@size_t
         value :size_t
         store:
-            c.LMX_ATOMIC_STORE(sizeof(size_t) counter @value c.LMX_ATOMIC_RELAXED)
+            c.__atomic_store(sizeof(size_t) counter @value orders\relaxed)
         ---
     cell:
         cell :@
         return: @
         load:
             loaded :@ 0
-            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_RELAXED)
+            c.__atomic_load(sizeof(@) (cast: (@@) cell) @loaded orders\relaxed)
             return: loaded
         acquire:
             loaded :@ 0
-            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_ACQUIRE)
+            c.__atomic_load(sizeof(@) (cast: (@@) cell) @loaded orders\acquire)
             return: loaded
         ---
     cell_value:
         @: cell value
         release:
-            c.LMX_ATOMIC_STORE(sizeof(@) (cast: (@@) cell) @value c.LMX_ATOMIC_RELEASE)
+            c.__atomic_store(sizeof(@) (cast: (@@) cell) @value orders\release)

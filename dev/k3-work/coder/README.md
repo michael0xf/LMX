@@ -10,14 +10,18 @@ folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses 
 together). GENERATIONS EQUAL on the tree of main there with the folder as it stood at b97fc1e1f (the C of generations 2 and 3 sha256
 d9a31dcb…, the binaries 50515abb…). The tool of that kernel for the fast loop: `/tmp/k3-coder-tools/lmx-gen2-main6f1dd2e2d` in the VM.
 
-State: **WIP**. `sys.toLmx` writes the base grammar with the walk apart from the writer. The pair `fromLmx(toLmx(root)) = root` holds on
-425 cases in one process: 383 alike, none refused by the writer, none differs, 42 refused by the Reader itself; the one graph of the 117
-files of the kernel as one text of 3.13 MB (2816774 bytes written in 37066 lines) is alike. The lead's two words of 17:05 are done (below).
-The corpus of reader_check (1508 texts): 932 alike, 38 refused by the writer (37 a Mix mark outside a string, 1 an atom that is no word), 19
-cells of difference (computed numbers whose canonical name the Reader does not read back), 519 refused by the Reader itself; the 93 and the 54
-are explained below. GENERATIONS EQUAL on a54b6cd7c; the gates through the bootstrap are not run on the folder as it stands. (The folder
-first went to main at b166ad77b, whose message is the one of my
-share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
+State: **WIP**, the share after 7c896d5ce (20 December, the evening). `sys.toLmx` writes the base grammar with the walk apart from the
+writer; GENERATIONS EQUAL on 7c896d5ce (the C of generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…, the kernel's C byte-equal to
+main's); the lead's two words of 17:05 are done (below). The pair, with the Reader's own refusals and the two known refusals of the writer
+counted by name and passed over (the lead's Q1): the corpus of reader_check (1508 texts) 951 alike, 0 that differ, 38 known (37 a mark of Mix
+outside a string, 1 a name in quotes: case 124), 519 refused by the Reader; 425 cases 383 / 0 / 0 / 42; the one graph of the 117 files of the
+kernel alike. **The printer gate reads by the Reader** (`tests/printer.lm2` of this folder) and is green through the Python bootstrap on BASE
++ the folder: the set 654 alike, the stream 73, the squares 55; 37 Mix, 1 name in quotes, 524 refused by the Reader (484 of the set and the
+stream, 40 squares; by code at the end of the output), 1 written text that the Reader refuses (`A [+: 1:0; reduce := min] B`, code 99; the
+Reader's), 1 source marked refused by the former parser and read. `lower_draft`: exit 0 on BASE alone and with the folder. `tests/pair.lm2`
+reads `tests/pair-sources.txt` (113 sources: g01–g17 of the printer test and its 96 squares); its entry `Pair\run` on that file is the next
+share, then the full tables here. (The folder first went to main at b166ad77b, whose message is the one of my share of 14:30 by my mistake;
+7f7489522 has the same files and the right message.)
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
 

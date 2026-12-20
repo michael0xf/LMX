@@ -1,6 +1,4 @@
-***
-fn: sub: private: lmx_ids [4]int: in a raw comment
-***
+# the *** block of raw text moved to the Reader work (dev/k3-work/haiku/READER-AFTER-SWITCH.md)
 ===
 data\ char@: fncall predef: in block text
 ===
@@ -22,9 +20,6 @@ sub: inside a multiline text"""
         data\value := 1
         slots[0] := x
         source :[]int [1 2 3 4 5 6]
-        empty :[0]int
-        one :[1U]char
-        line :[64]char # fixed: the line limit of the console
         next_address :@ next
         p :@ @x
         bytes :@char (cast: (@char) address)

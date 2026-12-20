@@ -6,3 +6,6 @@ Sample:
         []([2 3])int: shaped
         buffer :[limit]char
         names :[8]@char # fixed:
+        empty :[0]int
+        one :[1U]char
+        line :[64]char

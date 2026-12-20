@@ -1,7 +1,0 @@
-c_ptr_cast.lm2
-Sample:
-    run:
-        slot :size_t 0U
-        slot2 :@size_t (cast: (@size_t) slot)
-        slot2@ := 7U
-        created :@ (cast: (@) slot2)

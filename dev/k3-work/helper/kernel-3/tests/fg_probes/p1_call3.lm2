@@ -1,4 +1,0 @@
-p1_call3.lm2
-Sample:
-    run:
-        call(@add @x @x)

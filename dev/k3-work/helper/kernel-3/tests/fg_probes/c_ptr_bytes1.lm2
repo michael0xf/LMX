@@ -1,5 +1,0 @@
-c_ptr_bytes1.lm2
-Sample:
-    run:
-        bytes :@char (cast: (@char) address)
-        p :@ (bytes + 1)

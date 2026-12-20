@@ -1,9 +1,0 @@
-c_call_method.lm2
-Sample:
-    holder:
-        graph :@lmx
-        return: int
-        call:
-            if: graph = 0
-                return: 1
-            return: 0

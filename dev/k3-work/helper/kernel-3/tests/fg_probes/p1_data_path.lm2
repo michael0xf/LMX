@@ -1,4 +1,0 @@
-p1_data_path.lm2
-Sample:
-    run:
-        x := data\count

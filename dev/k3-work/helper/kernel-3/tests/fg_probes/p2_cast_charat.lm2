@@ -1,4 +1,0 @@
-p2_cast_charat.lm2
-Sample:
-    run:
-        r :@char (cast: (char@) 0)

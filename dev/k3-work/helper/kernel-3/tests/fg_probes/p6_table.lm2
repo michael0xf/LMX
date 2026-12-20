@@ -1,4 +1,0 @@
-p6_table.lm2
-Sample:
-    run:
-        table :[4]int

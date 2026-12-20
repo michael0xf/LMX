@@ -1,7 +1,0 @@
-B:
-    arena_data_name_to_int:
-        @KernelLmx: data name
-        return: int
-        lookup:
-            slots :@@ (cast: (@@) data\storage)
-            return: 0

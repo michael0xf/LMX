@@ -1,4 +1,0 @@
-p2_ptr_char.lm2
-Sample:
-    run:
-        q :@ (char 0)

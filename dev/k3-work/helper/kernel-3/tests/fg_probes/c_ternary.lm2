@@ -1,4 +1,0 @@
-c_ternary.lm2
-Sample:
-    run:
-        v :int (flag ? sub : 0)

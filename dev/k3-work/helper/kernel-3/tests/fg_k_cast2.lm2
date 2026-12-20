@@ -1,3 +1,0 @@
-Sample:
-    run:
-        return: (cast: (int) ((roots\thread)@ = 0 || (cast: (@KernelLmx) (roots\thread)@) = Thread\ref_lmx\current()))

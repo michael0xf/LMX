@@ -1,4 +1,0 @@
-p2_cast_intarray.lm2
-Sample:
-    run:
-        s :@ cast((int[]) 0)

@@ -311,6 +311,10 @@ L1Graph:
                 return: L1Graph\cell_name\lookup(arena cell)
             if: cell@ != 0 && Builder\arena_place_declared_to_ref_lmx\head(arena cell 0) != 0
                 return: L1Graph\cell_name\lookup(arena cell)
+            # a pointer TYPE over the Frame that holds the name (`@c.FILE: f`): the name is the first cell of that Frame
+            @KernelLmx: pointer_named := L1Graph\written_name\of(arena := arena, cell := cell)
+            if: pointer_named != 0
+                return: pointer_named
             value :@KernelLmx cell@
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
@@ -377,7 +381,7 @@ L1Graph:
                     return: Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + marks, length(name) - marks)
                 depth := depth + marks
                 @KernelLmx: value := current@
-                if: value = 0
+                if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                     steps@ := depth
                     return: 0
                 first :size_t L1Graph\first_active\index(arena value 0U)
@@ -386,5 +390,46 @@ L1Graph:
                     return: 0
                 current := L1Graph\slot_at\address(value first)
             steps@ := depth
+            return: 0
+    ---
+    # the declared name of a TYPE that a pointer heads over a Frame (`@c.FILE: f`: the pointer over the Frame `c.FILE`, which holds the name `f`):
+    # the first cell of that Frame; 0 where the cell is no pointer over a Frame, so the other readers keep their own rules
+    written_name:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            first_name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: first_name = 0 || L1Graph\pointer_depth\leading(arena first_name) = 0U
+                return: 0
+            size_t: depth := 0U
+            current :@@ cell
+            while: depth < 16U
+                if: current = 0
+                    return: 0
+                name :@KernelLmx L1Graph\cell_name\lookup(arena current)
+                if: name = 0
+                    return: 0
+                marks :size_t L1Graph\pointer_depth\leading(arena name)
+                if: marks = 0U
+                    word_value :@KernelLmx current@
+                    if: word_value = 0 || Records\value\type_of((cast: (@byte) word_value)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 0
+                    word_first :size_t L1Graph\first_active\index(arena word_value 0U)
+                    if: word_first >= L1Graph\slots\count(word_value)
+                        return: 0
+                    return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(word_value word_first))
+                if: marks < length(name)
+                    return: 0
+                depth := depth + marks
+                mark_value :@KernelLmx current@
+                if: mark_value = 0 || Records\value\type_of((cast: (@byte) mark_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                mark_first :size_t L1Graph\first_active\index(arena mark_value 0U)
+                if: mark_first >= L1Graph\slots\count(mark_value)
+                    return: 0
+                current := L1Graph\slot_at\address(mark_value mark_first)
             return: 0
     ---

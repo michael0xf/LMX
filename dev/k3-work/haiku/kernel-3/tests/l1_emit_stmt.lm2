@@ -94,7 +94,7 @@ L1EmitStmtCheck:
             # a dereference head is written in parentheses, as the table of section 19 gives it: (*p) = value
             if: written\expect("p@ := 3\n" "    (*p) = 3;\n") != 0
                 return: 13
-            if: written\expect("x := y + 1\n" "    x = y + 1;\n") != 0
+            if: written\expect("x := y + 1\n" "    x = (y + 1);\n") != 0
                 return: 14
             # two calls: each call cell ends its statement, so the second one starts after the first
             if: written\expect("stack\\items(0)\nstack\\count(0U)\n" "    stack->items(0);\n    stack->count(0U);\n") != 0
@@ -110,7 +110,7 @@ L1EmitStmtCheck:
             if: written\expect("if: arena = 0\n    return\n" "    if (arena == 0) {\n    return;\n    }\n") != 0
                 return: 19
             # the header and the flat body of a while block (buildCore.lm1.c:387-388)
-            if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
+            if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = (length - 1U);\n    }\n") != 0
                 return: 20
             # break and continue are ordinary control flow (L1_spec section 22)
             if: written\expect("while: length > 0U\n    break\n" "    while (length > 0U) {\n    break;\n    }\n") != 0

@@ -710,7 +710,7 @@ L1EmitStmt:
             cell :@@ L1Graph\slot_at\address(source at)
             name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
             # an operation statement that the Builder names by its sign (the Frame of `x := a + b` is named `:=`): the table of the operations decides it
-            if: name != 0 && L1Graph\operation_use\use(arena operations cell) != 0
+            if: name != 0 && name_is\check(name ":=") != 0 && L1Graph\operation_use\use(arena operations cell) != 0
                 spaces\add()
                 return: operation_statement\body(source := source, at := at, end := end)
             if: name = 0

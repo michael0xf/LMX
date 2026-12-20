@@ -12,9 +12,11 @@ d9a31dcb…, the binaries 50515abb…). The tool of that kernel for the fast loo
 
 State: **WIP**. `sys.toLmx` writes the base grammar with the walk apart from the writer. The pair `fromLmx(toLmx(root)) = root` holds on
 425 cases in one process: 383 alike, none refused by the writer, none differs, 42 refused by the Reader itself; the one graph of the 117
-files of the kernel as one text of 3.13 MB (2.80 MB written in 36577 lines) is alike. The lead's two words of 17:05 are done (below). The
-corpus of reader_check (1508 texts) is under work: a first run gives 869 alike, 93 refused by the writer, 54 lines of difference, 519 refused
-by the Reader. The gates are not run on the folder as it stands. (The folder first went to main at b166ad77b, whose message is the one of my
+files of the kernel as one text of 3.13 MB (2816774 bytes written in 37066 lines) is alike. The lead's two words of 17:05 are done (below).
+The corpus of reader_check (1508 texts): 932 alike, 38 refused by the writer (37 a Mix mark outside a string, 1 an atom that is no word), 19
+cells of difference (computed numbers whose canonical name the Reader does not read back), 519 refused by the Reader itself; the 93 and the 54
+are explained below. GENERATIONS EQUAL on a54b6cd7c; the gates through the bootstrap are not run on the folder as it stands. (The folder
+first went to main at b166ad77b, whose message is the one of my
 share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
@@ -59,7 +61,7 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 | `kernel-3/kernel/writer.lm2` | `Writer`: the writer of a form on a stack of 16-or-more forms (`WriterForm`). `Writer\arena_structure\text(arena structure)` is what `sys.toLmx` calls; `Writer\arena_structure_to_int\refusal(arena structure @text @place)` gives 0 and the text, or the number of the failure (`Writer\failure`) with the cell it failed on. A composite name and the head of a TYPE are written by the jobs of the old Printer on the page of the writer. |
 | `kernel-3/kernel/layout.lm2` | main's file and three records after `PrinterJob`: `GraphWalkState`, `WriterForm`, `WriterState` |
 | `kernel-3/kernel/sys.lm2` | `toLmx:` calls the writer |
-| `kernel-3/tests/pair.lm2` | the proof: for every text `build/probe/cases/list.txt` names, the graph read by `sys.fromLmx`, the text `toLmx` writes, the graph read from it, and the two compared cell by cell (the TYPE of a cell, its name, a Structure under a Structure). For every text the graph read first is printed on one line (every cell `<kind>name`, a Structure `name{…}`, a group `(…)`, a square `name[…]`, a comment `#text`), then the text written; where the writer fails, the cell in `[[ ]]` (a comment with every byte of its text); where the graphs differ, the cells about the first difference in both graphs and the two cells themselves: the TYPE, its width, the value or the text. Exit 0 where every text that reads is written and read back into an equal graph; 1; 2 no list or no arena; 3 memory short. The second entry, `pair.lm2:Pair\pair`, compares two texts (the two lines of `build/probe/scratch/pair.txt`): the comparer is checked by pairs meant to differ. One rule of the comparer makes two cells one where their TYPEs differ (the lead, 17:05): a finished primitive and a numeral that still waits, of one name, one value and one TYPE of the numeral's target; the census counts them (`numerals_counted`) and the number is printed after the verdict. |
+| `kernel-3/tests/pair.lm2` | the proof: for every text `build/probe/cases/list.txt` names, the graph read by `sys.fromLmx`, the text `toLmx` writes, the graph read from it, and the two compared cell by cell (the TYPE of a cell, its name, a Structure under a Structure). For every text the graph read first is printed on one line (every cell `<kind>name`, a Structure `name{…}`, a group `(…)`, a square `name[…]`, a comment `#text`), then the text written; where the writer fails, the cell in `[[ ]]` (a comment with every byte of its text); where the graphs differ, the cells about the first difference in both graphs and the two cells themselves: the TYPE, its width, the value or the text. Exit 0 where every text that reads is written and read back into an equal graph; 1; 2 no list or no arena; 3 memory short. The second entry, `pair.lm2:Pair\pair`, compares two texts (the two lines of `build/probe/scratch/pair.txt`, or two texts of any number of lines with a line `===` between them): the comparer is checked by pairs meant to differ. One rule of the comparer makes two cells one where their TYPEs differ (the lead, 17:05): a finished primitive and a numeral that still waits, of one name, one value and one TYPE of the numeral's target; the census counts them (`numerals_counted`) and the number is printed after the verdict. |
 | `kernel-3/tests/text_probe.lm2` | the oracle of the study: the graph of every text on one line; not a gate |
 | `drafts/stub.start-by-fromLmx.lm2` | the start by fromLmx, written 12:10 and held; Sonnet takes the draft over (the lead, 17:20) |
 | `notes/graph-program-counts.md` | the count of the cells of the kernel's graph by kind and of the calls a graph built by commands needs (sent to fable_pc) |
@@ -78,10 +80,12 @@ Not in this folder any more: `stub.lm2` with the pieces of the Thread (main's no
 | `probe/samples_n.lm2` (n: chains of one sign, a chain in an operand, a TYPE path, `#` alone, the fold) | 19 | 19 | 0 | 0 | 0 |
 | the 117 files of the kernel of the checkout, each a case of its own | 117 | 117 | 0 | 0 | 0 |
 | the one graph: the 117 files of the kernel as one text of 3.13 MB | 1 | 1 | 0 | 0 | 0 |
-| the corpus of reader_check (the texts of its four reference files), a first run, under work | 1508 | 869 | 54 lines | 93 | 519 |
+| the corpus of reader_check (the texts of its four reference files) | 1508 | 932 | 19 cells | 38 | 519 |
 
-The one graph: 7.44 s, 153.6 MiB at the peak, the text written 2.80 MB in 36577 lines; its census: 5 marks of a string passed over, 1 cell
-counted by the rule of the comparer. Before the two words: 7.6–8.9 s, 155–159 MiB (two runs), and it differed by the one cell of the fold.
+The one graph: 8.25 s, 153.7 MiB at the peak, the text written 2816774 bytes in 37066 lines; its census: 5 marks of a string passed over, 1
+cell counted by the rule of the comparer. Before the two words: 7.6–8.9 s, 155–159 MiB (two runs), and it differed by the one cell of the
+fold. With the writer before the corpus work (a54b6cd7c): 7.44 s, 153.6 MiB, 36577 lines.
+The corpus under the same writer: 869 alike, 93 refused by the writer, 54 cells of difference, 519 refused by the Reader.
 
 **The lead's two words (20 December, 17:05) and what was done:**
 
@@ -147,6 +151,51 @@ glued to what is no word (`a[1](2)`, `(a + b)(1)`), a dot that no word holds (`a
   Written plainly it reads back the same, in a group too: `x & (a | b | c)`. The writer puts a bracket of one element only where the table
   of the signs says the plain spelling would read back as another tree; a group, a call, a square or a line of its own keeps its own tree, and
   nothing in it climbs to the operation that waits for that form.
+- A group under a head comes from brackets and from nothing else (`D: (a, b)`); a head with cells on its line and lines below makes no
+  group (`D: a\n    b` ≡ `D{a (b)}`), and a line below a head with no cell on its line joins the head. So the writer keeps the brackets of a
+  group under a head, on the line or one by a line inside them.
+- Repeated separators keep a skipped position in every written form; a leading separator skips the first (html/LMX_grammar.en.md:410):
+  `f(a, ,c)`, `f(, a)`, `x: a, ,b`, a line that holds only `,`, `x := a + ,`. So the writer writes a skip between two separators by nothing
+  but the separators, and where no separator follows it (the last cell of a call, a group or a square; a form whose cells stand one by a
+  line) by the comma that makes it. An empty head in the lines form gets its comma (`Point: ,`).
+- A space after `#` makes a comment; otherwise it is a disabled Structure that keeps the `#` in its name (`#Draft: a b`; grammar 630–634).
+  The Reader refuses `#` glued to a bracket (`#(a, b)`, `#block(a, b)`), so the writer puts a disabled Structure on a line of its own, as a
+  head, and never as an operand of an operation.
+- `:` and `::` are atoms in a square (grammar 1006–1022: `values[1, :, 2]`); the scope `\` of a path is an atom too (grammar 1085).
+- A numeral is written by its name: its full text, the radix and the suffix included (`.5`, `12.50`, `2147483648`, `-2147483648`), or the
+  canonical spelling of a number obtained by computation (html/LMX_semantics.en.md:195–201: «For a standalone number obtained by computation
+  the canonical spelling of the result supplies the name»). The scanner of the Reader decides whether a name is one number
+  (`Scan\text_end_index_start_out_end\scan_number_token`), a minus before it included.
+
+**The corpus of reader_check: the 93 and the 54 explained (20 December, 17:45–18:50).** The corpus is the 1508 texts of the four reference
+files of reader_check. 519 are refused by the Reader itself, as its reference says (the refusals are Haiku's, not mine; nothing to write).
+Of the 93 the writer refused, 55 are written now and read back alike: 36 skips between separators, 8 disabled Structures, 5 colons of a
+square, 5 marks of the scope, 1 open literal written by its name. Of the 54 cells of difference, 35 are gone by the same changes (the
+brackets of a group under a head, the comma after an empty head, the three numerals above). What remains:
+
+| what remains | cells | where | why |
+| --- | --- | --- | --- |
+| a Mix mark outside a string | 37 | the writer's failure 27; the cell is the mark `{` (kind 7) after a name or a word | waits for the port of Mix (the lead, 17:05) |
+| an atom whose name is no word | 1 | failure 3: `x: "a\{b}c"`; an atom named `"a\{b}c"` and a mark of a string (kind 8) | the base grammar has no spelling for an atom whose name is not a word: to the lead |
+| R: a real computed | 15 | corpus 1431, 1432, 1465–1470, 1472, 1474–1479 (`1.5 + 2.5`, `0.1 + 0.2`, `125.0`, `1e21`, `1.25e-7` …) | by the fold of the Reader the cell is `decimal → open16` (16 bytes, exact); its canonical name (`4.0`, `0.3`) read from a text is `decimal → real` (8 bytes) |
+| I: an open integer computed | 2 | corpus 1447, 1450 (`1 << 63`, `18446744073709551615 - 1`) | the cell is a record `decimal → open8` with the value; the bare text of its name is a `literal` with no record of the value |
+| S: the least long long | 2 | corpus 1444, 1456 (`-9223372036854775807LL - 1`, `9223372036854775807LL + 1LL`) | TYPE `open8`, name `-9223372036854775808LL`; the text of that name reads as a negation, which stays a Structure |
+
+Facts on the 19, by `Pair\pair`: `1 << 63` ≡ `9223372036854775808 + 0` ≡ `9223372036854775807 + 1`; `1.5 + 2.5` ≡ `4.0 + 0.0` ≡ `4.0 * 1.0`;
+`0.1 + 0.2` ≡ `0.3 + 0.0`; `4.0L` has the TYPE and the value of the fold's result and another name; `9223372036854775808ULL` has the TYPE and
+the value of `1 << 63` and another name. The sentences: html/LMX_semantics.en.md:179 («the graph builder stores all fully determined
+primitives in `{type value}` records … When their operands are known and the result is defined, it computes that result during
+construction») and :181 («Its result is the one that the same expression gives after translation, compiled as C99 … The TYPE of a result is
+therefore the TYPE the expression gives»). So the Reader does not read the canonical name of a computed number back into the cell that
+carries it. The writer could write a computation (`4.0 + 0.0`, `9223372036854775808 + 0`), but that is no one rule: it depends on the cell.
+Nothing of the kind is in the graph of the kernel. To the lead.
+
+**The gates with this folder.** GENERATIONS EQUAL on a54b6cd7c (below, the runs). The gate of the printer («every source of the parser set
+and of printer-sources.txt that reads gives a graph whose printed text reads back into an equal graph») demands Mix too: 37 sources of
+the corpus of the parser set hold a mark outside a string, so with this folder the gate is red until the port of Mix. The tool of generation 2
+does not translate `printer.lm2` (`name GraphDump`, `name TestFile`, casts); the gates of the printer and of lower_draft go through the
+acceptance driver and the Python bootstrap, which translates the kernel and the tests together (`lmx-dev/kernel-3/bootstrap-check.json`:
+`inputs: kernel, tests`).
 
 ## LESSONS ON THE WALK OF THE TOOL (by experiment; the tool of generation 2 walks only the methods reachable from the entry)
 
@@ -190,6 +239,16 @@ glued to what is no word (`a[1](2)`, `(a + b)(1)`), a dot that no word holds (`a
 22. `pair_verdicts.sh` counts four verdicts; a fifth («the written text is refused by the Reader») is listed and not counted. The sum must
     equal the number of cases before the counts are read.
 23. `cd` inside a command leaves the shell in that folder: every command that follows begins in `C:\Nyasha_Planet\LMX` or uses full paths.
+24. `wsl.exe -- sh script.sh` adds a shell layer of its own: a loop or a variable written on the command line (`sh -c "…$n…"`, `\$n`, awk
+    text between quotes) is expanded by the first layer and arrives changed. Every loop and every variable lives in a script file; the paths
+    of the Git Bash side and of the VM are two variables.
+25. `Scan\text_end_index_start_to_int\number_at(text end start)` answers 0 or 1 (whether a number starts there); it is no end index. The end
+    of a number token is the `out_end` of `Scan\text_end_index_start_out_end\scan_number_token`.
+26. A mark that must outlive a call (`form\comma`, which stays until the next cell begins) is not reset by the method that reads it: the
+    method resets only the value it has consumed.
+27. A pair file of two lines cannot hold a text of several lines: the form with a line `===` between the two texts.
+28. The test of one case can name a group of another test file: the bootstrap must be given the tests together, as the manifest of the tree
+    says, or the name is unknown.
 
 ## The runs
 
@@ -203,6 +262,13 @@ glued to what is no word (`a[1](2)`, `(a + b)(1)`), a dot that no word holds (`a
   TinyCC 0 warnings three times.
 - 20 December, 17:05–17:25: the two words, by `lmx-gen2-main6f1dd2e2d` on the folder as it stands: the tool silent, TinyCC 0; all 425 cases:
   383 alike, 42 refused by the Reader; the one graph of 117 files: 7.44 s, 153.6 MiB, alike; the corpus of reader_check (1508 texts): 869
-  alike, 93 refused by the writer, 54 lines of difference, 519 refused by the Reader.
-- Not run yet with this folder: the gates (printer, lower_draft, the generations on the folder as it stands), and
+  alike, 93 refused by the writer, 54 cells of difference, 519 refused by the Reader.
+- 20 December, 17:28–17:40: GENERATIONS EQUAL on a54b6cd7c in `/tmp/k3-work-coder-gen` (deleted when read; the verdict is kept in the
+  scratch): the C of generations 2 and 3 sha256 d9a31dcb… (30290 lines, 1769648 bytes), the binaries 50515abb…; generation 1 by the
+  bootstrap 132.32 s / 617960 KiB; generation 1 to the C of generation 2: 365.28 s / 203436 KiB; generation 2 to generation 3: 36.19 s /
+  126696 KiB; TinyCC 0 warnings three times. The same two hashes as on b97fc1e1f: the writer is not in the closure of the tool.
+- 20 December, 17:45–18:50: the corpus of reader_check, by `lmx-gen2-main6f1dd2e2d` on the folder as it stands: all 425 cases in one process
+  (383 alike, 42 refused by the Reader), the one graph of 117 files (alike, 8.25 s, 153.7 MiB), the corpus: 932 alike (13 of them by the rule
+  of the numeral that waits), 19 cells of difference, 38 refused by the writer, 519 refused by the Reader. The tool silent, TinyCC 0.
+- Not run yet with this folder: the gates through the bootstrap (printer, lower_draft), the generations on the folder as it stands now, and
   `WalkText\arena_slot_to_lmx\item` and Lower's texts byte-equal.

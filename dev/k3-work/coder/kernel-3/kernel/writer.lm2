@@ -23,8 +23,6 @@ Writer:
         assigned :int 6
         # a single declaration: the name, the head of its TYPE (its word, its parts, or its word and the \ and the steps of a path), then what follows on the line
         declaration :int 7
-        # the last cell of a head, a group written as the lines of the body
-        block :int 8
     # the use of an operation, as Operations list_node_to_int usage tells it
     use:
         two :int 1
@@ -33,7 +31,7 @@ Writer:
         conditional :int 4
         path :int 5
     flag:
-        # a call, a group or a square whose cells stand one by a line, for a comment among them
+        # a call, a group or a square whose cells stand one by a line, for a comment or a disabled Structure among them
         lines :int 1
         # the cells of a head stand below it
         below :int 2
@@ -41,8 +39,6 @@ Writer:
         bracket :int 4
         # a typed assignment in brackets, among the cells of a call, a group or a square
         opened :int 8
-        # the last cell of a head is the block of its body
-        block :int 16
         # an operation headed var[]: an item that is no word with its index glued after it, a(1)[2]; [ opens before the second cell
         index :int 32
         # a declaration after the \ of its TYPE path: the step that follows is glued to it
@@ -182,14 +178,15 @@ Writer:
             if: role = Writer\role\document
                 Printer\state_column\newline(state\page 0U)
                 return
-            if: role = Writer\role\block
-                Printer\state_column\newline(state\page form\column + 4U)
-                return
             if: role = Writer\role\head
                 if: (form\flags & Writer\flag\below) != 0
                     Printer\state_column\newline(state\page form\column + 4U)
                     return
                 if: at != 0U
+                    cells :@@ (cast: (@@) form\node\storage)
+                    if: state\walk\kind = Printer\field\skip || Printer\arena_place\field(state\page\arena cells + (at - 1U)) = Printer\field\skip
+                        # a skip is an empty cell between two separators: the one before it ends the cell before, the one after it is its own
+                        Printer\state_word\write(state\page ",")
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\declaration || role = Writer\role\assigned
@@ -258,6 +255,8 @@ Writer:
         # a Structure ends
         end:
             form :@WriterForm state\forms + (state\count - 1U)
+            # a head with no cell ends with its colon: no comma may follow it in the lines form, for the Reader would read that as a skip under the head
+            bare :int form\role = Writer\role\head && length(form\node) = 0U
             if: (form\flags & Writer\flag\lines) != 0
                 Writer\form\comma(state form)
                 Printer\state_column\newline(state\page form\column)
@@ -282,6 +281,8 @@ Writer:
             if: state\count != 0U
                 parent :@WriterForm state\forms + (state\count - 1U)
                 if: (parent\flags & Writer\flag\lines) != 0
+                    if: bare != 0
+                        parent\comma := 2
                     Writer\form\comma(state parent)
     ---
     state_form_at:
@@ -301,8 +302,14 @@ Writer:
             if: Writer\state_form_at_to_int\terminal(state form at) != 0
                 last := at
             if: kind = Printer\field\comment
-                if: at != 0U && state\page\broken = 0
+                if: at != 0U && state\page\broken = 0 && form\comma != 2
                     Printer\state_word\write(state\page ",")
+                form\comma := 0
+                Printer\state_column\newline(state\page form\column + 4U)
+                return
+            if: kind = Printer\field\skip
+                # a skip brings the separator that makes it on its own line: none is waited for before the next cell
+                form\comma := 2
                 Printer\state_column\newline(state\page form\column + 4U)
                 return
             Printer\state_column\newline(state\page form\column + 4U)
@@ -366,31 +373,31 @@ Writer:
                 Writer\state_parent_at\operand(state parent at kind)
                 if: state\page\failed != 0
                     return
-            last :int 0
-            if: (parent\flags & Writer\flag\block) != 0 && at + 1U = length(parent\node)
-                last := 1
             if: kind = Printer\field\group
+                # a group keeps its brackets under a head too: the Reader makes a group there from brackets and from nothing else
                 form\role := Writer\role\group
-                if: last != 0
-                    form\role := Writer\role\block
             if: kind = Printer\field\square
                 form\role := Writer\role\square
             if: kind = Printer\field\declaration
                 form\role := Writer\role\declaration
             if: kind = Printer\field\frame
-                form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
-                if: form\use != 0
-                    form\role := Writer\role\operation
-                    if: Writer\arena_name_to_int\index(arena name) != 0
-                        form\flags := form\flags | Writer\flag\index
+                if: Writer\arena_name_to_int\disabled(arena name) != 0
+                    # a disabled Structure is a head, on a line of its own: the Reader reads no # glued to a bracket
+                    form\role := Writer\role\head
                 else:
-                    if: Printer\arena_wrapper\assigned(arena slot) != 0
-                        form\role := Writer\role\assigned
+                    form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
+                    if: form\use != 0
+                        form\role := Writer\role\operation
+                        if: Writer\arena_name_to_int\index(arena name) != 0
+                            form\flags := form\flags | Writer\flag\index
                     else:
-                        if: Writer\state_form_parent_to_int\alone(state parent) != 0
-                            form\role := Writer\role\head
+                        if: Printer\arena_wrapper\assigned(arena slot) != 0
+                            form\role := Writer\role\assigned
                         else:
-                            form\role := Writer\role\call
+                            if: Writer\state_form_parent_to_int\alone(state parent) != 0
+                                form\role := Writer\role\head
+                            else:
+                                form\role := Writer\role\call
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
@@ -403,19 +410,18 @@ Writer:
     form:
         state :@WriterState
         form :@WriterForm
-        # the comma that ends the line of the form's current cell in the lines form, where one waits
+        # the comma that ends the line of the form's current cell in the lines form, where one waits (comma 1); after a head with no cell (comma 2) none is written,
+        # and the mark stays until the next cell of the form begins
         comma:
-            if: form\comma != 0
-                form\comma := 0
+            if: form\comma = 1
                 Printer\state_word\write(state\page ",")
+                form\comma := 0
         # the opening of a form
         open:
             arena :@KernelArena state\page\arena
             slot :@@ form\slot
             name :@KernelLmx state\walk\name
             role :int form\role
-            if: role = Writer\role\block
-                return
             if: role = Writer\role\group
                 Printer\state_word\write(state\page "(")
             if: role = Writer\role\call
@@ -434,15 +440,16 @@ Writer:
                     state\page\failed := Writer\failure\name
                     return
                 Printer\state_word\write(state\page ":")
+                # the cells that cannot stand on the line of the head are one group of some length: the group is written by its own form, on the line or one by a
+                # line in its brackets; otherwise they stand below the head
                 leading :size_t Writer\arena_list_to_size_t\single(arena form\node)
-                if: leading < length(form\node)
-                    cells :@@ (cast: (@@) form\node\storage)
-                    after :@KernelLmx (cast: (@KernelLmx) cells[leading])
-                    if: leading + 1U = length(form\node) && Printer\arena_place\field(arena cells + leading) = Printer\field\group && length(after) > 0U
-                        form\flags := Writer\flag\block
-                    else:
-                        form\flags := Writer\flag\below
-                if: (form\flags & Writer\flag\below) = 0
+                cells :@@ (cast: (@@) form\node\storage)
+                below :int 1
+                if: leading = length(form\node) || (leading + 1U = length(form\node) && Printer\arena_place\field(arena cells + leading) = Printer\field\group && length((cast: (@KernelLmx) cells[leading])) > 0U)
+                    below := 0
+                if: below != 0
+                    form\flags := Writer\flag\below
+                else:
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\declaration
@@ -475,7 +482,7 @@ Writer:
                     return
                 Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name) - 1U)
                 Printer\state_word\write(state\page "[")
-            # a comment under the cells of a call, a group or a square, or a record among them: its cells stand one by a line
+            # a comment or a disabled Structure under the cells of a call, a group or a square, or a record among them: its cells stand one by a line
             if: Writer\arena_list_to_int\quiet(arena form\node) != 1 || Writer\arena_list_to_int\recorded(arena form\node) != 0
                 form\flags := form\flags | Writer\flag\lines
     ---
@@ -486,7 +493,7 @@ Writer:
         # whether a comment or a record may stand in the form: on a line of its own, in the lines form, or as the last on the line of any form but an operation
         holds:
             role :int form\role
-            if: role = Writer\role\document || role = Writer\role\block
+            if: role = Writer\role\document
                 return: 1
             if: (form\flags & Writer\flag\lines) != 0
                 return: 1
@@ -571,7 +578,7 @@ Writer:
         # whether a cell of the form stands on a line of its own
         alone:
             role :int parent\role
-            if: role = Writer\role\document || role = Writer\role\block
+            if: role = Writer\role\document
                 return: 1
             if: (parent\flags & Writer\flag\lines) != 0
                 return: 1
@@ -589,7 +596,15 @@ Writer:
             arena :@KernelArena state\page\arena
             form :@WriterForm state\forms + (state\count - 1U)
             use :int parent\use
-            if: kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\skip || kind = Printer\field\string_mark
+            if: kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\string_mark
+                state\page\failed := Writer\failure\shape
+                return
+            if: kind = Printer\field\skip && at + 1U != length(parent\node)
+                # only an operand that waits and gets nothing is written: the comma after the sign
+                state\page\failed := Writer\failure\skip
+                return
+            if: kind = Printer\field\frame && Writer\arena_name_to_int\disabled(arena state\walk\name) != 0
+                # a disabled Structure stands on a line of its own, as an operand of no operation
                 state\page\failed := Writer\failure\shape
                 return
             own :int 0
@@ -645,7 +660,7 @@ Writer:
                 Printer\state_name_column\written(state\page name state\page\column)
                 Printer\state\run(state\page)
                 return
-            if: Writer\arena_name_to_int\plain(state\page\arena name) = 0
+            if: Writer\arena_name_to_int\plain(state\page\arena name) = 0 && Writer\arena_name_to_int\kept(state\page\arena name) = 0
                 state\page\failed := Writer\failure\name
                 return
             Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
@@ -684,7 +699,9 @@ Writer:
                 Writer\state_name\written(state state\walk\name)
                 return
             if: kind = Printer\field\literal
-                if: Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0
+                if: Writer\arena_name_to_int\numeral(arena state\walk\name) != 0
+                    # a numeral is written as spelled: its name is its full text, radix and suffix included, or the canonical spelling of a number obtained by
+                    # computation (LMX_semantics: Literals and field names)
                     Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
                     return
                 if: Writer\state_form_to_int\marked(state form) = 0
@@ -716,12 +733,10 @@ Writer:
                 Printer\state_place_colon\record(state\page slot 1)
                 return
             if: kind = Printer\field\skip
-                role :int form\role
-                if: (role != Writer\role\call && role != Writer\role\group && role != Writer\role\square) || (form\flags & Writer\flag\lines) != 0
-                    state\page\failed := Writer\failure\skip
-                    return
-                if: Writer\state_form_to_int\last(state form) != 0
-                    # the comma that makes the empty position read back
+                # a skip is an empty cell between two separators (LMX_grammar: repeated separators preserve a skipped position, a leading separator skips the
+                # first): the separators of the form stand where they are. Where none follows, at the end of a form or after a sign that waits, and where the
+                # cells of the form stand one by a line, this comma is the separator that makes it
+                if: Writer\state_form_to_int\last(state form) != 0 || form\role = Writer\role\document || (form\flags & (Writer\flag\lines | Writer\flag\below)) != 0
                     Printer\state_word\write(state\page ",")
                 return
             state\page\failed := Writer\failure\kind + kind
@@ -741,6 +756,54 @@ Writer:
             bytes :@char (cast: (@char) name\storage)
             if: bytes[0] = '`'
                 return: count >= 2U && bytes[count - 1U] = '`'
+            return: Writer\bytes_count_to_int\word(bytes count)
+        # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs
+        index:
+            return: Printer\arena_name_word\equals(arena name "var[]") != 0
+        # whether a name is that of a disabled Structure: a # alone or a # before one word (LMX_grammar 2.7: a disabled Structure keeps the # in its name)
+        disabled:
+            if: name = 0
+                return: 0
+            count :size_t length(name)
+            if: count = 0U
+                return: 0
+            bytes :@char (cast: (@char) name\storage)
+            if: bytes[0] != '#'
+                return: 0
+            if: count = 1U
+                return: 1
+            return: Writer\bytes_count_to_int\word(bytes + 1 count - 1U)
+        # whether a name that is no word and no exact name is written as it is where a word stands: the name of a disabled Structure, with its # (LMX_grammar
+        # 2.7); a colon with no head on its left, one or two, an atom in a square (LMX_grammar 5.5.1); the scope \ (LMX_grammar 6.1: a \ b is three values)
+        kept:
+            if: Writer\arena_name_to_int\disabled(arena name) != 0
+                return: 1
+            return: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0
+        # whether a name is the spelling of a number: all of it is a number by the scanner of the Reader, or a minus and one. The canonical spelling of a
+        # number obtained by computation begins with its minus (LMX_semantics: the canonical spelling of the result supplies the name)
+        numeral:
+            if: name = 0
+                return: 0
+            count :size_t length(name)
+            if: count = 0U
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            at :size_t 0U
+            if: text[0] = '-'
+                at := 1U
+            end :size_t 0U
+            if: Scan\text_end_index_start_out_end\scan_number_token(text count at @end) = 0
+                return: 0
+            return: end = count
+    ---
+    bytes_count_to_int:
+        bytes :@char
+        count :size_t
+        return: int
+        # whether count bytes from bytes are one word by the scanner of the Reader, a dot inside it included
+        word:
+            if: count = 0U
+                return: 0
             if: Scan\character\is_word_start_byte(bytes[0]) = 0
                 return: 0
             i :size_t 1U
@@ -749,9 +812,6 @@ Writer:
                     return: 0
                 i := i + 1U
             return: 1
-        # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs
-        index:
-            return: Printer\arena_name_word\equals(arena name "var[]") != 0
     ---
     state_to_int:
         state :@WriterState
@@ -771,7 +831,7 @@ Writer:
         arena :@KernelArena
         list :@KernelLmx
         return: int
-        # whether no comment stands in a Structure or in any Structure under it, so that its cells can share one line; -1 where memory is short
+        # whether no comment and no disabled Structure stands in a Structure or in any Structure under it, so that its cells can share one line; -1 where memory is short
         quiet:
             walk :@GraphWalkState GraphWalk\arena_structure\open(arena list)
             if: walk = 0
@@ -781,6 +841,10 @@ Writer:
             while: step != GraphWalk\step\over && step != GraphWalk\step\short
                 if: step != GraphWalk\step\begin || walk\kind != Printer\field\string_mark
                     if: walk\kind = Printer\field\comment
+                        answer := 0
+                        break
+                    if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_name_to_int\disabled(arena walk\name) != 0
+                        # a disabled Structure stands on a line of its own
                         answer := 0
                         break
                 if: step = GraphWalk\step\begin && walk\kind = Printer\field\string_mark
@@ -812,7 +876,7 @@ Writer:
             at :size_t 0U
             while: at < length(list)
                 kind :int Printer\arena_place\field(arena cells + at)
-                if: kind = Printer\field\atom || kind = Printer\field\literal
+                if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip
                     at := at + 1U
                     continue
                 if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame

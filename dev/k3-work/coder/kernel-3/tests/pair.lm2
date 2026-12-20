@@ -11,7 +11,8 @@ include: "<stddef.h>"
 # first, by their kind.
 # Exit: 0 where every text that reads is written and read back into an equal graph; 1 where one is not written, is not read back or differs; 2 where there is no
 # list or no arena; 3 where memory is short.
-# Pair\pair compares two texts: the two lines of build/probe/scratch/pair.txt, each read and built as above; 0 where the two graphs are alike.
+# Pair\pair compares two texts of build/probe/scratch/pair.txt, each read and built as above: the first line and the second, or two texts of any number of
+# lines with a line that holds only === between them; 0 where the two graphs are alike.
 Pair:
     import: @layout
     return: int
@@ -56,8 +57,8 @@ Pair:
         return: outcome
     ---
     pair:
-        # two texts, the two lines of build/probe/scratch/pair.txt: each is read and built as the run reads a text, the two graphs are printed, and the comparer says
-        # whether they are alike. Exit: 0 alike; 1 where they differ or one is refused; 2 where there is no file or no second line; 3 where memory is short
+        # two texts of build/probe/scratch/pair.txt: each is read and built as the run reads a text, the two graphs are printed, and the comparer says whether
+        # they are alike. Exit: 0 alike; 1 where they differ or one is refused; 2 where there is no file or no second text; 3 where memory is short
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
@@ -66,17 +67,31 @@ Pair:
         if: bytes = 0
             Platform\text\line("Pair: no file at build/probe/scratch/pair.txt")
             return: 2
+        # a line that holds only === divides the file into two texts of any number of lines; without it the first line and the second are the two texts
+        first_cut :size_t 0U
+        after :size_t 0U
         cut :size_t 0U
-        while: cut < count && bytes[cut] != '\n'
+        while: after = 0U && cut + 6U <= count
+            if: bytes[cut] = '\n' && bytes[cut + 1U] = '=' && bytes[cut + 2U] = '=' && bytes[cut + 3U] = '=' && bytes[cut + 4U] = '\n'
+                first_cut := cut
+                after := cut + 5U
+            if: bytes[cut] = '\n' && bytes[cut + 1U] = '=' && bytes[cut + 2U] = '=' && bytes[cut + 3U] = '=' && bytes[cut + 4U] = '\r' && bytes[cut + 5U] = '\n'
+                first_cut := cut
+                after := cut + 6U
             cut := cut + 1U
-        if: cut = 0U || cut >= count
-            Platform\text\line("Pair: the file needs two lines")
-            return: 2
-        first_cut :size_t cut
-        if: bytes[first_cut - 1U] = '\r'
+        if: after = 0U
+            cut := 0U
+            while: cut < count && bytes[cut] != '\n'
+                cut := cut + 1U
+            if: cut = 0U || cut >= count
+                Platform\text\line("Pair: the file needs two texts")
+                return: 2
+            first_cut := cut
+            after := cut + 1U
+        if: first_cut != 0U && bytes[first_cut - 1U] = '\r'
             first_cut := first_cut - 1U
-        rest :@char bytes + cut + 1U
-        rest_count :size_t count - cut - 1U
+        rest :@char bytes + after
+        rest_count :size_t count - after
         while: rest_count > 0U && (rest[rest_count - 1U] = '\n' || rest[rest_count - 1U] = '\r')
             rest_count := rest_count - 1U
         first :@P0Document Reader\arena_source_count\read(arena bytes first_cut)

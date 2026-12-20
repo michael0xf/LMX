@@ -60,6 +60,9 @@ L1EmitStmt:
         no_name:
             return: "a cell of a statement has no name"
         ---
+        typed_value:
+            return: "a value of a typed block comes by := (int: item := value), or in the single form (item :int value)"
+        ---
         no_value:
             return: "an assignment has no value after its :="
         ---
@@ -379,14 +382,15 @@ L1EmitStmt:
                 if: deref_head != 0
                     word\add(")")
             word\add(" = ")
-            value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            # the value is the one cell after the := (the Reader gives it as one cell of the list): the statement ends after that cell
+            value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := op + 2U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
             word\add(value_text)
             Memory\address\free(value_text)
             word\add(";\n")
-            return: end + 1U
+            return: op + 2U
     ---
     # whether binding's log classes the cell as a declaration (section 7s): a head that names a TYPE of the records, such as a door
     # c.timespec with its layout record among the roots of the walk, makes the cell a declaration, as a system TYPE head does. 0 without a log
@@ -474,12 +478,21 @@ L1EmitStmt:
                             value_from := 0U
                 else:
                     first :@@ L1Graph\slot_at\address(value 0U)
-                    variable := L1Graph\cell_name\lookup(arena first)
+                    if: L1Graph\assign_sign\is(arena first) != 0
+                        # int: item := value: the name is the target of the :=, and its second cell is the value
+                        variable := L1Graph\assign_target\of(arena first)
+                        value := first@
+                        value_from := 1U
+                        has_value := 1
+                    else:
+                        variable := L1Graph\cell_name\lookup(arena first)
+                        # a cell after the name that is no := is no value of a typed block (the value comes by := or in the single form)
+                        if: L1Graph\slots\count(value) > 1U
+                            refusal\refuse(rule\typed_value(), variable)
+                            return: 1
                     if: variable = 0
                         refusal\refuse(rule\no_name(), name)
                         return: 1
-                    if: L1Graph\slots\count(value) > 1U
-                        has_value := 1
             else:
                 typed := 1
                 if: declared != 0
@@ -912,14 +925,16 @@ L1EmitStmt:
         size_t: at end
         return: size_t
         body:
-            statement_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := at, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            # a statement of the list is the cell at its index (the Reader gives each statement as one cell of the list):
+            # the expression is that cell alone, and the statement after it begins at the next index
+            statement_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := at, take := at + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: statement_text = 0
                 failed := 1
-                return: end + 1U
+                return: at + 1U
             word\add(statement_text)
             Memory\address\free(statement_text)
             word\add(";\n")
-            return: end + 1U
+            return: at + 1U
     ---
     block_text:
         if: list = 0 || last < first

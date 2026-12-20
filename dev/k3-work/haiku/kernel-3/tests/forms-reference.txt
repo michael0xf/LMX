@@ -42,7 +42,7 @@ probe:
         return: @Frame_1
         run:
             return: cast: (@Frame_1) e\cells[7]
-((Frame_1 *)e -> cells[7])== deref_target 58 135 14
+((Frame_1 *)(e->cells[7]))== deref_target 58 134 14
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -53,9 +53,9 @@ probe:
         @Frame_1: f
         return: int
         run:
-            \ (f\p) := 3,
+            (f\p)@ := 3,
             return: 1
-*(f -> p) = 3;== else_statements 57 226 6
+(*(f->p)) = 3;== else_statements 57 226 6
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -119,7 +119,7 @@ probe:
         return: @lmx
         run:
             return: cast: (@lmx) e\cells[0]
-((Lmx *)e -> cells[0])== else_three_statements 57 254 6
+((Lmx *)(e->cells[0]))== else_three_statements 57 254 6
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -168,7 +168,19 @@ probe:
                 y :int 2
                 x := y,
             return: x
-int y = 2;== float_literal 57 113 9
+int y = 2;== float_literal 57 137 7
+struct: Ctx
+    cells :@@ 0
+struct: Frame_1
+    a :int 0
+probe:
+    probe:
+        @Ctx: e
+        return: int
+        run:
+            double: x 2.5
+            return: (cast: (int) (x * 4.0))
+x * 4.0== float_fold 57 113 4
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -179,7 +191,7 @@ probe:
         return: int
         run:
             return: (cast: (int) (2.5 * 4.0))
-2.5 * 4.0== float_literal_whole 57 115 15
+10.0== float_literal_whole 57 115 15
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -287,7 +299,7 @@ probe:
         run:
             u :uchar 200
             return: 0
-unsigned char u = 200;== element_address 57 146 22
+unsigned char u = 200;== element_address 57 149 22
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -298,7 +310,7 @@ probe:
         return: int
         run:
             base :@int 0
-            @int: item @base[1]
+            @int: item := @base[1]
             return: 0
 int * item = &base[1];== door_assignment 57 117 17
 struct: Ctx
@@ -336,7 +348,7 @@ probe:
         return: @
         run:
             return: cast: (@) e\cells[3]
-((void *)e -> cells[3])== cast_void_pointer_pointer 57 108 24
+((void *)(e->cells[3]))== cast_void_pointer_pointer 57 108 24
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -347,7 +359,7 @@ probe:
         return: @@
         run:
             return: cast: (@@) e\cells[3]
-((void **)e -> cells[3])== struct_lmx_forward 68 73 23
+((void **)(e->cells[3]))== struct_lmx_forward 68 73 23
 struct: lmx
     @lmx: parent
     length :size_t 0
@@ -397,4 +409,4 @@ probe:
             Frame_1: lm_a
             Bridge_1: p cast: (Bridge_1) e\cells[0]
             return: p(e, @lm_a)
-Bridge_1 p = ((Bridge_1)e -> cells[0]);
+Bridge_1 p = ((Bridge_1)(e->cells[0]));

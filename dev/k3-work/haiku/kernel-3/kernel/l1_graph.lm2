@@ -300,6 +300,37 @@ L1Graph:
     ---
     # System-typed records are named on their slot, and so is a single declaration of one cell (its Structure is named by the variable); other
     # declarations name their first child.
+    # a typed block whose name comes by := (`int: item := value`): its first cell is the := sign, whose group holds the target
+    # and the value. is tells that sign (two cells); of gives the target, the first cell of its group
+    assign_sign:
+        arena :@KernelArena
+        cell :@@
+        return: int
+        is:
+            if: cell = 0
+                return: 0
+            @KernelLmx: sign := cell@
+            if: sign = 0 || Records\value\type_of((cast: (@byte) sign)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @KernelLmx: sign_name := L1Graph\cell_name\lookup(arena cell)
+            if: sign_name = 0 || L1Graph\head_equals\same(arena sign_name ":=") = 0
+                return: 0
+            if: L1Graph\slots\count(sign) != 2U
+                return: 0
+            return: 1
+    ---
+    assign_target:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            @KernelLmx: sign := cell@
+            if: sign = 0
+                return: 0
+            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(sign 0U))
+    ---
     declaration_name:
         arena :@KernelArena
         cell :@@
@@ -321,7 +352,11 @@ L1Graph:
             first :size_t L1Graph\first_active\index(arena value 0U)
             if: first >= L1Graph\slots\count(value)
                 return: 0
-            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+            first_cell :@@ L1Graph\slot_at\address(value first)
+            # a typed block whose name comes by := (`int: item := value`): the name is the target of that sign
+            if: L1Graph\assign_sign\is(arena first_cell) != 0
+                return: L1Graph\assign_target\of(arena first_cell)
+            return: L1Graph\cell_name\lookup(arena first_cell)
     ---
     # the number of pointer steps of a TYPE: 1 for @int, 0 for int
     type_pointer_depth:

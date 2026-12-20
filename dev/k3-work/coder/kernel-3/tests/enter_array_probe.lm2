@@ -1,0 +1,22 @@
+# coder: the Thread of the program is the current one while R0 runs: a local Array of the language is made in the arena of the
+# current Thread. The probe takes the address of the first element of such an Array, writes through it and reads it back.
+include: "<stddef.h>"
+
+EnterArrayProbe:
+    import: @layout
+    return: int
+    run:
+        source :[]int [1 2 3]
+        first :@int @source[0]
+        if: first = 0
+            Platform\text\line("EnterArrayProbe: the local Array of the language gives no address")
+            return: 1
+        if: first[2] != 3
+            Platform\text\line("EnterArrayProbe: the third element is not read as it was written")
+            return: 2
+        first[0] := 7
+        if: first[0] != 7
+            Platform\text\line("EnterArrayProbe: the first element does not keep what was written")
+            return: 3
+        Platform\text\line("EnterArrayProbe: a local Array of the language in R0: PASS")
+        return: 0

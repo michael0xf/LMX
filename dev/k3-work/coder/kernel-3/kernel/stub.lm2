@@ -1,24 +1,16 @@
 include: "<stddef.h>"
 
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
-# the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
-# others. start makes the Thread the program runs on: one Message with its arena, the bare Thread (a Thread record and nothing of the
-# mail, the schedule or the manager), and the launch record {mainArgs, environment} — the arguments of the program and
-# its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases what it took and answers 0, and
-# `main` answers 70. finish releases what start took and answers the exit value of the program. Between the two, `main` calls the
-# function of R0 with the Thread as its one runtime parameter (nothing is made current).
-#
-# THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md; html/LMX_semantics.en.md, 15.3.3 and 15.3.4): a program is
-# its graph and its binary (docs/spec/LMX_semantics.en.md:120). The graph is saved by `sys.toLmx` — the tool writes what it answers
-# of the graph it translated beside the C, under the name of the program with the ending `.lmx` — and restored by `sys.fromLmx`: the
-# Reader, then the Builder (the author, 20 December: «Не надо никакие настройки нигде хранить -- Live Graph сохраняется toLmx и из
-# него же восстанавливается … мы его реализуем в точности как написано»). EVERY program reads it at its start, the tool among them
-# («Парсер должен один раз строить чистый граф перед запуском нативного кода»), and the root it gives is the graph of the Thread.
-# No number is passed and nothing is compared: `main` gives start argc and argv only. Where the text cannot be read, the program
-# does not start: the stub says why and answers 0.
+# the `main` of the product in two ordinary methods of the kernel, which the walk writes like every method and names as it names the
+# others. start makes the Thread the program runs on: one Message with its arena, one empty root Structure, the bare Thread on it (a
+# Thread record and nothing of the mail, the schedule or the manager), and the launch record {mainArgs, environment} —
+# the arguments of the program and its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases
+# what it took and answers 0, and `main` answers 70. finish releases what start took and answers the exit value of the program. Between
+# the two, `main` calls the function of R0 with the Thread as its one runtime parameter; start enters the Thread, so that it is the
+# current one while R0 runs, and finish leaves it before the arena is released.
 #
 # The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
-# three calls, and reaches these methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
+# three calls, and reaches these two methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
 # tests/tool_entry.lm2: the bootstrap prints a `main` of its own.
 Stub:
     import: @layout
@@ -34,16 +26,7 @@ Stub:
             if: arena = 0
                 Ownership\arena\release(canonical)
                 return: 0
-            # THE GRAPH OF THE PROGRAM: read from the text beside the program, under the name the program was started by. 0 where it is
-            # not read or the reader refuses it: said by the method that read it
-            program :@char 0
-            if: argc > 0
-                program := argv[0]
-            root :@KernelLmx 0
-            if: program = 0
-                Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
-            else:
-                root := Stub\program_to_ref_lmx\read(arena program)
+            root :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
             thread :@KernelLmx Message\arena_graph\thread(arena root)
             # the launch record: the arguments of the program and its environment
             record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
@@ -85,6 +68,12 @@ Stub:
             # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
             # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
             fields\launch[0] := record
+            # the Thread is the current one from here to finish: what R0 reads through the current Thread (the arena of the program,
+            # a local Array of the language) asks for it, and a Thread that was never entered answers nothing
+            if: Thread\item_to_int\enter(thread) != Thread\status\ok
+                Ownership\arena\release(arena)
+                Ownership\arena\release(canonical)
+                return: 0
             return: thread
         ---
     finish:
@@ -94,6 +83,9 @@ Stub:
         run:
             # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
             # here and nowhere before
+            # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
+            # arena is gone
+            Thread\item_to_int\leave(thread)
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
             if: arena = 0
                 return: result
@@ -102,63 +94,5 @@ Stub:
             if: canonical != 0
                 Ownership\arena\release(canonical)
             return: result
-        ---
-    program_bytes_count:
-        program :@char
-        count :size_t
-        return: @char
-        # the name of the TEXT of the program on a heap block with a closing zero (the caller frees it): the name of the program with the
-        # ending of its last part changed to `.lmx` (`lmx` gives `lmx.lmx`, `a/lmx.exe` gives `a/lmx.lmx`); the folder stays. 0 where
-        # memory is short. The tool names the file it writes the same way (kernel/tool.lm2, Tool\arena_lmx_to_ref_lmx\text_name)
-        name:
-            # kept: the bytes of the name before the ending of its last part (the whole name where it has none); the folder stays.
-            # (Until 12:15 a name without an ending, as every binary of ours — `lmx` — kept only its folder.)
-            kept :size_t count
-            at :size_t count
-            stop :int 0
-            while: at > 0U && stop = 0
-                at := at - 1U
-                if: program[at] = 47 || program[at] = 92
-                    stop := 1
-                else:
-                    if: program[at] = 46 && kept = count
-                        kept := at
-            made :@char (cast: (@char) Memory\count_size\allocate(kept + 5U, 1U))
-            if: made = 0
-                return: 0
-            Memory\destination_source_count\copy(made program kept)
-            Memory\destination_source_count\copy(made + kept ".lmx" 4U)
-            return: made
-        ---
-    program_to_ref_lmx:
-        arena :@KernelArena
-        program :@char
-        return: @KernelLmx
-        # the graph of the program from the text beside it, the program started under the name `program`: that text is what sys.toLmx
-        # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
-        # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
-        # the text is not read or the reader refuses it: said on the output, and the program does not start
-        read:
-            name :@char Stub\program_bytes_count\name(program Memory\text\measure(program))
-            if: name = 0
-                return: 0
-            count :size_t 0U
-            text :@char Platform\path_out_count\read(name @count)
-            if: text = 0
-                Platform\text\line("the program does not start: the text of the program is not read beside the program, under the program's name with the ending .lmx")
-                Memory\address\free(name)
-                return: 0
-            root :@KernelLmx 0
-            refusal :@P0Document 0
-            root := L1Graph\arena_bytes_count_refusal\read(arena text count @refusal)
-            if: root = 0
-                if: refusal = 0
-                    Platform\text\line("the program does not start: no memory to read the graph of the program")
-                else:
-                    Platform\path_line_text_detail\report(name refusal\line refusal\message "")
-                    Parser\document\close(refusal)
-            Memory\address\free(text)
-            Memory\address\free(name)
-            return: root
         ---
 end: Stub

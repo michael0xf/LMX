@@ -1,37 +1,49 @@
-# coder: the folder of the new order (the author, 20 December 2026)
+# coder: my folder of the new order (the author, 20 December 2026)
 
-Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first line is the full name of the commit, as tools/k3_work.sh reads it).
-A run takes its small copy of it: `sh tools/k3_work.sh run coder /tmp/k3-work-coder --wsl` — the commit of `BASE` (lmx-dev/kernel-3,
-lmx-dev/bootstrap, tools/lmx_dev) with these files over it, about 10 MB, in the VM; two agents in one tree:
-`sh tools/k3_work.sh run sonnet+coder /tmp/k3-work-both --wsl`. Then, in the VM:
-`sh /tmp/k3-work-*/tools/lmx_dev/generations_wsl.sh /tmp/k3-work-*`.
+Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
+line is the full name of the commit, as tools/k3_work.sh reads it). A run takes its small copy of it:
+`sh tools/k3_work.sh run coder /tmp/k3-work-coder --wsl` — the commit of `BASE` (lmx-dev/kernel-3, lmx-dev/bootstrap, tools/lmx_dev) with
+these files over it, about 10 MB, in the VM.
 
-## Two parts (the lead, 12:35–12:45)
+`BASE` = 05cb1180f (main of 13:25: the joined chain of 20 December — Sonnet's chain and my part one merged by the lead, d09860513). The
+kernel's reader, builder, printer, stub and sys.lm2 are the same there as at my former BASE 23be43bbb. Main stood at f6afd3dc7 at 14:00
+with the same kernel, bootstrap and tools.
 
-- **`part1/` — what goes to main now, apart**: the one method that reads a text, the tool through it, U2 and U4, the generations tool and
-  the natives driver. Its own README.md names the files, their state and the one thing for the merge with Sonnet's chain. A run of it
-  alone: `sh tools/k3_work.sh run coder/part1 /tmp/k3-work-part1 --wsl`.
-- **The top level — part one and the Printer piece over it (WIP)**: `sys.toLmx` writes the language (the base grammar, one rule for each
-  kind of cell), the tool's product is two files (the C and `lmx.lmx`), the start of a program is `sys.fromLmx` of the text beside it
-  (`kernel/stub.lm2`), and the proof that fromLmx(toLmx(root)) = root is a test in tests/, called by its own program. `l1_graph.lm2` and
-  `unit.lm2` here are part one's (one sentence of a comment differs: which routes call the one method today).
+The tool of the current kernel for the fast loop: `/tmp/k3-coder-tools/lmx-gen2-main05cb` (generation 2 of the generations of 13:48–14:02 on
+this folder: GENERATIONS EQUAL, see the runs). The tool of part one alone (`lmx-gen2-part1`) knows no local Array of the language.
 
-`BASE` = 23be43bbb (main of 12:17; main's kernel, bootstrap and tools are the same at 954f0dd62, 12:40).
+## THE ORDER (the lead, 12:45; standing by his word of 13:12)
 
-| the file at the top level | what it holds beyond part one | state |
+1. **Part one is done and merged**: the one method that reads a text (`L1Graph\arena_bytes_count_refusal\read`: the Reader, then the
+   Builder; a refusal is left open for the caller), the tool through it, U2 and U4, the generations tool, the natives driver. GENERATIONS
+   EQUAL on part one alone (13:04: the C of generations 2 and 3 sha256 01849523…e8ddce3, 32,147 lines) and on the joined tree. The tool of
+   generation 2 of that run is kept at /tmp/k3-coder-tools/lmx-gen2-part1 for the fast loop: with it
+   `sh tools/lmx_dev/natives_by_tool_wsl.sh <the checkout> /tmp/k3-coder-tools/lmx-gen2-part1 /tmp/k3-coder-<name> <file.lm2>:<Entry\run>`
+   translates a probe and runs its native (the probe reads its input from an environment variable; the driver hands the environment on).
+2. **Now: `sys.toLmx` writes the base grammar** (the rules are below). The proof is a test in tests/, called by its own program.
+3. **The Thread of the program is current while R0 runs** (the lead, 14:05: found by Sonnet's arrays and places_graph): shared apart
+   below; the lead publishes it alone.
+4. Then the start by fromLmx goes to main (written; kept as a draft in this folder); then the binding of compiled methods by module and
+   entry name; then proof 5.
+
+## The files
+
+| the file | what it holds beyond `BASE` | state |
 | --- | --- | --- |
-| `kernel-3/kernel/tool.lm2` | THE TOOL OF 12:10, to be made anew: part one's tool with the second file only. It holds the writing of `lmx.lmx` (what `sys.toLmx` writes of the graph that was translated), the check of the pair (`LMX_TOOL_CHECK_TEXT`) and the two helpers `alike` and `digest`. By the lead's word the check and the two helpers leave it: the proof is a test in tests/ | WIP; the tool for main is part1's |
-| `kernel-3/kernel/stub.lm2` | `start` reads the text beside the program (its name with the ending `.lmx`) by the one method, and the root it gives is the graph of the Thread — every program, the tool among them; `main` gives start argc and argv only; where the text cannot be read the program does not start and says why | written 12:10; it goes to main after the Printer |
-| `kernel-3/tests/alike_probe.lm2`, `kernel-3/tests/tree_probe.lm2` | two probes of 11:00: two texts root by root; the tree with and without the Builder. They call `alike` and `digest` in the tool of 12:10 | to be made anew on the tool of the Printer piece: the helpers go to tests/ |
-| `kernel-3/kernel/l1_graph.lm2`, `kernel-3/kernel/unit.lm2`, `tools/…` | part one's files | part1/README.md |
+| `kernel-3/kernel/stub.lm2` | main's stub and two pieces of work: `start` enters the Thread of the program (`Thread\item_to_int\enter`) after the launch record is written, so that the Thread is the current one while R0 runs; `finish` leaves it (`Thread\item_to_int\leave`) before the arena is released | verified 14:20 by `tests/enter_probe.lm2` and 14:25 by `tests/enter_array_probe.lm2` (below); shared apart for the lead |
+| `kernel-3/tests/enter_probe.lm2` | the probe of that piece: R0 asks for the current Thread, its arena, and makes a Structure in it | PASS with my stub; «no Thread is current in R0» on main's stub |
+| `kernel-3/tests/enter_array_probe.lm2` | the same with a local Array of the language: the address of its first element, a write, a read | PASS with my stub; the native dumps core on main's stub (by the tool of the current kernel) |
+| `kernel-3/tests/text_probe.lm2` | the oracle of the Printer piece: for every text `build/probe/cases/list.txt` names, the graph the Builder makes of the tree of the Reader, on one line | works; not a gate |
+| `drafts/stub.start-by-fromLmx.lm2` | the start by fromLmx (written 12:10; on main in 1f2ccd44b): `start` reads the text beside the program by the one method and the root it gives is the graph of the Thread | waits for the Printer; then it goes back into `kernel/stub.lm2` over the two pieces above |
 
-`kernel-3/kernel/translator.lm2` is no longer here: the tool compiles by the operator `sys.compile`, as on main.
+Retired from this folder (they are main's now, or they wait in git at 98c2fb058): part1/ (merged), the copies of l1_graph.lm2, unit.lm2
+and the tools; the tool of 12:10 with the check and the two helpers `alike` and `digest` (they go into the test); the two probes of 11:00.
 
 ## THE DESIGN OF THE START (the author, 20 December, by the lead — it replaces the one of an hour before)
 
 «да, в introduction в html заявлено что граф сериализуется и восстанавливается, toLmx fromLmx описаны в документации подробно»;
 «Не надо никакие настройки нигде хранить -- Live Graph сохраняется toLmx и из него же восстанавливается … мы его реализуем
-_в точности как написано_». So (html/LMX_semantics.en.md, 15.3.3 and 15.3.4):
+_в точности как написано_». So (html/LMX_semantics.en.md, 15.3.3 and 15.3.4; docs/spec/LMX_semantics.en.md §39):
 
 1. The text beside the C is what `sys.toLmx(@root)` writes of the graph that was translated, not the source bytes.
 2. The start of every program, the tool too, is `sys.fromLmx(text)`: the Reader and the Builder. No length, no hash, no check
@@ -46,70 +58,103 @@ _в точности как написано_». So (html/LMX_semantics.en.md, 1
 THE PRINTER (the lead, 12:35): `sys.toLmx` writes the language, the base grammar only, in its simplest spelling, by one rule for each
 kind of cell. An operation of two operands `(a sign b)`, always in brackets; no priorities; one operand with its sign adjoined (`@x`,
 `-x`, `p@`); a path `a\b\c`, an index `a[i]`, a call `f(a, b)`, a conditional by its one structure; a TYPE where the Reader reads one;
-a head with a body: `if:` with its condition on the line, any other Structure as `name:` and its fields below; names by the exact-name
-rule of html 15.3.3; comments as the Structures they are. No Mix. A kind of cell that has no spelling in the base grammar goes to the
-lead. THE PROOF: `fromLmx(toLmx(root)) = root`, first on the corpus of reader_check, then on the kernel's graph. CARE: the texts of single
-records that the walk and the old lowerer take from the Printer (`Lower\arena_slot_to_lmx\item`) stay byte-equal.
+a head with a body: `if:` with its condition on the line, any other Structure as `name:` and its fields below, one by a line; names by the
+exact-name rule of html 15.3.3; comments as the Structures they are. No Mix. A kind of cell that has no spelling in the base grammar goes
+to the lead. THE PROOF: `fromLmx(toLmx(root)) = root`, first on the corpus of reader_check, then on the kernel's graph. CARE: the texts of
+single records that the walk and the old lowerer take from the Printer (`Lower\arena_slot_to_lmx\item`) stay byte-equal.
+
+The norm it stands on (docs/spec/LMX_semantics.en.md#source-codec): `sys.toLmx(@S)` «preserves order, empty positions, shared references,
+cycles, names, types and values»; «Reading it again preserves the meaning of literals, comments and marks; whitespace used only for
+formatting may change»; a name is spelled so that `sys.fromLmx` recovers the same key bytes — «An ordinary identifier works when its token
+already matches the key. The three-byte external name `a+b` requires explicit string naming; added backticks would become part of a
+different key.»
 
 ONE THING TO SAY: `sys.fromLmx` on main reads by the PARSER SERVICE (kernel/sys.lm2: `ParserService\arena_text_count\read`), which
 no bare program has; the start and the tests call the one method under it (`L1Graph\arena_bytes_count_refusal\read`: Reader,
 Builder, and the refusal to say why). To move the operator itself is the switch that waits for Haiku's two writer forms; the lead
 decides whether it goes into this commit.
 
-## What these files NEED from other folders
-
-- Nothing. (Until 12:00 the seam read Sonnet's `graph_places` of WalkState; it reads no field of the walk now.)
-- **Haiku changes `kernel-3/kernel/l1_graph.lm2` too** (his X1, in his folder): the same file as my one method. A three-way merge
-  from BASE: my change is the two groups `arena_bytes_count` and `arena_bytes_count_refusal` near the head of the file.
-- **Sonnet has `kernel-3/kernel/unit.lm2` in his folder**: `sonnet+coder` in one tree lays mine over his; the three-way is the lead's.
-- **The cost of a start** is one reading of the text beside the program: the Reader's speed is on the road of every run now (the
-  lead: helper profiles it). To measure when the start reads back: the start of the tool and the start of a small native.
-
-## The runs so far
-
-- **12:51–13:04, part one alone (BASE 23be43bbb + part1/; /tmp/k3-work-part1): GENERATIONS EQUAL.** The C of generations 2 and 3:
-  sha256 01849523…e8ddce3 (32,147 lines); the binaries sha256 af63e1e4…3a0f26a. Part one is shared as bca5eb56d and the lead merged it
-  into his joined tree (d3f058588); by his word of 13:12 the joined tree is EQUAL too. The step «again» was stopped at 13:10, the
-  folder of the run is gone; the tool of generation 2 is kept at /tmp/k3-coder-tools/lmx-gen2-part1 for the fast loop of the Printer
-  piece. The five light checks passed before the run. The details are in part1/README.md.
-- **12:17, the start by toLmx and fromLmx (BASE 23be43bbb + this folder; /tmp/k3-work-coder-3): THE PAIR DOES NOT HOLD.** The tool
-  wrote `lmx.c` (1,890,668 bytes) and `lmx.lmx` (4,031,760 bytes, 90,743 lines); its check read the file back (the same bytes) and
-  the Reader refused it: `lmx.lmx:19:5: an expression that the rules of the operations refuse` — the first TYPE alias of module
-  DATA (`Produce :: @(ActualAttempt\context_output)`, kernel/actual_attempt.lm2:19) written as a block `:::` / `Produce` / `@:` /
-  `\: ActualAttempt context_output`. With the eleven aliases spelled as the source: `34:17` — a condition of `if:` that is an
-  operation tree (`if: arena = 0 || arena\root = 0 || arena\ready = 0`, actual_attempt.lm2:35) written as frames `||:` / `=:` /
-  `\: arena root`. In the whole text: `:::` 11, `||:` 2,072, `&&:` 1,341, `=:` 2,199, `\:` 4,528, `@:` 380, `import:` 100.
-  `sys.toLmx` on main is `Printer\arena_structure\text`: it prints the tree of the graph as frames; html 15.3.3 asks the language.
-  Generation 2 built (0 warnings) and did not start (exit 70, 0.02 s): no generation 3. The first differences went to the lead at
-  12:31; the text is kept in the VM at /tmp/k3-coder-tolmx/.
-- Generations EQUAL with the one method and the check, on a tree with Sonnet's 93df5f008 (the C eac81b92…1127; the tool: THE
-  SAME, cell for cell, 311,596 cells).
-- With his 38957df1d no verdict: the bound of 900 s took the tool's run on a loaded VM.
-- 11:43, the small checkout of this folder on BASE alone: the bootstrap said «C layout 'WalkState' has no field
-  'graph_places'» (the seam of that hour read it).
-- 12:02, the small checkout with the start by bytes and hash (the order of 11:55, replaced at 12:05): the tool THE SAME, 308,601
-  cells; generation 2 did not start (the name of the text beside the program kept only its folder — repaired).
-
-## THE PRINTER PIECE — the study at 13:00 (written so that a restart of the session loses nothing)
+## THE PRINTER PIECE — the study (13:00–13:45)
 
 - **The corpus of reader_check** (kernel-3/tests): `parser-set-reference.txt` — 1,100 cases, `== <index> <path bytes> <expected
-  bytes> <mode>`, then the path and the expected dump (the SOURCE is not in the file: it is `tests/parser/current/<path>.lmx`);
+  bytes> <mode …>`, then the path and the expected dump (the SOURCE is not in the file: it is `tests/parser/current/<path>.lmx`);
   `reader-own-reference.txt` — 120 cases with the source and the expected inline; `reader-numbers-reference.txt` — 139 cases;
-  `parser-stream-reference.txt` — 172 cases, the head holds no byte counts (my splitter does not take it yet). The dump:
-  `structure fields=N`, `frame head="H" body=structure fields=N`, `atom "T"`, `comment "T"` (`tests/graph_dump.lm2`).
-- **The plan (not shown to the lead yet):** a new writer, and `sys.toLmx` goes to it: one rule for each kind of cell, by the lead's
-  rules above. The old `Printer\…` primitives stay as they are (285 uses of `Printer\arena_place\field`, 231 of
-  `Printer\arena_name_word\equals`, …) and `Lower\arena_slot_to_lmx\item` stays byte-equal. The proof is a program in tests/: read
-  the source by the one method → R1; T1 = toLmx(R1); read T1 → R2; compare R1 and R2 cell for cell and print the first differences
-  by path; `alike` and `digest` live there, not in the tool. First the corpus, then the kernel's sources, then the generations.
-- **To learn by experiment** (a generation-2 binary on a probe, `tools/lmx_dev/natives_by_tool_wsl.sh`): how the tree of the Reader
-  holds a path, an index, a call, an operation of two operands, a sign of one operand, a typed block, a conditional; where the
-  single-element wrapper is taken away (the Reader or the Builder); what the comparison keeps (the graph keeps no formatting; whether
-  a place — line, column — is part of what R1 and R2 must share is for the test to say).
-- **Done at 13:05:** `check-docs-edit` on part1/tools/lmx_dev/USAGE.md — every check passed; the whole answer is «indeterminate, stale»
-  only because the revision of the shared checkout changed while it ran (part1/README.md).
+  `parser-stream-reference.txt` — 172 cases, the head holds no byte counts. The dump: `structure fields=N`,
+  `frame head="H" body=structure fields=N`, `atom "T"`, `comment "T"` (`tests/graph_dump.lm2`). `tests/reader_check.lm2` reads the
+  references in LMX: the test of the pair can take its cases the same way.
+- **What a slot of the graph is** (`Printer\arena_place\field`): an atom (a name), a literal, a skip (an empty position), a comment (a
+  text of characters named `#`), a record (a typed value with a name), a group (a Structure without a name), a declaration (a Structure
+  named by the declared name whose first cell is the head of its TYPE — `Builder\arena_place_declared_to_ref_lmx\head`), a frame (a named
+  Structure; the name may be a Structure of parts, or empty), a square (a name that ends with `[`), a mark (`{`) and a string_mark, the
+  disabled group, square and mark (`#`, `#[`, `#{`), a depth (`.`). A literal keeps its original spelling in its name, and is written by
+  it while it still reads as its value and its TYPE (`Printer\arena_value_name\matches`).
+- **What the old Printer writes** (kernel/printer.lm2, 1,300 lines; its text of the kernel's graph is kept in the VM at
+  /tmp/k3-coder-tolmx/lmx.lmx): the tree as frames — `:::` + name + `@:` + `\: A b` for a typed block, `||:` / `=`: / `+:` for operations,
+  `\: a b` for a path, `@:` for a prefix, `(return(0))` for a group. The kernel's Reader refuses it: `lmx.lmx:19:5`.
+- **The plan:** a new writer (kernel/writer.lm2) with a stack of jobs of its own, and `sys.toLmx` goes to it; the old Printer is not
+  changed (its primitives have 285 and 231 uses elsewhere) and `Lower\arena_slot_to_lmx\item` stays as it is. The new writer calls the
+  old Printer's spellers of leaves: a name (`state_name_column\written`), a literal (`state_value\literal`), a record
+  (`state_place_colon\record`: `name :TYPE value`), a declaration (`state_place_ending\declaration`), a comment
+  (`state_place_column\comment`), a string, an array. What is new is the layout of Structures: a head with a body, an operation, a path,
+  a call, an index, a group.
+- **The test of the pair:** a program in tests/: read the source by the one method → R1; T1 = toLmx(R1); read T1 → R2; compare R1 and
+  R2 cell for cell (`alike`, with the digest by the same walk — both out of the tool) and print the first difference with its place.
+- **The grammar's structural result** (html/LMX_grammar.en.md#normal-form): `Frame(Head, BodyStructure)`; `UnaryOperation ::=
+  Frame(OperatorName, Structure(Operand))`; `BinaryOperation ::= Frame(OperatorName, Structure(LeftOperand, RightOperand))`;
+  `PathStructure ::= Frame("\\", Structure({ PointerStep | ComputationStructure }))`; `NamedPrimitiveRecord ::=
+  NamedRecord(DeclaredType, ValueOrRetainedComputation)`; a bounded Structure (by `)` or `]`); an anonymous Structure (a deeper line).
+
+## THE STUB PIECE (the lead, 14:05)
+
+«for the start of a program (stub.lm2), found by Sonnet's arrays and places_graph: Stub\start creates the program's Thread and nothing
+makes it the current one, so `Thread\ref_lmx\current()` answers 0 in R0, and the first local Array of the language fails. The start
+enters it by the method that exists, Thread\item_to_int\enter (kernel/thread.lm2:443), after the graph stands; finish leaves it before
+the arena is released, by its pair (:454). This piece needs neither toLmx nor fromLmx: share it first, apart, with main's stub as the
+base». The file is main's stub with the header's last sentence changed, one block at the end of `start` (enter; where it is refused the
+arenas are released and 0 is answered, as everywhere in `start`) and one line at the head of `finish` (leave). The comments of main's stub
+are main's and are left as they are.
+
+## THE READER AND THE BUILDER, BY EXPERIMENT (13:50–14:15; the oracle is `text_probe`, 250 samples)
+
+- **A bracket makes a group that stays**: `(x + 1)` as a cell of a body is one cell, a group around the operation (`h: (x + y) z` →
+  `[group, z]`); a binary operation written without brackets in a tail is one cell too (`x + y z` → `[+, z]`, `x y + z` → `[x, +]`).
+- **The Builder folds what it can of literals**: `(0 - 1)` is the literal `-1`; `(0 - 1) + 2` is `1`.
+- **One operand**: `-x`, `@x`, `!x`, `~x` are a frame of the sign and one operand; the postfix `x@` is the frame `var@`; they stand in a
+  tail after another cell (`x -y`, `x @y`, `x !y`, `x y@`). `x +y` is the BINARY plus. Refused by the rules of the operations: `x *y`,
+  `x <y`, `x =y`, `x - y` (a space on both sides of a minus with one operand), `@-y`, `p\(x + 1)`, a path broken by a line.
+- **Records and declarations**: `x :int 5` is a record; `x :int (a + b)`, `x :int a b`, `x :@@ (cast: …)`, `x :int` are a declaration
+  (a Structure named by the declared name: the head `:T`, then what stood after it). A record or a declaration takes the rest of its
+  line unless a `;` stands there (`x :int 5 y` is one cell [`:int`, 5, y]). They stand in a call and in a group between commas
+  (`f(x :int (a + b), y)`).
+- **A tail of several cells**: `h: f(x) z` → `[f, z]`; `h: x (a :int 5)`; `h: a\b\c d`; `h: a[0] b`; `h: "s" x`.
+- **A head with a body**: `name: a b` + deeper lines → `[a, b, group(deeper lines)]`; `name:` + deeper lines → the lines are its cells
+  directly; a fence `---` inside a body adds no cell. A multi-line call is read (`g(`, lines, `)`) with records and comments inside;
+  a group opened on a line (`y := (`) continues on deeper lines and closes on the line's column.
+- **Comments**: a comment after a cell on its line is a cell (`x # c`); `#text` without a space and the `***` block are refused («form
+  not written yet: a block text or a raw comment»; «unexpected character in field list»). So every comment the kernel-3 Reader makes
+  has a text that starts with a space and holds no line break.
+- **Refused forms the kernel-3 Reader does not write yet**: a name in backticks glued to what follows, `(x)(y)`, `p@(1)`, `a\b@c(1)`,
+  `'c''d'`, a declaration whose TYPE is not a plain word (`a :int[3]`).
+- **The square**: `a[i + 1, j]` → the cells `[+, j]`; `m[i][j]` and `x[0]@` are the frame `var@` over the index.
 
 ## THE TEXTS OF MY SOURCES (the lead, 13:12)
 
 No history in the comments of the sources: a comment says what the code does now, in two or three lines. The history is in this README
 and in git.
+
+## The runs so far
+
+- **13:48–14:02, the generations of this folder** (BASE 05cb1180f + the stub with enter and leave + the three probes; a small checkout by
+  `sh tools/k3_work.sh run coder /tmp/k3-gen-coder --wsl`; `LMX_GENERATIONS_NO_AGAIN=1`): **GENERATIONS EQUAL** — the C of generations 2
+  and 3 sha256 d7126c52…7c8fc0, 32,998 lines, 1,888,345 bytes; the binaries sha256 96e3cb5c…1efca; the steps 186.93 s (bootstrap, 609,888
+  KiB) / 390.34 s / 31.64 s; `verdict_texts=NONE WRITTEN`. The verdict is kept at /tmp/k3-coder-generations-main-verdict.txt, the two
+  tools at /tmp/k3-coder-tools/lmx-gen{1,2}-main05cb; the folder of the run is deleted.
+- **14:20 and 14:25, the stub piece**: `enter_probe` — main's stub: «no Thread is current in R0», exit 1; my stub: «a Thread is current in
+  R0 and answers its arena: PASS», exit 0. `enter_array_probe` by the tool of the current kernel — main's stub: the native dumps core;
+  my stub: «a local Array of the language in R0: PASS».
+- **13:25:** my folder stands on main 05cb1180f (the joined chain). Part one alone: GENERATIONS EQUAL (13:04); the step «again» was
+  stopped at 13:10 by the lead's word. check-docs-edit on part1's USAGE.md (13:05): every check passed.
+- **12:17, the start by toLmx and fromLmx (the old Printer; /tmp/k3-work-coder-3): THE PAIR DOES NOT HOLD.** The tool wrote `lmx.c` and
+  `lmx.lmx` (4,031,760 bytes, 90,743 lines); the Reader refused the file: `lmx.lmx:19:5` — a TYPE alias written as a block; then
+  `34:17` — a condition of `if:` written as frames. In the whole text: `:::` 11, `||:` 2,072, `&&:` 1,341, `=`: 2,199, `\:` 4,528,
+  `@:` 380, `import:` 100. The first differences went to the lead at 12:31.

@@ -2053,14 +2053,6 @@
       "activeDiffersFromArchive": true
     },
     {
-      "source": "lmx-dev/old/kernel-2/kernel/counts.lm2",
-      "target": "lmx-dev/kernel-3/kernel/counts.lm2",
-      "sourceSha256": "a36746b1d7785587533969d8510a727490c4a9db7980f919fee7d4d3cfbe75f9",
-      "action": "copied_for_migration",
-      "activeSha256": "458f6c56cd46a5ff24b5f857edc6ba8c772e7a310b4688c46f63e2c5a6a04e0f",
-      "activeDiffersFromArchive": true
-    },
-    {
       "source": "lmx-dev/old/kernel-2/kernel/deliver.lm2",
       "target": "lmx-dev/kernel-3/kernel/deliver.lm2",
       "sourceSha256": "b02271527f839310db4da0bb8c9969182f90ee4afbb7f179bfb1c003c843e35d",
@@ -3738,14 +3730,6 @@
       "sourceSha256": "9886f5d9e564585affa7d957c1bb6d3c69ae6e4e9add70d24c6d5e0ea023af61",
       "action": "copied_for_migration",
       "activeSha256": "26c84f70e4767889d21872cc157fc51c52221d44a60aa08480502b5e78df8b5c",
-      "activeDiffersFromArchive": true
-    },
-    {
-      "source": "lmx-dev/old/kernel-draft/kernel/counts.lm2",
-      "target": "lmx-dev/kernel-draft/kernel/counts.lm2",
-      "sourceSha256": "3f8eccb38edb6b0027caa6b300ff3b5c7492c8f2437602c87a9e633c67904b1a",
-      "action": "copied_for_migration",
-      "activeSha256": "458f6c56cd46a5ff24b5f857edc6ba8c772e7a310b4688c46f63e2c5a6a04e0f",
       "activeDiffersFromArchive": true
     },
     {
@@ -5530,14 +5514,6 @@
       "sourceSha256": "520acd5b352b6f9ca28aab41016a6a1d07ced9c4c52269a13882bbf8b9c70cc4",
       "action": "copied_for_migration",
       "activeSha256": "26c84f70e4767889d21872cc157fc51c52221d44a60aa08480502b5e78df8b5c",
-      "activeDiffersFromArchive": true
-    },
-    {
-      "source": "lmx-dev/old/redesign/astra/kernel-draft/kernel/counts.lm2",
-      "target": "lmx-dev/redesign/astra/kernel-draft/kernel/counts.lm2",
-      "sourceSha256": "a36746b1d7785587533969d8510a727490c4a9db7980f919fee7d4d3cfbe75f9",
-      "action": "copied_for_migration",
-      "activeSha256": "458f6c56cd46a5ff24b5f857edc6ba8c772e7a310b4688c46f63e2c5a6a04e0f",
       "activeDiffersFromArchive": true
     },
     {

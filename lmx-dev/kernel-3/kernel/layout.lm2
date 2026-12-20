@@ -475,6 +475,15 @@ layout:
     ExecutorEnvelopeFields:
         sender :@@
         payload :@KernelLmx
+    # the answers of sys.translate and sys.compile (kernel-implementation.en.md:1092-1101), ordinary Structures in the arena of
+    # the Thread: the L1 text of the unit of the entry and an Array of its diagnostics, empty where the source stands; compile
+    # adds `c`, the C text. With a diagnostic `l1` holds 0 and no `c` is made. A diagnostic names the rule refused and the node
+    SysDiagnosticFields:
+        rule :@KernelLmx, node :@KernelLmx
+    SysTranslateFields:
+        l1 :@KernelLmx, errors :@KernelLmx
+    SysCompileFields:
+        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx
     ExecutorSettingsFields:
         mainArgs :@KernelLmx, environment :@KernelLmx
     ExecutorEnvironmentFields:

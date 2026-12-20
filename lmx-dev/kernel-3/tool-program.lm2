@@ -1,0 +1,11 @@
+# The PROGRAM FILE of the build tool (decided by the lead on 19 December, dev/k3-actors/fable/GENERATIONS-20261219.md,
+# section 7): its root is R0, no DATA and no user arguments (html/LMX_semantics.en.md, 17.1), and its last expression is the
+# exit value of the program. The group Tool is a kernel file of its own (kernel/tool.lm2). The bootstrap is never given this
+# file: generations 2 and 3 get it as the program path.
+#
+# The two runtime values. «Internal Thread launch parameters and the native method's local graph pointer are runtime concerns,
+# not user arguments or hidden graph fields» (docs/spec/kernel-implementation.en.md:933-935). The stub writes the launch record
+# into the slot `launch` of the Thread and hands the Thread to the function of R0; the walk writes a call of
+# Thread\ref_lmx\current() in the code of the root as that formal (the unit, 20 December). The file is ONE expression: a local
+# of the root code is not found by its use in a later statement yet (Sonnet, 20 December).
+Tool\arena_launch\run(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) Thread\item_to_ref_lmx\launch(Thread\ref_lmx\current()))

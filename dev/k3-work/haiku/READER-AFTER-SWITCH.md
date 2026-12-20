@@ -65,3 +65,25 @@ the other lines of those files are covered by the per-line probes.
 ## Moved to the helper
 
 - The TYPE of a folded number (coder's 19 texts, kinds R, I, S): Opus's word of 20 December 2026: fold.lm2 and static.lm2 belong to helper. The forms of reading (the Reader's own refusals above) stay here.
+
+## From coder: the Reader's facts, with their cases
+
+Coder's facts of 20 December 2026 (its scratch probe through both routes; the pair is fromLmx(toLmx(root)) = root on the Reader's graph). Coder offers the 155 differing graphs by file on request.
+
+A. A number the fold finished keeps the TYPE the fold gave it; the canonical spelling read alone gives another (html/LMX_semantics.en.md:181). Owner: helper (the TYPE of a folded number, see above).
+ 1. a real computed (15): n_0062 `1.5 + 2.5`, n_0063 `1 + 2.5`, n_0096 `0.1 + 0.2`, n_0097 `0.1 * 3`, n_0098 `0.5 + 0.25`, n_0099 `1.5 * 2`, n_0100 `1 / 4.0`, n_0101 `1e3 / 8`, n_0103 `0.5 - 0.5`, n_0105 `(0.5 + 0.25) * 4`, n_0106 `1e20 * 10`, n_0107 `0.000001 / 10`, n_0108 `0.00001 * 1.25`, n_0109 `0.0000001 * 1.25`, n_0110 `1e20 * 15`. The result is a record decimal, open16 (16 bytes); its name read alone (`4.0`, `0.30000000000000004`, ...) is a real of 8 bytes. By :181 it is a double in C99.
+ 2. an open integer computed (2): n_0078 `1 << 63`, n_0081 `18446744073709551615 - 1`: a record decimal, open8; its name alone (`9223372036854775808`) is a literal spelling.
+ 3. the least long long (2): n_0075 `-9223372036854775807LL - 1`, n_0087 `9223372036854775807LL + 1LL`: the fold gives a record decimal, open of 8 bytes, named `-9223372036854775808`; read alone, that name is a negation (a Structure) of `9223372036854775808LL`.
+ The 13 numerals that wait (the lead's rule): n_0032 `1U + 2`, n_0033 `1 + 2L`, n_0035 `2147483647 + 1LL`, n_0037 `1 - 2U`, n_0041 `1LL << 40`, n_0044 `1ULL << 63`, n_0045 `18446744073709551615ULL + 1ULL`, n_0055 `~0U`, n_0084 `-1 + 2U`, n_0085 `-1 < 1U`, n_0086 `0 - 1U`, n_0089 `4294967296 + 1LL`, n_0090 `'a' + 1U`.
+
+B. Case 124 of the parser set (s_0124): `x: "a\{b}c"`. The Reader gives an atom with the quotes in its name and a mark of a string (kind 8). The writer refuses it: a name with a string mark is no word of the base grammar. Question for the Reader: what does it make of a backslash and a brace inside a string? Owner: Reader.
+
+C. A prefix square operation inside brackets. The grammar (html/LMX_grammar.en.md 957-964): inside a square region with no open short form, a semicolon divides the region into anonymous Structures, and nested brackets can also show those boundaries. `A [+: 1:0; reduce := min] B` reads. Coder's text for its graph, `A` / `[(+: 1:0), (reduce := min)]` / `B`, is refused with code 99: a question mark or a colon glued to what is next to it. In brackets every spelling is refused: `(+: 1, :, 0)`, `(+:(1, :, 0))`, `(+: 1:0)`, `(+: 1 : 0)`. Owner: Reader.
+
+D. The dotted fence: `--- # a` / `. --- # b` / `. . # c` / `. . y`. The Reader's answer: form not written yet, a level dot. The old parser reads it. Owner: Reader.
+
+E. The old route (Parser\arena_source_count\parse with Builder) against the Reader, on the 1250 sources of the printer gate (1096 read by both): the graphs differ in 155.
+ - An operation: the old parser leaves `x + 1` as the atoms `x`, `+`, `1` (also `>`, `%`, `::`, `:=`); the Reader makes `+{x 1}`.
+ - `@name` (t233_a26_compact_ref): the old parser gives one atom `@name`; the Reader gives `@{name}`.
+ - A headless form (`2 + 2` under a fence), and a declared name (`q :[2]Point`): the old route gives a Structure `q{ { :| [ } }`.
+ The Reader refuses 484 of the 1250; among them 37 with a mark of Mix outside a string (coder's writer refuses those too) and case 124. Owner: Reader (the difference is the Reader's graph, the writer follows it).

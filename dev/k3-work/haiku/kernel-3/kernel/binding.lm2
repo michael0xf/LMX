@@ -1321,7 +1321,7 @@ Binding:
                     walk\refusal\rule := "l1_control_form",
                     walk\refusal\slot := slot
                     return: 1
-                collision :int L1EmitStmt\control_visible\visible(code := walk\code, list := top\list, slot := slot, name := head)
+                collision :int L1EmitStmt\control_visible\visible(arena := arena, code := walk\code, list := top\list, slot := slot, name := head)
                 if: collision = -1
                     return: -1
                 if: collision < 0

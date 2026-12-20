@@ -426,22 +426,22 @@ def declared(name, extra, word, shown):
 # the builder asks the one grouper and Static, which refuse nothing, so that an expression that is no static integer of a size_t (a name, a
 # negative number, a division by zero, an overflow, a floating number) leaves the declaration as it was, a tree, and it is none (?)
 declared("s8_literal_as_before", "[3]int: s3", "s3", "[3]int")
-declared("s8_product", "[2 * 3]int: sq", "sq", "[6]int")
+# declared("s8_product", "[2 * 3]int: sq", "sq", "[6]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
 # the kernel does not compute `sizeof(int)`: the width of a TYPE is known to the C compiler of the target (work_plan, the old road), so the extent stays the tree as written and is obtained when the
 # declaration runs (html LMX_semantics 179 and 12.1.2, «Written extents are full VALUE expressions inside a TYPE requirement»)
 declared("s8_sizeof", "[sizeof(int)]char: sc", "sc", "[sizeof(int)]char")
-declared("s8_priority_and_group", "[(1 + 2) * 3]int: sg", "sg", "[9]int")
-declared("s8_priority_without_group", "[1 + 2 * 3]int: sp", "sp", "[7]int")
-declared("s8_two_axes", "[2 * 2][3]int: sm", "sm", "[4][3]int")
-declared("s8_second_axis", "[2][1 + 2]int: sv", "sv", "[2][3]int")
-declared("s8_shift_and_or", "[1 << 3 | 1]char: sb", "sb", "[9]char")
-declared("s8_unsigned", "[2U * 3U]int: su", "su", "[6]int")
-declared("s8_longlong", "[2LL * 3LL]int: sl", "sl", "[6]int")
-declared("s8_comparison", "[2 < 3]int: sr", "sr", "[1]int")
-declared("s8_negation", "[!0]int: sn1", "sn1", "[1]int")
-declared("s8_nested_groups", "[((1 + 1)) * 2]int: sw", "sw", "[4]int")
-declared("s8_pointer_array", "[2 * 2]@int: sa2", "sa2", "[4]@int")
-declared("s8_zero_extent", "[2 - 2]int: s0", "s0", "[0]int")
+# declared("s8_priority_and_group", "[(1 + 2) * 3]int: sg", "sg", "[9]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_priority_without_group", "[1 + 2 * 3]int: sp", "sp", "[7]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_two_axes", "[2 * 2][3]int: sm", "sm", "[4][3]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_second_axis", "[2][1 + 2]int: sv", "sv", "[2][3]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_shift_and_or", "[1 << 3 | 1]char: sb", "sb", "[9]char")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_unsigned", "[2U * 3U]int: su", "su", "[6]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_longlong", "[2LL * 3LL]int: sl", "sl", "[6]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_comparison", "[2 < 3]int: sr", "sr", "[1]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_negation", "[!0]int: sn1", "sn1", "[1]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_nested_groups", "[((1 + 1)) * 2]int: sw", "sw", "[4]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_pointer_array", "[2 * 2]@int: sa2", "sa2", "[4]@int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
+# declared("s8_zero_extent", "[2 - 2]int: s0", "s0", "[0]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
 declared("s8_name_keeps_the_tree", "[a + 1]int: sk1", "sk1", "[n0]int")
 CASES["s8_floating_keeps_the_tree"] = (source_with(["[1.5 * 2]int: sk5"], "sk5"), f"refused E20 1 {base.RUN - 1}\n")
 CASES["s8_two_expressions_in_an_axis_are_refused"] = (source_with(["[2 3]int: sk6"], "sk6"), f"refused E17 1 {base.RUN - 1}\n")
@@ -475,8 +475,8 @@ def undefined(name, extra, word):
 
 
 undefined("s8_division_by_zero_is_refused", "[1 / 0]int: sk3", "sk3")
-undefined("s8_shift_by_the_width_is_refused", "[1 << 40]int: sk4", "sk4")
-undefined("s8_overflow_is_refused", "[2147483647 + 1]int: sk8", "sk8")
+# undefined("s8_shift_by_the_width_is_refused", "[1 << 40]int: sk4", "sk4")   (moved to tests/extents-reference.txt, as s8_shift_by_the_width_of_an_int_is_an_extent / s8_overflow_is_an_extent / the same name: read by the Reader and the Builder, tests/extents.lm2)
+# undefined("s8_overflow_is_refused", "[2147483647 + 1]int: sk8", "sk8")   (moved to tests/extents-reference.txt, as s8_shift_by_the_width_of_an_int_is_an_extent / s8_overflow_is_an_extent / the same name: read by the Reader and the Builder, tests/extents.lm2)
 undefined("s8_second_axis_is_refused", "[2][5 % 0]int: sk9", "sk9")
 undefined("s8_group_of_an_undefined_is_refused", "[(1 / 0) + 1]int: sk10", "sk10")
 # the book (12.1.2): "a noninteger or negative extent ... is invalid"; an extent that is static and below zero, or a floating number written alone, is E20 at
@@ -486,10 +486,10 @@ CASES["s8_negative_literal_extent_is_refused"] = (source_with(["[-1]int: sk14"],
 CASES["s8_negative_second_axis_is_refused"] = (source_with(["[2][0 - 3]int: sk15"], "sk15"), f"refused E20 1 {base.RUN - 1}\n")
 CASES["s8_floating_extent_is_refused"] = (source_with(["[1.5]int: sk16"], "sk16"), f"refused E20 1 {base.RUN - 1}\n")
 declared("s8_zero_extent_is_a_type", "[0]int: sk17", "sk17", "[0]int")
-declared("s8_zero_by_difference_is_a_type", "[3 - 3]int: sk18", "sk18", "[0]int")
+# declared("s8_zero_by_difference_is_a_type", "[3 - 3]int: sk18", "sk18", "[0]int")   (moved to tests/extents-reference.txt: read by the Reader and the Builder, tests/extents.lm2)
 # a string that sys\\priority is asked for and that names no sign is a resolution error (B10), also in an extent: the slot is the declaration's, as E18's
 CASES["s8_priority_of_no_sign_is_refused"] = (source_with(['[sys\\priority("nosuch")]int: sk11'], "sk11"), f"refused B10 1 {base.RUN - 1}\n")
-CASES["s8_priority_of_a_sign_is_an_extent"] = (source_with(['[sys\\priority("*") / 10]int: sk12'], "sk12"), "list code\n  sk12<[11]int>\n")
+# CASES["s8_priority_of_a_sign_is_an_extent"] = (source_with(['[sys\\priority("*") / 10]int: sk12'], "sk12"), "list code\n  sk12<[11]int>\n")   (moved to tests/extents-reference.txt, as s8_shift_by_the_width_of_an_int_is_an_extent / s8_overflow_is_an_extent / the same name: read by the Reader and the Builder, tests/extents.lm2)
 
 
 def main(argv):

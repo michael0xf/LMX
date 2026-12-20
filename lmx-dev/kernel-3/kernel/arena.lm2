@@ -95,8 +95,6 @@ Arena:
             chunk\owned := 0U
             # a scratch that outgrows what its earlier collections used: both heap blocks of this chunk are growth
             if: arena\warm != 0
-                Memory\observed\growth()
-                Memory\observed\growth()
             result :@byte Arena\arena_count_alignment_owner\chunk\take(chunk)
             if: result = 0
                 Memory\address\free(bytes)
@@ -453,7 +451,6 @@ Arena:
             # asked by any reader: a walk of both chains
             if: arena = 0 || address = 0
                 return: 0
-            Memory\observed\search()
             if: Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\first)) address count) != 0
                 return: 1
             return: (cast: (int) (Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\eternal_first)) address count) != 0))
@@ -475,7 +472,6 @@ Arena:
         read:
             if: arena = 0 || address = 0
                 return: 0
-            Memory\observed\search()
             chunk :@KernelChunk
             chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\first)) address 0U)
             if: chunk = 0

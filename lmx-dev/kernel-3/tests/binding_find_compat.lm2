@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# Standalone process entry with fresh Counts TLS. A checked call must not leave
+# Standalone process entry. A checked call must not leave
 # a caller's stack address in DATA; the original five-input find stays usable.
 BindingFindCompatCheck:
     import: @layout
@@ -78,10 +78,8 @@ BindingFindCompatCheck:
                 return: 11
             # Null is an invalid checked request, refused before scanning; it
             # cannot leave an earlier stack status address in the shared DATA.
-            before :size_t Memory\statistics\unattributed()
             checked := Binding\walk_level_limit_word_coded_checked\find(walk list length(list) name 1 0)
-            after :size_t Memory\statistics\unattributed()
-            if: checked != 0 || before != after || status != 123 || Binding\walk_level_limit_word_coded_checked\failed != 0
+            if: checked != 0 || status != 123 || Binding\walk_level_limit_word_coded_checked\failed != 0
                 return: 12
             return: 0
         ---

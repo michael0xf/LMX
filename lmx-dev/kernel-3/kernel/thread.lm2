@@ -40,19 +40,29 @@ Thread:
                 record :@KernelLmx (cast: (@KernelLmx) (owner\counts)@)
                 if: record = 0
                     return: 0
-                # the live arenas are the fifth value of the record (see Counts)
+                # the live arenas are the one value of the record (see message, where the record is made)
                 counts :@size_t (cast: (@size_t) record\storage)
                 if: delta > 0
-                    counts[4] := counts[4] + 1U
+                    counts[0] := counts[0] + 1U
                 if: delta < 0
-                    counts[4] := counts[4] - 1U
+                    counts[0] := counts[0] - 1U
                 return: 1
         value:
-            which :int
             return: size_t
             run:
-                # the counters of the current Thread, read through Counts (4 is the diagnostic, 5 the live arenas)
-                return: Counts\value\run(which)
+                # the live arenas of the current Thread read from its own record (see count\adjust and message,
+                # where the record is made); in the second half this takes the Thread as its formal
+                thread :@KernelLmx (cast: (@KernelLmx) c.lmx_thread_current)
+                if: thread = 0
+                    return: 0U
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0
+                    return: 0U
+                record :@KernelLmx (cast: (@KernelLmx) (fields\counts)@)
+                if: record = 0
+                    return: 0U
+                counts :@size_t (cast: (@size_t) record\storage)
+                return: counts[0]
         ---
     ref_lmx:
         return: @KernelLmx
@@ -63,12 +73,9 @@ Thread:
         item :@KernelLmx
         make_current:
             c.lmx_thread_current := item
-            # the counters of the Thread become the current ones (Memory counts on them through Counts); none for 0
-            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
-            record :@KernelLmx 0
-            if: fields != 0
-                record := (cast: (@KernelLmx) (fields\counts)@)
-            Counts\set\run(record)
+            # the fields call keeps the block classified for the bootstrap's role discovery (the C door write
+            # alone leaves it unclassified); the line and the whole method go with make_current in the second half
+            Thread\item_to_ref_ThreadFields\fields(item)
         ---
     item_to_ref_lmx:
         item :@KernelLmx

@@ -126,8 +126,8 @@ Message:
                 thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\requests := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-                # the counters of the Thread: five size_t values (a size_t is one unit of the record), made here with the other slots of every Thread; Counts reads them
-                counts :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, 5U)
+                # the live arenas of the Thread: the one value of the record (a size_t is one unit), made here with the other slots of every Thread; Thread\count reads it
+                counts :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, 1U)
                 if: counts = 0
                     return: 0
                 thread\counts := RuntimeRecords\arena_value_to_ref_ref\make(arena counts)

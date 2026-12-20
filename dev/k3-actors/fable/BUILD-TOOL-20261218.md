@@ -173,11 +173,29 @@ the roots its own run needs".
 | # | Step | Existing method |
 | --- | --- | --- |
 | 1 | Open the Message with its arena. | `Message\chunk_size\open` (`message.lm2:6`) |
-| 2 | Read the program's text into it. | `Reader\arena_source_count\read` (`reader.lm2:34`); a whole-file read in `kernel/` is still «absent» (section (c), step 2) |
+| 2 | Make one empty root Structure in it. The stub reads no program text (the lead, 20 December; below). | `Graph\arena_parent_count\create(arena 0 0U)` (`graph.lm2:5-13`) |
 | 3 | Make the bare Thread on that graph. | `Message\arena_graph\thread` (`message.lm2:67`) |
 | 4 | Write the launch values into the same arena. | The payload `{mainArgs, environment}`: `ExecutorMail … create` (`executor_mail.lm2:74-96`) |
 | 5 | Make the Thread current; call R0 directly with the root, and with the address of the launch record beside it. | `Thread\item\make_current` (`thread.lm2:64`); R0's function: «absent» |
 | 6 | Release; return R0's value. | `Arena\arena\release` (`arena.lm2:163`) |
+
+**Changed on 20 December (the lead's decisions).**
+
+- Step 2: the stub reads no program text. The bare Thread gets one empty root Structure: "one Thread, one Message,
+  the roots its own run needs" (`docs/spec/CORE.md:154`). The tool is made of machine L2 methods with explicit
+  arguments, and such a method needs no graph of its own ("without an Lmx root, Message, prepared graph",
+  `docs/spec/kernel-implementation.en.md:1177`). Otherwise the product would need its source file at each start.
+  The reading of a program's own graph at start (A3 of [the first note](FIRST-SELF-TRANSLATION-20261218.md)) waits
+  for the first program whose methods name places of its graph.
+- My check by text, not a trace: every read of the `graph` of a Message or Thread in `kernel/` stands in the mail,
+  the schedule or a service (`deliver.lm2:99`, `executor_mail.lm2:258`, `parser_service.lm2:80`, `:219`,
+  `reparent.lm2:272`, `thread.lm2:227`, `:858`, `thread_mail.lm2:94`, `:125`, `:142`, `translation_service.lm2:201`,
+  `:263`), none in the reach of the tool. The one touch of the bare Thread is the test of the root at its making
+  (`message.lm2:94`), which an empty Structure passes. Coder's generation 1 ran so from end to end (worktree
+  coder-tool, `9049fc3ea`), with stand-ins for the walk and for the L1 read.
+- Step 5: nothing is made current (item 6a: `make_current` goes). The stub hands the Thread to R0's C function as
+  its one runtime parameter; root code reads it by `Thread\ref_lmx\current()`, and the launch record is the field
+  `launch` of that Thread.
 
 The address of the launch record is "a runtime concern", not a user argument of R0: "Internal Thread launch
 parameters and the native method's local graph pointer are runtime concerns, not user arguments or hidden graph

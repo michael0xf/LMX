@@ -60,6 +60,9 @@ L1EmitExpr:
         deref_step:
             return: "a dereference followed by a step, an index, a call or ++ needs the grouping of P4 (section 7l)"
         ---
+        lexical_scope:
+            return: "a leading \\ starts from lexical scope (LMX_grammar.en.md:1110), which this writer does not write"
+        ---
         deref_call:
             return: "a call of a dereferenced callee needs the grouping of P4 (section 7l)"
         ---
@@ -259,10 +262,20 @@ L1EmitExpr:
         kind :int
         return: int
         write:
+            # an assignment writes a place: a name, an index, a step or a dereference, never another operation (section 7l)
+            if: length(name) = 2U && (cast: (@char) name\storage)[0] = ':' && (cast: (@char) name\storage)[1] = '='
+                target_list :@KernelLmx cell@
+                if: L1Graph\slots\count(target_list) > 0U
+                    target :@@ L1Graph\slot_at\address(target_list 0U)
+                    if: L1Graph\operation_use\use(arena operations target) != 0
+                        target_name :@KernelLmx L1Graph\cell_name\lookup(arena target)
+                        if: place_sign\is(target_name) = 0
+                            return: refusal\refuse(rule\assign(), name)
             int: nested := 0
             if: count != 0U
                 parent :@L1ExprJob (jobs + (count - 1U))
-                if: parent\kind = 6
+                # an operation under an operation, or the value of a cast, is in brackets: the Reader has grouped it
+                if: parent\kind = 6 || parent\kind = 5
                     nested := 1
                 if: operand_begin\check(name) != 0
                     return: 1
@@ -271,13 +284,31 @@ L1EmitExpr:
                 word\add("(")
             if: kind = 2
                 chars :@char (cast: (@char) name\storage)
-                # the prefix \ is the C dereference *p, the operand after it as its own (Opus, 20 December)
+                # a leading \ starts from lexical scope (LMX_grammar.en.md:1110); a dereference is the postfix p@ (L1_spec_en.md:28)
                 if: length(name) = 1U && chars[0] = '\\'
+                    return: refusal\refuse(rule\lexical_scope(), name)
+                if: length(name) = 4U && L1Text\words\equals\text(chars 4U "var@") != 0
                     word\add("*")
                 else:
                     bytes\add(chars length(name))
                 last_kind := 1
             return: push_operation\body(list := (cast: (@KernelLmx) cell@), sign := name, mode := kind, closer := nested)
+    ---
+    # a place an assignment may write: a field (the step \), a dereference (var@) or an item (var[]); any other operation is no place
+    # and its assignment is refused (section 7l)
+    place_sign:
+        sign :@KernelLmx
+        return: int
+        is:
+            if: sign = 0
+                return: 0
+            if: length(sign) = 1U && (cast: (@char) sign\storage)[0] = '\\'
+                return: 1
+            if: length(sign) = 4U && L1Text\words\equals\text((cast: (@char) sign\storage) 4U "var@") != 0
+                return: 1
+            if: length(sign) = 5U && L1Text\words\equals\text((cast: (@char) sign\storage) 5U "var[]") != 0
+                return: 1
+            return: 0
     ---
     # the sign between the two operands of a two-sided operation, spaced as the atom writes a binary operator; `:=` is the C assignment, `=` the C equality
     operation_infix:
@@ -924,6 +955,9 @@ L1EmitExpr:
             op_kind :int L1Graph\operation_use\use(arena operations cell)
             if: op_kind != 0
                 return: operation_write\write(cell L1Graph\operation_sign\name(arena cell) op_kind)
+            # a postfix dereference, p@, is the C prefix *p of its one operand (the postfix form of the L1 spec, L1_spec_en.md:28)
+            if: name != 0 && length(name) = 4U && L1Text\words\equals\text((cast: (@char) name\storage) 4U "var@") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                return: operation_write\write(cell name 2)
             # a path, a Frame named \ of the first operand and the steps after it (the Reader's kind 5 of the table)
             if: name != 0 && length(name) = 5U && L1Text\words\equals\text((cast: (@char) name\storage) 5U "var[]") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(value) = 2U
                 return: operation_write\write(cell name 7)
@@ -1287,9 +1321,6 @@ L1EmitExpr:
             if: child_name = 0
                 refusal\refuse(rule\operator_missing(), 0)
                 return: 1
-            size_t: third := 0U, fifth := 0U
-            third := start + 2U
-            fifth := start + 4U
             if: named_cell\is(list call "alignof") != 0 || named_cell\is(list call "sys.alignof") != 0
                 if: type_argument\is(child_slot) = 0
                     return: 1
@@ -1298,7 +1329,7 @@ L1EmitExpr:
                 if: word\add("offsetof(struct { char c; ") != 0 || type_cells\write(child_slot) != 0 || word\add(" v; }, v)") != 0
                     return: 1
                 return: operand_done\mark(0)
-            if: named_cell\is(list fifth "callback") != 0
+            if: named_cell\is(list call "callback") != 0
                 refusal\refuse(rule\native_callback(), 0)
                 return: 1
             if: length(child_name) < 3U || (cast: (int) ((cast: (@byte) child_name\storage)[0])) != 99 || (cast: (int) ((cast: (@byte) child_name\storage)[1])) != 46

@@ -959,7 +959,7 @@ Reader:
         disabled:
             text :@char state\text
             if: at + 1U >= stop
-                return: Reader\state_code_at_message\refuse(state 6 at "a hash glued to what is no Structure head (grammar 2.7)")
+                return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             if: text[at + 1U] = '(' || text[at + 1U] = '[' || text[at + 1U] = '{'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled bracket group")
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
@@ -967,7 +967,7 @@ Reader:
             if: past > at + 1U && past < stop && (text[past] = '(' || text[past] = '[')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a disabled Structure whose head is a call or an index")
             if: past <= at + 1U || past >= stop || text[past] != ':' || (past + 1U < stop && (text[past + 1U] = ':' || text[past + 1U] = '='))
-                return: Reader\state_code_at_message\refuse(state 6 at "a hash glued to what is no Structure head (grammar 2.7)")
+                return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")

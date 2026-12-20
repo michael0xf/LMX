@@ -67,15 +67,11 @@ decides whether it goes into this commit.
 
 ## The runs so far
 
-- **12:51, part one alone (BASE 23be43bbb + part1/; /tmp/k3-work-part1): THE GENERATIONS ARE IN FLIGHT at 13:00.** Part one is
-  shared as bca5eb56d and the lead merged it into his joined tree (d3f058588). The five light checks passed before the run (the
-  kernel's reader, the bootstrap's parser, the call paths and the scope probe with main's thirteen and five, a head with nothing of its
-  own 0). The run is detached in the VM (its parent is the VM's own init: it lives without my session): the log
-  `/tmp/k3-coder-part1-generations.log`, the out `/tmp/k3-work-part1/build/generations/` (`verdict.txt`). At 13:00: generation 1
-  translated (182 s, 601 MiB) and built (0 warnings), the run of generation 1's tool began at 12:54:45; three runs of other agents
-  share the VM — expect the end near 13:25. **WHEN IT ENDS (the session that reads it first):** read the end of the log and
-  `verdict.txt`; write the verdict here and in part1/README.md; share (`generations equal: …` or `red: …`); tell the lead; then
-  delete `/tmp/k3-work-part1` and the Windows checkout `%TEMP%\lmx_coder_assemble\k3-part1`.
+- **12:51–13:04, part one alone (BASE 23be43bbb + part1/; /tmp/k3-work-part1): GENERATIONS EQUAL.** The C of generations 2 and 3:
+  sha256 01849523…e8ddce3 (32,147 lines); the binaries sha256 af63e1e4…3a0f26a. Part one is shared as bca5eb56d and the lead merged it
+  into his joined tree (d3f058588); by his word of 13:12 the joined tree is EQUAL too. The step «again» was stopped at 13:10, the
+  folder of the run is gone; the tool of generation 2 is kept at /tmp/k3-coder-tools/lmx-gen2-part1 for the fast loop of the Printer
+  piece. The five light checks passed before the run. The details are in part1/README.md.
 - **12:17, the start by toLmx and fromLmx (BASE 23be43bbb + this folder; /tmp/k3-work-coder-3): THE PAIR DOES NOT HOLD.** The tool
   wrote `lmx.c` (1,890,668 bytes) and `lmx.lmx` (4,031,760 bytes, 90,743 lines); its check read the file back (the same bytes) and
   the Reader refused it: `lmx.lmx:19:5: an expression that the rules of the operations refuse` — the first TYPE alias of module
@@ -110,5 +106,10 @@ decides whether it goes into this commit.
   holds a path, an index, a call, an operation of two operands, a sign of one operand, a typed block, a conditional; where the
   single-element wrapper is taken away (the Reader or the Builder); what the comparison keeps (the graph keeps no formatting; whether
   a place — line, column — is part of what R1 and R2 must share is for the test to say).
-- **Owed:** the verdict of `check-docs-edit` on part1/tools/lmx_dev/USAGE.md (UNKNOWN: my reading of its output crashed; re-run from
-  the shared checkout with the raw output).
+- **Done at 13:05:** `check-docs-edit` on part1/tools/lmx_dev/USAGE.md — every check passed; the whole answer is «indeterminate, stale»
+  only because the revision of the shared checkout changed while it ran (part1/README.md).
+
+## THE TEXTS OF MY SOURCES (the lead, 13:12)
+
+No history in the comments of the sources: a comment says what the code does now, in two or three lines. The history is in this README
+and in git.

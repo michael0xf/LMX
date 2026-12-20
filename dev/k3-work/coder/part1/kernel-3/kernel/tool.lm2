@@ -14,9 +14,7 @@ include: "<stddef.h>"
 #
 # THE TREE IS THE BUILDER'S. The recipe and the sources are read by the ONE method that reads a text for the kernel (kernel/l1_graph.lm2,
 # L1Graph\arena_bytes_count_refusal\read: the Reader, then the Builder; a refused text leaves the reader's document to the tool, which
-# tells the place and closes it). Until 20 December 10:35 the tool read the sources by the Reader alone and gave that tree to the
-# walk: it differed from every other tree of the same text, as the hash of the root said. The tool reads no environment variable:
-# its product depends on its four launch values alone.
+# tells the place and closes it). The tool reads no environment variable: its product depends on its four launch values alone.
 #
 # WHO OWNS WHAT. There is ONE arena: that of the one Message, opened and released by the stub (for generation 1, by
 # ToolEntry\run). Everything the tool reads and builds lives in it: the graph of the recipe and the graph of the sources. The
@@ -276,9 +274,8 @@ Tool:
         ---
     # the diagnostics the operator answers in `errors`, each with its place: the rule on one line, then the node it refuses:
     # its path from the root of the file where it is a Structure; a name (an Array of characters: a cell of a path that the writer
-    # of the L1 refused), told as it is; another record is not printed yet. The operator prints nothing; the tool that called it
-    # reports. The text of a Structure is not printed here: the printer of the canonical text of a Structure with fields did not
-    # answer in the first native run (19 December)
+    # of the L1 refused), told as it is; another record is not printed. The operator prints nothing; the tool that called it
+    # reports. The text of a Structure is not printed: its path is
     arena_errors:
         arena :@KernelArena
         errors :@KernelLmx
@@ -296,7 +293,7 @@ Tool:
                             if: Tool\arena_node_text_to_int\path(arena diagnostic\node place) = 0 && place\used != 0U
                                 Platform\text_count\line(place\bytes place\used)
                             LowerOut\text_to_int\release(place)
-                    # the printer of a Structure is not asked for a name: it reads cells where the name keeps its bytes (the eighth run of the tool crashed there, 20 December)
+                    # a name is not given to the printer of a Structure: it reads cells where the name keeps its bytes
                     if: Records\value\type_of((cast: (@byte) diagnostic\node)) = Types\arena_to_ref_lmx\characters(arena)
                         named :@LowerText LowerOut\to_ref_text\new()
                         if: named != 0
@@ -398,8 +395,7 @@ Tool:
                 if: result = 0 && (LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0)
                     result := 3
                 Memory\address\free(program_text)
-            # THE TREE IS THE BUILDER'S: until 20 December 10:35 the tool read the sources by the Reader alone and gave that tree to the
-            # walk; it differed from every other tree of the same text. The one method reads for every route now. A refused text leaves
+            # THE TREE IS THE BUILDER'S: the sources are read by the one method (the Reader, then the Builder). A refused text leaves
             # the reader's document to the tool: the place is told here and the document closed
             root :@KernelLmx 0
             refusal :@P0Document 0

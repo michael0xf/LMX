@@ -89,14 +89,11 @@ L1Graph:
         # THE ONE METHOD THAT READS A TEXT FOR THE TRANSLATOR: the Reader reads the text into its parser document, and the Builder
         # then makes the clean graph in the same arena, with no child Thread. Every route that gives a text to the kernel's translator
         # calls it — the tool (kernel/tool.lm2: the recipe and the sources); the start of a program from the text beside it
-        # (kernel/stub.lm2) and the tests come to it with the Printer — so that no tree reaches a walk with its second half wanting
-        # (the lead, 20 December: until then the tool gave the walk the Reader's tree alone, and it differed from every other tree of
-        # the same text).
+        # (kernel/stub.lm2) and the tests come to it with the Printer — so that no tree reaches a walk with its second half wanting.
         # The root of the graph; 0 where the arena has no root, the source is refused or the Builder fails. Where the reader refuses the
         # text, `refusal` takes the reader's document and that document is LEFT OPEN for the caller: the code, the line, the column and
-        # the message of the first diagnostic stand in it, and the caller closes it (Haiku, 20 December: by a reading that closed the
-        # document the refusal reached the caller as «unit 0, no output»). `refusal` is 0 elsewhere; a document that is not refused is
-        # closed here
+        # the message of the first diagnostic stand in it, and the caller closes it. `refusal` is 0 elsewhere; a document that is not
+        # refused is closed here
         read:
             refusal@ := 0
             if: Names\arena\own_spellings(arena) != 0

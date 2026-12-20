@@ -27,7 +27,6 @@ Arena:
             arena\mark := 0
             arena\mark_used := 0U
             arena\mark_owned := 0U
-            arena\warm := 0
             arena\pages := 0
             # the arena counts on the Thread that creates it (none, for a C carrier): its release takes the count back there
             arena\creator := Thread\ref_lmx\current()
@@ -93,8 +92,6 @@ Arena:
             chunk\bytes := bytes
             chunk\sealed := (cast: (int) (arena\run != 0))
             chunk\owned := 0U
-            # a scratch that outgrows what its earlier collections used: both heap blocks of this chunk are growth
-            if: arena\warm != 0
             result :@byte Arena\arena_count_alignment_owner\chunk\take(chunk)
             if: result = 0
                 Memory\address\free(bytes)

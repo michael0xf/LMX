@@ -309,7 +309,6 @@ layout:
         scratch :@KernelArena
         mark :@KernelChunk
         mark_used :size_t, mark_owned :size_t
-        warm :int
         pages :@KernelPages
     # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
     # at least half of the slots empty

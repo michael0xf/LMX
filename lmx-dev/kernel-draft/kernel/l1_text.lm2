@@ -43,43 +43,79 @@ L1Text:
     # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
     # are the spellings of their TYPEs. The record lmx of the layout is spelled Lmx, the C struct the runtime declares (runtime.py:
     # struct Lmx); a text that is no system name gives 0.
-    # the process-wide buffer that holds the answer NUL-terminated (the callers print a C string; the emission is
-    # single-threaded, and the value is consumed before the next call). A group of its own with no methods: a DATA cell
-    # of a group that holds methods becomes the hidden first formal of every one of them (the bootstrap binds the
-    # actuals to the parent's fields), and the callers of ctype\of pass two actuals
-    ctype_state:
-        buffer :@char 0
-    ---
+    # the C spelling of the name of a system TYPE of the language (L1_spec section 19), answered as a LITERAL of C, which lives as long as the program: no buffer, no copy, no state between two calls (a place of a module
+    # is a formal of its methods, never a static); 0 where the name is none of them
     ctype:
-        # the C spelling answered for the name the caller passed: one text of pairs, each entry `lmxname cspelling`
-        # parted by a line end (the differing spellings are the point of the table; the alike ones carry themselves)
-        pairs:
-            return: @char
-            text:
-                return: "void void\nbool _Bool\nchar char\nschar signed char\nuchar unsigned char\nshort short\nushort unsigned short\nint int\nuint unsigned int\nlong long\nulong unsigned long\nlonglong long long\nulonglong unsigned long long\nfloat float\ndouble double\nldouble long double\nsize_t size_t\nptrdiff_t ptrdiff_t\nintptr_t intptr_t\nuintptr_t uintptr_t\nwchar_t wchar_t\nint8_t int8_t\nuint8_t uint8_t\nint16_t int16_t\nuint16_t uint16_t\nint32_t int32_t\nuint32_t uint32_t\nint64_t int64_t\nuint64_t uint64_t\nbyte unsigned char\nsbyte signed char\nssize_t ptrdiff_t\nlmx Lmx\n"
-        ---
         name :@char
         count :size_t
         return: @char
         of:
-            if: L1Text\ctype_state\buffer = 0
-                L1Text\ctype_state\buffer := (cast: (@char) Memory\bytes\allocate(32))
-            text :@char pairs\text()
-            i :size_t 0U
-            while: text[i] != 0
-                start :size_t i
-                while: text[i] != 0 && text[i] != '\n'
-                    i := i + 1U
-                k :size_t start
-                while: text[k] != ' '
-                    k := k + 1U
-                if: k - start = count && Memory\left_right_count\compare(name, text + start, count) = 0
-                    vstart :size_t k + 1U
-                    vcount :size_t i - vstart
-                    Memory\destination_source_count\copy(L1Text\ctype_state\buffer, text + vstart, vcount)
-                    (cast: (@byte) L1Text\ctype_state\buffer)[vcount] := 0
-                    return: L1Text\ctype_state\buffer
-                i := i + 1U
+            if: L1Text\words\equals\text(name count "void") != 0
+                return: "void"
+            if: L1Text\words\equals\text(name count "bool") != 0
+                return: "_Bool"
+            if: L1Text\words\equals\text(name count "char") != 0
+                return: "char"
+            if: L1Text\words\equals\text(name count "schar") != 0
+                return: "signed char"
+            if: L1Text\words\equals\text(name count "uchar") != 0
+                return: "unsigned char"
+            if: L1Text\words\equals\text(name count "short") != 0
+                return: "short"
+            if: L1Text\words\equals\text(name count "ushort") != 0
+                return: "unsigned short"
+            if: L1Text\words\equals\text(name count "int") != 0
+                return: "int"
+            if: L1Text\words\equals\text(name count "uint") != 0
+                return: "unsigned int"
+            if: L1Text\words\equals\text(name count "long") != 0
+                return: "long"
+            if: L1Text\words\equals\text(name count "ulong") != 0
+                return: "unsigned long"
+            if: L1Text\words\equals\text(name count "longlong") != 0
+                return: "long long"
+            if: L1Text\words\equals\text(name count "ulonglong") != 0
+                return: "unsigned long long"
+            if: L1Text\words\equals\text(name count "float") != 0
+                return: "float"
+            if: L1Text\words\equals\text(name count "double") != 0
+                return: "double"
+            if: L1Text\words\equals\text(name count "ldouble") != 0
+                return: "long double"
+            if: L1Text\words\equals\text(name count "size_t") != 0
+                return: "size_t"
+            if: L1Text\words\equals\text(name count "ptrdiff_t") != 0
+                return: "ptrdiff_t"
+            if: L1Text\words\equals\text(name count "intptr_t") != 0
+                return: "intptr_t"
+            if: L1Text\words\equals\text(name count "uintptr_t") != 0
+                return: "uintptr_t"
+            if: L1Text\words\equals\text(name count "wchar_t") != 0
+                return: "wchar_t"
+            if: L1Text\words\equals\text(name count "int8_t") != 0
+                return: "int8_t"
+            if: L1Text\words\equals\text(name count "uint8_t") != 0
+                return: "uint8_t"
+            if: L1Text\words\equals\text(name count "int16_t") != 0
+                return: "int16_t"
+            if: L1Text\words\equals\text(name count "uint16_t") != 0
+                return: "uint16_t"
+            if: L1Text\words\equals\text(name count "int32_t") != 0
+                return: "int32_t"
+            if: L1Text\words\equals\text(name count "uint32_t") != 0
+                return: "uint32_t"
+            if: L1Text\words\equals\text(name count "int64_t") != 0
+                return: "int64_t"
+            if: L1Text\words\equals\text(name count "uint64_t") != 0
+                return: "uint64_t"
+            if: L1Text\words\equals\text(name count "byte") != 0
+                return: "unsigned char"
+            if: L1Text\words\equals\text(name count "sbyte") != 0
+                return: "signed char"
+            if: L1Text\words\equals\text(name count "ssize_t") != 0
+                return: "ptrdiff_t"
+            if: L1Text\words\equals\text(name count "lmx") != 0
+                return: "Lmx"
             return: 0
     ---
     # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII

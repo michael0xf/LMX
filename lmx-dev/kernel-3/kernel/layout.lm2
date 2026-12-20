@@ -1025,6 +1025,8 @@ layout:
         refused :@KernelLmx
         # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`
         target :@KernelLmx
+        # 1 while the first operand of a path (a word) is being written: a variable that is a C aggregate by value is written with its address, `(@x)\field` (L1 section 19: «by-value C aggregate access needs an explicit C form»)
+        path_head :int
         # the position, in the steps of a path, of the call that is not its last step (`characters(arena)\storage`): 0 where the call is the last one; read and reset by Walk called
         call_at :size_t
         # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten

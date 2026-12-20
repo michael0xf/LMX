@@ -2082,6 +2082,33 @@ Walk:
                 holder := holder\parent
             return: 0
     ---
+    state_value_to_int:
+        state :@WalkState
+        return: int
+        # whether the variable that find has just found (state first_cell, first_owner) is a C aggregate by value: the head of its declaration is a word of C (`c.timespec`, `c.L1CUses`) with no @ before it; a declaration
+        # `x :c.T` has the head in the declaration, a block `c.T: x := v` has it in the Frame that holds the cell; 1 where it is
+        aggregate:
+            arena :@KernelArena state\arena
+            cell :@@ state\first_cell
+            if: cell = 0
+                return: 0
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+            if: head = 0 && state\first_owner != 0
+                owner :@KernelLmx state\first_owner
+                slots :@@ (cast: (@@) owner\storage)
+                at :size_t 0U
+                while: at < length(owner) && head = 0
+                    if: Records\value\type_of((cast: (@byte) (slots + at)@)) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+                        frame :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                        inner :@@ (cast: (@@) frame\storage)
+                        if: cell >= inner && cell < inner + length(frame)
+                            head := Names\arena_slot\lookup(arena slots + at)
+                    at := at + 1U
+            if: head = 0 || Builder\word\ats(head) != 0U
+                return: 0
+            return: (cast: (int) (Binding\arena_name_to_int\door(arena head) != 0))
+    ---
     state_shadow_to_int:
         state :@WalkState
         group :@KernelLmx
@@ -2590,6 +2617,12 @@ Walk:
                 return: Walk\state_form_to_int\note(state "name")
             # a variable of a TYPE of C: the place it stands in is not told by a TYPE the walk holds, and it is written by its name
             if: seen = 2
+                head_of_path :int state\path_head
+                state\path_head := 0
+                if: head_of_path != 0 && Walk\state_value_to_int\aggregate(state) != 0
+                    if: LowerOut\text_word_to_int\add(text "(@") != 0 || LowerOut\text_lmx_to_int\add(text state\wanted) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
+                    return: 0
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
                 return: 0
@@ -3214,7 +3247,10 @@ Walk:
                 return: 2
             # the first operand of a path is written with the Structures known, as the TYPE walk walked it (a pointer to a Structure is a TYPE of a word only there)
             state\structures := Walk\state_slot_to_int\base(state operands)
+            if: Printer\arena_place\field(arena operands) = Printer\field\atom
+                state\path_head := 1
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
+            state\path_head := 0
             state\structures := 0
             if: outcome != 0
                 return: outcome

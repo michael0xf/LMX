@@ -40,7 +40,7 @@ L1GraphCheck:
             text :@KernelLmx PrinterCheck\arena_text\made(arena source)
             if: text = 0
                 return: 6
-            root :@KernelLmx L1Graph\read\source(text)
+            root :@KernelLmx L1Graph\read\source(arena text)
             if: root = 0
                 return: 17
             if: L1Graph\slots\count(root) != 3U
@@ -82,7 +82,7 @@ L1GraphCheck:
             text :@KernelLmx PrinterCheck\arena_text\made(arena source)
             if: text = 0
                 return: 30
-            root :@KernelLmx L1Graph\read\source(text)
+            root :@KernelLmx L1Graph\read\source(arena text)
             if: root = 0
                 return: 31
             if: L1Graph\slots\count(root) != 2U
@@ -110,7 +110,7 @@ L1GraphCheck:
             text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nm :[2]Point\nwide :ulong (total_count + 1U)\nstruct: Line\n    a :Point 0\n    c :@Point 0\nk :int 5\n")
             if: text = 0
                 return: 40
-            root :@KernelLmx L1Graph\read\source(text)
+            root :@KernelLmx L1Graph\read\source(arena text)
             if: root = 0
                 return: 41
             # one cell for each declaration: three single declarations, the struct, and the record k
@@ -165,7 +165,7 @@ L1GraphCheck:
             text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nwide :ulong (total_count + 1U)\nk :int 5\nPoint: a\n")
             if: text = 0
                 return: 60
-            root :@KernelLmx sys.fromLmx(text)
+            root :@KernelLmx sys.fromLmx(arena text)
             if: root = 0 || L1Graph\slots\count(root) != 4U
                 return: 61
             @@: cell_b := L1Graph\slot_at\address(root 0U), cell_wide := L1Graph\slot_at\address(root 1U), cell_k := L1Graph\slot_at\address(root 2U), cell_point := L1Graph\slot_at\address(root 3U)

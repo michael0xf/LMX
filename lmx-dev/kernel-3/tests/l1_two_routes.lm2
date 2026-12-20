@@ -68,7 +68,7 @@ L1TwoRoutes:
             if: raw = 0
                 Platform\text\line("tests/l1_unit.lm2 is not read")
                 return: 2
-            marker :@char "L1Graph\\read\\source(PrinterCheck\\arena_text\\made(arena \""
+            marker :@char "L1Graph\\read\\source(arena PrinterCheck\\arena_text\\made(arena \""
             marked :size_t Memory\text\measure(marker)
             result :int 0
             found :int 0
@@ -167,7 +167,7 @@ L1TwoRoutes:
                 Platform\text\line("the one Reader answers no graph:")
                 outcome := 2
             if: outcome = 0
-                service :@KernelLmx sys.fromLmx(text)
+                service :@KernelLmx sys.fromLmx(arena text)
                 if: service = 0
                     Platform\text\line("the parser service answers no graph:")
                     outcome := 2

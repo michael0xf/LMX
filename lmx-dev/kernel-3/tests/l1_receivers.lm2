@@ -44,7 +44,7 @@ L1ReceiversCheck:
         return: int
         checks:
             # the include items of CDoorRecords: one #include line, for FILE the header <stdio.h>
-            cdoor :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/cdoor_records.lm2")))
+            cdoor :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/cdoor_records.lm2")))
             if: cdoor = 0
                 return: 10
             rule :@char 0
@@ -53,21 +53,21 @@ L1ReceiversCheck:
             if: include_text = 0 || L1ReceiversCheck\same\run(include_text "#include <stdio.h>\n") != 0
                 return: 11
             # the foreign records of the layout registry: the header of time_t once, and the assertions of its scalar
-            registry :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/layout.lm2")))
+            registry :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/layout.lm2")))
             if: registry = 0
                 return: 20
             layout_text :@char L1Receivers\layout_unit_text(arena := arena, unit := registry, refused_rule := @rule, refused_node := @named_node)
             if: layout_text = 0 || L1ReceiversCheck\same\run(layout_text "#include <time.h>\n\ntypedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];\ntypedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];\n\n") != 0
                 return: 21
             # an unsigned foreign scalar: its size and its sign
-            kinds :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "layout:\n    word_t:\n        foreign: \"<x.h>\"\n        scalar: uint\n"))
+            kinds :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "layout:\n    word_t:\n        foreign: \"<x.h>\"\n        scalar: uint\n"))
             if: kinds = 0
                 return: 30
             kinds_text :@char L1Receivers\layout_unit_text(arena := arena, unit := kinds, refused_rule := @rule, refused_node := @named_node)
             if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "#include <x.h>\n\ntypedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
                 return: 31
             # Both providers declare the same typed places with zero initial values.
-            tls_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "tls:\n    lmx_thread_current :@ 0\n    lmx_counter :size_t 0U\n"))
+            tls_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "tls:\n    lmx_thread_current :@ 0\n    lmx_counter :size_t 0U\n"))
             if: tls_unit = 0
                 return: 48
             tls_text :@char L1Receivers\tls_unit_text(arena := arena, unit := tls_unit, refused_rule := @rule, refused_node := @named_node)
@@ -99,7 +99,7 @@ L1ReceiversCheck:
             @char: source expect_rule expect_node
             return: int
             is:
-                unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
                 if: unit = 0
                     return: 1
                 rule :@char 0

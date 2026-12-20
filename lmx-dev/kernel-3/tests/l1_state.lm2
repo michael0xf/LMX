@@ -47,8 +47,8 @@ L1StateCheck:
                 return: 14
             # the frame at a position: its first field names a TYPE (the word int) or does not (the word Foo)
             @KernelLmx:
-                typed_frame := L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    int\n"))
-                untyped_frame := L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    Foo\n"))
+                typed_frame := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "L1:\n    int\n"))
+                untyped_frame := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "L1:\n    Foo\n"))
             if: typed_frame = 0 || untyped_frame = 0
                 return: 23
             @@:
@@ -85,7 +85,7 @@ L1StateCheck:
                 return: 68
             # the header units: a form is registered by its name and kind; a repeated name is refused; a type alias is
             # registered, and the other forms are refused by a text
-            unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Point\n    x :int 0\n    y :int 0\nenum: Color\n    red 0\n    green 1\ntype: Index size_t\n"))
+            unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "struct: Point\n    x :int 0\n    y :int 0\nenum: Color\n    red 0\n    green 1\ntype: Index size_t\n"))
             if: unit = 0
                 return: 70
             if: L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 0U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 1U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 2U)) != 0
@@ -96,7 +96,7 @@ L1StateCheck:
                 return: 73
             if: L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 0U)) = 0
                 return: 74
-            refused :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "union: X\nfn: f\nif: x\ng :int 0\n"))
+            refused :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "union: X\nfn: f\nif: x\ng :int 0\n"))
             if: refused = 0
                 return: 75
             if: Memory\text\measure(L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 0U))) != 28U
@@ -107,7 +107,7 @@ L1StateCheck:
                 return: 78
             # the fields and their dependencies: a field of a registered struct type by value waits for its emission; a
             # pointer to it is no dependency; the structure is ready when its by-value dependencies are emitted
-            line :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Line\n    a :Point 0\n    b :@Point 0\n"))
+            line :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "struct: Line\n    a :Point 0\n    b :@Point 0\n"))
             if: line = 0
                 return: 90
             @KernelLmx:
@@ -144,7 +144,7 @@ L1StateCheck:
                 return: 110
             # a function pointer: its three parts are its name, its parameters and its return type; with parameters and a
             # return type that are not registered header types it is ready
-            fp :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: F (a :int 0) int\n"))
+            fp :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: F (a :int 0) int\n"))
             if: fp = 0
                 return: 120
             fp_body :@KernelLmx ((L1Headers\cells\nth(arena fp 0U)))@
@@ -156,13 +156,13 @@ L1StateCheck:
             # imported twice is walked once; a cycle and a header that is not loaded are refused by a text
             @KernelLmx:
                 walk_state := L1State\job\create(arena)
-                header_b := L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Inner\n    n :int 0\n"))
+                header_b := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "struct: Inner\n    n :int 0\n"))
             if: walk_state = 0 || header_b = 0
                 return: 130
             if: L1Headers\loaded\add\run(arena walk_state "b.h.lm1" 7U header_b) != 0
                 return: 131
             @KernelLmx:
-                main_a := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"b.h.lm1\"\npredef: \"b.h.lm1\"\nstruct: Outer\n    i :Inner 0\n"))
+                main_a := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "predef: \"b.h.lm1\"\npredef: \"b.h.lm1\"\nstruct: Outer\n    i :Inner 0\n"))
                 main_a_name := Names\arena_bytes_count\intern(arena "a.h.lm1" 7U)
             if: main_a = 0
                 return: 132
@@ -178,11 +178,11 @@ L1StateCheck:
                 return: 136
             @KernelLmx:
                 cycle_state := L1State\job\create(arena)
-                header_c := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"c.h.lm1\"\nstruct: Cyc\n    z :int 0\n"))
+                header_c := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "predef: \"c.h.lm1\"\nstruct: Cyc\n    z :int 0\n"))
             if: cycle_state = 0 || header_c = 0 || L1Headers\loaded\add\run(arena cycle_state "c.h.lm1" 7U header_c) != 0
                 return: 137
             @KernelLmx:
-                main_c := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"c.h.lm1\"\n"))
+                main_c := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "predef: \"c.h.lm1\"\n"))
                 main_c_name := Names\arena_bytes_count\intern(arena "m.h.lm1" 7U)
             if: main_c = 0
                 return: 138
@@ -191,7 +191,7 @@ L1StateCheck:
                 return: 139
             @KernelLmx:
                 missing_state := L1State\job\create(arena)
-                main_z := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"zz.h.lm1\"\n"))
+                main_z := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "predef: \"zz.h.lm1\"\n"))
             if: missing_state = 0 || main_z = 0
                 return: 140
             missing_message :@char L1Headers\walk\unit(arena missing_state main_z main_c_name)
@@ -200,7 +200,7 @@ L1StateCheck:
             # the cycle: a struct that waits for a struct not yet emitted is reported with both names
             @KernelLmx:
                 cyc_state := L1State\job\create(arena)
-                cyc_unit := L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    b :B 0\nstruct: B\n    n :int 0\n"))
+                cyc_unit := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "struct: A\n    b :B 0\nstruct: B\n    n :int 0\n"))
             if: cyc_state = 0 || cyc_unit = 0
                 return: 150
             cyc_name :@KernelLmx Names\arena_bytes_count\intern(arena "c.h.lm1" 7U)
@@ -213,7 +213,7 @@ L1StateCheck:
             if: L1State\types\system\name(arena "intx" 3U) != 1 || L1State\types\system\name(arena "int" 2U) != 0
                 return: 170
             # the header forms external and prototype are carried, under the names section 21 of L1_spec gives them
-            forms_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external: f\nprototype: g\n"))
+            forms_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external: f\nprototype: g\n"))
             if: forms_unit = 0
                 return: 180
             if: L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 0U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 1U)) != 0
@@ -222,7 +222,7 @@ L1StateCheck:
             # of its facts; a path is found with its target, a second registration of it is refused by the number 1
             @KernelLmx:
                 methods_state := L1State\job\create(arena)
-                methods_unit := L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1T:\n    bytes :@char\n    count :size_t\n    equals:\n        word :@char\n        return: int\n        text:\n            n :size_t 0\n            return: count = n\n"))
+                methods_unit := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "L1T:\n    bytes :@char\n    count :size_t\n    equals:\n        word :@char\n        return: int\n        text:\n            n :size_t 0\n            return: count = n\n"))
             if: methods_state = 0 || methods_unit = 0
                 return: 160
             methods_l1t :@@ L1Graph\slot_at\address(methods_unit 0U)

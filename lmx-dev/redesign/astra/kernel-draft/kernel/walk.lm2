@@ -718,6 +718,14 @@ Walk:
                     type := Walk\state_head_to_ref_lmx\structure(state head)
                 else:
                     type := Walk\state_head_to_ref_lmx\pointed(state head)
+                    # a head that is a TYPE of C, `c.timespec:`, names the record of a layout by its tail (Binding door: «a door names a TYPE where its tail is a record of a layout»): the Structure of the root that has that name (layout.lm2) is the TYPE
+                    door_at :size_t (cast: (size_t) Binding\arena_name_to_int\door(arena head))
+                    if: type = 0 && door_at != 0U && door_at < length(head)
+                        door_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + door_at length(head) - door_at)
+                        if: door_tail != 0
+                            door_found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state door_tail)
+                            if: door_found != 0
+                                type := Walk\state_owner_to_ref_lmx\described(state door_found)
             known :int 1
             if: type = 0 || status != 0
                 # a head that is a TYPE of C (a door path `c.timespec:`) declares its names though the walk knows no TYPE for it: the names are found, the TYPE is not told

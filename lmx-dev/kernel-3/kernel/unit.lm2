@@ -88,10 +88,14 @@ Unit:
                         outcome := 1
             if: outcome = 0
                 outcome := Unit\state_root_to_int\reach(state root key)
-                # the loop answers 1 where it collected a refusal and where memory was short: the Array of the refusals tells them apart
+                # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
                 if: outcome != 0 && length(state\refused) = 0U
                     outcome := 2
-                if: outcome != 0 && length(state\refused) != 0U
+                # a method the walk refused is one diagnostic of `errors`, whoever asks for the unit by the operator: the loop answers 0 after it
+                # collected one (it wrote no line of the method), and the tool then wrote a product with a hole in it and said nothing (arrays.lm2
+                # by generation 2, 20 December 08:05: a call of a function that is not in the unit). The answer is 1 and the diagnostics: no product,
+                # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
+                if: state\stub = 0 && length(state\refused) != 0U
                     outcome := 1
             if: outcome = 0 && main_text != 0
                 if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0

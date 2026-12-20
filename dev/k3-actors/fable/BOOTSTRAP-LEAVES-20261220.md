@@ -1,7 +1,7 @@
 # The Python bootstrap leaves: the design of the last step of stage 3 (fable_pc, 20 December 2026)
 
 Ordered by Opus. Paper only: I ran nothing and I edited no code. **D** marks a derivation of mine, **for the lead** a
-point to decide, **owed** a list that a helper is making. Sentences are quoted from the files I opened myself.
+point to decide, **owed** a list that a helper is making. Sentences are quoted from the files I opened myself. The plan is cited by anchor, because its lines move.
 
 The governing sentence: "The seed is the C snapshot of generation 2. Before anything is removed, the seed is restored
 on a clean clone that has neither `build/` nor the bootstrap translator nor a product of the former line, and the
@@ -33,9 +33,13 @@ and a full self-build never runs on Windows (`AGENT_RULES.md:194-196`). After th
 windows tool is that cross translation; the bootstrap's `--target-os` is gone with it. **For the lead:** accept this,
 or make the windows C once by the bootstrap's road before it leaves.
 
-What differs between the two texts: the branch of `os:` — read by me, the lines above. The width of types — **owed**
-(coder): whether the tool writes any number or C type that it computed from a width (a folded `sizeof`, an offset, the
-TYPE of a literal). If the C compiler decides every width, the two texts differ by the `os:` branches only.
+What differs between the two texts: the branch of `os:` — read by me, the lines above. The width of types — coder's
+answer of 20 December, from the C of generations 2 and 3: the tool computes no number from a width. `sizeof(` stands
+366 times and `offsetof(` 122 times as written, for the C compiler of the target; the suffixes and the casts are to the
+TYPEs the sources name. One place is **not traced**: the translator builds its table of TYPEs at its start with the
+`sizeof` of the machine it runs on. If the TYPE of a literal is chosen by that table, a tool on WSL chooses by LP64 for
+a win target. So before the target becomes a field of the recipe, that table must take its widths from the target.
+This is a task of the windows C, after the leaving.
 
 **The seed, three files and one more:**
 
@@ -53,8 +57,9 @@ clone on another machine cannot start. I did not find that command (searched the
 files outside `old/` and `steps/`: only uses, no install). **Missing.**
 
 **The script,** `tools/build_from_seed.sh`. The name stays, because `AGENT_RULES.md:218` names it; the text of that
-rule and of `seed/README.md` is rewritten in the same commit. The launch values of the tool are written as in
-[GENERATIONS](GENERATIONS-20261219.md), section 1; the exact line is **owed** (coder: the command of 07:29).
+rule and of `seed/README.md` is rewritten in the same commit. The line of the tool is the one generation 2 ran with on
+20 December, four arguments: the recipe, the folder of the sources, the program file, the folder of the product
+(coder).
 
 ```sh
 #!/bin/sh
@@ -89,54 +94,85 @@ none of them.
 
 **Why the old road leaves before the acceptance, and not after it (D).** Two sentences. The final check, which is gate 3
 of the acceptance (`CORE.md:252-254`): "разбор один: ни построитель, ни транслятор, ни прежний frontend своих разборов
-выражений или записей не держат" (`work_plan.md:5018-5019`). And: "После каждой успешной полной самосборки на WSL
+выражений или записей не держат" (`work_plan.md#final-check`, condition 1). And: "После каждой успешной полной самосборки на WSL
 исходники, которые её дали, обновляются в `src/`" (`AGENT_RULES.md:199`), where `src/kernel/` has "one folder per
 component of §0.4" (`CORE.md:105`). The tool reads the folder whole, so a second parser that lies in the folder is
 a source "that produced" the build and would go to `src/`, where no component holds it. So the order is: the old road
 leaves `kernel/`, then the accepted build, the seed and `src/`, then the bootstrap. This also gives every step of the
 leaving two producers to check with, the bootstrap and the tool.
 
-**The mixed files are the real work.** The walk is not free of the old road (Sonnet's grep of `kernel/walk.lm2`,
-20 December; I read `walk.lm2:853` and the heads of the files, not every call):
+**The measure has a runner.** `dev/k3-actors/coder/first-native/unit_reach.py` makes the C name of every method of
+every file and looks for it in the product; its table is
+[REACH-20261220](../coder/first-native/REACH-20261220.md) (coder; the C of generations 2 and 3, 1228 functions, all
+accounted for). Of 113 files 68 are reached and 45 are not. A file of the old road leaves when the table gives it no
+method in the unit.
 
-| Old file | What the walk still calls | Where it belongs by `CORE.md` 0.4 (D) |
+**The unit is not free of the old road.** It holds (coder's table; I read the heads of `extent.lm2` and of the table,
+not every line):
+
+| Old file | Methods in the unit | What brings them in |
 | --- | --- | --- |
-| `binding.lm2` (4817 lines) | `Binding\arena_name_to_int\door`, `…\modifier`, `Binding\arena_list_child_to_size_t\position`, `Binding\arena_list_slot_to_size_t\index` | `cdoor` (is a head a door), `modifiers.lm2`, the list helpers of `records` |
-| `static.lm2` (873) | `Static\arena_left_right_to_ref_lmx\arithmetic`, `Static\arena_type_to_ref_lmx\promoted` | `types`: "the conversion table, the table of completed directed TYPE pairs" |
-| `lower.lm2` (2087), `lower_synth.lm2` | five methods of `Lower`, `LowerSynth\arena_slot_to_int\array` | `translator` |
-| `lower_text.lm2` (164) | `LowerOut`, 158 call sites: the sink of the L1 text | `l1`; the whole file stays under a name of the new route |
-| `expression.lm2` (1501) | the constants `Expression\kinds`, `\sorts`, `\forms` | `expression`, beside the rows of `operations.lm2` |
+| `binding.lm2` | 80 of 179 | `typing.lm2` 18 call sites, `expression.lm2` 16, `lower.lm2` 16, `extent.lm2` 8, `l1_emit_expr.lm2` 7, `l1_emit_stmt.lm2` 2; the walk 21 and `unit.lm2` 4 |
+| `expression.lm2` | 45 of 81 | `typing.lm2` 37, `extent.lm2` 6, `lower.lm2` 6 |
+| `typing.lm2` | 21 of 60 | `extent.lm2` 7, and nothing else that is reached |
+| `binding_control.lm2` | 2 of 2 | `l1_emit_stmt.lm2` 1, `binding.lm2` 1 |
+| `l1_callee.lm2` | 6 of 7 | `l1_emit_expr.lm2:1082`, `:1501` |
+| `lower.lm2`, `lower_synth.lm2` | 13 of 51, 1 of 5 | the walk 8 and 2, `unit_declarations.lm2` 6, `unit.lm2` 1 |
+| `parser.lm2` | 8 of 100 | the Reader 14 call sites: the document (`open`, `close`, the diagnostic, the position, `append`) |
 
-`typing.lm2`, `binding_control.lm2`, `fold.lm2` and the other `lower*.lm2` are not called by the walk (the same grep).
-Whether another reached file calls them is in coder's list (**owed**).
+Not old road, though the names say so: `static.lm2` (38 of 40) is the arithmetic of a static integer, and the fold of
+the Reader stands on it (`fold.lm2` calls it 14 times; `reader.lm2:457` calls `Fold\list_to_int\run`); `lower_text.lm2`
+is the sink of the L1 text for the walk, the unit, the translator and the tool. Both stay; the second under a name of
+the new route (the lead, section 5).
 
-The lookup of a name and the notes of a refusal are the walk's own (`Walk\state_to_int\find`, `…\note`). `CORE.md` 0.4
-says of `binding`: "Both consumers use it." Giving that lookup a group of its own is the interpreter's stage; it is no
-condition of the leaving.
+**Five bridges carry all of it (D).** A bridge is a place where a file of the new route calls a group of the old one.
+Cut them, and `unit_reach.py` must show zero for the seven files above.
 
-**The order, so that every step builds.** One rule: a file leaves in the commit after which no remaining file names
-one of its groups, and its tests leave in the same commit. Haiku's table gives the layers (**owed**); by the names and
-by Sonnet's grep I expect:
+| # | Bridge | What is cut | Why it is the old road and not a component |
+| --- | --- | --- | --- |
+| 1 | `builder.lm2` → `Extent` → `Typing` → `Expression`, `Binding` | the Builder takes the count of a TYPE head from what the Reader has grouped and folded | `extent.lm2:3-8` says of itself: "the log that the one grouper of Expression reads … is written here from the records themselves … only the walk over the nodes is written again here". That is a second grouping of an expression in the builder, which the final check excludes: "ни построитель, ни транслятор … своих разборов выражений или записей не держат" (`work_plan.md#final-check`, condition 1) |
+| 2 | `l1_emit_expr.lm2`, `l1_emit_stmt.lm2` → `Binding`, `BindingControl`, `L1Callee` | the writers of C stop reading the binding log | a call is written by the C name of the callee (L1, section 12; `work_plan.md#kernel-3-state-20261219`, «Сделано») |
+| 3 | the walk, `unit.lm2`, `unit_declarations.lm2` → `Lower`, `LowerSynth` | the thirteen methods and `array` move beside the walk, without the calls into `Binding` and `Expression` that `lower.lm2` makes | they print a TYPE, a place and a value as L1 text; that is the translator's |
+| 4 | the walk, `unit.lm2` → `Binding` | `door`, `modifier`, `position`, `index` move to the files the lead named (section 5) | leaf questions about a word and a list |
+| 5 | the Reader → `Parser` | the eight methods of the document move to a file of their own | the Reader's source document is no parser |
 
-1. The mixed files give up their reached methods (five small moves). The C names change, so each move is checked by
-   the full chain: generation 1, 2, 3, the texts of 2 and 3 equal.
-2. `translation*.lm2`, the service of the old route, with their tests.
-3. The other `lower*.lm2` and `lowered.lm2`; `l1_callee.lm2` and the binding log inside the L1 writers. The writers
-   are reached, so this step also takes the full chain.
-4. `typing.lm2`, `fold.lm2` if nothing reaches it, `binding_control.lm2`, what is left of `binding.lm2`,
-   `static.lm2`, `expression.lm2`.
-5. P0 last: `parser.lm2`, `parser_service.lm2` and what serves only them. Two things hold it today. The generated L1
-   is still read through the parser service until the switch to the Reader is published. And the syntax checker
-   falls back to it: "kernel-3 reader, or P0 where the reader writes no form yet" (`tools/lmx_dev/native_syntax.py:41`).
-   So P0 leaves when the Reader reads every form the checker is asked for; the rare forms are in work at Haiku and
-   Helper (`work_plan.md:94`).
-6. The ready C text of the atomics is step 6 of the plan (`work_plan.md:69`) and is not part of this order.
+Bridge 1 is the only one that is a design and not a move. `[2 * 3]int` is folded by the Reader today
+(`docs/spec/CORE.md` 2.1, as `fold.lm2:3-13` cites it: operands that "are all known integers"). `[sizeof(int)]char`
+is not, since the fold has no `sizeof` among its signs (coder). **For the lead:** the count that holds a `sizeof` is
+either left as written for the C compiler, as the 366 other `sizeof` of the unit are, or the fold learns `sizeof`.
+I take the first: it is what the unit does everywhere else, and the table of widths of bridge 1 would otherwise be
+the host's (section 1).
 
-**The check of a step that removes only unreached files (D):** the C of generation 2 after the step equals the C
-before it byte for byte, or differs only in lines the removed files gave themselves (their `include` items:
-`kernel/unit.lm2:104`, "items of the files first"). One translation, 35 seconds, and the natives that stay give the
-same exits. While the bootstrap lives, each removal also updates `bootstrap-check.json`, `module-ledger.json` and the
+**The order, so that every step builds.**
+
+1. The five bridges, one commit each. The unit changes, so each is checked by the full chain: generation 1, 2, 3 and
+   the texts of 2 and 3 equal (`tools/lmx_dev/generations_wsl.sh`, coder), and the natives that stay.
+2. `unit_reach.py` again: `binding`, `binding_control`, `expression`, `typing`, `extent`, `l1_callee`, `lower`,
+   `lower_synth`, `parser` have no method in the unit.
+3. The files leave, with their tests, in the commit after which no remaining file names one of their groups: first
+   `translation*.lm2`, `lower_call`, `lower_callback`, `lower_control`, `lower_ref`, `lower_unit`, `lowered`, which
+   are not reached today; then `typing`, `extent`, `binding_control`, `lower`, `lower_synth`, `l1_callee`,
+   `expression`, `binding`. Haiku's table of the tests is **owed**. `operator_registry.lm2` is a component ahead and
+   calls `Binding` three times: it is settled in the commit of `binding.lm2`.
+4. P0 last: `parser.lm2`, `parser_service.lm2`, `service.lm2`. Two things hold it. The generated L1 is read through the
+   parser service until the switch to the Reader is published. And the syntax checker falls back to it: "kernel-3
+   reader, or P0 where the reader writes no form yet" (`tools/lmx_dev/native_syntax.py:41`). So P0 leaves when the
+   Reader reads every form the checker is asked for; the rare forms are in work at Haiku and Helper
+   (`work_plan.md#kernel-3-state-20261219`, «Параллельно»).
+5. The ready C text of the atomics is step 6 of the plan (`work_plan.md#kernel-3-state-20261219`, step 6) and is not part of this order.
+
+**The check of a step of 3 and 4 (D):** the files it removes are not reached, so the C of generation 2 after the step
+equals the C before it byte for byte, or differs only in lines the removed files gave themselves (their `include`
+items: `kernel/unit.lm2:104`, "items of the files first"). One translation, and the natives that stay give the same
+exits. While the bootstrap lives, each removal also updates `bootstrap-check.json`, `module-ledger.json` and the
 mirrors.
+
+**The 45 files not reached.** Fourteen are the old road and leave in step 3 and 4: the six `lower_*` and `lowered`,
+the six `translation*`, `parser_service`, `service`. The other thirty-one are components ahead and stay: the Thread
+with its mail, children, executor and collection, the arrays, the callback, `cdoor_records`, `modifiers`,
+`syntax_graph`, `frame_types`, `sys` and the rest of coder's list. **For the lead:** `service.lm2`,
+`parser_service.lm2` and the `translation_*` shells were written as actors around the old parser and translator; I
+count them as old road, as your outline does. Say if the split into Threads wants one of them as its start.
 
 ## 3. What takes the place of the bootstrap in the daily work
 
@@ -153,19 +189,19 @@ mirrors.
 The largest missing item is the fifth row. The tool has written one unit whole, its own. The tests of the components
 ahead (mail, executor, Threads, collection) are translated only by the bootstrap today. Before it leaves, generation 2
 must translate every native that stays, and each must give the exit it gives from the bootstrap. This is also the
-acceptance line "Самопроверки этапов 1 и 2 проходят на поколении 2" (`work_plan.md:1570`).
+acceptance line "Самопроверки этапов 1 и 2 проходят на поколении 2" (`work_plan.md#stage-3`, «Приёмка»).
 
 ## 4. The moment
 
 The bootstrap and the former trees leave after ALL of these, in this order. The first seven are the acceptance
-(`CORE.md:245-281`; `work_plan.md:1563-1575`); the eighth is the sentence at the top.
+(`CORE.md:245-281`; `work_plan.md#stage-3`, «Приёмка»); the eighth is the sentence at the top.
 
 | # | Proof | Runner on main today |
 | --- | --- | --- |
 | 1 | The old road is out of `kernel/` (section 2); the sources are the components of 0.4 | — (the steps of section 2) |
 | 2 | The form gate is zero (`CORE.md:247-248`) | **none**: `lmx-dev/gate/` is the gate of 14 December with a lexer of its own; the gate on the Reader is [the task of 19 December](FORM-GATE-TASK-20261219.md) |
-| 3 | Generations 2 and 3 equal byte for byte, on WSL, in two directories (`CORE.md:249-251`) | **no script on main** (searched the tracked names); the run of this morning is coder's |
-| 4 | The five conditions by facts (`CORE.md:252-254`) | **none**. One parse can be shown on the C of generation 2: no function of P0 in it (**D**) |
+| 3 | Generations 2 and 3 equal byte for byte, on WSL, in two directories (`CORE.md:249-251`) | `tools/lmx_dev/generations_wsl.sh` (coder; in its first runs on 20 December, on main with coder's next commits); it writes `verdict.txt` |
+| 4 | The five conditions by facts (`CORE.md:252-254`) | **none**. One parse is shown by `unit_reach.py`: no method of `parser.lm2`, `expression.lm2` or `extent.lm2` in the C of generation 2 (**D**) |
 | 5 | The base self-checks and the call semantics, in generations 1 and 2 (`CORE.md:255-258`, `:261-266`) | the natives of [EXPECTED-E4-E6](EXPECTED-E4-E6-20261218.md) by the bootstrap; by generation 2 **none**; two cases of the base were missing on 18 December (`uninit` as a TypeRef alone; stable addresses when the arena grows) |
 | 6 | No check is passed over; the empty list is in the recipe; a source that needs an executed check is refused (`CORE.md:267-273`, the list at `:271`) | the empty list: `lmx-dev/kernel-3/recipe.lm2:10`; the negative control: **none found** |
 | 7 | Every native that stays is translated by generation 2 with the same exit (section 3) | **none** |
@@ -173,7 +209,7 @@ The bootstrap and the former trees leave after ALL of these, in this order. The 
 
 After 8, one commit removes `lmx-dev/bootstrap/`, the former trees and the old seed, and replaces the commands in the
 instructions of the agents ("команды сборки в инструкциях агентов заменяются командами новой линии",
-`work_plan.md:1577-1578`). `lmx-dev/old/` stays: it is the archive.
+`work_plan.md#stage-3`, the last paragraph). `lmx-dev/old/` stays: it is the archive.
 
 **For the lead, in one list.**
 

@@ -37,7 +37,7 @@ L1EmitExprCheck:
             expect:
                 @KernelLmx:
                     text := PrinterCheck\arena_text\made(arena source)
-                    unit := L1Graph\read\source(text)
+                    unit := L1Graph\read\source(arena text)
                 if: unit = 0
                     return: 1
                 top :@@ L1Headers\cells\nth(arena unit 0U)
@@ -61,7 +61,7 @@ L1EmitExprCheck:
             expect:
                 @KernelLmx:
                     text := PrinterCheck\arena_text\made(arena source)
-                    unit := L1Graph\read\source(text)
+                    unit := L1Graph\read\source(arena text)
                 if: unit = 0
                     return: 1
                 top :@@ L1Headers\cells\nth(arena unit 0U)

@@ -120,8 +120,8 @@ LowerRunCheck:
         # the unit as C: the methods run and lmx_probe are the entries; the C is written after a line of its own
         printed:
             @KernelLmx:
-                declarations_graph := L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
-                methods_graph := L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
+                declarations_graph := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena declarations\bytes))
+                methods_graph := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena methods\bytes))
             if: declarations_graph = 0 || methods_graph = 0
                 Platform\text\line("the lowered text is not read by L1Graph")
                 return: 0

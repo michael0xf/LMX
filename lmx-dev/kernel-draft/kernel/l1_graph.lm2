@@ -90,6 +90,7 @@ L1Graph:
             return: graph
     ---
     read:
+        arena :@KernelArena
         text :@KernelLmx
         return: @KernelLmx
         # THE READING OF AN L1 TEXT: the clean graph that sys.fromLmx builds, as the Builder made it, with nothing rewritten. A single declaration is in it as the
@@ -98,7 +99,7 @@ L1Graph:
         # `b{ :@Point 0 }`). A bare `TYPE: name` is a Frame headed by its TYPE. The writers below read all three through declaration_cell, declaration_head,
         # declaration_name and declaration_type, never by the shape of one of them.
         source:
-            graph :@KernelLmx sys.fromLmx(text)
+            graph :@KernelLmx sys.fromLmx(arena text)
             return: graph
     ---
     cell_name:

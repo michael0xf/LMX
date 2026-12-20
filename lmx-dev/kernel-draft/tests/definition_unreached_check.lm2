@@ -33,7 +33,7 @@ DefinitionUnreachedCheck:
         arena :@KernelArena
         return: int
         check:
-            body :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n"))
+            body :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n"))
             if: body = 0
                 return: 3
             group_cell :@@ L1Graph\slot_at\address(body 0U)

@@ -68,7 +68,7 @@ DefinitionCollisionCheck:
                 Parser\document\close(parsed)
                 return: 13
             Parser\document\close(parsed)
-            body :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+            body :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
             if: body = 0
                 Platform\text\line("L1Graph returned no graph after successful direct parsing")
                 return: 3

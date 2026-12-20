@@ -38,7 +38,7 @@ L1EmitStmtCheck:
             expect:
                 @KernelLmx:
                     text := PrinterCheck\arena_text\made(arena source)
-                    unit := L1Graph\read\source(text)
+                    unit := L1Graph\read\source(arena text)
                 if: unit = 0
                     return: 1
                 count :size_t L1Graph\slots\count(unit)
@@ -62,7 +62,7 @@ L1EmitStmtCheck:
             expect:
                 @KernelLmx:
                     text := PrinterCheck\arena_text\made(arena source)
-                    unit := L1Graph\read\source(text)
+                    unit := L1Graph\read\source(arena text)
                 if: unit = 0
                     return: 1
                 count :size_t L1Graph\slots\count(unit)

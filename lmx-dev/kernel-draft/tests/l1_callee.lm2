@@ -62,7 +62,7 @@ L1CalleeCheck:
         ---
         checks:
             # a call of a method of a top-level group: Clock\ticks() in now, bound by the test, names the function of Clock\ticks
-            flat :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    ticks:\n        return: 1\n    now:\n        Clock\\ticks()\n"))
+            flat :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "Clock:\n    ticks:\n        return: 1\n    now:\n        Clock\\ticks()\n"))
             if: flat = 0
                 return: 10
             flat_group_cell :@@ L1Graph\slot_at\address(flat 0U)
@@ -87,7 +87,7 @@ L1CalleeCheck:
             if: same\run(flat_name "l_Clock_ticks_8d65bb7db5b03e5b") != 0
                 return: 22
             # a call of a method nested at two levels: Clock\ulong\now() in run, which is in Clock; the name is the full path
-            nested :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    ulong:\n        now:\n            return: 1\nProbe:\n    run:\n        Clock\\ulong\\now()\n"))
+            nested :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "Clock:\n    ulong:\n        now:\n            return: 1\nProbe:\n    run:\n        Clock\\ulong\\now()\n"))
             if: nested = 0
                 return: 30
             nested_clock_cell :@@ L1Graph\slot_at\address(nested 0U)

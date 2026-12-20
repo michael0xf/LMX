@@ -2520,7 +2520,7 @@ ParserRandomCheck:
                     other := other + 1U
                 # family 8, and a family 10 source with an 81-dash line: the grammar refuses the source, so the parser must refuse it too (any code)
                 if: current_family = 8U || expect_refused = 1U
-                    refused_graph :@KernelLmx sys.fromLmx((cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                    refused_graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                     if: refused_graph != 0
                         report\run(8U, "a source the grammar refuses is accepted", "", 0)
                         return
@@ -2532,7 +2532,7 @@ ParserRandomCheck:
                             code_hits[expected_code] := code_hits[expected_code] + 1U
                         Parser\document\close(expected_refusal)
                     return
-                graph :@KernelLmx sys.fromLmx((cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
                     refusal :@P0Document Parser\arena_source_count\parse(arena, text, text_used)
                     report\run(0U, "the parser refuses a generated source", "", refusal)
@@ -2544,7 +2544,7 @@ ParserRandomCheck:
                     Memory\address\free(actual)
                     return
                 Memory\address\free(actual)
-                printed :@KernelLmx sys.toLmx(graph)
+                printed :@KernelLmx sys.toLmx(arena graph)
                 if: printed = 0
                     report\run(2U, "the printer gives no text", "", 0)
                     return
@@ -2563,7 +2563,7 @@ ParserRandomCheck:
                         return
                     found_from := where + needle_count
                     rec_at := rec_at + needle_count + 1U
-                again :@KernelLmx sys.fromLmx((cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
+                again :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
                 if: again = 0
                     printed_refusal :@P0Document Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
                     printed_copy :@char slice_copy\make(printed_text, 0U, printed_count)

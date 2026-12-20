@@ -157,7 +157,7 @@ ParserSetCheck:
             text :@byte Literal\arena_bytes_count\text(arena source count)
             if: text = 0
                 return: 0
-            read :@KernelLmx sys.fromLmx((cast: (@KernelLmx) text))
+            read :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) text))
             document :@P0Document Parser\arena_source_count\parse(arena source count)
             if: document = 0
                 return: 0

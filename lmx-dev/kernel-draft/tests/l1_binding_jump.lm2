@@ -60,8 +60,8 @@ L1BindingJumpCheck:
         return: int
         check:
             @KernelLmx:
-                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
-                methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                declarations := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+                methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
             if: declarations = 0 || methods = 0
                 return: 1
             roots :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)

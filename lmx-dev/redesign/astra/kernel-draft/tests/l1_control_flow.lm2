@@ -41,7 +41,7 @@ L1ControlFlowCheck:
             @char: source expected expected_rule
             return: int
             check:
-                graph :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                graph :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
                 if: graph = 0 || L1Graph\slots\count(graph) = 0U
                     return: 1
                 rule :@char 0
@@ -68,8 +68,8 @@ L1ControlFlowCheck:
             return: int
             check:
                 @KernelLmx:
-                    decl := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
-                    methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                    decl := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+                    methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
                 if: decl = 0 || methods = 0
                     return: 1
                 walk :@BindingWalk 0

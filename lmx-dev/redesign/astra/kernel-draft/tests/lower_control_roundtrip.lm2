@@ -69,11 +69,11 @@ LowerControlRoundtripCheck:
                         if: l1_path != 0
                             methods := LowerControlRoundtripCheck\arena_path_text_to_ref_lmx\read(arena l1_path out\bytes)
                         else:
-                            methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena out\bytes))
+                            methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena out\bytes))
             LowerOut\text_to_int\release(out)
             if: formed != 0 || methods = 0
                 return: 7
-            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+            declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
             if: declarations = 0
                 return: 8
             return: LowerControlRoundtripCheck\arena_declarations_methods_to_int\bind(arena declarations methods)
@@ -107,7 +107,7 @@ LowerControlRoundtripCheck:
             graph :@KernelLmx 0
             if: got = count && Memory\left_right_count\compare(bytes text count) = 0
                 bytes[count] := '\0'
-                graph := L1Graph\read\source(PrinterCheck\arena_text\made(arena bytes))
+                graph := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena bytes))
             Memory\address\free(bytes)
             return: graph
         ---

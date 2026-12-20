@@ -70,8 +70,8 @@ FlatUnitProbe:
         # (tests/flat_driver.lm2) too
         print:
             @KernelLmx:
-                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations_text))
-                methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena text))
+                declarations := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena declarations_text))
+                methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
             if: declarations = 0 || methods = 0
                 return: 8
             roots :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
@@ -118,8 +118,8 @@ FlatUnitProbe:
         # every); the entries are the members of the `external:` group, exported under their written names
         flat:
             @KernelLmx:
-                declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations_text))
-                methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena text))
+                declarations := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena declarations_text))
+                methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
             if: declarations = 0 || methods = 0
                 return: 8
             detail :@char 0

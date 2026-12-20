@@ -66,7 +66,7 @@ L1EmitFnCheck:
             if: same\run(refusal_name other_name) = 0
                 return: 15
             # two groups, each with a refuse method, give two different names in one unit, and the functions follow in order
-            two_groups :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "refusal:\n    refuse:\n        return\nother:\n    refuse:\n        return\n"))
+            two_groups :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "refusal:\n    refuse:\n        return\nother:\n    refuse:\n        return\n"))
             if: two_groups = 0
                 return: 20
             # the functions of the unit are the work of its binding (section 7q): both refuse methods are entries here
@@ -89,7 +89,7 @@ L1EmitFnCheck:
             if: same\run(two_text "static void l_refusal_refuse_5a30c5f8e27c3d09(void)\n{\n    return;\n}\nstatic void l_other_refuse_9078d1d6313f35df(void)\n{\n    return;\n}\n") != 0
                 return: 22
             # an exported method keeps its written name: the former reference lm_p0_line_break_width_at, byte for byte
-            unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "line_break_width:\n    immutable: source :@char\n    length :size_t\n    index :size_t\n    return: size_t\n    lm_p0_line_break_width_at:\n        if: index >= length\n            return: 0U\n        if: source[index] = 13\n            if: index + 1U < length && source[index + 1U] = 10\n                return: 2U\n            return: 1U\n        if: source[index] = 10\n            return: 1U\n        return: 0U\n"))
+            unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "line_break_width:\n    immutable: source :@char\n    length :size_t\n    index :size_t\n    return: size_t\n    lm_p0_line_break_width_at:\n        if: index >= length\n            return: 0U\n        if: source[index] = 13\n            if: index + 1U < length && source[index + 1U] = 10\n                return: 2U\n            return: 1U\n        if: source[index] = 10\n            return: 1U\n        return: 0U\n"))
             if: unit = 0
                 return: 30
             group_cell :@@ L1Graph\slot_at\address(unit 0U)
@@ -109,7 +109,7 @@ L1EmitFnCheck:
             if: same\run(static_text "static size_t l_line_break_width_lm_p0_line_break_width__fa69a18f0db71258(const char * source, size_t length, size_t index)\n{\n    if (index >= length) {\n    return 0U;\n    }\n    if (source[index] == 13) {\n    if (index + 1U < length && source[index + 1U] == 10) {\n    return 2U;\n    }\n    return 1U;\n    }\n    if (source[index] == 10) {\n    return 1U;\n    }\n    return 0U;\n}\n") != 0
                 return: 35
             # a method with no return: void, and (void) as its parameter list
-            reset_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "reset:\n    lm_reset_state:\n        return\n"))
+            reset_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "reset:\n    lm_reset_state:\n        return\n"))
             if: reset_unit = 0
                 return: 40
             reset_cell :@@ L1Graph\slot_at\address(reset_unit 0U)
@@ -124,7 +124,7 @@ L1EmitFnCheck:
                 return: 43
             # a CODE method with locals (section 7n): a typed record is its declaration in place and then its value as an assignment, a
             # declaration with no value is its declaration only, and a Structure named by a TYPE takes the rest of it as its value
-            local_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "counting:\n    return: uint\n    count_twice:\n        total :uint 0U\n        step :int\n        wide :ulong (total_count + 1U)\n        return: total\n"))
+            local_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "counting:\n    return: uint\n    count_twice:\n        total :uint 0U\n        step :int\n        wide :ulong (total_count + 1U)\n        return: total\n"))
             if: local_unit = 0
                 return: 50
             local_group_cell :@@ L1Graph\slot_at\address(local_unit 0U)
@@ -140,7 +140,7 @@ L1EmitFnCheck:
             if: same\run(local_text "unsigned int count_twice(void)\n{\n    unsigned int total = 0U;\n    int step;\n    unsigned long wide = total_count + 1U;\n    return total;\n}\n") != 0
                 return: 52
             # an external group exports its method under the written name, and a prototype group gives no function (section 21)
-            export_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_exported:\n        return\nprototype:\n    lm_declared:\n        return: size_t\n        x :size_t\n"))
+            export_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    lm_exported:\n        return\nprototype:\n    lm_declared:\n        return: size_t\n        x :size_t\n"))
             if: export_unit = 0
                 return: 60
             export_text :@char L1EmitFn\unit_text(arena := arena, unit_body := export_unit)

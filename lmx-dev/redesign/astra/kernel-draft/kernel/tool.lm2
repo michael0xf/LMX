@@ -436,6 +436,18 @@ Tool:
                     if: length(answer\errors) != 0U
                         result := 11
                         Tool\arena_errors\report(arena answer\errors)
+            # the methods that the C calls and does not declare (the lead, 20 December: a method that is called in the unit and not written is a refusal with its name, whatever the cause)
+            if: result = 0
+                checked :@KernelLmx answer\c
+                if: checked != 0
+                    lost_first :size_t 0U
+                    lost_width :size_t 0U
+                    lost :int UnitCheck\text_count_first_width_to_int\find((cast: (@char) checked\storage), length(checked), @lost_first, @lost_width)
+                    if: lost > 0
+                        Platform\text\line("a method that the unit calls is not written in it:")
+                        Platform\text_count\line((cast: (@char) checked\storage) + lost_first, lost_width)
+                        Platform\text_code\line("methods called and not written:", lost)
+                        result := 11
             # 4. THE PRODUCT
             if: result = 0
                 c :@KernelLmx answer\c

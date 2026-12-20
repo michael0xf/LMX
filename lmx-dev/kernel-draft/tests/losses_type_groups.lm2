@@ -1,0 +1,25 @@
+include: "<stdio.h>"
+
+# A group may be named by a word that is a TYPE of the system (Clock has `size_t:` with `now:`, Platform has `uint64_t:` with `read:`): it is a block that declares names where no child of it holds
+# code, and a group where one does. The writer took the word alone for a block, the call named a function that the unit never defined, and the tool said nothing (the C compiler said «undefined
+# symbol» later). Red before: the C calls l_LossesTypeGroups_size_t_once and never defines it; green after: the group is written, and a call whose function is declared nowhere is the tool's refusal.
+LossesTypeGroups:
+    import: @layout
+    size_t:
+        return: size_t
+        once:
+            return: 7U
+    ---
+    ulong:
+        return: ulong
+        twice:
+            return: 14UL
+    ---
+    return: int
+    run:
+        if: size_t\once() != 7U
+            return: 1
+        if: ulong\twice() != 14UL
+            return: 2
+        Platform\text\line("type groups: PASS")
+        return: 0

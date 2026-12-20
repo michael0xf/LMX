@@ -587,9 +587,33 @@ L1EmitDecl:
             if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 64
                 return: 0
             spelled :@char L1Text\ctype\of((cast: (@char) name\storage) length(name))
+            # a group may be named by a word that is a TYPE of the system (`size_t:` with `now:` in Clock, `uint64_t:` with `read:` in Platform): it is a block that declares names where no child of it
+            # holds code, and a group where one does; the word alone does not tell
             if: spelled != 0
-                return: 0
+                return: code_child\holds(arena cell)
             return: 1
+        # whether a child of the Structure at cell holds a statement of its own (a declaration, or a Frame of the words if else while until return break continue os): the Structure then holds a method
+        holds:
+            group_value :@KernelLmx cell@
+            child_count :size_t L1Graph\slots\count(group_value)
+            child_at :size_t 0U
+            while: child_at < child_count
+                child :@@ L1Graph\slot_at\address(group_value child_at)
+                child_value :@KernelLmx child@
+                child_name :@KernelLmx L1Graph\cell_name\lookup(arena child)
+                if: child_value != 0 && child_name != 0 && Records\value\type_of((cast: (@byte) child_value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\head_equals\same(arena child_name "return") = 0
+                    inner_count :size_t L1Graph\slots\count(child_value)
+                    inner_at :size_t 0U
+                    while: inner_at < inner_count
+                        inner :@@ L1Graph\slot_at\address(child_value inner_at)
+                        inner_name :@KernelLmx L1Graph\cell_name\lookup(arena inner)
+                        if: L1Graph\declaration_cell\is(arena inner) != 0
+                            return: 1
+                        if: inner_name != 0 && (L1Graph\head_equals\same(arena inner_name "if") != 0 || L1Graph\head_equals\same(arena inner_name "else") != 0 || L1Graph\head_equals\same(arena inner_name "while") != 0 || L1Graph\head_equals\same(arena inner_name "until") != 0 || L1Graph\head_equals\same(arena inner_name "return") != 0 || L1Graph\head_equals\same(arena inner_name "break") != 0 || L1Graph\head_equals\same(arena inner_name "continue") != 0 || L1Graph\head_equals\same(arena inner_name "os") != 0)
+                            return: 1
+                        inner_at := inner_at + 1U
+                child_at := child_at + 1U
+            return: 0
     ---
     # the C signature of a CODE method (L1_spec section 11): its result, its name and its parameters. DATA is the Structure of
     # the parent: its return: declaration is the result (void without it), and every other declaration of DATA is a parameter,
